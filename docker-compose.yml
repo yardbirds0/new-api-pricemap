@@ -1,0 +1,28 @@
+services:
+  pricemap:
+    image: ${PRICEMAP_IMAGE:-ghcr.io/yardbirds0/new-api-pricemap:latest}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: new-api-pricemap
+    restart: unless-stopped
+    ports:
+      - "${PRICEMAP_PORT:-8787}:8787"
+    environment:
+      TZ: ${TZ:-Asia/Shanghai}
+      GOMEMLIMIT: ${GOMEMLIMIT:-256MiB}
+      PRICEMAP_WEB_AUTH: ${PRICEMAP_WEB_AUTH:-true}
+      # 管理员账号与密码（留空时首次启动自动生成随机初始密码并输出到 docker logs）
+      PRICEMAP_ADMIN_USER: ${PRICEMAP_ADMIN_USER:-admin}
+      PRICEMAP_ADMIN_PASS: ${PRICEMAP_ADMIN_PASS:-}
+      # 可选：供外部脚本调用 API 的 Bearer Token
+      MANAGER_API_TOKEN: ${MANAGER_API_TOKEN:-}
+      HTTPS_PROXY: ${HTTPS_PROXY:-}
+      HTTP_PROXY: ${HTTP_PROXY:-}
+      NO_PROXY: ${NO_PROXY:-}
+    volumes:
+      - pricemap_data:/app/var
+    mem_limit: 384m
+
+volumes:
+  pricemap_data:

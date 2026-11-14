@@ -1,0 +1,84 @@
+name: Publish PriceMap Upstream Pricing Pages
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - "data/**"
+      - "internal/**"
+      - "cmd/ghpages/**"
+      - "go.mod"
+      - "go.sum"
+      - ".github/workflows/publish-pricemap-pages.yml"
+  schedule:
+    # 每日 UTC 20:00（北京时间 04:00）自动刷新公开官方价格与汇率并更新静态接口
+    - cron: "0 20 * * *"
+  workflow_dispatch:
+    inputs:
+      refresh_sources:
+        description: "构建前从各公开官方来源实时同步最新价格与汇率"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Build static New API upstream pricing endpoints
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_REFRESH: ${{ inputs.refresh_sources }}
+        run: |
+          REFRESH_FLAG="false"
+          if [ "$EVENT_NAME" = "schedule" ]; then
+            REFRESH_FLAG="true"
+          elif [ "$EVENT_NAME" = "workflow_dispatch" ] && [ "$INPUT_REFRESH" = "true" ]; then
+            REFRESH_FLAG="true"
+          fi
+          go run ./cmd/ghpages \
+            -catalog data/catalog/catalog.json \
+            -sources data/source-recipes.json \
+            -out gh-pages-dist \
+            -refresh-sources="$REFRESH_FLAG"
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./gh-pages-dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,1899 @@
+/* The conversation workspace shared by the Playground and the Agent (design §5, "Conversation
+   workspaces"). Every colour is a palette token and every duration a motion token; nothing here
+   adds a shadow or a decorative gradient. Shape follows the thread scale of ADR 0081: printed
+   matter, controls, floating surfaces and the composer each take their own radius. */
+
+/* ── frame ─────────────────────────────────────────────────────────────────── */
+
+.workspace {
+  /* The reading column: long enough for a code block, short enough that a line of prose is read
+     without the eye losing its place. */
+  --workspace-column: 760px;
+  /* The width the transcript's scrollbar gutter takes (the console's scrollbars are 8px). What
+     sits under the transcript reserves the same, so the composer's edges meet the answers'. */
+  --workspace-gutter: 8px;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+  min-height: 64px;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--border);
+  box-sizing: border-box;
+}
+
+.title {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+/* While a panel is dragged the pointer is a resize cursor everywhere, and text under a fast drag
+   is not selected by accident. */
+.is-resizing {
+  cursor: col-resize;
+  user-select: none;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.notices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: calc(var(--workspace-column) + 48px);
+  margin: 0 auto;
+  padding: 16px 24px 0;
+  box-sizing: border-box;
+}
+
+.resizer {
+  position: relative;
+  flex-shrink: 0;
+  width: 9px;
+  margin: 0 -4px;
+  z-index: 2;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.resizer::before {
+  content: '';
+  position: absolute;
+  inset: 0 4px;
+  background: var(--border);
+  transition: background-color var(--motion-fast);
+}
+
+.resizer:hover::before,
+.resizer:focus-visible::before,
+.is-resizing .resizer::before {
+  background: var(--accent);
+}
+
+.resizer:focus-visible {
+  outline: none;
+}
+
+.aside {
+  flex-shrink: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--bg);
+}
+
+.drawer :global(.ant-drawer-body) {
+  padding: 0;
+}
+
+/* ── transcript ────────────────────────────────────────────────────────────── */
+
+.conversation {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* A thread that only holds a page's greeting takes the height of it, so the page can centre the
+   greeting and the composer together. */
+.is-compact {
+  flex: 0 0 auto;
+}
+
+.is-compact .transcript {
+  flex: 0 0 auto;
+  overflow: visible;
+  scrollbar-gutter: auto;
+}
+
+.transcript {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  /* The transcript scrolls vertically only. A code block or a table scrolls sideways inside its own
+     frame; if anything else ever outgrows the column, it is clipped rather than letting a sideways
+     swipe drag the whole conversation off the screen on a touch device. */
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+/* The reading column. The scroll box stays full width so its scrollbar sits at the edge of the
+   pane, and the messages centre inside it. */
+.transcript-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: calc(var(--workspace-column) + 48px);
+  margin: 0 auto;
+  padding: 24px 24px 16px;
+  box-sizing: border-box;
+}
+
+.transcript-column:empty {
+  display: none;
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  font-size: var(--text-base);
+  line-height: 1.65;
+}
+
+.message[data-role='user'] {
+  align-items: flex-end;
+}
+
+.user-bubble {
+  max-width: min(80%, 640px);
+  padding: 8px 14px;
+  border-radius: var(--radius-thread);
+  background: var(--thread-field);
+  color: var(--fg);
+}
+
+.latest {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px;
+  transform: translateX(-50%);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--elevated);
+  color: var(--fg-2);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+  animation: workspace-rise var(--motion-base) var(--ease-standard);
+  transition: color var(--motion-fast), border-color var(--motion-fast);
+}
+
+.latest:hover {
+  color: var(--fg);
+  border-color: var(--muted);
+}
+
+/* The primitive disables "back to latest" while the reader is already there. */
+.latest:disabled {
+  display: none;
+}
+
+@keyframes workspace-rise {
+  from { opacity: 0; transform: translate(-50%, 4px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* ── turn anatomy ──────────────────────────────────────────────────────────── */
+
+.message-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.message-model {
+  color: var(--fg-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pip {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: var(--radius-xs);
+  background: var(--meta);
+}
+
+.pip[data-tone='success'] { background: var(--success); }
+.pip[data-tone='processing'] { background: var(--accent); }
+.pip[data-tone='warning'] { background: var(--warn); }
+.pip[data-tone='error'] { background: var(--danger); }
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.answer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* Follow-up questions are objects the reader presses, so each rests on the page as its own
+   rounded slip; spacing separates them from the answer, not a rule. */
+.follow-ups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.follow-up {
+  max-width: 100%;
+  padding: 6px 14px;
+  border: 1px solid var(--thread-hairline);
+  border-radius: var(--radius-thread);
+  background: none;
+  color: var(--fg-2);
+  font: inherit;
+  font-size: var(--text-md);
+  line-height: 1.5;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--motion-fast), color var(--motion-fast), transform var(--motion-fast);
+}
+
+.follow-up:hover {
+  background: var(--thread-field);
+  color: var(--fg);
+}
+
+.follow-up:active {
+  transform: scale(.98);
+}
+
+.follow-up:focus-visible {
+  border-radius: var(--radius-thread);
+}
+
+.message-foot {
+  display: flex;
+  align-items: center;
+  gap: 4px 16px;
+  flex-wrap: wrap;
+  min-height: 28px;
+  font-size: var(--text-sm);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.metric {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.foot-spacer {
+  flex: 1;
+}
+
+.foot-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-right: -6px;
+}
+
+.foot-actions :global(.ant-btn) {
+  border-radius: 50%;
+  color: var(--muted);
+}
+
+.foot-actions :global(.ant-btn:focus-visible) {
+  border-radius: 50%;
+}
+
+.foot-actions :global(.ant-btn:not(:disabled):hover) {
+  color: var(--fg);
+}
+
+.user-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.user-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.user-images img {
+  display: block;
+  max-width: min(220px, 100%);
+  max-height: 160px;
+  object-fit: contain;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--bg);
+}
+
+.user-text + .user-images:first-child {
+  margin-top: 0;
+}
+
+/* ── reasoning ─────────────────────────────────────────────────────────────── */
+
+.reasoning {
+  min-width: 0;
+  font-size: var(--text-sm);
+}
+
+.reasoning-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition: color var(--motion-fast);
+}
+
+.reasoning-toggle:hover,
+.is-thinking .reasoning-toggle {
+  color: var(--fg-2);
+}
+
+.reasoning-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reasoning-caret {
+  font-size: var(--text-2xs);
+  transition: transform var(--motion-fast) var(--ease-standard);
+}
+
+[aria-expanded='true'] > .reasoning-caret,
+[aria-expanded='true'] > .reasoning-mark > .reasoning-caret {
+  transform: rotate(90deg);
+}
+
+/* Reasoning is written straight on the page, in a quieter ink than the answer. It is a window
+   onto the newest lines: only history hidden above the viewport dissolves at its top edge.
+   Short content and text the operator scrolls back to read retain their full ink. */
+.reasoning-body {
+  max-height: 320px;
+  margin-top: 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+  scrollbar-width: thin;
+}
+
+.reasoning-content {
+  display: flow-root;
+}
+
+.is-thinking .reasoning-body {
+  max-height: 168px;
+}
+
+.is-thinking .reasoning-body[data-following][data-hidden-history] {
+  mask-image: linear-gradient(to bottom, transparent, currentColor 32px);
+}
+
+.reasoning-text.markdown {
+  color: var(--fg-2);
+  font-size: var(--text-md);
+  line-height: 1.6;
+}
+
+/* ── markdown ──────────────────────────────────────────────────────────────── */
+
+.markdown {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--fg);
+}
+
+.markdown :global(p),
+.markdown :global(ul),
+.markdown :global(ol),
+.markdown :global(blockquote) {
+  margin: 0 0 10px;
+}
+
+.markdown > :global(*:last-child) {
+  margin-bottom: 0;
+}
+
+.markdown :global(h1),
+.markdown :global(h2),
+.markdown :global(h3),
+.markdown :global(h4) {
+  margin: 18px 0 8px;
+  font-size: var(--text-base);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.markdown :global(h1) { font-size: var(--text-lg); }
+
+.markdown > :global(h1:first-child),
+.markdown > :global(h2:first-child),
+.markdown > :global(h3:first-child) {
+  margin-top: 0;
+}
+
+.markdown :global(ul),
+.markdown :global(ol) {
+  padding-left: 20px;
+}
+
+.markdown :global(li + li) {
+  margin-top: 2px;
+}
+
+.markdown :global(a) {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.markdown :global(blockquote) {
+  padding-left: 12px;
+  border-left: 2px solid var(--border);
+  color: var(--fg-2);
+}
+
+.markdown :global(hr) {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 16px 0;
+}
+
+.inline-code {
+  padding: 1px 5px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+  font-size: .92em;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 0 0 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-document);
+}
+
+.table-scroll table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-md);
+  font-variant-numeric: tabular-nums;
+  /* The prose around a table may break a word anywhere to stay in the column, and the Markdown
+     library says the same of every block it draws. A table may not: breaking anywhere also
+     shrinks a column until a figure splits across lines. One too wide for a phone scrolls
+     sideways in its frame with its figures whole. */
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.table-scroll :global(th) {
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* A column the author aligned (`---:`) keeps that alignment in its header; the rest read from the
+   start, like every other table in the console. */
+.table-scroll :global(th:not([align])) {
+  text-align: start;
+}
+
+.table-scroll :global(td) {
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+}
+
+.table-scroll :global(tr:last-child td) {
+  border-bottom: 0;
+}
+
+/* ── code ──────────────────────────────────────────────────────────────────── */
+
+.code-block {
+  margin: 0 0 10px;
+}
+
+/* The syntax theme is the palette's ink, not a colour family of its own: keys and keywords take
+   the accent, text stays text, and quiet tokens step down the text ladder. The semantic hues are
+   not borrowed - a string is not a success. */
+/* The highlighter styles its own frame and type size in CSS-in-JS, injected after this sheet and
+   scoped more tightly than a module class, so the properties that must win are marked. */
+.code-body,
+.code-body :global(.ant-codeHighlighter-code),
+.code-body :global(pre),
+.code-body :global(code) {
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--fg);
+  font-family: var(--font-mono) !important;
+  font-size: var(--text-md) !important;
+  line-height: 1.6 !important;
+}
+
+.code-body {
+  display: block;
+  max-height: 480px;
+  overflow: auto;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 0;
+  white-space: pre;
+}
+
+.code-body :global(.ant-codeHighlighter-code),
+.code-body :global(pre) {
+  padding: 0 !important;
+  overflow: visible;
+}
+
+.code-body :global(.token.property),
+.code-body :global(.token.keyword),
+.code-body :global(.token.tag),
+.code-body :global(.token.selector),
+.code-body :global(.token.function),
+.code-body :global(.token.builtin) {
+  color: var(--accent);
+}
+
+.code-body :global(.token.string),
+.code-body :global(.token.attr-value),
+.code-body :global(.token.char) {
+  color: var(--fg);
+}
+
+.code-body :global(.token.number),
+.code-body :global(.token.boolean),
+.code-body :global(.token.null),
+.code-body :global(.token.constant),
+.code-body :global(.token.variable) {
+  color: var(--fg-2);
+}
+
+.code-body :global(.token.punctuation),
+.code-body :global(.token.operator) {
+  color: var(--muted);
+}
+
+.code-body :global(.token.comment),
+.code-body :global(.token.prolog) {
+  color: var(--meta);
+  font-style: italic;
+}
+
+.code-body :global(.token.inserted) { color: var(--success); }
+.code-body :global(.token.deleted) { color: var(--danger); }
+
+/* ── empty state ───────────────────────────────────────────────────────────── */
+
+.empty {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  max-width: calc(var(--workspace-column) + 48px);
+  margin: 0 auto;
+  padding: 32px 24px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  text-align: center;
+}
+
+.empty-mark {
+  max-width: min(200px, 100%);
+  opacity: .9;
+}
+
+.empty-text {
+  max-width: 520px;
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-md);
+  line-height: 1.6;
+}
+
+.suggestions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  max-width: 640px;
+  margin-top: 8px;
+}
+
+.suggestion {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 56px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--fg-2);
+  font: inherit;
+  font-size: var(--text-md);
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--motion-fast), color var(--motion-fast);
+}
+
+.suggestion :global(.anticon) {
+  margin-top: 3px;
+  color: var(--muted);
+}
+
+.suggestion:hover {
+  border-color: var(--muted);
+  color: var(--fg);
+}
+
+/* ── composer ──────────────────────────────────────────────────────────────── */
+
+.composer {
+  flex-shrink: 0;
+  width: 100%;
+  max-width: calc(var(--workspace-column) + 48px);
+  margin: 0 auto;
+  padding: 8px 24px 16px;
+  box-sizing: border-box;
+  transform: translateX(calc(var(--workspace-gutter) / -2));
+}
+
+/* The `/` and `@` lists open upward from the frame's top edge, over the conversation: the box
+   itself never moves, so a list that opens and closes while typing does not shift the thread. */
+.trigger-anchor {
+  position: relative;
+}
+
+.trigger-popover {
+  position: absolute;
+  right: 0;
+  bottom: 4px;
+  left: 0;
+  z-index: 2;
+  /* No taller than the room above the box (measured by the composer), so every row stays in
+     reach of the list's own scroll when a keyboard leaves the conversation a few lines. */
+  max-height: min(232px, var(--trigger-room, 232px));
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-surface);
+  background: var(--elevated);
+}
+
+.trigger-rows {
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+}
+
+.trigger-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  font-size: var(--text-sm);
+  text-align: start;
+  cursor: pointer;
+}
+
+.trigger-row:hover,
+.trigger-row[data-highlighted] {
+  background: var(--border-soft);
+}
+
+.trigger-icon {
+  flex-shrink: 0;
+  align-self: center;
+  display: inline-flex;
+  justify-content: center;
+  width: 16px;
+  color: var(--muted);
+}
+
+.trigger-name {
+  flex-shrink: 0;
+  min-width: 96px;
+  max-width: 60%;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trigger-description {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trigger-empty {
+  padding: 5px 8px;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.composer-frame {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--bg);
+  transition: border-color var(--motion-fast);
+}
+
+.composer-frame:hover {
+  border-color: var(--muted);
+}
+
+.composer-frame:focus-within {
+  border-color: var(--accent);
+}
+
+.composer-body {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 14px 16px 6px 18px;
+}
+
+.composer-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  resize: none;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: var(--fg);
+}
+
+.composer-input:focus-visible {
+  /* The frame's accent border is the focus mark; the console's global ring would draw a second one
+     inside it. */
+  box-shadow: none !important;
+}
+
+.composer-input::placeholder {
+  color: var(--muted);
+}
+
+.composer-input:disabled {
+  cursor: not-allowed;
+  color: var(--muted);
+}
+
+/* What the next message carries beyond its text. */
+.composer-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 12px 0;
+}
+
+.composer-chips:empty {
+  display: none;
+}
+
+.composer-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 24px;
+  padding: 0 2px 0 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--bg);
+  color: var(--fg-2);
+  font-size: var(--text-sm);
+}
+
+.composer-chip[data-tone='accent'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.composer-chip-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.composer-chip :global(.ant-btn) {
+  width: 20px;
+  min-width: 20px;
+  height: 20px;
+  color: inherit;
+}
+
+.composer-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.dropzone {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 12px;
+}
+
+.dropzone:has(.attachment) {
+  padding-top: 10px;
+}
+
+.dropzone[data-dragging='true'] {
+  outline: 1px dashed var(--accent);
+  outline-offset: -4px;
+  min-height: 48px;
+}
+
+.attachment {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  max-width: 180px;
+  min-height: 40px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--bg);
+  font-size: var(--text-sm);
+  overflow: hidden;
+}
+
+.attachment img {
+  display: block;
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+}
+
+/* A file is a name, so its chip is a row with the remove control after the name rather than a
+   thumbnail with one laid over its corner. */
+.attachment[data-kind='file'] {
+  gap: 4px;
+  max-width: 240px;
+  min-height: 28px;
+  padding-left: 8px;
+}
+
+.attachment-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.attachment[data-kind='file'] .attachment-remove:global(.ant-btn) {
+  position: static;
+  flex-shrink: 0;
+  background: transparent;
+}
+
+.attachment-remove:global(.ant-btn) {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 20px;
+  min-width: 20px;
+  height: 20px;
+  background: var(--elevated);
+}
+
+/* The queue is a tray resting on the box: the same hairline, open at the bottom where it meets
+   the frame, so queued messages read as waiting to go into it. */
+.queue {
+  display: flex;
+  flex-direction: column;
+  margin: 0 14px -1px;
+  padding: 6px 6px 8px;
+  border: 1px solid var(--thread-hairline);
+  border-bottom: 0;
+  border-radius: var(--radius-surface) var(--radius-surface) 0 0;
+  background: var(--thread-field);
+  font-size: var(--text-sm);
+}
+
+.queue-head {
+  padding: 2px 6px 4px;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.queue-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  padding: 0 2px 0 6px;
+  border-radius: var(--radius-control);
+  color: var(--fg-2);
+  animation: workspace-enter var(--motion-base) var(--ease-standard);
+}
+
+.queue-mark {
+  flex-shrink: 0;
+  color: var(--meta);
+  font-size: var(--text-sm);
+}
+
+.queue-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .queue-item {
+    animation: none;
+  }
+}
+
+.composer-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 4px 10px 8px 12px;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.composer-foot-start {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* How full the context is: a ring and its figure, quiet until the conversation nears the limit. */
+.context-readout {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--meta);
+  cursor: default;
+}
+
+.context-ring {
+  width: 14px;
+  height: 14px;
+  /* The arc starts at twelve o'clock. */
+  transform: rotate(-90deg);
+  fill: none;
+  stroke-width: 2;
+}
+
+.context-ring-track {
+  stroke: var(--border);
+}
+
+.context-ring-value {
+  stroke: currentColor;
+  transition: stroke-dasharray var(--motion-base) var(--ease-standard);
+}
+
+.context-readout[data-tone='warning'] {
+  color: var(--warn);
+}
+
+.context-readout[data-tone='danger'] {
+  color: var(--danger);
+}
+
+.composer-under {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+  padding: 0 4px;
+}
+
+.composer-under .context-readout {
+  margin-left: auto;
+}
+
+.composer-note {
+  min-width: 0;
+  margin: 0;
+  color: var(--meta);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* The picker opens a menu of things to add, so it reads as a quiet round `+` rather than an icon
+   of one kind of file. */
+.attach-button:global(.ant-btn) {
+  width: 28px;
+  min-width: 28px;
+  height: 28px;
+  color: var(--fg-2);
+  font-size: var(--text-lg);
+}
+
+/* Send and stop: the one filled shape in the frame, on the fill every primary action uses
+   (`--accent-hover`, the step `colorPrimary` maps to), so each palette colours it. */
+.send-button {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent-hover);
+  color: var(--accent-on);
+  font-size: var(--text-lg);
+  cursor: pointer;
+  transition: background-color var(--motion-fast), transform var(--motion-fast);
+}
+
+.send-button:hover {
+  background: var(--accent-active);
+}
+
+.send-button:active {
+  transform: scale(.96);
+}
+
+/* The console's focus ring squares its corners; this control is a circle. */
+.send-button:focus-visible {
+  border-radius: 50% !important;
+}
+
+/* Blocked, but still clickable: the runtime makes the final call on live state (AssistantComposer). */
+.send-button[aria-disabled='true'],
+.send-button[aria-disabled='true']:hover {
+  background: var(--border);
+  color: var(--meta);
+  cursor: not-allowed;
+}
+
+.stop-glyph {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-xs);
+  background: currentColor;
+}
+
+/* Model and reasoning are two settings of one message: the same trigger, surface and rows.
+   Open controls gain a hairline; selection stays ink, leaving accent for keyboard focus. */
+.picker-trigger:global(.ant-btn) {
+  gap: 6px;
+  height: 28px;
+  min-width: 0;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  color: var(--fg-2);
+  font-size: var(--text-sm);
+  transition: background-color var(--motion-fast), border-color var(--motion-fast), color var(--motion-fast);
+}
+
+.picker-trigger:global(.ant-btn):not(:disabled):hover,
+.picker-trigger:global(.ant-btn)[aria-expanded='true'] {
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--fg);
+}
+
+/* An unset choice is a prompt to pick one, not a system-health state: it takes foreground
+   ink and the hairline stays with the open control, so amber keeps meaning warning. */
+.picker-trigger[data-state='unset']:global(.ant-btn) {
+  color: var(--fg);
+}
+
+.target-chip:global(.ant-btn) {
+  max-width: 240px;
+}
+
+.picker-trigger-icon,
+.picker-option-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  color: var(--muted);
+}
+
+.picker-trigger[data-state='pending']:global(.ant-btn) {
+  cursor: progress;
+}
+
+/* Holds the width of a typical model name, so the name that replaces it moves little. */
+.picker-trigger-pending {
+  width: 104px;
+  height: 8px;
+  border-radius: var(--radius-control);
+  background: var(--border);
+}
+
+/* Every chip states its value in the same ink and weight - endpoint, effort and model are three
+   settings of one message - and a chip that cannot be changed gives all of itself to the disabled
+   ink: value, mark and caret together, so a pinned setting reads as pinned whichever it is. */
+.picker-trigger-value {
+  min-width: 0;
+  max-width: 140px;
+  overflow: hidden;
+  color: var(--fg);
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.picker-trigger:global(.ant-btn):disabled {
+  color: var(--meta);
+  cursor: not-allowed;
+}
+
+.picker-trigger:global(.ant-btn):disabled .picker-trigger-value,
+.picker-trigger:global(.ant-btn):disabled .picker-trigger-icon,
+.picker-trigger:global(.ant-btn):disabled .picker-caret {
+  color: inherit;
+}
+
+/* The effort's name is a word or two; on a narrow foot it is the model's name that shortens. */
+.effort-chip:global(.ant-btn) {
+  flex-shrink: 0;
+}
+
+/* A maker's mark is a picture, so it fades where ink would grey. */
+.picker-trigger:global(.ant-btn):disabled .picker-trigger-icon {
+  opacity: .5;
+}
+
+.target-chip .picker-trigger-value {
+  max-width: none;
+}
+
+.picker-caret {
+  flex-shrink: 0;
+  color: var(--meta);
+  font-size: var(--text-2xs);
+}
+
+/* These panels use the console's surface step and hairline rather than floating-card shadows. */
+.picker-popover :global(.ant-popover-container),
+.picker-popover :global(.ant-popover-inner) {
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-surface);
+  background: var(--surface);
+  box-shadow: none;
+}
+
+/* The surface never outgrows the room on the side it opens to, which the trigger measures: its
+   head and key row keep their height and the list between them takes what is left, so a short
+   window scrolls the list instead of clipping it. */
+.picker-surface {
+  display: flex;
+  flex-direction: column;
+  width: min(304px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  color: var(--fg-2);
+  font-size: var(--text-sm);
+}
+
+.picker-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.picker-head,
+.picker-search,
+.picker-key {
+  flex-shrink: 0;
+}
+
+.picker-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.picker-head :global(.ant-btn) {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  color: var(--muted);
+}
+
+.picker-count {
+  color: var(--meta);
+  font-variant-numeric: tabular-nums;
+}
+
+.picker-refresh:global(.ant-btn) {
+  margin-left: auto;
+}
+
+.picker-search {
+  margin: 8px 8px 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--bg);
+}
+
+.picker-search:focus-within {
+  border-color: var(--accent);
+}
+
+.picker-search :global(.ant-input-affix-wrapper) {
+  padding: 6px 8px;
+  font-size: var(--text-sm);
+}
+
+.picker-list {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: 320px;
+  padding: 4px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding: 4px;
+}
+
+.picker-option {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--fg-2);
+  font: inherit;
+  font-size: var(--text-sm);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--motion-fast), color var(--motion-fast);
+}
+
+.picker-option:hover,
+.picker-option:focus-visible {
+  background: var(--hover);
+  color: var(--fg);
+}
+
+.picker-option[aria-selected='true'] {
+  background: var(--selected-inset);
+  color: var(--fg);
+}
+
+.picker-option[aria-selected='true'] .picker-option-name {
+  font-weight: 600;
+}
+
+.picker-option[data-value=''] {
+  margin-bottom: 4px;
+}
+
+.picker-option-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.picker-option-detail {
+  flex-shrink: 0;
+  max-width: 100px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--meta);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+.picker-option-check {
+  flex-shrink: 0;
+  width: 14px;
+  color: var(--fg);
+}
+
+.picker-empty {
+  padding: 20px 12px;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* The key names the list's scope; it is secondary to choosing the model itself. */
+.picker-key {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--text-sm);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--motion-fast), color var(--motion-fast);
+}
+
+.picker-key:hover {
+  background: var(--hover);
+  color: var(--fg);
+}
+
+.picker-key-copy {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.picker-key-label {
+  flex-shrink: 0;
+  font-size: var(--text-xs);
+}
+
+.picker-key-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--fg-2);
+}
+
+@media (max-width: 640px), (pointer: coarse) {
+  .picker-option {
+    min-height: 44px;
+  }
+
+  /* A `/` or `@` row is picked with a finger here, so it takes the same height. */
+  .trigger-row {
+    align-items: center;
+    min-height: 44px;
+  }
+
+}
+
+.effort-surface {
+  width: min(180px, calc(100vw - 32px));
+}
+
+.effort-surface .picker-option-detail {
+  color: var(--muted);
+}
+
+.endpoint-surface {
+  width: min(300px, calc(100vw - 32px));
+}
+
+/* The path is what tells two similarly named endpoints apart, so it is read whole. */
+.endpoint-surface .picker-option-detail {
+  max-width: none;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+/* ── side panel ────────────────────────────────────────────────────────────── */
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.panel-tabs :global(.ant-tabs-nav) {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: 0;
+  padding: 0 20px;
+  background: var(--bg);
+}
+
+.panel-tabs :global(.ant-tabs-tab) {
+  padding: 14px 0 12px;
+}
+
+.panel-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.panel-section:last-child {
+  border-bottom: 0;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 24px;
+}
+
+.section-title {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-2xs);
+  font-weight: 500;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.field-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 24px;
+  color: var(--fg-2);
+  font-size: var(--text-sm);
+}
+
+.field-hint {
+  margin: 0;
+  color: var(--meta);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+.field-error {
+  margin: 0;
+  color: var(--danger);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+.field :global(.ant-input-number),
+.field :global(.ant-select),
+.field :global(.ant-input-affix-wrapper) {
+  width: 100%;
+}
+
+.model-mark-fallback {
+  color: var(--muted);
+  font-size: var(--text-base);
+}
+
+/* A phone's composer: one line to start with send beside it (see Composer), and tighter frame and
+   note, because on a phone the keyboard already takes half the height the conversation has. */
+.is-phone.composer {
+  padding-top: 6px;
+  /* Clear of the home indicator when the browser's own bar is away. */
+  padding-bottom: max(8px, env(safe-area-inset-bottom));
+}
+
+.is-phone .composer-body {
+  align-items: flex-end;
+  padding: 6px 6px 6px 12px;
+}
+
+.is-phone .composer-input {
+  line-height: 1.5;
+}
+
+.is-phone .composer-foot {
+  min-height: 28px;
+  padding: 0 8px 4px;
+}
+
+/* On a narrow foot the model's name gives way first: it is the long one, and it is read in full
+   in its list, while the endpoint's short name is the whole of what its chip says. */
+.is-phone .target-chip:global(.ant-btn) {
+  flex-shrink: 1;
+  min-width: 72px;
+  max-width: 170px;
+}
+
+.is-phone .composer-foot-start {
+  flex: 1 0 auto;
+}
+
+
+.is-phone .composer-under {
+  margin-top: 4px;
+}
+
+.is-phone .composer-note {
+  font-size: var(--text-xs);
+  line-height: 1.4;
+}
+
+/* ── narrow & touch ────────────────────────────────────────────────────────── */
+
+@media (hover: none) {
+  .workspace {
+    --workspace-gutter: 0px;
+  }
+
+  .latest:hover {
+    color: var(--fg-2);
+    border-color: var(--border);
+  }
+}
+
+@media (max-width: 900px) {
+  .head {
+    flex-wrap: wrap;
+    gap: 10px 12px;
+    padding: 12px 16px;
+  }
+
+  .title {
+    flex: 1;
+  }
+
+  .notices,
+  .composer {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .transcript-column {
+    padding: 16px 12px 12px;
+  }
+
+  .suggestions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .head { gap: 8px 12px; min-height: 0; padding: 8px 12px; }
+
+  .empty {
+    justify-content: flex-start;
+    padding-top: 24px;
+  }
+
+  .user-bubble {
+    max-width: 88%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .latest {
+    animation: none;
+  }
+}
+
+/* ── work in flight ────────────────────────────────────────────────────────── */
+
+/* A label for work that is still running: a glint a few glyphs wide crosses the text and nothing
+   else (ADR 0080). The glyphs are painted once, by a background clipped to them: the label's own
+   ink with the glint as a second layer moved across it. Masking the element to its text instead
+   drew every glyph through its own outline, which squared the anti-aliased edge and left thin,
+   pale strokes - barely legible as dark ink on a light ground. Repainting one short line is the
+   whole cost. Where a text clip is unavailable, and under reduced motion, the label is plain text. */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .live-text {
+      --live-text-band: 3.2em;
+      --live-text-glint: var(--fg);
+      display: inline-block;
+      /* The glint is the same width whatever the label's length: sized to the label, it lit most
+         of a long one at once and read as a slow wash rather than a highlight passing through. */
+      background-image:
+        linear-gradient(100deg, transparent, var(--live-text-glint) 50%, transparent),
+        linear-gradient(currentColor, currentColor);
+      background-size: var(--live-text-band) 100%, 100% 100%;
+      background-repeat: no-repeat;
+      background-position: calc(0px - var(--live-text-band)) 0, 0 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: live-text-sweep var(--motion-live-text) linear infinite;
+    }
+  }
+}
+
+/* From clear of the leading edge to clear of the trailing one. */
+@keyframes live-text-sweep {
+  to { background-position: calc(100% + var(--live-text-band)) 0, 0 0; }
+}
+
+/* The questions a settled answer offers arrive one after another rather than as a block. */
+.follow-up {
+  animation: workspace-enter var(--motion-base) var(--ease-standard) backwards;
+  animation-delay: calc(var(--follow-up-row, 0) * var(--motion-fast));
+}
+
+@keyframes workspace-enter {
+  from { opacity: 0; transform: translateY(4px); }
+}
+
+/* ── first load of a stored conversation ───────────────────────────────────── */
+
+.thread-placeholder {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: calc(var(--workspace-column) + 48px);
+  margin: 0 auto;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.thread-placeholder-column {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.thread-placeholder-question {
+  align-self: flex-end;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-text {
+    animation: none;
+  }
+
+  .follow-up {
+    animation: none;
+  }
+}
+
+/* ── arriving text and generation ──────────────────────────────────────────── */
+
+/* The markdown renderer wraps each arriving run of text in a span that names its own fade. The
+   thread replaces that fade with its own: new words land in the accent and settle into the ink,
+   so the eye finds the end of the answer without a jump (ADR 0080). */
+@media (prefers-reduced-motion: no-preference) {
+  .markdown :global(span[style*='x-markdown-fade-in']) {
+    animation: stream-arrive var(--motion-base) var(--ease-standard) both !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .markdown :global(span[style*='x-markdown-fade-in']) {
+    animation: none !important;
+  }
+}
+
+/* Only the newest few words are ever mid-fade: the accent is where a run starts, not a colour it
+   holds, so a fast stream trails a short tail instead of a paragraph of tinted text. */
+@keyframes stream-arrive {
+  from {
+    opacity: .2;
+    color: var(--accent);
+  }
+}
+
+.stream-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 3px;
+  border-radius: 1px;
+  background: var(--accent);
+  vertical-align: -0.15em;
+  animation: stream-caret 1200ms ease-in-out infinite;
+}
+
+@keyframes stream-caret {
+  50% { opacity: .25; }
+}
+
+.generation-loader {
+  --loader-cell: 7px;
+  display: inline-grid;
+  grid-template-columns: repeat(3, var(--loader-cell));
+  gap: calc(var(--loader-cell) / 2);
+  flex-shrink: 0;
+}
+
+.generation-loader[data-size='mark'] {
+  --loader-cell: 3px;
+  gap: 2px;
+}
+
+.generation-loader-cell {
+  width: var(--loader-cell);
+  height: var(--loader-cell);
+  border-radius: 50%;
+  background: var(--fg);
+  opacity: .15;
+  /* One shared cycle, entered by each cell at its own step, so the nine cells need no timer. */
+  animation: generation-loader 2700ms linear infinite;
+  animation-delay: calc(var(--loader-phase) * -300ms);
+}
+
+@keyframes generation-loader {
+  0%, 30% { opacity: .9; }
+  38%, 94% { opacity: .15; }
+  100% { opacity: .9; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stream-caret {
+    animation: none;
+  }
+
+  .generation-loader-cell {
+    animation: none;
+    opacity: .4;
+  }
+}
+
+/* A question offered as a place to start: on the Agent's empty page, and for the one message
+   the demonstration's Playground has a recorded answer to. */
+.example {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--thread-hairline);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--fg-2);
+  font: inherit;
+  font-size: var(--text-md);
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--motion-fast), color var(--motion-fast), transform var(--motion-fast);
+}
+
+.example:active {
+  transform: scale(.98);
+}
+
+.example:focus-visible {
+  border-radius: 10px;
+}
+
+.example :global(.anticon) {
+  flex-shrink: 0;
+  color: var(--muted);
+}
+
+.example:hover {
+  background: var(--thread-field);
+  color: var(--fg);
+}

@@ -1,0 +1,775 @@
+package app
+
+import (
+	"context"
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
+	"fmt"
+	"golang.org/x/net/html"
+	"io"
+	"net/http"
+	"net/url"
+	"regexp"
+	"strings"
+	"time"
+
+	"new-api-pricemap/internal/collectors"
+	"new-api-pricemap/internal/collectors/kit"
+	_ "new-api-pricemap/internal/collectors/providers"
+)
+
+func targetPricingURLs(source Resource) []string {
+	out := []string{}
+	seen := map[string]bool{}
+	add := func(s string) {
+		s = strings.TrimSpace(s)
+		if s != "" && !seen[s] {
+			out = append(out, s)
+			seen[s] = true
+		}
+	}
+	// 1. Explicit configured pricing URLs
+	for _, x := range array(object(source.Data, "pricing"), "urls") {
+		if s, ok := x.(string); ok {
+			add(s)
+		}
+	}
+	if pURL := str(object(source.Data, "parser"), "url"); pURL != "" {
+		add(pURL)
+	}
+	// 2. Default provider URLs (fallback when source has no explicit pricing URLs)
+	if len(out) == 0 {
+		if p, ok := collectors.Get(source.ID); ok {
+			for _, u := range p.DefaultURLs() {
+				add(u)
+			}
+		}
+	}
+	// 3. Fallback to identity URLs if empty
+	if len(out) == 0 {
+		for _, x := range array(object(source.Data, "identity"), "urls") {
+			if s, ok := x.(string); ok {
+				add(s)
+			}
+		}
+	}
+	return out
+}
+
+func targetReleaseDateURLs(source Resource) []string {
+	out := []string{}
+	seen := map[string]bool{}
+	add := func(s string) {
+		s = strings.TrimSpace(s)
+		if s != "" && !seen[s] {
+			out = append(out, s)
+			seen[s] = true
+		}
+	}
+	if _, hasExplicit := source.Data["release_dates"]; hasExplicit {
+		for _, x := range array(object(source.Data, "release_dates"), "urls") {
+			if s, ok := x.(string); ok {
+				add(s)
+			}
+		}
+		return out
+	}
+	if p, ok := collectors.Get(source.ID); ok {
+		if rdp, ok2 := p.(collectors.ReleaseDateProvider); ok2 {
+			for _, u := range rdp.DefaultReleaseURLs() {
+				add(u)
+			}
+		}
+	}
+	return out
+}
+
+func sourceURLs(d Object) []string {
+	out := []string{}
+	seen := map[string]bool{}
+	for _, kind := range []string{"identity", "pricing", "release_dates"} {
+		for _, x := range array(object(d, kind), "urls") {
+			s, _ := x.(string)
+			if s != "" && !seen[s] {
+				out = append(out, s)
+				seen[s] = true
+			}
+		}
+	}
+	return out
+}
+func allowedSourceURL(d Object, raw string) bool {
+	u, e := url.Parse(raw)
+	if e != nil || u.User != nil || (u.Scheme != "https" && u.Scheme != "http") {
+		return false
+	}
+	for _, p := range collectors.All() {
+		for _, host := range p.AllowedHosts() {
+			if strings.EqualFold(host, u.Host) {
+				return true
+			}
+		}
+	}
+	for _, v := range sourceURLs(d) {
+		base, _ := url.Parse(v)
+		if base != nil && strings.EqualFold(base.Host, u.Host) {
+			return true
+		}
+	}
+	return false
+}
+func (a *App) fetchEvidence(ctx context.Context, source Resource, raw string) (Object, error) {
+	if !allowedSourceURL(source.Data, raw) {
+		return nil, bad("目标 URL 域名不属于该价格源配置的官方安全域名")
+	}
+	req, e := http.NewRequestWithContext(ctx, "GET", raw, nil)
+	if e != nil {
+		return nil, e
+	}
+	req.Header.Set("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36")
+	if (str(object(source.Data, "parser"), "type") == "kimi_static_tables" || strings.Contains(raw, "platform.kimi.")) && strings.HasSuffix(raw, "/pricing/chat") {
+		req.Header.Set("Accept", "text/html")
+	}
+	client := *a.client
+	client.CheckRedirect = func(req *http.Request, via []*http.Request) error {
+		if len(via) > 5 || !allowedSourceURL(source.Data, req.URL.String()) {
+			return bad("网页重定向跳出了该价格源允许的官方域名范围")
+		}
+		return nil
+	}
+	resp, e := client.Do(req)
+	if e != nil {
+		return nil, e
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != 200 {
+		return nil, fmt.Errorf("价格源请求返回 HTTP %d：%s", resp.StatusCode, raw)
+	}
+	maxBytes := integer(source.Data, "max_bytes")
+	if maxBytes <= 0 {
+		maxBytes = 8 << 20
+	}
+	if maxBytes > 128<<20 {
+		maxBytes = 128 << 20
+	}
+	body, e := io.ReadAll(io.LimitReader(resp.Body, maxBytes+1))
+	if e != nil {
+		return nil, e
+	}
+	if len(body) == 0 || int64(len(body)) > maxBytes {
+		return nil, bad("价格源响应内容为空或超出单页大小上限")
+	}
+	ct := resp.Header.Get("Content-Type")
+	if strings.Contains(ct, "image/") || strings.Contains(ct, "application/pdf") {
+		return nil, bad("暂不支持直接解析图片或 PDF 二进制文件，请使用结构化网页或文本接口")
+	}
+	sha := sha256.Sum256(body)
+	shaString := hex.EncodeToString(sha[:])
+	id := hash(Object{"url": resp.Request.URL.String(), "sha256": shaString})
+	at := now()
+	_, e = a.store.db.Exec("INSERT INTO evidence(id,url,sha256,checked_at,content_type,body) VALUES(?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET checked_at=excluded.checked_at", id, resp.Request.URL.String(), shaString, at, ct, body)
+	if e != nil {
+		return nil, e
+	}
+	return Object{"id": id, "url": raw, "sha256": shaString, "checked_at": at, "content_type": ct, "bytes": len(body), "body": string(body), "source_id": source.ID}, nil
+}
+func lookup(v any, path string) any {
+	for _, k := range strings.Split(path, ".") {
+		if k == "" {
+			continue
+		}
+		m, ok := v.(map[string]any)
+		if !ok {
+			return nil
+		}
+		v = m[k]
+	}
+	return v
+}
+func (a *App) refreshSource(ctx context.Context, job, id string) (any, error) {
+	source, e := a.store.Get("sources", id)
+	if e != nil {
+		return nil, e
+	}
+	if !boolean(source.Data, "enabled") {
+		return nil, bad("该价格源当前已停用")
+	}
+	previous, e := a.store.List("prices")
+	if e != nil {
+		return nil, e
+	}
+	for _, old := range previous {
+		if str(old.Data, "source_id") == id && str(old.Data, "origin") == "collector" && !boolean(old.Data, "locked") {
+			old.Data["stale"] = true
+			old.Data["stale_reason"] = "尚未在最近一次价格源抓取中确认"
+			if _, e = a.store.Put(old.Kind, old.ID, old.Data, old.Version); e != nil {
+				return nil, e
+			}
+		}
+	}
+	urls := targetPricingURLs(source)
+	releaseURLs := targetReleaseDateURLs(source)
+	if len(urls) == 0 && len(releaseURLs) == 0 {
+		return nil, bad("该价格源未配置可抓取的定价地址或发布日期地址")
+	}
+	evidence := []Object{}
+	errors := []string{}
+	normalized := 0
+	visited := map[string]bool{}
+	seenDocModels := map[string]bool{}
+	fetchedBodies := map[string]string{}
+	fetchedEvByURL := map[string]Object{}
+	for index := 0; index < len(urls); index++ {
+		raw := urls[index]
+		if visited[raw] {
+			continue
+		}
+		visited[raw] = true
+		if len(visited) > 500 {
+			errors = append(errors, "source pagination exceeds 500 pages")
+			break
+		}
+		if ctx.Err() != nil {
+			return nil, ctx.Err()
+		}
+		ev, fe := a.fetchEvidence(ctx, source, raw)
+		if fe != nil {
+			errors = append(errors, fe.Error())
+			_, _ = a.store.Event(job, "source.fetch.failed", Object{"url": raw, "role": "pricing", "error": fe.Error()})
+			continue
+		}
+		body := str(ev, "body")
+		delete(ev, "body")
+		ev["role"] = "pricing"
+		fetchedBodies[raw] = body
+		fetchedEvByURL[raw] = ev
+		evidence = append(evidence, ev)
+		_, _ = a.store.Event(job, "source.fetched", ev)
+
+		// 1. Registered dedicated provider collector
+		if _, isRegistered := collectors.Get(source.ID); isRegistered {
+			n, pe := a.parseDocumentPrices(source, ev, body, seenDocModels)
+			normalized += n
+			if pe != nil {
+				errors = append(errors, pe.Error())
+			}
+			continue
+		}
+
+		// 2. Generic json_models recipe
+		parser := object(source.Data, "parser")
+		parserType := str(parser, "type")
+		matchesPage := str(parser, "url") == "" || str(parser, "url") == raw
+		if !matchesPage && str(parser, "next_path") != "" {
+			base, _ := url.Parse(str(parser, "url"))
+			current, _ := url.Parse(raw)
+			matchesPage = base != nil && current != nil && base.Host == current.Host && base.Path == current.Path
+		}
+		if parserType == "json_models" && matchesPage {
+			n, pe := a.parseJSONModels(source, ev, body, parser)
+			if pe != nil {
+				errors = append(errors, pe.Error())
+			} else {
+				normalized += n
+			}
+			if nextPath := str(parser, "next_path"); nextPath != "" {
+				var root any
+				_ = json.Unmarshal([]byte(body), &root)
+				if next, ok := lookup(root, nextPath).(string); ok && next != "" {
+					base, _ := url.Parse(raw)
+					rel, pe := url.Parse(next)
+					if pe != nil {
+						errors = append(errors, "invalid next page URL")
+					} else {
+						nextURL := base.ResolveReference(rel).String()
+						if !allowedSourceURL(source.Data, nextURL) || visited[nextURL] {
+							errors = append(errors, "invalid or repeated next page URL")
+						} else {
+							urls = append(urls, nextURL)
+						}
+					}
+				}
+			}
+		} else if parserType == "kimi_static_tables" {
+			n, pe := a.parseKimi(ctx, source, ev, body)
+			if pe != nil {
+				errors = append(errors, pe.Error())
+			} else {
+				normalized += n
+			}
+		}
+	}
+
+	releaseDates := map[string]string{}
+	releaseEvIDs := []string{}
+	if len(releaseURLs) > 0 {
+		knownIDs := a.knownModelIDsForSource(id)
+		relVisited := map[string]bool{}
+		for _, rawRel := range releaseURLs {
+			rawRel = strings.TrimSpace(rawRel)
+			if rawRel == "" || relVisited[rawRel] {
+				continue
+			}
+			relVisited[rawRel] = true
+			if ctx.Err() != nil {
+				return nil, ctx.Err()
+			}
+			var relBody string
+			var relEvID string
+			if cachedBody, ok := fetchedBodies[rawRel]; ok {
+				relBody = cachedBody
+				if cachedEv, ok2 := fetchedEvByURL[rawRel]; ok2 {
+					relEvID = str(cachedEv, "id")
+				}
+			} else {
+				ev, fe := a.fetchEvidence(ctx, source, rawRel)
+				if fe != nil {
+					errors = append(errors, fe.Error())
+					_, _ = a.store.Event(job, "source.fetch.failed", Object{"url": rawRel, "role": "release_dates", "error": fe.Error()})
+					continue
+				}
+				relBody = str(ev, "body")
+				delete(ev, "body")
+				ev["role"] = "release_dates"
+				relEvID = str(ev, "id")
+				evidence = append(evidence, ev)
+				_, _ = a.store.Event(job, "source.fetched", ev)
+			}
+			if relEvID != "" {
+				releaseEvIDs = append(releaseEvIDs, relEvID)
+			}
+			var parsed map[string]string
+			var rErr error
+			if prov, ok := collectors.Get(source.ID); ok {
+				if rdp, ok2 := prov.(collectors.ReleaseDateProvider); ok2 {
+					parsed, rErr = rdp.ParseReleaseDates(relBody, rawRel)
+				}
+			}
+			if parsed == nil && rErr == nil {
+				parsed = kit.ParseChangelogForModelIDs(relBody, knownIDs)
+			}
+			if rErr != nil {
+				errors = append(errors, rErr.Error())
+			}
+			for midKey, dt := range parsed {
+				norm := kit.NormalizeReleaseDate(dt)
+				if norm == "" {
+					continue
+				}
+				lowerKey := strings.ToLower(strings.TrimSpace(midKey))
+				releaseDates[midKey] = kit.MergeReleaseDate(releaseDates[midKey], norm)
+				if lowerKey != midKey {
+					releaseDates[lowerKey] = kit.MergeReleaseDate(releaseDates[lowerKey], norm)
+				}
+			}
+		}
+	}
+	updatedDates, dateErr := a.applyCollectedReleaseDates(id, releaseDates, releaseEvIDs)
+	if dateErr != nil {
+		errors = append(errors, dateErr.Error())
+	}
+	// Missing entries stay stale; a partial scrape must not delete referenced identities.
+	current, e := a.store.Get("sources", id)
+	if e != nil {
+		return nil, e
+	}
+	checkedAt := now()
+	current.Data["last_checked_at"] = checkedAt
+	current.Data["last_errors"] = errors
+	current.Data["latest_evidence"] = evidence
+	current.Data["status"] = "fetched_requires_extraction"
+	if normalized > 0 || updatedDates > 0 {
+		current.Data["status"] = "normalized"
+	}
+	if len(errors) > 0 {
+		current.Data["status"] = "partial_failure"
+	}
+	if len(evidence) == 0 {
+		current.Data["status"] = "failed"
+	} else {
+		current.Data["last_success_at"] = checkedAt
+	}
+	current.Data["normalized_models"] = normalized
+	_, e = a.store.Put(current.Kind, current.ID, current.Data, current.Version)
+	if e != nil {
+		return nil, e
+	}
+	primaryURL := ""
+	if len(urls) > 0 {
+		primaryURL = urls[0]
+	} else if len(releaseURLs) > 0 {
+		primaryURL = releaseURLs[0]
+	}
+	if _, he := a.store.AppendSourceFetchHistory(id, checkedAt, "live_fetch", str(current.Data, "status"), primaryURL, normalized, evidence, errors); he != nil {
+		return nil, he
+	}
+	if len(evidence) == 0 {
+		return nil, fmt.Errorf("所有价格源页面抓取均失败：%s", strings.Join(errors, "；"))
+	}
+	return Object{"source_id": id, "evidence": evidence, "normalized_models": normalized, "release_dates_updated": updatedDates, "errors": errors, "status": current.Data["status"], "retained_previous_data": true}, nil
+}
+
+func (a *App) getSourceFetchHistory(id string) (any, error) {
+	if _, err := a.store.Get("sources", id); err != nil {
+		return nil, err
+	}
+	items, err := a.store.ListSourceFetchHistory(id, 50)
+	if err != nil {
+		return nil, err
+	}
+	return Object{
+		"source_id": id,
+		"items":     items,
+		"total":     len(items),
+	}, nil
+}
+func (a *App) parseJSONModels(source Resource, ev Object, body string, parser Object) (int, error) {
+	var root any
+	d := json.NewDecoder(strings.NewReader(body))
+	d.UseNumber()
+	if e := d.Decode(&root); e != nil {
+		return 0, e
+	}
+	items, ok := lookup(root, str(parser, "items_path")).([]any)
+	if !ok {
+		return 0, bad("价格源解析路径 items_path 返回的不是数组")
+	}
+	if len(items) == 0 {
+		return 0, bad("价格源返回的模型列表为空，已保留原有数据")
+	}
+	if len(items) > 20000 {
+		return 0, bad("价格源返回的记录条数超出上限")
+	}
+	count := 0
+	seen := map[string]bool{}
+	for _, item := range items {
+		id := fmt.Sprint(lookup(item, str(parser, "id_field")))
+		if id == "" || id == "<nil>" || seen[id] {
+			continue
+		}
+		seen[id] = true
+		publisher := str(source.Data, "publisher_id")
+		if field := str(parser, "publisher_field"); field != "" {
+			if x, ok := lookup(item, field).(string); ok && x != "" {
+				publisher = x
+			}
+		}
+		if publisher == "" {
+			publisher = source.ID
+		}
+		if str(parser, "identity_basis") == "provider_id_only" {
+			publisher = "unresolved:" + source.ID
+		}
+		basis := str(parser, "basis")
+		if basis == "" {
+			basis = inferPriceBasis(source.ID, str(source.Data, "publisher_id"), publisher)
+		}
+		mid := hash(Object{"publisher": publisher, "official_id": id})
+		m := Object{"official_id": id, "publisher_id": publisher, "source_id": source.ID, "basis": basis, "evidence_ids": []string{str(ev, "id")}, "origin": "collector", "status": "active", "last_seen_at": now()}
+		m["identity_status"] = str(parser, "identity_basis")
+		if str(parser, "identity_basis") == "provider_id_only" {
+			m["provider_model_id"] = id
+		}
+		releasedAt := kit.ExtractDateFromModelID(id)
+		if releasedAt == "" {
+			if rawRel := str(Object(map[string]any{"v": lookup(item, "released_at")}), "v"); rawRel != "" {
+				releasedAt = kit.NormalizeReleaseDate(rawRel)
+			}
+		}
+		if releasedAt == "" {
+			if rawCreated := lookup(item, "created"); rawCreated != nil {
+				if jn, ok := rawCreated.(json.Number); ok {
+					if ts, err := jn.Int64(); err == nil && ts > 1577836800 && ts < 2524608000 {
+						releasedAt = time.Unix(ts, 0).UTC().Format("2006-01-02")
+					}
+				}
+			}
+		}
+		if releasedAt == "" {
+			releasedAt = kit.LookupKnownReleaseDate(source.ID, id)
+		}
+		if releasedAt != "" {
+			m["released_at"] = releasedAt
+		}
+		if e := a.upsertCollected("models", mid, m); e != nil {
+			return count, e
+		}
+		components := []Object{}
+		currency := str(parser, "currency")
+		if currency == "" {
+			currency = "USD"
+		}
+		for dim, raw := range object(parser, "prices") {
+			ruleMap, ok := raw.(map[string]any)
+			if !ok {
+				return count, bad("价格提取规则必须为对象")
+			}
+			rule := Object(ruleMap)
+			v := lookup(item, str(rule, "path"))
+			n, e := decimal(v)
+			if e != nil || n.Sign() < 0 {
+				continue
+			}
+			unit := str(rule, "unit")
+			if unit == "" {
+				unit = "token"
+			}
+			size := str(rule, "unit_size")
+			if size == "" {
+				size = "1"
+			}
+			components = append(components, Object{"dimension": dim, "amount": amount(n), "unit_size": size, "unit": unit})
+		}
+		tiered, _ := lookup(item, "is_tiered_billing").(bool)
+		if len(components) > 0 && !tiered {
+			basis := str(parser, "basis")
+			if basis == "" {
+				basis = "official"
+			}
+			price := Object{"model_id": mid, "provider_id": source.ID, "source_id": source.ID, "currency": currency, "basis": basis, "components": components, "evidence_ids": []string{str(ev, "id")}, "status": "verified_structured", "origin": "collector", "observed_at": now()}
+			pid := hash(Object{"source": source.ID, "model": mid, "basis": basis, "currency": currency})
+			if e := a.upsertCollected("prices", pid, price); e != nil {
+				return count, e
+			}
+		}
+		count++
+	}
+	return count, nil
+}
+func (a *App) knownModelIDsForSource(sourceID string) []string {
+	models, err := a.store.List("models")
+	if err != nil {
+		return nil
+	}
+	seen := map[string]bool{}
+	var out []string
+	for _, m := range models {
+		if str(m.Data, "source_id") != sourceID {
+			continue
+		}
+		oid := strings.TrimSpace(str(m.Data, "official_id"))
+		if oid != "" && !seen[oid] {
+			seen[oid] = true
+			out = append(out, oid)
+		}
+	}
+	return out
+}
+
+func (a *App) applyCollectedReleaseDates(sourceID string, releaseDates map[string]string, releaseEvIDs []string) (int, error) {
+	models, err := a.store.List("models")
+	if err != nil {
+		return 0, err
+	}
+	updated := 0
+	for _, m := range models {
+		if str(m.Data, "source_id") != sourceID {
+			continue
+		}
+		if boolean(m.Data, "locked") || str(m.Data, "origin") == "local" {
+			continue
+		}
+		oid := strings.TrimSpace(str(m.Data, "official_id"))
+		if oid == "" {
+			continue
+		}
+		cand := releaseDates[oid]
+		if cand == "" {
+			cand = releaseDates[strings.ToLower(oid)]
+		}
+		if cand == "" {
+			cand = kit.ExtractDateFromModelID(oid)
+		}
+		if cand == "" {
+			cand = kit.LookupKnownReleaseDate(sourceID, oid)
+		}
+		cand = kit.NormalizeReleaseDate(cand)
+		if cand == "" {
+			continue
+		}
+		existing := kit.NormalizeReleaseDate(str(m.Data, "released_at"))
+		merged := kit.MergeReleaseDate(existing, cand)
+		if merged == "" || merged == existing {
+			continue
+		}
+		next := clone(m.Data)
+		next["released_at"] = merged
+		if len(releaseEvIDs) > 0 {
+			evSet := map[string]bool{}
+			var evMerged []string
+			for _, raw := range array(next, "evidence_ids") {
+				if es, ok := raw.(string); ok && es != "" && !evSet[es] {
+					evSet[es] = true
+					evMerged = append(evMerged, es)
+				}
+			}
+			for _, es := range releaseEvIDs {
+				if es != "" && !evSet[es] {
+					evSet[es] = true
+					evMerged = append(evMerged, es)
+				}
+			}
+			if len(evMerged) > 0 {
+				next["evidence_ids"] = evMerged
+			}
+		}
+		if _, putErr := a.store.Put("models", m.ID, next, m.Version); putErr != nil && putErr != ErrConflict {
+			return updated, putErr
+		}
+		updated++
+	}
+	return updated, nil
+}
+
+func (a *App) upsertCollected(kind, id string, d Object) error {
+	for attempt := 0; attempt < 4; attempt++ {
+		next := clone(d)
+		old, e := a.store.Get(kind, id)
+		version := int64(0)
+		if e == nil {
+			version = old.Version
+			if boolean(old.Data, "locked") || str(old.Data, "origin") == "local" {
+				return nil
+			}
+			for _, k := range []string{"display_name", "notes"} {
+				if v, ok := old.Data[k]; ok {
+					next[k] = v
+				}
+			}
+			if kind == "models" {
+				if merged := kit.MergeReleaseDate(str(old.Data, "released_at"), str(next, "released_at")); merged != "" {
+					next["released_at"] = merged
+				}
+			}
+		} else if e != ErrNotFound {
+			return e
+		}
+		if _, e = a.store.Put(kind, id, next, version); e == ErrConflict {
+			continue
+		} else {
+			return e
+		}
+	}
+	return ErrConflict
+}
+func readable(raw string) string {
+	doc, e := html.Parse(strings.NewReader(raw))
+	if e != nil {
+		return raw
+	}
+	var b strings.Builder
+	var walk func(*html.Node)
+	walk = func(n *html.Node) {
+		if n.Type == html.ElementNode && (n.Data == "script" || n.Data == "style") {
+			return
+		}
+		if n.Type == html.TextNode {
+			b.WriteString(n.Data)
+			b.WriteByte(' ')
+		}
+		for c := n.FirstChild; c != nil; c = c.NextSibling {
+			walk(c)
+		}
+	}
+	walk(doc)
+	return strings.Join(strings.Fields(b.String()), " ")
+}
+
+var markdownLinks = regexp.MustCompile(`\[[^\]]*\]\(([^\s)]+)\)`)
+
+func discoverLinks(body, base string) []string {
+	out := []string{}
+	seen := map[string]bool{}
+	b, _ := url.Parse(base)
+	add := func(raw string) {
+		u, e := url.Parse(raw)
+		if e != nil {
+			return
+		}
+		u = b.ResolveReference(u)
+		u.Fragment = ""
+		s := u.String()
+		if u.Host == b.Host && !seen[s] {
+			seen[s] = true
+			out = append(out, s)
+		}
+	}
+	for _, m := range markdownLinks.FindAllStringSubmatch(body, -1) {
+		add(m[1])
+	}
+	doc, e := html.Parse(strings.NewReader(body))
+	if e == nil {
+		var walk func(*html.Node)
+		walk = func(n *html.Node) {
+			if n.Type == html.ElementNode && n.Data == "a" {
+				for _, x := range n.Attr {
+					if x.Key == "href" {
+						add(x.Val)
+					}
+				}
+			}
+			for c := n.FirstChild; c != nil; c = c.NextSibling {
+				walk(c)
+			}
+		}
+		walk(doc)
+	}
+	return out
+}
+func (a *App) discover(ctx context.Context, id string) (any, error) {
+	s, e := a.store.Get("sources", id)
+	if e != nil {
+		return nil, e
+	}
+	urls := []string{}
+	for _, raw := range sourceURLs(s.Data) {
+		ev, e := a.fetchEvidence(ctx, s, raw)
+		if e != nil {
+			continue
+		}
+		for _, link := range discoverLinks(str(ev, "body"), raw) {
+			lower := strings.ToLower(link)
+			if strings.Contains(lower, "model") || strings.Contains(lower, "pric") || strings.Contains(lower, "llms") {
+				urls = append(urls, link)
+			}
+		}
+	}
+	return Object{"source_id": id, "candidate_urls": urls, "persisted": false}, nil
+}
+func (a *App) search(ctx context.Context, query string) (any, error) {
+	cfg, e := a.store.Get("settings", "search")
+	if e != nil || str(cfg.Data, "url_template") == "" {
+		return nil, &APIError{503, "search_not_configured", "尚未配置外部网页搜索接口（settings/search），请直接使用 source.refresh 或 source.discover", nil}
+	}
+	raw := strings.ReplaceAll(str(cfg.Data, "url_template"), "{query}", url.QueryEscape(query))
+	if e = validURL(raw); e != nil {
+		return nil, e
+	}
+	req, e := http.NewRequestWithContext(ctx, "GET", raw, nil)
+	if e != nil {
+		return nil, e
+	}
+	if ref := str(cfg.Data, "api_key_ref"); ref != "" {
+		key, e := a.store.Secret(ref)
+		if e != nil {
+			return nil, e
+		}
+		req.Header.Set("Authorization", "Bearer "+key)
+	}
+	client := *a.client
+	client.Timeout = 30 * time.Second
+	resp, e := client.Do(req)
+	if e != nil {
+		return nil, e
+	}
+	defer resp.Body.Close()
+	b, e := io.ReadAll(io.LimitReader(resp.Body, 2<<20))
+	if e != nil {
+		return nil, e
+	}
+	if resp.StatusCode != 200 {
+		return nil, fmt.Errorf("搜索接口返回 HTTP %d", resp.StatusCode)
+	}
+	return Object{"query": query, "result": string(b), "evidence": false, "next_step": "请使用 source.fetch 抓取官方原始页面；搜索摘要不可直接作为价格依据"}, nil
+}

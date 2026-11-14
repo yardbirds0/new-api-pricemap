@@ -1,0 +1,35 @@
+# Runtime data, build outputs, and caches
+/var/
+/bin/
+/dist/
+/gh-pages-dist/
+/agent/node_modules/
+/web/node_modules/
+/web/dist/
+*.tsbuildinfo
+
+# Local environment and sensitive files
+.env
+.env.*
+!.env.example
+*.db*
+*.key
+*.exe
+*.log
+*.test
+.DS_Store
+Thumbs.db
+
+# Internal collaboration notes, handoff/spec docs, review logs, and dev scratch scripts
+/AGENTS.md
+/CLAUDE.md
+/GEMINI.md
+/.taste-skill/
+/.claude/
+/.cursor*
+/.gemini/
+/scripts/
+/docs/*
+!/docs/images/
+/docs/images/*
+!/docs/images/readme/

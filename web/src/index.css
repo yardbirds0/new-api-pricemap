@@ -1,0 +1,2363 @@
+/* ── Sarasa Mono SC: the core shard of each weight ──────────────── */
+/* The rest of the font is registered asynchronously by `web/src/theme/sarasaFont.ts`. */
+@import "./assets/fonts/sarasa/core.css";
+
+:root {
+  /* The two typographic roles. Both default to the bundled typeface; an operator's choice
+     (OMC Settings → Appearance) is written over them on the root element by `theme/fontLibrary.ts`. */
+  --font-ui: "Sarasa Mono SC", "Sarasa UI SC", "Sarasa Term SC", "更纱黑体 SC", "Berkeley Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", sans-serif, monospace;
+  font-family: var(--font-ui);
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: dark;
+  background: var(--bg);
+  color: var(--fg);
+  --bg: #121214;
+  --surface: #1c1c1f;
+  --bg-surface: var(--surface);
+  /* The floating-layer fill and the selected-row fill are set at runtime from the resolved palette;
+     they are mirrored here so the first frame and the sign-in screen paint the same console the
+     palette resolves to. `scripts/test-theme-presets.ts` asserts this block equals the derived OMC
+     Dark palette token for token, which is what stops the two from drifting apart. */
+  --elevated: #222226;
+  --selected-inset: #2e2e37;
+  --font-mono: "Sarasa Mono SC", "Sarasa UI SC", "Sarasa Term SC", "更纱黑体 SC", "Berkeley Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", monospace;
+  --fg: #f4f4f6;
+  --fg-2: #a1a1aa;
+  --muted: #71717a;
+  --meta: #52525b;
+  --border: #2c2c30;
+  --border-soft: #212124;
+  /* Accent ladder, hue 201. The link step is the bright one because it sits on the dark
+     background (6.74:1); the two deeper steps are what white label text can sit on (4.69:1 resting,
+     6.93:1 pressed). Both are measured against the *same* label, which is why the ladder solves them
+     together rather than one at a time. Ratios are in docs/design.md §2. */
+  --accent: #00a2fb;
+  --accent-hover: #0579bd;
+  --accent-active: #025e94;
+  /* The label colour for a filled accent control, matching the presets' own `accentOn` token.
+     White in both fallback palettes; a preset whose accent fill is light carries a dark step. */
+  --accent-on: #ffffff;
+  --success: #10b981;
+  --warn: #f59e0b;
+  --danger: #ef4444;
+  /* Cache-rate sequential scale (design.md §2): 0% yellow → 100% green,
+     interpolated in OKLCH so the hue sweep stays perceptually even. Red is
+     deliberately absent — a low hit rate is not a failure, and the danger hue
+     belongs to failed requests. These are steps of the semantic hues lightened
+     until 11px badge text clears 4.5:1 against the badge's own tint over --bg;
+     the tint/edge alphas belong to the badge, not to the hue. */
+  --cache-rate-yellow: #f59e0b;
+  --cache-rate-green: #10b981;
+  --cache-rate-tint: 14%;
+  --cache-rate-edge: 32%;
+  /* The heatmap's continuous ramp: the quiet stop is the cell's own empty fill, so a day with no
+     traffic and the lightest measured shade cannot be confused, and the busy stop is the theme
+     accent. Everything between them is mixed in OKLCH by the browser, from a square root of the
+     day's volume - see web/src/theme/heatmapRamp.ts for why that curve and not a linear one. */
+  --heatmap-quiet: #212124;
+  --heatmap-busy: #00a2fb;
+  /* The comfortable cell, the space between cells, and the weekday gutter. The painted cell is
+     not a token: the panel shows as many weeks as fit at the target and stretches them to its
+     edge, so the size lands at or just above it. The floor only bounds the tracks before the
+     panel has been measured. */
+  --heatmap-cell-target: 18px;
+  --heatmap-min-cell: 7px;
+  --heatmap-gap: 4px;
+  --heatmap-label: 20px;
+  --heatmap-label-gap: 8px;
+  /* The two zero states, as one ordered scale measured against the card rather than against the
+     page. The panel sits at `--surface` (#1c1c1f), and both steps are a shade *lighter* than it,
+     which is the direction GitHub's own graph uses on dark: the gaps then read as the darker
+     card showing through instead of as a bright mesh drawn around every cell.
+     The order is the meaning. An unrecorded day carries no information, so it is the closest to the
+     card; a recorded-but-empty day is a measurement of zero, so it takes a step further; a measured
+     day is the only thing clearly louder than the card. Contrast against the card is 1.06, 1.22 and
+     6.12 respectively, so the two zero states stay quiet and never compete with the ramp. */
+  --heatmap-zero-unrecorded: #212124;
+  --heatmap-zero-recorded: #2c2c30;
+  /* The link step of the accent ladder. The tooltip sits on the card's surface rather than the page,
+     where the bright accent reads 6.12:1 - clear of AA, so the ladder's own link step is used. */
+  --heatmap-tip-link: #00a2fb;
+  /* Categorical series palette (design.md §2, ADR 0006): ZCode & Codex inspired developer console
+     palette matching AntV and Tremor. Alternates vibrant primary hues (Blue -> Emerald -> Purple ->
+     Coral -> Amber -> Cyan) ensuring immediate visual hierarchy, warm-cool harmony, and rich telemetry. */
+  --series-1: #3b82f6;
+  --series-2: #10b981;
+  --series-3: #8b5cf6;
+  --series-4: #f43f5e;
+  --series-5: #f59e0b;
+  --series-6: #06b6d4;
+  /* The live routing map's lane identities (design.md §2, §7 rule 9). A lane is a connection, and a
+     connection drawn in green, amber or red reads as a verdict on it. Every slot therefore stays on
+     the cool side of the wheel, away from the status hues the rest of the map still uses on node
+     surfaces. */
+  --route-1: #3b82f6;
+  --route-2: #8b5cf6;
+  --route-3: #06b6d4;
+  --route-4: #ec4899;
+  --route-5: #d946ef;
+  --route-6: #94a3b8;
+  /* The trend's plot floor and the ring's unfilled track: a quiet step against the card, so an empty
+     stretch reads as the axis rather than as a gap in the data. */
+  --series-track: #2c2c30;
+  /* Reasoning-effort scale (design.md §2): one cool sweep from a quiet teal to a saturated pink,
+     lowest reasoning step first. It never enters green, amber or red, which are verdicts here;
+     each step is lightened until 10px badge text clears 4.5:1 on the badge's own tint. */
+  --effort-1: #94bfce;
+  --effort-2: #4eccd3;
+  --effort-3: #91b7fe;
+  --effort-4: #bda7fe;
+  --effort-5: #f08dee;
+  --effort-6: #ff8cc1;
+  --effort-tint: 14%;
+  --effort-edge: 32%;
+  /* The type scale (design.md §3). Sizes below the page title are these seven steps; a
+     literal size is a display numeral or an icon, which belong to one surface each. */
+  --text-2xs: 10px;
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-md: 13px;
+  --text-base: 14px;
+  --text-lg: 16px;
+  --text-xl: 22px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  /* Conversation shape stays close to the console's 4px geometry: document frames and
+     controls share it, floating surfaces use 6px, and the composer and bubbles use 8px.
+     Foreground fills group content without adding a border; theme hydration projects
+     the same values from THREAD_RADII and THREAD_FILL_SHARES. */
+  --radius-document: 4px;
+  --radius-control: 4px;
+  --radius-surface: 6px;
+  --radius-thread: 8px;
+  --thread-field: color-mix(in srgb, var(--fg) 5%, transparent);
+  --thread-field-hover: color-mix(in srgb, var(--fg) 8%, transparent);
+  --thread-hairline: color-mix(in srgb, var(--fg) 12%, transparent);
+  /* The inset step for a control that sits on an elevated panel. "One step
+     down from the popover" is --bg in dark and --surface in light, so the two
+     modes disagree and the components should not have to know. */
+  --hover-inset: var(--bg);
+  /* The hover fill for a row or a quiet control that sits on the page or a card. */
+  --hover: #272729;
+  /* Motion budget from docs/design.md §7: chrome only, no entrance choreography. These are the
+     same two numbers Ant Design's own motion tokens carry in `themeConfig.ts`
+     (`motionDurationFast`, and `motionDurationMid`/`Slow`), and `test-theme-presets` pins the pair -
+     the stylesheet used to carry 100ms/150ms against the table's 50ms/100ms, so call sites written
+     as `var(--motion-fast, 50ms)` were quietly paying double the budget they named. */
+  /* The top bar's height. A page that fills the content pane (the request list) subtracts it,
+     so the two cannot disagree when a phone takes the shorter bar. */
+  --app-header-height: 56px;
+  --motion-fast: 50ms;
+  --motion-base: 100ms;
+  /* §7's `float`: a click already said "open", so a floating panel only fades. antd has no token for
+     it, which is why this one is the console's own. */
+  --motion-float: 60ms;
+  /* The glyph-only work-in-flight loop uses the same period in every palette. */
+  --motion-live-text: 900ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+:root[data-theme-mode='light'] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #f6f6f8;
+  --elevated: #ffffff;
+  --selected-inset: #eaedef;
+  --fg: #1c1c1e;
+  --fg-2: #505055;
+  --muted: #787880;
+  --meta: #98989f;
+  /* The same hue a step darker, because the bright accent cannot be legible on a light page: it
+     reads 2.71:1 there, while this reads 6.57:1 as a link and 7.09:1 under white text. The dark
+     theme's link step is therefore this theme's filled-control step. */
+  --accent: #005d8f;
+  --accent-hover: #004a73;
+  --accent-active: #023b5d;
+  --accent-on: #ffffff;
+  --border: #e5e5ea;
+  --border-soft: #f1f1f4;
+  --hover-inset: #f2f2f2;
+  --hover: #f3f3f3;
+  --success: #059669;
+  --warn: #b45309;
+  --danger: #dc2626;
+  /* The same two hues read as their darker steps on a light page; a saturated
+     yellow cannot also be legible there, so the low end is ochre. */
+  --cache-rate-yellow: #b45309;
+  --cache-rate-green: #059669;
+  --cache-rate-tint: 20%;
+  --cache-rate-edge: 34%;
+  /* The same ramp read on a light page: the quiet stop is this theme's empty fill and the busy stop
+     is the accent step that stays legible on it. */
+  --heatmap-quiet: #f1f1f4;
+  --heatmap-busy: #005d8f;
+  /* On a light page the card sits at #f6f6f8 and the ramp runs the other way: both zero steps are a
+     shade *darker* than it, which is GitHub's light-theme direction. Same order, same meaning -
+     unrecorded 1.04, empty 1.16, measured 6.57 against the card. */
+  --heatmap-zero-unrecorded: #f1f1f4;
+  --heatmap-zero-recorded: #e5e5ea;
+  /* The link step of the accent ladder for this theme; the tooltip is on the card's surface rather
+     than the page, and this is the step that clears 4.5:1 there. */
+  --heatmap-tip-link: #005d8f;
+  /* Categorical series palette (light mode): Deep, rich, warm-neutral data visualization counterparts
+     for light card surfaces. Each slot maintains visual correspondence with its dark mode family while
+     clearing >= 3.0 graphical contrast. */
+  --series-1: #2563eb;
+  --series-2: #059669;
+  --series-3: #7c3aed;
+  --series-4: #e11d48;
+  --series-5: #b45309;
+  --series-6: #0891b2;
+  --route-1: #2563eb;
+  --route-2: #7c3aed;
+  --route-3: #0891b2;
+  --route-4: #db2777;
+  --route-5: #c026d3;
+  --route-6: #475569;
+  --series-track: #e5e5ea;
+  /* The same sweep as its darker steps, which is what stays legible on a light page. */
+  --effort-1: #39626e;
+  --effort-2: #00686c;
+  --effort-3: #3057a3;
+  --effort-4: #6343a4;
+  --effort-5: #8a2b8a;
+  --effort-6: #9b2065;
+  --effort-tint: 12%;
+  --effort-edge: 30%;
+}
+
+* { box-sizing: border-box; }
+/* Fixed-viewport shell: body itself never scrolls; the sidebar and the main
+   content column scroll independently (wheel applies to the hovered region). */
+html, body, #root { height: 100%; }
+body { overflow: hidden; }
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+::selection { background: var(--accent); color: var(--accent-on); }
+button, input, textarea, select { font: inherit; }
+a { color: inherit; }
+
+.ant-layout, .ant-card, .ant-drawer-content, .ant-modal-content, .ant-popover-container,
+.ant-dropdown-menu, .ant-select-dropdown, .ant-picker-dropdown .ant-picker-panel-container,
+.ant-notification-notice {
+  box-shadow: none !important;
+}
+/* Floating panels: their background is one step away from the page in dark mode
+   and the *same* step in light mode, and shadows are off by design. The 1px
+   border is the only thing that tells a menu apart from what it floats over —
+   design.md puts all structure in borders, so this is the rule doing its job
+   rather than a decoration added on top. */
+.ant-popover-container, .ant-dropdown-menu, .ant-select-dropdown,
+.ant-picker-dropdown .ant-picker-panel-container, .ant-modal-content,
+.ant-notification-notice {
+  border: 1px solid var(--border);
+}
+/* The date panel needs the same fill step as the popover, dropdown and select
+   panels above; antd exposes no component token for it. */
+.ant-picker-dropdown .ant-picker-panel-container {
+  background: var(--surface);
+}
+/* A click already said "open"; the panel should be there in that frame. antd's
+   zoom-and-slide is the one motion that fights the user's hand, so floating
+   panels keep a 60ms fade and nothing more. Compositor-only, per §7. */
+.ant-popover,
+.ant-dropdown,
+.ant-select-dropdown,
+.ant-picker-dropdown {
+  animation-duration: var(--motion-float) !important;
+}
+.ant-card, .ant-table-wrapper .ant-table, .ant-drawer-content, .ant-modal-content {
+  background: var(--surface);
+}
+/* Viewport dimensions land immediately; only the sheet's position slides. */
+.ant-drawer .ant-drawer-content-wrapper {
+  transition-property: transform !important;
+}
+/* A sheet slides opaque, so the page below cannot show through its content. */
+.ant-drawer [class*='-panel-motion-'] {
+  opacity: 1 !important;
+}
+.ant-btn, .ant-input, .ant-select, .ant-table, .ant-tag, .ant-menu { font-family: inherit; }
+.ant-typography, h1, h2, h3, h4 { font-family: inherit; }
+.ant-divider, .ant-tabs-top > .ant-tabs-nav::before { border-color: var(--border) !important; }
+/* ── console chrome: bend antd away from its admin-template defaults ────── */
+.ant-card .ant-card-body { padding: 20px; }
+.ant-form-item .ant-form-item-label > label { font-size: var(--text-md); color: var(--muted); letter-spacing: .04em; }
+.ant-table-wrapper .ant-table-thead > tr > th {
+  white-space: nowrap;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--fg-2) !important;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent) 8%, var(--surface)) 0%,
+    color-mix(in srgb, var(--accent) 3%, var(--surface)) 100%
+  ) !important;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border)) !important;
+}
+.ant-table-wrapper .ant-table-thead > tr > th::before {
+  display: block;
+  width: 1px;
+  height: 14px;
+  background-color: color-mix(in srgb, var(--border) 75%, transparent) !important;
+}
+.ant-table-wrapper .ant-table-thead > tr > th:last-child::before { display: none; }
+.ant-drawer-title, .ant-modal-title { font-size: var(--text-lg); font-weight: 600; }
+.ant-drawer-header { border-bottom: 1px solid var(--border); }
+.ant-drawer-footer { border-top: 1px solid var(--border); }
+.ant-modal-header, .ant-modal-footer { border: 0 !important; }
+.ant-drawer-right .ant-drawer-content { border-left: 1px solid var(--border); }
+.ant-drawer-left .ant-drawer-content { border-right: 1px solid var(--border); }
+.ant-drawer-top .ant-drawer-content { border-bottom: 1px solid var(--border); }
+.ant-drawer-bottom .ant-drawer-content { border-top: 1px solid var(--border); }
+.ant-layout-sider { border-right: 1px solid var(--border); }
+.ant-layout-header { border-bottom: 1px solid var(--border); }
+
+.terminal-page {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 32px 32px 48px;
+}
+.terminal-page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+/* The head's two halves. The title block may shrink; the actions keep their own width and wrap
+   as a group, so a long title in one language never pushes a button off the page. */
+.terminal-page-heading { min-width: 0; }
+.terminal-page-heading .terminal-title { margin: 0; }
+.terminal-page-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+/* A page built from stacked blocks - alerts, panels, a list - spaces them by one rhythm instead of
+   each block carrying its own margin. The head keeps the design's 24px to the first block: 8px of
+   its own on top of the 16px gap. */
+.terminal-page-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.terminal-page-stack > .terminal-page-head { margin-bottom: 8px; }
+.terminal-page-stack > * { min-width: 0; }
+.terminal-page-stack > .omc-notice { margin: 0; }
+
+/* Feedback surfaces (docs/design.md, Feedback surfaces). A toast reports an action and leaves; a
+   notice describes a region while it is on screen. Both read at the console's body size so a
+   failure is never smaller than the data it interrupts. */
+/* A toast is a floating panel like a menu: the elevated fill and the 1px border above - with
+   shadows off, the border is the only edge it has over the page. Its icon is the notice's size,
+   so a failure reads at the same weight whether it floats or sits in the page. */
+.ant-notification .omc-toast.ant-notification-notice { --ant-notification-icon-font-size: 18px; }
+.omc-toast .ant-notification-notice-title { font-size: var(--text-base); line-height: 1.5; color: var(--fg); }
+.omc-toast .ant-notification-notice-description { color: var(--fg-2); overflow-wrap: anywhere; }
+.omc-toast-detail { margin-bottom: 6px; }
+/* A report's per-target list scrolls inside the toast, so forty failures cannot push it past the
+   viewport. */
+.omc-toast-report {
+  max-height: min(320px, 50vh);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+.omc-toast-group-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--fg);
+  margin-bottom: 4px;
+}
+.omc-toast-group-count {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  color: var(--muted);
+}
+.omc-toast-items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.omc-toast-items li {
+  padding: 6px 10px;
+  border-top: 1px solid var(--border);
+}
+.omc-toast-items li:first-child { border-top: 0; }
+.omc-toast-item-name {
+  font-family: var(--font-mono);
+  font-size: var(--text-md);
+  color: var(--fg);
+  overflow-wrap: anywhere;
+}
+.omc-toast-item-reason-head {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: var(--text-md);
+  color: var(--fg);
+}
+/* A summarised reason names its targets on one line: the full list is in the tooltip, and the
+   line cannot grow, which keeps the toast's height fixed. */
+.omc-toast-item-names {
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.omc-toast-item-reason {
+  margin-top: 2px;
+  font-size: var(--text-md);
+  line-height: 1.5;
+  color: var(--fg-2);
+  overflow-wrap: anywhere;
+}
+/* The inline notice (`Notice`, `LoadFailure`): a callout, not a boxed banner. The 2px rule is the
+   same mark the navigation and a selected record use for "here"; the fill is a share of the ink,
+   so it reads as an inset on the page, on a card and on an elevated panel alike. The tone's code
+   takes its own line, which leaves the sentence the full measure in a narrow drawer. */
+.omc-notice {
+  --notice-tone: var(--accent);
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 10px 14px 12px 14px;
+  color: var(--fg);
+  font-size: var(--text-md);
+  line-height: 1.5;
+  text-align: start;
+  background: var(--thread-field);
+  border-inline-start: 2px solid var(--notice-tone);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+/* The basis is the narrowest measure a sentence keeps beside its tools; below it the tools wrap
+   under the text instead of squeezing it. */
+.omc-notice-main { flex: 1 1 220px; display: grid; gap: 4px; min-width: 0; }
+.omc-notice.is-warning { --notice-tone: var(--warn); }
+.omc-notice.is-error { --notice-tone: var(--danger); }
+.omc-notice.is-success { --notice-tone: var(--success); }
+/* The tone's code, in the type the table headers use. */
+.omc-notice-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--notice-tone);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+.omc-notice-icon { display: inline-flex; font-size: var(--text-sm); }
+.omc-notice-body { min-width: 0; }
+.omc-notice-title { overflow-wrap: anywhere; }
+.omc-notice-detail {
+  display: block;
+  margin-top: 2px;
+  color: var(--fg-2);
+  font-size: var(--text-md);
+  overflow-wrap: anywhere;
+}
+.omc-notice-detail ul { margin: 0; padding-inline-start: 16px; }
+/* A closable notice keeps a gutter for its close control, so nothing else ever shares that column. */
+.omc-notice.is-closable { padding-inline-end: 40px; }
+/* The notice's own action keeps to the trailing edge: centred beside the sentence, or on the
+   last line under it once the sentence needs the width. */
+.omc-notice-tools {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+/* Beside a close control the action always takes the last line, and reaches into the gutter so
+   its trailing edge and the close glyph's are one edge: the 7px inset, the 6px the button
+   leaves around a 14px icon and the icon's own side bearing put the drawn cross 15px from the
+   box. Sharing the sentence's line would stack the two controls in one column a few pixels
+   apart. */
+.omc-notice.is-closable .omc-notice-tools {
+  flex-basis: 100%;
+  margin-inline-end: -25px;
+}
+/* An action here is a quiet control of the callout, not a button laid on top of it: no fill of
+   its own, the callout's hairline for an edge, and the inset's hover step. The declarations
+   outrank Ant Design's variant rules, which are injected after this stylesheet. */
+.omc-notice-tools .ant-btn-default:not(:disabled) {
+  height: 26px;
+  padding-inline: 10px;
+  color: var(--fg) !important;
+  font-size: var(--text-sm);
+  background: transparent !important;
+  border-color: var(--thread-hairline) !important;
+  box-shadow: none !important;
+}
+.omc-notice-tools .ant-btn-default:not(:disabled):hover {
+  background: var(--thread-field-hover) !important;
+  border-color: var(--fg-2) !important;
+}
+.omc-notice-tools .ant-btn-default .ant-btn-icon { color: var(--muted); }
+.omc-notice-tools .ant-btn-default:not(:disabled):hover .ant-btn-icon { color: var(--fg); }
+.omc-notice-tools a { font-size: var(--text-md); white-space: nowrap; }
+/* Centred on the code's line: 10px of padding and half of that line's 16px. */
+.omc-notice-close {
+  position: absolute;
+  top: 5px;
+  inset-inline-end: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  color: var(--muted);
+  font-size: var(--text-base);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: color var(--motion-fast) var(--ease-standard), background-color var(--motion-fast) var(--ease-standard);
+}
+.omc-notice-close:hover { color: var(--fg); background: var(--thread-field-hover); }
+@media (pointer: coarse) {
+  .omc-notice-close::before { content: ''; position: absolute; inset: -6px; }
+}
+
+/* A card's own head (`PanelTitle`): glyph, title and the one control that acts on that card. */
+.panel-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.panel-title-main { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.panel-title-icon { display: inline-flex; color: var(--muted); }
+.panel-title-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.panel-title-extra { display: inline-flex; align-items: center; gap: 8px; font-weight: 400; }
+
+/* A state as pip + word (`StatusLabel`). The word keeps the reading ink; the pip alone carries tone. */
+.status-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--fg-2);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.status-label-pip {
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-xs);
+  background: var(--meta);
+}
+.status-label.is-success .status-label-pip { background: var(--success); }
+.status-label.is-warn .status-label-pip { background: var(--warn); }
+.status-label.is-danger .status-label-pip { background: var(--danger); }
+.status-label.is-accent .status-label-pip { background: var(--accent); }
+.status-label.is-neutral { color: var(--muted); }
+
+/* EmptyState (components/common/EmptyState.tsx). A centred column: the mark, the state, one
+   further line, one action. The mark is the rows that are not there - three rules from the border
+   ink, shortening - so an empty list still reads as a list. */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 40px 16px;
+  text-align: center;
+}
+.empty-state.is-compact { padding: 20px 12px; }
+.empty-state-mark {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 28px;
+  margin-bottom: 8px;
+}
+.empty-state-mark > span { height: 2px; border-radius: 1px; background: var(--border); }
+.empty-state-mark > span:nth-child(1) { width: 100%; }
+.empty-state-mark > span:nth-child(2) { width: 64%; }
+.empty-state-mark > span:nth-child(3) { width: 36%; }
+.empty-state-title { margin: 0; color: var(--fg-2); font-size: var(--text-md); line-height: 1.5; }
+.empty-state.is-compact .empty-state-title { color: var(--muted); }
+.empty-state-description {
+  max-width: 50ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+.empty-state-action { margin-top: 10px; }
+
+/* AppDrawer (components/common/AppDrawer.tsx). The footer is two slots: what stands opposite the
+   actions, and the actions at the trailing edge. It wraps rather than squeezes, so a phone gets the
+   note above a full row of buttons. */
+.app-drawer-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+.app-drawer-footer-start {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+.app-drawer-footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+
+/* SectionHeading (components/common/SectionHeading.tsx): one head at three weights. The frame
+   around it - padding, a rule, a tinted strip - is the caller's; the type is not. */
+.section-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+.section-head-main { min-width: 0; }
+.section-head-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  color: var(--fg);
+  font-size: var(--text-base);
+  font-weight: 600;
+  line-height: 1.4;
+}
+.section-head.is-section .section-head-title { font-size: var(--text-lg); }
+.section-head.is-label { align-items: center; }
+.section-head.is-label .section-head-title {
+  color: var(--muted);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.section-head-count {
+  color: var(--meta);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+.section-head-description {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: var(--text-md);
+  line-height: 1.5;
+}
+.section-head-extra { flex: none; display: inline-flex; align-items: center; gap: 8px; }
+
+/* Count (components/common/Count.tsx): how many rows a label stands for. */
+.count { color: var(--meta); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.count.is-small { font-size: var(--text-xs); }
+
+/* Meter (components/common/Meter.tsx): a reading as a share of a track. The fill takes its colour
+   from the caller's band; without one it is the secondary ink. */
+.meter { display: block; width: 100%; height: 4px; overflow: hidden; border-radius: var(--radius-xs); background: var(--border); }
+.meter.is-thick { height: 8px; }
+.meter-fill { display: block; height: 100%; background: var(--fg-2); }
+
+/* Toolbar (components/common/Toolbar.tsx): the row above a list. It owns the gap; each control
+   owns its width. `ruled` sets the row between two hairlines. */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  min-width: 0;
+}
+.toolbar.is-ruled {
+  gap: 8px 16px;
+  margin-bottom: 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--muted);
+  font-size: var(--text-md);
+}
+.toolbar-end { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-inline-start: auto; }
+
+/* SelectionBar (components/common/SelectionBar.tsx): the count and the controls that change the
+   selection lead, the actions on the selected rows trail. Link buttons lose their inline padding so
+   the bar's gap is the only spacing between them. */
+.selection-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  min-height: 40px;
+  padding: 4px 16px;
+  background: var(--surface);
+  font-size: var(--text-sm);
+}
+.selection-bar.is-framed {
+  margin-bottom: 16px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+}
+.selection-bar.is-inline { border-bottom: 1px solid var(--border); }
+.selection-bar-start,
+.selection-bar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-width: 0; }
+.selection-bar-actions { gap: 8px; margin-inline-start: auto; }
+.selection-bar-count { color: var(--fg); font-weight: 600; font-variant-numeric: tabular-nums; }
+.selection-bar-note { color: var(--muted); }
+.selection-bar-start .ant-btn-link { padding-inline: 0; }
+
+/* Tag (components/common/Tag.tsx): a short label on a tinted chip. The tone sets one custom
+   property and the ink, edge and tint are mixed from it, so a caller that brings its own colour
+   (a provider family's brand) sets the same three properties and nothing else. */
+.tag {
+  --tag-tone: var(--fg-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid color-mix(in srgb, var(--fg) 14%, var(--border));
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--fg) 6%, var(--surface));
+  color: var(--tag-tone);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  vertical-align: middle;
+}
+.tag.is-small {
+  height: 19px;
+  padding: 0 6px;
+  border-radius: var(--radius-xs);
+  font-size: var(--text-xs);
+}
+.tag.is-success { --tag-tone: var(--success); }
+.tag.is-warn { --tag-tone: var(--warn); }
+.tag.is-danger { --tag-tone: var(--danger); }
+.tag.is-accent { --tag-tone: var(--accent); }
+.tag.is-success, .tag.is-warn, .tag.is-danger, .tag.is-accent {
+  border-color: color-mix(in srgb, var(--tag-tone) 42%, transparent);
+  background: color-mix(in srgb, var(--tag-tone) 14%, var(--surface));
+}
+.tag-icon { display: inline-flex; font-size: var(--text-sm); }
+.tag.is-toggle {
+  cursor: pointer;
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+  transition: color var(--motion-fast) var(--ease-standard), background-color var(--motion-fast) var(--ease-standard);
+}
+.tag.is-toggle:hover { color: var(--fg); }
+.tag.is-toggle[aria-pressed="true"] { border-color: var(--border); background: var(--hover-inset); color: var(--fg); }
+
+/* SearchInput (components/common/SearchInput.tsx): the glyph is chrome, so it takes the muted ink
+   on every surface the field appears on. */
+.search-input .ant-input-prefix { color: var(--muted); }
+
+/* A label/value list (`FactList`). */
+.fact-list { margin: 0; }
+.fact-list-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+.fact-list-row:last-child { border-bottom: 0; }
+.fact-list dt { color: var(--muted); font-size: var(--text-md); }
+.fact-list dd {
+  min-width: 0;
+  max-width: 65%;
+  margin: 0;
+  font-size: var(--text-md);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.fact-list.is-strong dd { color: var(--fg); font-weight: 600; }
+.fact-list.is-quiet dd { color: var(--fg-2); }
+
+/* A wide table scrolls sideways inside its card, never the page (docs/design.md §3). */
+/* A wide table scrolls sideways only. `overflow-x: auto` alone computes the other axis to `auto`
+   too, and a table's bottom border overflows by a subpixel, so every list became a vertical
+   scroller of one pixel that caught the wheel: over a stack of lists the page would not scroll. */
+.table-scroll { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
+/* The console's one list surface, drawn after the OAuth credential list: a hairline frame, the
+   header strip above, rows on the page background divided by soft rules. A list that is the
+   only thing in its container is the frame itself (`data-table-flush`), so no list sits in a
+   frame inside a frame. */
+.data-table {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--elevated);
+  overflow: hidden;
+}
+:is(.data-table.ant-table-wrapper, .data-table .ant-table-wrapper) .ant-table {
+  background: transparent;
+  width: 100%;
+}
+:is(.data-table.ant-table-wrapper, .data-table .ant-table-wrapper) .ant-table table {
+  width: 100% !important;
+  min-width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+:is(.data-table.ant-table-wrapper, .data-table .ant-table-wrapper) .ant-table-container {
+  background: var(--elevated);
+}
+:is(.data-table.ant-table-wrapper, .data-table .ant-table-wrapper) .ant-table-thead {
+  background: transparent !important;
+}
+:is(.data-table.ant-table-wrapper, .data-table .ant-table-wrapper) .ant-table-content {
+  overflow-x: auto;
+}
+:is(.data-table.ant-table-wrapper, .data-table .ant-table-wrapper) .ant-table-thead > tr > th::before {
+  display: none !important;
+}
+:is(.data-table.ant-table-wrapper, .data-table .ant-table-wrapper) .ant-table-thead > tr > th {
+  padding: 11px 16px;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: var(--surface) !important;
+  border-bottom: 1px solid var(--border) !important;
+  border-right: 0;
+  color: var(--fg-2) !important;
+  vertical-align: middle;
+}
+:root[data-theme-mode='light'] :is(.data-table.ant-table-wrapper, .data-table .ant-table-wrapper) .ant-table-thead > tr > th {
+  background: #f8fafc !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  color: #475569 !important;
+}
+:is(.data-table.ant-table-wrapper, .data-table .ant-table-wrapper) .ant-table-tbody > tr > td {
+  background: var(--elevated);
+  border-bottom: 1px solid var(--border);
+  border-right: 0;
+  padding: 14px 16px;
+  vertical-align: middle;
+  transition: background-color var(--motion-fast) var(--ease-standard);
+}
+:root[data-theme-mode='light'] :is(.data-table.ant-table-wrapper, .data-table .ant-table-wrapper) .ant-table-tbody > tr > td {
+  background: #ffffff;
+  border-bottom: 1px solid #edf0f4;
+}
+:is(.data-table.ant-table-wrapper, .data-table .ant-table-wrapper) .ant-table-tbody > tr.ant-table-row:hover > td {
+  background: color-mix(in srgb, var(--fg) 3%, var(--elevated)) !important;
+}
+:root[data-theme-mode='light'] :is(.data-table.ant-table-wrapper, .data-table .ant-table-wrapper) .ant-table-tbody > tr.ant-table-row:hover > td {
+  background: #fafbfd !important;
+}
+:is(.data-table.ant-table-wrapper, .data-table .ant-table-wrapper) .ant-table-tbody > tr.ant-table-row-selected > td {
+  background: color-mix(in srgb, var(--accent) 8%, var(--elevated)) !important;
+}
+:is(.data-table.ant-table-wrapper, .data-table .ant-table-wrapper) .ant-table-tbody > tr:last-child > td {
+  border-bottom: 0;
+}
+:is(.data-table.ant-table-wrapper, .data-table .ant-table-wrapper) .ant-table-pagination.ant-pagination {
+  margin: 0 !important;
+  padding: 10px 16px;
+  background: color-mix(in srgb, var(--accent) 3%, var(--surface));
+  border-top: 1px solid var(--border);
+}
+.ant-pagination .ant-pagination-item-active {
+  border-color: var(--accent) !important;
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface)) !important;
+}
+.ant-pagination .ant-pagination-item-active a {
+  color: var(--accent) !important;
+  font-weight: 600;
+}
+/* A header a reader already saw above an identical table: kept for assistive technology,
+   which reads each table on its own, and clipped from view. */
+.data-table .data-table-head-hidden .ant-table-thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.responsive-list .ant-pagination { margin-top: 12px; }
+/* A phone row inside a card takes the card's own inset rather than adding its own on top: the
+   two stacked to 36px a side, which on a 390px screen is a tenth of the width spent on margin. */
+.ant-card-body [data-testid="phone-row"] { padding-inline: 0; }
+@media (max-width: 640px) {
+  .ant-card .ant-card-body { padding: 16px; }
+}
+
+/* A row's action cluster: square 28px icon buttons, 8px apart so the touch rules' 4px hit insets
+   meet rather than overlap. The glyph stays quiet until hovered, and a destructive action shows
+   its colour only on hover - a column of red bins read as a column of errors. `!important` because
+   antd's variant colours are injected after this sheet at the same specificity. */
+.row-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+.ant-btn.row-action-btn {
+  width: 28px;
+  min-width: 28px;
+  height: 28px;
+  padding: 0;
+  border-color: var(--border) !important;
+  background: var(--surface) !important;
+  color: var(--muted) !important;
+}
+.ant-btn.row-action-btn:not(:disabled):hover { border-color: var(--accent) !important; color: var(--accent) !important; }
+.ant-btn.row-action-btn.ant-btn-dangerous:not(:disabled):hover { border-color: var(--danger) !important; color: var(--danger) !important; }
+.ant-btn.row-action-btn:disabled { color: var(--meta) !important; opacity: .6; }
+.terminal-title { margin: 4px 0 0; font-size: var(--text-xl); line-height: 1.25; }
+.terminal-panel {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+.terminal-muted { color: var(--muted); }
+.terminal-mono { font-variant-numeric: tabular-nums; }
+
+* { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { background: var(--border); border-radius: var(--radius-sm); }
+*::-webkit-scrollbar-track { background: transparent; }
+/* The console's one focus ring, for everything a keyboard reaches - except a text field. A text
+   field sits inside a control that draws its own focus on the *outer* box (antd's accent border
+   and halo on an Input, a Select, a picker or a number field), and a browser matches
+   `:focus-visible` on every focused text field, mouse or keyboard alike. Ringing the inner field
+   as well drew a second, smaller rectangle inside the control - its corners showing beside the
+   prefix glyph and the caret of every Select. */
+:focus-visible:not(input):not(textarea) { outline: none; box-shadow: 0 0 0 2px var(--accent) !important; border-radius: var(--radius-sm); }
+input:focus-visible, textarea:focus-visible { outline: none; }
+
+.app-shell { height: 100vh; height: 100dvh; overflow: hidden; background: var(--bg); }
+.app-body { height: 100%; min-width: 0; overflow: hidden; }
+.app-sider { display: flex; flex-direction: column; height: 100%; overflow: hidden; background: var(--bg) !important; }
+/* antd wraps a Sider's children in a plain block, so the flex column above
+   never reached brand / nav / foot. The nav box stayed content-sized and the
+   footer floated just below it, leaving dead space at the bottom edge. */
+.app-sider .ant-layout-sider-children { display: flex; flex-direction: column; height: 100%; }
+/* The wordmark is left-aligned with the navigation's own text axis rather than centred.
+   Every other row in this rail starts on that axis, so a centred mark is the only element
+   off it and reads as detached from the list below it. 20px puts the artwork's ink (which
+   has ~8 units of its own leading margin) on the same axis as the group titles. */
+.app-brand { display: flex; align-items: center; min-height: 56px; height: 56px; padding: 0 20px; cursor: pointer; border-bottom: 1px solid var(--border); }
+/* Sized by height: the wordmark is about 5.9:1 and the O about 1:1, so both take their own
+   width and neither is letterboxed by a fixed box. */
+.app-brand-logo { display: block; flex: none; width: auto; }
+/* The navigation scrolls under an overlay thumb (`OverlayScrollArea`): a native bar took 8px
+   out of one side of a 236px rail, so the rows sat off the brand's axis whenever the list
+   overflowed and jumped back when it did not. */
+.app-sider-scroll { flex: 1 1 0; }
+.app-sider-viewport { padding: 6px 8px; }
+.app-menu { background: transparent !important; border-inline-end: 0 !important; }
+.app-menu .ant-menu-item-group-title { color: var(--fg-2) !important; font-size: var(--text-xs); letter-spacing: normal; text-transform: none; padding: 14px 12px 6px; }
+.app-menu .ant-menu-item { color: var(--muted); margin: 2px 8px; width: calc(100% - 16px); padding-inline: 10px; border-radius: var(--radius-sm); }
+.app-menu .ant-menu-item-selected { color: var(--fg) !important; font-weight: 600; background: transparent !important; box-shadow: inset 2px 0 0 var(--fg) !important; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+/* A plugin page's artwork can have any intrinsic size. The nav model hands the
+   same element to the rail and to the sidebar-visibility dialog, so the glyph box belongs to the
+   logo itself rather than to the rail that first drew it. */
+.app-menu-plugin-logo { width: 16px; height: 16px; flex: none; }
+.app-menu .ant-menu-item:hover { color: var(--fg) !important; background: var(--surface) !important; }
+/* An available update marks the System Information entry: a `--warn` dot just outside the
+   icon's corner, where it touches neither the glyph nor the row's hover fill. */
+.app-menu .app-menu-flagged-icon { position: relative; display: inline-flex; align-items: center; flex: none; }
+.app-menu .app-menu-update-dot { position: absolute; top: -3px; inset-inline-end: -4px; width: 6px; height: 6px; border-radius: 50%; background: var(--warn); }
+.app-menu .ant-menu-item-selected:hover { background: var(--surface) !important; }
+/* Stands in for every page while the gateway is older than CPA v8. The steps read
+   left-aligned under the centred result, like instructions rather than a slogan. */
+.cpa-blocked { max-width: 680px; margin: 48px auto; padding: 0 16px; }
+.cpa-blocked-steps { text-align: left; display: flex; flex-direction: column; gap: 12px; }
+/* Collapsed: antd centres the icon with inline padding computed against a box
+   this app has already resized (the scroll wrapper insets the menu, and the
+   expanded rule adds its own margin and width). The result is an icon 19px off
+   its own row — a selected pill with nothing visibly inside it. Center it
+   structurally instead of guessing at antd's padding maths. */
+.ant-layout-sider-collapsed .app-menu .ant-menu-item {
+  width: 100%;
+  margin-inline: 0;
+  /* antd ships the collapsed item's inline padding as `!important`, so a plain
+     override only wins half of it — the start stayed at 24px and pushed the
+     icon out of its own pill. Match the specificity, then centre structurally. */
+  padding-inline: 0 !important;
+  justify-content: center;
+}
+.ant-layout-sider-collapsed .app-menu .ant-menu-item-icon { margin-inline-end: 0; }
+/* The label is invisible in collapsed mode but still takes 17px of the flex
+   line, which is what dragged the icon left of centre. Take it out of the
+   layout; the row's own `title` and antd's tooltip still carry the name. */
+.ant-layout-sider-collapsed .app-menu .ant-menu-title-content { display: none; }
+/* Collapsed there is no room for a wordmark, so the row centres the O instead. */
+.app-brand-collapsed { justify-content: center; padding: 0; border-bottom: 1px solid var(--border); }
+/* With `viewport-fit=cover` the shell owns the whole screen, which in landscape puts the
+   notch over its left edge and the home indicator under its right. The insets are applied
+   to the chrome that touches an edge rather than to `.app-content`, because a scroll
+   container given a bottom inset scrolls its last line out from under itself. Each inset
+   is a floor beneath the design system's own padding, never a replacement for it. */
+.app-header { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; height: var(--app-header-height); padding: 0 max(24px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left)); background: var(--bg) !important; border-bottom: 1px solid var(--border); }
+.app-sider { padding-left: env(safe-area-inset-left); }
+.app-header-left, .app-header-actions, .app-breadcrumb { display: flex; align-items: center; }
+.app-header-left { min-width: 0; gap: 8px; }
+.app-header-actions { gap: 6px; flex-shrink: 0; }
+.app-header-left > .ant-btn { flex-shrink: 0; }
+.app-breadcrumb { gap: 0; min-width: 0; font-size: var(--text-sm); white-space: nowrap; }
+.app-breadcrumb ol { min-width: 0; flex-wrap: nowrap; }
+.app-breadcrumb li:last-child { min-width: 0; }
+.app-breadcrumb a { color: var(--fg-2); text-decoration: none; }
+.app-breadcrumb .ant-breadcrumb-link { color: var(--muted); }
+.app-breadcrumb li:last-child .ant-breadcrumb-link { color: var(--fg); }
+.app-breadcrumb-current { display: block; overflow: hidden; text-overflow: ellipsis; color: var(--fg); font-weight: 500; }
+/* Neutral, not amber: amber is the console's warning hue, and this star is a count. */
+.header-star-icon { color: var(--fg-2); }
+.header-star-count { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; color: var(--fg-2); font-variant-numeric: tabular-nums; }
+.app-header-divider { flex: none; width: 1px; height: 16px; margin: 0 2px; background: var(--border); }
+/* The demonstration's marker. It borrows the credential card's own badge language -
+   accent text on the surface with a border edge - rather than introducing a hue, so it
+   reads as one more label in the shell instead of as an alert. */
+.demo-chip { display: inline-flex; align-items: center; height: 20px; padding: 0 6px; border: 1px solid var(--border); border-radius: var(--radius-xs); background: var(--surface); color: var(--accent); font-size: var(--text-2xs); font-weight: 600; letter-spacing: 0.06em; }
+.app-content { flex: 1 1 0; min-width: 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; background: var(--bg); }
+/* On the phone shell the content column never pans sideways. `overflow-y: auto` alone computes the
+   other axis to `auto`, so anything that reaches past the right edge for a moment - a chart
+   readout placed by its library, a popper mid-measure - made the whole page draggable toward
+   empty space. Surfaces that genuinely hold more than a screen scroll inside themselves. */
+@media (max-width: 900px) {
+  .app-content { overflow-x: hidden; }
+}
+
+/* ── mobile navigation sheet ────────────────────────────────────────────────
+   The sheet is the side rail at a phone width, so it carries the rail's three parts -
+   brand, nav, foot - and its rules are the rail's, not a second set. All this adds is
+   what a full-height overlay needs and a rail does not: the notch inset, and a scroll
+   region that cannot drag the sheet itself. */
+.mobile-nav-drawer .ant-drawer-body {
+  padding: 0;
+  padding-left: env(safe-area-inset-left);
+  /* The mask is transparent, so the sheet's own edge is what separates it from the page. */
+  border-right: 1px solid var(--border);
+}
+.mobile-nav-drawer .app-brand { cursor: default; }
+/* ── sign-in ──────────────────────────────────────────────────────────────
+   One centred column on the page itself: no card, no texture, no rule under the header. The
+   wordmark, the title, the field and the button are the whole page. */
+.auth-shell {
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: 56px 1fr;
+  background: var(--bg);
+  overflow: hidden;
+}
+/* The session check and the sign-in request draw along the page's top edge. Compounded with
+   `.progress-bar` because that rule comes later and would otherwise put the bar back in the flow. */
+.progress-bar.auth-progress { position: fixed; inset-inline: 0; top: 0; z-index: 10; }
+.auth-header {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 0 max(24px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+}
+.auth-main {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  /* The bottom padding is the header's height, so the column centres in the viewport rather
+     than in the space under the header. */
+  padding: 24px 16px 80px;
+}
+.auth-card {
+  width: 100%;
+  max-width: 360px;
+  margin: auto;
+}
+.auth-brand {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 28px;
+}
+.auth-title {
+  margin: 0 0 32px;
+  text-align: center;
+  font-size: var(--text-xl);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--fg);
+}
+.auth-alert {
+  margin-bottom: 20px;
+}
+.auth-form .ant-form-item { margin-bottom: 20px; }
+.auth-form .ant-form-item .ant-form-item-label { padding-bottom: 8px; }
+.auth-form .ant-form-item .ant-form-item-label > label { font-size: var(--text-sm); }
+.auth-submit { font-weight: 600; }
+.auth-placeholder-title { height: 20px; margin: 4px auto 52px; }
+.auth-placeholder-label { margin: 4px 0 25px; }
+.auth-placeholder-field + .auth-placeholder-field { margin-top: 20px; }
+
+@media (max-width: 640px) {
+  .auth-header {
+    padding: 0 16px 0 12px;
+  }
+  .auth-main {
+    padding: 8px 20px 56px;
+  }
+}
+.terminal-subtitle { margin: 4px 0 0; color: var(--muted); font-size: var(--text-md); }
+/* Status pips: 7×7, 2px radius (design.md). Both vocabularies are covered —
+   the chart tone names and the status names — because a pip that
+   matches no rule silently falls back to grey, which is how a failed
+   request once ended up reading as healthy. */
+.legend-dot { width: 7px; height: 7px; display: inline-block; border-radius: var(--radius-xs); background: var(--meta); }
+.legend-dot.success { background: var(--success); }
+.legend-dot.warn, .legend-dot.warning { background: var(--warn); }
+.legend-dot.danger, .legend-dot.failure { background: var(--danger); }
+.legend-dot.accent { background: var(--accent); }
+.legend-dot.neutral { background: var(--meta); }
+
+@media (max-width: 900px) {
+  .terminal-page { padding: 24px 16px 40px; }
+}
+
+@media (max-width: 900px) {
+  /* Both breadcrumb rows are hidden rather than the whole list: the current page's own name
+     is the one piece of orientation a phone can still use, and it is the *last* item. The
+     group is what the sheet's Highlight already carries when the reader went through it. */
+  .app-header { gap: 8px; padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right)); }
+  .app-header-actions { gap: 4px; }
+  .app-breadcrumb li:not(:last-child) { display: none; }
+}
+.dashboard-tile {
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-sm) !important;
+  background: var(--surface) !important;
+  box-shadow: none !important;
+  min-width: 0;
+}
+.ant-btn.tile-link { height: auto; padding: 0; font-size: var(--text-sm); }
+.dashboard-tile .ant-card-body { padding: 20px; height: 100%; display: flex; flex-direction: column; }
+.dashboard-tile .tile-caption { flex: 1; }
+.dashboard-tile .chart-slot, .dashboard-tile .chart-placeholder { flex: none; }
+.tile-caption {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: var(--text-md);
+}
+.tile-caption b { color: var(--fg); font-weight: 500; font-variant-numeric: tabular-nums; }
+.tile-caption .tile-caption-link { height: auto; padding: 0; font-size: inherit; color: var(--warn); }
+.chart-slot { position: relative; margin-top: 14px; min-width: 0; }
+.chart-slot > div { width: 100%; height: 100%; }
+.chart-slot canvas { display: block; width: 100% !important; height: 100% !important; }
+.chart-slot svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.chart-placeholder { margin-top: 14px; border-bottom: 1px solid var(--border-soft); }
+
+@media (max-width: 640px) {
+  .dashboard-tile .ant-card-body { padding: 16px; }
+  .tile-caption { margin-top: 6px; gap: 2px 10px; font-size: var(--text-sm); }
+  .dashboard-tile .chart-slot, .dashboard-tile .chart-placeholder { margin-top: 8px; }
+}
+
+/* ── model panels: the window's token trend and usage ring ───────────────────
+   Two peer widgets, each spanning half the board by default. They read one response, so they are
+   drawn from one ranking and a model's colour is the same in both - see `useDashboardModels` for
+   why that is a correctness requirement rather than an economy.
+
+   The blocks below are deliberately NOT `.chart-slot`. That class belongs to the six KPI sparklines,
+   and it disables pointer events on its canvas and pins the plot to the slot's height; the model
+   trend needs the library's own shared tooltip, which requires the pointer. The two chart surfaces
+   are therefore styled separately even though both hold an AntV mark. */
+
+/* `min-width: 0` is load-bearing: these are grid children holding a canvas that sizes to its
+   container, and without it a long model name in the legend would push the card wider than its
+   track instead of truncating. */
+.model-trend { position: relative; min-width: 0; margin-top: 4px; }
+/* The ring yields width to the list down to a floor: the list's numeric columns cannot be abbreviated,
+   so the name column loses that race whenever the ring insists on its full size, and a model name
+   truncated to a few characters tells the reader nothing. `min-width` stops the yield at the point
+   where the drawing stops being worth the space it is taking - the query below stacks the panels
+   instead once even that is not enough. */
+.model-ring { position: relative; flex: 0 1 220px; min-width: 160px; display: flex; align-items: center; justify-content: center; }
+/* The square frame carries the drawing and the readout. G2 sizes the canvas from the container and
+   keeps the ring inscribed in that element's own box, but the wrapper's height follows the flex row
+   it sits in and can end up taller than the drawing — which is exactly how the total drifted off the
+   ring's centre. Centring the readout on this square frame, the same box the canvas is sized from,
+   keeps it on the ring's true centre at every card width and pixel ratio. */
+.model-ring-frame {
+  position: relative;
+  flex: none;
+  width: 220px;
+  max-width: 100%;
+  /* The frame stays square when the flex row shrinks it. The drawing's size comes from the box it is
+     given, so a frame that kept its 220px height while its width was clamped would leave the ring
+     inscribed in a taller box and the readout floating below the arcs' centre. */
+  aspect-ratio: 1 / 1;
+}
+/* The chart fills the frame instead of sizing it. The wrapper the chart library injects carries an
+   inline `position: relative` and an inline height, so this rule has to outrank an inline declaration
+   to make the wrapper a layer of the frame rather than a box the frame has to grow around - otherwise
+   the ring's height is decided by the canvas it is about to contain, which is the circular dependency
+   that left the drawing off-centre. */
+.model-ring-frame > [data-chart-source-type] {
+  position: absolute !important;
+  inset: 0;
+  height: 100% !important;
+}
+/* The centre of the ring. Tabular numerals keep the total from shifting as the value changes between
+   polls. */
+.model-ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.model-ring-total {
+  color: var(--fg);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+}
+.model-ring-unit { color: var(--muted); font-size: var(--text-xs); }
+/* The empty state's ring: a 1px track rather than a painted circle, so a window with no model
+   traffic reads as an empty scale instead of as a filled value. */
+.model-ring-track {
+  position: absolute;
+  inset: 14%;
+  border: 8px solid var(--series-track);
+  border-radius: 50%;
+}
+/* No refresh indicator of its own. A bar that appears and disappears inside the card would add and
+   remove height on every poll, so background refresh would move the two cards and the activity grid
+   below them - which design.md §7 forbids twice over: a poll is not a view change, and nothing
+   expensive may ride along with a re-render. The page's own progress bar already reports the fetch
+   without occupying layout. */
+/* The chart runtime's own tooltip, painted by us rather than by the library.
+   G2's default is a near-opaque white box with a sans-serif face and a black text colour, which reads
+   as a foreign element on a warm charcoal console - and in the dark theme it was the brightest thing on
+   the page. These rules are scoped to dashboard chart poppers so nothing else inherits them, and they
+   take their surface and text colours from the palette like every other panel in the app. */
+.chart-slot .g2-tooltip,
+.model-trend .g2-tooltip,
+.model-ring .g2-tooltip {
+  font-family: var(--font-mono) !important;
+  font-size: var(--text-xs) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-xs) !important;
+  background: var(--surface) !important;
+  color: var(--fg) !important;
+  /* The surface is ours and is opaque by construction, so the popper is too. The library's dark theme
+     fades its own tooltip to 0.95, which would let the marks under it show through 5% of the panel -
+     and would make the two themes disagree about a surface neither of them owns. */
+  opacity: 1 !important;
+  box-shadow: none !important;
+  padding: 6px 8px !important;
+  /* The library flips a readout that would leave its chart, and can only do so if the readout is
+     narrower than the screen it flips within. */
+  max-width: calc(100vw - 32px) !important;
+  box-sizing: border-box !important;
+}
+/* The library's own title/name/value rules each set their own colour, so each is overridden rather
+   than left to inherit - an inherited colour is what a later library rule would win against. */
+.model-trend .g2-tooltip .g2-tooltip-title,
+.model-ring .g2-tooltip .g2-tooltip-title,
+.model-trend .g2-tooltip .g2-tooltip-list-item-name-label,
+.model-ring .g2-tooltip .g2-tooltip-list-item-name-label,
+.model-trend .g2-tooltip .g2-tooltip-list-item-value,
+.model-ring .g2-tooltip .g2-tooltip-list-item-value {
+  color: var(--fg) !important;
+  font-family: var(--font-mono) !important;
+}
+
+/* The heading must not stretch the data tracks: a timestamp is often wider than a KPI value.
+   Shared content-sized tracks keep markers beside names and align numeric edges across model rows. */
+.omc-tip { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; max-width: 100%; }
+.omc-tip-time { color: var(--muted); margin-bottom: 2px; }
+.omc-tip-rows { display: grid; grid-template-columns: max-content max-content; gap: 2px 6px; max-width: 100%; }
+.omc-tip-rows.has-names { grid-template-columns: max-content minmax(0, max-content) max-content; }
+.omc-tip-rows.has-shares { grid-template-columns: max-content max-content max-content; }
+.omc-tip-rows.has-names.has-shares { grid-template-columns: max-content minmax(0, max-content) max-content max-content; }
+.omc-tip-row { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: center; font-variant-numeric: tabular-nums; }
+.omc-tip-swatch { grid-column: 1; width: 8px; height: 8px; border-radius: var(--radius-xs); }
+.omc-tip-name { grid-column: 2; color: var(--fg); max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.omc-tip-value { grid-column: 2; color: var(--fg-2); white-space: nowrap; text-align: right; }
+.omc-tip-rows.has-names .omc-tip-value { grid-column: 3; }
+/* Reserve a share track only for readouts that report it. */
+.omc-tip-share { grid-column: 3; color: var(--muted); white-space: nowrap; text-align: right; }
+.omc-tip-rows.has-names .omc-tip-share { grid-column: 4; }
+
+/* A glyph in the header's own muted ink rather than a framed button: the panel is a reading, and
+   its one control should not outweigh the title it sits beside. */
+.quota-refresh.ant-btn { border-color: transparent; background: transparent; box-shadow: none; color: var(--muted); }
+.quota-refresh.ant-btn:hover { color: var(--accent); }
+@keyframes heatmap-progress { from { transform: translateX(-100%); } to { transform: translateX(433%); } }
+
+/* ── transitions: a view never hard-swaps ───────────────────────────────────
+   Motion here exists only to remove the jump between two painted states. It
+   stays on compositor-only properties (opacity, transform), never animates
+   layout, and never covers more area than it has to: the terminal look should
+   feel immediate and hand-following, not decorated. */
+.route-transition {
+  /* The `base` token, not `fast`. §7's table states that a route change "fades in over 100ms with a
+     3px rise", and the two tokens are only interchangeable while they happen to hold the same
+     number - which is how reading this as `fast` stayed invisible until the fast token was
+     corrected. */
+  animation: route-enter var(--motion-base) var(--ease-standard) both;
+}
+@keyframes route-enter {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: none; }
+}
+/* ── loading: rough progress plus independent waiting activity ────────────
+   Task counts and capped pending credit drive the fill, not a measurable remaining duration.
+   The short activity window stays inside its front edge and keeps moving when that estimate holds.
+   Completion closes within one base beat, then holds and fades; CSS owns the activity cycle. */
+.progress-bar {
+  position: relative;
+  height: 2px;
+  overflow: hidden;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  transition: opacity var(--motion-base) var(--ease-standard) var(--motion-base);
+}
+.progress-bar[hidden] { display: none; }
+.progress-bar[data-state='running'], .progress-bar[data-state='finishing'] { transition: none; }
+.progress-bar[data-state='done'] { opacity: 0; }
+.progress-bar-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  opacity: 0.65;
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+.progress-bar-activity {
+  position: absolute;
+  inset: 0;
+  transform: translateX(0);
+  will-change: transform;
+}
+.progress-bar-activity-window {
+  position: absolute;
+  right: 100%;
+  width: min(64px, 16%);
+  height: 100%;
+  overflow: hidden;
+}
+.progress-bar-activity-mark {
+  width: min(16px, 25%);
+  height: 100%;
+  background: var(--accent);
+  animation: progress-activity 1200ms linear infinite;
+}
+@keyframes progress-activity {
+  0% { transform: translateX(-100%); opacity: 0; }
+  20%, 80% { opacity: 1; }
+  100% { transform: translateX(400%); opacity: 0; }
+}
+.progress-bar:not([data-state='running']) .progress-bar-activity-mark { animation: none; opacity: 0; }
+.progress-bar[data-paused] .progress-bar-activity-mark { animation-play-state: paused; }
+/* Pinned to the top of the scrolling column, directly under the header's rule, and taking no
+   height from the page beneath it. */
+.data-progress {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  margin-bottom: -2px;
+}
+
+/* A first-load placeholder block. The breath is opacity only and staggered one `base` per row, so
+   the wave runs down the frame; ADR 0052 records why this is not §7 rule 3's shimmer. */
+.placeholder {
+  display: block;
+  flex: none;
+  max-width: 100%;
+  border-radius: var(--radius-sm);
+  background: var(--border);
+  animation: placeholder-breathe 1400ms var(--ease-standard) infinite alternate both;
+  animation-delay: calc(var(--placeholder-row, 0) * var(--motion-base));
+}
+@keyframes placeholder-breathe {
+  from { opacity: 1; }
+  to { opacity: 0.45; }
+}
+.placeholder-lines { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+/* Line heights are the glyph height of the copy they stand for, centred in its line box. */
+.placeholder-line { height: 10px; }
+.placeholder-line.is-meta { height: 8px; }
+.placeholder-line.is-subtitle { height: 9px; }
+.placeholder-title { height: 18px; }
+.loading-region { min-width: 0; }
+.placeholder-page-head { margin-bottom: 24px; }
+.placeholder-page-head .placeholder-lines { gap: 14px; padding: 5px 0 6px; }
+.placeholder-list { display: flex; flex-direction: column; }
+.placeholder-list-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  padding: 12px 16px;
+}
+.placeholder-list-row + .placeholder-list-row { border-top: 1px solid var(--border-soft); }
+.placeholder-list-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 9px; }
+.placeholder-pill { border-radius: 10px; }
+.block-loading .placeholder-list-row { padding-inline: 0; }
+.placeholder-paragraph { padding: 4px 0; }
+.placeholder-paragraph .placeholder-lines { gap: 14px; }
+.placeholder-table-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 44px;
+  padding: 0 16px;
+}
+.placeholder-table-row + .placeholder-table-row { border-top: 1px solid var(--border-soft); }
+.placeholder-table-cell { flex: 1 1 0; min-width: 0; }
+
+/* The shell's own placeholder, at the geometry `AppLayout` paints: a 236px rail, a 56px header. */
+.shell-loading {
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  overflow: hidden;
+  background: var(--bg);
+}
+.shell-loading-sider { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--border); }
+.shell-loading-sider .app-brand { cursor: default; }
+/* The rail's rhythm: a 28px group label and 36px items, so each placeholder row sits on the row
+   the real item will occupy. */
+.shell-loading-nav { display: flex; flex-direction: column; gap: 9px; padding: 13px 20px 0; overflow: hidden; }
+.shell-loading-nav-group { display: flex; flex-direction: column; }
+.shell-loading-nav-group > .placeholder { margin: 10px 0; }
+.shell-loading-nav-item { display: flex; align-items: center; gap: 12px; height: 36px; padding-left: 20px; }
+.shell-loading-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.shell-loading-header {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 56px;
+  padding: 0 24px 0 16px;
+  border-bottom: 1px solid var(--border);
+}
+.shell-loading-crumbs, .shell-loading-actions { display: flex; align-items: center; gap: 14px; }
+.shell-loading-actions { gap: 10px; }
+.shell-loading-progress { position: absolute; inset-inline: 0; bottom: -1px; }
+.shell-loading-content { flex: 1 1 0; min-height: 0; overflow: hidden; }
+@media (max-width: 900px) {
+  .shell-loading { grid-template-columns: minmax(0, 1fr); }
+  .shell-loading-sider { display: none; }
+  .shell-loading-header { padding: 0 16px 0 12px; }
+}
+/* Icon shims (`web/src/components/icons`).
+
+   The console renders Lucide icons through forwarders that carry Ant Design's `anticon`
+   class names, because first-party CSS already selects on `.anticon`
+   (`.req-back-to-top-btn .anticon`, `.request-source-chain > .anticon`, ...) and antd's own
+   components still emit it.
+
+   Both declarations below used to arrive as a side effect: `@ant-design/icons` injects them
+   when one of its components mounts, and no first-party module imports it any more. The base
+   rule is what aligns a Lucide glyph with the text beside it; without it the icon falls back
+   to `vertical-align: baseline` and its box model differs from what the console's CSS and
+   antd's own components expect. */
+.anticon {
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+  line-height: 0;
+  vertical-align: -0.125em;
+}
+/* One rotation per 900ms: a spinner's period is not a state transition, so §7 freezes it
+   under reduced motion rather than shortening it. */
+.anticon-spin {
+  animation: omc-icon-spin 900ms linear infinite;
+}
+@keyframes omc-icon-spin {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ant-drawer .ant-drawer-content-wrapper {
+    transition: none !important;
+  }
+  /* antd animates a floating panel in with a zoom (`antZoomBigIn`) and does so under reduced motion
+     as well - measured, not assumed. Killing the animation alone is not enough: rc-motion sets the
+     enter state inline and waits for the animation to remove it, so `animation: none` left the panel
+     at scale 0 and opacity 0, i.e. never visible at all (also measured). The settled state is
+     therefore pinned alongside it - which is exactly the state the animation would have reached, so
+     no positioning is changed - and the panel appears in the frame the click happened. */
+  .ant-popover,
+  .ant-dropdown,
+  .ant-select-dropdown,
+  .ant-picker-dropdown {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  /* rc-motion can retain its leaving node when animation is disabled. A closed
+     popup must disappear rather than remain painted in its pinned entering state. */
+  .ant-popover[class*="-leave"],
+  .ant-dropdown[class*="-leave"],
+  .ant-select-dropdown[class*="-leave"],
+  .ant-picker-dropdown[class*="-leave"] {
+    visibility: hidden !important;
+  }
+  .route-transition { animation: none; }
+  /* Rough progress updates on task events only; waiting activity and the completion fade are removed. */
+  .progress-bar { transition: none; }
+  .progress-bar-activity-mark { animation: none; opacity: 0; }
+  /* A placeholder keeps its place and drops the breath. */
+  .placeholder { animation: none; opacity: 0.7; }
+  /* The static glyph still reads as "refreshing"; only its rotation is dropped. */
+  .anticon-spin { animation: none; }
+}
+
+/* ── logs: a tail, not a table ────────────────────────────────────────────── */
+.logs-page .terminal-page-head { margin-bottom: 12px; }
+
+/* ── config page ─────────────────────────────────────────────────────────── */
+.config-page {
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 20px 32px 48px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.config-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 14px 0 16px;
+  margin-bottom: 24px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  box-sizing: border-box;
+}
+
+.config-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.config-toolbar-left .terminal-title {
+  margin: 0;
+  font-size: var(--text-xl);
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+
+.settings-group {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.settings-group-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.settings-group-body {
+  padding: 20px;
+}
+
+.settings-field-control {
+  width: 100%;
+  margin-top: 2px;
+}
+
+/* Host + Port side by side in form-grid */
+.settings-field-host-port {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 144px;
+  gap: 16px;
+  align-items: end;
+}
+
+.settings-field-host-port .settings-number-control {
+  width: 100%;
+}
+
+.settings-field-host-port .settings-number-control .ant-input-number {
+  width: 100% !important;
+  flex: 1 1 100% !important;
+}
+
+.settings-toggle-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.settings-toggle-row:last-child {
+  border-bottom: none;
+}
+
+.settings-toggle-info {
+  min-width: 0;
+}
+
+.settings-toggle-title {
+  font-size: var(--text-base);
+  font-weight: 500;
+  color: var(--fg);
+  cursor: pointer;
+}
+
+.settings-toggle-desc {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  margin-top: 2px;
+  line-height: 1.5;
+}
+
+.settings-toggle-control {
+  width: min(380px, 100%);
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.settings-toggle-control.is-switch {
+  width: auto;
+}
+
+.settings-toggle-control.is-string,
+.settings-toggle-control.is-string_list,
+.settings-toggle-control.is-textarea,
+.settings-toggle-control.is-json_editor {
+  width: 380px;
+}
+
+.settings-toggle-control.is-number {
+  width: auto;
+}
+
+.settings-toggle-control.is-select {
+  width: 280px;
+}
+
+/* The config panel's select rows size their own picker. Ant Design renders a `Select` at its content
+   width by default, so the longest option of the four-mode image-generation setting ("Disabled
+   everywhere (including /v1/images)") measured wider than the 280px column that owns its fill and
+   spilled out of it. Scoped by the `is-select` modifier the config renderer emits, which the OMC
+   settings page's rows do not carry: that page's own pickers size themselves (the timezone picker is
+   440px) and are measured by their own browser scenario. */
+.settings-toggle-control.is-select .ant-select {
+  width: 100%;
+}
+
+/* Form Controls */
+.settings-field-control {
+  display: flex;
+  align-items: center;
+}
+
+.settings-field-control .ant-input-affix-wrapper {
+  width: 100% !important;
+  height: 40px !important;
+  padding-block: 0 !important;
+  padding-inline: 11px !important;
+  font-size: var(--text-base) !important;
+  border-radius: var(--radius-sm) !important;
+  display: flex !important;
+  align-items: center !important;
+  box-sizing: border-box !important;
+}
+
+.settings-field-control .ant-input-affix-wrapper > input.ant-input {
+  height: auto !important;
+  line-height: 1.5 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.settings-field-control > .ant-input {
+  width: 100% !important;
+  height: 40px !important;
+  line-height: 38px !important;
+  font-size: var(--text-base) !important;
+  border-radius: var(--radius-sm) !important;
+  box-sizing: border-box !important;
+}
+
+/* Number inputs: compact semantic width 132px + unit, left-aligned text avoiding stepper overlap */
+.settings-number-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+}
+
+.settings-number-control .ant-input-number {
+  flex: 0 0 132px !important;
+  width: 132px !important;
+  height: 40px !important;
+  font-size: var(--text-base) !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+.settings-number-control .ant-input-number-input-wrap {
+  height: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.settings-number-control .ant-input-number-input {
+  height: 38px !important;
+  line-height: 38px !important;
+  text-align: left !important;
+  padding-inline-start: 12px !important;
+  padding-inline-end: 34px !important;
+}
+
+/* Select dropdowns */
+.settings-field-control .ant-select {
+  width: 100% !important;
+  max-width: 280px !important;
+  height: 40px !important;
+  font-size: var(--text-base) !important;
+}
+
+.settings-field-control .ant-select-selector {
+  height: 40px !important;
+  padding-inline: 12px !important;
+  border-radius: var(--radius-sm) !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.settings-field-control .ant-select-selection-item {
+  line-height: 38px !important;
+  font-size: var(--text-base) !important;
+}
+
+/* A list field is a free-form tag editor rather than a picker: it has no dropdown to open, and
+   it wraps onto further lines as values accumulate. It therefore takes its column's full width -
+   the 280px bound above sizes a picker against its longest option, which says nothing about how
+   many addresses an operator trusts - and grows in height, where the single-line frame above
+   would paint the tags outside a box pinned at 40px. */
+.settings-field-control.is-string_list .ant-select,
+.settings-toggle-control.is-string_list .ant-select {
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+}
+
+.settings-field-control.is-string_list .ant-select {
+  min-height: 40px !important;
+}
+
+/* The tag itself keeps a single line's height: the 38px line above lets a chip fill the frame,
+   which turns each address into a 40px block where the wrapping editor expects a chip. */
+.settings-field-control.is-string_list .ant-select-selection-item {
+  line-height: 22px !important;
+}
+
+.config-mono-input {
+  font-family: var(--font-mono);
+}
+
+/* Square key action buttons: a 1px frame on the row's own actions, none on the glyphs that sit
+   beside the secret, which read as part of the key rather than as separate controls. */
+.config-key-action {
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-sm) !important;
+  background: var(--surface) !important;
+  color: var(--muted) !important;
+  cursor: pointer;
+  transition: color var(--motion-fast) var(--ease-standard), border-color var(--motion-fast) var(--ease-standard), background var(--motion-fast) var(--ease-standard);
+}
+
+.config-key-action.is-quiet {
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  border-color: transparent !important;
+  background: transparent !important;
+}
+
+.config-key-action:not(:disabled):hover {
+  color: var(--accent) !important;
+  border-color: var(--accent) !important;
+  background: var(--bg) !important;
+}
+
+.config-key-action.is-quiet:not(:disabled):hover {
+  border-color: transparent !important;
+  background: var(--hover) !important;
+}
+
+.config-key-action:disabled {
+  color: var(--meta) !important;
+  cursor: not-allowed;
+  opacity: .6;
+}
+
+@media (max-width: 900px) {
+  .settings-field-host-port {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+/* The configuration workbench on a phone: its toolbar stacks and its paired host/port fields
+   become one column. At the console's phone breakpoint, not a number of its own. */
+@media (max-width: 640px) {
+  .config-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  /* The title and the status pills wrap rather than share one squeezed line, and the title does
+     not shrink below its own text. It was shrinking to its min-content width, which for a CJK title
+     is one character - the measured defect was "配置面板" printed as four stacked glyphs beside the
+     mode picker, because a flex item may shrink below its content and a title has no break
+     opportunity to offer in exchange. */
+  .config-toolbar-left {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+  .config-toolbar-left .terminal-title {
+    flex: 0 0 auto;
+  }
+  .settings-toggle-row {
+    /* `minmax(0, 1fr)` rather than `1fr`: a bare `1fr` is `minmax(auto, 1fr)`, and `auto` is the
+       track's *min-content* width - which for a segmented control is the sum of its labels. A
+       three-item picker measured 456px inside a 358px card here, so the track stayed that wide and
+       the control spilled past the card's edge instead of shrinking with it. The zero minimum lets
+       the track take the width the card actually has. */
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .settings-toggle-control {
+    width: 100%;
+    justify-content: flex-start;
+    /* A flex item's default `min-width: auto` refuses to shrink below its content, so the picker
+       kept its 456px and overhung the card even once the grid track fitted. The control has to be
+       allowed to be narrower than its content for the picker's own wrapping to apply. */
+    min-width: 0;
+  }
+  .settings-toggle-control.is-string,
+  .settings-toggle-control.is-string_list,
+  .settings-toggle-control.is-select,
+  .settings-toggle-control.is-textarea {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+.config-page.has-dirty-bar {
+  padding-bottom: 112px !important;
+}
+
+/* ── Payload rules builder (rule builder) ───────────────────── */
+/* The section header above the panel already names it and carries the
+   description, so the group shell contributes no head of its own: it is a bare
+   container for the accordion, not a card. The `.settings-group-head` rule below
+   only applies when the panel is rendered under search results, where the header
+   names the search rather than the section. */
+.payload-builder-group {
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+.payload-builder-group .settings-group-head {
+  padding: 0 0 16px 0 !important;
+  border-bottom: 1px solid var(--border-soft);
+  margin-bottom: 16px;
+}
+
+/* ── OMC settings page ─────────────────────────────────────────────────────
+   The page reuses the config panel's own settings-group list rather than
+   inventing a second settings idiom: it is the same shape - a titled, bordered
+   group of label/control rows - and docs/design.md's checklist prefers open
+   section lists over card wrappers for settings. All this adds is the spacing
+   between the page's two groups. */
+.omc-settings-group { margin-bottom: 20px; }
+.theme-preset-grid {
+  display: grid;
+  /* Four columns: three registered palettes for the mode plus the operator's own. `minmax(0, 1fr)`
+     rather than a pixel floor - the cards carry their own `min-width: 0`, so the grid shrinks with
+     the card instead of overflowing it, which is the failure this row's control column is measured
+     for. */
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  /* A definite width, not `min(100%, 880px)`: the control column this sits in is sized `auto` so a
+     segmented picker stays inside its box, and a percentage against an auto-width parent is
+     circular - the grid would shrink to its content instead of dividing 880px into four cards.
+     `max-width: 100%` is what clamps it once the row stacks and the column becomes 100%. */
+  width: 880px;
+  max-width: 100%;
+}
+
+.theme-preset-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--fg);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--motion-fast) var(--ease-standard), background var(--motion-fast) var(--ease-standard);
+}
+
+.theme-preset-card:hover {
+  border-color: var(--muted);
+  background: var(--hover-inset);
+}
+
+.theme-preset-card.is-active {
+  border-color: var(--accent);
+  background: var(--selected-inset);
+}
+
+.theme-preset-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* One preset's palette as four colour bands, drawn wherever a preset has to be
+   recognisable without being applied (settings cards, header theme menu). */
+.theme-swatch {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 0.7fr 0.7fr;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+}
+
+.theme-swatch > span {
+  display: block;
+  min-width: 0;
+}
+
+.theme-preset-preview {
+  width: 100%;
+  height: 34px;
+}
+
+/* A flag is drawn at a fixed size so a language switch cannot resize the control it
+   sits in. The hairline border is the same one the swatches wear: several flags carry
+   a white field, which would otherwise dissolve into a light theme's surface. */
+.language-flag {
+  display: inline-block;
+  width: 18px;
+  height: 12px;
+  flex: none;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  vertical-align: -1px;
+}
+
+.language-flag > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.language-menu-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Both language codes occupy the same slot, so the trigger keeps one width in every
+   reading language. */
+.language-trigger-code {
+  display: inline-block;
+  min-width: 2ch;
+  text-align: center;
+}
+
+.theme-preset-name {
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+.theme-preset-desc {
+  color: var(--muted);
+  font-size: var(--text-xs);
+  line-height: 1.35;
+}
+
+/* The custom palette's card before anything has been authored: an empty slot that says "make one"
+   rather than a card showing a palette that does not exist yet. The dashed border is the one dashed
+   rule in the console and it is doing the one job dashes are for - marking a placeholder. */
+.theme-preset-card.is-custom.is-empty {
+  border-style: dashed;
+}
+
+.theme-preset-blank {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-style: dashed;
+  color: var(--muted);
+}
+
+/* The custom palette editor, directly beneath the chooser it belongs to. It is a sibling block
+   rather than part of the row's control column: nine token rows need the width of the card, and the
+   row's column is sized for a segmented picker. */
+.palette-editor {
+  margin: 0 20px 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.palette-editor-head {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.palette-editor-field {
+  display: flex;
+  min-width: 0;
+  flex: 0 1 auto;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.palette-editor-field-label {
+  color: var(--muted);
+  font-size: var(--text-xs);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.palette-editor-actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/* One row per authored token: what it paints, its colour, and what it measures against the page.
+   The ratio column is fixed-width so the numbers line up down the list - a column of ratios that
+   shifts sideways row by row cannot be compared by eye, which is the only thing it is for. */
+.palette-token-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 132px 84px;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 0;
+}
+
+.palette-token-name {
+  color: var(--fg-2);
+  font-size: var(--text-md);
+}
+
+.palette-token-ratio {
+  font-size: var(--text-sm);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The marker carries the verdict, not the number: a ratio of 3.1:1 is correct for a hint and short
+   for body text, so the colour is what says which of those the reader is looking at. */
+.palette-token-ratio.is-ok { color: var(--success); }
+.palette-token-ratio.is-low { color: var(--warn); }
+.palette-token-ratio.is-layer { color: var(--muted); }
+
+/* The note that the console is showing a mode other than the one selected. `--warn` because this is
+   a state the operator did not choose and has to be able to explain; a quiet grey line would read as
+   ordinary help text and invite the question "why did the whole console change?". */
+.palette-preview-note {
+  margin: 0;
+  padding: 8px 20px;
+  border-bottom: 1px solid var(--border-soft);
+  background: var(--bg);
+  color: var(--warn);
+  font-size: var(--text-sm);
+}
+/* The picker becomes a vertical list once the row stacks (see the page), and antd's `block` variant
+   only sets `display: flex` - it does not stretch the root. Left as-is the list shrank to its widest
+   label and sat in a narrow column beside empty space, so it is given the row's whole width here:
+   the options are the row's content at this width, not a control beside a description. */
+@media (max-width: 900px) {
+  .omc-settings-group .settings-toggle-control .ant-segmented { width: 100%; }
+  .theme-preset-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* The editor's three columns become a stack: a 132px colour control beside a fixed ratio column
+     cannot also hold a token name on a phone, and the ratio belongs under the colour it measures. */
+  .palette-token-row { grid-template-columns: minmax(0, 1fr) 132px; }
+  .palette-token-ratio { grid-column: 1 / -1; text-align: left; }
+  .palette-editor-actions { margin-left: 0; }
+}
+/* The config panel's rows hand every control a fixed 380px column, which suits its own text inputs
+   and switches. These are segmented pickers three or four items wide and measure 456px, so that
+   column overflowed - and because it is right-aligned inside its grid cell, the excess spilled
+   *left*, over the description beside it, which is what made the two read as a collision. Sizing the
+   column to its content keeps every picker inside the box that owns its fill.
+   Scoped to wide viewports: once the row stacks, the control takes the full track and the picker is a
+   vertical list, and a `width: auto` there would shrink it back to a narrow column beside empty
+   space. */
+@media (min-width: 901px) {
+  .omc-settings-group .settings-toggle-control { width: auto; }
+}
+
+@media (pointer: coarse) {
+  /* `manipulation` removes the double-tap-to-zoom delay from controls, which is where
+     the delay is felt as lag. It is deliberately not applied to the page: double-tap
+     zoom is how a reader enlarges a dense table, and taking it away would be an
+     accessibility regression dressed as a latency win. */
+  button, a, label, summary, .ant-segmented-item, .ant-tabs-tab, .ant-select-selector {
+    touch-action: manipulation;
+  }
+
+  /* iOS Safari zooms the whole page when a focused field is under 16px, and the design
+     system's base size is 14px, so every text control in the console triggered it. The
+     zoom is the browser's fix for an unreadable field - the field is what should change,
+     not the page's scale. This is also the rule that covers Monaco's hidden textarea,
+     which is an `input`-like element the editor library owns.
+
+     `!important` is deliberate here and is not a shortcut. antd injects its component styles
+     into the document at runtime, after this stylesheet, so an equal-specificity rule from
+     here loses on source order; and the console's own field wrappers
+     (`.settings-field-control`, `.settings-number-control`) raise specificity above it again.
+     Enumerating those wrappers would mean this floor silently stops applying the next time a
+     field gains one, which is the defect it exists to prevent. It is a device-level floor,
+     so it is meant to outrank the component layer. */
+  .ant-input,
+  .ant-input-affix-wrapper > input.ant-input,
+  .ant-input-textarea textarea,
+  .ant-input-number-input,
+  .ant-select-input,
+  .ant-picker-input > input,
+  textarea,
+  input {
+    font-size: var(--text-lg) !important;
+  }
+  /* The *displayed* text of a Select is deliberately left as the token sizes it: the browser
+     reads the size of the element it focuses, and that is the search input above, not this
+     label. Enlarging the label would trade the console's density for zoom that is already
+     prevented. */
+
+  /* Tabs and segmented items sit edge to edge, so they grow on the axis nothing else
+     occupies. A horizontal inset would steal the neighbour's taps, and on the request
+     page the segmented control is three options in a 350px row - there is no gap to take. */
+  .ant-tabs-nav-list .ant-tabs-tab { padding-block: 6px; }
+  .ant-segmented-item > .ant-segmented-item-label { min-height: 30px; display: flex; align-items: center; justify-content: center; }
+
+  /* Measured at 1x19px against the config page: the steppers are a mouse affordance that
+     cannot be hit by a finger, and `!important` for the same source-order reason as the
+     font floor above - antd keeps its own display value for this box. Keyboard entry and
+     the native numeric keypad remain, and an unusable control is worse than an absent one. */
+  .ant-input-number-actions { display: none !important; }
+  .ant-input-number-input { padding-inline-end: 8px; }
+
+  /* The hit area grows while the control keeps its drawn size: the spacing scale in
+     design.md §4 is what the console's density *is*, so enlarging every 28px button would
+     trade a reachability defect for a layout one.
+
+     **The scope is controls small in both dimensions.** A control that is wide - a labelled
+     text button, or any of the console's 32px-tall buttons, which is antd's own height
+     everywhere - is aimable even when it is short, so it keeps its box. What cannot be aimed
+     at is a control with no label and no width: an icon button.
+
+     `.config-key-action` and `.ant-drawer-close` are listed beside antd's icon-only variant
+     because they are the console's own dense controls rather than antd's: they are plain
+     buttons, so the first version of this rule missed them, and the browser probe missed the
+     gap in turn because its metric accepted an *ancestor* as a hit - which is exactly what a
+     probe just outside an unexpanded button lands on. A control added here must be a real
+     icon-sized control; adding a wide one would steal its neighbour's taps.
+
+     The remaining cost is stated rather than hidden: in a cluster whose gap is under 8px, two
+     adjacent 4px insets overlap, and the DOM-later control wins that band. The clusters that
+     are still that tight are the ones whose controls are wide enough not to need an inset. */
+  .ant-btn.ant-btn-icon-only,
+  .ant-drawer-close,
+  .config-key-action,
+  .ant-pagination-prev,
+  .ant-pagination-next,
+  .ant-input-clear-icon {
+    position: relative;
+  }
+  .ant-btn.ant-btn-icon-only::before,
+  .ant-drawer-close::before,
+  .config-key-action::before,
+  .ant-pagination-prev::before,
+  .ant-pagination-next::before,
+  .ant-input-clear-icon::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+  }
+}
+
+/* A conversation workspace (Playground, Agent) owns its scroll columns within the shell. */
+.workspace-route { height: 100%; min-height: 0; }
+
+/* Content-first phone tools share the existing spacing and surface tokens. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.action-menu-content {
+  display: flex;
+  flex-direction: column;
+  width: min(260px, calc(100vw - 40px));
+  max-height: calc(100dvh - 96px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  gap: 4px;
+}
+.action-menu-content .ant-btn {
+  min-height: 44px;
+  height: auto;
+  justify-content: flex-start;
+  white-space: normal;
+  text-align: start;
+}
+.action-menu-content > .ant-btn[aria-pressed="true"] {
+  background: var(--selected-inset);
+  font-weight: 600;
+}
+.action-menu-label { padding: 4px 12px; font-size: var(--text-sm); color: var(--muted); overflow-wrap: anywhere; }
+
+@media (max-width: 640px) {
+  :root { --app-header-height: 48px; }
+  .terminal-page { padding: 12px 12px 24px; }
+  .terminal-page-head { gap: 8px 12px; margin-bottom: 12px; align-items: center; }
+  /* The top bar already names the page one line above, so the page's own title is kept for a
+     screen reader and the document outline and not drawn a second time. What it shared a row
+     with - a live subtitle, the page's actions - moves up into its place; a head that held
+     nothing else takes no room at all. */
+  .terminal-page-head .terminal-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .terminal-page-head { position: relative; }
+  .terminal-page-head > .terminal-page-actions { margin-inline-start: auto; }
+  .terminal-page-heading:not(:has(> :not(.terminal-title))) { position: absolute; }
+  .terminal-page-head .terminal-subtitle { margin-top: 0; }
+  .terminal-page-head:not(:has(.terminal-page-actions, .request-actions, .terminal-page-heading > :not(.terminal-title))) { display: contents; }
+  .terminal-page-stack { gap: 12px; }
+  .terminal-page-stack > .terminal-page-head { margin-bottom: 0; }
+  .terminal-title, .config-toolbar-left .terminal-title { font-size: 18px; }
+  .terminal-subtitle { margin-top: 4px; overflow-wrap: anywhere; }
+  .terminal-page-actions { min-width: 0; max-width: 100%; gap: 8px; }
+  .app-header-actions { gap: 8px; }
+  .app-header-actions > .ant-btn { min-width: 40px; min-height: 40px; }
+  .app-header-left { flex: 1; }
+  .app-header .demo-chip { max-width: 64px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dashboard-tile .ant-card-body { padding: 12px; }
+  .toolbar.is-ruled { gap: 8px; margin-bottom: 12px; }
+  .config-toolbar-phone { position: static; padding: 0 0 12px; margin-bottom: 12px; gap: 8px; }
+  .config-toolbar-phone .config-toolbar-left { flex-wrap: nowrap; gap: 8px; width: 100%; justify-content: space-between; }
+  .config-toolbar-phone .ant-segmented { flex-shrink: 0; }
+  .settings-group-head, .settings-group-body { padding: 12px; }
+  .settings-group-head { gap: 8px; }
+  .settings-toggle-row { gap: 8px; padding-block: 12px; }
+  .config-page.has-dirty-bar { padding-bottom: calc(var(--config-dirty-height, 0px) + max(12px, env(safe-area-inset-bottom)) + 24px) !important; }
+  .ant-modal .ant-modal-title { overflow-wrap: anywhere; }
+  .ant-modal .ant-modal-footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+  .ant-modal .ant-modal-footer > .ant-btn { margin-inline-start: 0; min-height: 40px; }
+  .ant-drawer .ant-drawer-body { min-width: 0; }
+}
+.phone-filter-disclosure { width: 100%; min-width: 0; }
+.phone-filter-disclosure > summary { min-height: 44px; cursor: pointer; padding-block: 10px; color: var(--fg-2); }
+.phone-filter-current { margin-inline-start: 8px; font-size: var(--text-sm); color: var(--muted); overflow-wrap: anywhere; }
+.phone-filter-content { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 8px; }
+.phone-filter-content > .ant-select { width: 100%; min-width: 0; }

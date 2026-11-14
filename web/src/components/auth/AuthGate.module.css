@@ -1,0 +1,564 @@
+.authRoot {
+  --pm-sky-1: #07111f;
+  --pm-sky-2: #0d2138;
+  --pm-sky-3: #173958;
+  --pm-horizon-glow: rgba(56, 189, 248, 0.22);
+  --pm-amber-glow: rgba(251, 191, 36, 0.28);
+  --pm-hill-1: #0d2238;
+  --pm-hill-2: #0a1a2d;
+  --pm-hill-3: #071322;
+  --pm-water: #06101d;
+  --pm-line: rgba(148, 197, 244, 0.28);
+  --pm-orb-core: #fff5d6;
+  --pm-orb-halo: #fbbf24;
+  --pm-prism-top: rgba(186, 230, 253, 0.88);
+  --pm-prism-left: rgba(56, 189, 248, 0.56);
+  --pm-prism-right: rgba(14, 116, 144, 0.72);
+  --pm-prism-stroke: rgba(224, 242, 254, 0.85);
+  --pm-tower-wall: #162a42;
+  --pm-tower-roof: #0c1829;
+  --pm-story-fg: #f1f6fb;
+  --pm-story-fg-2: rgba(219, 234, 254, 0.82);
+  --pm-story-muted: rgba(186, 212, 238, 0.68);
+  --pm-story-eyebrow: #7dd3fc;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1.28fr) minmax(420px, 1fr);
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+}
+
+.authRoot[data-mode='light'] {
+  --pm-sky-1: #d4e6f5;
+  --pm-sky-2: #e7f1fa;
+  --pm-sky-3: #f7efe2;
+  --pm-horizon-glow: rgba(14, 147, 179, 0.18);
+  --pm-amber-glow: rgba(245, 158, 11, 0.26);
+  --pm-hill-1: #9ab9d3;
+  --pm-hill-2: #769bb9;
+  --pm-hill-3: #517898;
+  --pm-water: #3d6280;
+  --pm-line: rgba(28, 78, 118, 0.24);
+  --pm-orb-core: #fff9e6;
+  --pm-orb-halo: #f59e0b;
+  --pm-prism-top: rgba(255, 255, 255, 0.94);
+  --pm-prism-left: rgba(56, 189, 248, 0.62);
+  --pm-prism-right: rgba(2, 132, 199, 0.72);
+  --pm-prism-stroke: rgba(255, 255, 255, 0.95);
+  --pm-tower-wall: #f3ede2;
+  --pm-tower-roof: #355673;
+  --pm-story-fg: #12263a;
+  --pm-story-fg-2: rgba(23, 50, 77, 0.82);
+  --pm-story-muted: rgba(240, 247, 253, 0.92);
+  --pm-story-eyebrow: #0b698b;
+}
+
+/* Left Story & Animated Panorama Pane */
+.storyPane {
+  position: relative;
+  overflow: hidden;
+  min-height: 100%;
+  background: linear-gradient(180deg, var(--pm-sky-1) 0%, var(--pm-sky-2) 54%, var(--pm-sky-3) 100%);
+  user-select: none;
+}
+
+.panoramaWrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 70%;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 18%);
+}
+
+.panoramaSvg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.storyVeil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(760px 420px at 18% 16%, var(--pm-horizon-glow), transparent 70%),
+    linear-gradient(180deg, transparent 48%, rgba(6, 16, 29, 0.16) 100%);
+}
+
+.storyContent {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 44px 56px 38px;
+}
+
+.brandRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.brandName {
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  color: var(--pm-story-fg);
+}
+
+.brandTag {
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--pm-story-eyebrow);
+  background: color-mix(in srgb, var(--pm-story-eyebrow) 13%, transparent);
+  border: 1px solid color-mix(in srgb, var(--pm-story-eyebrow) 28%, transparent);
+}
+
+.verseBlock {
+  max-width: 560px;
+  margin-bottom: 40vh;
+}
+
+.verseEyebrow {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--pm-story-eyebrow);
+  margin-bottom: 16px;
+}
+
+.verseTitle {
+  margin: 0;
+  font-weight: 600;
+  font-size: clamp(34px, 3.6vw, 52px);
+  line-height: 1.26;
+  letter-spacing: 0.06em;
+  color: var(--pm-story-fg);
+}
+
+.verseDesc {
+  margin: 18px 0 0;
+  font-size: 15.5px;
+  line-height: 1.7;
+  letter-spacing: 0.04em;
+  color: var(--pm-story-fg-2);
+  max-width: 470px;
+}
+
+.storyFoot {
+  font-style: normal;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: var(--pm-story-muted);
+  text-shadow: 0 1px 8px rgba(4, 12, 24, 0.38);
+}
+
+/* Right Form Pane */
+.formPane {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 40px;
+  background:
+    radial-gradient(580px 380px at 100% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%),
+    radial-gradient(500px 340px at 0% 100%, color-mix(in srgb, var(--accent) 6%, transparent), transparent 72%),
+    var(--bg);
+}
+
+.topToolbar {
+  position: absolute;
+  top: 20px;
+  right: 22px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toolBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+  color: var(--fg-2);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+}
+
+.toolBtn:hover {
+  color: var(--fg);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  background: var(--surface);
+}
+
+.authCard {
+  position: relative;
+  z-index: 2;
+  width: min(412px, 100%);
+  padding: 38px 36px 30px;
+  border-radius: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow:
+    0 24px 56px -20px rgba(8, 21, 38, 0.24),
+    0 4px 16px -4px rgba(8, 21, 38, 0.08);
+  animation: cardReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.authCard::before {
+  content: '';
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%);
+  opacity: 0.7;
+}
+
+.mobileBrand {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.mobileBrand strong {
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  color: var(--fg);
+}
+
+.cardEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.diamond {
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  border-radius: 1.5px;
+  background: var(--accent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 650;
+  letter-spacing: 0.03em;
+  color: var(--fg);
+}
+
+.cardDesc {
+  margin: 8px 0 24px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--fg-3);
+}
+
+.errorBox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 13px;
+  margin: -2px 0 16px;
+  border-radius: 12px;
+  background: color-mix(in srgb, #ef4444 10%, var(--surface));
+  border: 1px solid color-mix(in srgb, #ef4444 34%, var(--border));
+  color: var(--fg);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.errorIcon {
+  color: #ef4444;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.submitBtn {
+  height: 46px !important;
+  border-radius: 13px !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em;
+  margin-top: 6px;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 14px 28px -14px var(--accent) !important;
+}
+
+.cardFoot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 18px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--fg-3);
+}
+
+/* Loading state while checking /api/v1/auth/me */
+.waitScreen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--fg-3);
+  font-size: 13.5px;
+  letter-spacing: 0.22em;
+}
+
+.waitSeal {
+  animation: sealBreathe 2.4s ease-in-out infinite;
+}
+
+/* SVG Panorama Motion */
+.prismFloat {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: prismLevitate 6.4s ease-in-out infinite;
+}
+
+.ringOrbitSlow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbitSpin 36s linear infinite;
+}
+
+.ringOrbitReverse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbitSpinReverse 28s linear infinite;
+}
+
+.streamFlow {
+  stroke-dasharray: 18 26;
+  animation: streamDash 5.2s linear infinite;
+}
+
+.streamFlowFast {
+  stroke-dasharray: 12 28;
+  animation: streamDash 3.8s linear infinite;
+}
+
+.harmonicFlow {
+  stroke-dasharray: 26 18;
+  animation: harmonicDash 3.4s linear infinite;
+}
+
+.beaconGlow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: beaconPulse 4.2s ease-in-out infinite;
+}
+
+.twinkleStar {
+  animation: starTwinkle 4.5s ease-in-out infinite;
+}
+
+.twinkleDelay1 {
+  animation-delay: -1.4s;
+}
+
+.twinkleDelay2 {
+  animation-delay: -2.9s;
+}
+
+.cloudDrift {
+  animation: cloudFloat 22s ease-in-out infinite alternate;
+}
+
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sealBreathe {
+  50% {
+    transform: scale(0.93);
+    opacity: 0.72;
+  }
+}
+
+@keyframes prismLevitate {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes streamDash {
+  from {
+    stroke-dashoffset: 88;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes harmonicDash {
+  from {
+    stroke-dashoffset: 88;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes beaconPulse {
+  0%, 100% {
+    opacity: 0.78;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.07);
+  }
+}
+
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.98;
+  }
+}
+
+@keyframes cloudFloat {
+  from {
+    transform: translateX(-14px);
+  }
+  to {
+    transform: translateX(16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prismFloat,
+  .ringOrbitSlow,
+  .ringOrbitReverse,
+  .streamFlow,
+  .streamFlowFast,
+  .harmonicFlow,
+  .beaconGlow,
+  .twinkleStar,
+  .cloudDrift,
+  .waitSeal,
+  .authCard {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 960px) {
+  .authRoot {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 270px auto;
+  }
+
+  .storyContent {
+    padding: 24px 24px 18px;
+  }
+
+  .verseBlock {
+    margin-bottom: 0;
+  }
+
+  .verseTitle {
+    font-size: 28px;
+  }
+
+  .verseDesc,
+  .storyFoot,
+  .brandRow {
+    display: none;
+  }
+
+  .panoramaWrap {
+    height: 82%;
+  }
+
+  .formPane {
+    position: static;
+    padding: 24px 18px 48px;
+    align-items: flex-start;
+  }
+
+  .authCard {
+    padding: 28px 22px 24px;
+    margin-top: -54px;
+  }
+
+  .mobileBrand {
+    display: inline-flex;
+  }
+
+  .topToolbar {
+    top: 14px;
+    right: 14px;
+  }
+}

@@ -1,0 +1,541 @@
+/* ── Inline Model & Channel Hyperlinks ─────────────────────────────────────── */
+
+.model-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 2px 7px 2px 5px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  vertical-align: baseline;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+  text-align: left;
+}
+
+.model-link[data-interactive='true']:hover {
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  border-color: color-mix(in srgb, var(--accent) 30%, var(--border));
+  color: var(--accent);
+}
+
+.model-link[data-interactive='false'] {
+  cursor: default;
+}
+
+.model-link-inline {
+  gap: 4px;
+  padding: 0 6px 0 5px;
+  margin: 1px 2px;
+  border-radius: 5px;
+  border: 1px solid color-mix(in srgb, var(--fg) 12%, transparent);
+  background: color-mix(in srgb, var(--fg) 5%, transparent);
+  font-size: 0.9em;
+  line-height: 1.38;
+  vertical-align: baseline;
+}
+
+.model-link-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.model-link-name {
+  align-self: baseline;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.channel-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border));
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+  color: var(--fg);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  vertical-align: baseline;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+}
+
+.channel-chip:hover {
+  background: color-mix(in srgb, var(--accent) 15%, var(--surface));
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  color: var(--accent);
+}
+
+.channel-chip[data-disabled='true'] {
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.channel-chip-inline {
+  gap: 4px;
+  padding: 0 7px;
+  margin: 1px 2px;
+  font-size: 0.9em;
+  line-height: 1.38;
+  vertical-align: baseline;
+}
+
+.channel-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #10b981;
+  flex-shrink: 0;
+  align-self: center;
+}
+
+.channel-dot[data-disabled='true'] {
+  background: var(--muted);
+}
+
+.channel-id-tag {
+  align-self: baseline;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.channel-chip-name {
+  align-self: baseline;
+  line-height: inherit;
+}
+
+/* ── Hover Context Tooltip Card (Max 5 Items + Highlight + Ellipsis) ───────── */
+
+.tip-card {
+  min-width: 248px;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--fg);
+}
+
+.tip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.tip-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--fg);
+  min-width: 0;
+}
+
+.tip-title span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tip-count {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  color: var(--fg-2);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tip-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tip-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  color: var(--fg-2);
+  transition: background 0.12s ease;
+}
+
+.tip-item[data-clickable='true'] {
+  cursor: pointer;
+}
+
+.tip-item[data-clickable='true']:hover {
+  background: var(--surface);
+  color: var(--fg);
+}
+
+.tip-item[data-highlight='true'] {
+  background: color-mix(in srgb, var(--accent) 13%, var(--surface));
+  border-color: color-mix(in srgb, var(--accent) 36%, var(--border));
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.tip-item-main {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.tip-item-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tip-item-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  font-size: 11px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tip-current-badge {
+  padding: 0 5px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--accent-on, #fff);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.tip-ellipsis {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 8px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.tip-foot {
+  padding-top: 5px;
+  border-top: 1px solid var(--border-soft);
+  color: var(--accent);
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+/* ── Beautified Two-Row Pricing Markdown Table ─────────────────────────────── */
+
+.table-card {
+  margin: 10px 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--elevated, var(--surface));
+  overflow-x: auto;
+}
+
+.rich-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.rich-table thead {
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+}
+
+.rich-table th {
+  padding: 7px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--fg-2);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.th-group {
+  text-align: center !important;
+  color: var(--fg) !important;
+  border-left: 1px solid var(--border-soft);
+  border-right: 1px solid var(--border-soft);
+  background: color-mix(in srgb, var(--fg) 3%, var(--surface));
+  padding-top: 6px !important;
+  padding-bottom: 5px !important;
+}
+
+.th-sub {
+  text-align: right !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  color: var(--muted) !important;
+  padding: 5px 9px !important;
+}
+
+.th-sub-first {
+  border-left: 1px solid var(--border-soft);
+}
+
+.th-sub-last {
+  border-right: 1px solid var(--border-soft);
+}
+
+.th-center {
+  text-align: center !important;
+}
+
+.rich-table tbody tr {
+  border-bottom: 1px solid var(--border-soft);
+  transition: background 0.12s ease;
+}
+
+.rich-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.rich-table tbody tr:hover {
+  background: color-mix(in srgb, var(--fg) 3.5%, transparent);
+}
+
+.rich-table td {
+  padding: 8px 10px;
+  vertical-align: middle;
+  color: var(--fg);
+}
+
+.td-nowrap {
+  white-space: nowrap;
+}
+
+.td-price {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  padding: 8px 9px !important;
+  font-size: 12px;
+}
+
+.td-price-first {
+  border-left: 1px solid var(--border-soft);
+}
+
+.td-price-last {
+  border-right: 1px solid var(--border-soft);
+}
+
+.td-price-strong {
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.price-zero {
+  color: var(--fg-2);
+}
+
+.price-unknown {
+  color: var(--muted);
+  opacity: 0.65;
+}
+
+.td-center {
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Source / Basis Tag */
+.source-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--fg) 5%, transparent);
+  border: 1px solid var(--border-soft);
+  color: var(--fg-2);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+/* Comparison / Status Pill Badges (matching AgentArtifactCard) */
+.delta-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: nowrap;
+  border: 1px solid var(--border-soft);
+  background: var(--surface);
+  color: var(--fg-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.delta-pill[data-tone='neutral'] {
+  font-weight: 500;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--fg) 4%, transparent);
+}
+
+.delta-pill[data-tone='warn'] {
+  background: color-mix(in srgb, #f59e0b 14%, transparent);
+  color: #d97706;
+  border-color: color-mix(in srgb, #f59e0b 32%, transparent);
+}
+
+:global([data-theme-mode='dark']) .delta-pill[data-tone='warn'] {
+  color: #fbbf24;
+}
+
+.delta-pill[data-tone='success'] {
+  background: color-mix(in srgb, #16a34a 13%, transparent);
+  color: #15803d;
+  border-color: color-mix(in srgb, #16a34a 30%, transparent);
+}
+
+:global([data-theme-mode='dark']) .delta-pill[data-tone='success'] {
+  color: #4ade80;
+}
+
+.delta-pill[data-tone='info'] {
+  background: color-mix(in srgb, #0284c7 13%, transparent);
+  color: #0369a1;
+  border-color: color-mix(in srgb, #0284c7 28%, transparent);
+}
+
+:global([data-theme-mode='dark']) .delta-pill[data-tone='info'] {
+  color: #38bdf8;
+}
+
+/* ── Channel Models Modal ──────────────────────────────────────────────────── */
+
+.modal-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.modal-channels-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.modal-channel-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--fg-2);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.modal-channel-tab:hover {
+  border-color: var(--accent);
+  color: var(--fg);
+}
+
+.modal-channel-tab[data-active='true'] {
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.modal-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.modal-stats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.modal-stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  color: var(--fg-2);
+  font-size: 12px;
+}
+
+.modal-stat-pill strong {
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.modal-table-scroll {
+  max-height: 440px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.modal-row-highlight {
+  background: color-mix(in srgb, var(--accent) 12%, transparent) !important;
+}
+
+.modal-mapped-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--fg-2);
+}

@@ -1,0 +1,2460 @@
+{
+  "schema_version": "1",
+  "updated_at": "2026-11-13",
+  "description": "Verified historical and retired official/platform model prices per 1,000,000 tokens. Preserved as bundled_baseline legacy records when no longer listed on live vendor pricing pages.",
+  "models": [
+    {
+      "source_id": "deepseek",
+      "official_id": "deepseek-v4-flash",
+      "display_name": "DeepSeek-V4-Flash",
+      "currency": "CNY",
+      "input": "2",
+      "cache_read": "0.04",
+      "output": "8",
+      "legacy_note": "DeepSeek 官方旧模型名（仍可调用，现由 DeepSeek-V4.1-Flash-1017 提供服务并按 Flash 价格计费）",
+      "released_at": "2026-04-24"
+    },
+    {
+      "source_id": "deepseek",
+      "official_id": "deepseek-v4-flash-vision-exp",
+      "display_name": "DeepSeek-V4-Flash-Vision-Exp",
+      "currency": "CNY",
+      "input": "2",
+      "cache_read": "0.04",
+      "output": "8",
+      "legacy_note": "DeepSeek 官方旧模型名（仍可调用，现由 DeepSeek-V4.1-Flash-1017 提供服务并按 Flash 价格计费）",
+      "released_at": "2026-08-21"
+    },
+    {
+      "source_id": "deepseek",
+      "official_id": "deepseek-v3",
+      "display_name": "DeepSeek-V3",
+      "currency": "CNY",
+      "input": "2",
+      "cache_read": "0.5",
+      "output": "8",
+      "legacy_note": "DeepSeek-V3 官方常规标准定价（已下线并由 DeepSeek-V4 系列接替）",
+      "released_at": "2024-12-26"
+    },
+    {
+      "source_id": "deepseek",
+      "official_id": "deepseek-v3-0324",
+      "display_name": "DeepSeek-V3-0324",
+      "currency": "CNY",
+      "input": "2",
+      "cache_read": "0.5",
+      "output": "8",
+      "legacy_note": "DeepSeek-V3 (0324) 官方历史标准定价（现行官方价格表已不再提供）",
+      "released_at": "2025-03-24"
+    },
+    {
+      "source_id": "deepseek",
+      "official_id": "deepseek-v3.1",
+      "display_name": "DeepSeek-V3.1",
+      "currency": "CNY",
+      "input": "4",
+      "cache_read": "0.5",
+      "output": "12",
+      "legacy_note": "DeepSeek-V3.1 官方历史标准定价（2025 年 9 月起执行标准价，已归档）",
+      "released_at": "2025-08-21"
+    },
+    {
+      "source_id": "deepseek",
+      "official_id": "deepseek-v3.1-terminus",
+      "display_name": "DeepSeek-V3.1-Terminus",
+      "currency": "CNY",
+      "input": "4",
+      "cache_read": "0.5",
+      "output": "12",
+      "legacy_note": "DeepSeek-V3.1-Terminus 官方历史标准定价（现行官方价格表已不再提供）",
+      "released_at": "2025-09-22"
+    },
+    {
+      "source_id": "deepseek",
+      "official_id": "deepseek-v3.2",
+      "display_name": "DeepSeek-V3.2",
+      "currency": "CNY",
+      "input": "2",
+      "cache_read": "0.2",
+      "output": "3",
+      "legacy_note": "DeepSeek-V3.2 官方历史标准定价（稀疏注意力架构降价版，已由 V4 系列接替）",
+      "released_at": "2025-12-01"
+    },
+    {
+      "source_id": "deepseek",
+      "official_id": "deepseek-v3.2-exp",
+      "display_name": "DeepSeek-V3.2-Exp",
+      "currency": "CNY",
+      "input": "2",
+      "cache_read": "0.2",
+      "output": "3",
+      "legacy_note": "DeepSeek-V3.2-Exp 实验版官方历史定价（已退役下线）",
+      "released_at": "2025-09-29"
+    },
+    {
+      "source_id": "deepseek",
+      "official_id": "deepseek-r1",
+      "display_name": "DeepSeek-R1",
+      "currency": "CNY",
+      "input": "4",
+      "cache_read": "1",
+      "output": "16",
+      "legacy_note": "DeepSeek-R1 第一代推理模型官方标准定价（现行官方价格表已不再提供）",
+      "released_at": "2025-01-20"
+    },
+    {
+      "source_id": "deepseek",
+      "official_id": "deepseek-r1-0528",
+      "display_name": "DeepSeek-R1-0528",
+      "currency": "CNY",
+      "input": "4",
+      "cache_read": "1",
+      "output": "16",
+      "legacy_note": "DeepSeek-R1 (0528) 官方历史标准定价（现行官方价格表已不再提供）",
+      "released_at": "2025-05-28"
+    },
+    {
+      "source_id": "deepseek",
+      "official_id": "deepseek-chat",
+      "display_name": "DeepSeek-Chat (Legacy Alias)",
+      "currency": "CNY",
+      "input": "2",
+      "cache_read": "0.5",
+      "output": "8",
+      "legacy_note": "DeepSeek V3 时代官方对话接口路由名（现行官方已切换为 deepseek-flash / deepseek-v4-pro）",
+      "released_at": "2024-05-06"
+    },
+    {
+      "source_id": "deepseek",
+      "official_id": "deepseek-reasoner",
+      "display_name": "DeepSeek-Reasoner (Legacy Alias)",
+      "currency": "CNY",
+      "input": "4",
+      "cache_read": "1",
+      "output": "16",
+      "legacy_note": "DeepSeek R1 时代官方推理接口路由名（现行官方价格表已不再提供）",
+      "released_at": "2025-01-20"
+    },
+    {
+      "source_id": "deepseek",
+      "official_id": "deepseek-v2.5",
+      "display_name": "DeepSeek-V2.5",
+      "currency": "CNY",
+      "input": "1",
+      "cache_read": "0.1",
+      "output": "2",
+      "legacy_note": "DeepSeek-V2.5 官方历史定价（2024 年通用与代码融合版，已退役下线）",
+      "released_at": "2024-09-05"
+    },
+    {
+      "source_id": "deepseek",
+      "official_id": "deepseek-v2",
+      "display_name": "DeepSeek-V2",
+      "currency": "CNY",
+      "input": "1",
+      "cache_read": "0.1",
+      "output": "2",
+      "legacy_note": "DeepSeek-V2 官方历史定价（初代硬盘缓存 MoE 模型，已退役下线）",
+      "released_at": "2024-05-06"
+    },
+    {
+      "source_id": "deepseek",
+      "official_id": "deepseek-coder",
+      "display_name": "DeepSeek-Coder-V2",
+      "currency": "CNY",
+      "input": "1",
+      "cache_read": "0.1",
+      "output": "2",
+      "legacy_note": "DeepSeek-Coder-V2 官方历史定价（已合并至通用主线并下架）",
+      "released_at": "2023-11"
+    },
+    {
+      "source_id": "openai",
+      "official_id": "gpt-4.5-preview",
+      "display_name": "GPT-4.5 Preview",
+      "currency": "USD",
+      "input": "75",
+      "cache_read": "37.5",
+      "output": "150",
+      "legacy_note": "OpenAI GPT-4.5 Preview 官方历史定价（已正式退役下线）",
+      "released_at": "2025-02-27"
+    },
+    {
+      "source_id": "openai",
+      "official_id": "gpt-4.1-nano",
+      "display_name": "GPT-4.1 Nano",
+      "currency": "USD",
+      "input": "0.1",
+      "cache_read": "0.025",
+      "output": "0.4",
+      "legacy_note": "OpenAI GPT-4.1 Nano 官方历史定价（现行官方主价格表已由新一代 Nano 接替）",
+      "released_at": "2025-04-14"
+    },
+    {
+      "source_id": "openai",
+      "official_id": "o4-mini",
+      "display_name": "OpenAI o4-mini",
+      "currency": "USD",
+      "input": "1.1",
+      "cache_read": "0.275",
+      "output": "4.4",
+      "legacy_note": "OpenAI o4-mini 官方历史标准定价（现行官方主价格表已不再列出）",
+      "released_at": "2025-04-16"
+    },
+    {
+      "source_id": "openai",
+      "official_id": "o3-mini",
+      "display_name": "OpenAI o3-mini",
+      "currency": "USD",
+      "input": "1.1",
+      "cache_read": "0.55",
+      "output": "4.4",
+      "legacy_note": "OpenAI o3-mini 官方历史标准定价（已由后续推理模型接替）",
+      "released_at": "2025-01-31"
+    },
+    {
+      "source_id": "openai",
+      "official_id": "o1",
+      "display_name": "OpenAI o1",
+      "currency": "USD",
+      "input": "15",
+      "cache_read": "7.5",
+      "output": "60",
+      "legacy_note": "OpenAI o1 初代正式版推理模型官方历史定价（已退役下线）",
+      "released_at": "2024-12-05"
+    },
+    {
+      "source_id": "openai",
+      "official_id": "o1-preview",
+      "display_name": "OpenAI o1-preview",
+      "currency": "USD",
+      "input": "15",
+      "cache_read": "7.5",
+      "output": "60",
+      "legacy_note": "OpenAI o1-preview 预览版官方历史定价（已退役下线）",
+      "released_at": "2024-09-12"
+    },
+    {
+      "source_id": "openai",
+      "official_id": "o1-mini",
+      "display_name": "OpenAI o1-mini",
+      "currency": "USD",
+      "input": "1.1",
+      "cache_read": "0.55",
+      "output": "4.4",
+      "legacy_note": "OpenAI o1-mini 官方历史定价（退役前标准价，已下线）",
+      "released_at": "2024-09-12"
+    },
+    {
+      "source_id": "openai",
+      "official_id": "gpt-4o-2024-05-13",
+      "display_name": "GPT-4o (2024-05-13)",
+      "currency": "USD",
+      "input": "5",
+      "output": "15",
+      "legacy_note": "OpenAI GPT-4o 首发快照版官方历史定价（现行官方价格表已不再提供）",
+      "released_at": "2024-05-13"
+    },
+    {
+      "source_id": "openai",
+      "official_id": "gpt-4o-2024-08-06",
+      "display_name": "GPT-4o (2024-08-06)",
+      "currency": "USD",
+      "input": "2.5",
+      "cache_read": "1.25",
+      "output": "10",
+      "legacy_note": "OpenAI GPT-4o (2024-08-06) 快照版官方历史定价",
+      "released_at": "2024-08-06"
+    },
+    {
+      "source_id": "openai",
+      "official_id": "gpt-4o-2024-11-20",
+      "display_name": "GPT-4o (2024-11-20)",
+      "currency": "USD",
+      "input": "2.5",
+      "cache_read": "1.25",
+      "output": "10",
+      "legacy_note": "OpenAI GPT-4o (2024-11-20) 快照版官方历史定价",
+      "released_at": "2024-11-20"
+    },
+    {
+      "source_id": "openai",
+      "official_id": "gpt-4o-mini-2024-07-18",
+      "display_name": "GPT-4o mini (2024-07-18)",
+      "currency": "USD",
+      "input": "0.15",
+      "cache_read": "0.075",
+      "output": "0.6",
+      "legacy_note": "OpenAI GPT-4o mini (2024-07-18) 快照版官方历史定价",
+      "released_at": "2024-07-18"
+    },
+    {
+      "source_id": "openai",
+      "official_id": "chatgpt-4o-latest",
+      "display_name": "ChatGPT-4o Latest",
+      "currency": "USD",
+      "input": "5",
+      "output": "15",
+      "legacy_note": "OpenAI ChatGPT-4o 动态版官方历史定价（已被 chat-latest 取代）",
+      "released_at": "2024-08-14"
+    },
+    {
+      "source_id": "openai",
+      "official_id": "gpt-4-turbo",
+      "display_name": "GPT-4 Turbo",
+      "currency": "USD",
+      "input": "10",
+      "output": "30",
+      "legacy_note": "OpenAI GPT-4 Turbo 128K 官方历史标准定价（已退役下线）",
+      "released_at": "2024-04-09"
+    },
+    {
+      "source_id": "openai",
+      "official_id": "gpt-4-turbo-2024-04-09",
+      "display_name": "GPT-4 Turbo (2024-04-09)",
+      "currency": "USD",
+      "input": "10",
+      "output": "30",
+      "legacy_note": "OpenAI GPT-4 Turbo (2024-04-09) 官方历史定价（已退役下线）",
+      "released_at": "2024-04-09"
+    },
+    {
+      "source_id": "openai",
+      "official_id": "gpt-4-0125-preview",
+      "display_name": "GPT-4 Turbo Preview (0125)",
+      "currency": "USD",
+      "input": "10",
+      "output": "30",
+      "legacy_note": "OpenAI GPT-4 0125 Preview 官方历史定价（已退役下线）",
+      "released_at": "2024-01-25"
+    },
+    {
+      "source_id": "openai",
+      "official_id": "gpt-4-1106-preview",
+      "display_name": "GPT-4 Turbo Preview (1106)",
+      "currency": "USD",
+      "input": "10",
+      "output": "30",
+      "legacy_note": "OpenAI GPT-4 1106 Preview 官方历史定价（已退役下线）",
+      "released_at": "2023-11-06"
+    },
+    {
+      "source_id": "openai",
+      "official_id": "gpt-4-vision-preview",
+      "display_name": "GPT-4 Vision Preview",
+      "currency": "USD",
+      "input": "10",
+      "output": "30",
+      "legacy_note": "OpenAI GPT-4 Vision Preview 官方历史定价（已退役下线）",
+      "released_at": "2023-11-06"
+    },
+    {
+      "source_id": "openai",
+      "official_id": "gpt-4",
+      "display_name": "GPT-4 (8K)",
+      "currency": "USD",
+      "input": "30",
+      "output": "60",
+      "legacy_note": "OpenAI GPT-4 (8K) 经典版官方历史定价（现行主价格表已归档）",
+      "released_at": "2023-03-14"
+    },
+    {
+      "source_id": "openai",
+      "official_id": "gpt-4-0613",
+      "display_name": "GPT-4 (0613)",
+      "currency": "USD",
+      "input": "30",
+      "output": "60",
+      "legacy_note": "OpenAI GPT-4 (0613) 官方历史定价（已归档）",
+      "released_at": "2023-06-13"
+    },
+    {
+      "source_id": "openai",
+      "official_id": "gpt-4-32k",
+      "display_name": "GPT-4 (32K)",
+      "currency": "USD",
+      "input": "60",
+      "output": "120",
+      "legacy_note": "OpenAI GPT-4 (32K) 官方历史定价（已正式停用下线）",
+      "released_at": "2023-03-14"
+    },
+    {
+      "source_id": "openai",
+      "official_id": "gpt-3.5-turbo",
+      "display_name": "GPT-3.5 Turbo",
+      "currency": "USD",
+      "input": "0.5",
+      "output": "1.5",
+      "legacy_note": "OpenAI GPT-3.5 Turbo (0125 标准价) 官方历史定价（已归档）",
+      "released_at": "2023-03"
+    },
+    {
+      "source_id": "openai",
+      "official_id": "gpt-3.5-turbo-0125",
+      "display_name": "GPT-3.5 Turbo (0125)",
+      "currency": "USD",
+      "input": "0.5",
+      "output": "1.5",
+      "legacy_note": "OpenAI GPT-3.5 Turbo (0125) 官方历史定价（已归档）",
+      "released_at": "2024-01-25"
+    },
+    {
+      "source_id": "openai",
+      "official_id": "gpt-3.5-turbo-1106",
+      "display_name": "GPT-3.5 Turbo (1106)",
+      "currency": "USD",
+      "input": "1",
+      "output": "2",
+      "legacy_note": "OpenAI GPT-3.5 Turbo (1106) 官方历史定价（已退役）",
+      "released_at": "2023-11-06"
+    },
+    {
+      "source_id": "openai",
+      "official_id": "gpt-3.5-turbo-0613",
+      "display_name": "GPT-3.5 Turbo (0613)",
+      "currency": "USD",
+      "input": "1.5",
+      "output": "2",
+      "legacy_note": "OpenAI GPT-3.5 Turbo (0613) 官方历史定价（已退役下线）",
+      "released_at": "2023-06-13"
+    },
+    {
+      "source_id": "openai",
+      "official_id": "gpt-3.5-turbo-16k",
+      "display_name": "GPT-3.5 Turbo 16K",
+      "currency": "USD",
+      "input": "3",
+      "output": "4",
+      "legacy_note": "OpenAI GPT-3.5 Turbo 16K (0613) 官方历史定价（已退役下线）",
+      "released_at": "2023-06-13"
+    },
+    {
+      "source_id": "openai",
+      "official_id": "gpt-3.5-turbo-instruct",
+      "display_name": "GPT-3.5 Turbo Instruct",
+      "currency": "USD",
+      "input": "1.5",
+      "output": "2",
+      "legacy_note": "OpenAI GPT-3.5 Turbo Instruct 补全模型官方历史定价（已归档）",
+      "released_at": "2023-09"
+    },
+    {
+      "source_id": "openai",
+      "official_id": "davinci-002",
+      "display_name": "Davinci-002",
+      "currency": "USD",
+      "input": "2",
+      "output": "2",
+      "legacy_note": "OpenAI Davinci-002 基座补全模型官方历史定价（已归档）",
+      "released_at": "2023-08-22"
+    },
+    {
+      "source_id": "openai",
+      "official_id": "babbage-002",
+      "display_name": "Babbage-002",
+      "currency": "USD",
+      "input": "0.4",
+      "output": "0.4",
+      "legacy_note": "OpenAI Babbage-002 基座补全模型官方历史定价（已归档）",
+      "released_at": "2023-08-22"
+    },
+    {
+      "source_id": "anthropic",
+      "official_id": "claude-3-7-sonnet-20250219",
+      "display_name": "Claude 3.7 Sonnet (20250219)",
+      "currency": "USD",
+      "input": "3",
+      "cache_read": "0.3",
+      "cache_write": "3.75",
+      "output": "15",
+      "legacy_note": "Anthropic Claude 3.7 Sonnet 官方历史定价（已由 Claude 4/5 系列接替）",
+      "released_at": "2025-02-24"
+    },
+    {
+      "source_id": "anthropic",
+      "official_id": "claude-3-7-sonnet-latest",
+      "display_name": "Claude 3.7 Sonnet",
+      "currency": "USD",
+      "input": "3",
+      "cache_read": "0.3",
+      "cache_write": "3.75",
+      "output": "15",
+      "legacy_note": "Anthropic Claude 3.7 Sonnet 别名历史官方定价（现行官方价格表已归档）",
+      "released_at": "2025-02-24"
+    },
+    {
+      "source_id": "anthropic",
+      "official_id": "claude-3-5-sonnet-20241022",
+      "display_name": "Claude 3.5 Sonnet (20241022)",
+      "currency": "USD",
+      "input": "3",
+      "cache_read": "0.3",
+      "cache_write": "3.75",
+      "output": "15",
+      "legacy_note": "Anthropic Claude 3.5 Sonnet v2 官方历史定价（已退役下线）",
+      "released_at": "2024-10-22"
+    },
+    {
+      "source_id": "anthropic",
+      "official_id": "claude-3-5-sonnet-20240620",
+      "display_name": "Claude 3.5 Sonnet (20240620)",
+      "currency": "USD",
+      "input": "3",
+      "cache_read": "0.3",
+      "cache_write": "3.75",
+      "output": "15",
+      "legacy_note": "Anthropic Claude 3.5 Sonnet v1 官方历史定价（已退役下线）",
+      "released_at": "2024-06-20"
+    },
+    {
+      "source_id": "anthropic",
+      "official_id": "claude-3-5-sonnet-latest",
+      "display_name": "Claude 3.5 Sonnet",
+      "currency": "USD",
+      "input": "3",
+      "cache_read": "0.3",
+      "cache_write": "3.75",
+      "output": "15",
+      "legacy_note": "Anthropic Claude 3.5 Sonnet 官方历史定价（已退役下线）",
+      "released_at": "2024-10-22"
+    },
+    {
+      "source_id": "anthropic",
+      "official_id": "claude-3-5-haiku-20241022",
+      "display_name": "Claude 3.5 Haiku (20241022)",
+      "currency": "USD",
+      "input": "0.8",
+      "cache_read": "0.08",
+      "cache_write": "1",
+      "output": "4",
+      "legacy_note": "Anthropic Claude 3.5 Haiku 官方历史定价（已由 Haiku 4.5/5.5 接替）",
+      "released_at": "2024-10-22"
+    },
+    {
+      "source_id": "anthropic",
+      "official_id": "claude-3-5-haiku-latest",
+      "display_name": "Claude 3.5 Haiku",
+      "currency": "USD",
+      "input": "0.8",
+      "cache_read": "0.08",
+      "cache_write": "1",
+      "output": "4",
+      "legacy_note": "Anthropic Claude 3.5 Haiku 别名官方历史定价（现行官方价格表已归档）",
+      "released_at": "2024-10-22"
+    },
+    {
+      "source_id": "anthropic",
+      "official_id": "claude-3-opus-20240229",
+      "display_name": "Claude 3 Opus (20240229)",
+      "currency": "USD",
+      "input": "15",
+      "cache_read": "1.5",
+      "cache_write": "18.75",
+      "output": "75",
+      "legacy_note": "Anthropic Claude 3 Opus 官方历史定价（已正式退役下线）",
+      "released_at": "2024-02-29"
+    },
+    {
+      "source_id": "anthropic",
+      "official_id": "claude-3-opus-latest",
+      "display_name": "Claude 3 Opus",
+      "currency": "USD",
+      "input": "15",
+      "cache_read": "1.5",
+      "cache_write": "18.75",
+      "output": "75",
+      "legacy_note": "Anthropic Claude 3 Opus 别名官方历史定价（已正式退役下线）",
+      "released_at": "2024-02-29"
+    },
+    {
+      "source_id": "anthropic",
+      "official_id": "claude-3-sonnet-20240229",
+      "display_name": "Claude 3 Sonnet (20240229)",
+      "currency": "USD",
+      "input": "3",
+      "output": "15",
+      "legacy_note": "Anthropic Claude 3 Sonnet 官方历史定价（已正式退役下线）",
+      "released_at": "2024-02-29"
+    },
+    {
+      "source_id": "anthropic",
+      "official_id": "claude-3-haiku-20240307",
+      "display_name": "Claude 3 Haiku (20240307)",
+      "currency": "USD",
+      "input": "0.25",
+      "cache_read": "0.03",
+      "cache_write": "0.3",
+      "output": "1.25",
+      "legacy_note": "Anthropic Claude 3 Haiku 官方历史定价（已归档）",
+      "released_at": "2024-03-07"
+    },
+    {
+      "source_id": "anthropic",
+      "official_id": "claude-2.1",
+      "display_name": "Claude 2.1",
+      "currency": "USD",
+      "input": "8",
+      "output": "24",
+      "legacy_note": "Anthropic Claude 2.1 官方历史定价（200K 上下文初代版，已退役下线）",
+      "released_at": "2023-11-21"
+    },
+    {
+      "source_id": "anthropic",
+      "official_id": "claude-2.0",
+      "display_name": "Claude 2.0",
+      "currency": "USD",
+      "input": "8",
+      "output": "24",
+      "legacy_note": "Anthropic Claude 2.0 官方历史定价（已退役下线）",
+      "released_at": "2023-07-11"
+    },
+    {
+      "source_id": "anthropic",
+      "official_id": "claude-instant-1.2",
+      "display_name": "Claude Instant 1.2",
+      "currency": "USD",
+      "input": "0.8",
+      "output": "2.4",
+      "legacy_note": "Anthropic Claude Instant 1.2 官方历史定价（已退役下线）",
+      "released_at": "2023-08-09"
+    },
+    {
+      "source_id": "google-gemini",
+      "official_id": "gemini-2.0-flash",
+      "display_name": "Gemini 2.0 Flash",
+      "currency": "USD",
+      "input": "0.1",
+      "cache_read": "0.025",
+      "output": "0.4",
+      "legacy_note": "Google Gemini 2.0 Flash 官方历史定价（已由 Gemini 2.5 / 3.x 系列接替）",
+      "released_at": "2025-02-05"
+    },
+    {
+      "source_id": "google-gemini",
+      "official_id": "gemini-2.0-flash-001",
+      "display_name": "Gemini 2.0 Flash (001)",
+      "currency": "USD",
+      "input": "0.1",
+      "cache_read": "0.025",
+      "output": "0.4",
+      "legacy_note": "Google Gemini 2.0 Flash 001 官方历史定价（已归档）",
+      "released_at": "2025-02-05"
+    },
+    {
+      "source_id": "google-gemini",
+      "official_id": "gemini-2.0-flash-lite",
+      "display_name": "Gemini 2.0 Flash-Lite",
+      "currency": "USD",
+      "input": "0.075",
+      "output": "0.3",
+      "legacy_note": "Google Gemini 2.0 Flash-Lite 官方历史定价（已由新一代 Flash-Lite 接替）",
+      "released_at": "2025-02"
+    },
+    {
+      "source_id": "google-gemini",
+      "official_id": "gemini-1.5-pro",
+      "display_name": "Gemini 1.5 Pro",
+      "currency": "USD",
+      "input": "1.25",
+      "cache_read": "0.3125",
+      "output": "5",
+      "legacy_note": "Google Gemini 1.5 Pro (≤128K 标准档) 官方历史定价（已退役下线）",
+      "released_at": "2024-02-15"
+    },
+    {
+      "source_id": "google-gemini",
+      "official_id": "gemini-1.5-pro-002",
+      "display_name": "Gemini 1.5 Pro (002)",
+      "currency": "USD",
+      "input": "1.25",
+      "cache_read": "0.3125",
+      "output": "5",
+      "legacy_note": "Google Gemini 1.5 Pro 002 降价后官方历史定价（已退役下线）",
+      "released_at": "2024-09-24"
+    },
+    {
+      "source_id": "google-gemini",
+      "official_id": "gemini-1.5-pro-001",
+      "display_name": "Gemini 1.5 Pro (001)",
+      "currency": "USD",
+      "input": "3.5",
+      "output": "10.5",
+      "legacy_note": "Google Gemini 1.5 Pro 001 首发官方历史定价（已退役下线）",
+      "released_at": "2024-05-14"
+    },
+    {
+      "source_id": "google-gemini",
+      "official_id": "gemini-1.5-flash",
+      "display_name": "Gemini 1.5 Flash",
+      "currency": "USD",
+      "input": "0.075",
+      "cache_read": "0.01875",
+      "output": "0.3",
+      "legacy_note": "Google Gemini 1.5 Flash (≤128K 标准档) 官方历史定价（已退役下线）",
+      "released_at": "2024-05-14"
+    },
+    {
+      "source_id": "google-gemini",
+      "official_id": "gemini-1.5-flash-002",
+      "display_name": "Gemini 1.5 Flash (002)",
+      "currency": "USD",
+      "input": "0.075",
+      "cache_read": "0.01875",
+      "output": "0.3",
+      "legacy_note": "Google Gemini 1.5 Flash 002 官方历史定价（已退役下线）",
+      "released_at": "2024-09-24"
+    },
+    {
+      "source_id": "google-gemini",
+      "official_id": "gemini-1.5-flash-8b",
+      "display_name": "Gemini 1.5 Flash-8B",
+      "currency": "USD",
+      "input": "0.0375",
+      "cache_read": "0.01",
+      "output": "0.15",
+      "legacy_note": "Google Gemini 1.5 Flash-8B 官方历史定价（已退役下线）",
+      "released_at": "2024-10-03"
+    },
+    {
+      "source_id": "google-gemini",
+      "official_id": "gemini-1.0-pro",
+      "display_name": "Gemini 1.0 Pro",
+      "currency": "USD",
+      "input": "0.5",
+      "output": "1.5",
+      "legacy_note": "Google Gemini 1.0 Pro 初代文本模型官方历史定价（已正式停服）",
+      "released_at": "2023-12-13"
+    },
+    {
+      "source_id": "xai",
+      "official_id": "grok-4-0709",
+      "display_name": "Grok 4 (0709)",
+      "currency": "USD",
+      "input": "3",
+      "output": "15",
+      "legacy_note": "xAI Grok 4 (0709) 首发版本官方历史定价（已由 Grok 4.20+ 系列接替）",
+      "released_at": "2025-07-09"
+    },
+    {
+      "source_id": "xai",
+      "official_id": "grok-3",
+      "display_name": "Grok 3",
+      "currency": "USD",
+      "input": "3",
+      "output": "15",
+      "legacy_note": "xAI Grok 3 官方历史标准定价（现行官方价格表已不再提供）",
+      "released_at": "2025-02-18"
+    },
+    {
+      "source_id": "xai",
+      "official_id": "grok-3-fast",
+      "display_name": "Grok 3 Fast",
+      "currency": "USD",
+      "input": "5",
+      "output": "25",
+      "legacy_note": "xAI Grok 3 Fast 高速通道官方历史定价（现行官方价格表已归档）",
+      "released_at": "2025-02"
+    },
+    {
+      "source_id": "xai",
+      "official_id": "grok-3-mini",
+      "display_name": "Grok 3 Mini",
+      "currency": "USD",
+      "input": "0.3",
+      "output": "0.5",
+      "legacy_note": "xAI Grok 3 Mini 轻量推理模型官方历史定价（已归档）",
+      "released_at": "2025-02-18"
+    },
+    {
+      "source_id": "xai",
+      "official_id": "grok-3-mini-fast",
+      "display_name": "Grok 3 Mini Fast",
+      "currency": "USD",
+      "input": "0.6",
+      "output": "4",
+      "legacy_note": "xAI Grok 3 Mini Fast 高速版官方历史定价（已归档）",
+      "released_at": "2025-02"
+    },
+    {
+      "source_id": "xai",
+      "official_id": "grok-2-1212",
+      "display_name": "Grok 2 (1212)",
+      "currency": "USD",
+      "input": "2",
+      "output": "10",
+      "legacy_note": "xAI Grok 2 (2024-12) 官方历史定价（已退役下线）",
+      "released_at": "2024-12-12"
+    },
+    {
+      "source_id": "xai",
+      "official_id": "grok-2-vision-1212",
+      "display_name": "Grok 2 Vision (1212)",
+      "currency": "USD",
+      "input": "2",
+      "output": "10",
+      "legacy_note": "xAI Grok 2 Vision (2024-12) 官方历史定价（已退役下线）",
+      "released_at": "2024-12-12"
+    },
+    {
+      "source_id": "xai",
+      "official_id": "grok-beta",
+      "display_name": "Grok Beta",
+      "currency": "USD",
+      "input": "5",
+      "output": "15",
+      "legacy_note": "xAI Grok 公测初代 API 模型官方历史定价（已停用）",
+      "released_at": "2024-11-04"
+    },
+    {
+      "source_id": "xai",
+      "official_id": "grok-vision-beta",
+      "display_name": "Grok Vision Beta",
+      "currency": "USD",
+      "input": "5",
+      "output": "15",
+      "legacy_note": "xAI Grok Vision 公测初代模型官方历史定价（已停用）",
+      "released_at": "2024-11-04"
+    },
+    {
+      "source_id": "alibaba-qwen",
+      "official_id": "qwen-turbo",
+      "display_name": "通义千问-Turbo",
+      "currency": "CNY",
+      "input": "0.3",
+      "output": "0.6",
+      "legacy_note": "阿里云百炼 qwen-turbo 官方历史标准定价（已逐步由 qwen-flash 系列接替）"
+    },
+    {
+      "source_id": "alibaba-qwen",
+      "official_id": "qwen-turbo-latest",
+      "display_name": "通义千问-Turbo (Latest)",
+      "currency": "CNY",
+      "input": "0.3",
+      "output": "0.6",
+      "legacy_note": "阿里云百炼 qwen-turbo-latest 历史标准定价（已由 qwen-flash 接替）"
+    },
+    {
+      "source_id": "alibaba-qwen",
+      "official_id": "qwen-coder-plus",
+      "display_name": "Qwen-Coder-Plus",
+      "currency": "CNY",
+      "input": "3.5",
+      "output": "7",
+      "legacy_note": "阿里云百炼 Qwen-Coder-Plus 官方历史定价（现行百炼主表已归档）"
+    },
+    {
+      "source_id": "alibaba-qwen",
+      "official_id": "qwen-coder-turbo",
+      "display_name": "Qwen-Coder-Turbo",
+      "currency": "CNY",
+      "input": "2",
+      "output": "6",
+      "legacy_note": "阿里云百炼 Qwen-Coder-Turbo 官方历史定价（已由 qwen3-coder-flash 接替）"
+    },
+    {
+      "source_id": "alibaba-qwen",
+      "official_id": "qwq-plus",
+      "display_name": "QwQ-Plus",
+      "currency": "CNY",
+      "input": "1.6",
+      "output": "4",
+      "legacy_note": "阿里云百炼 QwQ-Plus 推理模型官方历史定价（已合入 Qwen3.x 思考模式）",
+      "released_at": "2025-03-05"
+    },
+    {
+      "source_id": "alibaba-qwen",
+      "official_id": "qwq-32b",
+      "display_name": "QwQ-32B",
+      "currency": "CNY",
+      "input": "2",
+      "output": "6",
+      "legacy_note": "阿里云百炼 QwQ-32B 开源托管官方历史定价（现行主表已不再列出）",
+      "released_at": "2025-03-05"
+    },
+    {
+      "source_id": "alibaba-qwen",
+      "official_id": "qwen-vl-max",
+      "display_name": "通义千问-VL-Max",
+      "currency": "CNY",
+      "input": "1.6",
+      "output": "4",
+      "legacy_note": "阿里云百炼 qwen-vl-max 视觉旗舰历史定价（已由 Qwen3.5/3.8 全模态系列接替）"
+    },
+    {
+      "source_id": "alibaba-qwen",
+      "official_id": "qwen-vl-plus",
+      "display_name": "通义千问-VL-Plus",
+      "currency": "CNY",
+      "input": "0.8",
+      "output": "2",
+      "legacy_note": "阿里云百炼 qwen-vl-plus 视觉模型历史定价（已由 qwen3-vl-plus 接替）"
+    },
+    {
+      "source_id": "alibaba-qwen",
+      "official_id": "qwen2.5-72b-instruct",
+      "display_name": "Qwen2.5-72B-Instruct",
+      "currency": "CNY",
+      "input": "4",
+      "output": "12",
+      "legacy_note": "阿里云百炼 Qwen2.5-72B-Instruct 官方历史托管定价（已归档）",
+      "released_at": "2024-09-19"
+    },
+    {
+      "source_id": "alibaba-qwen",
+      "official_id": "qwen2.5-32b-instruct",
+      "display_name": "Qwen2.5-32B-Instruct",
+      "currency": "CNY",
+      "input": "2",
+      "output": "6",
+      "legacy_note": "阿里云百炼 Qwen2.5-32B-Instruct 官方历史托管定价（已归档）",
+      "released_at": "2024-09-19"
+    },
+    {
+      "source_id": "alibaba-qwen",
+      "official_id": "qwen2.5-14b-instruct",
+      "display_name": "Qwen2.5-14B-Instruct",
+      "currency": "CNY",
+      "input": "1",
+      "output": "3",
+      "legacy_note": "阿里云百炼 Qwen2.5-14B-Instruct 官方历史托管定价（已归档）",
+      "released_at": "2024-09-19"
+    },
+    {
+      "source_id": "alibaba-qwen",
+      "official_id": "qwen2.5-7b-instruct",
+      "display_name": "Qwen2.5-7B-Instruct",
+      "currency": "CNY",
+      "input": "0.5",
+      "output": "1",
+      "legacy_note": "阿里云百炼 Qwen2.5-7B-Instruct 官方历史托管定价（已归档）",
+      "released_at": "2024-09-19"
+    },
+    {
+      "source_id": "alibaba-qwen",
+      "official_id": "deepseek-v3",
+      "display_name": "DeepSeek-V3 (百炼托管)",
+      "currency": "CNY",
+      "input": "2",
+      "output": "8",
+      "legacy_note": "阿里云百炼托管 DeepSeek-V3 历史标准渠道价（已由 V4 系列接替）",
+      "released_at": "2024-12-26"
+    },
+    {
+      "source_id": "alibaba-qwen",
+      "official_id": "deepseek-r1",
+      "display_name": "DeepSeek-R1 (百炼托管)",
+      "currency": "CNY",
+      "input": "4",
+      "output": "16",
+      "legacy_note": "阿里云百炼托管 DeepSeek-R1 历史标准渠道价（现行主表已不再列出）",
+      "released_at": "2025-01-20"
+    },
+    {
+      "source_id": "zhipu",
+      "official_id": "GLM-4.6",
+      "display_name": "GLM-4.6",
+      "currency": "CNY",
+      "input": "2",
+      "cache_read": "0.4",
+      "output": "8",
+      "legacy_note": "智谱开放平台 GLM-4.6 官方历史标准定价（已由 GLM-5 系列接替）",
+      "released_at": "2025-09-30"
+    },
+    {
+      "source_id": "zhipu",
+      "official_id": "GLM-4.5",
+      "display_name": "GLM-4.5",
+      "currency": "CNY",
+      "input": "2",
+      "cache_read": "0.4",
+      "output": "8",
+      "legacy_note": "智谱开放平台 GLM-4.5 旗舰版官方历史标准定价（现行官方价格表已归档）",
+      "released_at": "2025-07-28"
+    },
+    {
+      "source_id": "zhipu",
+      "official_id": "GLM-4",
+      "display_name": "GLM-4 (Classic)",
+      "currency": "CNY",
+      "input": "100",
+      "output": "100",
+      "legacy_note": "智谱初代 GLM-4 (含 GLM-4-0520) 官方历史刊例价（后续由 GLM-4-Plus 接替）",
+      "released_at": "2024-01"
+    },
+    {
+      "source_id": "zhipu",
+      "official_id": "GLM-4-0520",
+      "display_name": "GLM-4-0520",
+      "currency": "CNY",
+      "input": "100",
+      "output": "100",
+      "legacy_note": "智谱 GLM-4-0520 快照版官方历史刊例价（已归档）",
+      "released_at": "2024-05-20"
+    },
+    {
+      "source_id": "zhipu",
+      "official_id": "GLM-4-Air",
+      "display_name": "GLM-4-Air",
+      "currency": "CNY",
+      "input": "0.5",
+      "output": "0.5",
+      "legacy_note": "智谱 GLM-4-Air 调价后官方历史定价（现行已升级为 GLM-4-Air-250414 / GLM-4.5-Air）",
+      "released_at": "2024-06"
+    },
+    {
+      "source_id": "zhipu",
+      "official_id": "GLM-4-Flash",
+      "display_name": "GLM-4-Flash",
+      "currency": "CNY",
+      "input": "0",
+      "output": "0",
+      "legacy_note": "智谱 GLM-4-Flash 经典免费版历史记录（现行已升级为 GLM-4-Flash-250414）",
+      "released_at": "2025-04-14"
+    },
+    {
+      "source_id": "zhipu",
+      "official_id": "GLM-4V",
+      "display_name": "GLM-4V",
+      "currency": "CNY",
+      "input": "50",
+      "output": "50",
+      "legacy_note": "智谱初代视觉模型 GLM-4V 官方历史定价（已由 GLM-4.6V / GLM-5V 接替）"
+    },
+    {
+      "source_id": "zhipu",
+      "official_id": "GLM-3-Turbo",
+      "display_name": "GLM-3-Turbo",
+      "currency": "CNY",
+      "input": "1",
+      "output": "1",
+      "legacy_note": "智谱经典 GLM-3-Turbo 降价后官方历史定价（已退役下线）"
+    },
+    {
+      "source_id": "moonshot-kimi",
+      "official_id": "kimi-k2.5",
+      "display_name": "Kimi K2.5",
+      "currency": "CNY",
+      "input": "4",
+      "cache_read": "0.7",
+      "output": "21",
+      "legacy_note": "Moonshot Kimi K2.5 官方历史定价（官方已下线，推荐迁移至 Kimi K3 系列）",
+      "released_at": "2026-01-27"
+    },
+    {
+      "source_id": "moonshot-kimi",
+      "official_id": "kimi-k2-0905-preview",
+      "display_name": "Kimi K2 (0905 Preview)",
+      "currency": "CNY",
+      "input": "4",
+      "cache_read": "1",
+      "output": "16",
+      "legacy_note": "Moonshot Kimi K2 0905 预览版官方历史定价（已正式下线）",
+      "released_at": "2025-09-05"
+    },
+    {
+      "source_id": "moonshot-kimi",
+      "official_id": "kimi-k2-0711-preview",
+      "display_name": "Kimi K2 (0711 Preview)",
+      "currency": "CNY",
+      "input": "4",
+      "cache_read": "1",
+      "output": "16",
+      "legacy_note": "Moonshot Kimi K2 0711 首发预览版官方历史定价（已正式下线）",
+      "released_at": "2025-07-11"
+    },
+    {
+      "source_id": "moonshot-kimi",
+      "official_id": "kimi-k2-turbo-preview",
+      "display_name": "Kimi K2 Turbo Preview",
+      "currency": "CNY",
+      "input": "8",
+      "cache_read": "1",
+      "output": "58",
+      "legacy_note": "Moonshot Kimi K2 Turbo 高速预览版官方历史定价（已正式下线）"
+    },
+    {
+      "source_id": "moonshot-kimi",
+      "official_id": "kimi-k2-thinking",
+      "display_name": "Kimi K2 Thinking",
+      "currency": "CNY",
+      "input": "4",
+      "cache_read": "1",
+      "output": "16",
+      "legacy_note": "Moonshot Kimi K2 Thinking 思考模型官方历史定价（已正式下线）",
+      "released_at": "2025-11-06"
+    },
+    {
+      "source_id": "moonshot-kimi",
+      "official_id": "moonshot-v1-8k",
+      "display_name": "Moonshot v1 8K",
+      "currency": "CNY",
+      "input": "2",
+      "output": "10",
+      "legacy_note": "Moonshot v1 8K 调价后官方历史定价（v1 全系列已正式停服下线）",
+      "released_at": "2024-02"
+    },
+    {
+      "source_id": "moonshot-kimi",
+      "official_id": "moonshot-v1-32k",
+      "display_name": "Moonshot v1 32K",
+      "currency": "CNY",
+      "input": "5",
+      "output": "20",
+      "legacy_note": "Moonshot v1 32K 调价后官方历史定价（v1 全系列已正式停服下线）",
+      "released_at": "2024-02"
+    },
+    {
+      "source_id": "moonshot-kimi",
+      "official_id": "moonshot-v1-128k",
+      "display_name": "Moonshot v1 128K",
+      "currency": "CNY",
+      "input": "10",
+      "output": "30",
+      "legacy_note": "Moonshot v1 128K 调价后官方历史定价（v1 全系列已正式停服下线）",
+      "released_at": "2024-02"
+    },
+    {
+      "source_id": "minimax-cn",
+      "official_id": "MiniMax-M2.7",
+      "display_name": "MiniMax-M2.7",
+      "currency": "CNY",
+      "input": "2.1",
+      "cache_read": "0.42",
+      "output": "8.4",
+      "legacy_note": "MiniMax-M2.7 官方历史标准定价（已由 MiniMax-M3 系列接替）",
+      "released_at": "2026-03-18"
+    },
+    {
+      "source_id": "minimax-cn",
+      "official_id": "MiniMax-M2.5",
+      "display_name": "MiniMax-M2.5",
+      "currency": "CNY",
+      "input": "2.1",
+      "cache_read": "0.42",
+      "output": "8.4",
+      "legacy_note": "MiniMax-M2.5 官方历史标准定价（现行国内官方价格表已归档）",
+      "released_at": "2026-02"
+    },
+    {
+      "source_id": "minimax-cn",
+      "official_id": "MiniMax-M2.1",
+      "display_name": "MiniMax-M2.1",
+      "currency": "CNY",
+      "input": "2.1",
+      "output": "8.4",
+      "legacy_note": "MiniMax-M2.1 官方历史标准定价（现行国内官方价格表已归档）",
+      "released_at": "2025-12-22"
+    },
+    {
+      "source_id": "minimax-cn",
+      "official_id": "MiniMax-M2",
+      "display_name": "MiniMax-M2",
+      "currency": "CNY",
+      "input": "2.1",
+      "output": "8.4",
+      "legacy_note": "MiniMax-M2 官方历史标准定价（已由 M3 系列接替）",
+      "released_at": "2025-10-27"
+    },
+    {
+      "source_id": "minimax-cn",
+      "official_id": "MiniMax-Text-01",
+      "display_name": "MiniMax-Text-01",
+      "currency": "CNY",
+      "input": "1",
+      "output": "8",
+      "legacy_note": "MiniMax-01 线性注意力长文本基座官方历史定价（已归档）",
+      "released_at": "2025-01-15"
+    },
+    {
+      "source_id": "minimax-cn",
+      "official_id": "MiniMax-VL-01",
+      "display_name": "MiniMax-VL-01",
+      "currency": "CNY",
+      "input": "1",
+      "output": "8",
+      "legacy_note": "MiniMax-VL-01 多模态模型官方历史定价（已归档）",
+      "released_at": "2025-01-15"
+    },
+    {
+      "source_id": "minimax-cn",
+      "official_id": "abab6.5-chat",
+      "display_name": "abab6.5-chat",
+      "currency": "CNY",
+      "input": "30",
+      "output": "30",
+      "legacy_note": "MiniMax abab6.5-chat 万亿 MoE 经典模型官方历史定价（已退役）"
+    },
+    {
+      "source_id": "minimax-cn",
+      "official_id": "abab6.5s-chat",
+      "display_name": "abab6.5s-chat",
+      "currency": "CNY",
+      "input": "10",
+      "output": "10",
+      "legacy_note": "MiniMax abab6.5s-chat 官方标准历史刊例价（已退役）"
+    },
+    {
+      "source_id": "minimax-cn",
+      "official_id": "abab5.5-chat",
+      "display_name": "abab5.5-chat",
+      "currency": "CNY",
+      "input": "15",
+      "output": "15",
+      "legacy_note": "MiniMax abab5.5-chat 早期对话模型官方历史定价（已退役）"
+    },
+    {
+      "source_id": "minimax-cn",
+      "official_id": "abab5.5s-chat",
+      "display_name": "abab5.5s-chat",
+      "currency": "CNY",
+      "input": "5",
+      "output": "5",
+      "legacy_note": "MiniMax abab5.5s-chat 轻量对话模型官方历史定价（已退役）"
+    },
+    {
+      "source_id": "bytedance-ark",
+      "official_id": "doubao-seed-1.6",
+      "display_name": "Doubao-Seed-1.6",
+      "currency": "CNY",
+      "input": "0.8",
+      "output": "8",
+      "legacy_note": "火山方舟 Doubao-Seed-1.6 (≤32K 标准区间) 官方历史定价（已由 Seed 2.0/2.1 接替）",
+      "released_at": "2025-06-11"
+    },
+    {
+      "source_id": "bytedance-ark",
+      "official_id": "doubao-seed-1.6-thinking",
+      "display_name": "Doubao-Seed-1.6-Thinking",
+      "currency": "CNY",
+      "input": "0.8",
+      "output": "8",
+      "legacy_note": "火山方舟 Doubao-Seed-1.6-Thinking (≤32K 标准区间) 官方历史定价（已归档）",
+      "released_at": "2025-06-11"
+    },
+    {
+      "source_id": "bytedance-ark",
+      "official_id": "doubao-seed-1.6-flash",
+      "display_name": "Doubao-Seed-1.6-Flash",
+      "currency": "CNY",
+      "input": "0.15",
+      "output": "1.5",
+      "legacy_note": "火山方舟 Doubao-Seed-1.6-Flash (≤32K 标准区间) 官方历史定价（已归档）",
+      "released_at": "2025-06-11"
+    },
+    {
+      "source_id": "bytedance-ark",
+      "official_id": "doubao-1.5-pro-32k",
+      "display_name": "Doubao-1.5-Pro-32K",
+      "currency": "CNY",
+      "input": "0.8",
+      "cache_read": "0.16",
+      "output": "2",
+      "legacy_note": "火山方舟豆包 1.5 Pro 32K 官方历史标准定价（已由 Seed 系列接替）",
+      "released_at": "2025-01-22"
+    },
+    {
+      "source_id": "bytedance-ark",
+      "official_id": "doubao-1.5-pro-256k",
+      "display_name": "Doubao-1.5-Pro-256K",
+      "currency": "CNY",
+      "input": "0.8",
+      "cache_read": "0.16",
+      "output": "2",
+      "legacy_note": "火山方舟豆包 1.5 Pro 256K 降价后官方历史定价（已由 Seed 系列接替）",
+      "released_at": "2025-01-22"
+    },
+    {
+      "source_id": "bytedance-ark",
+      "official_id": "doubao-1.5-lite-32k",
+      "display_name": "Doubao-1.5-Lite-32K",
+      "currency": "CNY",
+      "input": "0.3",
+      "output": "0.6",
+      "legacy_note": "火山方舟豆包 1.5 Lite 32K 官方历史定价（已归档）",
+      "released_at": "2025-01-22"
+    },
+    {
+      "source_id": "bytedance-ark",
+      "official_id": "doubao-pro-32k",
+      "display_name": "Doubao-Pro-32K",
+      "currency": "CNY",
+      "input": "0.8",
+      "output": "2",
+      "legacy_note": "火山方舟初代豆包 Pro 32K 官方历史定价（已退役）"
+    },
+    {
+      "source_id": "bytedance-ark",
+      "official_id": "doubao-pro-4k",
+      "display_name": "Doubao-Pro-4K",
+      "currency": "CNY",
+      "input": "0.8",
+      "output": "2",
+      "legacy_note": "火山方舟初代豆包 Pro 4K 官方历史定价（已退役）"
+    },
+    {
+      "source_id": "bytedance-ark",
+      "official_id": "doubao-lite-32k",
+      "display_name": "Doubao-Lite-32K",
+      "currency": "CNY",
+      "input": "0.3",
+      "output": "0.6",
+      "legacy_note": "火山方舟初代豆包 Lite 32K 官方历史定价（已退役）"
+    },
+    {
+      "source_id": "bytedance-ark",
+      "official_id": "doubao-lite-4k",
+      "display_name": "Doubao-Lite-4K",
+      "currency": "CNY",
+      "input": "0.3",
+      "output": "0.6",
+      "legacy_note": "火山方舟初代豆包 Lite 4K 官方历史定价（已退役）"
+    },
+    {
+      "source_id": "bytedance-ark",
+      "official_id": "deepseek-v3",
+      "display_name": "DeepSeek-V3 (火山方舟)",
+      "currency": "CNY",
+      "input": "2",
+      "output": "8",
+      "legacy_note": "火山方舟托管 DeepSeek-V3 历史标准渠道价（已由 V4 系列接替）",
+      "released_at": "2024-12-26"
+    },
+    {
+      "source_id": "bytedance-ark",
+      "official_id": "deepseek-r1",
+      "display_name": "DeepSeek-R1 (火山方舟)",
+      "currency": "CNY",
+      "input": "4",
+      "output": "16",
+      "legacy_note": "火山方舟托管 DeepSeek-R1 历史标准渠道价（现行主表已不再列出）",
+      "released_at": "2025-01-20"
+    },
+    {
+      "source_id": "tencent-hunyuan",
+      "official_id": "hunyuan-a13b",
+      "display_name": "混元 A13B",
+      "currency": "CNY",
+      "input": "0.5",
+      "output": "2",
+      "legacy_note": "腾讯混元 hunyuan-a13b 官方历史标准定价（已归档）"
+    },
+    {
+      "source_id": "tencent-hunyuan",
+      "official_id": "hunyuan-translation",
+      "display_name": "混元 Translation",
+      "currency": "CNY",
+      "input": "1.2",
+      "output": "3.6",
+      "legacy_note": "腾讯混元翻译模型 hunyuan-translation 官方历史定价（现已升级至 hy-mt2 系列）"
+    },
+    {
+      "source_id": "tencent-hunyuan",
+      "official_id": "hunyuan-translation-lite",
+      "display_name": "混元 Translation Lite",
+      "currency": "CNY",
+      "input": "1",
+      "output": "3",
+      "legacy_note": "腾讯混元轻量翻译模型 hunyuan-translation-lite 官方历史定价（现已升级至 hy-mt2 系列）"
+    },
+    {
+      "source_id": "tencent-hunyuan",
+      "official_id": "hunyuan-turbos-latest",
+      "display_name": "混元 TurboS",
+      "currency": "CNY",
+      "input": "0.8",
+      "output": "2",
+      "legacy_note": "腾讯混元 TurboS 快思考模型官方历史定价（现已迁移升级至 hy3 / hy4 系列）",
+      "released_at": "2025-02"
+    },
+    {
+      "source_id": "tencent-hunyuan",
+      "official_id": "hunyuan-t1-latest",
+      "display_name": "混元 T1",
+      "currency": "CNY",
+      "input": "1",
+      "output": "4",
+      "legacy_note": "腾讯混元 T1 深度推理模型官方历史定价（现已升级至 hy3 / hy4 系列）",
+      "released_at": "2025-03-21"
+    },
+    {
+      "source_id": "tencent-hunyuan",
+      "official_id": "hunyuan-large",
+      "display_name": "混元 Large",
+      "currency": "CNY",
+      "input": "4",
+      "output": "12",
+      "legacy_note": "腾讯混元 Large 开源旗舰托管官方历史定价（已归档）"
+    },
+    {
+      "source_id": "tencent-hunyuan",
+      "official_id": "hunyuan-pro",
+      "display_name": "混元 Pro",
+      "currency": "CNY",
+      "input": "30",
+      "output": "100",
+      "legacy_note": "腾讯混元初代旗舰 hunyuan-pro 官方历史定价（已归档）"
+    },
+    {
+      "source_id": "tencent-hunyuan",
+      "official_id": "hunyuan-turbo",
+      "display_name": "混元 Turbo",
+      "currency": "CNY",
+      "input": "15",
+      "output": "50",
+      "legacy_note": "腾讯混元初代 hunyuan-turbo 官方历史定价（已归档）"
+    },
+    {
+      "source_id": "tencent-hunyuan",
+      "official_id": "hunyuan-standard",
+      "display_name": "混元 Standard",
+      "currency": "CNY",
+      "input": "4.5",
+      "output": "5",
+      "legacy_note": "腾讯混元标准版 hunyuan-standard 官方历史定价（已归档）"
+    },
+    {
+      "source_id": "tencent-hunyuan",
+      "official_id": "hunyuan-standard-256K",
+      "display_name": "混元 Standard 256K",
+      "currency": "CNY",
+      "input": "15",
+      "output": "60",
+      "legacy_note": "腾讯混元长文本版 hunyuan-standard-256K 官方历史定价（已归档）"
+    },
+    {
+      "source_id": "tencent-hunyuan",
+      "official_id": "hunyuan-lite",
+      "display_name": "混元 Lite",
+      "currency": "CNY",
+      "input": "0",
+      "output": "0",
+      "legacy_note": "腾讯混元轻量免费版 hunyuan-lite 官方历史记录（已归档）"
+    },
+    {
+      "source_id": "stepfun",
+      "official_id": "step-2-mini",
+      "display_name": "Step-2-Mini",
+      "currency": "CNY",
+      "input": "1",
+      "output": "2",
+      "legacy_note": "阶跃星辰 Step-2-Mini 官方历史定价（已由 Step-3.5 / 3.7 Flash 接替）",
+      "released_at": "2025-01-20"
+    },
+    {
+      "source_id": "stepfun",
+      "official_id": "step-2-16k",
+      "display_name": "Step-2-16K",
+      "currency": "CNY",
+      "input": "38",
+      "output": "120",
+      "legacy_note": "阶跃星辰万亿参数 Step-2-16K 官方历史定价（已归档）",
+      "released_at": "2024-07-04"
+    },
+    {
+      "source_id": "stepfun",
+      "official_id": "step-1-8k",
+      "display_name": "Step-1-8K",
+      "currency": "CNY",
+      "input": "5",
+      "output": "20",
+      "legacy_note": "阶跃星辰初代 Step-1-8K 官方历史定价（已退役）"
+    },
+    {
+      "source_id": "stepfun",
+      "official_id": "step-1-32k",
+      "display_name": "Step-1-32K",
+      "currency": "CNY",
+      "input": "15",
+      "output": "70",
+      "legacy_note": "阶跃星辰初代 Step-1-32K 官方历史定价（已退役）"
+    },
+    {
+      "source_id": "stepfun",
+      "official_id": "step-1-128k",
+      "display_name": "Step-1-128K",
+      "currency": "CNY",
+      "input": "40",
+      "output": "200",
+      "legacy_note": "阶跃星辰初代 Step-1-128K 官方历史定价（已退役）"
+    },
+    {
+      "source_id": "stepfun",
+      "official_id": "step-1-256k",
+      "display_name": "Step-1-256K",
+      "currency": "CNY",
+      "input": "95",
+      "output": "300",
+      "legacy_note": "阶跃星辰初代超长文本 Step-1-256K 官方历史定价（已退役）"
+    },
+    {
+      "source_id": "baidu-qianfan",
+      "official_id": "ERNIE-4.5-Turbo-128K",
+      "display_name": "ERNIE-4.5-Turbo-128K",
+      "currency": "CNY",
+      "input": "0.8",
+      "output": "3.2",
+      "legacy_note": "百度千帆 ERNIE-4.5-Turbo-128K 官方历史定价（已升级至 ERNIE-5.x 系列）",
+      "released_at": "2025-03"
+    },
+    {
+      "source_id": "baidu-qianfan",
+      "official_id": "ERNIE-4.5-Turbo-32K",
+      "display_name": "ERNIE-4.5-Turbo-32K",
+      "currency": "CNY",
+      "input": "0.8",
+      "output": "3.2",
+      "legacy_note": "百度千帆 ERNIE-4.5-Turbo-32K 官方历史定价（已升级至 ERNIE-5.x 系列）",
+      "released_at": "2025-03"
+    },
+    {
+      "source_id": "baidu-qianfan",
+      "official_id": "ERNIE-X1-Turbo-32K",
+      "display_name": "ERNIE-X1-Turbo-32K",
+      "currency": "CNY",
+      "input": "1",
+      "output": "4",
+      "legacy_note": "百度千帆深度推理模型 ERNIE-X1-Turbo-32K 官方历史定价（已归档）",
+      "released_at": "2025-03"
+    },
+    {
+      "source_id": "baidu-qianfan",
+      "official_id": "ERNIE-4.0-8K",
+      "display_name": "ERNIE-4.0-8K",
+      "currency": "CNY",
+      "input": "4",
+      "output": "16",
+      "legacy_note": "百度千帆文心 4.0 (8K) 调价后官方历史刊例价（已归档）",
+      "released_at": "2023-10"
+    },
+    {
+      "source_id": "baidu-qianfan",
+      "official_id": "ERNIE-4.0-Turbo-8K",
+      "display_name": "ERNIE-4.0-Turbo-8K",
+      "currency": "CNY",
+      "input": "3",
+      "output": "9",
+      "legacy_note": "百度千帆 ERNIE-4.0-Turbo-8K 官方历史刊例价（已归档）"
+    },
+    {
+      "source_id": "baidu-qianfan",
+      "official_id": "ERNIE-4.0-Turbo-128K",
+      "display_name": "ERNIE-4.0-Turbo-128K",
+      "currency": "CNY",
+      "input": "3",
+      "output": "9",
+      "legacy_note": "百度千帆 ERNIE-4.0-Turbo-128K 官方历史刊例价（已归档）"
+    },
+    {
+      "source_id": "baidu-qianfan",
+      "official_id": "ERNIE-3.5-8K",
+      "display_name": "ERNIE-3.5-8K",
+      "currency": "CNY",
+      "input": "0.8",
+      "output": "2",
+      "legacy_note": "百度千帆文心 3.5 (8K) 调价后官方历史刊例价（已归档）"
+    },
+    {
+      "source_id": "baidu-qianfan",
+      "official_id": "ERNIE-3.5-128K",
+      "display_name": "ERNIE-3.5-128K",
+      "currency": "CNY",
+      "input": "0.8",
+      "output": "2",
+      "legacy_note": "百度千帆文心 3.5 (128K) 官方历史刊例价（已归档）"
+    },
+    {
+      "source_id": "baidu-qianfan",
+      "official_id": "ERNIE-Speed-128K",
+      "display_name": "ERNIE-Speed-128K",
+      "currency": "CNY",
+      "input": "0",
+      "output": "0",
+      "legacy_note": "百度千帆 ERNIE-Speed-128K 普惠免费版历史记录（现行主表已不再列出）"
+    },
+    {
+      "source_id": "baidu-qianfan",
+      "official_id": "ERNIE-Lite-8K",
+      "display_name": "ERNIE-Lite-8K",
+      "currency": "CNY",
+      "input": "0",
+      "output": "0",
+      "legacy_note": "百度千帆 ERNIE-Lite-8K 普惠免费版历史记录（现行主表已不再列出）"
+    },
+    {
+      "source_id": "iflytek-spark",
+      "official_id": "spark-lite",
+      "display_name": "讯飞星火 Spark Lite",
+      "currency": "CNY",
+      "input": "0",
+      "output": "0",
+      "legacy_note": "讯飞开放平台 Spark Lite 免费版历史标识（现行星辰 MaaS 已切换为 spark_tiny/mini）"
+    },
+    {
+      "source_id": "iflytek-spark",
+      "official_id": "generalv3.5",
+      "display_name": "讯飞星火 Spark Max (v3.5)",
+      "currency": "CNY",
+      "input": "21",
+      "output": "21",
+      "legacy_note": "讯飞星火 Spark Max (generalv3.5) 官方历史按量单价（已合并升级至星火 X2 系列）"
+    },
+    {
+      "source_id": "baichuan",
+      "official_id": "Baichuan2-Turbo-192k",
+      "display_name": "Baichuan2-Turbo-192k",
+      "currency": "CNY",
+      "input": "16",
+      "output": "16",
+      "legacy_note": "百川智能 Baichuan2-Turbo-192k 官方历史定价（已于 2024-08 下线并路由至 Baichuan3-Turbo-128k）"
+    },
+    {
+      "source_id": "baichuan",
+      "official_id": "Baichuan-NPC-Turbo",
+      "display_name": "Baichuan-NPC-Turbo",
+      "currency": "CNY",
+      "input": "15",
+      "output": "15",
+      "legacy_note": "百川智能角色扮演模型 Baichuan-NPC-Turbo 官方历史定价（现行主价格表已不再列出）"
+    },
+    {
+      "source_id": "baichuan",
+      "official_id": "Baichuan-NPC-Lite",
+      "display_name": "Baichuan-NPC-Lite",
+      "currency": "CNY",
+      "input": "9.9",
+      "output": "9.9",
+      "legacy_note": "百川智能角色扮演模型 Baichuan-NPC-Lite 官方历史定价（现行主价格表已不再列出）"
+    },
+    {
+      "source_id": "ant-ling",
+      "official_id": "Ling-flash-2.0",
+      "display_name": "Ling-flash-2.0",
+      "currency": "CNY",
+      "input": "1",
+      "output": "4",
+      "legacy_note": "蚂蚁百灵 Ling-flash-2.0 历史标准定价（已升级至 Ling-3.0 / 3.1 系列）",
+      "released_at": "2025-09-10"
+    },
+    {
+      "source_id": "ant-ling",
+      "official_id": "Ling-mini-2.0",
+      "display_name": "Ling-mini-2.0",
+      "currency": "CNY",
+      "input": "0.5",
+      "output": "2",
+      "legacy_note": "蚂蚁百灵 Ling-mini-2.0 历史标准定价（已升级至 Ling-3.0 / 3.1 系列）"
+    },
+    {
+      "source_id": "xiaomi-mimo",
+      "official_id": "mimo-v2.5-pro",
+      "display_name": "MiMo-v2.5-Pro",
+      "currency": "CNY",
+      "input": "3",
+      "cache_read": "0.025",
+      "output": "6",
+      "legacy_note": "小米 MiMo-v2.5-Pro 官方历史定价（已于 2026-10 下线并升级至 mimo-v2.6-pro）",
+      "released_at": "2026-04-23"
+    },
+    {
+      "source_id": "xiaomi-mimo",
+      "official_id": "mimo-v2.5",
+      "display_name": "MiMo-v2.5",
+      "currency": "CNY",
+      "input": "1",
+      "cache_read": "0.02",
+      "output": "2",
+      "legacy_note": "小米 MiMo-v2.5 官方历史定价（已于 2026-10 下线并升级至 mimo-v2.6-flash）",
+      "released_at": "2026-04-23"
+    },
+    {
+      "source_id": "meituan-longcat",
+      "official_id": "LongCat-2.0",
+      "display_name": "LongCat-2.0",
+      "currency": "CNY",
+      "input": "5",
+      "cache_read": "0.1",
+      "output": "20",
+      "legacy_note": "美团 LongCat-2.0 历史标准定价（官方现已迭代至 LongCat-2.5）",
+      "released_at": "2026-06-30"
+    },
+    {
+      "source_id": "mistral",
+      "official_id": "mistral-large-2411",
+      "display_name": "Mistral Large (2411)",
+      "currency": "USD",
+      "input": "2",
+      "output": "6",
+      "legacy_note": "Mistral Large 2.1 (2411) 官方历史定价（已由 Mistral Large 4 接替）",
+      "released_at": "2024-11"
+    },
+    {
+      "source_id": "mistral",
+      "official_id": "mistral-large-2407",
+      "display_name": "Mistral Large (2407)",
+      "currency": "USD",
+      "input": "2",
+      "output": "6",
+      "legacy_note": "Mistral Large 2 (2407) 官方历史定价（已归档）",
+      "released_at": "2024-07"
+    },
+    {
+      "source_id": "mistral",
+      "official_id": "mistral-large-2402",
+      "display_name": "Mistral Large (2402)",
+      "currency": "USD",
+      "input": "4",
+      "output": "12",
+      "legacy_note": "Mistral Large 初代 (2402) 退役前官方历史定价（已下线）",
+      "released_at": "2024-02"
+    },
+    {
+      "source_id": "mistral",
+      "official_id": "mistral-medium-2312",
+      "display_name": "Mistral Medium (2312)",
+      "currency": "USD",
+      "input": "2.7",
+      "output": "8.1",
+      "legacy_note": "Mistral Medium 初代 (2312) 官方历史定价（已退役下线）",
+      "released_at": "2023-12"
+    },
+    {
+      "source_id": "mistral",
+      "official_id": "mistral-small-2501",
+      "display_name": "Mistral Small 3 (2501)",
+      "currency": "USD",
+      "input": "0.1",
+      "output": "0.3",
+      "legacy_note": "Mistral Small 24B (2501) 官方历史定价（已由 mistral-small-2603 接替）",
+      "released_at": "2025-01"
+    },
+    {
+      "source_id": "mistral",
+      "official_id": "mistral-small-2409",
+      "display_name": "Mistral Small (2409)",
+      "currency": "USD",
+      "input": "0.2",
+      "output": "0.6",
+      "legacy_note": "Mistral Small 22B (2409) 官方历史定价（已退役）",
+      "released_at": "2024-09"
+    },
+    {
+      "source_id": "mistral",
+      "official_id": "codestral-2501",
+      "display_name": "Codestral (2501)",
+      "currency": "USD",
+      "input": "0.3",
+      "cache_read": "0.03",
+      "output": "0.9",
+      "legacy_note": "Mistral Codestral (2501) 官方历史定价（已由 codestral-2508 接替）",
+      "released_at": "2025-01"
+    },
+    {
+      "source_id": "mistral",
+      "official_id": "codestral-2405",
+      "display_name": "Codestral (2405)",
+      "currency": "USD",
+      "input": "0.2",
+      "output": "0.6",
+      "legacy_note": "Mistral Codestral 初代 (2405) 官方历史定价（已退役）",
+      "released_at": "2024-05"
+    },
+    {
+      "source_id": "mistral",
+      "official_id": "pixtral-large-2411",
+      "display_name": "Pixtral Large (2411)",
+      "currency": "USD",
+      "input": "2",
+      "output": "6",
+      "legacy_note": "Mistral Pixtral Large (2411) 视觉旗舰官方历史定价（已合入多模态主线）",
+      "released_at": "2024-11"
+    },
+    {
+      "source_id": "mistral",
+      "official_id": "pixtral-12b-2409",
+      "display_name": "Pixtral 12B (2409)",
+      "currency": "USD",
+      "input": "0.15",
+      "output": "0.15",
+      "legacy_note": "Mistral Pixtral 12B (2409) 官方历史定价（已归档）",
+      "released_at": "2024-09"
+    },
+    {
+      "source_id": "mistral",
+      "official_id": "ministral-8b-2410",
+      "display_name": "Ministral 8B (2410)",
+      "currency": "USD",
+      "input": "0.15",
+      "cache_read": "0.015",
+      "output": "0.15",
+      "legacy_note": "Mistral Ministral 8B (2410) 官方历史定价（已由 ministral-8b-2512 接替）",
+      "released_at": "2024-10"
+    },
+    {
+      "source_id": "mistral",
+      "official_id": "ministral-3b-2410",
+      "display_name": "Ministral 3B (2410)",
+      "currency": "USD",
+      "input": "0.1",
+      "output": "0.1",
+      "legacy_note": "Mistral Ministral 3B (2410) 官方历史定价（已由 ministral-3b-2512 接替）",
+      "released_at": "2024-10"
+    },
+    {
+      "source_id": "mistral",
+      "official_id": "open-mistral-nemo",
+      "display_name": "Mistral NeMo 12B",
+      "currency": "USD",
+      "input": "0.15",
+      "cache_read": "0.015",
+      "output": "0.15",
+      "legacy_note": "Mistral NeMo 12B 官方历史定价（现行官方价格表已归档）",
+      "released_at": "2024-07-18"
+    },
+    {
+      "source_id": "mistral",
+      "official_id": "open-mixtral-8x22b",
+      "display_name": "Mixtral 8x22B",
+      "currency": "USD",
+      "input": "2",
+      "output": "6",
+      "legacy_note": "Mistral Mixtral 8x22B 官方历史定价（已退役）",
+      "released_at": "2024-04-16"
+    },
+    {
+      "source_id": "mistral",
+      "official_id": "open-mixtral-8x7b",
+      "display_name": "Mixtral 8x7B",
+      "currency": "USD",
+      "input": "0.7",
+      "output": "0.7",
+      "legacy_note": "Mistral Mixtral 8x7B 经典 MoE 模型官方历史定价（已退役）",
+      "released_at": "2023-12-11"
+    },
+    {
+      "source_id": "mistral",
+      "official_id": "open-mistral-7b",
+      "display_name": "Mistral 7B",
+      "currency": "USD",
+      "input": "0.25",
+      "output": "0.25",
+      "legacy_note": "Mistral 7B 初代开源托管官方历史定价（已退役）",
+      "released_at": "2023-09-27"
+    },
+    {
+      "source_id": "cohere",
+      "official_id": "command-a-03-2025",
+      "display_name": "Command A (03-2025)",
+      "currency": "USD",
+      "input": "2.5",
+      "output": "10",
+      "legacy_note": "Cohere Command A (03-2025) 官方标准定价（当前抓取页未包含，补充归档）",
+      "released_at": "2025-03"
+    },
+    {
+      "source_id": "cohere",
+      "official_id": "command-r-08-2024",
+      "display_name": "Command R (08-2024)",
+      "currency": "USD",
+      "input": "0.15",
+      "output": "0.6",
+      "legacy_note": "Cohere Command R (08-2024) 降价版官方历史定价",
+      "released_at": "2024-08"
+    },
+    {
+      "source_id": "cohere",
+      "official_id": "command-r7b-12-2024",
+      "display_name": "Command R7B (12-2024)",
+      "currency": "USD",
+      "input": "0.0375",
+      "output": "0.15",
+      "legacy_note": "Cohere Command R7B 轻量版官方历史定价",
+      "released_at": "2024-12"
+    },
+    {
+      "source_id": "cohere",
+      "official_id": "command-r",
+      "display_name": "Command R (Legacy Alias)",
+      "currency": "USD",
+      "input": "0.5",
+      "output": "1.5",
+      "legacy_note": "Cohere Command R 初代别名官方历史定价",
+      "released_at": "2024-03-12"
+    },
+    {
+      "source_id": "cohere",
+      "official_id": "command-r-plus",
+      "display_name": "Command R+ (Legacy Alias)",
+      "currency": "USD",
+      "input": "3",
+      "output": "15",
+      "legacy_note": "Cohere Command R+ 初代别名官方历史定价",
+      "released_at": "2024-04-02"
+    },
+    {
+      "source_id": "cohere",
+      "official_id": "embed-english-v3.0",
+      "display_name": "Embed English v3.0",
+      "currency": "USD",
+      "input": "0.1",
+      "legacy_note": "Cohere Embed v3.0 英文向量模型官方历史定价"
+    },
+    {
+      "source_id": "cohere",
+      "official_id": "embed-multilingual-v3.0",
+      "display_name": "Embed Multilingual v3.0",
+      "currency": "USD",
+      "input": "0.1",
+      "legacy_note": "Cohere Embed v3.0 多语言向量模型官方历史定价"
+    },
+    {
+      "source_id": "cohere",
+      "official_id": "embed-v4.0",
+      "display_name": "Embed v4.0",
+      "currency": "USD",
+      "input": "0.12",
+      "legacy_note": "Cohere Embed v4.0 文本向量官方定价（当前抓取页未包含，补充归档）",
+      "released_at": "2025-04-15"
+    },
+    {
+      "source_id": "ai21",
+      "official_id": "jamba-1.5-large",
+      "display_name": "Jamba 1.5 Large",
+      "currency": "USD",
+      "input": "2",
+      "output": "8",
+      "legacy_note": "AI21 Jamba 1.5 Large 官方历史定价（已升级为 jamba-large）",
+      "released_at": "2024-08-22"
+    },
+    {
+      "source_id": "ai21",
+      "official_id": "jamba-1.5-mini",
+      "display_name": "Jamba 1.5 Mini",
+      "currency": "USD",
+      "input": "0.2",
+      "output": "0.4",
+      "legacy_note": "AI21 Jamba 1.5 Mini 官方历史定价（已升级为 jamba-mini）",
+      "released_at": "2024-08-22"
+    },
+    {
+      "source_id": "ai21",
+      "official_id": "jamba-instruct",
+      "display_name": "Jamba-Instruct",
+      "currency": "USD",
+      "input": "0.5",
+      "output": "0.7",
+      "legacy_note": "AI21 初代 Jamba-Instruct 官方历史定价（已退役）",
+      "released_at": "2024-05-02"
+    },
+    {
+      "source_id": "ai21",
+      "official_id": "j2-ultra",
+      "display_name": "Jurassic-2 Ultra",
+      "currency": "USD",
+      "input": "15",
+      "output": "15",
+      "legacy_note": "AI21 Jurassic-2 Ultra 官方历史定价（Jurassic-2 系列已正式退役）",
+      "released_at": "2023-03"
+    },
+    {
+      "source_id": "ai21",
+      "official_id": "j2-mid",
+      "display_name": "Jurassic-2 Mid",
+      "currency": "USD",
+      "input": "10",
+      "output": "10",
+      "legacy_note": "AI21 Jurassic-2 Mid 官方历史定价（Jurassic-2 系列已正式退役）",
+      "released_at": "2023-03"
+    },
+    {
+      "source_id": "upstage",
+      "official_id": "solar-pro",
+      "display_name": "Solar Pro (v1)",
+      "currency": "USD",
+      "input": "0.15",
+      "output": "0.6",
+      "legacy_note": "Upstage 初代 Solar Pro 官方历史定价（已升级至 solar-pro-2/3/4）"
+    },
+    {
+      "source_id": "upstage",
+      "official_id": "solar-1-mini-chat",
+      "display_name": "Solar 1 Mini Chat",
+      "currency": "USD",
+      "input": "0.05",
+      "output": "0.2",
+      "legacy_note": "Upstage Solar 1 Mini Chat 官方历史定价（已升级至 solar-mini / solar-mini-4）"
+    },
+    {
+      "source_id": "arcee",
+      "official_id": "arcee-ai/trinity-mini",
+      "display_name": "Arcee Trinity Mini",
+      "currency": "USD",
+      "input": "0.045",
+      "output": "0.15",
+      "legacy_note": "Arcee AI 自研 Trinity Mini (26B MoE) 历史官方定价（现行页面已不再列出）",
+      "released_at": "2025-12-01"
+    },
+    {
+      "source_id": "arcee",
+      "official_id": "arcee-ai/maestro-reasoning",
+      "display_name": "Arcee Maestro Reasoning",
+      "currency": "USD",
+      "input": "0.9",
+      "output": "3.3",
+      "legacy_note": "Arcee AI Maestro Reasoning 推理模型历史官方定价（已归档）"
+    },
+    {
+      "source_id": "arcee",
+      "official_id": "arcee-ai/virtuoso-large",
+      "display_name": "Arcee Virtuoso Large",
+      "currency": "USD",
+      "input": "0.75",
+      "output": "1.2",
+      "legacy_note": "Arcee AI Virtuoso Large 历史官方定价（已归档）"
+    },
+    {
+      "source_id": "arcee",
+      "official_id": "arcee-ai/coder-large",
+      "display_name": "Arcee Coder Large",
+      "currency": "USD",
+      "input": "0.5",
+      "output": "0.8",
+      "legacy_note": "Arcee AI Coder Large (32B) 历史官方定价（已归档）"
+    },
+    {
+      "source_id": "arcee",
+      "official_id": "arcee-ai/spotlight",
+      "display_name": "Arcee Spotlight",
+      "currency": "USD",
+      "input": "0.18",
+      "output": "0.18",
+      "legacy_note": "Arcee AI Spotlight 视觉语言模型历史官方定价（已归档）"
+    },
+    {
+      "source_id": "voyage-ai",
+      "official_id": "voyage-lite-02",
+      "display_name": "Voyage Lite 02",
+      "currency": "USD",
+      "input": "0.1",
+      "legacy_note": "Voyage AI 早期向量模型 voyage-lite-02 官方历史定价（已由 voyage-3-lite / voyage-4-lite 接替）"
+    },
+    {
+      "source_id": "together-ai",
+      "official_id": "deepseek-ai/DeepSeek-R1",
+      "display_name": "DeepSeek-R1 (Together AI)",
+      "currency": "USD",
+      "input": "3",
+      "output": "7",
+      "legacy_note": "Together AI Serverless 历史托管定价（现行页面已由 DeepSeek-V4 系列接替）"
+    },
+    {
+      "source_id": "together-ai",
+      "official_id": "deepseek-ai/DeepSeek-V3",
+      "display_name": "DeepSeek-V3 (Together AI)",
+      "currency": "USD",
+      "input": "1.25",
+      "output": "1.25",
+      "legacy_note": "Together AI Serverless 历史托管定价（现行页面已由 DeepSeek-V4 系列接替）"
+    },
+    {
+      "source_id": "together-ai",
+      "official_id": "meta-llama/Meta-Llama-3.1-405B-Instruct-Turbo",
+      "display_name": "Llama 3.1 405B Instruct Turbo",
+      "currency": "USD",
+      "input": "3.5",
+      "output": "3.5",
+      "legacy_note": "Together AI Llama 3.1 405B Turbo 历史托管定价（现行价格表已归档）"
+    },
+    {
+      "source_id": "together-ai",
+      "official_id": "meta-llama/Meta-Llama-3.1-70B-Instruct-Turbo",
+      "display_name": "Llama 3.1 70B Instruct Turbo",
+      "currency": "USD",
+      "input": "0.88",
+      "output": "0.88",
+      "legacy_note": "Together AI Llama 3.1 70B Turbo 历史托管定价（现行价格表已归档）"
+    },
+    {
+      "source_id": "together-ai",
+      "official_id": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+      "display_name": "Llama 3.3 70B Instruct Turbo",
+      "currency": "USD",
+      "input": "0.88",
+      "output": "0.88",
+      "legacy_note": "Together AI Llama 3.3 70B Turbo 历史托管定价（现行价格表已归档）"
+    },
+    {
+      "source_id": "together-ai",
+      "official_id": "Qwen/Qwen2.5-72B-Instruct-Turbo",
+      "display_name": "Qwen2.5 72B Instruct Turbo",
+      "currency": "USD",
+      "input": "1.2",
+      "output": "1.2",
+      "legacy_note": "Together AI Qwen2.5 72B Turbo 历史托管定价（已由 Qwen3.x 系列接替）"
+    },
+    {
+      "source_id": "fireworks-ai",
+      "official_id": "accounts/fireworks/models/deepseek-r1",
+      "display_name": "DeepSeek-R1 (Fireworks AI)",
+      "currency": "USD",
+      "input": "3",
+      "output": "8",
+      "legacy_note": "Fireworks AI Serverless 历史托管定价（已由 deepseek-v4p1 系列接替）"
+    },
+    {
+      "source_id": "fireworks-ai",
+      "official_id": "accounts/fireworks/models/llama-v3p1-405b-instruct",
+      "display_name": "Llama 3.1 405B Instruct (Fireworks)",
+      "currency": "USD",
+      "input": "3",
+      "output": "3",
+      "legacy_note": "Fireworks AI Llama 3.1 405B 历史 Serverless 托管定价（已归档）"
+    },
+    {
+      "source_id": "fireworks-ai",
+      "official_id": "accounts/fireworks/models/llama-v3p1-70b-instruct",
+      "display_name": "Llama 3.1 70B Instruct (Fireworks)",
+      "currency": "USD",
+      "input": "0.9",
+      "output": "0.9",
+      "legacy_note": "Fireworks AI Llama 3.1 70B 历史 Serverless 托管定价（已归档）"
+    },
+    {
+      "source_id": "fireworks-ai",
+      "official_id": "accounts/fireworks/models/llama-v3p3-70b-instruct",
+      "display_name": "Llama 3.3 70B Instruct (Fireworks)",
+      "currency": "USD",
+      "input": "0.9",
+      "output": "0.9",
+      "legacy_note": "Fireworks AI Llama 3.3 70B 历史 Serverless 托管定价（已归档）"
+    },
+    {
+      "source_id": "fireworks-ai",
+      "official_id": "accounts/fireworks/models/qwen2p5-72b-instruct",
+      "display_name": "Qwen2.5 72B Instruct (Fireworks)",
+      "currency": "USD",
+      "input": "0.9",
+      "output": "0.9",
+      "legacy_note": "Fireworks AI Qwen2.5 72B 历史 Serverless 托管定价（已由 qwen3p8-max 接替）"
+    },
+    {
+      "source_id": "fireworks-ai",
+      "official_id": "accounts/fireworks/models/mixtral-8x7b-instruct",
+      "display_name": "Mixtral 8x7B Instruct (Fireworks)",
+      "currency": "USD",
+      "input": "0.5",
+      "output": "0.5",
+      "legacy_note": "Fireworks AI Mixtral 8x7B 历史 Serverless 托管定价（已归档）"
+    },
+    {
+      "source_id": "siliconflow",
+      "official_id": "deepseek-ai/DeepSeek-V2.5",
+      "display_name": "DeepSeek-V2.5 (SiliconFlow)",
+      "currency": "CNY",
+      "input": "1.33",
+      "output": "1.33",
+      "legacy_note": "硅基流动托管 DeepSeek-V2.5 历史渠道定价（已归档下架）"
+    },
+    {
+      "source_id": "siliconflow",
+      "official_id": "Qwen/QwQ-32B",
+      "display_name": "Qwen/QwQ-32B (SiliconFlow)",
+      "currency": "CNY",
+      "input": "1.26",
+      "output": "1.26",
+      "legacy_note": "硅基流动托管 QwQ-32B 历史渠道定价（现行列表已归档）"
+    },
+    {
+      "source_id": "siliconflow",
+      "official_id": "Qwen/Qwen2-72B-Instruct",
+      "display_name": "Qwen2-72B-Instruct (SiliconFlow)",
+      "currency": "CNY",
+      "input": "4.13",
+      "output": "4.13",
+      "legacy_note": "硅基流动托管 Qwen2-72B-Instruct 历史渠道定价（已由 Qwen2.5/3.x 接替）"
+    },
+    {
+      "source_id": "siliconflow",
+      "official_id": "01-ai/Yi-1.5-34B-Chat-16K",
+      "display_name": "Yi-1.5-34B-Chat-16K (SiliconFlow)",
+      "currency": "CNY",
+      "input": "1.26",
+      "output": "1.26",
+      "legacy_note": "硅基流动托管零一万物 Yi-1.5-34B-Chat-16K 历史渠道定价（已归档下架）"
+    },
+    {
+      "source_id": "siliconflow",
+      "official_id": "THUDM/glm-4-9b-chat",
+      "display_name": "GLM-4-9B-Chat (SiliconFlow)",
+      "currency": "CNY",
+      "input": "0",
+      "output": "0",
+      "legacy_note": "硅基流动托管 THUDM/glm-4-9b-chat 经典免费版历史记录（已由 0414 版接替）"
+    },
+    {
+      "source_id": "deepinfra",
+      "official_id": "deepseek-ai/DeepSeek-R1",
+      "display_name": "DeepSeek-R1 (DeepInfra)",
+      "currency": "USD",
+      "input": "0.5",
+      "output": "2.15",
+      "legacy_note": "DeepInfra 托管初代 DeepSeek-R1 历史定价（现行仅保留 0528 及 V4 系列）"
+    },
+    {
+      "source_id": "deepinfra",
+      "official_id": "meta-llama/Meta-Llama-3.1-405B-Instruct",
+      "display_name": "Meta-Llama-3.1-405B-Instruct (DeepInfra)",
+      "currency": "USD",
+      "input": "1.8",
+      "output": "1.8",
+      "legacy_note": "DeepInfra 托管 Llama 3.1 405B Instruct 历史定价（已归档）"
+    },
+    {
+      "source_id": "deepinfra",
+      "official_id": "meta-llama/Meta-Llama-3.1-70B-Instruct",
+      "display_name": "Meta-Llama-3.1-70B-Instruct (DeepInfra)",
+      "currency": "USD",
+      "input": "0.35",
+      "output": "0.4",
+      "legacy_note": "DeepInfra 托管 Llama 3.1 70B Instruct 历史定价（已归档）"
+    },
+    {
+      "source_id": "novita",
+      "official_id": "deepseek/deepseek-r1",
+      "display_name": "DeepSeek-R1 (Novita AI)",
+      "currency": "USD",
+      "input": "0.7",
+      "output": "2.5",
+      "legacy_note": "Novita AI 标准版 DeepSeek-R1 历史定价（现行已切换至 0528 / V4 系列）"
+    },
+    {
+      "source_id": "novita",
+      "official_id": "meta-llama/llama-3.1-70b-instruct",
+      "display_name": "Llama 3.1 70B Instruct (Novita AI)",
+      "currency": "USD",
+      "input": "0.49",
+      "output": "0.49",
+      "legacy_note": "Novita AI 托管 Llama 3.1 70B Instruct 历史定价（现行仅保留 Llama 3.3 70B）"
+    },
+    {
+      "source_id": "novita",
+      "official_id": "meta-llama/llama-3.1-405b-instruct",
+      "display_name": "Llama 3.1 405B Instruct (Novita AI)",
+      "currency": "USD",
+      "input": "2",
+      "output": "2",
+      "legacy_note": "Novita AI 托管 Llama 3.1 405B Instruct 历史定价（已归档）"
+    },
+    {
+      "source_id": "nebius-token-factory",
+      "official_id": "deepseek-ai/DeepSeek-R1",
+      "display_name": "DeepSeek-R1 (Nebius)",
+      "currency": "USD",
+      "input": "0.8",
+      "output": "2.4",
+      "legacy_note": "Nebius Token Factory 托管 DeepSeek-R1 历史定价（现行已升级至 DeepSeek-V4 系列）"
+    },
+    {
+      "source_id": "nebius-token-factory",
+      "official_id": "deepseek-ai/DeepSeek-V3",
+      "display_name": "DeepSeek-V3 (Nebius)",
+      "currency": "USD",
+      "input": "0.5",
+      "output": "1.5",
+      "legacy_note": "Nebius Token Factory 托管 DeepSeek-V3 历史定价（现行已升级至 DeepSeek-V4 系列）"
+    },
+    {
+      "source_id": "nebius-token-factory",
+      "official_id": "meta-llama/Llama-3.3-70B-Instruct",
+      "display_name": "Llama 3.3 70B Instruct (Nebius)",
+      "currency": "USD",
+      "input": "0.13",
+      "output": "0.4",
+      "legacy_note": "Nebius Token Factory 托管 Llama 3.3 70B 历史定价（现行列表已归档）"
+    },
+    {
+      "source_id": "nebius-token-factory",
+      "official_id": "meta-llama/Meta-Llama-3.1-405B-Instruct",
+      "display_name": "Llama 3.1 405B Instruct (Nebius)",
+      "currency": "USD",
+      "input": "1",
+      "output": "3",
+      "legacy_note": "Nebius Token Factory 托管 Llama 3.1 405B 历史定价（已归档）"
+    },
+    {
+      "source_id": "sambanova",
+      "official_id": "DeepSeek-R1",
+      "display_name": "DeepSeek-R1 (SambaNova)",
+      "currency": "USD",
+      "input": "5",
+      "output": "7",
+      "legacy_note": "SambaNova Cloud 高速推理 DeepSeek-R1 历史定价（现行价格表已归档）"
+    },
+    {
+      "source_id": "sambanova",
+      "official_id": "Meta-Llama-3.1-405B-Instruct",
+      "display_name": "Meta-Llama-3.1-405B-Instruct (SambaNova)",
+      "currency": "USD",
+      "input": "2.5",
+      "output": "2.5",
+      "legacy_note": "SambaNova Cloud Llama 3.1 405B 历史定价（现行价格表已归档）"
+    },
+    {
+      "source_id": "sambanova",
+      "official_id": "Meta-Llama-3.1-70B-Instruct",
+      "display_name": "Meta-Llama-3.1-70B-Instruct (SambaNova)",
+      "currency": "USD",
+      "input": "0.6",
+      "output": "1.2",
+      "legacy_note": "SambaNova Cloud Llama 3.1 70B 历史定价（现行已升级至 Llama 3.3 70B）"
+    },
+    {
+      "source_id": "openrouter",
+      "official_id": "anthropic/claude-3.7-sonnet",
+      "display_name": "Anthropic: Claude 3.7 Sonnet",
+      "currency": "USD",
+      "input": "3",
+      "cache_read": "0.3",
+      "cache_write": "3.75",
+      "output": "15",
+      "legacy_note": "OpenRouter 历史收录 Claude 3.7 Sonnet 标准透传价（现行列表已归档）"
+    },
+    {
+      "source_id": "openrouter",
+      "official_id": "anthropic/claude-3.5-sonnet",
+      "display_name": "Anthropic: Claude 3.5 Sonnet",
+      "currency": "USD",
+      "input": "3",
+      "cache_read": "0.3",
+      "cache_write": "3.75",
+      "output": "15",
+      "legacy_note": "OpenRouter 历史收录 Claude 3.5 Sonnet 标准透传价（上游已退役下线）"
+    },
+    {
+      "source_id": "openrouter",
+      "official_id": "anthropic/claude-3.5-haiku",
+      "display_name": "Anthropic: Claude 3.5 Haiku",
+      "currency": "USD",
+      "input": "0.8",
+      "cache_read": "0.08",
+      "cache_write": "1",
+      "output": "4",
+      "legacy_note": "OpenRouter 历史收录 Claude 3.5 Haiku 标准透传价（现行列表已归档）"
+    },
+    {
+      "source_id": "openrouter",
+      "official_id": "anthropic/claude-3-opus",
+      "display_name": "Anthropic: Claude 3 Opus",
+      "currency": "USD",
+      "input": "15",
+      "cache_read": "1.5",
+      "cache_write": "18.75",
+      "output": "75",
+      "legacy_note": "OpenRouter 历史收录 Claude 3 Opus 标准透传价（上游已退役下线）"
+    },
+    {
+      "source_id": "openrouter",
+      "official_id": "anthropic/claude-3-haiku",
+      "display_name": "Anthropic: Claude 3 Haiku",
+      "currency": "USD",
+      "input": "0.25",
+      "cache_read": "0.03",
+      "cache_write": "0.3",
+      "output": "1.25",
+      "legacy_note": "OpenRouter 历史收录 Claude 3 Haiku 标准透传价（现行列表已归档）"
+    },
+    {
+      "source_id": "openrouter",
+      "official_id": "openai/o1",
+      "display_name": "OpenAI: o1",
+      "currency": "USD",
+      "input": "15",
+      "cache_read": "7.5",
+      "output": "60",
+      "legacy_note": "OpenRouter 历史收录 OpenAI o1 标准透传价（上游已退役下线）"
+    },
+    {
+      "source_id": "openrouter",
+      "official_id": "openai/o1-mini",
+      "display_name": "OpenAI: o1-mini",
+      "currency": "USD",
+      "input": "1.1",
+      "cache_read": "0.55",
+      "output": "4.4",
+      "legacy_note": "OpenRouter 历史收录 OpenAI o1-mini 标准透传价（上游已退役下线）"
+    },
+    {
+      "source_id": "openrouter",
+      "official_id": "openai/o3-mini",
+      "display_name": "OpenAI: o3-mini",
+      "currency": "USD",
+      "input": "1.1",
+      "cache_read": "0.55",
+      "output": "4.4",
+      "legacy_note": "OpenRouter 历史收录 OpenAI o3-mini 标准透传价（现行仅保留 :batch 归档）"
+    },
+    {
+      "source_id": "openrouter",
+      "official_id": "openai/gpt-4-turbo",
+      "display_name": "OpenAI: GPT-4 Turbo",
+      "currency": "USD",
+      "input": "10",
+      "output": "30",
+      "legacy_note": "OpenRouter 历史收录 OpenAI GPT-4 Turbo 标准透传价（现行仅保留 :batch 归档）"
+    },
+    {
+      "source_id": "openrouter",
+      "official_id": "google/gemini-2.0-flash-001",
+      "display_name": "Google: Gemini 2.0 Flash",
+      "currency": "USD",
+      "input": "0.1",
+      "cache_read": "0.025",
+      "output": "0.4",
+      "legacy_note": "OpenRouter 历史收录 Gemini 2.0 Flash 标准透传价（已由 2.5 / 3.x 接替）"
+    },
+    {
+      "source_id": "openrouter",
+      "official_id": "google/gemini-1.5-pro",
+      "display_name": "Google: Gemini 1.5 Pro",
+      "currency": "USD",
+      "input": "1.25",
+      "output": "5",
+      "legacy_note": "OpenRouter 历史收录 Gemini 1.5 Pro 标准透传价（上游已退役下线）"
+    },
+    {
+      "source_id": "openrouter",
+      "official_id": "google/gemini-1.5-flash",
+      "display_name": "Google: Gemini 1.5 Flash",
+      "currency": "USD",
+      "input": "0.075",
+      "output": "0.3",
+      "legacy_note": "OpenRouter 历史收录 Gemini 1.5 Flash 标准透传价（上游已退役下线）"
+    },
+    {
+      "source_id": "openrouter",
+      "official_id": "x-ai/grok-3",
+      "display_name": "xAI: Grok 3",
+      "currency": "USD",
+      "input": "3",
+      "output": "15",
+      "legacy_note": "OpenRouter 历史收录 xAI Grok 3 标准透传价（已归档）"
+    },
+    {
+      "source_id": "openrouter",
+      "official_id": "x-ai/grok-3-mini",
+      "display_name": "xAI: Grok 3 Mini",
+      "currency": "USD",
+      "input": "0.3",
+      "output": "0.5",
+      "legacy_note": "OpenRouter 历史收录 xAI Grok 3 Mini 标准透传价（已归档）"
+    },
+    {
+      "source_id": "openrouter",
+      "official_id": "x-ai/grok-2-1212",
+      "display_name": "xAI: Grok 2 (1212)",
+      "currency": "USD",
+      "input": "2",
+      "output": "10",
+      "legacy_note": "OpenRouter 历史收录 xAI Grok 2 (1212) 标准透传价（已退役下线）"
+    }
+  ]
+}

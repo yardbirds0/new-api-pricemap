@@ -1,0 +1,393 @@
+package app
+
+import (
+	"context"
+	"net/http"
+	"net/http/httptest"
+	"strings"
+	"testing"
+)
+
+func TestRefreshKeepsReferencedModelsWhenParseFails(t *testing.T) {
+	a := testApp(t)
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { w.Write([]byte("changed markup without a price table")) }))
+	defer server.Close()
+	put(t, a, "sources", "openai", Object{"enabled": true, "pricing": Object{"urls": []string{server.URL}}, "allowed_hosts": []string{strings.TrimPrefix(server.URL, "http://")}})
+	put(t, a, "models", "kept", Object{"official_id": "gpt-kept", "publisher_id": "openai", "source_id": "openai", "origin": "collector"})
+	p := testPrice()
+	p["source_id"] = "openai"
+	p["origin"] = "collector"
+	p["model_id"] = "kept"
+	put(t, a, "prices", "kept-price", p)
+	put(t, a, "offerings", "kept-offer", Object{"model_id": "kept"})
+	result, e := a.refreshSource(context.Background(), "refresh-test", "openai")
+	if e != nil {
+		t.Fatal(e)
+	}
+	if str(result.(Object), "status") != "partial_failure" {
+		t.Fatal(result)
+	}
+	if _, e = a.store.Get("models", "kept"); e != nil {
+		t.Fatal(e)
+	}
+	price, e := a.store.Get("prices", "kept-price")
+	if e != nil || !boolean(price.Data, "stale") {
+		t.Fatal(price, e)
+	}
+}
+
+func TestCollectorPreservesPriceConditionsAndProviderName(t *testing.T) {
+	a := testApp(t)
+	source := Resource{ID: "siliconflow", Data: Object{"publisher_id": "siliconflow"}}
+	_, e := a.upsertExtractedModelAndPrice(source, Object{"id": "fixture"}, "deepseek-ai/sku-v2", "DeepSeek-V2", "USD", []Object{{"dimension": "input", "amount": "2", "unit": "token", "unit_size": "1000000"}, {"dimension": "output", "amount": "8", "unit": "token", "unit_size": "1000000"}}, Object{"provider_model_id": "deepseek-ai/DeepSeek-V2", "conditions": Object{"source_condition": "context <= 32K"}})
+	if e != nil {
+		t.Fatal(e)
+	}
+	models, _ := a.store.List("models")
+	if !exactModelName(models[0], "deepseek-ai/DeepSeek-V2") || exactModelName(models[0], "deepseek-ai/deepseek-v2") {
+		t.Fatal(models)
+	}
+	prices, _ := a.store.List("prices")
+	if _, e := a.compilePrice(Object{"price_id": prices[0].ID}); e == nil || !strings.Contains(e.Error(), "阶梯") {
+		t.Fatal("collector condition was flattened")
+	}
+}
+
+func TestOldConditionalCollectorNeedsMetadataRefresh(t *testing.T) {
+	a := testApp(t)
+	price := testPrice()
+	price["origin"] = "collector"
+	price["source_id"] = "alibaba-qwen"
+	put(t, a, "prices", "old", price)
+	if _, e := a.compilePrice(Object{"price_id": "old"}); e == nil || !strings.Contains(e.Error(), "地域与上下文阶梯") {
+		t.Fatal(e)
+	}
+}
+
+func TestScheduleSupportsChannelSync(t *testing.T) {
+	a := testApp(t)
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		w.Write([]byte(`{"success":true,"data":{"items":[],"total":0}}`))
+	}))
+	defer server.Close()
+	a.store.SaveSecret("pat", "fake")
+	put(t, a, "instances", "i", Object{"base_url": server.URL, "admin_secret_ref": "pat"})
+	w := request(t, a, "POST", "/api/v1/schedules", Object{"id": "sync", "type": "sync_channels", "instance_id": "i", "interval_minutes": 60, "enabled": true}, "")
+	if w.Code != 201 {
+		t.Fatal(w.Code, w.Body.String())
+	}
+	a.runSchedules()
+	a.wg.Wait()
+	jobs, e := a.store.List("jobs")
+	if e != nil || len(jobs) != 1 || str(jobs[0].Data, "type") != "sync_channels" || str(jobs[0].Data, "status") != "completed" {
+		t.Fatal(jobs, e)
+	}
+	a.runSchedules()
+	jobs, _ = a.store.List("jobs")
+	if len(jobs) != 1 {
+		t.Fatal("schedule ran twice within interval")
+	}
+}
+
+func TestOfficialIsolationExcludesAggregatorsAndHealsOfferings(t *testing.T) {
+	a := testApp(t)
+	put(t, a, "sources", "zhipu-glm", Object{"name": "智谱 GLM", "publisher_id": "zhipu-glm", "enabled": true})
+	put(t, a, "sources", "tencent-hunyuan", Object{"name": "腾讯混元", "publisher_id": "tencent-hunyuan", "enabled": true})
+	put(t, a, "sources", "siliconflow", Object{"name": "SiliconFlow", "publisher_id": "siliconflow", "enabled": true})
+
+	put(t, a, "models", "m-zhipu-glm52", Object{
+		"official_id":  "GLM-5.2",
+		"display_name": "GLM-5.2",
+		"publisher_id": "zhipu-glm",
+		"source_id":    "zhipu-glm",
+		"origin":       "collector",
+	})
+	pZhipu := testPrice()
+	pZhipu["model_id"] = "m-zhipu-glm52"
+	pZhipu["source_id"] = "zhipu-glm"
+	pZhipu["provider_id"] = "zhipu-glm"
+	pZhipu["basis"] = "official"
+	pZhipu["origin"] = "collector"
+	put(t, a, "prices", "p-zhipu-glm52", pZhipu)
+
+	put(t, a, "models", "m-sf-glm52", Object{
+		"official_id":  "zai-org/GLM-5.2",
+		"display_name": "zai-org/GLM-5.2",
+		"publisher_id": "zhipu-glm",
+		"source_id":    "siliconflow",
+		"origin":       "collector",
+	})
+	pSfGlm := testPrice()
+	pSfGlm["model_id"] = "m-sf-glm52"
+	pSfGlm["source_id"] = "siliconflow"
+	pSfGlm["provider_id"] = "siliconflow"
+	pSfGlm["basis"] = "channel"
+	pSfGlm["origin"] = "collector"
+	put(t, a, "prices", "p-sf-glm52", pSfGlm)
+
+	put(t, a, "models", "m-sf-hy", Object{
+		"official_id":  "tencent/Hunyuan-A13B-Instruct",
+		"display_name": "tencent/Hunyuan-A13B-Instruct",
+		"publisher_id": "tencent-hunyuan",
+		"source_id":    "siliconflow",
+		"origin":       "collector",
+	})
+	pSfHy := testPrice()
+	pSfHy["model_id"] = "m-sf-hy"
+	pSfHy["source_id"] = "siliconflow"
+	pSfHy["provider_id"] = "siliconflow"
+	pSfHy["basis"] = "channel"
+	pSfHy["origin"] = "collector"
+	put(t, a, "prices", "p-sf-hy", pSfHy)
+
+	put(t, a, "channels", "ch-sf", Object{"instance_id": "default", "channel_id": 2, "name": "硅基流动", "status": 1})
+	put(t, a, "offerings", "off-glm", Object{
+		"instance_id":    "default",
+		"channel_id":     "ch-sf",
+		"name":           "glm-5.2",
+		"upstream_model": "zai-org/GLM-5.2",
+		"model_id":       "m-sf-glm52",
+		"status":         "mapped",
+	})
+	put(t, a, "offerings", "off-hy", Object{
+		"instance_id":    "default",
+		"channel_id":     "ch-sf",
+		"name":           "hunyuan-a13b",
+		"upstream_model": "tencent/Hunyuan-A13B-Instruct",
+		"model_id":       "m-sf-hy",
+		"status":         "mapped",
+	})
+
+	a.reconcileOfficialIsolation()
+
+	sfSrc, err := a.store.Get("sources", "siliconflow")
+	if err != nil || str(sfSrc.Data, "source_role") != "aggregator" {
+		t.Fatalf("expected siliconflow source_role=aggregator, got %v (%v)", sfSrc.Data, err)
+	}
+	zhipuSrc, err := a.store.Get("sources", "zhipu-glm")
+	if err != nil || str(zhipuSrc.Data, "source_role") != "official" {
+		t.Fatalf("expected zhipu-glm source_role=official, got %v (%v)", zhipuSrc.Data, err)
+	}
+
+	offGlm, _ := a.store.Get("offerings", "off-glm")
+	if str(offGlm.Data, "model_id") != "m-zhipu-glm52" || str(offGlm.Data, "status") != "mapped" {
+		t.Fatalf("expected off-glm healed to official m-zhipu-glm52, got %v", offGlm.Data)
+	}
+	offHy, _ := a.store.Get("offerings", "off-hy")
+	if str(offHy.Data, "model_id") != "" || str(offHy.Data, "status") != "unmapped" {
+		t.Fatalf("expected off-hy unbound from aggregator model, got %v", offHy.Data)
+	}
+
+	resModels, apiErr := a.executeTool(context.Background(), "catalog.list", Object{"kind": "models", "limit": 500})
+	if apiErr != nil {
+		t.Fatal(apiErr)
+	}
+	for _, item := range resModels.(Object)["items"].([]Resource) {
+		if item.ID == "m-sf-glm52" || item.ID == "m-sf-hy" {
+			t.Fatalf("channel model leaked into default catalog.list models: %v", item)
+		}
+	}
+
+	resChannelModels, apiErr := a.executeTool(context.Background(), "catalog.list", Object{"kind": "models", "basis": "channel", "limit": 500})
+	if apiErr != nil {
+		t.Fatal(apiErr)
+	}
+	if len(resChannelModels.(Object)["items"].([]Resource)) != 2 {
+		t.Fatalf("expected 2 channel models when basis=channel, got %v", resChannelModels)
+	}
+
+	resSources, apiErr := a.executeTool(context.Background(), "catalog.list", Object{"kind": "sources", "limit": 500})
+	if apiErr != nil {
+		t.Fatal(apiErr)
+	}
+	for _, item := range resSources.(Object)["items"].([]Resource) {
+		if item.ID == "siliconflow" {
+			t.Fatalf("aggregator source siliconflow leaked into default catalog.list sources")
+		}
+	}
+
+	if _, apiErr := a.reassignModels("test-req", Object{"offering_ids": []string{"off-hy"}, "model_id": "m-sf-hy"}); apiErr == nil {
+		t.Fatalf("expected reassignModels to reject channel reference model")
+	}
+	mSfGlm, _ := a.store.Get("models", "m-sf-glm52")
+	pricesList, _ := a.store.List("prices")
+	fakeOffer := Resource{ID: "off-fake", Data: Object{"model_id": "m-sf-glm52", "status": "mapped", "channel_id": "ch-sf"}}
+	if _, _, errSales := a.salesPrice(Object{"mode": "markup", "basis": "official", "multiplier": "1"}, fakeOffer, map[string]Resource{"m-sf-glm52": mSfGlm}, map[string]string{"ch-sf": "siliconflow"}, pricesList); errSales == nil {
+		t.Fatalf("expected salesPrice(basis=official) to reject channel reference price")
+	}
+}
+
+func TestDeepSeekFootnoteLegacyModelsAndAgentCatalogInclusion(t *testing.T) {
+	a := testApp(t)
+	md := `# 模型 & 价格
+
+| 模型 | 模型 | 模型 | deepseek-flash(1) | deepseek-v4-pro |
+| --- | --- | --- | --- | --- |
+| 模型版本 | 模型版本 | 模型版本 | DeepSeek-V4.1-Flash-1017 | DeepSeek-V4-Pro-0813 |
+| 价格(2) | 百万tokens输入 / （缓存命中） | 空闲时段 | 0.02元 | 0.15元 |
+| 价格(2) | 百万tokens输入 / （缓存命中） | 高峰时段 | 0.04元 | 0.30元 |
+| 价格(2) | 百万tokens输入 / （缓存未命中） | 空闲时段 | 1元 | 4.5元 |
+| 价格(2) | 百万tokens输入 / （缓存未命中） | 高峰时段 | 2元 | 9.0元 |
+| 价格(2) | 百万tokens输出 | 空闲时段 | 4元 | 13.5元 |
+| 价格(2) | 百万tokens输出 | 高峰时段 | 8元 | 27.0元 |
+
+(1) 模型名请使用 ` + "`deepseek-flash`" + `。旧模型名 ` + "`deepseek-v4-flash`" + `、` + "`deepseek-v4-flash-vision-exp`" + ` 仍可调用，但对应模型已下线，请求将由 DeepSeek-V4.1-Flash-1017 模型提供服务，并按 Flash 价格计费。
+`
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/markdown; charset=utf-8")
+		_, _ = w.Write([]byte(md))
+	}))
+	defer server.Close()
+
+	put(t, a, "sources", "deepseek", Object{
+		"name":          "DeepSeek",
+		"publisher_id":  "deepseek",
+		"enabled":       true,
+		"pricing":       Object{"urls": []string{server.URL}},
+		"allowed_hosts": []string{strings.TrimPrefix(server.URL, "http://")},
+	})
+	put(t, a, "offerings", "off-v4f", Object{
+		"instance_id":        "default",
+		"channel_id":         "2",
+		"downstream_model":   "deepseek-v4-flash",
+		"upstream_model":     "deepseek-ai/DeepSeek-V4-Flash",
+		"enabled_in_channel": true,
+		"status":             "unmapped",
+	})
+
+	if _, err := a.refreshSource(context.Background(), "ds-refresh", "deepseek"); err != nil {
+		t.Fatalf("refreshSource deepseek failed: %v", err)
+	}
+	if err := a.reconcileOfficialIsolation(); err != nil {
+		t.Fatalf("reconcileOfficialIsolation failed: %v", err)
+	}
+
+	off, err := a.store.Get("offerings", "off-v4f")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if str(off.Data, "status") != "mapped" || str(off.Data, "model_id") == "" {
+		t.Fatalf("expected unmapped deepseek-v4-flash offering to map onto legacy official model, got %v", off.Data)
+	}
+	mappedModel, err := a.store.Get("models", str(off.Data, "model_id"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if str(mappedModel.Data, "official_id") != "deepseek-v4-flash" || !boolean(mappedModel.Data, "legacy") || str(mappedModel.Data, "status") != "legacy" {
+		t.Fatalf("expected legacy official deepseek-v4-flash model, got %v", mappedModel.Data)
+	}
+
+	// Even when an LLM passes status="active" to catalog.list, legacy official models must remain included by default
+	listRes, err := a.executeTool(context.Background(), "catalog.list", Object{"kind": "models", "source_id": "deepseek", "status": "active", "limit": 20})
+	if err != nil {
+		t.Fatal(err)
+	}
+	items := listRes.(Object)["items"].([]Resource)
+	foundV4Flash := false
+	for _, item := range items {
+		if str(item.Data, "official_id") == "deepseek-v4-flash" {
+			foundV4Flash = true
+		}
+	}
+	if !foundV4Flash {
+		t.Fatalf("expected catalog.list(status=active) to retain legacy official deepseek-v4-flash, got %d items", len(items))
+	}
+
+	// Explicit exclude_legacy=true can still filter out legacy entries when explicitly requested
+	listNoLegacy, err := a.executeTool(context.Background(), "catalog.list", Object{"kind": "models", "source_id": "deepseek", "status": "active", "exclude_legacy": true, "limit": 20})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, item := range listNoLegacy.(Object)["items"].([]Resource) {
+		if str(item.Data, "official_id") == "deepseek-v4-flash" {
+			t.Fatalf("expected exclude_legacy=true to omit deepseek-v4-flash")
+		}
+	}
+}
+
+func TestRefreshSourceDualURLsAndReleaseDatePreservation(t *testing.T) {
+	a := testApp(t)
+	pricingMarkdown := "| Model | Input | Output |\n| --- | --- | --- |\n| gpt-6-cyber | $2.50 | $10.00 |\n| gpt-4o-mini | $0.15 | $0.60 |\n"
+	changelogMarkdown := "## November, 2026\n\n### Nov 5\nFeature · Model: gpt-6-cyber\nReleased `gpt-6-cyber`.\n"
+	serveReleaseNotes := true
+
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/pricing.md":
+			_, _ = w.Write([]byte(pricingMarkdown))
+		case "/changelog.md":
+			if serveReleaseNotes {
+				_, _ = w.Write([]byte(changelogMarkdown))
+			} else {
+				_, _ = w.Write([]byte("## November, 2026\n\nNo new models today.\n"))
+			}
+		default:
+			w.WriteHeader(http.StatusNotFound)
+		}
+	}))
+	defer server.Close()
+
+	put(t, a, "sources", "openai", Object{
+		"name":         "OpenAI",
+		"publisher_id": "openai",
+		"enabled":      true,
+		"pricing":      Object{"urls": []string{server.URL + "/pricing.md"}},
+		"release_dates": Object{
+			"urls": []string{server.URL + "/changelog.md"},
+		},
+		"allowed_hosts": []string{strings.TrimPrefix(server.URL, "http://")},
+	})
+
+	// Seed an existing official model with an already-known release date that is omitted from changelogMarkdown.
+	put(t, a, "models", "m-gpt4o-mini", Object{
+		"official_id":  "gpt-4o-mini",
+		"display_name": "gpt-4o-mini",
+		"publisher_id": "openai",
+		"source_id":    "openai",
+		"released_at":  "2024-07-18",
+		"origin":       "collector",
+	})
+
+	if _, err := a.refreshSource(context.Background(), "oai-dual-1", "openai"); err != nil {
+		t.Fatalf("first refreshSource failed: %v", err)
+	}
+
+	models, _ := a.store.List("models")
+	datesByID := map[string]string{}
+	for _, m := range models {
+		datesByID[str(m.Data, "official_id")] = str(m.Data, "released_at")
+	}
+	if datesByID["gpt-6-cyber"] != "2026-11-05" {
+		t.Fatalf("expected gpt-6-cyber released_at=2026-11-05 from changelog, got %q", datesByID["gpt-6-cyber"])
+	}
+	if datesByID["gpt-4o-mini"] != "2024-07-18" {
+		t.Fatalf("expected pre-existing gpt-4o-mini released_at=2024-07-18 preserved, got %q", datesByID["gpt-4o-mini"])
+	}
+
+	src, err := a.store.Get("sources", "openai")
+	if err != nil {
+		t.Fatal(err)
+	}
+	roleCounts := map[string]int{}
+	for _, ev := range array(src.Data, "latest_evidence") {
+		if evObj, ok := ev.(map[string]any); ok {
+			roleCounts[str(evObj, "role")]++
+		}
+	}
+	if roleCounts["pricing"] == 0 || roleCounts["release_dates"] == 0 {
+		t.Fatalf("expected latest_evidence for both pricing and release_dates roles, got %v", roleCounts)
+	}
+
+	// Second refresh without gpt-6-cyber in changelog must preserve gpt-6-cyber's released_at.
+	serveReleaseNotes = false
+	if _, err := a.refreshSource(context.Background(), "oai-dual-2", "openai"); err != nil {
+		t.Fatalf("second refreshSource failed: %v", err)
+	}
+	modelsAfter, _ := a.store.List("models")
+	for _, m := range modelsAfter {
+		if str(m.Data, "official_id") == "gpt-6-cyber" && str(m.Data, "released_at") != "2026-11-05" {
+			t.Fatalf("expected gpt-6-cyber released_at preserved across incremental refresh, got %q", str(m.Data, "released_at"))
+		}
+	}
+}

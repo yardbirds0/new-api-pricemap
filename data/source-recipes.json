@@ -1,0 +1,2230 @@
+{
+  "schema_version": "1",
+  "checked_on": "2026-11-10",
+  "kind": "runtime_source_recipes",
+  "source_count": 37,
+  "public_github_repository": null,
+  "shared_vs_local": "Maintainer GitHub baseline; users and their agents modify local data/recipes only.",
+  "sources": [
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "identity": {
+        "urls": [
+          "https://developers.openai.com/api/docs/models/all.md",
+          "https://developers.openai.com/llms.txt"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html",
+        "discovery": "follow_index_or_model_rows",
+        "validation": {
+          "require_official_model_ids": true,
+          "no_model_id_allowlist": true
+        }
+      },
+      "pricing": {
+        "urls": [
+          "https://developers.openai.com/api/docs/pricing.md"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html",
+        "validation": {
+          "require_model_row_and_numeric_amount_and_unit": true,
+          "require_region_currency_conditions": true
+        },
+        "availability": "verified_content",
+        "notes": []
+      },
+      "notes": [
+        "本次未使用官方凭据请求鉴权接口。",
+        "模型与价格必须根据返回的全部表行和索引链接发现，不能写死型号或数字。"
+      ],
+      "authenticated_model_api": {
+        "method": "GET",
+        "url": "https://api.openai.com/v1/models",
+        "auth": "official_api_key",
+        "scope": "credential_available_models",
+        "documentation": "https://developers.openai.com/api/reference/resources/models/methods/list",
+        "anonymous_status_observed": 401
+      },
+      "reproduction_command": "python research/source-reproducibility/probe_sources.py --recipes research/source-reproducibility/source-recipes.json --only openai --all-urls --output research/source-reproducibility/recheck-openai.json",
+      "collector_implemented": false,
+      "new_api_writeback_tested": false,
+      "runtime_discovery": {
+        "model_allowlist": false,
+        "requires_project_model_list_update": false,
+        "enumeration": "follow_index_or_model_rows",
+        "index_policy": "Re-read actual catalog and document index; follow new model/pricing links and response pagination. Version-specific URLs below are current evidence seeds, not exclusive allowed versions.",
+        "repair_policy": "Agent discovers actual official source and updates local declarative recipe after successful code recheck; do not depend on public GitHub updating first."
+      },
+      "verification_level": "source_content_checked_not_complete_normalized_import",
+      "publisher_id": "openai",
+      "enabled": true,
+      "release_dates": {
+        "urls": [
+          "https://developers.openai.com/api/docs/changelog.md",
+          "https://developers.openai.com/api/docs/models/gpt-5.2-pro.md",
+          "https://developers.openai.com/api/docs/models/gpt-realtime.md",
+          "https://developers.openai.com/api/docs/models/gpt-audio.md"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html"
+      }
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic / Claude",
+      "identity": {
+        "urls": [
+          "https://platform.claude.com/docs/en/models/overview.md",
+          "https://platform.claude.com/llms.txt"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html",
+        "discovery": "follow_index_or_model_rows",
+        "validation": {
+          "require_official_model_ids": true,
+          "no_model_id_allowlist": true
+        }
+      },
+      "pricing": {
+        "urls": [
+          "https://platform.claude.com/docs/en/about-claude/pricing.md"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html",
+        "validation": {
+          "require_model_row_and_numeric_amount_and_unit": true,
+          "require_region_currency_conditions": true
+        },
+        "availability": "verified_content",
+        "notes": []
+      },
+      "notes": [
+        "本次未使用官方凭据请求鉴权接口。",
+        "模型与价格必须根据返回的全部表行和索引链接发现，不能写死型号或数字。"
+      ],
+      "authenticated_model_api": {
+        "method": "GET",
+        "url": "https://api.anthropic.com/v1/models",
+        "auth": "official_api_credentials_and_version",
+        "scope": "credential_available_models",
+        "documentation": "https://platform.claude.com/docs/en/api/models/list",
+        "anonymous_status_observed": 401
+      },
+      "reproduction_command": "python research/source-reproducibility/probe_sources.py --recipes research/source-reproducibility/source-recipes.json --only anthropic --all-urls --output research/source-reproducibility/recheck-anthropic.json",
+      "collector_implemented": false,
+      "new_api_writeback_tested": false,
+      "runtime_discovery": {
+        "model_allowlist": false,
+        "requires_project_model_list_update": false,
+        "enumeration": "follow_index_or_model_rows",
+        "index_policy": "Re-read actual catalog and document index; follow new model/pricing links and response pagination. Version-specific URLs below are current evidence seeds, not exclusive allowed versions.",
+        "repair_policy": "Agent discovers actual official source and updates local declarative recipe after successful code recheck; do not depend on public GitHub updating first."
+      },
+      "verification_level": "source_content_checked_not_complete_normalized_import",
+      "publisher_id": "anthropic",
+      "enabled": true,
+      "release_dates": {
+        "urls": [
+          "https://platform.claude.com/docs/en/release-notes/overview.md"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html"
+      }
+    },
+    {
+      "id": "google-gemini",
+      "name": "Google / Gemini",
+      "identity": {
+        "urls": [
+          "https://aistudio.google.com/docs/models.md",
+          "https://aistudio.google.com/llms.txt"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html",
+        "discovery": "follow_index_or_model_rows",
+        "validation": {
+          "require_official_model_ids": true,
+          "no_model_id_allowlist": true
+        }
+      },
+      "pricing": {
+        "urls": [
+          "https://aistudio.google.com/docs/pricing.md"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html",
+        "validation": {
+          "require_model_row_and_numeric_amount_and_unit": true,
+          "require_region_currency_conditions": true
+        },
+        "availability": "verified_content",
+        "notes": []
+      },
+      "notes": [
+        "本次未使用官方凭据请求鉴权接口。",
+        "模型与价格必须根据返回的全部表行和索引链接发现，不能写死型号或数字。"
+      ],
+      "authenticated_model_api": {
+        "method": "GET",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models",
+        "auth": "official_api_key",
+        "scope": "gemini_api_available_models",
+        "documentation": "https://ai.google.dev/api/models",
+        "schema": "https://generativelanguage.googleapis.com/$discovery/rest?version=v1beta",
+        "anonymous_status_observed": 403
+      },
+      "reproduction_command": "python research/source-reproducibility/probe_sources.py --recipes research/source-reproducibility/source-recipes.json --only google-gemini --all-urls --output research/source-reproducibility/recheck-google-gemini.json",
+      "collector_implemented": false,
+      "new_api_writeback_tested": false,
+      "runtime_discovery": {
+        "model_allowlist": false,
+        "requires_project_model_list_update": false,
+        "enumeration": "follow_index_or_model_rows",
+        "index_policy": "Re-read actual catalog and document index; follow new model/pricing links and response pagination. Version-specific URLs below are current evidence seeds, not exclusive allowed versions.",
+        "repair_policy": "Agent discovers actual official source and updates local declarative recipe after successful code recheck; do not depend on public GitHub updating first."
+      },
+      "verification_level": "source_content_checked_not_complete_normalized_import",
+      "publisher_id": "google-gemini",
+      "enabled": true,
+      "release_dates": {
+        "urls": [
+          "https://aistudio.google.com/docs/changelog.md"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html"
+      }
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "identity": {
+        "urls": [
+          "https://api-docs.deepseek.com/zh-cn/quick_start/pricing.md",
+          "https://api-docs.deepseek.com/llms.txt"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html",
+        "discovery": "follow_index_or_model_rows",
+        "validation": {
+          "require_official_model_ids": true,
+          "no_model_id_allowlist": true
+        }
+      },
+      "pricing": {
+        "urls": [
+          "https://api-docs.deepseek.com/zh-cn/quick_start/pricing.md"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html",
+        "validation": {
+          "require_model_row_and_numeric_amount_and_unit": true,
+          "require_region_currency_conditions": true,
+          "require_time_schedule_and_calendar_conditions": true
+        },
+        "availability": "verified_content",
+        "notes": [],
+        "conditions_urls": [
+          "https://api-docs.deepseek.com/zh-cn/quick_start/pricing.md",
+          "https://api-docs.deepseek.com/quick_start/pricing.md"
+        ],
+        "time_pricing": {
+          "checked_on": "2026-11-10",
+          "source_content_retrieved": true,
+          "normalized_schedule_collector_implemented": false,
+          "timezone": "Asia/Shanghai",
+          "peak_weekdays": [
+            "MON",
+            "TUE",
+            "WED",
+            "THU",
+            "FRI"
+          ],
+          "peak_windows_observed": [
+            {
+              "start": "09:00",
+              "end": "12:00"
+            },
+            {
+              "start": "14:00",
+              "end": "18:00"
+            }
+          ],
+          "calendar_exclusions": "Chinese public holidays; preserve vendor semantics independently from government makeup-workday flags.",
+          "other_times": "off_peak",
+          "observed_off_peak_model_rate_multiplier": "0.5",
+          "preserve_rates_per_component": true,
+          "separate_search_fetch_fees": true,
+          "request_boundary_time_basis": "not specified by the inspected pricing page; not live verified",
+          "design": "output/new-api-ai-manager-plan/内置Agent与分时定价.md",
+          "warning": "These are observed conditions, not permanent constants or a model allowlist. Enumerate current rate rows and re-read current footnotes on refresh."
+        }
+      },
+      "notes": [
+        "本次未使用官方凭据请求鉴权接口。",
+        "模型与价格必须根据返回的全部表行和索引链接发现，不能写死型号或数字。",
+        "Current official pricing includes weekday, two daily time windows and Chinese-public-holiday exclusions. Numeric price rows without these conditions are incomplete. Independent Search/Fetch prices must not inherit token-model discounts by assumption. See research/agent-time-pricing for actual HTTP evidence."
+      ],
+      "authenticated_model_api": {
+        "method": "GET",
+        "url": "https://api.deepseek.com/models",
+        "auth": "official_api_key",
+        "scope": "official_api_available_models",
+        "documentation": "https://api-docs.deepseek.com/api/list-models/",
+        "anonymous_status_observed": 401
+      },
+      "reproduction_command": "python research/source-reproducibility/probe_sources.py --recipes research/source-reproducibility/source-recipes.json --only deepseek --all-urls --output research/source-reproducibility/recheck-deepseek.json",
+      "collector_implemented": false,
+      "new_api_writeback_tested": false,
+      "runtime_discovery": {
+        "model_allowlist": false,
+        "requires_project_model_list_update": false,
+        "enumeration": "follow_index_or_model_rows",
+        "index_policy": "Re-read actual catalog and document index; follow new model/pricing links and response pagination. Version-specific URLs below are current evidence seeds, not exclusive allowed versions.",
+        "repair_policy": "Agent discovers actual official source and updates local declarative recipe after successful code recheck; do not depend on public GitHub updating first."
+      },
+      "verification_level": "source_content_checked_not_complete_normalized_import",
+      "publisher_id": "deepseek",
+      "enabled": true,
+      "release_dates": {
+        "urls": [
+          "https://api-docs.deepseek.com/updates"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html"
+      }
+    },
+    {
+      "id": "xai",
+      "name": "xAI / Grok",
+      "identity": {
+        "urls": [
+          "https://docs.x.ai/developers/models",
+          "https://docs.x.ai/llms.txt"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html",
+        "discovery": "follow_index_or_model_rows",
+        "validation": {
+          "require_official_model_ids": true,
+          "no_model_id_allowlist": true
+        }
+      },
+      "pricing": {
+        "urls": [
+          "https://docs.x.ai/developers/models"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html",
+        "validation": {
+          "require_model_row_and_numeric_amount_and_unit": true,
+          "require_region_currency_conditions": true
+        },
+        "availability": "verified_content",
+        "notes": []
+      },
+      "notes": [
+        "本次未使用官方凭据请求鉴权接口。",
+        "模型与价格必须根据返回的全部表行和索引链接发现，不能写死型号或数字。",
+        "Initial failed/partial observation was followed by an actual successful HTTP recheck; see core-gap-probe.json."
+      ],
+      "authenticated_model_api": {
+        "method": "GET",
+        "url": "https://api.x.ai/v1/models",
+        "auth": "official_api_key",
+        "scope": "credential_available_models",
+        "documentation": "https://docs.x.ai/developers/rest-api-reference/inference/models"
+      },
+      "authenticated_price_api": {
+        "method": "GET",
+        "url": "https://api.x.ai/v1/language-models",
+        "auth": "official_api_key",
+        "scope": "credential_available_language_models",
+        "documentation": "https://docs.x.ai/developers/rest-api-reference/inference/models",
+        "anonymous_status_observed": 401,
+        "notes": [
+          "文本、缓存、长上下文等字段有独立单位；先保留原单位再精确归一化。",
+          "不能把语言模型接口的覆盖范围等同全部图片、视频和语音模型。"
+        ]
+      },
+      "reproduction_command": "python research/source-reproducibility/probe_sources.py --recipes research/source-reproducibility/source-recipes.json --only xai --all-urls --output research/source-reproducibility/recheck-xai.json",
+      "collector_implemented": false,
+      "new_api_writeback_tested": false,
+      "runtime_discovery": {
+        "model_allowlist": false,
+        "requires_project_model_list_update": false,
+        "enumeration": "follow_index_or_model_rows",
+        "index_policy": "Re-read actual catalog and document index; follow new model/pricing links and response pagination. Version-specific URLs below are current evidence seeds, not exclusive allowed versions.",
+        "repair_policy": "Agent discovers actual official source and updates local declarative recipe after successful code recheck; do not depend on public GitHub updating first."
+      },
+      "verification_level": "source_content_checked_not_complete_normalized_import",
+      "publisher_id": "xai",
+      "enabled": true,
+      "release_dates": {
+        "urls": [
+          "https://docs.x.ai/developers/release-notes.md"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html"
+      }
+    },
+    {
+      "id": "alibaba-qwen",
+      "name": "阿里百炼 / Qwen",
+      "identity": {
+        "urls": [
+          "https://help.aliyun.com/zh/model-studio/list-models",
+          "https://help.aliyun.com/zh/model-studio/models"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html",
+        "discovery": "follow_index_or_model_rows",
+        "validation": {
+          "require_official_model_ids": true,
+          "no_model_id_allowlist": true
+        }
+      },
+      "pricing": {
+        "urls": [
+          "https://help.aliyun.com/zh/model-studio/model-pricing"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html",
+        "validation": {
+          "require_model_row_and_numeric_amount_and_unit": true,
+          "require_region_currency_conditions": true
+        },
+        "availability": "verified_content",
+        "notes": []
+      },
+      "notes": [
+        "本次未使用官方凭据请求鉴权接口。",
+        "模型与价格必须根据返回的全部表行和索引链接发现，不能写死型号或数字。"
+      ],
+      "authenticated_model_api": {
+        "method": "GET",
+        "url_template": "https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/api/v1/models",
+        "auth": "official_api_key_and_workspace",
+        "scope": "bailian_region_catalog",
+        "documentation": "https://help.aliyun.com/zh/model-studio/list-models"
+      },
+      "authenticated_price_api": {
+        "same_as_model_api": true,
+        "documentation": "https://help.aliyun.com/zh/model-studio/list-models",
+        "fields": [
+          "prices",
+          "equivalent_snapshot"
+        ],
+        "notes": [
+          "官方 schema 提供价格分段与 price/price_unit/type 等字段。",
+          "按模型作者和推理服务商筛选；百炼托管其他厂商模型的价格不冒充原厂直连价。",
+          "缓存等条件还需关联官方专项计费文档，不能假定列表价格已经完整。"
+        ]
+      },
+      "reproduction_command": "python research/source-reproducibility/probe_sources.py --recipes research/source-reproducibility/source-recipes.json --only alibaba-qwen --all-urls --output research/source-reproducibility/recheck-alibaba-qwen.json",
+      "collector_implemented": false,
+      "new_api_writeback_tested": false,
+      "runtime_discovery": {
+        "model_allowlist": false,
+        "requires_project_model_list_update": false,
+        "enumeration": "follow_index_or_model_rows",
+        "index_policy": "Re-read actual catalog and document index; follow new model/pricing links and response pagination. Version-specific URLs below are current evidence seeds, not exclusive allowed versions.",
+        "repair_policy": "Agent discovers actual official source and updates local declarative recipe after successful code recheck; do not depend on public GitHub updating first."
+      },
+      "verification_level": "source_content_checked_not_complete_normalized_import",
+      "publisher_id": "alibaba-qwen",
+      "enabled": true,
+      "release_dates": {
+        "urls": [
+          "https://help.aliyun.com/zh/model-studio/product-updates"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html"
+      }
+    },
+    {
+      "id": "zhipu",
+      "name": "智谱 / GLM",
+      "identity": {
+        "urls": [
+          "https://docs.bigmodel.cn/cn/guide/start/model-overview.md",
+          "https://docs.bigmodel.cn/llms.txt"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html",
+        "discovery": "follow_index_or_model_rows",
+        "validation": {
+          "require_official_model_ids": true,
+          "no_model_id_allowlist": true
+        }
+      },
+      "pricing": {
+        "urls": [
+          "https://docs.bigmodel.cn/cn/guide/start/pricing.md"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html",
+        "validation": {
+          "require_model_row_and_numeric_amount_and_unit": true,
+          "require_region_currency_conditions": true
+        },
+        "availability": "verified_content",
+        "notes": []
+      },
+      "notes": [
+        "本次未使用官方凭据请求鉴权接口。",
+        "模型与价格必须根据返回的全部表行和索引链接发现，不能写死型号或数字。"
+      ],
+      "reproduction_command": "python research/source-reproducibility/probe_sources.py --recipes research/source-reproducibility/source-recipes.json --only zhipu --all-urls --output research/source-reproducibility/recheck-zhipu.json",
+      "collector_implemented": false,
+      "new_api_writeback_tested": false,
+      "runtime_discovery": {
+        "model_allowlist": false,
+        "requires_project_model_list_update": false,
+        "enumeration": "follow_index_or_model_rows",
+        "index_policy": "Re-read actual catalog and document index; follow new model/pricing links and response pagination. Version-specific URLs below are current evidence seeds, not exclusive allowed versions.",
+        "repair_policy": "Agent discovers actual official source and updates local declarative recipe after successful code recheck; do not depend on public GitHub updating first."
+      },
+      "verification_level": "source_content_checked_not_complete_normalized_import",
+      "publisher_id": "zhipu",
+      "enabled": true,
+      "release_dates": {
+        "urls": [
+          "https://docs.bigmodel.cn/cn/update/new-releases.md"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html"
+      }
+    },
+    {
+      "id": "moonshot-kimi",
+      "name": "Moonshot / Kimi",
+      "identity": {
+        "urls": [
+          "https://platform.kimi.com/docs/models.md",
+          "https://platform.kimi.com/docs/llms.txt"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown",
+        "discovery": "Enumerate all Markdown model rows and follow current official llms index; keep lifecycle descriptions."
+      },
+      "pricing": {
+        "urls": [
+          "https://platform.kimi.com/docs/pricing/chat"
+        ],
+        "retrieval": "http_get",
+        "format": "html_embedded_mdx",
+        "availability": "verified_content",
+        "parse": "JSON-decode all compiledSource values in HTML; statically parse DocTable columns and rows; do not execute fetched JavaScript. Match exact IDs with official models.md.",
+        "conditions_urls": [
+          "https://platform.kimi.com/docs/pricing/chat.md",
+          "https://platform.kimi.ai/docs/pricing/chat.md"
+        ],
+        "validation": {
+          "reject_empty_tables": true,
+          "require_model_id_match": true,
+          "require_currency_and_MTok_unit": true,
+          "preserve_cache_TTL_and_lifecycle": true
+        }
+      },
+      "reproduction_command": "python research/source-reproducibility/fetch_kimi.py --region all",
+      "extraction_verified": true,
+      "notes": [
+        "Markdown custom tables are empty; HTML hydration MDX contains actual rows. CN CNY and international USD stay separate.",
+        "Observed counts are evidence, never collector allowlists or hardcoded acceptance counts."
+      ],
+      "collector_implemented": true,
+      "new_api_writeback_tested": false,
+      "runtime_discovery": {
+        "model_allowlist": false,
+        "requires_project_model_list_update": false,
+        "enumeration": "Enumerate all Markdown model rows and follow current official llms index; keep lifecycle descriptions.",
+        "index_policy": "Re-read actual catalog and document index; follow new model/pricing links and response pagination. Version-specific URLs below are current evidence seeds, not exclusive allowed versions.",
+        "repair_policy": "Agent discovers actual official source and updates local declarative recipe after successful code recheck; do not depend on public GitHub updating first."
+      },
+      "verification_level": "source_extraction_tested",
+      "publisher_id": "moonshot-kimi",
+      "parser": {
+        "type": "kimi_static_tables"
+      },
+      "enabled": true,
+      "release_dates": {
+        "urls": [
+          "https://platform.kimi.com/docs/changelog/index.md"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html"
+      }
+    },
+    {
+      "id": "minimax-cn",
+      "name": "MiniMax（国内入口）",
+      "identity": {
+        "urls": [
+          "https://platform.minimax.cn/docs/faq/models.md",
+          "https://platform.minimax.cn/docs/llms.txt"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html",
+        "discovery": "follow_index_or_model_rows",
+        "validation": {
+          "require_official_model_ids": true,
+          "no_model_id_allowlist": true
+        }
+      },
+      "pricing": {
+        "urls": [
+          "https://platform.minimax.cn/docs/pricing/overview.md"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html",
+        "validation": {
+          "require_model_row_and_numeric_amount_and_unit": true,
+          "require_region_currency_conditions": true
+        },
+        "availability": "verified_content",
+        "notes": []
+      },
+      "notes": [
+        "本次未使用官方凭据请求鉴权接口。",
+        "模型与价格必须根据返回的全部表行和索引链接发现，不能写死型号或数字。"
+      ],
+      "authenticated_model_api": {
+        "method": "GET",
+        "url": "https://api.minimax.cn/v1/models",
+        "auth": "official_api_key",
+        "scope": "official_api_catalog",
+        "documentation": "https://platform.minimax.cn/docs/api-reference/models/openai/list-models"
+      },
+      "reproduction_command": "python research/source-reproducibility/probe_sources.py --recipes research/source-reproducibility/source-recipes.json --only minimax-cn --all-urls --output research/source-reproducibility/recheck-minimax-cn.json",
+      "collector_implemented": false,
+      "new_api_writeback_tested": false,
+      "runtime_discovery": {
+        "model_allowlist": false,
+        "requires_project_model_list_update": false,
+        "enumeration": "follow_index_or_model_rows",
+        "index_policy": "Re-read actual catalog and document index; follow new model/pricing links and response pagination. Version-specific URLs below are current evidence seeds, not exclusive allowed versions.",
+        "repair_policy": "Agent discovers actual official source and updates local declarative recipe after successful code recheck; do not depend on public GitHub updating first."
+      },
+      "verification_level": "source_content_checked_not_complete_normalized_import",
+      "publisher_id": "minimax-cn",
+      "enabled": true,
+      "release_dates": {
+        "urls": [
+          "https://platform.minimax.cn/docs/release-notes/models.md"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html"
+      }
+    },
+    {
+      "id": "bytedance-ark",
+      "name": "火山方舟 / 豆包 Seed",
+      "identity": {
+        "urls": [
+          "https://docs.volcengine.com/docs/ark/list-foundation-models-api?lang=zh",
+          "https://docs.volcengine.com/llms.txt"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html",
+        "discovery": "follow_index_or_model_rows",
+        "validation": {
+          "require_official_model_ids": true,
+          "no_model_id_allowlist": true
+        }
+      },
+      "pricing": {
+        "urls": [
+          "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html",
+        "validation": {
+          "require_model_row_and_numeric_amount_and_unit": true,
+          "require_region_currency_conditions": true
+        },
+        "availability": "verified_content",
+        "notes": []
+      },
+      "notes": [
+        "本次未使用官方凭据请求鉴权接口。",
+        "模型与价格必须根据返回的全部表行和索引链接发现，不能写死型号或数字。",
+        "Initial failed/partial observation was followed by an actual successful HTTP recheck; see core-gap-probe.json."
+      ],
+      "authenticated_model_api": {
+        "method": "POST",
+        "url": "https://ark.cn-beijing.volcengineapi.com/",
+        "actions": [
+          "ListFoundationModels",
+          "ListFoundationModelVersions"
+        ],
+        "api_version": "2024-01-01",
+        "auth": "volcengine_access_key_signature",
+        "scope": "foundation_model_and_version_catalog"
+      },
+      "authenticated_price_api": {
+        "method": "POST",
+        "url": "https://ark.cn-beijing.volcengineapi.com/",
+        "action": "ListModelActivations",
+        "api_version": "2024-01-01",
+        "request_fields": {
+          "WithPrice": true
+        },
+        "auth": "volcengine_access_key_signature",
+        "scope": "account_activated_models",
+        "documentation": "https://docs.volcengine.com/docs/ark/list-model-activations-api?lang=zh",
+        "notes": [
+          "区分 Price、OriginalPrice 以及折扣起止时间。",
+          "账号开通列表不等于全部已发布模型。"
+        ]
+      },
+      "reproduction_command": "python research/source-reproducibility/probe_sources.py --recipes research/source-reproducibility/source-recipes.json --only bytedance-ark --all-urls --output research/source-reproducibility/recheck-bytedance-ark.json",
+      "collector_implemented": false,
+      "new_api_writeback_tested": false,
+      "runtime_discovery": {
+        "model_allowlist": false,
+        "requires_project_model_list_update": false,
+        "enumeration": "follow_index_or_model_rows",
+        "index_policy": "Re-read actual catalog and document index; follow new model/pricing links and response pagination. Version-specific URLs below are current evidence seeds, not exclusive allowed versions.",
+        "repair_policy": "Agent discovers actual official source and updates local declarative recipe after successful code recheck; do not depend on public GitHub updating first."
+      },
+      "verification_level": "source_content_checked_not_complete_normalized_import",
+      "publisher_id": "bytedance-ark",
+      "enabled": true,
+      "release_dates": {
+        "urls": [
+          "https://docs.volcengine.com/docs/ark/release-notes"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html"
+      }
+    },
+    {
+      "id": "tencent-hunyuan",
+      "name": "腾讯混元 / TokenHub",
+      "identity": {
+        "urls": [
+          "https://cloud.tencent.com/document/product/1823/130051"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html",
+        "discovery": "follow_index_or_model_rows",
+        "validation": {
+          "require_official_model_ids": true,
+          "no_model_id_allowlist": true
+        }
+      },
+      "pricing": {
+        "urls": [
+          "https://cloud.tencent.com/document/product/1823/130055/"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html",
+        "validation": {
+          "require_model_row_and_numeric_amount_and_unit": true,
+          "require_region_currency_conditions": true
+        },
+        "availability": "verified_content",
+        "notes": []
+      },
+      "notes": [
+        "本次未使用官方凭据请求鉴权接口。",
+        "模型与价格必须根据返回的全部表行和索引链接发现，不能写死型号或数字。"
+      ],
+      "authenticated_model_api": {
+        "method": "POST",
+        "url": "https://tokenhub.tencentcloudapi.com/",
+        "action": "DescribeModelList",
+        "api_version": "2026-03-22",
+        "auth": "tencentcloud_api_signature",
+        "scope": "tokenhub_model_catalog",
+        "documentation": "https://cloud.tencent.com/document/product/1823/132614"
+      },
+      "authenticated_price_api": {
+        "same_as_model_api": true,
+        "documentation": "https://cloud.tencent.com/document/api/1823/132279",
+        "fields": [
+          "ModelChargingInfo",
+          "ChargingItems",
+          "Price",
+          "PriceUnit",
+          "PeakPrice"
+        ],
+        "notes": [
+          "逐条验证实际返回的计费项和条件是否完整。"
+        ]
+      },
+      "reproduction_command": "python research/source-reproducibility/probe_sources.py --recipes research/source-reproducibility/source-recipes.json --only tencent-hunyuan --all-urls --output research/source-reproducibility/recheck-tencent-hunyuan.json",
+      "collector_implemented": false,
+      "new_api_writeback_tested": false,
+      "runtime_discovery": {
+        "model_allowlist": false,
+        "requires_project_model_list_update": false,
+        "enumeration": "follow_index_or_model_rows",
+        "index_policy": "Re-read actual catalog and document index; follow new model/pricing links and response pagination. Version-specific URLs below are current evidence seeds, not exclusive allowed versions.",
+        "repair_policy": "Agent discovers actual official source and updates local declarative recipe after successful code recheck; do not depend on public GitHub updating first."
+      },
+      "verification_level": "source_content_checked_not_complete_normalized_import",
+      "publisher_id": "tencent-hunyuan",
+      "enabled": true
+    },
+    {
+      "id": "stepfun",
+      "name": "阶跃星辰 / StepFun",
+      "identity": {
+        "urls": [
+          "https://platform.stepfun.com/docs/zh/guides/models/list.md",
+          "https://platform.stepfun.com/docs/llms.txt"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html",
+        "discovery": "follow_index_or_model_rows",
+        "validation": {
+          "require_official_model_ids": true,
+          "no_model_id_allowlist": true
+        }
+      },
+      "pricing": {
+        "urls": [
+          "https://platform.stepfun.com/docs/zh/guides/pricing/details.md"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html",
+        "validation": {
+          "require_model_row_and_numeric_amount_and_unit": true,
+          "require_region_currency_conditions": true
+        },
+        "availability": "verified_content",
+        "notes": []
+      },
+      "notes": [
+        "本次未使用官方凭据请求鉴权接口。",
+        "模型与价格必须根据返回的全部表行和索引链接发现，不能写死型号或数字。"
+      ],
+      "authenticated_model_api": {
+        "method": "GET",
+        "url": "https://api.stepfun.com/v1/models",
+        "auth": "official_api_key",
+        "scope": "official_api_catalog",
+        "documentation": "https://platform.stepfun.com/docs/zh/api-reference/models/list"
+      },
+      "reproduction_command": "python research/source-reproducibility/probe_sources.py --recipes research/source-reproducibility/source-recipes.json --only stepfun --all-urls --output research/source-reproducibility/recheck-stepfun.json",
+      "collector_implemented": false,
+      "new_api_writeback_tested": false,
+      "runtime_discovery": {
+        "model_allowlist": false,
+        "requires_project_model_list_update": false,
+        "enumeration": "follow_index_or_model_rows",
+        "index_policy": "Re-read actual catalog and document index; follow new model/pricing links and response pagination. Version-specific URLs below are current evidence seeds, not exclusive allowed versions.",
+        "repair_policy": "Agent discovers actual official source and updates local declarative recipe after successful code recheck; do not depend on public GitHub updating first."
+      },
+      "verification_level": "source_content_checked_not_complete_normalized_import",
+      "publisher_id": "stepfun",
+      "enabled": true
+    },
+    {
+      "id": "baidu-qianfan",
+      "name": "百度 / ERNIE 文心 / 千帆",
+      "identity": {
+        "urls": [
+          "https://cloud.baidu.com/doc/qianfan-api/s/Dmba8k71y"
+        ],
+        "retrieval": "http_get",
+        "format": "json_html_or_markdown",
+        "discovery": "Enumerate all model rows; follow official model/document indexes and HTTP Link pagination; do not allowlist model IDs.",
+        "validation": {
+          "no_model_id_allowlist": true,
+          "require_author_evidence": true
+        }
+      },
+      "pricing": {
+        "urls": [
+          "https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya"
+        ],
+        "retrieval": "http_get",
+        "format": "html_or_markdown",
+        "availability": "verified_content",
+        "validation": {
+          "require_model_currency_unit_conditions": true
+        },
+        "notes": [
+          "模型列表 API 官方文档更新于2026-11-07；返回 owned_by、pricing、status、shutdown_time、模型模态及调用协议。",
+          "pricing 支持 prompt/completion 分段价、cache、按张 image、按秒 video 和按次 web_search；需保留单位。",
+          "千帆还托管第三方模型；owned_by 区分原作者，第三方托管价不能写成原厂价。",
+          "未使用官方凭据调用。"
+        ]
+      },
+      "notes": [
+        "Retrieval recipe is validated by cn-probe-results.json. A body/number heuristic alone is not a normalized price sheet."
+      ],
+      "reproduction_command": "python research/source-reproducibility/probe_sources.py --recipes research/source-reproducibility/source-recipes.json --only baidu-qianfan --all-urls --output research/source-reproducibility/recheck-baidu-qianfan.json",
+      "collector_implemented": false,
+      "new_api_writeback_tested": false,
+      "runtime_discovery": {
+        "model_allowlist": false,
+        "requires_project_model_list_update": false,
+        "enumeration": "Enumerate all model rows; follow official model/document indexes and HTTP Link pagination; do not allowlist model IDs.",
+        "index_policy": "Re-read actual catalog and document index; follow new model/pricing links and response pagination. Version-specific URLs below are current evidence seeds, not exclusive allowed versions.",
+        "repair_policy": "Agent discovers actual official source and updates local declarative recipe after successful code recheck; do not depend on public GitHub updating first."
+      },
+      "verification_level": "source_content_checked_not_complete_normalized_import",
+      "publisher_id": "baidu-qianfan",
+      "enabled": true,
+      "release_dates": {
+        "urls": [
+          "https://cloud.baidu.com/doc/qianfan/s/bm6f80t6f"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html"
+      }
+    },
+    {
+      "id": "iflytek-spark",
+      "name": "科大讯飞 / 星火 / 星辰 MaaS",
+      "identity": {
+        "urls": [
+          "https://maas.xfyun.cn/api/v1/gpt-finetune/model/base/list-v2?page=1&size=100",
+          "https://maas.xfyun.cn/doc/",
+          "https://www.xfyun.cn/doc/spark/X1http.html"
+        ],
+        "retrieval": "http_get",
+        "format": "json_html_or_markdown",
+        "discovery": "Enumerate all model rows; follow official model/document indexes and HTTP Link pagination; do not allowlist model IDs.",
+        "validation": {
+          "no_model_id_allowlist": true,
+          "require_author_evidence": true
+        }
+      },
+      "pricing": {
+        "urls": [
+          "https://maas.xfyun.cn/api/v1/gpt-finetune/model/base/list-v2?page=1&size=100"
+        ],
+        "retrieval": "http_get",
+        "format": "json",
+        "availability": "verified_content",
+        "validation": {
+          "require_model_currency_unit_conditions": true
+        },
+        "notes": [
+          "当前 MaaS 文档列 Spark-X2.6 系列并给出 spark-x2.6、spark-x2.6-4b、spark-x2.6-preview；不要只依赖旧 X1/X2 文档。",
+          "旧接口的 spark-x 依赖 Base URL 区分 X1.5/X2，单凭 model 字符串不能判定实际版本。",
+          "星火价格页直抓仅 JavaScript 应用壳；检索索引有价格不等于当次完整采集。",
+          "MaaS 还有第三方模型；已核到其 DeepSeek 调价公告，但该报价不是 DeepSeek 原厂价。"
+        ],
+        "parse": "data.rows[*].price.inferencePrice and batchApiPrice. Retain inTokensPrice/outTokensPrice/cacheTokensPrice, original prices, per-field units and showPrice. Keep publisher from categoryTree modelProvider.",
+        "pagination": "Increment page; retain requested size; stop when unique collected IDs reach data.total; reject repeated/incomplete pages."
+      },
+      "notes": [
+        "Retrieval recipe is validated by cn-probe-results.json. A body/number heuristic alone is not a normalized price sheet.",
+        "Public endpoint discovered from the actual official model-square JS. Frontend/internal endpoint rather than documented stability guarantee. Full source_price preserved; do not equate every pretrainedModel with a confirmed request ID."
+      ],
+      "reproduction_command": "python research/source-reproducibility/fetch_iflytek.py",
+      "collector_implemented": true,
+      "new_api_writeback_tested": false,
+      "runtime_discovery": {
+        "model_allowlist": false,
+        "requires_project_model_list_update": false,
+        "enumeration": "Enumerate all model rows; follow official model/document indexes and HTTP Link pagination; do not allowlist model IDs.",
+        "index_policy": "Re-read actual catalog and document index; follow new model/pricing links and response pagination. Version-specific URLs below are current evidence seeds, not exclusive allowed versions.",
+        "repair_policy": "Agent discovers actual official source and updates local declarative recipe after successful code recheck; do not depend on public GitHub updating first."
+      },
+      "verification_level": "source_extraction_tested",
+      "publisher_id": "iflytek-spark",
+      "enabled": true,
+      "release_dates": {
+        "urls": [
+          "https://www.xfyun.cn/doc/spark/Web.html"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html"
+      }
+    },
+    {
+      "id": "baichuan",
+      "name": "百川智能 / Baichuan",
+      "identity": {
+        "urls": [
+          "https://platform.baichuan-ai.com/prices"
+        ],
+        "retrieval": "http_get",
+        "format": "json_html_or_markdown",
+        "discovery": "Enumerate all model rows; follow official model/document indexes and HTTP Link pagination; do not allowlist model IDs.",
+        "validation": {
+          "no_model_id_allowlist": true,
+          "require_author_evidence": true
+        }
+      },
+      "pricing": {
+        "urls": [
+          "https://platform.baichuan-ai.com/prices"
+        ],
+        "retrieval": "http_get",
+        "format": "html_or_markdown",
+        "availability": "verified_content",
+        "validation": {
+          "require_model_currency_unit_conditions": true
+        },
+        "notes": [
+          "价格页有 Baichuan-M3/M2 系列、旧 Baichuan4/3/2 与 Baichuan-Text-Embedding。",
+          "部分模型输入输出分价，部分旧模型合并按千tokens计价；不能套统一输出倍率猜测。",
+          "医疗搜索可能自动触发并单独按次计费；旧模型有下线后重路由说明。"
+        ]
+      },
+      "notes": [
+        "Retrieval recipe is validated by cn-probe-results.json. A body/number heuristic alone is not a normalized price sheet."
+      ],
+      "reproduction_command": "python research/source-reproducibility/probe_sources.py --recipes research/source-reproducibility/source-recipes.json --only baichuan --all-urls --output research/source-reproducibility/recheck-baichuan.json",
+      "collector_implemented": false,
+      "new_api_writeback_tested": false,
+      "runtime_discovery": {
+        "model_allowlist": false,
+        "requires_project_model_list_update": false,
+        "enumeration": "Enumerate all model rows; follow official model/document indexes and HTTP Link pagination; do not allowlist model IDs.",
+        "index_policy": "Re-read actual catalog and document index; follow new model/pricing links and response pagination. Version-specific URLs below are current evidence seeds, not exclusive allowed versions.",
+        "repair_policy": "Agent discovers actual official source and updates local declarative recipe after successful code recheck; do not depend on public GitHub updating first."
+      },
+      "verification_level": "source_content_checked_not_complete_normalized_import",
+      "publisher_id": "baichuan",
+      "enabled": true
+    },
+    {
+      "id": "ant-ling",
+      "name": "蚂蚁百灵 / inclusionAI / Ling、Ming",
+      "identity": {
+        "urls": [
+          "https://developer.ant-ling.com/zh-CN/docs/models/",
+          "https://developer.ant-ling.com/zh-CN/docs/api-reference/"
+        ],
+        "retrieval": "http_get",
+        "format": "json_html_or_markdown",
+        "discovery": "Enumerate all model rows; follow official model/document indexes and HTTP Link pagination; do not allowlist model IDs.",
+        "validation": {
+          "no_model_id_allowlist": true,
+          "require_author_evidence": true
+        }
+      },
+      "pricing": {
+        "urls": [
+          "https://developer.ant-ling.com/zh-CN/docs/models/price/"
+        ],
+        "retrieval": "http_get",
+        "format": "html_or_markdown",
+        "availability": "verified_content",
+        "validation": {
+          "require_model_currency_unit_conditions": true
+        },
+        "notes": [
+          "实际页面更新时间2026-11-05，列 Ling-3.2/3.1/3.0 与 Ming-Image 系列，命名大小写应保留。",
+          "定价表有原价、折扣价、缓存读取及按张图像价；限时免费与折扣不得当永久价格。",
+          "同一官方页也列 OpenRouter/ZenMux 托管美元价，必须与原厂人民币直连价分开保存。"
+        ]
+      },
+      "notes": [
+        "Retrieval recipe is validated by cn-probe-results.json. A body/number heuristic alone is not a normalized price sheet."
+      ],
+      "reproduction_command": "python research/source-reproducibility/probe_sources.py --recipes research/source-reproducibility/source-recipes.json --only ant-ling --all-urls --output research/source-reproducibility/recheck-ant-ling.json",
+      "collector_implemented": false,
+      "new_api_writeback_tested": false,
+      "runtime_discovery": {
+        "model_allowlist": false,
+        "requires_project_model_list_update": false,
+        "enumeration": "Enumerate all model rows; follow official model/document indexes and HTTP Link pagination; do not allowlist model IDs.",
+        "index_policy": "Re-read actual catalog and document index; follow new model/pricing links and response pagination. Version-specific URLs below are current evidence seeds, not exclusive allowed versions.",
+        "repair_policy": "Agent discovers actual official source and updates local declarative recipe after successful code recheck; do not depend on public GitHub updating first."
+      },
+      "verification_level": "source_content_checked_not_complete_normalized_import",
+      "publisher_id": "ant-ling",
+      "enabled": true,
+      "release_dates": {
+        "urls": [
+          "https://developer.ant-ling.com/zh-CN/docs/release-notes/"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html"
+      }
+    },
+    {
+      "id": "xiaomi-mimo",
+      "name": "小米 / MiMo",
+      "identity": {
+        "urls": [
+          "https://mimo.mi.com/docs/en-US/api/model/list-models-get"
+        ],
+        "retrieval": "http_get",
+        "format": "json_html_or_markdown",
+        "discovery": "Enumerate all model rows; follow official model/document indexes and HTTP Link pagination; do not allowlist model IDs.",
+        "validation": {
+          "no_model_id_allowlist": true,
+          "require_author_evidence": true
+        }
+      },
+      "pricing": {
+        "urls": [
+          "https://mimo.mi.com/docs/en-US/price/pay-as-you-go"
+        ],
+        "retrieval": "http_get",
+        "format": "html_or_markdown",
+        "availability": "verified_content",
+        "validation": {
+          "require_model_currency_unit_conditions": true
+        },
+        "notes": [
+          "通过官方 Models API 文档里的 Pricing 导航找到当前完整价目表；旧 /docs/pricing 入口直抓无可读行。",
+          "价格表区分国内人民币/海外美元、实时/批量、cache hit/miss、ASR按小时、TTS限时免费及联网按次。",
+          "当前价目表已将2026-10-21废弃的 v2.5文本型号从在售表剔除；生命周期与价格分字段处理。",
+          "未使用官方凭据调用模型列表。"
+        ]
+      },
+      "notes": [
+        "Retrieval recipe is validated by cn-probe-results.json. A body/number heuristic alone is not a normalized price sheet."
+      ],
+      "reproduction_command": "python research/source-reproducibility/probe_sources.py --recipes research/source-reproducibility/source-recipes.json --only xiaomi-mimo --all-urls --output research/source-reproducibility/recheck-xiaomi-mimo.json",
+      "collector_implemented": false,
+      "new_api_writeback_tested": false,
+      "runtime_discovery": {
+        "model_allowlist": false,
+        "requires_project_model_list_update": false,
+        "enumeration": "Enumerate all model rows; follow official model/document indexes and HTTP Link pagination; do not allowlist model IDs.",
+        "index_policy": "Re-read actual catalog and document index; follow new model/pricing links and response pagination. Version-specific URLs below are current evidence seeds, not exclusive allowed versions.",
+        "repair_policy": "Agent discovers actual official source and updates local declarative recipe after successful code recheck; do not depend on public GitHub updating first."
+      },
+      "verification_level": "source_content_checked_not_complete_normalized_import",
+      "publisher_id": "xiaomi-mimo",
+      "enabled": true,
+      "release_dates": {
+        "urls": [
+          "https://mimo.mi.com/static/docs/updates/model.md"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html"
+      }
+    },
+    {
+      "id": "meituan-longcat",
+      "name": "美团 / LongCat",
+      "identity": {
+        "urls": [
+          "https://longcat.ai/platform/docs/zh/",
+          "https://longcat.ai/platform/docs/zh/api/models"
+        ],
+        "retrieval": "http_get",
+        "format": "json_html_or_markdown",
+        "discovery": "Enumerate all model rows; follow official model/document indexes and HTTP Link pagination; do not allowlist model IDs.",
+        "validation": {
+          "no_model_id_allowlist": true,
+          "require_author_evidence": true
+        }
+      },
+      "pricing": {
+        "urls": [
+          "https://longcat.ai/platform/docs/zh/pricing/longcat-2.5"
+        ],
+        "retrieval": "http_get",
+        "format": "html_or_markdown",
+        "availability": "verified_content",
+        "validation": {
+          "require_model_currency_unit_conditions": true
+        },
+        "notes": [
+          "当前官方导航和调用示例为 LongCat-2.5，旧搜索索引仍可能返回 LongCat-2.0价格页。",
+          "保留官方大写模型 ID；不强制全小写。",
+          "报价区分人民币/美元以及缓存命中/未命中；本次当前页标注限时折扣。",
+          "未使用官方凭据调用。"
+        ]
+      },
+      "notes": [
+        "Retrieval recipe is validated by cn-probe-results.json. A body/number heuristic alone is not a normalized price sheet."
+      ],
+      "reproduction_command": "python research/source-reproducibility/probe_sources.py --recipes research/source-reproducibility/source-recipes.json --only meituan-longcat --all-urls --output research/source-reproducibility/recheck-meituan-longcat.json",
+      "collector_implemented": false,
+      "new_api_writeback_tested": false,
+      "runtime_discovery": {
+        "model_allowlist": false,
+        "requires_project_model_list_update": false,
+        "enumeration": "Enumerate all model rows; follow official model/document indexes and HTTP Link pagination; do not allowlist model IDs.",
+        "index_policy": "Re-read actual catalog and document index; follow new model/pricing links and response pagination. Version-specific URLs below are current evidence seeds, not exclusive allowed versions.",
+        "repair_policy": "Agent discovers actual official source and updates local declarative recipe after successful code recheck; do not depend on public GitHub updating first."
+      },
+      "verification_level": "source_content_checked_not_complete_normalized_import",
+      "publisher_id": "meituan-longcat",
+      "enabled": true
+    },
+    {
+      "id": "mistral",
+      "name": "Mistral AI",
+      "identity": {
+        "urls": [
+          "https://docs.mistral.ai/models",
+          "https://docs.mistral.ai/inference/pricing",
+          "https://docs.mistral.ai/llms.txt",
+          "https://docs.mistral.ai/models.md",
+          "https://docs.mistral.ai/inference/pricing.md"
+        ],
+        "retrieval": "http_get",
+        "format": "auto_json_markdown_html",
+        "discovery": "follow_official_index_or_all_model_rows; paginate API results until exhausted",
+        "validation": {
+          "require_body_model_ids": true,
+          "verified": true
+        }
+      },
+      "pricing": {
+        "urls": [
+          "https://docs.mistral.ai/inference/pricing.md"
+        ],
+        "retrieval": "http_get",
+        "format": "auto_json_markdown_html",
+        "availability": "verified_content",
+        "validation": {
+          "must_identify_model_currency_unit_conditions": true,
+          "heuristic_body_evidence_only": true
+        },
+        "notes": [
+          "实际价目表有模型、输入、缓存输入、输出及音频分钟/OCR千页等多种单位。",
+          "当前官方目录也托管 Z.ai、DeepSeek 等第三方模型；此部分价格归 Mistral 服务入口，不改为原作者直连价。"
+        ]
+      },
+      "notes": [
+        "No authenticated API request was made. No fixed current model whitelist or price values are used for discovery."
+      ],
+      "reproduction_command": "python research/source-reproducibility/probe_sources.py --recipes research/source-reproducibility/source-recipes.json --only mistral --all-urls --output research/source-reproducibility/recheck-mistral.json",
+      "collector_implemented": false,
+      "new_api_writeback_tested": false,
+      "runtime_discovery": {
+        "model_allowlist": false,
+        "requires_project_model_list_update": false,
+        "enumeration": "follow_official_index_or_all_model_rows; paginate API results until exhausted",
+        "index_policy": "Re-read actual catalog and document index; follow new model/pricing links and response pagination. Version-specific URLs below are current evidence seeds, not exclusive allowed versions.",
+        "repair_policy": "Agent discovers actual official source and updates local declarative recipe after successful code recheck; do not depend on public GitHub updating first."
+      },
+      "verification_level": "source_content_checked_not_complete_normalized_import",
+      "publisher_id": "mistral",
+      "enabled": true,
+      "release_dates": {
+        "urls": [
+          "https://docs.mistral.ai/models.md"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html"
+      }
+    },
+    {
+      "id": "cohere",
+      "name": "Cohere / Command / Aya / Embed / Rerank",
+      "identity": {
+        "urls": [
+          "https://docs.cohere.com/docs/models",
+          "https://docs.cohere.com/docs/command-a-plus",
+          "https://docs.cohere.com/docs/command-a",
+          "https://cohere.com/pricing",
+          "https://docs.cohere.com/docs/models.md",
+          "https://docs.cohere.com/docs/command-a.md"
+        ],
+        "retrieval": "http_get",
+        "format": "auto_json_markdown_html",
+        "discovery": "follow_official_index_or_all_model_rows; paginate API results until exhausted",
+        "validation": {
+          "require_body_model_ids": true,
+          "verified": true
+        }
+      },
+      "pricing": {
+        "urls": [
+          "https://cohere.com/pricing"
+        ],
+        "retrieval": "http_get",
+        "format": "auto_json_markdown_html",
+        "availability": "verified_content",
+        "validation": {
+          "must_identify_model_currency_unit_conditions": true,
+          "heuristic_body_evidence_only": true
+        },
+        "notes": [
+          "实际 Command A 模型卡同时提供精确 ID 和 token 价格，主价格页未列其完整价格行。",
+          "Command A+ 官方模型卡描述限流以内免费、生产通过 Model Vault；不能套用 Command A 单价。",
+          "Model Vault 以 GPU/小时、replica 计费；模型、托管、免费限流条件分别保存。"
+        ]
+      },
+      "notes": [
+        "No authenticated API request was made. No fixed current model whitelist or price values are used for discovery."
+      ],
+      "reproduction_command": "python research/source-reproducibility/probe_sources.py --recipes research/source-reproducibility/source-recipes.json --only cohere --all-urls --output research/source-reproducibility/recheck-cohere.json",
+      "collector_implemented": false,
+      "new_api_writeback_tested": false,
+      "runtime_discovery": {
+        "model_allowlist": false,
+        "requires_project_model_list_update": false,
+        "enumeration": "follow_official_index_or_all_model_rows; paginate API results until exhausted",
+        "index_policy": "Re-read actual catalog and document index; follow new model/pricing links and response pagination. Version-specific URLs below are current evidence seeds, not exclusive allowed versions.",
+        "repair_policy": "Agent discovers actual official source and updates local declarative recipe after successful code recheck; do not depend on public GitHub updating first."
+      },
+      "verification_level": "source_content_checked_not_complete_normalized_import",
+      "publisher_id": "cohere",
+      "enabled": true,
+      "release_dates": {
+        "urls": [
+          "https://docs.cohere.com/changelog"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html"
+      }
+    },
+    {
+      "id": "ai21",
+      "name": "AI21 Labs / Jamba",
+      "identity": {
+        "urls": [
+          "https://docs.ai21.com/docs/jamba-foundation-models",
+          "https://www.ai21.com/pricing/",
+          "https://docs.ai21.com/llms.txt",
+          "https://docs.ai21.com/docs/jamba-foundation-models.md"
+        ],
+        "retrieval": "http_get",
+        "format": "auto_json_markdown_html",
+        "discovery": "follow_official_index_or_all_model_rows; paginate API results until exhausted",
+        "validation": {
+          "require_body_model_ids": true,
+          "verified": true
+        }
+      },
+      "pricing": {
+        "urls": [
+          "https://www.ai21.com/pricing/"
+        ],
+        "retrieval": "http_get",
+        "format": "auto_json_markdown_html",
+        "availability": "verified_content",
+        "validation": {
+          "must_identify_model_currency_unit_conditions": true,
+          "heuristic_body_evidence_only": true
+        },
+        "notes": [
+          "官方表中 Jamba Large/Mini 给出调用 ID，Jamba 3B 的 API Endpoint 为 N/A。",
+          "权重开放、可私有部署和原厂 API 可用性分别记录。"
+        ]
+      },
+      "notes": [
+        "No authenticated API request was made. No fixed current model whitelist or price values are used for discovery."
+      ],
+      "reproduction_command": "python research/source-reproducibility/probe_sources.py --recipes research/source-reproducibility/source-recipes.json --only ai21 --all-urls --output research/source-reproducibility/recheck-ai21.json",
+      "collector_implemented": false,
+      "new_api_writeback_tested": false,
+      "runtime_discovery": {
+        "model_allowlist": false,
+        "requires_project_model_list_update": false,
+        "enumeration": "follow_official_index_or_all_model_rows; paginate API results until exhausted",
+        "index_policy": "Re-read actual catalog and document index; follow new model/pricing links and response pagination. Version-specific URLs below are current evidence seeds, not exclusive allowed versions.",
+        "repair_policy": "Agent discovers actual official source and updates local declarative recipe after successful code recheck; do not depend on public GitHub updating first."
+      },
+      "verification_level": "source_content_checked_not_complete_normalized_import",
+      "publisher_id": "ai21",
+      "enabled": true,
+      "release_dates": {
+        "urls": [
+          "https://docs.ai21.com/docs/jamba-foundation-models"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html"
+      }
+    },
+    {
+      "id": "upstage",
+      "name": "Upstage / Solar",
+      "identity": {
+        "urls": [
+          "https://console.upstage.ai/docs/models",
+          "https://console.upstage.ai/docs/models/solar-decide",
+          "https://www.upstage.ai/pricing/api",
+          "https://console.upstage.ai/llms.txt",
+          "https://console.upstage.ai/docs/models.md"
+        ],
+        "retrieval": "http_get",
+        "format": "auto_json_markdown_html",
+        "discovery": "follow_official_index_or_all_model_rows; paginate API results until exhausted",
+        "validation": {
+          "require_body_model_ids": true,
+          "verified": true
+        }
+      },
+      "pricing": {
+        "urls": [
+          "https://www.upstage.ai/pricing/api"
+        ],
+        "retrieval": "http_get",
+        "format": "auto_json_markdown_html",
+        "availability": "verified_content",
+        "validation": {
+          "must_identify_model_currency_unit_conditions": true,
+          "heuristic_body_evidence_only": true
+        },
+        "notes": [
+          "模型卡包含 ID/版本与价格，价格页包含缓存输入及生命周期说明。",
+          "官方价格页仍列已标注服务终止日期的旧模型；不能将存在价格行等同于仍可调用。",
+          "Solar Decide 等决策模型的零输出价有明确官方依据，和未取得价格不同。"
+        ]
+      },
+      "notes": [
+        "No authenticated API request was made. No fixed current model whitelist or price values are used for discovery."
+      ],
+      "reproduction_command": "python research/source-reproducibility/probe_sources.py --recipes research/source-reproducibility/source-recipes.json --only upstage --all-urls --output research/source-reproducibility/recheck-upstage.json",
+      "collector_implemented": false,
+      "new_api_writeback_tested": false,
+      "runtime_discovery": {
+        "model_allowlist": false,
+        "requires_project_model_list_update": false,
+        "enumeration": "follow_official_index_or_all_model_rows; paginate API results until exhausted",
+        "index_policy": "Re-read actual catalog and document index; follow new model/pricing links and response pagination. Version-specific URLs below are current evidence seeds, not exclusive allowed versions.",
+        "repair_policy": "Agent discovers actual official source and updates local declarative recipe after successful code recheck; do not depend on public GitHub updating first."
+      },
+      "verification_level": "source_content_checked_not_complete_normalized_import",
+      "publisher_id": "upstage",
+      "enabled": true,
+      "release_dates": {
+        "urls": [
+          "https://console.upstage.ai/docs/models/history.md"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html"
+      }
+    },
+    {
+      "id": "arcee",
+      "name": "Arcee AI",
+      "identity": {
+        "urls": [
+          "https://www.arcee.ai/open-source-catalog",
+          "https://docs.arcee.ai/llms.txt"
+        ],
+        "retrieval": "http_get",
+        "format": "auto_json_markdown_html",
+        "discovery": "follow_official_index_or_all_model_rows; paginate API results until exhausted",
+        "validation": {
+          "require_body_model_ids": true,
+          "verified": true
+        }
+      },
+      "pricing": {
+        "urls": [
+          "https://docs.arcee.ai/get-started/pricing.md"
+        ],
+        "retrieval": "http_get",
+        "format": "auto_json_markdown_html",
+        "availability": "verified_content",
+        "validation": {
+          "must_identify_model_currency_unit_conditions": true,
+          "heuristic_body_evidence_only": true
+        },
+        "notes": [
+          "官方 Get Models 文档确认 /api/v1/models，并包含 pricing、hugging_face_id、输入/输出模态等字段；未用凭据实测。",
+          "本次价格 Markdown 中列的是 DeepSeek、Z.ai、Kimi 等服务行；不得把它们误记成 Arcee 自研模型。",
+          "旧搜索结果仍显示 Trinity 价格，但当前读取内容不同；刷新必须读真实来源。"
+        ]
+      },
+      "notes": [
+        "No authenticated API request was made. No fixed current model whitelist or price values are used for discovery."
+      ],
+      "reproduction_command": "python research/source-reproducibility/probe_sources.py --recipes research/source-reproducibility/source-recipes.json --only arcee --all-urls --output research/source-reproducibility/recheck-arcee.json",
+      "collector_implemented": false,
+      "new_api_writeback_tested": false,
+      "runtime_discovery": {
+        "model_allowlist": false,
+        "requires_project_model_list_update": false,
+        "enumeration": "follow_official_index_or_all_model_rows; paginate API results until exhausted",
+        "index_policy": "Re-read actual catalog and document index; follow new model/pricing links and response pagination. Version-specific URLs below are current evidence seeds, not exclusive allowed versions.",
+        "repair_policy": "Agent discovers actual official source and updates local declarative recipe after successful code recheck; do not depend on public GitHub updating first."
+      },
+      "verification_level": "source_content_checked_not_complete_normalized_import",
+      "publisher_id": "arcee",
+      "enabled": true
+    },
+    {
+      "id": "voyage-ai",
+      "name": "Voyage AI",
+      "identity": {
+        "urls": [
+          "https://docs.voyageai.com/llms.txt",
+          "https://docs.voyageai.com/docs/pricing.md"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown",
+        "discovery": "follow_index_or_model_rows",
+        "validation": {
+          "require_nonempty_body": true,
+          "reject_html_for_markdown": true,
+          "extract_all_current_records": true,
+          "model_whitelist": false
+        },
+        "steps": "Parse all current backtick model IDs in all pricing sections and follow current embedding/rerank documentation links.",
+        "request_headers": {
+          "User-Agent": "Mozilla/5.0",
+          "Accept": "application/json,text/markdown,text/plain;q=0.9,text/html;q=0.7"
+        }
+      },
+      "pricing": {
+        "urls": [
+          "https://docs.voyageai.com/docs/pricing.md"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown",
+        "validation": {
+          "require_actual_numeric_price_evidence": true,
+          "require_model_or_service_context": true,
+          "preserve_currency_unit_conditions": true,
+          "http_200_alone_is_success": false,
+          "reject_loading_or_empty_price_cells": true
+        },
+        "availability": "verified_content",
+        "notes": [
+          "Preserve token versus pixels, batch rate, free allowance and rerank token-counting formula."
+        ],
+        "verification_scope": "retrieved_source_content_and_evidence; full normalized catalog adapter not implemented",
+        "request_headers": {
+          "User-Agent": "Mozilla/5.0",
+          "Accept": "text/markdown"
+        }
+      },
+      "notes": [
+        "No model names or prices are hardcoded into a parser. Evidence samples contain observed values only, not fallback defaults.",
+        "All HTTP observations were produced by Python standard-library urllib.request, SHA-256 and JSON/Markdown/HTML inspection.",
+        "No paid inference operation or authenticated request executed."
+      ],
+      "reproduction_check": {
+        "date": "2026-11-10",
+        "runner": "media-findings.md Python standard-library example",
+        "state": "retrieved",
+        "scope": "actual source-body retrieval; not full normalized model/price collector"
+      },
+      "reproduction_command": "python research/source-reproducibility/probe_sources.py --recipes research/source-reproducibility/source-recipes.json --only voyage-ai --all-urls --output research/source-reproducibility/recheck-voyage-ai.json",
+      "collector_implemented": false,
+      "new_api_writeback_tested": false,
+      "runtime_discovery": {
+        "model_allowlist": false,
+        "requires_project_model_list_update": false,
+        "enumeration": "follow_index_or_model_rows",
+        "index_policy": "Re-read actual catalog and document index; follow new model/pricing links and response pagination. Version-specific URLs below are current evidence seeds, not exclusive allowed versions.",
+        "repair_policy": "Agent discovers actual official source and updates local declarative recipe after successful code recheck; do not depend on public GitHub updating first."
+      },
+      "verification_level": "source_content_checked_not_complete_normalized_import",
+      "publisher_id": "voyage-ai",
+      "enabled": true,
+      "release_dates": {
+        "urls": [
+          "https://docs.voyageai.com/docs/embeddings"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html"
+      }
+    },
+    {
+      "id": "meta",
+      "name": "Meta / Muse",
+      "publisher_id": "meta",
+      "enabled": true,
+      "collector_implemented": true,
+      "identity": {
+        "urls": [
+          "https://dev.meta.ai/docs/pricing-rate-limits.md"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html"
+      },
+      "pricing": {
+        "urls": [
+          "https://dev.meta.ai/docs/pricing-rate-limits.md"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html",
+        "availability": "verified_content"
+      }
+    },
+    {
+      "id": "amazon-nova",
+      "name": "Amazon / Nova",
+      "publisher_id": "amazon-nova",
+      "enabled": true,
+      "collector_implemented": true,
+      "identity": {
+        "urls": [
+          "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json"
+        ],
+        "retrieval": "http_get",
+        "format": "json"
+      },
+      "pricing": {
+        "urls": [
+          "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json"
+        ],
+        "retrieval": "http_get",
+        "format": "json",
+        "availability": "verified_content"
+      },
+      "release_dates": {
+        "urls": [
+          "https://docs.aws.amazon.com/nova/latest/userguide/doc-history.html"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html"
+      }
+    },
+    {
+      "id": "writer",
+      "name": "Writer / Palmyra",
+      "publisher_id": "writer",
+      "enabled": true,
+      "collector_implemented": true,
+      "identity": {
+        "urls": [
+          "https://dev.writer.com/home/pricing.md"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html"
+      },
+      "pricing": {
+        "urls": [
+          "https://dev.writer.com/home/pricing.md"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html",
+        "availability": "verified_content"
+      },
+      "release_dates": {
+        "urls": [
+          "https://dev.writer.com/home/changelog.md"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html"
+      }
+    },
+    {
+      "id": "inception",
+      "name": "Inception / Mercury",
+      "publisher_id": "inception",
+      "enabled": true,
+      "collector_implemented": true,
+      "identity": {
+        "urls": [
+          "https://docs.inceptionlabs.ai/get-started/models.md"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html"
+      },
+      "pricing": {
+        "urls": [
+          "https://docs.inceptionlabs.ai/get-started/models.md"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html",
+        "availability": "verified_content"
+      }
+    },
+    {
+      "id": "perplexity",
+      "name": "Perplexity",
+      "publisher_id": "perplexity",
+      "enabled": true,
+      "collector_implemented": true,
+      "identity": {
+        "urls": [
+          "https://docs.perplexity.ai/docs/getting-started/pricing.md"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html"
+      },
+      "pricing": {
+        "urls": [
+          "https://docs.perplexity.ai/docs/getting-started/pricing.md"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html",
+        "availability": "verified_content"
+      },
+      "release_dates": {
+        "urls": [
+          "https://docs.perplexity.ai/docs/resources/changelog.md"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown_or_html"
+      }
+    },
+    {
+      "id": "together-ai",
+      "name": "Together AI",
+      "identity": {
+        "urls": [
+          "https://docs.together.ai/docs/serverless/models.md"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown",
+        "discovery": "follow_index_or_model_rows",
+        "pagination": "Single current Markdown document; follow linked category/model pages and llms.txt when catalog links change.",
+        "validation": {
+          "http_status": 200,
+          "require_real_model_records": true,
+          "reject_loading_shell_or_auth_error": true
+        },
+        "availability": "verified_content"
+      },
+      "pricing": {
+        "urls": [
+          "https://docs.together.ai/docs/serverless/models.md"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown",
+        "parse": "Enumerate every Markdown table; identify API string/Model ID, input/cached/output columns by headers. Preserve numeric values and quote units. Follow each new model detail link for exceptional conditions.",
+        "pagination": "Single current Markdown document; follow linked category/model pages and llms.txt when catalog links change.",
+        "validation": {
+          "http_status": 200,
+          "require_model_specific_rates_or_explicit_price_table": true,
+          "require_unit_and_currency_before_normalizing": true,
+          "reject_subscription_only_or_empty_table": true,
+          "preserve_missing_not_zero": true
+        },
+        "availability": "verified_content",
+        "units": "USD / 1M tokens for text; preserve per-model non-token units.",
+        "coverage": "See parse and notes; verified_content means actual rate material fetched, not that every model/condition is covered.",
+        "notes": [
+          "Catalog Markdown itself includes both exact model IDs and prices; no model-name allowlist is needed."
+        ]
+      },
+      "notes": [
+        "Catalog Markdown itself includes both exact model IDs and prices; no model-name allowlist is needed.",
+        "平台报价，不能覆盖模型作者原厂价；区分serverless、batch、PTU、dedicated。"
+      ],
+      "request_headers": {
+        "User-Agent": "Mozilla/5.0",
+        "Accept": "text/markdown,text/html,application/json;q=0.9,*/*;q=0.5"
+      },
+      "authenticated_api_tested": false,
+      "dynamic_new_models": "Enumerate current source records and follow current official index links at runtime; no hardcoded model-name list or hardcoded single-model URL required.",
+      "pure_code_retrieval_tested": true,
+      "reproduction_command": "python research/source-reproducibility/probe_sources.py --recipes research/source-reproducibility/source-recipes.json --only together-ai --all-urls --output research/source-reproducibility/recheck-together-ai.json",
+      "collector_implemented": false,
+      "new_api_writeback_tested": false,
+      "runtime_discovery": {
+        "model_allowlist": false,
+        "requires_project_model_list_update": false,
+        "enumeration": "follow_index_or_model_rows",
+        "index_policy": "Re-read actual catalog and document index; follow new model/pricing links and response pagination. Version-specific URLs below are current evidence seeds, not exclusive allowed versions.",
+        "repair_policy": "Agent discovers actual official source and updates local declarative recipe after successful code recheck; do not depend on public GitHub updating first."
+      },
+      "verification_level": "source_content_checked_not_complete_normalized_import",
+      "publisher_id": "together-ai",
+      "enabled": true
+    },
+    {
+      "id": "fireworks-ai",
+      "name": "Fireworks AI",
+      "identity": {
+        "urls": [
+          "https://docs.fireworks.ai/guides/recommended-models.md",
+          "https://docs.fireworks.ai/serverless/pricing.md"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown",
+        "discovery": "follow_index_or_model_rows",
+        "pagination": "Current price table plus official llms.txt and model links; recommended-models is not the complete universe.",
+        "validation": {
+          "http_status": 200,
+          "require_real_model_records": true,
+          "reject_loading_shell_or_auth_error": true
+        },
+        "availability": "verified_content"
+      },
+      "pricing": {
+        "urls": [
+          "https://docs.fireworks.ai/serverless/pricing.md"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown",
+        "parse": "Read Markdown rows and model hyperlinks. Provider model path is derived from official linked model page; preserve Standard/Priority/Fast and input/cache/output order from table headers.",
+        "pagination": "Current price table plus official llms.txt and model links; recommended-models is not the complete universe.",
+        "validation": {
+          "http_status": 200,
+          "require_model_specific_rates_or_explicit_price_table": true,
+          "require_unit_and_currency_before_normalizing": true,
+          "reject_subscription_only_or_empty_table": true,
+          "preserve_missing_not_zero": true
+        },
+        "availability": "verified_content",
+        "units": "USD / 1M tokens, plus other tables native units.",
+        "coverage": "See parse and notes; verified_content means actual rate material fetched, not that every model/condition is covered.",
+        "notes": [
+          "Static source URLs but dynamic rows; newly published rows enter without a software update."
+        ]
+      },
+      "notes": [
+        "Static source URLs but dynamic rows; newly published rows enter without a software update.",
+        "营销价格页仅作入口；Standard/Priority/Fast/Batch/Spot与GPU专属部署分别记录。"
+      ],
+      "request_headers": {
+        "User-Agent": "Mozilla/5.0",
+        "Accept": "text/markdown,text/html,application/json;q=0.9,*/*;q=0.5"
+      },
+      "authenticated_api_tested": false,
+      "dynamic_new_models": "Enumerate current source records and follow current official index links at runtime; no hardcoded model-name list or hardcoded single-model URL required.",
+      "pure_code_retrieval_tested": true,
+      "reproduction_command": "python research/source-reproducibility/probe_sources.py --recipes research/source-reproducibility/source-recipes.json --only fireworks-ai --all-urls --output research/source-reproducibility/recheck-fireworks-ai.json",
+      "collector_implemented": false,
+      "new_api_writeback_tested": false,
+      "runtime_discovery": {
+        "model_allowlist": false,
+        "requires_project_model_list_update": false,
+        "enumeration": "follow_index_or_model_rows",
+        "index_policy": "Re-read actual catalog and document index; follow new model/pricing links and response pagination. Version-specific URLs below are current evidence seeds, not exclusive allowed versions.",
+        "repair_policy": "Agent discovers actual official source and updates local declarative recipe after successful code recheck; do not depend on public GitHub updating first."
+      },
+      "verification_level": "source_content_checked_not_complete_normalized_import",
+      "publisher_id": "fireworks-ai",
+      "enabled": true
+    },
+    {
+      "id": "siliconflow",
+      "name": "硅基流动 / SiliconFlow",
+      "identity": {
+        "urls": [
+          "https://www.siliconflow.cn/pricing",
+          "https://www.siliconflow.cn/models"
+        ],
+        "retrieval": "http_get",
+        "format": "html+next_flight_json",
+        "discovery": "follow_index_or_model_rows",
+        "pagination": "Full data embedded in current SSR page; enumerate all pricingApiItems and all model objects. Do not depend on the UI showing only initial rows.",
+        "validation": {
+          "http_status": 200,
+          "require_real_model_records": true,
+          "reject_loading_shell_or_auth_error": true
+        },
+        "availability": "verified_content"
+      },
+      "pricing": {
+        "urls": [
+          "https://www.siliconflow.cn/pricing"
+        ],
+        "retrieval": "http_get",
+        "format": "html+next_flight_json",
+        "parse": "Decode self.__next_f.push(JSON-array) with JSONDecoder, concatenate string payloads, decode Flight record values and walk for data.pricingApiItems[]. Fields: playgroundName, componentCode, coordinateDesc, realTimePriceCnyUnit, unitZhCnName, price_scenario. Model metadata uses modelName/modelId. Resolve $hex references only through record map; never eval JavaScript.",
+        "pagination": "Full data embedded in current SSR page; enumerate all pricingApiItems and all model objects. Do not depend on the UI showing only initial rows.",
+        "validation": {
+          "http_status": 200,
+          "require_model_specific_rates_or_explicit_price_table": true,
+          "require_unit_and_currency_before_normalizing": true,
+          "reject_subscription_only_or_empty_table": true,
+          "preserve_missing_not_zero": true
+        },
+        "availability": "verified_content",
+        "units": "CNY per unitZhCnName; actual rows include K tokens. UI also displays M Tokens, so preserve raw units and convert explicitly.",
+        "coverage": "See parse and notes; verified_content means actual rate material fetched, not that every model/condition is covered.",
+        "notes": [
+          "Pure HTTP retrieval and JSON decoding succeeded; no browser, fixed model names or hardcoded prices required. Simplified model.pricing omits detailed conditions; use pricingApiItems."
+        ],
+        "documented_reproduction_executed": true,
+        "observed_model_count": 90,
+        "observed_price_component_count": 199
+      },
+      "notes": [
+        "Pure HTTP retrieval and JSON decoding succeeded; no browser, fixed model names or hardcoded prices required. Simplified model.pricing omits detailed conditions; use pricingApiItems."
+      ],
+      "request_headers": {
+        "User-Agent": "Mozilla/5.0",
+        "Accept": "text/markdown,text/html,application/json;q=0.9,*/*;q=0.5"
+      },
+      "authenticated_api_tested": false,
+      "dynamic_new_models": "Enumerate current source records and follow current official index links at runtime; no hardcoded model-name list or hardcoded single-model URL required.",
+      "pure_code_retrieval_tested": true,
+      "reproduction_command": "python research/source-reproducibility/probe_sources.py --recipes research/source-reproducibility/source-recipes.json --only siliconflow --all-urls --output research/source-reproducibility/recheck-siliconflow.json",
+      "collector_implemented": false,
+      "new_api_writeback_tested": false,
+      "runtime_discovery": {
+        "model_allowlist": false,
+        "requires_project_model_list_update": false,
+        "enumeration": "follow_index_or_model_rows",
+        "index_policy": "Re-read actual catalog and document index; follow new model/pricing links and response pagination. Version-specific URLs below are current evidence seeds, not exclusive allowed versions.",
+        "repair_policy": "Agent discovers actual official source and updates local declarative recipe after successful code recheck; do not depend on public GitHub updating first."
+      },
+      "verification_level": "source_content_checked_not_complete_normalized_import",
+      "publisher_id": "siliconflow",
+      "enabled": true
+    },
+    {
+      "id": "deepinfra",
+      "name": "DeepInfra",
+      "identity": {
+        "urls": [
+          "https://deepinfra.com/models",
+          "https://deepinfra.com/pricing"
+        ],
+        "retrieval": "http_get",
+        "format": "html+embedded_json",
+        "discovery": "follow_index_or_model_rows",
+        "pagination": "Enumerate all current sections/entries; source page data changes with new models. Model pages can be fetched from observed links for extra conditions.",
+        "validation": {
+          "http_status": 200,
+          "require_real_model_records": true,
+          "reject_loading_shell_or_auth_error": true
+        },
+        "availability": "verified_content"
+      },
+      "pricing": {
+        "urls": [
+          "https://deepinfra.com/pricing"
+        ],
+        "retrieval": "http_get",
+        "format": "html+embedded_json",
+        "parse": "HTMLParser/regex locate script id=__NEXT_DATA__, JSON decode props.pageProps._pricingPageData[].entries[].model_name/pricing. Also read _pricingDataEmbeddings. Preserve pricing.type, cents_per_input_token/output_token, cache ratios, discounts, service-tier ratios and pricing.table.",
+        "pagination": "Enumerate all current sections/entries; source page data changes with new models. Model pages can be fetched from observed links for extra conditions.",
+        "validation": {
+          "http_status": 200,
+          "require_model_specific_rates_or_explicit_price_table": true,
+          "require_unit_and_currency_before_normalizing": true,
+          "reject_subscription_only_or_empty_table": true,
+          "preserve_missing_not_zero": true
+        },
+        "availability": "verified_content",
+        "units": "cents/token fields require divide by 100 for USD/token; do not treat cache ratio as absolute USD price.",
+        "coverage": "See parse and notes; verified_content means actual rate material fetched, not that every model/condition is covered.",
+        "notes": [
+          "Observed 20 price sections and six embedding rows; _pricingData was empty, so a parser reading only that old key would silently miss current models."
+        ],
+        "documented_reproduction_executed": true,
+        "observed_section_count": 20,
+        "observed_service_entry_count": 105
+      },
+      "notes": [
+        "Observed 20 price sections and six embedding rows; _pricingData was empty, so a parser reading only that old key would silently miss current models.",
+        "平台报价；折扣和原价分开；部分模型按执行时间计价。"
+      ],
+      "request_headers": {
+        "User-Agent": "Mozilla/5.0",
+        "Accept": "text/markdown,text/html,application/json;q=0.9,*/*;q=0.5"
+      },
+      "authenticated_api_tested": false,
+      "dynamic_new_models": "Enumerate current source records and follow current official index links at runtime; no hardcoded model-name list or hardcoded single-model URL required.",
+      "pure_code_retrieval_tested": true,
+      "reproduction_command": "python research/source-reproducibility/probe_sources.py --recipes research/source-reproducibility/source-recipes.json --only deepinfra --all-urls --output research/source-reproducibility/recheck-deepinfra.json",
+      "collector_implemented": false,
+      "new_api_writeback_tested": false,
+      "runtime_discovery": {
+        "model_allowlist": false,
+        "requires_project_model_list_update": false,
+        "enumeration": "follow_index_or_model_rows",
+        "index_policy": "Re-read actual catalog and document index; follow new model/pricing links and response pagination. Version-specific URLs below are current evidence seeds, not exclusive allowed versions.",
+        "repair_policy": "Agent discovers actual official source and updates local declarative recipe after successful code recheck; do not depend on public GitHub updating first."
+      },
+      "verification_level": "source_content_checked_not_complete_normalized_import",
+      "publisher_id": "deepinfra",
+      "enabled": true
+    },
+    {
+      "id": "novita",
+      "name": "Novita AI",
+      "identity": {
+        "urls": [
+          "https://api.novita.ai/openai/v1/models"
+        ],
+        "retrieval": "http_get",
+        "format": "json",
+        "discovery": "follow_index_or_model_rows",
+        "pagination": "No next field observed in response; enumerate every data entry. Current public response had 99 models.",
+        "validation": {
+          "http_status": 200,
+          "require_real_model_records": true,
+          "reject_loading_shell_or_auth_error": true
+        },
+        "availability": "verified_content"
+      },
+      "pricing": {
+        "urls": [
+          "https://api.novita.ai/openai/v1/models"
+        ],
+        "retrieval": "http_get",
+        "format": "json",
+        "parse": "data[*].id and pricing.{prompt,completion,input_cache_read,...}.price_per_m_decimal/origin_price_per_m_decimal. Preserve is_tiered_billing and any tier data. Use decimal strings rather than legacy scaled integer price fields.",
+        "pagination": "No next field observed in response; enumerate every data entry. Current public response had 99 models.",
+        "validation": {
+          "http_status": 200,
+          "require_model_specific_rates_or_explicit_price_table": true,
+          "require_unit_and_currency_before_normalizing": true,
+          "reject_subscription_only_or_empty_table": true,
+          "preserve_missing_not_zero": true
+        },
+        "availability": "verified_content",
+        "units": "Decimal price_per_m fields match per-million dollar prices on the official pricing page. Legacy integers use a separate scale; never copy them as dollar amounts.",
+        "coverage": "See parse and notes; verified_content means actual rate material fetched, not that every model/condition is covered.",
+        "notes": [
+          "Official docs show Authorization, but this public catalog GET actually returned 200 anonymously in this run. Re-check response health; do not assume all authenticated endpoints are public."
+        ]
+      },
+      "notes": [
+        "Official docs show Authorization, but this public catalog GET actually returned 200 anonymously in this run. Re-check response health; do not assume all authenticated endpoints are public.",
+        "当前文档示例为https://api.novita.ai/openai/v1/models，不能只依赖第三方引用的旧路径；认证接口尚未实调。"
+      ],
+      "request_headers": {
+        "User-Agent": "Mozilla/5.0",
+        "Accept": "text/markdown,text/html,application/json;q=0.9,*/*;q=0.5"
+      },
+      "authenticated_api_tested": false,
+      "dynamic_new_models": "Enumerate current source records and follow current official index links at runtime; no hardcoded model-name list or hardcoded single-model URL required.",
+      "pure_code_retrieval_tested": true,
+      "reproduction_command": "python research/source-reproducibility/probe_sources.py --recipes research/source-reproducibility/source-recipes.json --only novita --all-urls --output research/source-reproducibility/recheck-novita.json",
+      "collector_implemented": false,
+      "new_api_writeback_tested": false,
+      "runtime_discovery": {
+        "model_allowlist": false,
+        "requires_project_model_list_update": false,
+        "enumeration": "follow_index_or_model_rows",
+        "index_policy": "Re-read actual catalog and document index; follow new model/pricing links and response pagination. Version-specific URLs below are current evidence seeds, not exclusive allowed versions.",
+        "repair_policy": "Agent discovers actual official source and updates local declarative recipe after successful code recheck; do not depend on public GitHub updating first."
+      },
+      "verification_level": "source_content_checked_not_complete_normalized_import",
+      "publisher_id": "novita",
+      "parser": {
+        "type": "json_models",
+        "currency": "USD",
+        "url": "https://api.novita.ai/openai/v1/models",
+        "items_path": "data",
+        "id_field": "id",
+        "identity_basis": "provider_id_only",
+        "basis": "channel",
+        "prices": {
+          "input": {
+            "path": "pricing.prompt.price_per_m_decimal",
+            "unit_size": "1000000"
+          },
+          "output": {
+            "path": "pricing.completion.price_per_m_decimal",
+            "unit_size": "1000000"
+          },
+          "cache_read": {
+            "path": "pricing.input_cache_read.price_per_m_decimal",
+            "unit_size": "1000000"
+          },
+          "cache_write": {
+            "path": "pricing.input_cache_write.price_per_m_decimal",
+            "unit_size": "1000000"
+          }
+        }
+      },
+      "enabled": true
+    },
+    {
+      "id": "openrouter",
+      "name": "OpenRouter",
+      "identity": {
+        "urls": [
+          "https://openrouter.ai/api/v1/models"
+        ],
+        "retrieval": "http_get",
+        "format": "json",
+        "discovery": "follow_index_or_model_rows",
+        "pagination": "Current response had data/total_count/links and 465 data entries. Follow links or pagination if supplied; never hardcode number of models.",
+        "validation": {
+          "http_status": 200,
+          "require_real_model_records": true,
+          "reject_loading_shell_or_auth_error": true
+        },
+        "availability": "verified_content"
+      },
+      "pricing": {
+        "urls": [
+          "https://openrouter.ai/api/v1/models"
+        ],
+        "retrieval": "http_get",
+        "format": "json",
+        "parse": "data[*].id/canonical_slug/hugging_face_id/architecture/pricing/supported_parameters. For provider-specific channel offers follow model links.details endpoint and preserve each offer independently.",
+        "pagination": "Current response had data/total_count/links and 465 data entries. Follow links or pagination if supplied; never hardcode number of models.",
+        "validation": {
+          "http_status": 200,
+          "require_model_specific_rates_or_explicit_price_table": true,
+          "require_unit_and_currency_before_normalizing": true,
+          "reject_subscription_only_or_empty_table": true,
+          "preserve_missing_not_zero": true
+        },
+        "availability": "verified_content",
+        "units": "Pricing string fields use native documented billing units; token fields are USD/token, media/tool fields may differ.",
+        "coverage": "See parse and notes; verified_content means actual rate material fetched, not that every model/condition is covered.",
+        "notes": [
+          "Anonymous public machine source returned actual current model identities and prices. This is OpenRouter platform price, not proof of each original publisher direct price."
+        ]
+      },
+      "notes": [
+        "Anonymous public machine source returned actual current model identities and prices. This is OpenRouter platform price, not proof of each original publisher direct price.",
+        "本次公开JSON实际返回模型ID、canonical_slug与pricing。其名称/报价用于平台渠道与发现线索，不作为各模型原厂身份和价格的最终依据。"
+      ],
+      "request_headers": {
+        "User-Agent": "Mozilla/5.0",
+        "Accept": "text/markdown,text/html,application/json;q=0.9,*/*;q=0.5"
+      },
+      "authenticated_api_tested": false,
+      "dynamic_new_models": "Enumerate current source records and follow current official index links at runtime; no hardcoded model-name list or hardcoded single-model URL required.",
+      "pure_code_retrieval_tested": true,
+      "reproduction_command": "python research/source-reproducibility/probe_sources.py --recipes research/source-reproducibility/source-recipes.json --only openrouter --all-urls --output research/source-reproducibility/recheck-openrouter.json",
+      "collector_implemented": false,
+      "new_api_writeback_tested": false,
+      "runtime_discovery": {
+        "model_allowlist": false,
+        "requires_project_model_list_update": false,
+        "enumeration": "follow_index_or_model_rows",
+        "index_policy": "Re-read actual catalog and document index; follow new model/pricing links and response pagination. Version-specific URLs below are current evidence seeds, not exclusive allowed versions.",
+        "repair_policy": "Agent discovers actual official source and updates local declarative recipe after successful code recheck; do not depend on public GitHub updating first."
+      },
+      "verification_level": "source_content_checked_not_complete_normalized_import",
+      "publisher_id": "openrouter",
+      "parser": {
+        "type": "json_models",
+        "currency": "USD",
+        "url": "https://openrouter.ai/api/v1/models",
+        "items_path": "data",
+        "id_field": "id",
+        "identity_basis": "provider_id_only",
+        "basis": "channel",
+        "prices": {
+          "input": {
+            "path": "pricing.prompt"
+          },
+          "output": {
+            "path": "pricing.completion"
+          },
+          "cache_read": {
+            "path": "pricing.input_cache_read"
+          },
+          "cache_write": {
+            "path": "pricing.input_cache_write"
+          }
+        }
+      },
+      "enabled": true
+    },
+    {
+      "id": "nebius-token-factory",
+      "name": "Nebius / Token Factory",
+      "identity": {
+        "urls": [
+          "https://tokenfactory.nebius.com/api/public/models_info"
+        ],
+        "retrieval": "http_get",
+        "format": "json",
+        "discovery": "follow_index_or_model_rows",
+        "pagination": "No pagination field in root array; enumerate all model/flavor records. Current public response has 25 model objects.",
+        "validation": {
+          "http_status": 200,
+          "require_real_model_records": true,
+          "reject_loading_shell_or_auth_error": true
+        },
+        "availability": "verified_content"
+      },
+      "pricing": {
+        "urls": [
+          "https://tokenfactory.nebius.com/api/public/models_info"
+        ],
+        "retrieval": "http_get",
+        "format": "json",
+        "parse": "Root array[*].vendor/status/type/huggingface_url and flavors[*].model_id/model_type/regions/quantization/deprecated/input_price_per_million_tokens/input_cached_price_per_million_tokens/output_price_per_million_tokens. Missing cache fields stay missing.",
+        "pagination": "No pagination field in root array; enumerate all model/flavor records. Current public response has 25 model objects.",
+        "validation": {
+          "http_status": 200,
+          "require_model_specific_rates_or_explicit_price_table": true,
+          "require_unit_and_currency_before_normalizing": true,
+          "reject_subscription_only_or_empty_table": true,
+          "preserve_missing_not_zero": true
+        },
+        "availability": "verified_content",
+        "units": "Per-million token fields explicitly described in official model-catalog.md; currency must be confirmed from selected billing profile before converting.",
+        "coverage": "See parse and notes; verified_content means actual rate material fetched, not that every model/condition is covered.",
+        "notes": [
+          "Official Markdown explicitly names /api/public/models_info the authoritative machine-readable source; dynamic JSON is sufficient to discover new flavors/models."
+        ]
+      },
+      "notes": [
+        "Official Markdown explicitly names /api/public/models_info the authoritative machine-readable source; dynamic JSON is sufficient to discover new flavors/models."
+      ],
+      "request_headers": {
+        "User-Agent": "Mozilla/5.0",
+        "Accept": "text/markdown,text/html,application/json;q=0.9,*/*;q=0.5"
+      },
+      "authenticated_api_tested": false,
+      "dynamic_new_models": "Enumerate current source records and follow current official index links at runtime; no hardcoded model-name list or hardcoded single-model URL required.",
+      "pure_code_retrieval_tested": true,
+      "reproduction_command": "python research/source-reproducibility/probe_sources.py --recipes research/source-reproducibility/source-recipes.json --only nebius-token-factory --all-urls --output research/source-reproducibility/recheck-nebius-token-factory.json",
+      "collector_implemented": false,
+      "new_api_writeback_tested": false,
+      "runtime_discovery": {
+        "model_allowlist": false,
+        "requires_project_model_list_update": false,
+        "enumeration": "follow_index_or_model_rows",
+        "index_policy": "Re-read actual catalog and document index; follow new model/pricing links and response pagination. Version-specific URLs below are current evidence seeds, not exclusive allowed versions.",
+        "repair_policy": "Agent discovers actual official source and updates local declarative recipe after successful code recheck; do not depend on public GitHub updating first."
+      },
+      "verification_level": "source_content_checked_not_complete_normalized_import",
+      "publisher_id": "nebius-token-factory",
+      "enabled": true
+    },
+    {
+      "id": "sambanova",
+      "name": "SambaNova / SambaCloud",
+      "identity": {
+        "urls": [
+          "https://cloud.sambanova.ai/plans/pricing",
+          "https://docs.sambanova.ai/docs/en/models/sambacloud-models.md"
+        ],
+        "retrieval": "http_get",
+        "format": "html",
+        "discovery": "follow_index_or_model_rows",
+        "pagination": "All rows from current public pricing table; new rows enter directly.",
+        "validation": {
+          "http_status": 200,
+          "require_real_model_records": true,
+          "reject_loading_shell_or_auth_error": true
+        },
+        "availability": "verified_content"
+      },
+      "pricing": {
+        "urls": [
+          "https://cloud.sambanova.ai/plans/pricing"
+        ],
+        "retrieval": "http_get",
+        "format": "html",
+        "parse": "Parse current HTML table Model/Cached Input Tokens/Input(per1M)/Output(per1M) and exact model ID. Combine with docs lifecycle metadata but do not filter new price-table rows against older model docs.",
+        "pagination": "All rows from current public pricing table; new rows enter directly.",
+        "validation": {
+          "http_status": 200,
+          "require_model_specific_rates_or_explicit_price_table": true,
+          "require_unit_and_currency_before_normalizing": true,
+          "reject_subscription_only_or_empty_table": true,
+          "preserve_missing_not_zero": true
+        },
+        "availability": "verified_content",
+        "units": "USD / 1M tokens; N/A is missing.",
+        "coverage": "See parse and notes; verified_content means actual rate material fetched, not that every model/condition is covered.",
+        "notes": [
+          "Actual HTML contains model-specific numeric cache/input/output rates. Pricing table and model documentation currently have different coverage, so avoid fixed intersections."
+        ]
+      },
+      "notes": [
+        "Actual HTML contains model-specific numeric cache/input/output rates. Pricing table and model documentation currently have different coverage, so avoid fixed intersections.",
+        "旧sambanova.ai/pricing本次404，官方文档页脚链向cloud.sambanova.ai/plans/pricing且已读到价格表。"
+      ],
+      "request_headers": {
+        "User-Agent": "Mozilla/5.0",
+        "Accept": "text/markdown,text/html,application/json;q=0.9,*/*;q=0.5"
+      },
+      "authenticated_api_tested": false,
+      "dynamic_new_models": "Enumerate current source records and follow current official index links at runtime; no hardcoded model-name list or hardcoded single-model URL required.",
+      "pure_code_retrieval_tested": true,
+      "reproduction_command": "python research/source-reproducibility/probe_sources.py --recipes research/source-reproducibility/source-recipes.json --only sambanova --all-urls --output research/source-reproducibility/recheck-sambanova.json",
+      "collector_implemented": false,
+      "new_api_writeback_tested": false,
+      "runtime_discovery": {
+        "model_allowlist": false,
+        "requires_project_model_list_update": false,
+        "enumeration": "follow_index_or_model_rows",
+        "index_policy": "Re-read actual catalog and document index; follow new model/pricing links and response pagination. Version-specific URLs below are current evidence seeds, not exclusive allowed versions.",
+        "repair_policy": "Agent discovers actual official source and updates local declarative recipe after successful code recheck; do not depend on public GitHub updating first."
+      },
+      "verification_level": "source_content_checked_not_complete_normalized_import",
+      "publisher_id": "sambanova",
+      "enabled": true
+    }
+  ],
+  "product_name": "new-api-pricemap"
+}

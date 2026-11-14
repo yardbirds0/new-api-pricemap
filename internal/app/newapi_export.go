@@ -1,0 +1,1472 @@
+package app
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"html"
+	"math/big"
+	"os"
+	"path/filepath"
+	"sort"
+	"strconv"
+	"strings"
+	"sync"
+	"time"
+
+	"new-api-pricemap/internal/collectors/kit"
+)
+
+type NewAPIExportOptions struct {
+	Mode          string // "v1" (default), "hybrid", "ratio"
+	Scope         string // "all" (default), "official", "channel"
+	SourceID      string // optional source_id filter
+	IncludeLegacy bool   // default true
+	IncludeStale  bool   // default true
+	CNYPerUSD     *big.Rat
+	CNYPerUSDStr  string
+	Multiplier    *big.Rat
+	MultiplierStr string
+}
+
+type newAPIExportEntry struct {
+	ModelName        string
+	DisplayName      string
+	PublisherID      string
+	SourceID         string
+	Basis            string
+	Currency         string
+	IsLegacy         bool
+	IsStale          bool
+	HasOffpeak       bool
+	InputUSD         *big.Rat
+	OutputUSD        *big.Rat
+	CacheReadUSD     *big.Rat
+	CacheWriteUSD    *big.Rat
+	ModelRatio       *big.Rat
+	CompletionRatio  *big.Rat
+	CacheRatio       *big.Rat
+	CreateCacheRatio *big.Rat
+	BillingMode      string
+	BillingExpr      string
+}
+
+type newAPIExportBundle struct {
+	Entries       []newAPIExportEntry
+	TotalModels   int
+	OfficialCount int
+	ChannelCount  int
+	RetailCount   int
+	LegacyCount   int
+	OffpeakCount  int
+	SkippedCount  int
+	ExchangeRate  string
+	Multiplier    string
+	Mode          string
+	Scope         string
+	SourceID      string
+	GeneratedAt   string
+}
+
+func formatCleanRat(n *big.Rat) string {
+	if n == nil || n.Sign() == 0 {
+		return "0"
+	}
+	abs := new(big.Rat).Abs(n)
+	prec := 6
+	if abs.Cmp(big.NewRat(1, 100)) < 0 {
+		prec = 8
+	}
+	s := n.FloatString(prec)
+	s = strings.TrimRight(strings.TrimRight(s, "0"), ".")
+	if s == "" || s == "-0" {
+		return "0"
+	}
+	return s
+}
+
+func jsonRatNumber(n *big.Rat) json.Number {
+	return json.Number(formatCleanRat(n))
+}
+
+func (a *App) resolveExportOptions(mode, scope string, includeLegacy bool, cnyPerUSDOverride string) (NewAPIExportOptions, error) {
+	if mode == "" {
+		mode = "v1"
+	}
+	if mode != "v1" && mode != "hybrid" && mode != "ratio" {
+		return NewAPIExportOptions{}, bad("导出模式 mode 必须为 v1、hybrid 或 ratio")
+	}
+	if scope == "" {
+		scope = "official"
+	}
+	if scope != "all" && scope != "official" && scope != "channel" {
+		return NewAPIExportOptions{}, bad("导出范围 scope 必须为 all、official 或 channel")
+	}
+
+	fxObj, err := a.getExchangeRate()
+	if err != nil {
+		return NewAPIExportOptions{}, err
+	}
+	fxStr := str(fxObj, "rate")
+	if fxStr == "" {
+		fxStr = "7.20"
+	}
+	if strings.TrimSpace(cnyPerUSDOverride) != "" {
+		norm, e := normalizeFXRate(cnyPerUSDOverride)
+		if e != nil {
+			return NewAPIExportOptions{}, e
+		}
+		fxStr = norm
+	}
+	cnyPerUSD, err := decimal(fxStr)
+	if err != nil || cnyPerUSD.Sign() <= 0 {
+		return NewAPIExportOptions{}, bad("汇率 cny_per_usd 必须为正数")
+	}
+
+	return NewAPIExportOptions{
+		Mode:          mode,
+		Scope:         scope,
+		IncludeLegacy: includeLegacy,
+		IncludeStale:  true,
+		CNYPerUSD:     cnyPerUSD,
+		CNYPerUSDStr:  formatCleanRat(cnyPerUSD),
+		Multiplier:    big.NewRat(1, 1),
+		MultiplierStr: "1",
+	}, nil
+}
+
+type exportCandidateRank struct {
+	basisRank    int
+	uncondRank   int
+	freshRank    int
+	authorRank   int
+	currencyRank int
+	sourceID     string
+	priceID      string
+}
+
+func candidateBeats(a, b exportCandidateRank) bool {
+	if a.basisRank != b.basisRank {
+		return a.basisRank > b.basisRank
+	}
+	if a.uncondRank != b.uncondRank {
+		return a.uncondRank > b.uncondRank
+	}
+	if a.freshRank != b.freshRank {
+		return a.freshRank > b.freshRank
+	}
+	if a.authorRank != b.authorRank {
+		return a.authorRank > b.authorRank
+	}
+	if a.currencyRank != b.currencyRank {
+		return a.currencyRank > b.currencyRank
+	}
+	if a.sourceID != b.sourceID {
+		return a.sourceID < b.sourceID
+	}
+	return a.priceID < b.priceID
+}
+
+func isEmbeddingOrRerankModel(officialID, sourceID string) bool {
+	id := strings.ToLower(strings.TrimSpace(officialID))
+	src := strings.ToLower(strings.TrimSpace(sourceID))
+	if src == "voyage-ai" || src == "jina-ai" {
+		return true
+	}
+	for _, kw := range []string{
+		"embed", "rerank", "bge-", "/bge", "gte-", "bce-", "e5-",
+		"voyage-", "jina-clip", "jina-colbert", "moderation",
+		"text2vec", "minilm", "mpnet", "tao-8k", "decision", "-decide",
+	} {
+		if strings.Contains(id, kw) {
+			return true
+		}
+	}
+	return false
+}
+
+func parseHHMMMinutes(hhmm string) (int, bool) {
+	s := strings.TrimSpace(hhmm)
+	parts := strings.Split(s, ":")
+	if len(parts) != 2 {
+		return 0, false
+	}
+	h, err1 := strconv.Atoi(parts[0])
+	m, err2 := strconv.Atoi(parts[1])
+	if err1 != nil || err2 != nil {
+		return 0, false
+	}
+	if h == 24 && m == 0 {
+		return 1440, true
+	}
+	if h < 0 || h > 23 || m < 0 || m > 59 {
+		return 0, false
+	}
+	return h*60 + m, true
+}
+
+func compileWindowClause(tz, startStr, endStr string) string {
+	sMin, ok1 := parseHHMMMinutes(startStr)
+	eMin, ok2 := parseHHMMMinutes(endStr)
+	if !ok1 || !ok2 || sMin == eMin || (sMin == 0 && eMin == 1440) {
+		return ""
+	}
+	if sMin%60 == 0 && eMin%60 == 0 {
+		sH := sMin / 60
+		eH := eMin / 60
+		if sH < eH {
+			if sH == 0 {
+				return fmt.Sprintf(`hour(%q) < %d`, tz, eH)
+			}
+			if eH >= 24 {
+				return fmt.Sprintf(`hour(%q) >= %d`, tz, sH)
+			}
+			return fmt.Sprintf(`(hour(%q) >= %d && hour(%q) < %d)`, tz, sH, tz, eH)
+		}
+		return fmt.Sprintf(`(hour(%q) >= %d || hour(%q) < %d)`, tz, sH, tz, eH)
+	}
+	mExpr := fmt.Sprintf(`(hour(%q) * 60 + minute(%q))`, tz, tz)
+	if sMin < eMin {
+		return fmt.Sprintf(`(%s >= %d && %s < %d)`, mExpr, sMin, mExpr, eMin)
+	}
+	return fmt.Sprintf(`(%s >= %d || %s < %d)`, mExpr, sMin, mExpr, eMin)
+}
+
+func stripOuterParensSimple(s string) string {
+	s = strings.TrimSpace(s)
+	if len(s) >= 2 && s[0] == '(' && s[len(s)-1] == ')' {
+		depth := 0
+		wraps := true
+		inQuote := false
+		for i := 0; i < len(s); i++ {
+			ch := s[i]
+			if inQuote {
+				if ch == '\\' {
+					i++
+					continue
+				}
+				if ch == '"' {
+					inQuote = false
+				}
+				continue
+			}
+			if ch == '"' {
+				inQuote = true
+				continue
+			}
+			if ch == '(' {
+				depth++
+			} else if ch == ')' {
+				depth--
+				if depth == 0 && i < len(s)-1 {
+					wraps = false
+					break
+				}
+			}
+		}
+		if wraps && depth == 0 {
+			return strings.TrimSpace(s[1 : len(s)-1])
+		}
+	}
+	return s
+}
+
+func inferPeakScheduleCondition(price Object, sourceID string) string {
+	sched := object(price, "schedule")
+	tz := strings.TrimSpace(str(sched, "timezone"))
+	if tz == "" {
+		tz = "Asia/Shanghai"
+	}
+
+	if wins := array(sched, "peak_windows"); len(wins) > 0 {
+		clauses := []string{}
+		dayMode := strings.TrimSpace(str(sched, "peak_day_mode"))
+		if dayMode == "workdays" {
+			clauses = append(clauses, fmt.Sprintf(`weekday(%q) >= 1 && weekday(%q) <= 5`, tz, tz))
+		} else if dayMode == "weekends" {
+			clauses = append(clauses, fmt.Sprintf(`(weekday(%q) == 0 || weekday(%q) == 6)`, tz, tz))
+		}
+		winExprs := []string{}
+		for _, rawW := range wins {
+			if wm, ok := rawW.(map[string]any); ok {
+				if expr := compileWindowClause(tz, str(Object(wm), "start"), str(Object(wm), "end")); expr != "" {
+					winExprs = append(winExprs, expr)
+				}
+			}
+		}
+		if len(winExprs) == 1 {
+			if len(clauses) == 0 {
+				clauses = append(clauses, stripOuterParensSimple(winExprs[0]))
+			} else {
+				clauses = append(clauses, winExprs[0])
+			}
+		} else if len(winExprs) > 1 {
+			clauses = append(clauses, "("+strings.Join(winExprs, " || ")+")")
+		}
+		if len(clauses) > 0 {
+			return strings.Join(clauses, " && ")
+		}
+	}
+
+	if periods := array(sched, "periods"); len(periods) > 0 {
+		if pm, ok := periods[0].(map[string]any); ok {
+			p := Object(pm)
+			clauses := []string{}
+			if days := array(p, "weekdays"); len(days) > 0 {
+				isWorkdays := len(days) == 5
+				seen := map[int]bool{}
+				dayInts := []int{}
+				for _, d := range days {
+					if di, err := strconv.Atoi(fmt.Sprint(d)); err == nil && di >= 0 && di <= 6 {
+						if !seen[di] {
+							seen[di] = true
+							dayInts = append(dayInts, di)
+						}
+						if di < 1 || di > 5 {
+							isWorkdays = false
+						}
+					} else {
+						isWorkdays = false
+					}
+				}
+				if isWorkdays && len(dayInts) == 5 {
+					clauses = append(clauses, fmt.Sprintf(`weekday(%q) >= 1 && weekday(%q) <= 5`, tz, tz))
+				} else if len(dayInts) == 1 {
+					clauses = append(clauses, fmt.Sprintf(`weekday(%q) == %d`, tz, dayInts[0]))
+				} else if len(dayInts) > 1 {
+					parts := []string{}
+					for _, di := range dayInts {
+						parts = append(parts, fmt.Sprintf(`weekday(%q) == %d`, tz, di))
+					}
+					clauses = append(clauses, "("+strings.Join(parts, " || ")+")")
+				}
+			}
+			winExprs := []string{}
+			for _, rawR := range array(p, "ranges") {
+				if pair, ok := rawR.([]any); ok && len(pair) == 2 {
+					if expr := compileWindowClause(tz, fmt.Sprint(pair[0]), fmt.Sprint(pair[1])); expr != "" {
+						winExprs = append(winExprs, expr)
+					}
+				}
+			}
+			if len(winExprs) == 1 {
+				if len(clauses) == 0 {
+					clauses = append(clauses, stripOuterParensSimple(winExprs[0]))
+				} else {
+					clauses = append(clauses, winExprs[0])
+				}
+			} else if len(winExprs) > 1 {
+				clauses = append(clauses, "("+strings.Join(winExprs, " || ")+")")
+			}
+			if len(clauses) > 0 {
+				return strings.Join(clauses, " && ")
+			}
+		}
+	}
+
+	src := strings.ToLower(sourceID)
+	if strings.Contains(src, "deepseek") {
+		return `weekday("Asia/Shanghai") >= 1 && weekday("Asia/Shanghai") <= 5 && ((hour("Asia/Shanghai") >= 9 && hour("Asia/Shanghai") < 12) || (hour("Asia/Shanghai") >= 14 && hour("Asia/Shanghai") < 18))`
+	}
+	return `hour("Asia/Shanghai") >= 8 && hour("Asia/Shanghai") < 22`
+}
+
+func formatTierLeaf(tierName string, inUSD, outUSD, crUSD, ccUSD *big.Rat) string {
+	parts := []string{
+		"p * " + formatCleanRat(inUSD),
+		"c * " + formatCleanRat(outUSD),
+	}
+	if crUSD != nil {
+		parts = append(parts, "cr * "+formatCleanRat(crUSD))
+	}
+	if ccUSD != nil {
+		parts = append(parts, "cc * "+formatCleanRat(ccUSD))
+	}
+	return fmt.Sprintf("tier(%q, %s)", tierName, strings.Join(parts, " + "))
+}
+
+func scaleCompToUSDPer1M(comp Object, currency string, cnyPerUSD, multiplier *big.Rat) (*big.Rat, error) {
+	amt, err := decimal(comp["amount"])
+	if err != nil || amt.Sign() < 0 {
+		return nil, bad("价格分项单价无效")
+	}
+	unitSizeRaw := comp["unit_size"]
+	if unitSizeRaw == nil || fmt.Sprint(unitSizeRaw) == "" {
+		unitSizeRaw = "1000000"
+	}
+	unitSize, err := decimal(unitSizeRaw)
+	if err != nil || unitSize.Sign() <= 0 {
+		return nil, bad("价格分项计费步长无效")
+	}
+	per1M := new(big.Rat).Mul(amt, big.NewRat(1000000, 1))
+	per1M.Quo(per1M, unitSize)
+	per1M.Mul(per1M, multiplier)
+
+	curr := strings.ToUpper(strings.TrimSpace(currency))
+	if curr == "" {
+		curr = "USD"
+	}
+	if curr == "CNY" {
+		per1M.Quo(per1M, cnyPerUSD)
+	} else if curr != "USD" {
+		return nil, bad("不支持的币种：" + curr)
+	}
+	return per1M, nil
+}
+
+func (a *App) buildNewAPIExportBundle(opts NewAPIExportOptions) (*newAPIExportBundle, error) {
+	modelsList, err := a.store.List("models")
+	if err != nil {
+		return nil, err
+	}
+	pricesList, err := a.store.List("prices")
+	if err != nil {
+		return nil, err
+	}
+
+	_, canonical := canonicalModels(modelsList)
+	modelsByID := map[string]Resource{}
+	for _, m := range modelsList {
+		modelsByID[m.ID] = m
+	}
+	channelOnly := buildChannelOnlyModelSet(pricesList)
+	effectiveScope := strings.ToLower(strings.TrimSpace(opts.Scope))
+	if effectiveScope == "" {
+		effectiveScope = "official"
+	}
+
+	type winner struct {
+		rank  exportCandidateRank
+		price Resource
+		model Resource
+	}
+	winners := map[string]winner{}
+	skipped := 0
+
+	for _, p := range pricesList {
+		comps := array(p.Data, "components")
+		if len(comps) == 0 {
+			continue
+		}
+		conds := object(p.Data, "conditions")
+		if integer(conds, "context_min") > 0 {
+			continue
+		}
+
+		rawModelID := str(p.Data, "model_id")
+		canonID := canonical[rawModelID]
+		if canonID == "" {
+			canonID = rawModelID
+		}
+		m, hasModel := modelsByID[canonID]
+		if !hasModel {
+			m, hasModel = modelsByID[rawModelID]
+		}
+		officialID := strings.TrimSpace(str(m.Data, "official_id"))
+		if officialID == "" {
+			officialID = strings.TrimSpace(rawModelID)
+		}
+		if officialID == "" {
+			continue
+		}
+
+		isLegacy := boolean(p.Data, "legacy") || boolean(m.Data, "legacy")
+		if !opts.IncludeLegacy && isLegacy {
+			continue
+		}
+		isStale := boolean(p.Data, "stale")
+		if !opts.IncludeStale && isStale {
+			continue
+		}
+
+		basis := strings.ToLower(strings.TrimSpace(str(p.Data, "basis")))
+		sourceID := str(p.Data, "source_id")
+		if sourceID == "" {
+			sourceID = str(p.Data, "provider_id")
+		}
+		if sourceID == "" {
+			sourceID = str(m.Data, "source_id")
+		}
+		providerID := str(p.Data, "provider_id")
+		isNonOfficial := basis != "official" ||
+			isPureAggregatorSource(sourceID) ||
+			isPureAggregatorSource(providerID) ||
+			(hasModel && isChannelReferenceModel(m, channelOnly))
+
+		if effectiveScope == "official" && isNonOfficial {
+			continue
+		}
+		if effectiveScope == "channel" && !isNonOfficial {
+			continue
+		}
+		if opts.SourceID != "" && sourceID != opts.SourceID {
+			continue
+		}
+
+		basisRank := 0
+		switch basis {
+		case "official":
+			basisRank = 3
+		case "channel":
+			basisRank = 2
+		case "retail":
+			basisRank = 1
+		}
+
+		uncondRank := 1
+		if len(conds) > 0 {
+			uncondRank = 0
+		}
+
+		freshRank := 0
+		if !isLegacy && !isStale {
+			freshRank = 3
+		} else if isLegacy && !isStale {
+			freshRank = 2
+		} else if !isLegacy && isStale {
+			freshRank = 1
+		}
+
+		authorRank := 0
+		if str(p.Data, "provider_id") != "" && str(p.Data, "provider_id") == str(m.Data, "publisher_id") {
+			authorRank = 1
+		}
+
+		currencyRank := 0
+		if strings.EqualFold(str(p.Data, "currency"), "USD") {
+			currencyRank = 1
+		}
+
+		rk := exportCandidateRank{
+			basisRank:    basisRank,
+			uncondRank:   uncondRank,
+			freshRank:    freshRank,
+			authorRank:   authorRank,
+			currencyRank: currencyRank,
+			sourceID:     sourceID,
+			priceID:      p.ID,
+		}
+		if prev, exists := winners[officialID]; !exists || candidateBeats(rk, prev.rank) {
+			winners[officialID] = winner{rank: rk, price: p, model: m}
+		}
+	}
+
+	keys := make([]string, 0, len(winners))
+	for k := range winners {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+
+	entries := make([]newAPIExportEntry, 0, len(keys))
+	officialCount, channelCount, retailCount, legacyCount, offpeakCount := 0, 0, 0, 0, 0
+
+	for _, officialID := range keys {
+		w := winners[officialID]
+		p := w.price.Data
+		m := w.model.Data
+		currency := strings.ToUpper(strings.TrimSpace(str(p, "currency")))
+		if currency == "" {
+			currency = "USD"
+		}
+
+		dimRates := map[string]*big.Rat{}
+		dimExempt := map[string]bool{}
+		validComps := true
+		for _, rawC := range array(p, "components") {
+			cm, ok := rawC.(map[string]any)
+			if !ok {
+				continue
+			}
+			c := Object(cm)
+			if str(c, "unit") != "token" {
+				continue
+			}
+			dim := str(c, "dimension")
+			if dim == "" {
+				continue
+			}
+			scaled, err := scaleCompToUSDPer1M(c, currency, opts.CNYPerUSD, opts.Multiplier)
+			if err != nil {
+				validComps = false
+				break
+			}
+			dimRates[dim] = scaled
+			dimExempt[dim] = boolean(c, "schedule_exempt")
+		}
+		if !validComps {
+			skipped++
+			continue
+		}
+
+		sourceID := str(p, "source_id")
+		if sourceID == "" {
+			sourceID = str(p, "provider_id")
+		}
+		if sourceID == "" {
+			sourceID = str(m, "source_id")
+		}
+
+		inPeak := dimRates["input"]
+		outPeak := dimRates["output"]
+		if inPeak == nil {
+			skipped++
+			continue
+		}
+		if outPeak == nil {
+			if isEmbeddingOrRerankModel(officialID, sourceID) {
+				outPeak = big.NewRat(0, 1)
+			} else {
+				skipped++
+				continue
+			}
+		}
+		crPeak := dimRates["cache_read"]
+		ccPeak := dimRates["cache_write"]
+		if ccPeak == nil {
+			ccPeak = dimRates["cache_write_5m"]
+		}
+
+		inOff := dimRates["input_offpeak"]
+		outOff := dimRates["output_offpeak"]
+		crOff := dimRates["cache_read_offpeak"]
+		ccOff := dimRates["cache_write_offpeak"]
+
+		hasOffpeak := inOff != nil || outOff != nil || crOff != nil || ccOff != nil
+
+		sched := object(p, "schedule")
+		if !hasOffpeak && len(array(sched, "periods")) > 0 {
+			if pm, ok := array(sched, "periods")[0].(map[string]any); ok {
+				pMult, e1 := decimal(Object(pm)["multiplier"])
+				defMult := big.NewRat(1, 1)
+				if rawDef, hasDef := sched["default_multiplier"]; hasDef {
+					if dm, e2 := decimal(rawDef); e2 == nil && dm.Sign() >= 0 {
+						defMult = dm
+					}
+				}
+				if e1 == nil && pMult.Sign() >= 0 && pMult.Cmp(defMult) != 0 {
+					applyMult := func(r *big.Rat, dim string, mult *big.Rat) *big.Rat {
+						if r == nil {
+							return nil
+						}
+						if dimExempt[dim] {
+							return new(big.Rat).Set(r)
+						}
+						return new(big.Rat).Mul(r, mult)
+					}
+					baseIn, baseOut, baseCR, baseCC := inPeak, outPeak, crPeak, ccPeak
+					inPeak = applyMult(baseIn, "input", pMult)
+					outPeak = applyMult(baseOut, "output", pMult)
+					crPeak = applyMult(baseCR, "cache_read", pMult)
+					ccPeak = applyMult(baseCC, "cache_write", pMult)
+					inOff = applyMult(baseIn, "input", defMult)
+					outOff = applyMult(baseOut, "output", defMult)
+					crOff = applyMult(baseCR, "cache_read", defMult)
+					ccOff = applyMult(baseCC, "cache_write", defMult)
+					hasOffpeak = true
+				}
+			}
+		}
+
+		var expr string
+		if hasOffpeak {
+			cond := inferPeakScheduleCondition(p, sourceID)
+			effInOff := inOff
+			if effInOff == nil {
+				effInOff = inPeak
+			}
+			effOutOff := outOff
+			if effOutOff == nil {
+				effOutOff = outPeak
+			}
+			effCROff := crOff
+			if effCROff == nil {
+				effCROff = crPeak
+			}
+			effCCOff := ccOff
+			if effCCOff == nil {
+				effCCOff = ccPeak
+			}
+			peakLeaf := formatTierLeaf("peak", inPeak, outPeak, crPeak, ccPeak)
+			offLeaf := formatTierLeaf("off_peak", effInOff, effOutOff, effCROff, effCCOff)
+			expr = fmt.Sprintf("%s ? %s : %s", cond, peakLeaf, offLeaf)
+		} else {
+			expr = formatTierLeaf("standard", inPeak, outPeak, crPeak, ccPeak)
+		}
+
+		var modelRatio, compRatio, cacheRatio, createCacheRatio *big.Rat
+		if inPeak.Sign() > 0 {
+			modelRatio = new(big.Rat).Quo(inPeak, big.NewRat(2, 1))
+			compRatio = new(big.Rat).Quo(outPeak, inPeak)
+			if crPeak != nil {
+				cacheRatio = new(big.Rat).Quo(crPeak, inPeak)
+			}
+			if ccPeak != nil {
+				createCacheRatio = new(big.Rat).Quo(ccPeak, inPeak)
+			}
+		} else if inPeak.Sign() == 0 && outPeak.Sign() == 0 {
+			modelRatio = big.NewRat(0, 1)
+			compRatio = big.NewRat(1, 1)
+		}
+
+		if opts.Mode == "ratio" && modelRatio == nil {
+			skipped++
+			continue
+		}
+
+		basis := strings.ToLower(strings.TrimSpace(str(p, "basis")))
+		switch basis {
+		case "official":
+			officialCount++
+		case "channel":
+			channelCount++
+		case "retail":
+			retailCount++
+		}
+		isLegacy := boolean(p, "legacy") || boolean(m, "legacy")
+		if isLegacy {
+			legacyCount++
+		}
+		if hasOffpeak {
+			offpeakCount++
+		}
+
+		entry := newAPIExportEntry{
+			ModelName:        officialID,
+			DisplayName:      str(m, "display_name"),
+			PublisherID:      str(m, "publisher_id"),
+			SourceID:         sourceID,
+			Basis:            basis,
+			Currency:         currency,
+			IsLegacy:         isLegacy,
+			IsStale:          boolean(p, "stale"),
+			HasOffpeak:       hasOffpeak,
+			InputUSD:         inPeak,
+			OutputUSD:        outPeak,
+			CacheReadUSD:     crPeak,
+			CacheWriteUSD:    ccPeak,
+			ModelRatio:       modelRatio,
+			CompletionRatio:  compRatio,
+			CacheRatio:       cacheRatio,
+			CreateCacheRatio: createCacheRatio,
+		}
+
+		switch opts.Mode {
+		case "v1":
+			entry.BillingMode = "tiered_expr"
+			entry.BillingExpr = expr
+		case "hybrid":
+			if hasOffpeak || modelRatio == nil {
+				entry.BillingMode = "tiered_expr"
+				entry.BillingExpr = expr
+			}
+		case "ratio":
+		}
+
+		entries = append(entries, entry)
+	}
+
+	return &newAPIExportBundle{
+		Entries:       entries,
+		TotalModels:   len(entries),
+		OfficialCount: officialCount,
+		ChannelCount:  channelCount,
+		RetailCount:   retailCount,
+		LegacyCount:   legacyCount,
+		OffpeakCount:  offpeakCount,
+		SkippedCount:  skipped,
+		ExchangeRate:  opts.CNYPerUSDStr,
+		Multiplier:    opts.MultiplierStr,
+		Mode:          opts.Mode,
+		Scope:         opts.Scope,
+		SourceID:      opts.SourceID,
+		GeneratedAt:   time.Now().UTC().Format(time.RFC3339),
+	}, nil
+}
+
+func buildRatioConfigPayload(bundle *newAPIExportBundle) Object {
+	data := Object{}
+	switch bundle.Mode {
+	case "v1":
+		billingMode := Object{}
+		billingExpr := Object{}
+		for _, e := range bundle.Entries {
+			billingMode[e.ModelName] = e.BillingMode
+			billingExpr[e.ModelName] = e.BillingExpr
+		}
+		data["billing_mode"] = billingMode
+		data["billing_expr"] = billingExpr
+	case "ratio":
+		modelRatio := Object{}
+		compRatio := Object{}
+		cacheRatio := Object{}
+		createCacheRatio := Object{}
+		for _, e := range bundle.Entries {
+			if e.ModelRatio == nil {
+				continue
+			}
+			modelRatio[e.ModelName] = jsonRatNumber(e.ModelRatio)
+			compRatio[e.ModelName] = jsonRatNumber(e.CompletionRatio)
+			if e.CacheRatio != nil {
+				cacheRatio[e.ModelName] = jsonRatNumber(e.CacheRatio)
+			}
+			if e.CreateCacheRatio != nil {
+				createCacheRatio[e.ModelName] = jsonRatNumber(e.CreateCacheRatio)
+			}
+		}
+		data["model_ratio"] = modelRatio
+		data["completion_ratio"] = compRatio
+		if len(cacheRatio) > 0 {
+			data["cache_ratio"] = cacheRatio
+		}
+		if len(createCacheRatio) > 0 {
+			data["create_cache_ratio"] = createCacheRatio
+		}
+	case "hybrid":
+		billingMode := Object{}
+		billingExpr := Object{}
+		modelRatio := Object{}
+		compRatio := Object{}
+		cacheRatio := Object{}
+		createCacheRatio := Object{}
+		for _, e := range bundle.Entries {
+			if e.BillingMode == "tiered_expr" && e.BillingExpr != "" {
+				billingMode[e.ModelName] = e.BillingMode
+				billingExpr[e.ModelName] = e.BillingExpr
+				continue
+			}
+			if e.ModelRatio != nil {
+				modelRatio[e.ModelName] = jsonRatNumber(e.ModelRatio)
+				compRatio[e.ModelName] = jsonRatNumber(e.CompletionRatio)
+				if e.CacheRatio != nil {
+					cacheRatio[e.ModelName] = jsonRatNumber(e.CacheRatio)
+				}
+				if e.CreateCacheRatio != nil {
+					createCacheRatio[e.ModelName] = jsonRatNumber(e.CreateCacheRatio)
+				}
+			}
+		}
+		if len(modelRatio) > 0 {
+			data["model_ratio"] = modelRatio
+			data["completion_ratio"] = compRatio
+		}
+		if len(cacheRatio) > 0 {
+			data["cache_ratio"] = cacheRatio
+		}
+		if len(createCacheRatio) > 0 {
+			data["create_cache_ratio"] = createCacheRatio
+		}
+		if len(billingMode) > 0 {
+			data["billing_mode"] = billingMode
+			data["billing_expr"] = billingExpr
+		}
+	}
+	return Object{
+		"success": true,
+		"message": "",
+		"data":    data,
+	}
+}
+
+func buildPricingListPayload(bundle *newAPIExportBundle) Object {
+	items := make([]Object, 0, len(bundle.Entries))
+	for _, e := range bundle.Entries {
+		row := Object{
+			"model_name":               e.ModelName,
+			"quota_type":               0,
+			"model_price":              0,
+			"owner_by":                 e.PublisherID,
+			"enable_groups":            []string{"default"},
+			"supported_endpoint_types": []string{"openai"},
+		}
+		if e.DisplayName != "" {
+			row["description"] = e.DisplayName
+		}
+		if e.ModelRatio != nil {
+			row["model_ratio"] = jsonRatNumber(e.ModelRatio)
+			row["completion_ratio"] = jsonRatNumber(e.CompletionRatio)
+			if e.CacheRatio != nil {
+				row["cache_ratio"] = jsonRatNumber(e.CacheRatio)
+			}
+			if e.CreateCacheRatio != nil {
+				row["create_cache_ratio"] = jsonRatNumber(e.CreateCacheRatio)
+			}
+		} else {
+			row["model_ratio"] = 0
+			row["completion_ratio"] = 1
+		}
+		if e.BillingMode == "tiered_expr" && e.BillingExpr != "" {
+			row["billing_mode"] = e.BillingMode
+			row["billing_expr"] = e.BillingExpr
+		}
+		items = append(items, row)
+	}
+	return Object{
+		"success": true,
+		"message": "",
+		"data":    items,
+	}
+}
+
+func writeFormattedJSONFile(path string, v any) error {
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		return err
+	}
+	raw, err := json.MarshalIndent(v, "", "  ")
+	if err != nil {
+		return err
+	}
+	raw = append(raw, '\n')
+	return os.WriteFile(path, raw, 0o644)
+}
+
+// ExportMaintainerCatalog writes a sanitized, credential-free public catalog baseline
+// (sources, models, prices + exchange_rate) to catalogPath (e.g. data/catalog/catalog.json).
+func (a *App) ExportMaintainerCatalog(catalogPath string) (Object, error) {
+	publicKinds := []string{"sources", "models", "prices"}
+	resources := []Resource{}
+	counts := Object{}
+	fixedTime := time.Now().UTC().Format(time.RFC3339)
+
+	for _, kind := range publicKinds {
+		rows, err := a.store.List(kind)
+		if err != nil {
+			return nil, err
+		}
+		sort.Slice(rows, func(i, j int) bool { return rows[i].ID < rows[j].ID })
+		for _, r := range rows {
+			cleanData := clone(r.Data)
+			// Strip local-only evidence blob IDs or transient errors so public baseline stays self-contained
+			delete(cleanData, "evidence_ids")
+			delete(cleanData, "last_error")
+			delete(cleanData, "locked")
+			if kind == "sources" {
+				if str(cleanData, "origin") == "local" {
+					continue
+				}
+				cleanData["origin"] = "bundled_baseline"
+			}
+			updatedAt := r.UpdatedAt
+			if updatedAt == "" {
+				updatedAt = fixedTime
+			}
+			resources = append(resources, Resource{
+				ID:        r.ID,
+				Kind:      kind,
+				Version:   1,
+				UpdatedAt: updatedAt,
+				Data:      cleanData,
+			})
+		}
+		counts[kind] = len(rows)
+	}
+
+	fxObj, err := a.getExchangeRate()
+	if err != nil {
+		return nil, err
+	}
+
+	doc := Object{
+		"schema_version": "1",
+		"product_name":   "new-api-pricemap",
+		"exported_at":    fixedTime,
+		"exchange_rate": Object{
+			"base":   "USD",
+			"quote":  "CNY",
+			"rate":   str(fxObj, "rate"),
+			"source": str(fxObj, "source"),
+		},
+		"resources": a.store.Redact(resources),
+	}
+
+	if err := writeFormattedJSONFile(catalogPath, doc); err != nil {
+		return nil, err
+	}
+	return Object{
+		"path":      catalogPath,
+		"total":     len(resources),
+		"counts":    counts,
+		"fx_rate":   str(fxObj, "rate"),
+		"timestamp": fixedTime,
+	}, nil
+}
+
+// LoadMaintainerCatalog loads sources, models, prices, and baseline exchange rate from catalogPath into App store.
+func (a *App) LoadMaintainerCatalog(catalogPath string) error {
+	raw, err := os.ReadFile(catalogPath)
+	if err != nil {
+		return err
+	}
+	var doc struct {
+		ExchangeRate Object     `json:"exchange_rate"`
+		Resources    []Resource `json:"resources"`
+	}
+	dec := json.NewDecoder(strings.NewReader(string(raw)))
+	dec.UseNumber()
+	if err := dec.Decode(&doc); err != nil {
+		return err
+	}
+
+	if rateStr := strings.TrimSpace(str(doc.ExchangeRate, "rate")); rateStr != "" {
+		if norm, e := normalizeFXRate(rateStr); e == nil {
+			_ = a.putExchangeRate(Object{
+				"base":       "USD",
+				"quote":      "CNY",
+				"rate":       norm,
+				"source":     str(doc.ExchangeRate, "source"),
+				"manual":     false,
+				"is_default": false,
+				"updated_at": time.Now().UTC().Format(time.RFC3339),
+			})
+		}
+	}
+
+	for _, r := range doc.Resources {
+		if r.Kind != "sources" && r.Kind != "models" && r.Kind != "prices" {
+			continue
+		}
+		if r.ID == "" {
+			continue
+		}
+		if err := a.validate(r.Kind, r.ID, r.Data); err != nil {
+			continue
+		}
+		existing, getErr := a.store.Get(r.Kind, r.ID)
+		ver := int64(0)
+		data := clone(r.Data)
+		if getErr == nil {
+			ver = existing.Version
+			if r.Kind == "sources" {
+				if mergedRel, changed := mergeBundledReleaseDates(object(data, "release_dates"), object(existing.Data, "release_dates")); changed {
+					data["release_dates"] = mergedRel
+				}
+			}
+			if r.Kind == "models" && str(data, "released_at") == "" && str(existing.Data, "released_at") != "" {
+				data["released_at"] = str(existing.Data, "released_at")
+			}
+		}
+		if r.Kind == "models" && str(data, "released_at") == "" {
+			oid := str(data, "official_id")
+			sid := str(data, "source_id")
+			dt := kit.ExtractDateFromModelID(oid)
+			if dt == "" {
+				dt = kit.LookupKnownReleaseDate(sid, oid)
+			}
+			if dt != "" {
+				data["released_at"] = dt
+			}
+		}
+		_, _ = a.store.Put(r.Kind, r.ID, data, ver)
+	}
+	return nil
+}
+
+// RefreshPublicSources refreshes USD/CNY exchange rate and enabled official sources concurrently,
+// keeping existing baseline prices for any source that fails or times out.
+func (a *App) RefreshPublicSources(ctx context.Context) Object {
+	fxStatus := "kept_baseline"
+	if fxObj, err := a.refreshExchangeRate(ctx); err == nil {
+		fxStatus = "refreshed:" + str(fxObj, "rate")
+	}
+
+	sources, err := a.store.List("sources")
+	if err != nil {
+		return Object{"fx": fxStatus, "error": err.Error()}
+	}
+
+	sem := make(chan struct{}, 4)
+	var wg sync.WaitGroup
+	var mu sync.Mutex
+	succeeded := 0
+	failed := []string{}
+
+	for _, src := range sources {
+		if !boolean(src.Data, "enabled") {
+			continue
+		}
+		srcID := src.ID
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			sem <- struct{}{}
+			defer func() { <-sem }()
+
+			sCtx, cancel := context.WithTimeout(ctx, 25*time.Second)
+			defer cancel()
+			if _, err := a.refreshSource(sCtx, "ghpages-sync", srcID); err == nil {
+				mu.Lock()
+				succeeded++
+				mu.Unlock()
+			} else {
+				mu.Lock()
+				failed = append(failed, srcID+": "+err.Error())
+				mu.Unlock()
+			}
+		}()
+	}
+	wg.Wait()
+	sort.Strings(failed)
+	return Object{
+		"fx":        fxStatus,
+		"succeeded": succeeded,
+		"failed":    failed,
+	}
+}
+
+func renderGitHubPagesIndexHTML(v1Base, v1Official, v1Active, hybrid, classicRatio *newAPIExportBundle) string {
+	genAt := html.EscapeString(v1Base.GeneratedAt)
+	fx := html.EscapeString(v1Base.ExchangeRate)
+	return fmt.Sprintf(`<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PriceMap 公开模型价格总表 · New API 上游价格源</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --line: #e2e8f0;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --brand: #0369a1;
+      --brand-bg: #f0f9ff;
+      --code-bg: #f1f5f9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 36px 20px 64px; }
+    .head { margin-bottom: 24px; }
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--brand);
+      background: var(--brand-bg);
+      border: 1px solid #bae6fd;
+      margin-bottom: 8px;
+    }
+    h1 { margin: 0 0 8px; font-size: 26px; letter-spacing: -0.01em; }
+    .sub { margin: 0; color: var(--muted); font-size: 14px; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin: 20px 0 24px;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .stat-k { font-size: 12px; color: var(--muted); }
+    .stat-v { font-size: 22px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .card h2 { margin: 0 0 12px; font-size: 16px; }
+    .steps { margin: 0; padding-left: 20px; font-size: 14px; color: #1e293b; }
+    .steps li { margin-bottom: 8px; }
+    .ep-list { display: flex; flex-direction: column; gap: 10px; }
+    .ep {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ep-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .ep-title { font-weight: 600; font-size: 14px; }
+    .ep-meta { font-size: 12px; color: var(--muted); }
+    .url-row { display: flex; align-items: center; gap: 8px; }
+    code.url {
+      flex: 1;
+      padding: 7px 10px;
+      border-radius: 6px;
+      background: var(--code-bg);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      word-break: break-all;
+    }
+    button.copy {
+      flex-shrink: 0;
+      padding: 7px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--brand);
+      background: var(--brand);
+      color: #fff;
+      font-size: 12.5px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    button.copy:hover { opacity: 0.92; }
+    code.inline {
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--code-bg);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <span class="badge">New API 上游价格源 · 静态公开接口</span>
+      <h1>PriceMap 模型价格总表</h1>
+      <p class="sub">构建时间：%s · 折算基准：1 USD = %s CNY</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-k">纯原厂官方模型数</div>
+        <div class="stat-v">%d</div>
+      </div>
+      <div class="stat">
+        <div class="stat-k">官方直连价占比</div>
+        <div class="stat-v">%d</div>
+      </div>
+      <div class="stat">
+        <div class="stat-k">历史归档旧版模型</div>
+        <div class="stat-v">%d</div>
+      </div>
+      <div class="stat">
+        <div class="stat-k">峰谷分时计费模型</div>
+        <div class="stat-v">%d</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>在 New API「获取上游价格 → 选择价格来源」中如何使用</h2>
+      <ol class="steps">
+        <li>打开 New API 管理后台的<strong>「获取上游价格 → 选择价格来源」</strong>弹窗。</li>
+        <li><strong>方式 A（直接填入预设 custom，推荐）：</strong>在第一行「官方定价预设」或任意自定义来源行，将<strong>同步端点</strong>设为 <code class="inline">custom</code>，直接在右侧输入框粘贴下方完整 URL（或者将左侧 API 地址改为 <code class="inline" id="base-origin">当前站点根地址</code>，右侧保持默认路径 <code class="inline">/llm-metadata/api/newapi/ratio_config-v1-base.json</code> 或 <code class="inline">/api/newapi/ratio_config-v1-base.json</code>）。</li>
+        <li><strong>方式 B（标准端点选择）：</strong>将左侧 API 地址填为 <code class="inline" id="base-origin-2">当前站点根地址</code>，同步端点下拉框直接选择 <code class="inline">ratio_config</code> 或 <code class="inline">pricing</code>，点击「确认选择」即可同步。</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2>可用静态接口列表</h2>
+      <div class="ep-list">
+        <div class="ep">
+          <div class="ep-top">
+            <span class="ep-title">1. 纯原厂 v1 计费表达式预设（推荐 · 对标 basellm 官方预设）</span>
+            <span class="ep-meta">共 %d 个原厂模型（仅含第一方原厂官方命名与定价 · 含历史旧模型与分时规则）</span>
+          </div>
+          <div class="url-row">
+            <code class="url" data-rel="api/newapi/ratio_config-v1-base.json">/api/newapi/ratio_config-v1-base.json</code>
+            <button class="copy" onclick="copyUrl(this)">复制完整 URL</button>
+          </div>
+        </div>
+
+        <div class="ep">
+          <div class="ep-top">
+            <span class="ep-title">2. 纯官方直连价 v1 表达式预设（仅 basis=official）</span>
+            <span class="ep-meta">共 %d 个原厂模型（含官方历史归档旧模型）</span>
+          </div>
+          <div class="url-row">
+            <code class="url" data-rel="api/newapi/ratio_config-v1-official.json">/api/newapi/ratio_config-v1-official.json</code>
+            <button class="copy" onclick="copyUrl(this)">复制完整 URL</button>
+          </div>
+        </div>
+
+        <div class="ep">
+          <div class="ep-top">
+            <span class="ep-title">3. 仅现行在售原厂模型 v1 预设（不含已下架历史旧模型）</span>
+            <span class="ep-meta">共 %d 个现行原厂模型</span>
+          </div>
+          <div class="url-row">
+            <code class="url" data-rel="api/newapi/ratio_config-v1-active.json">/api/newapi/ratio_config-v1-active.json</code>
+            <button class="copy" onclick="copyUrl(this)">复制完整 URL</button>
+          </div>
+        </div>
+
+        <div class="ep">
+          <div class="ep-top">
+            <span class="ep-title">4. 混合兼容预设（常规模型数字倍率 + 分时模型表达式）</span>
+            <span class="ep-meta">共 %d 个模型</span>
+          </div>
+          <div class="url-row">
+            <code class="url" data-rel="api/newapi/ratio_config-hybrid.json">/api/newapi/ratio_config-hybrid.json</code>
+            <button class="copy" onclick="copyUrl(this)">复制完整 URL</button>
+          </div>
+        </div>
+
+        <div class="ep">
+          <div class="ep-top">
+            <span class="ep-title">5. 经典数字倍率预设（model_ratio / completion_ratio / cache_ratio / create_cache_ratio）</span>
+            <span class="ep-meta">共 %d 个模型</span>
+          </div>
+          <div class="url-row">
+            <code class="url" data-rel="api/newapi/ratio_config-ratio.json">/api/newapi/ratio_config-ratio.json</code>
+            <button class="copy" onclick="copyUrl(this)">复制完整 URL</button>
+          </div>
+        </div>
+
+        <div class="ep">
+          <div class="ep-top">
+            <span class="ep-title">6. 标准 /api/pricing 端点（适配同步端点选 pricing）</span>
+            <span class="ep-meta">共 %d 个模型</span>
+          </div>
+          <div class="url-row">
+            <code class="url" data-rel="api/pricing">/api/pricing</code>
+            <button class="copy" onclick="copyUrl(this)">复制完整 URL</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var base = window.location.origin + window.location.pathname.replace(/\/index\.html$/, '').replace(/\/+$/, '');
+      document.getElementById('base-origin').textContent = base;
+      document.getElementById('base-origin-2').textContent = base;
+      var codes = document.querySelectorAll('code.url[data-rel]');
+      for (var i = 0; i < codes.length; i++) {
+        codes[i].textContent = base + '/' + codes[i].getAttribute('data-rel');
+      }
+    })();
+    function copyUrl(btn) {
+      var code = btn.parentElement.querySelector('code.url');
+      if (!code) return;
+      navigator.clipboard.writeText(code.textContent).then(function () {
+        var old = btn.textContent;
+        btn.textContent = '已复制';
+        setTimeout(function () { btn.textContent = old; }, 1500);
+      });
+    }
+  </script>
+</body>
+</html>
+`,
+		genAt, fx,
+		v1Base.TotalModels, v1Base.OfficialCount, v1Base.LegacyCount, v1Base.OffpeakCount,
+		v1Base.TotalModels, v1Official.TotalModels, v1Active.TotalModels, hybrid.TotalModels, classicRatio.TotalModels, v1Base.TotalModels,
+	)
+}
+
+// BuildGitHubPagesSite compiles all static New API upstream pricing endpoints and landing page into outDir.
+func (a *App) BuildGitHubPagesSite(outDir string, cnyPerUSDOverride string) (Object, error) {
+	if err := os.RemoveAll(outDir); err != nil {
+		return nil, err
+	}
+	if err := os.MkdirAll(outDir, 0o755); err != nil {
+		return nil, err
+	}
+	if err := os.WriteFile(filepath.Join(outDir, ".nojekyll"), []byte{}, 0o644); err != nil {
+		return nil, err
+	}
+
+	buildVariant := func(mode, scope string, includeLegacy bool) (*newAPIExportBundle, error) {
+		opts, err := a.resolveExportOptions(mode, scope, includeLegacy, cnyPerUSDOverride)
+		if err != nil {
+			return nil, err
+		}
+		return a.buildNewAPIExportBundle(opts)
+	}
+
+	v1Base, err := buildVariant("v1", "official", true)
+	if err != nil {
+		return nil, err
+	}
+	v1Official, err := buildVariant("v1", "official", true)
+	if err != nil {
+		return nil, err
+	}
+	v1Active, err := buildVariant("v1", "official", false)
+	if err != nil {
+		return nil, err
+	}
+	hybrid, err := buildVariant("hybrid", "official", true)
+	if err != nil {
+		return nil, err
+	}
+	classicRatio, err := buildVariant("ratio", "official", true)
+	if err != nil {
+		return nil, err
+	}
+
+	v1BasePayload := buildRatioConfigPayload(v1Base)
+	v1OfficialPayload := buildRatioConfigPayload(v1Official)
+	v1ActivePayload := buildRatioConfigPayload(v1Active)
+	hybridPayload := buildRatioConfigPayload(hybrid)
+	classicRatioPayload := buildRatioConfigPayload(classicRatio)
+	pricingListPayload := buildPricingListPayload(v1Base)
+
+	files := map[string]any{
+		// Custom preset JSON endpoints
+		"api/newapi/ratio_config-v1-base.json":              v1BasePayload,
+		"llm-metadata/api/newapi/ratio_config-v1-base.json": v1BasePayload,
+		"api/newapi/ratio_config-v1-official.json":          v1OfficialPayload,
+		"api/newapi/ratio_config-v1-active.json":            v1ActivePayload,
+		"api/newapi/ratio_config-hybrid.json":               hybridPayload,
+		"api/newapi/ratio_config-ratio.json":                classicRatioPayload,
+		"api/newapi/pricing.json":                           pricingListPayload,
+		// Standard New API /api/ratio_config & /api/pricing endpoints (with and without .json)
+		"api/ratio_config":      v1BasePayload,
+		"api/ratio_config.json": v1BasePayload,
+		"api/pricing":           pricingListPayload,
+		"api/pricing.json":      pricingListPayload,
+	}
+
+	for rel, payload := range files {
+		if err := writeFormattedJSONFile(filepath.Join(outDir, filepath.FromSlash(rel)), payload); err != nil {
+			return nil, err
+		}
+	}
+
+	// Also export sanitized PriceMap catalog baseline into api/catalog/catalog.json
+	if _, err := a.ExportMaintainerCatalog(filepath.Join(outDir, "api", "catalog", "catalog.json")); err != nil {
+		return nil, err
+	}
+
+	manifest := Object{
+		"product":       "new-api-pricemap",
+		"generated_at":  v1Base.GeneratedAt,
+		"exchange_rate": v1Base.ExchangeRate,
+		"endpoints": Object{
+			"v1_base":       "/api/newapi/ratio_config-v1-base.json",
+			"v1_basellm":    "/llm-metadata/api/newapi/ratio_config-v1-base.json",
+			"v1_official":   "/api/newapi/ratio_config-v1-official.json",
+			"v1_active":     "/api/newapi/ratio_config-v1-active.json",
+			"hybrid":        "/api/newapi/ratio_config-hybrid.json",
+			"classic_ratio": "/api/newapi/ratio_config-ratio.json",
+			"ratio_config":  "/api/ratio_config",
+			"pricing":       "/api/pricing",
+			"catalog":       "/api/catalog/catalog.json",
+		},
+		"counts": Object{
+			"total_models":   v1Base.TotalModels,
+			"official_count": v1Base.OfficialCount,
+			"channel_count":  v1Base.ChannelCount,
+			"legacy_count":   v1Base.LegacyCount,
+			"offpeak_count":  v1Base.OffpeakCount,
+			"active_only":    v1Active.TotalModels,
+		},
+	}
+	if err := writeFormattedJSONFile(filepath.Join(outDir, "api", "newapi", "manifest.json"), manifest); err != nil {
+		return nil, err
+	}
+
+	indexHTML := renderGitHubPagesIndexHTML(v1Base, v1Official, v1Active, hybrid, classicRatio)
+	if err := os.WriteFile(filepath.Join(outDir, "index.html"), []byte(indexHTML), 0o644); err != nil {
+		return nil, err
+	}
+
+	return manifest, nil
+}
