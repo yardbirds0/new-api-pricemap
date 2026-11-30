@@ -1021,4 +1021,37 @@ func TestBuildPublicOpenDataFeedAndGuardrails(t *testing.T) {
 	if err := ValidateGitHubPagesOutput(outDir, "aa-top-secret-token-7788"); err == nil {
 		t.Fatal("expected ValidateGitHubPagesOutput to fail on credential leak")
 	}
+
+	// Verify LoadMaintainerCatalog preserves existing bundled capability_profiles when catalog.json omits them!
+	catPath := filepath.Join(t.TempDir(), "bare-catalog.json")
+	bareDoc := Object{
+		"schema_version": "1",
+		"resources": []Resource{{
+			ID:      gptMid,
+			Kind:    "models",
+			Version: 1,
+			Data: Object{
+				"official_id":  "gpt-6.1-sol",
+				"publisher_id": "openai",
+				"source_id":    "openai",
+				"basis":        "official",
+				"status":       "active",
+				"origin":       "collector",
+			},
+		}},
+	}
+	if err := writeFormattedJSONFile(catPath, bareDoc); err != nil {
+		t.Fatal(err)
+	}
+	if err := a.LoadMaintainerCatalog(catPath); err != nil {
+		t.Fatalf("LoadMaintainerCatalog failed: %v", err)
+	}
+	afterReload, err := a.store.Get("models", gptMid)
+	if err != nil {
+		t.Fatal(err)
+	}
+	reloadedSpecs := mergePublicModelSpecs(afterReload.Data)
+	if integer(reloadedSpecs, "context_window") != 1050000 {
+		t.Fatalf("LoadMaintainerCatalog wiped existing capability_profiles: %+v", afterReload.Data["capability_profiles"])
+	}
 }

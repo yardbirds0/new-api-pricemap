@@ -1111,8 +1111,13 @@ func (a *App) LoadMaintainerCatalog(catalogPath string) error {
 					data["release_dates"] = mergedRel
 				}
 			}
-			if r.Kind == "models" && str(data, "released_at") == "" && str(existing.Data, "released_at") != "" {
-				data["released_at"] = str(existing.Data, "released_at")
+			if r.Kind == "models" {
+				if str(data, "released_at") == "" && str(existing.Data, "released_at") != "" {
+					data["released_at"] = str(existing.Data, "released_at")
+				}
+				if existingProfiles := object(existing.Data, "capability_profiles"); len(existingProfiles) > 0 {
+					mergeProfiles(data, existingProfiles, true)
+				}
 			}
 		}
 		if r.Kind == "models" && str(data, "released_at") == "" {
@@ -1211,6 +1216,55 @@ func (a *App) RefreshPublicSources(ctx context.Context) Object {
 	}
 	wg.Wait()
 
+	// Refresh all enabled, non-auth official capability targets concurrently so live
+	// official model specs (context window, modalities, tools, reasoning, etc.) stay fresh.
+	capSucceeded := 0
+	capFailed := []string{}
+	type capJob struct {
+		srcID    string
+		targetID string
+	}
+	capJobs := []capJob{}
+	for _, src := range sources {
+		if !boolean(src.Data, "enabled") {
+			continue
+		}
+		for _, target := range sourceTargets(src) {
+			if str(target, "role") != "capabilities" || boolean(target, "legacy") {
+				continue
+			}
+			if _, hasEnabled := target["enabled"]; hasEnabled && !boolean(target, "enabled") {
+				continue
+			}
+			if strings.TrimSpace(str(target, "url")) == "" || len(object(target, "auth")) > 0 {
+				continue
+			}
+			capJobs = append(capJobs, capJob{srcID: src.ID, targetID: str(target, "id")})
+		}
+	}
+	var capWG sync.WaitGroup
+	for _, cj := range capJobs {
+		jobItem := cj
+		capWG.Add(1)
+		go func() {
+			defer capWG.Done()
+			sem <- struct{}{}
+			defer func() { <-sem }()
+			cCtx, cancel := context.WithTimeout(ctx, 60*time.Second)
+			defer cancel()
+			_, cErr := a.refreshSourceTarget(cCtx, "ghpages-sync", jobItem.srcID, jobItem.targetID)
+			mu.Lock()
+			if cErr == nil {
+				capSucceeded++
+			} else {
+				capFailed = append(capFailed, jobItem.srcID+"/"+jobItem.targetID+": "+cErr.Error())
+			}
+			mu.Unlock()
+		}()
+	}
+	capWG.Wait()
+	sort.Strings(capFailed)
+
 	// Re-apply OpenRouter free capability enrichment once more against any newly discovered official models.
 	orSpecsEnriched := 0
 	if openRouterBody != "" {
@@ -1225,6 +1279,8 @@ func (a *App) RefreshPublicSources(ctx context.Context) Object {
 		"holidays_checked":         true,
 		"succeeded":                succeeded,
 		"failed":                   failed,
+		"capabilities_succeeded":   capSucceeded,
+		"capabilities_failed":      capFailed,
 		"openrouter_specs_updated": orSpecsEnriched,
 	}
 }
