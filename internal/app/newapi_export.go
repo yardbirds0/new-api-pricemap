@@ -47,8 +47,10 @@ type newAPIExportEntry struct {
 	CompletionRatio  *big.Rat
 	CacheRatio       *big.Rat
 	CreateCacheRatio *big.Rat
-	BillingMode      string
-	BillingExpr      string
+	BillingMode            string
+	BillingExpr            string
+	HolidayCalendarApplied bool
+	HolidayCalendarYear    int
 }
 
 type newAPIExportBundle struct {
@@ -371,6 +373,58 @@ func inferPeakScheduleCondition(price Object, sourceID string) string {
 	return `hour("Asia/Shanghai") >= 8 && hour("Asia/Shanghai") < 22`
 }
 
+func inferPeakScheduleConditionWithCalendars(price Object, sourceID string, calendars map[string]Object, targetYear int) (string, bool) {
+	baseCond := inferPeakScheduleCondition(price, sourceID)
+	sched := object(price, "schedule")
+	if len(sched) == 0 || len(calendars) == 0 {
+		return baseCond, false
+	}
+	excludeHolidays := boolean(sched, "exclude_holidays")
+	if !excludeHolidays {
+		if periods := array(sched, "periods"); len(periods) > 0 {
+			if pm, ok := periods[0].(map[string]any); ok {
+				excludeHolidays = boolean(Object(pm), "exclude_holidays")
+			}
+		}
+	}
+	calID := strings.TrimSpace(str(sched, "calendar_id"))
+	if !excludeHolidays || calID == "" {
+		return baseCond, false
+	}
+	cal, ok := calendars[calID]
+	if !ok {
+		return baseCond, false
+	}
+	tz := strings.TrimSpace(str(sched, "timezone"))
+	if tz == "" {
+		tz = "Asia/Shanghai"
+	}
+	dayMode := strings.TrimSpace(str(sched, "peak_day_mode"))
+	if dayMode == "" {
+		if periods := array(sched, "periods"); len(periods) > 0 {
+			if pm, ok := periods[0].(map[string]any); ok {
+				days := array(Object(pm), "weekdays")
+				if len(days) == 5 {
+					dayMode = "workdays"
+				} else if len(days) == 2 {
+					dayMode = "weekends"
+				}
+			}
+		}
+	}
+	if dayMode == "" {
+		dayMode = "everyday"
+	}
+	clause, covered := compileHolidayExclusionClause(cal, tz, targetYear, dayMode)
+	if !covered {
+		return baseCond, false
+	}
+	if clause == "" {
+		return baseCond, true
+	}
+	return baseCond + " && " + clause, true
+}
+
 func formatTierLeaf(tierName string, inUSD, outUSD, crUSD, ccUSD *big.Rat) string {
 	parts := []string{
 		"p * " + formatCleanRat(inUSD),
@@ -423,6 +477,12 @@ func (a *App) buildNewAPIExportBundle(opts NewAPIExportOptions) (*newAPIExportBu
 	if err != nil {
 		return nil, err
 	}
+	calendarsList, _ := a.store.List("calendars")
+	calendarsByID := map[string]Object{}
+	for _, cal := range calendarsList {
+		calendarsByID[cal.ID] = cal.Data
+	}
+	exportYear := time.Now().UTC().Year()
 
 	_, canonical := canonicalModels(modelsList)
 	modelsByID := map[string]Resource{}
@@ -668,8 +728,10 @@ func (a *App) buildNewAPIExportBundle(opts NewAPIExportOptions) (*newAPIExportBu
 		}
 
 		var expr string
+		holidayApplied := false
 		if hasOffpeak {
-			cond := inferPeakScheduleCondition(p, sourceID)
+			cond, calApplied := inferPeakScheduleConditionWithCalendars(p, sourceID, calendarsByID, exportYear)
+			holidayApplied = calApplied
 			effInOff := inOff
 			if effInOff == nil {
 				effInOff = inPeak
@@ -746,8 +808,12 @@ func (a *App) buildNewAPIExportBundle(opts NewAPIExportOptions) (*newAPIExportBu
 			CacheWriteUSD:    ccPeak,
 			ModelRatio:       modelRatio,
 			CompletionRatio:  compRatio,
-			CacheRatio:       cacheRatio,
-			CreateCacheRatio: createCacheRatio,
+			CacheRatio:             cacheRatio,
+			CreateCacheRatio:       createCacheRatio,
+			HolidayCalendarApplied: holidayApplied,
+		}
+		if holidayApplied {
+			entry.HolidayCalendarYear = exportYear
 		}
 
 		switch opts.Mode {
@@ -939,6 +1005,11 @@ func (a *App) ExportMaintainerCatalog(catalogPath string) (Object, error) {
 			delete(cleanData, "evidence_ids")
 			delete(cleanData, "last_error")
 			delete(cleanData, "locked")
+			for _, profile := range object(cleanData, "capability_profiles") {
+				for _, fact := range object(asCapabilityObject(profile), "fields") {
+					delete(asCapabilityObject(fact), "evidence_id")
+				}
+			}
 			if kind == "sources" {
 				if str(cleanData, "origin") == "local" {
 					continue
@@ -1060,9 +1131,12 @@ func (a *App) LoadMaintainerCatalog(catalogPath string) error {
 	return nil
 }
 
-// RefreshPublicSources refreshes USD/CNY exchange rate and enabled official sources concurrently,
-// keeping existing baseline prices for any source that fails or times out.
+// RefreshPublicSources refreshes holiday calendars, USD/CNY exchange rate, OpenRouter
+// (first, for standard-global-endpoint normalization & free specs), and enabled public sources
+// concurrently, keeping existing baseline prices for any source that fails or times out.
 func (a *App) RefreshPublicSources(ctx context.Context) Object {
+	a.ensureAllCalendarsUpToDate(ctx)
+
 	fxStatus := "kept_baseline"
 	if fxObj, err := a.refreshExchangeRate(ctx); err == nil {
 		fxStatus = "refreshed:" + str(fxObj, "rate")
@@ -1073,14 +1147,53 @@ func (a *App) RefreshPublicSources(ctx context.Context) Object {
 		return Object{"fx": fxStatus, "error": err.Error()}
 	}
 
-	sem := make(chan struct{}, 4)
-	var wg sync.WaitGroup
 	var mu sync.Mutex
 	succeeded := 0
 	failed := []string{}
+	recordResult := func(srcID string, rErr error) {
+		mu.Lock()
+		defer mu.Unlock()
+		if rErr == nil {
+			succeeded++
+		} else {
+			failed = append(failed, srcID+": "+rErr.Error())
+		}
+	}
 
+	// Refresh OpenRouter first so standard global endpoint normalization and fresh cache
+	// are ready before overseas closed-source vendors cross-check.
+	var openRouterBody string
+	var openRouterEvID string
+	var openRouterURL string
+	hasOpenRouter := false
+	for _, src := range sources {
+		if src.ID == "openrouter" && boolean(src.Data, "enabled") {
+			hasOpenRouter = true
+			oCtx, cancel := context.WithTimeout(ctx, 60*time.Second)
+			_, rErr := a.refreshSource(oCtx, "ghpages-sync", "openrouter")
+			cancel()
+			recordResult("openrouter", rErr)
+			if rErr == nil {
+				if urls := sourceURLsForRole(src, "pricing"); len(urls) > 0 {
+					openRouterURL = urls[0]
+				}
+				row := a.store.db.QueryRow("SELECT id, body FROM evidence WHERE url LIKE '%openrouter.ai/api/v1/models%' ORDER BY checked_at DESC LIMIT 1")
+				var bBytes []byte
+				if scanErr := row.Scan(&openRouterEvID, &bBytes); scanErr == nil && len(bBytes) > 0 {
+					openRouterBody = string(bBytes)
+				}
+			}
+			break
+		}
+	}
+
+	sem := make(chan struct{}, 4)
+	var wg sync.WaitGroup
 	for _, src := range sources {
 		if !boolean(src.Data, "enabled") {
+			continue
+		}
+		if hasOpenRouter && src.ID == "openrouter" {
 			continue
 		}
 		srcID := src.ID
@@ -1090,37 +1203,55 @@ func (a *App) RefreshPublicSources(ctx context.Context) Object {
 			sem <- struct{}{}
 			defer func() { <-sem }()
 
-			sCtx, cancel := context.WithTimeout(ctx, 25*time.Second)
+			sCtx, cancel := context.WithTimeout(ctx, 60*time.Second)
 			defer cancel()
-			if _, err := a.refreshSource(sCtx, "ghpages-sync", srcID); err == nil {
-				mu.Lock()
-				succeeded++
-				mu.Unlock()
-			} else {
-				mu.Lock()
-				failed = append(failed, srcID+": "+err.Error())
-				mu.Unlock()
-			}
+			_, rErr := a.refreshSource(sCtx, "ghpages-sync", srcID)
+			recordResult(srcID, rErr)
 		}()
 	}
 	wg.Wait()
+
+	// Re-apply OpenRouter free capability enrichment once more against any newly discovered official models.
+	orSpecsEnriched := 0
+	if openRouterBody != "" {
+		if n, eErr := a.enrichCapabilitiesFromOpenRouterBody(openRouterBody, openRouterURL, openRouterEvID); eErr == nil {
+			orSpecsEnriched = n
+		}
+	}
+
 	sort.Strings(failed)
 	return Object{
-		"fx":        fxStatus,
-		"succeeded": succeeded,
-		"failed":    failed,
+		"fx":                       fxStatus,
+		"holidays_checked":         true,
+		"succeeded":                succeeded,
+		"failed":                   failed,
+		"openrouter_specs_updated": orSpecsEnriched,
 	}
 }
 
-func renderGitHubPagesIndexHTML(v1Base, v1Official, v1Active, hybrid, classicRatio *newAPIExportBundle) string {
+func renderGitHubPagesIndexHTML(v1Base, v1Official, v1Active, hybrid, classicRatio *newAPIExportBundle, openData *PublicFeedSummary) string {
 	genAt := html.EscapeString(v1Base.GeneratedAt)
 	fx := html.EscapeString(v1Base.ExchangeRate)
+	odOfficial := 0
+	odActive := 0
+	odChannel := 0
+	odVendors := 0
+	odSpecs := 0
+	odPerf := 0
+	if openData != nil {
+		odOfficial = openData.OfficialModels
+		odActive = openData.ActiveOfficialCount
+		odChannel = openData.ChannelModels
+		odVendors = openData.VendorCount
+		odSpecs = openData.ModelsWithSpecs
+		odPerf = openData.ModelsWithPerf
+	}
 	return fmt.Sprintf(`<!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>PriceMap 公开模型价格总表 · New API 上游价格源</title>
+  <title>PriceMap 公开模型价格与规格总表 · Open Data &amp; New API 上游源</title>
   <style>
     :root {
       --bg: #f8fafc;
@@ -1140,7 +1271,7 @@ func renderGitHubPagesIndexHTML(v1Base, v1Official, v1Active, hybrid, classicRat
       color: var(--ink);
       line-height: 1.6;
     }
-    .wrap { max-width: 920px; margin: 0 auto; padding: 36px 20px 64px; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 36px 20px 64px; }
     .head { margin-bottom: 24px; }
     .badge {
       display: inline-block;
@@ -1157,7 +1288,7 @@ func renderGitHubPagesIndexHTML(v1Base, v1Official, v1Active, hybrid, classicRat
     .sub { margin: 0; color: var(--muted); font-size: 14px; }
     .stats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 12px;
       margin: 20px 0 24px;
     }
@@ -1176,7 +1307,8 @@ func renderGitHubPagesIndexHTML(v1Base, v1Official, v1Active, hybrid, classicRat
       padding: 20px;
       margin-bottom: 18px;
     }
-    .card h2 { margin: 0 0 12px; font-size: 16px; }
+    .card h2 { margin: 0 0 8px; font-size: 16px; }
+    .card-desc { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
     .steps { margin: 0; padding-left: 20px; font-size: 14px; color: #1e293b; }
     .steps li { margin-bottom: 8px; }
     .ep-list { display: flex; flex-direction: column; gap: 10px; }
@@ -1201,6 +1333,16 @@ func renderGitHubPagesIndexHTML(v1Base, v1Official, v1Active, hybrid, classicRat
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 12.5px;
       word-break: break-all;
+    }
+    pre.snippet {
+      margin: 12px 0 0;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      overflow-x: auto;
     }
     button.copy {
       flex-shrink: 0;
@@ -1227,46 +1369,139 @@ func renderGitHubPagesIndexHTML(v1Base, v1Official, v1Active, hybrid, classicRat
 <body>
   <div class="wrap">
     <div class="head">
-      <span class="badge">New API 上游价格源 · 静态公开接口</span>
-      <h1>PriceMap 模型价格总表</h1>
-      <p class="sub">构建时间：%s · 折算基准：1 USD = %s CNY</p>
+      <span class="badge">每日自动同步 · 通用开放数据 &amp; New API 上游源</span>
+      <h1>PriceMap 公开模型价格与规格总表</h1>
+      <p class="sub">构建时间：%s · 折算基准：1 USD = %s CNY · 同步发布至 GitHub Pages 与独立 <code class="inline">data</code> 分支</p>
     </div>
 
     <div class="stats">
       <div class="stat">
-        <div class="stat-k">纯原厂官方模型数</div>
+        <div class="stat-k">官方模型数（在售 / 总计）</div>
+        <div class="stat-v">%d / %d</div>
+      </div>
+      <div class="stat">
+        <div class="stat-k">覆盖原厂厂商</div>
         <div class="stat-v">%d</div>
       </div>
       <div class="stat">
-        <div class="stat-k">官方直连价占比</div>
+        <div class="stat-k">含规格能力模型</div>
         <div class="stat-v">%d</div>
       </div>
       <div class="stat">
-        <div class="stat-k">历史归档旧版模型</div>
+        <div class="stat-k">含实测性能模型</div>
         <div class="stat-v">%d</div>
       </div>
       <div class="stat">
-        <div class="stat-k">峰谷分时计费模型</div>
+        <div class="stat-k">渠道参考模型</div>
+        <div class="stat-v">%d</div>
+      </div>
+      <div class="stat">
+        <div class="stat-k">峰谷分时模型</div>
         <div class="stat-v">%d</div>
       </div>
     </div>
 
     <div class="card">
-      <h2>在 New API「获取上游价格 → 选择价格来源」中如何使用</h2>
-      <ol class="steps">
-        <li>打开 New API 管理后台的<strong>「获取上游价格 → 选择价格来源」</strong>弹窗。</li>
-        <li><strong>方式 A（直接填入预设 custom，推荐）：</strong>在第一行「官方定价预设」或任意自定义来源行，将<strong>同步端点</strong>设为 <code class="inline">custom</code>，直接在右侧输入框粘贴下方完整 URL（或者将左侧 API 地址改为 <code class="inline" id="base-origin">当前站点根地址</code>，右侧保持默认路径 <code class="inline">/llm-metadata/api/newapi/ratio_config-v1-base.json</code> 或 <code class="inline">/api/newapi/ratio_config-v1-base.json</code>）。</li>
-        <li><strong>方式 B（标准端点选择）：</strong>将左侧 API 地址填为 <code class="inline" id="base-origin-2">当前站点根地址</code>，同步端点下拉框直接选择 <code class="inline">ratio_config</code> 或 <code class="inline">pricing</code>，点击「确认选择」即可同步。</li>
-      </ol>
-    </div>
-
-    <div class="card">
-      <h2>可用静态接口列表</h2>
+      <h2>一、通用开放数据接口（给其他项目 / 脚本 / AI Agent · 不含 New API 专用字段）</h2>
+      <p class="card-desc">金额全部为每 1M tokens 十进制字符串，同时提供原币种与 USD 折算价；未知字段省略不填 0；官方价与渠道价严格分文件存放。</p>
       <div class="ep-list">
         <div class="ep">
           <div class="ep-top">
-            <span class="ep-title">1. 纯原厂 v1 计费表达式预设（推荐 · 对标 basellm 官方预设）</span>
-            <span class="ep-meta">共 %d 个原厂模型（仅含第一方原厂官方命名与定价 · 含历史旧模型与分时规则）</span>
+            <span class="ep-title">1. 元数据与增量校验索引（meta.json）</span>
+            <span class="ep-meta">含构建时间、汇率、厂商分片目录及每个文件的 SHA256 校验和</span>
+          </div>
+          <div class="url-row">
+            <code class="url" data-rel="api/v1/meta.json">/api/v1/meta.json</code>
+            <button class="copy" onclick="copyUrl(this)">复制完整 URL</button>
+          </div>
+        </div>
+
+        <div class="ep">
+          <div class="ep-top">
+            <span class="ep-title">2. 全部官方模型总表（models.json）</span>
+            <span class="ep-meta">共 %d 个官方模型（含定价、分时规则、规格能力与 AA v3 实测吞吐/延迟）</span>
+          </div>
+          <div class="url-row">
+            <code class="url" data-rel="api/v1/models.json">/api/v1/models.json</code>
+            <button class="copy" onclick="copyUrl(this)">复制完整 URL</button>
+          </div>
+        </div>
+
+        <div class="ep">
+          <div class="ep-top">
+            <span class="ep-title">3. 仅在售官方模型（models-active.json）</span>
+            <span class="ep-meta">共 %d 个在售官方模型（排除已下架历史旧模型）</span>
+          </div>
+          <div class="url-row">
+            <code class="url" data-rel="api/v1/models-active.json">/api/v1/models-active.json</code>
+            <button class="copy" onclick="copyUrl(this)">复制完整 URL</button>
+          </div>
+        </div>
+
+        <div class="ep">
+          <div class="ep-top">
+            <span class="ep-title">4. 按原厂分片（vendors/{vendor}.json）</span>
+            <span class="ep-meta">如 openai.json / anthropic.json / google-gemini.json / deepseek.json（完整列表见 meta.json）</span>
+          </div>
+          <div class="url-row">
+            <code class="url" data-rel="api/v1/vendors/openai.json">/api/v1/vendors/openai.json</code>
+            <button class="copy" onclick="copyUrl(this)">复制完整 URL</button>
+          </div>
+        </div>
+
+        <div class="ep">
+          <div class="ep-top">
+            <span class="ep-title">5. 集合商与第三方渠道参考价（channels.json）</span>
+            <span class="ep-meta">共 %d 条渠道报价（OpenRouter、SiliconFlow 等，独立存放不污染官方价）</span>
+          </div>
+          <div class="url-row">
+            <code class="url" data-rel="api/v1/channels.json">/api/v1/channels.json</code>
+            <button class="copy" onclick="copyUrl(this)">复制完整 URL</button>
+          </div>
+        </div>
+
+        <div class="ep">
+          <div class="ep-top">
+            <span class="ep-title">6. 法定节假日日历（calendars.json）</span>
+            <span class="ep-meta">供解析分时定价中的 exclude_holidays 规则</span>
+          </div>
+          <div class="url-row">
+            <code class="url" data-rel="api/v1/calendars.json">/api/v1/calendars.json</code>
+            <button class="copy" onclick="copyUrl(this)">复制完整 URL</button>
+          </div>
+        </div>
+
+        <div class="ep">
+          <div class="ep-top">
+            <span class="ep-title">7. 表格与可读文档（pricing.csv / PRICING.md）</span>
+            <span class="ep-meta">适合 Excel 分析、直接查阅或喂给 AI Agent / RAG</span>
+          </div>
+          <div class="url-row">
+            <code class="url" data-rel="api/v1/pricing.csv">/api/v1/pricing.csv</code>
+            <button class="copy" onclick="copyUrl(this)">复制完整 URL</button>
+          </div>
+          <div class="url-row">
+            <code class="url" data-rel="PRICING.md">/PRICING.md</code>
+            <button class="copy" onclick="copyUrl(this)">复制完整 URL</button>
+          </div>
+        </div>
+      </div>
+      <pre class="snippet"># 通过 jsDelivr CDN 拉取（同步自独立 data 分支，路径与本站完全一致）：
+curl -s https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/models-active.json | jq '.models[0]'</pre>
+    </div>
+
+    <div class="card">
+      <h2>二、New API「获取上游价格 → 选择价格来源」专用接口</h2>
+      <ol class="steps" style="margin-bottom: 14px;">
+        <li>打开 New API 管理后台的<strong>「获取上游价格 → 选择价格来源」</strong>弹窗。</li>
+        <li><strong>方式 A（custom 预设，推荐）：</strong>同步端点选 <code class="inline">custom</code>，直接粘贴下方完整 URL（或左侧填 <code class="inline" id="base-origin">当前站点根地址</code>，右侧保持 <code class="inline">/api/newapi/ratio_config-v1-base.json</code>）。</li>
+        <li><strong>方式 B（标准端点）：</strong>左侧填 <code class="inline" id="base-origin-2">当前站点根地址</code>，同步端点选 <code class="inline">ratio_config</code> 或 <code class="inline">pricing</code>。</li>
+      </ol>
+      <div class="ep-list">
+        <div class="ep">
+          <div class="ep-top">
+            <span class="ep-title">1. 纯原厂 v1 计费表达式预设（推荐 · 含峰谷分时与节假日规则）</span>
+            <span class="ep-meta">共 %d 个原厂模型（含历史旧模型）</span>
           </div>
           <div class="url-row">
             <code class="url" data-rel="api/newapi/ratio_config-v1-base.json">/api/newapi/ratio_config-v1-base.json</code>
@@ -1276,19 +1511,8 @@ func renderGitHubPagesIndexHTML(v1Base, v1Official, v1Active, hybrid, classicRat
 
         <div class="ep">
           <div class="ep-top">
-            <span class="ep-title">2. 纯官方直连价 v1 表达式预设（仅 basis=official）</span>
-            <span class="ep-meta">共 %d 个原厂模型（含官方历史归档旧模型）</span>
-          </div>
-          <div class="url-row">
-            <code class="url" data-rel="api/newapi/ratio_config-v1-official.json">/api/newapi/ratio_config-v1-official.json</code>
-            <button class="copy" onclick="copyUrl(this)">复制完整 URL</button>
-          </div>
-        </div>
-
-        <div class="ep">
-          <div class="ep-top">
-            <span class="ep-title">3. 仅现行在售原厂模型 v1 预设（不含已下架历史旧模型）</span>
-            <span class="ep-meta">共 %d 个现行原厂模型</span>
+            <span class="ep-title">2. 仅现行在售原厂模型 v1 预设</span>
+            <span class="ep-meta">共 %d 个在售原厂模型</span>
           </div>
           <div class="url-row">
             <code class="url" data-rel="api/newapi/ratio_config-v1-active.json">/api/newapi/ratio_config-v1-active.json</code>
@@ -1298,7 +1522,7 @@ func renderGitHubPagesIndexHTML(v1Base, v1Official, v1Active, hybrid, classicRat
 
         <div class="ep">
           <div class="ep-top">
-            <span class="ep-title">4. 混合兼容预设（常规模型数字倍率 + 分时模型表达式）</span>
+            <span class="ep-title">3. 混合兼容预设（常规数字倍率 + 分时表达式）</span>
             <span class="ep-meta">共 %d 个模型</span>
           </div>
           <div class="url-row">
@@ -1309,7 +1533,7 @@ func renderGitHubPagesIndexHTML(v1Base, v1Official, v1Active, hybrid, classicRat
 
         <div class="ep">
           <div class="ep-top">
-            <span class="ep-title">5. 经典数字倍率预设（model_ratio / completion_ratio / cache_ratio / create_cache_ratio）</span>
+            <span class="ep-title">4. 经典数字倍率预设（model_ratio / completion_ratio / cache_ratio）</span>
             <span class="ep-meta">共 %d 个模型</span>
           </div>
           <div class="url-row">
@@ -1320,7 +1544,7 @@ func renderGitHubPagesIndexHTML(v1Base, v1Official, v1Active, hybrid, classicRat
 
         <div class="ep">
           <div class="ep-top">
-            <span class="ep-title">6. 标准 /api/pricing 端点（适配同步端点选 pricing）</span>
+            <span class="ep-title">5. 标准 /api/pricing 端点</span>
             <span class="ep-meta">共 %d 个模型</span>
           </div>
           <div class="url-row">
@@ -1355,13 +1579,20 @@ func renderGitHubPagesIndexHTML(v1Base, v1Official, v1Active, hybrid, classicRat
 </html>
 `,
 		genAt, fx,
-		v1Base.TotalModels, v1Base.OfficialCount, v1Base.LegacyCount, v1Base.OffpeakCount,
-		v1Base.TotalModels, v1Official.TotalModels, v1Active.TotalModels, hybrid.TotalModels, classicRatio.TotalModels, v1Base.TotalModels,
+		odActive, odOfficial, odVendors, odSpecs, odPerf, odChannel, v1Base.OffpeakCount,
+		odOfficial, odActive, odChannel,
+		v1Base.TotalModels, v1Active.TotalModels, hybrid.TotalModels, classicRatio.TotalModels, v1Base.TotalModels,
 	)
 }
 
-// BuildGitHubPagesSite compiles all static New API upstream pricing endpoints and landing page into outDir.
+// BuildGitHubPagesSite compiles all static New API upstream pricing endpoints, general-purpose
+// Open Data feeds (/api/v1/*, CSV, PRICING.md), and landing page into outDir.
 func (a *App) BuildGitHubPagesSite(outDir string, cnyPerUSDOverride string) (Object, error) {
+	return a.BuildGitHubPagesSiteWithReport(outDir, cnyPerUSDOverride, nil)
+}
+
+// BuildGitHubPagesSiteWithReport builds the static site and attaches optional syncReport metadata.
+func (a *App) BuildGitHubPagesSiteWithReport(outDir string, cnyPerUSDOverride string, syncReport Object) (Object, error) {
 	if err := os.RemoveAll(outDir); err != nil {
 		return nil, err
 	}
@@ -1430,6 +1661,12 @@ func (a *App) BuildGitHubPagesSite(outDir string, cnyPerUSDOverride string) (Obj
 		}
 	}
 
+	// Build general-purpose Open Data feed (strictly without New API fields)
+	openData, err := a.BuildPublicOpenDataFeed(outDir, cnyPerUSDOverride, syncReport)
+	if err != nil {
+		return nil, err
+	}
+
 	// Also export sanitized PriceMap catalog baseline into api/catalog/catalog.json
 	if _, err := a.ExportMaintainerCatalog(filepath.Join(outDir, "api", "catalog", "catalog.json")); err != nil {
 		return nil, err
@@ -1450,20 +1687,34 @@ func (a *App) BuildGitHubPagesSite(outDir string, cnyPerUSDOverride string) (Obj
 			"pricing":       "/api/pricing",
 			"catalog":       "/api/catalog/catalog.json",
 		},
+		"open_data_endpoints": Object{
+			"meta":          "/api/v1/meta.json",
+			"models":        "/api/v1/models.json",
+			"models_active": "/api/v1/models-active.json",
+			"channels":      "/api/v1/channels.json",
+			"calendars":     "/api/v1/calendars.json",
+			"pricing_csv":   "/api/v1/pricing.csv",
+			"pricing_md":    "/PRICING.md",
+		},
 		"counts": Object{
-			"total_models":   v1Base.TotalModels,
-			"official_count": v1Base.OfficialCount,
-			"channel_count":  v1Base.ChannelCount,
-			"legacy_count":   v1Base.LegacyCount,
-			"offpeak_count":  v1Base.OffpeakCount,
-			"active_only":    v1Active.TotalModels,
+			"total_models":            v1Base.TotalModels,
+			"official_count":          v1Base.OfficialCount,
+			"channel_count":           v1Base.ChannelCount,
+			"legacy_count":            v1Base.LegacyCount,
+			"offpeak_count":           v1Base.OffpeakCount,
+			"active_only":             v1Active.TotalModels,
+			"open_data_official":      openData.OfficialModels,
+			"open_data_channels":      openData.ChannelModels,
+			"open_data_with_specs":    openData.ModelsWithSpecs,
+			"open_data_with_perf":     openData.ModelsWithPerf,
+			"open_data_vendor_shards": openData.VendorCount,
 		},
 	}
 	if err := writeFormattedJSONFile(filepath.Join(outDir, "api", "newapi", "manifest.json"), manifest); err != nil {
 		return nil, err
 	}
 
-	indexHTML := renderGitHubPagesIndexHTML(v1Base, v1Official, v1Active, hybrid, classicRatio)
+	indexHTML := renderGitHubPagesIndexHTML(v1Base, v1Official, v1Active, hybrid, classicRatio, openData)
 	if err := os.WriteFile(filepath.Join(outDir, "index.html"), []byte(indexHTML), 0o644); err != nil {
 		return nil, err
 	}

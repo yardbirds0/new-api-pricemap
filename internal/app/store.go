@@ -90,6 +90,38 @@ func array(m Object, k string) []any {
 			out[i] = x
 		}
 		return out
+	case []int:
+		out := make([]any, len(v))
+		for i, x := range v {
+			out[i] = x
+		}
+		return out
+	case [][]string:
+		out := make([]any, len(v))
+		for i, pair := range v {
+			row := make([]any, len(pair))
+			for j, x := range pair {
+				row[j] = x
+			}
+			out[i] = row
+		}
+		return out
+	case []map[string]string:
+		out := make([]any, len(v))
+		for i, x := range v {
+			m := make(map[string]any, len(x))
+			for mk, mv := range x {
+				m[mk] = mv
+			}
+			out[i] = m
+		}
+		return out
+	case []map[string]any:
+		out := make([]any, len(v))
+		for i, x := range v {
+			out[i] = x
+		}
+		return out
 	}
 	return nil
 }

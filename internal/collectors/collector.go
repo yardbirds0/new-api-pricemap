@@ -18,6 +18,7 @@ type ExtractedModel struct {
 	ProviderModelID string               `json:"provider_model_id,omitempty"`
 	Conditions      map[string]any       `json:"conditions,omitempty"`
 	Schedule        map[string]any       `json:"schedule,omitempty"`
+	ExtendedPricing map[string]any       `json:"extended_pricing,omitempty"`
 	Legacy          bool                 `json:"legacy,omitempty"`
 	LegacyNote      string               `json:"legacy_note,omitempty"`
 	ReleasedAt      string               `json:"released_at,omitempty"`

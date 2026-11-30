@@ -2,9 +2,8 @@ package providers
 
 import (
 	"encoding/json"
-	"fmt"
+	"math/big"
 	"regexp"
-	"strconv"
 	"strings"
 
 	"new-api-pricemap/internal/collectors"
@@ -61,6 +60,9 @@ func (p *SiliconFlowProvider) Parse(body, url string) ([]collectors.ExtractedMod
 					type modelAcc struct {
 						displayName string
 						comps       map[string]collectors.ExtractedComponent
+						peakWins    []kit.TimeWindow
+						offpeakWins []kit.TimeWindow
+						schedNote   string
 					}
 					accMap := map[string]*modelAcc{}
 					var order []string
@@ -72,7 +74,7 @@ func (p *SiliconFlowProvider) Parse(body, url string) ([]collectors.ExtractedMod
 						modelID := strings.TrimSpace(item.SkuName)
 						modelID = strings.TrimSuffix(modelID, ".online")
 						pgName := strings.TrimSpace(item.PlaygroundName)
-						if strings.Contains(strings.ToLower(modelID), "free-") && pgName != "" {
+						if (modelID == "" || strings.Contains(strings.ToLower(modelID), "free-")) && pgName != "" {
 							modelID = pgName
 						}
 						if !kit.IsValidModelID(modelID) || !strings.Contains(modelID, "/") {
@@ -92,10 +94,26 @@ func (p *SiliconFlowProvider) Parse(body, url string) ([]collectors.ExtractedMod
 							order = append(order, modelID)
 						}
 
-						isOffpeak := strings.Contains(item.CoordinateDesc, "2-8") ||
-							strings.Contains(item.CoordinateDesc, "闲时") ||
-							strings.Contains(item.CoordinateDesc, "空闲") ||
-							strings.Contains(item.CoordinateDesc, "谷")
+						coordClean := strings.Join(strings.Fields(item.CoordinateDesc), " ")
+						coordWins := kit.ParseTimeWindowsFromText(coordClean)
+						isNightOnlyWindow := len(coordWins) == 1 && coordWins[0].Start >= "00:00" && coordWins[0].End <= "09:00"
+						isOffpeak := strings.Contains(coordClean, "2-8") ||
+							strings.Contains(coordClean, "闲时") ||
+							strings.Contains(coordClean, "空闲") ||
+							strings.Contains(coordClean, "谷") ||
+							(strings.Contains(coordClean, "时段") && isNightOnlyWindow)
+
+						if len(coordWins) > 0 && (isOffpeak || strings.Contains(coordClean, "时段")) {
+							if isOffpeak {
+								acc.offpeakWins = append(acc.offpeakWins, coordWins...)
+								acc.schedNote = coordClean
+							} else {
+								acc.peakWins = append(acc.peakWins, coordWins...)
+								if acc.schedNote == "" {
+									acc.schedNote = coordClean
+								}
+							}
+						}
 
 						var dim string
 						codeLower := strings.ToLower(item.ComponentCode)
@@ -128,17 +146,17 @@ func (p *SiliconFlowProvider) Parse(body, url string) ([]collectors.ExtractedMod
 							continue
 						}
 
-						priceVal, err := strconv.ParseFloat(item.RealTimePriceCnyUnit, 64)
-						if err != nil {
+						priceRat, okRat := new(big.Rat).SetString(strings.TrimSpace(item.RealTimePriceCnyUnit))
+						if !okRat || priceRat.Sign() < 0 {
 							continue
 						}
 						unitSize := "1000000"
 						if strings.Contains(strings.ToUpper(item.UnitZhCnName), "K") {
-							priceVal *= 1000.0
+							priceRat.Mul(priceRat, big.NewRat(1000, 1))
 						}
-						amtStr := fmt.Sprintf("%.6f", priceVal)
+						amtStr := priceRat.FloatString(12)
 						amtStr = strings.TrimRight(strings.TrimRight(amtStr, "0"), ".")
-						if amtStr == "" {
+						if amtStr == "" || amtStr == "-0" {
 							amtStr = "0"
 						}
 
@@ -158,9 +176,29 @@ func (p *SiliconFlowProvider) Parse(body, url string) ([]collectors.ExtractedMod
 							continue
 						}
 						var comps []collectors.ExtractedComponent
+						hasOffpeak := false
 						for _, d := range dimOrder {
 							if c, ok := acc.comps[d]; ok {
+								if strings.HasSuffix(d, "_offpeak") {
+									hasOffpeak = true
+								}
 								comps = append(comps, c)
+							}
+						}
+						var sched map[string]any
+						if hasOffpeak {
+							peakWins := kit.NormalizeTimeWindows(acc.peakWins)
+							if len(peakWins) == 0 && len(acc.offpeakWins) > 0 {
+								peakWins = kit.ComplementDailyWindows(acc.offpeakWins)
+							}
+							if len(peakWins) > 0 {
+								sched = kit.BuildPeakOffpeakSchedule(kit.ScheduleSpec{
+									Timezone:          "Asia/Shanghai",
+									PeakDayMode:       "everyday",
+									PeakWindows:       peakWins,
+									DefaultMultiplier: kit.ComputeUniformOffpeakMultiplier(comps),
+									SourceNote:        acc.schedNote,
+								})
 							}
 						}
 						out = append(out, collectors.ExtractedModel{
@@ -168,6 +206,7 @@ func (p *SiliconFlowProvider) Parse(body, url string) ([]collectors.ExtractedMod
 							OfficialID:      modelID,
 							DisplayName:     acc.displayName,
 							Currency:        "CNY",
+							Schedule:        sched,
 							Components:      comps,
 						})
 					}

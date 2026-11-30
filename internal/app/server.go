@@ -43,6 +43,7 @@ type App struct {
 	cancel        context.CancelFunc
 	mu            sync.Mutex
 	jobMu         sync.Mutex
+	sourceRefresh sync.Map
 	running       map[string]context.CancelFunc
 	agentMu       sync.Mutex
 	bridges       map[string]string
@@ -53,6 +54,7 @@ type App struct {
 	sessionKey    []byte
 	loginMu       sync.Mutex
 	loginFailures map[string][]time.Time
+	lastCalCheck  time.Time
 }
 type APIError struct {
 	Status        int
@@ -112,6 +114,10 @@ func (a *App) Start(ctx context.Context) {
 	go func() {
 		defer a.wg.Done()
 		_, _ = a.refreshExchangeRate(ctx)
+		a.ensureAllCalendarsUpToDate(ctx)
+		a.mu.Lock()
+		a.lastCalCheck = time.Now()
+		a.mu.Unlock()
 	}()
 	a.wg.Add(1)
 	go func() {
@@ -127,6 +133,15 @@ func (a *App) Start(ctx context.Context) {
 				return
 			case <-ticker.C:
 				a.runSchedules()
+				a.mu.Lock()
+				due := time.Since(a.lastCalCheck) >= 24*time.Hour
+				if due {
+					a.lastCalCheck = time.Now()
+				}
+				a.mu.Unlock()
+				if due {
+					a.ensureAllCalendarsUpToDate(ctx)
+				}
 			}
 		}
 	}()
@@ -173,14 +188,34 @@ func (a *App) seed() error {
 				return e
 			}
 		} else if e == nil && !boolean(oldSource.Data, "locked") && str(oldSource.Data, "origin") != "local" {
-			if relObj := object(d, "release_dates"); len(relObj) > 0 {
-				nextRel, changed := mergeBundledReleaseDates(object(oldSource.Data, "release_dates"), relObj)
-				if changed {
-					next := clone(oldSource.Data)
-					next["release_dates"] = nextRel
-					if _, e = a.store.Put("sources", id, next, oldSource.Version); e != nil && e != ErrConflict {
-						return e
+			next := clone(oldSource.Data)
+			if _, configured := next["targets"]; !configured && len(array(d, "targets")) > 0 {
+				next["targets"] = d["targets"]
+			} else if existingTargets := array(next, "targets"); len(existingTargets) > 0 {
+				// Strip obsolete empty performance placeholders & per-vendor artificialanalysis targets now handled globally.
+				filtered := make([]any, 0, len(existingTargets))
+				for _, rawT := range existingTargets {
+					tObj, ok := rawT.(map[string]any)
+					if !ok {
+						continue
 					}
+					role := str(Object(tObj), "role")
+					u := strings.ToLower(strings.TrimSpace(str(Object(tObj), "url")))
+					if role == "performance" && (u == "" || strings.Contains(u, "artificialanalysis.ai")) {
+						continue
+					}
+					filtered = append(filtered, rawT)
+				}
+				next["targets"] = filtered
+			}
+			if relObj := object(d, "release_dates"); len(relObj) > 0 {
+				if nextRel, changed := mergeBundledReleaseDates(object(oldSource.Data, "release_dates"), relObj); changed {
+					next["release_dates"] = nextRel
+				}
+			}
+			if encoded(next) != encoded(oldSource.Data) {
+				if _, e = a.store.Put("sources", id, next, oldSource.Version); e != nil && e != ErrConflict {
+					return e
 				}
 			}
 		}
@@ -192,13 +227,22 @@ func (a *App) seed() error {
 	if e = a.backfillFromCatalogSnapshot(); e != nil {
 		return e
 	}
+	capabilityRows, e := a.seedModelCapabilities()
+	if e != nil {
+		return e
+	}
+	calendarRows, e := a.seedCalendars()
+	if e != nil {
+		return e
+	}
 	if e = a.ensureSeededSourceFetchHistory(seed.Sources, histUpdatedAt, histCounts); e != nil {
 		return e
 	}
-	baselineRows = append(baselineRows, histRows...)
-	const bundledID = "bundled-2026-11-13"
+	baselineRows = append(baselineRows, mergeCapabilityBaseline(histRows, capabilityRows)...)
+	baselineRows = append(baselineRows, calendarRows...)
+	const bundledID = "bundled-2026-11-19"
 	if _, e = a.store.Get("baselines", bundledID); e == ErrNotFound {
-		if _, e = a.store.Put("baselines", bundledID, Object{"resources": baselineRows, "origin": "bundled_baseline", "version": "2026-11-13", "sha256": hash(baselineRows)}, 0); e != nil {
+		if _, e = a.store.Put("baselines", bundledID, Object{"resources": baselineRows, "origin": "bundled_baseline", "version": "2026-11-19", "sha256": hash(baselineRows)}, 0); e != nil {
 			return e
 		}
 	}
@@ -504,6 +548,8 @@ func (a *App) dispatch(w http.ResponseWriter, r *http.Request) {
 		result, err = a.catalog(r, p)
 	case "pricing":
 		result, err = a.pricing(r, p)
+	case "extensions":
+		result, err = a.extensionsRoute(r, p)
 	case "changes":
 		result, err = a.changeRoute(r, p)
 	case "reviews":
@@ -659,6 +705,11 @@ func (a *App) crud(r *http.Request, p []string) (any, error) {
 				}
 			}
 		}
+		if kind == "sources" {
+			if _, present := d["targets"]; !present && old.Data["targets"] != nil {
+				d["targets"] = old.Data["targets"]
+			}
+		}
 	}
 	if e := a.validate(kind, id, d); e != nil {
 		return nil, e
@@ -719,6 +770,7 @@ func (a *App) validate(kind, id string, d Object) error {
 				}
 			}
 		}
+		return validateSourceTargets(d)
 	case "settings":
 		if id == "search" {
 			if key := str(d, "api_key"); key != "" {
@@ -773,16 +825,28 @@ func (a *App) validate(kind, id string, d Object) error {
 		if _, e := time.LoadLocation(str(d, "timezone")); e != nil {
 			return bad("请填写有效的 IANA 时区名称")
 		}
-		for _, x := range array(d, "holidays") {
-			s, _ := x.(string)
-			if _, e := time.Parse("2006-01-02", s); e != nil {
-				return bad("节假日日期必须使用 YYYY-MM-DD 格式")
+		for _, field := range []string{"coverage_from", "coverage_to"} {
+			if raw := str(d, field); raw != "" {
+				if _, e := time.Parse("2006-01-02", raw); e != nil {
+					return bad(field + " 必须使用 YYYY-MM-DD 格式")
+				}
+			}
+		}
+		for _, field := range []string{"holidays", "makeup_workdays"} {
+			for _, x := range array(d, field) {
+				s, _ := x.(string)
+				if _, e := time.Parse("2006-01-02", s); e != nil {
+					return bad("节假日/调休日期必须使用 YYYY-MM-DD 格式")
+				}
 			}
 		}
 	}
 	return nil
 }
 func (a *App) action(r *http.Request, p []string) (any, error) {
+	if p[0] == "sources" && p[2] == "targets" {
+		return a.sourceTargetAction(r, p)
+	}
 	if r.Method == "GET" && p[2] == "history" {
 		return a.store.History(p[0], p[1])
 	}
@@ -814,6 +878,16 @@ func (a *App) action(r *http.Request, p []string) (any, error) {
 		return a.testAgentConfig(r.Context(), p[1])
 	case "sources/discover":
 		return a.discover(r.Context(), p[1])
+	case "sources/openrouter-fallback":
+		d := Object{}
+		if r.Body != nil && r.ContentLength != 0 {
+			if e := decode(r, &d); e != nil {
+				return nil, e
+			}
+		}
+		return a.applyOpenRouterFallback(r.Context(), p[1], d)
+	case "calendars/refresh":
+		return a.refreshCalendar(r.Context(), p[1])
 	}
 	if p[0] == "instances" && p[2] == "channels" {
 		return a.channelAction(r, p)

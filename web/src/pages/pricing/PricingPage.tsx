@@ -20,7 +20,8 @@ import {
   Toolbar,
   type StatTile,
 } from '../../components/common';
-import { LoadFailure, useToast } from '../../components/feedback';
+import { LoadFailure, Notice, useToast } from '../../components/feedback';
+import { ModelCapabilitiesSection } from '../../components/capabilities/ModelCapabilitiesSection';
 import { api } from '../../services/api';
 import { useI18n, type Locale } from '../../i18n';
 import {
@@ -29,12 +30,20 @@ import {
   localizeSourceName,
 } from '../../i18n/catalogNames';
 import type {
+  CalendarData,
+  CapabilityProfile,
   ModelData,
   PriceComponent,
   PriceData,
+  PriceExtendedPricing,
   Resource,
   SourceData,
 } from '../../types/api';
+import {
+  extractModelCapabilitySummary,
+  formatTokenCount,
+  type ModelCapabilitySummary,
+} from '../../utils/capabilities';
 import {
   compileBillingTiersToExpr,
   extractReferenceTiers,
@@ -53,15 +62,25 @@ import { formatShortTime } from '../../utils/format';
 import styles from './PricingPage.module.css';
 
 type CurrencyFilter = 'all' | 'USD' | 'CNY';
-type FeatureFilter = 'all' | 'active' | 'legacy' | 'offpeak' | 'cache';
-type SortField = 'default' | 'released_at' | 'name' | 'input' | 'output' | 'cache_read' | 'cache_write';
+type FeatureFilter = 'all' | 'active' | 'legacy' | 'specs' | 'performance' | 'offpeak' | 'cache';
+type SortField =
+  | 'default'
+  | 'released_at'
+  | 'name'
+  | 'context_window'
+  | 'max_output_tokens'
+  | 'input'
+  | 'output'
+  | 'cache_read'
+  | 'cache_write';
 type SortDirection = 'asc' | 'desc';
 
 function compareDefaultModelOrder(a: IdentifiedModelRow, b: IdentifiedModelRow): number {
   return (
     compareSourceOrder(a.sourceId, b.sourceId) ||
-    (a.rawPrice.data.basis === 'official' ? 0 : 1) -
-      (b.rawPrice.data.basis === 'official' ? 0 : 1) ||
+    (a.hasPrice ? 0 : 1) - (b.hasPrice ? 0 : 1) ||
+    (a.rawPrice?.data.basis === 'official' ? 0 : 1) -
+      (b.rawPrice?.data.basis === 'official' ? 0 : 1) ||
     compareReleaseDateDesc(a.releasedAt, b.releasedAt) ||
     (a.isLegacy ? 1 : 0) - (b.isLegacy ? 1 : 0) ||
     (a.officialId.includes('/') ? 1 : 0) - (b.officialId.includes('/') ? 1 : 0) ||
@@ -71,7 +90,8 @@ function compareDefaultModelOrder(a: IdentifiedModelRow, b: IdentifiedModelRow):
 
 interface IdentifiedModelRow {
   key: string;
-  priceId: string;
+  priceId?: string;
+  hasPrice: boolean;
   modelId: string;
   officialId: string;
   displayName?: string;
@@ -100,6 +120,11 @@ interface IdentifiedModelRow {
   peakSummary?: string;
   offpeakSummary?: string;
   compiledTieredExpr?: string;
+  holidayCalendarApplied?: boolean;
+  excludeHolidays?: boolean;
+  calendarId?: string;
+  scheduleSourceNote?: string;
+  extendedPricing?: PriceExtendedPricing;
   specialRuleDisplay?: string;
   modelRatio: string | null;
   offpeakModelRatio: string | null;
@@ -108,8 +133,10 @@ interface IdentifiedModelRow {
   createCacheRatio: string | null;
   updatedAt?: string;
   evidenceIds: string[];
-  rawPrice: Resource<PriceData>;
+  rawPrice?: Resource<PriceData>;
   rawModel?: Resource<ModelData>;
+  capabilityProfiles?: Record<string, CapabilityProfile>;
+  capSummary: ModelCapabilitySummary;
   isOfficial: boolean;
   isChannelRef: boolean;
 }
@@ -243,7 +270,10 @@ export const PricingPage: React.FC = () => {
 
   const toggleHeaderSort = React.useCallback(
     (field: Exclude<SortField, 'default'>) => {
-      const initialDir: SortDirection = field === 'released_at' ? 'desc' : 'asc';
+      const initialDir: SortDirection =
+        field === 'released_at' || field === 'context_window' || field === 'max_output_tokens'
+          ? 'desc'
+          : 'asc';
       const oppositeDir: SortDirection = initialDir === 'desc' ? 'asc' : 'desc';
       if (sortField !== field) {
         setSortField(field);
@@ -288,11 +318,30 @@ export const PricingPage: React.FC = () => {
     queryFn: () => api.listAllResources<PriceData>('prices'),
   });
 
+  const catalogGroupsQuery = useQuery({
+    queryKey: ['catalog-groups'],
+    queryFn: () => api.getCatalogGroups(),
+  });
+
   const exchangeRateQuery = useQuery({
     queryKey: ['exchange-rate'],
     queryFn: () => api.getExchangeRate(),
     staleTime: 60_000,
   });
+
+  const calendarsQuery = useQuery({
+    queryKey: ['calendars'],
+    queryFn: () => api.listResources<CalendarData>('calendars', { limit: 50 }),
+    staleTime: 60_000,
+  });
+
+  const calendarsById = React.useMemo<Record<string, CalendarData>>(() => {
+    const out: Record<string, CalendarData> = {};
+    for (const cal of calendarsQuery.data?.items ?? []) {
+      out[cal.id] = cal.data;
+    }
+    return out;
+  }, [calendarsQuery.data?.items]);
 
   const fxRate = React.useMemo(() => {
     const parsed = Number(exchangeRateQuery.data?.rate);
@@ -318,11 +367,29 @@ export const PricingPage: React.FC = () => {
     return map;
   }, [models]);
 
+  // Aggregated capability_profiles from GET /catalog/groups (covers merged canonical models)
+  const { aggregatedModelById, aggregatedModelByIdentity } = React.useMemo(() => {
+    const byId = new Map<string, Resource<ModelData>>();
+    const byIdentity = new Map<string, Resource<ModelData>>();
+    for (const group of catalogGroupsQuery.data?.items ?? []) {
+      const gm = group.model;
+      if (!gm) continue;
+      byId.set(gm.id, gm);
+      const idKey = `${(gm.data.publisher_id || '').toLowerCase()}::${(gm.data.official_id || '').toLowerCase()}`;
+      if (!byIdentity.has(idKey) || gm.data.capability_profiles) {
+        byIdentity.set(idKey, gm);
+      }
+    }
+    return { aggregatedModelById: byId, aggregatedModelByIdentity: byIdentity };
+  }, [catalogGroupsQuery.data?.items]);
+
   const rawPrices = pricesQuery.data?.items ?? [];
 
   // Transform and aggregate recognized models, split cleanly into official vs channel reference pools
   const allParsedRows = React.useMemo<IdentifiedModelRow[]>(() => {
     const list: IdentifiedModelRow[] = [];
+    const seenOfficialModelIds = new Set<string>();
+    const seenOfficialIdentities = new Set<string>();
 
     for (const p of rawPrices) {
       // Keep only recognized collector-extracted models with valid components
@@ -386,15 +453,21 @@ export const PricingPage: React.FC = () => {
       let peakSummary: string | undefined = undefined;
       let offpeakSummary: string | undefined = undefined;
       let compiledTieredExpr: string | undefined = undefined;
+      let holidayCalendarApplied = false;
+      const excludeHolidays = Boolean(p.data.schedule?.exclude_holidays);
+      const calendarId = p.data.schedule?.calendar_id;
+      const scheduleSourceNote = p.data.schedule?.source_note;
+      const extendedPricing = p.data.extended_pricing;
 
       if (hasOffpeak) {
         const schedInfo = inferOfficialPeakSchedule(p.data, sourceId, locale);
         peakSummary = schedInfo.peakSummary;
         offpeakSummary = schedInfo.offpeakSummary;
         const refTiers = extractReferenceTiers(p.data, sourceId, fxRateDisplay, '1');
-        const exprOut = compileBillingTiersToExpr(refTiers);
+        const exprOut = compileBillingTiersToExpr(refTiers, undefined, locale, calendarsById);
         if (exprOut.expr) {
           compiledTieredExpr = exprOut.expr;
+          holidayCalendarApplied = Boolean(exprOut.holidayCalendarApplied);
         }
         if (
           inputPer1M !== null &&
@@ -473,13 +546,29 @@ export const PricingPage: React.FC = () => {
         ? `${rawLegacyNote} ${localizeLegacyNote(rawLegacyNote, 'en')}`.toLowerCase()
         : '';
 
+      const identityKey = `${rawPub.toLowerCase()}::${officialId.toLowerCase()}`;
+      const aggModel =
+        aggregatedModelById.get(p.data.model_id) ?? aggregatedModelByIdentity.get(identityKey);
+      const capabilityProfiles =
+        aggModel?.data.capability_profiles ?? m?.data.capability_profiles;
+      const capSummary = extractModelCapabilitySummary(capabilityProfiles, locale);
+      const isOfficial = isOfficialPriceRecord(p.data, m?.data, sourceObj?.data);
+      const isChannelRef = isChannelPriceRecord(p.data, m?.data, sourceObj?.data);
+
+      if (isOfficial) {
+        seenOfficialModelIds.add(p.data.model_id);
+        if (aggModel?.id) seenOfficialModelIds.add(aggModel.id);
+        seenOfficialIdentities.add(identityKey);
+      }
+
       list.push({
         key: p.id,
         priceId: p.id,
-        modelId: p.data.model_id,
+        hasPrice: true,
+        modelId: aggModel?.id || p.data.model_id,
         officialId,
         displayName: m?.data.display_name,
-        releasedAt: m?.data.released_at?.trim() || undefined,
+        releasedAt: m?.data.released_at?.trim() || aggModel?.data.released_at?.trim() || undefined,
         publisherId: rawPub,
         publisherKey,
         publisherName,
@@ -504,6 +593,11 @@ export const PricingPage: React.FC = () => {
         peakSummary,
         offpeakSummary,
         compiledTieredExpr,
+        holidayCalendarApplied,
+        excludeHolidays,
+        calendarId,
+        scheduleSourceNote,
+        extendedPricing,
         specialRuleDisplay,
         modelRatio,
         offpeakModelRatio,
@@ -513,16 +607,117 @@ export const PricingPage: React.FC = () => {
         updatedAt: p.updated_at || p.data.observed_at,
         evidenceIds: p.data.evidence_ids || m?.data.evidence_ids || [],
         rawPrice: p,
+        rawModel: m ?? aggModel,
+        capabilityProfiles,
+        capSummary,
+        isOfficial,
+        isChannelRef,
+      });
+    }
+
+    // Also include official models that have verified capability_profiles even without price records yet
+    const capabilityModelCandidates: Resource<ModelData>[] =
+      (catalogGroupsQuery.data?.items?.length ?? 0) > 0
+        ? (catalogGroupsQuery.data?.items ?? []).map((g) => g.model)
+        : models;
+
+    for (const m of capabilityModelCandidates) {
+      if (!m?.data?.official_id) continue;
+      if (m.data.identity_status === 'provider_id_only') continue;
+      const capabilityProfiles = m.data.capability_profiles;
+      const capSummary = extractModelCapabilitySummary(capabilityProfiles, locale);
+      if (capSummary.fieldCount === 0) continue;
+
+      const rawPub = m.data.publisher_id || 'unknown';
+      const identityKey = `${rawPub.toLowerCase()}::${m.data.official_id.toLowerCase()}`;
+      if (seenOfficialModelIds.has(m.id) || seenOfficialIdentities.has(identityKey)) {
+        continue;
+      }
+      const sourceId = m.data.source_id || rawPub;
+      const sourceObj = sourceMap.get(sourceId);
+      if (isPureAggregatorSource(sourceId, sourceObj?.data)) continue;
+
+      seenOfficialModelIds.add(m.id);
+      seenOfficialIdentities.add(identityKey);
+
+      const rawSourceName = sourceObj?.data.name || sourceId;
+      const sourceName = localizeSourceName(sourceId, rawSourceName, locale);
+      const sourceZh = localizeSourceName(sourceId, rawSourceName, 'zh');
+      const sourceEn = localizeSourceName(sourceId, rawSourceName, 'en');
+      const sourceSearchText = `${sourceId} ${rawSourceName} ${sourceZh} ${sourceEn}`.toLowerCase();
+
+      const pubZh = localizePublisherName(rawPub, 'zh');
+      const pubEn = localizePublisherName(rawPub, 'en');
+      const publisherKey = pubEn.toLowerCase();
+      const publisherName = locale === 'en' ? pubEn : pubZh;
+      const publisherSearchText = `${rawPub} ${pubZh} ${pubEn}`.toLowerCase();
+
+      const isLegacy = Boolean(m.data.legacy || m.data.status === 'legacy');
+      const rawLegacyNote = m.data.legacy_note;
+      const legacyNote = rawLegacyNote ? localizeLegacyNote(rawLegacyNote, locale) : undefined;
+      const legacySearchText = rawLegacyNote
+        ? `${rawLegacyNote} ${localizeLegacyNote(rawLegacyNote, 'en')}`.toLowerCase()
+        : '';
+
+      list.push({
+        key: `model:${m.id}`,
+        hasPrice: false,
+        modelId: m.id,
+        officialId: m.data.official_id,
+        displayName: m.data.display_name,
+        releasedAt: m.data.released_at?.trim() || undefined,
+        publisherId: rawPub,
+        publisherKey,
+        publisherName,
+        publisherSearchText,
+        sourceId,
+        sourceName,
+        sourceSearchText,
+        currency: '',
+        isLegacy,
+        legacyNote,
+        legacySearchText,
+        inputPer1M: null,
+        outputPer1M: null,
+        cacheReadPer1M: null,
+        cacheReadOffpeakPer1M: null,
+        cacheWritePer1M: null,
+        cacheWriteOffpeakPer1M: null,
+        inputOffpeakPer1M: null,
+        outputOffpeakPer1M: null,
+        hasOffpeak: false,
+        hasCache: false,
+        modelRatio: null,
+        offpeakModelRatio: null,
+        completionRatio: null,
+        cacheRatio: null,
+        createCacheRatio: null,
+        updatedAt: m.updated_at,
+        evidenceIds: m.data.evidence_ids || [],
         rawModel: m,
-        isOfficial: isOfficialPriceRecord(p.data, m?.data, sourceObj?.data),
-        isChannelRef: isChannelPriceRecord(p.data, m?.data, sourceObj?.data),
+        capabilityProfiles,
+        capSummary,
+        isOfficial: true,
+        isChannelRef: false,
       });
     }
 
     list.sort(compareDefaultModelOrder);
 
     return list;
-  }, [rawPrices, modelMap, sourceMap, locale, fxRate, fxRateDisplay]);
+  }, [
+    rawPrices,
+    modelMap,
+    models,
+    sourceMap,
+    aggregatedModelById,
+    aggregatedModelByIdentity,
+    catalogGroupsQuery.data?.items,
+    locale,
+    fxRate,
+    fxRateDisplay,
+    calendarsById,
+  ]);
 
   const officialRows = React.useMemo(
     () => allParsedRows.filter((r) => r.isOfficial),
@@ -558,6 +753,8 @@ export const PricingPage: React.FC = () => {
       if (omit !== 'feature') {
         if (featureFilter === 'active' && r.isLegacy) return false;
         if (featureFilter === 'legacy' && !r.isLegacy) return false;
+        if (featureFilter === 'specs' && !r.capSummary.hasSpecs) return false;
+        if (featureFilter === 'performance' && !r.capSummary.hasPerformance) return false;
         if (featureFilter === 'offpeak' && !r.hasOffpeak) return false;
         if (featureFilter === 'cache' && !r.hasCache) return false;
       }
@@ -667,6 +864,8 @@ export const PricingPage: React.FC = () => {
       { value: 'default' as const, label: tr('默认排序', 'Default Sort') },
       { value: 'released_at' as const, label: tr('按发布时间排序', 'Sort by Release Date') },
       { value: 'name' as const, label: tr('按模型名称排序', 'Sort by Model Name') },
+      { value: 'context_window' as const, label: tr('按上下文窗口排序', 'Sort by Context Window') },
+      { value: 'max_output_tokens' as const, label: tr('按最大输出排序', 'Sort by Max Output') },
       { value: 'input' as const, label: tr('按输入价格排序', 'Sort by Input Price') },
       { value: 'output' as const, label: tr('按输出价格排序', 'Sort by Output Price') },
       { value: 'cache_read' as const, label: tr('按缓存读价格排序', 'Sort by Cache Read') },
@@ -702,6 +901,24 @@ export const PricingPage: React.FC = () => {
           sensitivity: 'base',
         });
         if (cmp !== 0) return cmp * dir;
+        return compareDefaultModelOrder(a, b);
+      });
+    }
+
+    if (sortField === 'context_window' || sortField === 'max_output_tokens') {
+      const dir = sortDirection === 'asc' ? 1 : -1;
+      const pickSpec = (row: IdentifiedModelRow): number | null =>
+        sortField === 'context_window'
+          ? row.capSummary.contextWindow
+          : row.capSummary.maxOutputTokens;
+      return [...matched].sort((a, b) => {
+        const valA = pickSpec(a);
+        const valB = pickSpec(b);
+        // Unknown spec values stay at the bottom; never treated as zero.
+        if (valA === null && valB === null) return compareDefaultModelOrder(a, b);
+        if (valA === null) return 1;
+        if (valB === null) return -1;
+        if (valA !== valB) return (valA - valB) * dir;
         return compareDefaultModelOrder(a, b);
       });
     }
@@ -764,6 +981,8 @@ export const PricingPage: React.FC = () => {
     let total = 0;
     let active = 0;
     let legacy = 0;
+    let specs = 0;
+    let performance = 0;
     let offpeak = 0;
     let cache = 0;
     for (const row of allRows) {
@@ -771,6 +990,8 @@ export const PricingPage: React.FC = () => {
       total += 1;
       if (row.isLegacy) legacy += 1;
       else active += 1;
+      if (row.capSummary.hasSpecs) specs += 1;
+      if (row.capSummary.hasPerformance) performance += 1;
       if (row.hasOffpeak) offpeak += 1;
       if (row.hasCache) cache += 1;
     }
@@ -789,6 +1010,18 @@ export const PricingPage: React.FC = () => {
         label: tr('现行在售', 'Active Official'),
         count: active,
         tone: 'accent',
+      },
+      {
+        key: 'specs',
+        label: tr('含规格能力', 'With Specs'),
+        count: specs,
+        tone: 'success',
+      },
+      {
+        key: 'performance',
+        label: tr('含性能数据', 'With Performance'),
+        count: performance,
+        tone: 'neutral',
       },
       {
         key: 'legacy',
@@ -845,7 +1078,7 @@ export const PricingPage: React.FC = () => {
         </button>
       ),
       key: 'model',
-      width: '25%',
+      width: '22%',
       render: (_, record) => (
         <div className={styles['model-cell']}>
           <div className={styles['model-cell-icon']}>
@@ -920,7 +1153,7 @@ export const PricingPage: React.FC = () => {
         </button>
       ),
       key: 'releasedAt',
-      width: '11%',
+      width: '9%',
       render: (_, record) =>
         record.releasedAt ? (
           <code className={styles['release-date']}>{record.releasedAt}</code>
@@ -931,7 +1164,7 @@ export const PricingPage: React.FC = () => {
     {
       title: tr('所属厂商', 'Vendor'),
       key: 'publisher',
-      width: '11%',
+      width: '10%',
       render: (_, record) => (
         <span className={styles['vendor-capsule']}>
           <LobeIcon
@@ -945,15 +1178,138 @@ export const PricingPage: React.FC = () => {
       ),
     },
     {
-      title: tr('价格来源', 'Price Source'),
+      title: tr('来源', 'Source'),
       key: 'source',
-      width: '12%',
+      width: '10%',
       render: (_, record) => (
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 13, color: 'var(--fg-2)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '100%' }}>
           <LobeIcon name={record.sourceId} size={15} hideIfUnknown />
           <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{record.sourceName}</span>
         </span>
       ),
+    },
+    {
+      title: (
+        <div className={styles['price-th-wrap']}>
+          <span>{tr('规格与能力', 'Specs & Speed')}</span>
+          <div className={styles['price-th-pills']} role="group" aria-label={tr('按规格排序', 'Sort by specs')}>
+            {(
+              [
+                { field: 'context_window' as const, label: tr('上下文', 'Ctx') },
+                { field: 'max_output_tokens' as const, label: tr('输出', 'Out') },
+              ]
+            ).map(({ field, label }) => {
+              const active = sortField === field;
+              return (
+                <button
+                  key={field}
+                  type="button"
+                  className={`${styles['price-th-pill']} ${active ? styles['price-th-pill-active'] : ''}`}
+                  onClick={() => toggleHeaderSort(field)}
+                  title={tr(`点击按${label}上限排序`, `Click to sort by ${label}`)}
+                >
+                  <span>{label}</span>
+                  {active && <span>{sortDirection === 'asc' ? '↑' : '↓'}</span>}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      ),
+      key: 'specs',
+      width: '15%',
+      render: (_, record) => {
+        const s = record.capSummary;
+        if (s.fieldCount === 0) {
+          return <span className={styles['release-date-empty']}>—</span>;
+        }
+        const ctxCompact =
+          s.contextWindow !== null
+            ? formatTokenCount(s.contextWindow, { compact: true })
+            : s.contextWindowRaw || null;
+        const outCompact =
+          s.maxOutputTokens !== null
+            ? formatTokenCount(s.maxOutputTokens, { compact: true })
+            : s.maxOutputTokensRaw || null;
+        const chips: React.ReactNode[] = [];
+        if (s.reasoning === true || (s.reasoningEffort && s.reasoningEffort.length > 0)) {
+          const effortTip = s.reasoningEffort?.length
+            ? `${tr('思考档位', 'Efforts')}: ${s.reasoningEffort.join(', ')}${s.reasoningDefault ? ` (${tr('默认', 'default')}: ${s.reasoningDefault})` : ''}`
+            : tr('支持推理 / 思考', 'Supports reasoning');
+          chips.push(
+            <Tooltip key="reasoning" title={effortTip}>
+              <span className={styles['spec-chip']}>{tr('推理', 'Reasoning')}</span>
+            </Tooltip>,
+          );
+        }
+        if (s.functionCalling === true) {
+          chips.push(
+            <span key="tools" className={styles['spec-chip']}>
+              {tr('工具', 'Tools')}
+            </span>,
+          );
+        }
+        if (s.imageInput === true) {
+          chips.push(
+            <span key="vision" className={styles['spec-chip']}>
+              {tr('视觉', 'Vision')}
+            </span>,
+          );
+        }
+        if (s.structuredOutputs === true) {
+          chips.push(
+            <span key="struct" className={styles['spec-chip']}>
+              {tr('结构化', 'JSON')}
+            </span>,
+          );
+        }
+        if (s.performanceSnippet) {
+          const isOfficialPeak =
+            s.performanceSnippet.kind === 'official_peak' ||
+            s.performanceSnippet.kind === 'multiplier';
+          chips.push(
+            <Tooltip
+              key="perf"
+              title={`${isOfficialPeak ? tr('官方口径', 'Official') : tr('实测基准', 'Benchmark')}${s.performanceSnippet.providerId ? ` · ${s.performanceSnippet.providerId}` : ''}`}
+            >
+              <span
+                className={`${styles['spec-chip']} ${isOfficialPeak ? styles['spec-chip-perf-official'] : styles['spec-chip-perf']}`}
+              >
+                {s.performanceSnippet.label}
+              </span>
+            </Tooltip>,
+          );
+        }
+        return (
+          <div className={styles['specs-cell']}>
+            {(ctxCompact || outCompact) && (
+              <div className={styles['specs-limits']}>
+                {ctxCompact && (
+                  <Tooltip
+                    title={`${tr('上下文窗口', 'Context Window')}: ${s.contextWindow !== null ? formatTokenCount(s.contextWindow) : ctxCompact}`}
+                  >
+                    <span className={styles['specs-limit-pill']}>
+                      <span className={styles['specs-limit-k']}>{tr('上', 'Ctx')}</span>
+                      <span className={styles['specs-limit-v']}>{ctxCompact}</span>
+                    </span>
+                  </Tooltip>
+                )}
+                {outCompact && (
+                  <Tooltip
+                    title={`${tr('最大输出 Token', 'Max Output Tokens')}: ${s.maxOutputTokens !== null ? formatTokenCount(s.maxOutputTokens) : outCompact}`}
+                  >
+                    <span className={styles['specs-limit-pill']}>
+                      <span className={styles['specs-limit-k']}>{tr('出', 'Out')}</span>
+                      <span className={styles['specs-limit-v']}>{outCompact}</span>
+                    </span>
+                  </Tooltip>
+                )}
+              </div>
+            )}
+            {chips.length > 0 && <div className={styles['specs-badges']}>{chips}</div>}
+          </div>
+        );
+      },
     },
     {
       title: (
@@ -990,8 +1346,15 @@ export const PricingPage: React.FC = () => {
         </div>
       ),
       key: 'prices',
-      width: '32%',
+      width: '27%',
       render: (_, record) => {
+        if (!record.hasPrice) {
+          return (
+            <span className={styles['no-price-hint']}>
+              {tr('暂无价格记录（点击详情查看规格）', 'No price yet (open details for specs)')}
+            </span>
+          );
+        }
         if (!record.hasOffpeak) {
           return (
             <FourPriceRow
@@ -1035,7 +1398,7 @@ export const PricingPage: React.FC = () => {
       title: tr('操作', 'Actions'),
       key: 'actions',
       align: 'right',
-      width: '9%',
+      width: '7%',
       render: (_, record) => (
         <Button
           size="small"
@@ -1055,12 +1418,17 @@ export const PricingPage: React.FC = () => {
       queryClient.invalidateQueries({ queryKey: ['sources'] }),
       queryClient.invalidateQueries({ queryKey: ['models'] }),
       queryClient.invalidateQueries({ queryKey: ['prices'] }),
+      queryClient.invalidateQueries({ queryKey: ['catalog-groups'] }),
       queryClient.invalidateQueries({ queryKey: ['exchange-rate'] }),
     ]);
     toast.success(tr('模型与价格数据已刷新', 'Models and pricing data refreshed'));
   };
 
-  const isFetching = sourcesQuery.isFetching || modelsQuery.isFetching || pricesQuery.isFetching;
+  const isFetching =
+    sourcesQuery.isFetching ||
+    modelsQuery.isFetching ||
+    pricesQuery.isFetching ||
+    catalogGroupsQuery.isFetching;
 
   if (sourcesQuery.isError || modelsQuery.isError || pricesQuery.isError) {
     return (
@@ -1171,7 +1539,11 @@ export const PricingPage: React.FC = () => {
             value={sortField}
             onChange={(nextField) => {
               setSortField(nextField);
-              if (nextField === 'released_at') {
+              if (
+                nextField === 'released_at' ||
+                nextField === 'context_window' ||
+                nextField === 'max_output_tokens'
+              ) {
                 setSortDirection('desc');
               } else {
                 setSortDirection('asc');
@@ -1299,7 +1671,7 @@ export const PricingPage: React.FC = () => {
             )}
           </div>
         }
-        width={640}
+        width={780}
       >
         {detailRow && (
           <div className={styles['detail-stack']}>
@@ -1310,7 +1682,7 @@ export const PricingPage: React.FC = () => {
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10, fontSize: 13 }}>
                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                   <span style={{ color: 'var(--meta)' }}>
-                    {tr('所属厂商: ', 'Vendor: ')}
+                    {tr('模型作者: ', 'Model Author: ')}
                   </span>
                   <LobeIcon
                     name={detailRow.publisherId}
@@ -1322,32 +1694,36 @@ export const PricingPage: React.FC = () => {
                 </div>
                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                   <span style={{ color: 'var(--meta)' }}>
-                    {tr('价格来源: ', 'Price Source: ')}
+                    {tr('数据来源: ', 'Source: ')}
                   </span>
                   <LobeIcon name={detailRow.sourceId} size={15} hideIfUnknown />
                   <span>{detailRow.sourceName}</span>
                 </div>
-                <div>
-                  <span style={{ color: 'var(--meta)' }}>
-                    {tr('计费币种: ', 'Currency: ')}
-                  </span>
-                  <code>{detailRow.currency}</code>
-                  {detailRow.currency === 'CNY' && (
-                    <span style={{ marginLeft: 6, color: 'var(--muted)', fontSize: 12 }}>
-                      {tr(`(汇率 1 USD = ${fxRateDisplay} CNY)`, `(FX 1 USD = ${fxRateDisplay} CNY)`)}
-                    </span>
-                  )}
-                </div>
-                <div>
-                  <span style={{ color: 'var(--meta)' }}>
-                    {tr('价格性质: ', 'Price Basis: ')}
-                  </span>
-                  <span>
-                    {detailRow.rawPrice.data.basis === 'official'
-                      ? tr('官方直连标准价', 'Official Direct Price')
-                      : tr('聚合渠道公布价', 'Aggregator Channel Price')}
-                  </span>
-                </div>
+                {detailRow.hasPrice && (
+                  <>
+                    <div>
+                      <span style={{ color: 'var(--meta)' }}>
+                        {tr('计费币种: ', 'Currency: ')}
+                      </span>
+                      <code>{detailRow.currency}</code>
+                      {detailRow.currency === 'CNY' && (
+                        <span style={{ marginLeft: 6, color: 'var(--muted)', fontSize: 12 }}>
+                          {tr(`(汇率 1 USD = ${fxRateDisplay} CNY)`, `(FX 1 USD = ${fxRateDisplay} CNY)`)}
+                        </span>
+                      )}
+                    </div>
+                    <div>
+                      <span style={{ color: 'var(--meta)' }}>
+                        {tr('价格性质: ', 'Price Basis: ')}
+                      </span>
+                      <span>
+                        {detailRow.rawPrice?.data.basis === 'official'
+                          ? tr('官方直连标准价', 'Official Direct Price')
+                          : tr('聚合渠道公布价', 'Aggregator Channel Price')}
+                      </span>
+                    </div>
+                  </>
+                )}
                 <div>
                   <span style={{ color: 'var(--meta)' }}>
                     {tr('在售状态: ', 'Catalog Status: ')}
@@ -1395,6 +1771,17 @@ export const PricingPage: React.FC = () => {
               </div>
             </div>
 
+            {!detailRow.hasPrice ? (
+              <Notice
+                tone="info"
+                title={tr('该模型暂无官方价格记录', 'No Official Price Recorded Yet')}
+                detail={tr(
+                  '未知价格不会视为零；下方展示已核实的模型规格与性能参数。',
+                  'Unknown price is never treated as zero; verified specs and performance metrics are shown below.',
+                )}
+              />
+            ) : (
+              <>
             <div className={styles['detail-card']}>
               <div className={styles['detail-card-head']}>
                 <h4>{tr('官方定价详情 (每 1M Tokens)', 'Official Pricing (per 1M Tokens)')}</h4>
@@ -1618,12 +2005,22 @@ export const PricingPage: React.FC = () => {
                       'Time-of-Use Schedule & New API Expression',
                     )}
                   </h4>
-                  {detailRow.compiledTieredExpr && (
-                    <CopyButton
-                      text={detailRow.compiledTieredExpr}
-                      label={tr('复制 New API 分时表达式', 'Copy New API tiered expression')}
-                    />
-                  )}
+                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                    {detailRow.holidayCalendarApplied && (
+                      <Tag tone="success">
+                        {tr(
+                          `已编译 ${new Date().getFullYear()} 法定节假日排除`,
+                          `${new Date().getFullYear()} Public Holidays Compiled`,
+                        )}
+                      </Tag>
+                    )}
+                    {detailRow.compiledTieredExpr && (
+                      <CopyButton
+                        text={detailRow.compiledTieredExpr}
+                        label={tr('复制 New API 分时表达式', 'Copy New API tiered expression')}
+                      />
+                    )}
+                  </div>
                 </div>
                 <div style={{ fontSize: 13, color: 'var(--fg-2)', lineHeight: 1.65 }}>
                   <div>
@@ -1636,6 +2033,25 @@ export const PricingPage: React.FC = () => {
                     {tr('：', ': ')}
                     {detailRow.offpeakSummary || tr('其余时段', 'All other hours')}
                   </div>
+                  {detailRow.calendarId && (
+                    <div>
+                      • <strong>{tr('关联节假日日历', 'Holiday Calendar')}</strong>
+                      {tr('：', ': ')}
+                      <code>{detailRow.calendarId}</code>
+                      {calendarsById[detailRow.calendarId] && (
+                        <span style={{ color: 'var(--muted)', marginLeft: 6 }}>
+                          ({calendarsById[detailRow.calendarId].coverage_from} ~{' '}
+                          {calendarsById[detailRow.calendarId].coverage_to})
+                        </span>
+                      )}
+                    </div>
+                  )}
+                  {detailRow.scheduleSourceNote && (
+                    <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 4 }}>
+                      {tr('官方原文规则：', 'Source rule: ')}
+                      {detailRow.scheduleSourceNote}
+                    </div>
+                  )}
                 </div>
                 {detailRow.compiledTieredExpr && (
                   <pre
@@ -1655,6 +2071,71 @@ export const PricingPage: React.FC = () => {
                 )}
               </div>
             )}
+
+            {detailRow.extendedPricing &&
+              (detailRow.extendedPricing.cache_write_1h?.amount ||
+                (detailRow.extendedPricing.context_tiers?.length ?? 0) > 0) && (
+                <div className={styles['detail-card']}>
+                  <div className={styles['detail-card-head']}>
+                    <h4>
+                      {tr(
+                        '扩展计价（1 小时缓存写 / 超长上下文阶梯）',
+                        'Extended Pricing (1h Cache Write / Long-Context Tiers)',
+                      )}
+                    </h4>
+                  </div>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: 13 }}>
+                    {detailRow.extendedPricing.cache_write_1h?.amount && (
+                      <div>
+                        <strong>{tr('1 小时缓存写入 (cache_write_1h)', '1h Cache Write')}</strong>
+                        {tr('：', ': ')}
+                        <code>
+                          ${detailRow.extendedPricing.cache_write_1h.amount} / 1M tokens
+                        </code>
+                      </div>
+                    )}
+                    {(detailRow.extendedPricing.context_tiers?.length ?? 0) > 0 && (
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                        <strong>{tr('超长上下文阶梯单价', 'Long-Context Tiered Rates')}</strong>
+                        {detailRow.extendedPricing.context_tiers!.map((tier) => (
+                          <div
+                            key={tier.min_prompt_tokens}
+                            style={{
+                              fontSize: 12,
+                              color: 'var(--fg-2)',
+                              display: 'flex',
+                              gap: 10,
+                              flexWrap: 'wrap',
+                            }}
+                          >
+                            <code>&gt;= {Math.round(tier.min_prompt_tokens / 1000)}K tokens</code>
+                            {tier.input && <span>In: ${tier.input}/1M</span>}
+                            {tier.output && <span>Out: ${tier.output}/1M</span>}
+                            {tier.cache_read && <span>CR: ${tier.cache_read}/1M</span>}
+                            {tier.cache_write && <span>CW: ${tier.cache_write}/1M</span>}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+              </>
+            )}
+
+            <ModelCapabilitiesSection
+              modelId={detailRow.modelId}
+              officialId={detailRow.officialId}
+              publisherId={detailRow.publisherId}
+              capabilityProfiles={detailRow.capabilityProfiles}
+              locked={detailRow.rawModel?.data.locked}
+              onUpdated={async () => {
+                await Promise.all([
+                  queryClient.invalidateQueries({ queryKey: ['models'] }),
+                  queryClient.invalidateQueries({ queryKey: ['catalog-groups'] }),
+                ]);
+              }}
+            />
           </div>
         )}
       </AppDrawer>

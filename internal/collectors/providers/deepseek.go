@@ -40,7 +40,7 @@ func (p *DeepSeekProvider) Parse(body, url string) ([]collectors.ExtractedModel,
 		if len(header) >= 3 {
 			h0 := strings.ToUpper(kit.CleanTableCell(header[0]))
 			if h0 == "MODEL" || h0 == "模型" || strings.HasPrefix(h0, "模型") {
-				models := p.parseDeepSeekTable(table)
+				models := p.parseDeepSeekTable(table, body)
 				if len(models) > 0 {
 					return p.appendFootnoteLegacyModels(body, models), nil
 				}
@@ -51,7 +51,93 @@ func (p *DeepSeekProvider) Parse(body, url string) ([]collectors.ExtractedModel,
 	return nil, collectors.FormatError(p.ID(), "no DeepSeek models extracted")
 }
 
-func (p *DeepSeekProvider) parseDeepSeekTable(table [][]string) []collectors.ExtractedModel {
+func parseDeepSeekScheduleFromDoc(body string, comps []collectors.ExtractedComponent) map[string]any {
+	text := body
+	if strings.Contains(body, "<html") || strings.Contains(body, "<table") {
+		text = kit.ReadableText(body)
+	}
+
+	var ruleLine string
+	for _, rawLine := range strings.Split(text, "\n") {
+		line := strings.TrimSpace(kit.CleanTableCell(rawLine))
+		if line == "" {
+			continue
+		}
+		low := strings.ToLower(line)
+		hasPeakHint := strings.Contains(line, "高峰时段") || strings.Contains(line, "空闲时段") ||
+			strings.Contains(low, "peak hours") || strings.Contains(low, "off-peak")
+		if hasPeakHint && len(kit.ParseTimeWindowsFromText(line)) > 0 {
+			ruleLine = line
+			break
+		}
+	}
+	if ruleLine == "" {
+		return nil
+	}
+
+	low := strings.ToLower(ruleLine)
+	tz := "Asia/Shanghai"
+	if strings.Contains(low, "utc") && !strings.Contains(low, "utc+8") && !strings.Contains(ruleLine, "北京时间") && !strings.Contains(low, "beijing") {
+		tz = "UTC"
+	}
+
+	dayMode := "everyday"
+	switch {
+	case strings.Contains(ruleLine, "周一至周五") || strings.Contains(ruleLine, "工作日") ||
+		strings.Contains(low, "monday through friday") || strings.Contains(low, "monday to friday") ||
+		strings.Contains(low, "mon-fri"):
+		dayMode = "workdays"
+	case strings.Contains(ruleLine, "周末为高峰"):
+		dayMode = "weekends"
+	}
+
+	excludeHolidays := strings.Contains(ruleLine, "法定节假日") || strings.Contains(ruleLine, "节假日") ||
+		strings.Contains(low, "public holiday")
+
+	// Split clauses so we prefer windows from the peak clause; if only an off-peak clause carries windows, complement them.
+	clauses := strings.FieldsFunc(ruleLine, func(r rune) bool {
+		return r == '；' || r == ';' || r == '。' || r == '.'
+	})
+	var peakWins []kit.TimeWindow
+	var offpeakWins []kit.TimeWindow
+	for _, cl := range clauses {
+		ws := kit.ParseTimeWindowsFromText(cl)
+		if len(ws) == 0 {
+			continue
+		}
+		clLow := strings.ToLower(cl)
+		if strings.Contains(cl, "高峰") || (strings.Contains(clLow, "peak") && !strings.Contains(clLow, "off-peak")) {
+			peakWins = append(peakWins, ws...)
+		} else if strings.Contains(cl, "空闲") || strings.Contains(cl, "闲时") || strings.Contains(clLow, "off-peak") {
+			offpeakWins = append(offpeakWins, ws...)
+		}
+	}
+	if len(peakWins) == 0 && len(offpeakWins) > 0 {
+		peakWins = kit.ComplementDailyWindows(offpeakWins)
+	}
+	if len(peakWins) == 0 {
+		peakWins = kit.ParseTimeWindowsFromText(ruleLine)
+	}
+	if len(peakWins) == 0 {
+		return nil
+	}
+
+	calID := ""
+	if excludeHolidays {
+		calID = kit.CNPublicHolidaysCalendarID
+	}
+	return kit.BuildPeakOffpeakSchedule(kit.ScheduleSpec{
+		Timezone:          tz,
+		PeakDayMode:       dayMode,
+		PeakWindows:       peakWins,
+		ExcludeHolidays:   excludeHolidays,
+		CalendarID:        calID,
+		DefaultMultiplier: kit.ComputeUniformOffpeakMultiplier(comps),
+		SourceNote:        ruleLine,
+	})
+}
+
+func (p *DeepSeekProvider) parseDeepSeekTable(table [][]string, body string) []collectors.ExtractedModel {
 	header := table[0]
 	h0 := kit.CleanTableCell(header[0])
 	defaultCurrency := "USD"
@@ -263,16 +349,7 @@ func (p *DeepSeekProvider) parseDeepSeekTable(table [][]string) []collectors.Ext
 
 		var schedule map[string]any
 		if ps.inputOffpeak != "" || ps.outputOffpeak != "" || ps.cacheHitOffpeak != "" {
-			schedule = map[string]any{
-				"timezone":        "Asia/Shanghai",
-				"peak_summary":    "工作日 09:00–12:00, 14:00–18:00",
-				"offpeak_summary": "其余时段（含周末全天）",
-				"peak_day_mode":   "workdays",
-				"peak_windows": []map[string]string{
-					{"start": "09:00", "end": "12:00"},
-					{"start": "14:00", "end": "18:00"},
-				},
-			}
+			schedule = parseDeepSeekScheduleFromDoc(body, comps)
 		}
 
 		result = append(result, collectors.ExtractedModel{

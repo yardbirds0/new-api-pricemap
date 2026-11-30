@@ -1,0 +1,838 @@
+package app
+
+import (
+	"context"
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
+	"fmt"
+	"io"
+	"net/http"
+	"net/url"
+	"regexp"
+	"strconv"
+	"strings"
+)
+
+const (
+	defaultArtificialAnalysisURL = "https://artificialanalysis.ai/api/v2/language/models/free"
+	artificialAnalysisSettingID  = "artificial_analysis"
+	artificialAnalysisSecretRef  = "ext:artificial_analysis:api_key"
+)
+
+func (a *App) getArtificialAnalysisConfig() (Object, error) {
+	cfg := Object{
+		"url":                defaultArtificialAnalysisURL,
+		"api_key_configured": false,
+	}
+	if res, err := a.store.Get("settings", artificialAnalysisSettingID); err == nil {
+		if u := strings.TrimSpace(str(res.Data, "url")); u != "" {
+			cfg["url"] = u
+		}
+		for _, k := range []string{"last_synced_at", "records_matched", "models_updated", "last_error", "evidence_id"} {
+			if v, ok := res.Data[k]; ok && v != nil {
+				cfg[k] = v
+			}
+		}
+	} else if err != ErrNotFound {
+		return nil, err
+	}
+	if _, err := a.store.Secret(artificialAnalysisSecretRef); err == nil {
+		cfg["api_key_configured"] = true
+	}
+	return cfg, nil
+}
+
+func (a *App) saveArtificialAnalysisConfig(d Object) (Object, error) {
+	current := Object{"url": defaultArtificialAnalysisURL}
+	version := int64(0)
+	if old, err := a.store.Get("settings", artificialAnalysisSettingID); err == nil {
+		current = clone(old.Data)
+		version = old.Version
+	} else if err != ErrNotFound {
+		return nil, err
+	}
+
+	if rawURL := strings.TrimSpace(str(d, "url")); rawURL != "" {
+		if !validTargetURL(rawURL) {
+			return nil, bad("请填写有效的 HTTP(S) 接口地址（不得在 URL 中携带密钥）")
+		}
+		current["url"] = rawURL
+	}
+	if strings.TrimSpace(str(current, "url")) == "" {
+		current["url"] = defaultArtificialAnalysisURL
+	}
+
+	if boolean(d, "clear_api_key") {
+		_, _ = a.store.db.Exec("DELETE FROM secrets WHERE ref=?", artificialAnalysisSecretRef)
+	} else if apiKey := strings.TrimSpace(str(d, "api_key")); apiKey != "" {
+		if len(apiKey) < 4 || len(apiKey) > 8192 || strings.ContainsAny(apiKey, "\r\n") {
+			return nil, bad("请提供有效的 Artificial Analysis API Key")
+		}
+		if err := a.store.SaveSecret(artificialAnalysisSecretRef, apiKey); err != nil {
+			return nil, err
+		}
+	}
+	delete(current, "api_key")
+	delete(current, "clear_api_key")
+
+	if _, err := a.store.Put("settings", artificialAnalysisSettingID, current, version); err != nil {
+		return nil, err
+	}
+	return a.getArtificialAnalysisConfig()
+}
+
+func (a *App) syncArtificialAnalysisGlobal(ctx context.Context) (Object, error) {
+	cfg, err := a.getArtificialAnalysisConfig()
+	if err != nil {
+		return nil, err
+	}
+	rawURL := strings.TrimSpace(str(cfg, "url"))
+	if rawURL == "" {
+		rawURL = defaultArtificialAnalysisURL
+	}
+	secret, err := a.store.Secret(artificialAnalysisSecretRef)
+	if err != nil || strings.TrimSpace(secret) == "" {
+		return nil, bad("请先在全局扩展数据源中保存 Artificial Analysis API Key")
+	}
+
+	u, err := url.Parse(rawURL)
+	if err != nil || (u.Scheme != "https" && !isLoopbackURLList([]string{rawURL})) {
+		return nil, bad("Artificial Analysis 接口必须使用 HTTPS（本地测试除外）")
+	}
+
+	client := *a.client
+	client.CheckRedirect = func(r *http.Request, via []*http.Request) error {
+		if len(via) > 3 || !strings.EqualFold(r.URL.Host, u.Host) {
+			return bad("Artificial Analysis 重定向超出了允许的主机范围")
+		}
+		return nil
+	}
+
+	type aaPagePayload struct {
+		Pagination struct {
+			Page       int  `json:"page"`
+			PageSize   int  `json:"page_size"`
+			TotalPages int  `json:"total_pages"`
+			HasMore    bool `json:"has_more"`
+		} `json:"pagination"`
+		Data []map[string]any `json:"data"`
+	}
+
+	type aaFetchedRow struct {
+		row    map[string]any
+		rawURL string
+		evID   string
+	}
+
+	fetchPage := func(pageURL string) (*aaPagePayload, string, error) {
+		req, rErr := http.NewRequestWithContext(ctx, http.MethodGet, pageURL, nil)
+		if rErr != nil {
+			return nil, "", rErr
+		}
+		req.Header.Set("User-Agent", "Mozilla/5.0 (compatible; PriceMap/1.0)")
+		req.Header.Set("x-api-key", secret)
+
+		resp, dErr := client.Do(req)
+		if dErr != nil {
+			msg := strings.ReplaceAll(dErr.Error(), secret, "[REDACTED]")
+			return nil, "", &APIError{502, "artificial_analysis_fetch_failed", "拉取 Artificial Analysis 数据失败：" + msg, nil}
+		}
+		defer resp.Body.Close()
+
+		bodyBytes, readErr := io.ReadAll(io.LimitReader(resp.Body, 16<<20))
+		if readErr != nil {
+			return nil, "", readErr
+		}
+		if resp.StatusCode != 200 {
+			return nil, "", &APIError{502, "artificial_analysis_http_error", fmt.Sprintf("Artificial Analysis 返回 HTTP %d", resp.StatusCode), nil}
+		}
+		cleanText := strings.ReplaceAll(string(bodyBytes), secret, "[REDACTED]")
+		sha := sha256.Sum256([]byte(cleanText))
+		shaHex := hex.EncodeToString(sha[:])
+		evID := hash(Object{"url": pageURL, "sha256": shaHex})
+		_, _ = a.store.db.Exec(
+			"INSERT INTO evidence(id,url,sha256,checked_at,content_type,body) VALUES(?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET checked_at=excluded.checked_at",
+			evID, pageURL, shaHex, now(), resp.Header.Get("Content-Type"), []byte(cleanText),
+		)
+		var parsed aaPagePayload
+		if jErr := json.Unmarshal([]byte(cleanText), &parsed); jErr != nil {
+			return nil, evID, bad("Artificial Analysis JSON 解析失败：" + jErr.Error())
+		}
+		return &parsed, evID, nil
+	}
+
+	checkedAt := now()
+	firstPage, firstEvID, err := fetchPage(rawURL)
+	if err != nil {
+		a.recordArtificialAnalysisSyncMeta(firstEvID, 0, 0, err.Error())
+		return nil, err
+	}
+
+	allRows := make([]aaFetchedRow, 0, len(firstPage.Data)*2)
+	for _, r := range firstPage.Data {
+		allRows = append(allRows, aaFetchedRow{row: r, rawURL: rawURL, evID: firstEvID})
+	}
+	pagesFetched := 1
+	pageErrors := []string{}
+
+	if firstPage.Pagination.HasMore {
+		maxPages := firstPage.Pagination.TotalPages
+		if maxPages <= 1 {
+			maxPages = 10
+		}
+		if maxPages > 20 {
+			maxPages = 20
+		}
+		for page := 2; page <= maxPages; page++ {
+			if ctx.Err() != nil {
+				break
+			}
+			nextU := *u
+			q := nextU.Query()
+			q.Set("page", strconv.Itoa(page))
+			nextU.RawQuery = q.Encode()
+			nextURL := nextU.String()
+			pg, evID, pErr := fetchPage(nextURL)
+			if pErr != nil {
+				pageErrors = append(pageErrors, fmt.Sprintf("page %d: %s", page, pErr.Error()))
+				break
+			}
+			pagesFetched++
+			for _, r := range pg.Data {
+				allRows = append(allRows, aaFetchedRow{row: r, rawURL: nextURL, evID: evID})
+			}
+			if !pg.Pagination.HasMore || len(pg.Data) == 0 {
+				break
+			}
+		}
+	}
+
+	models, err := a.store.List("models")
+	if err != nil {
+		return nil, err
+	}
+
+	type pubSlugKey struct {
+		pub string
+		key string
+	}
+	byPubExact := map[pubSlugKey][]Resource{}
+	byPubNorm := map[pubSlugKey][]Resource{}
+	byExact := map[string][]Resource{}
+	byNorm := map[string][]Resource{}
+	for _, m := range models {
+		srcID := str(m.Data, "source_id")
+		if isPureAggregatorSource(srcID) || str(m.Data, "identity_status") == "provider_id_only" {
+			continue
+		}
+		oid := strings.ToLower(strings.TrimSpace(str(m.Data, "official_id")))
+		if oid == "" {
+			continue
+		}
+		pub := normalizePublisherKey(str(m.Data, "publisher_id"))
+		norm := normalizeAAVersionSlug(oid)
+		byExact[oid] = append(byExact[oid], m)
+		byNorm[norm] = append(byNorm[norm], m)
+		if pub != "" {
+			byPubExact[pubSlugKey{pub, oid}] = append(byPubExact[pubSlugKey{pub, oid}], m)
+			for _, k := range canonicalAASlugKeys(pub, oid) {
+				byPubNorm[pubSlugKey{pub, k}] = append(byPubNorm[pubSlugKey{pub, k}], m)
+			}
+		}
+	}
+
+	recordsMatched := 0
+	updatedModelSet := map[string]bool{}
+	for _, entry := range allRows {
+		row := entry.row
+		slug := strings.ToLower(strings.TrimSpace(str(Object(row), "slug")))
+		if slug == "" {
+			slug = strings.ToLower(strings.TrimSpace(str(Object(row), "id")))
+		}
+		if slug == "" {
+			continue
+		}
+
+		fields := extractArtificialAnalysisPerfFields(row, entry.rawURL, entry.evID, checkedAt)
+		if len(fields) == 0 {
+			continue
+		}
+
+		creatorPub := normalizeAACreatorToPublisher(str(object(Object(row), "model_creator"), "name"))
+		normSlug := normalizeAAVersionSlug(slug)
+
+		var targets []Resource
+		if creatorPub != "" {
+			if list := byPubExact[pubSlugKey{creatorPub, slug}]; len(list) > 0 {
+				targets = list
+			} else {
+				for _, k := range canonicalAASlugKeys(creatorPub, slug) {
+					if list := byPubNorm[pubSlugKey{creatorPub, k}]; len(list) > 0 {
+						targets = list
+						break
+					}
+				}
+			}
+		}
+		if len(targets) == 0 {
+			if list := byExact[slug]; len(list) > 0 {
+				targets = filterTargetsByCreator(list, creatorPub)
+			} else if list := byNorm[normSlug]; len(list) > 0 {
+				cand := filterTargetsByCreator(list, creatorPub)
+				if sameOfficialID(cand) {
+					targets = cand
+				}
+			}
+		}
+		if len(targets) == 0 {
+			continue
+		}
+
+		recordsMatched++
+		profiles := Object{
+			"performance:artificial-analysis": Object{
+				"provider_id": "artificial-analysis",
+				"scope":       "performance:artificial-analysis",
+				"conditions":  Object{},
+				"fields":      fields,
+			},
+		}
+		seenTargetIDs := map[string]bool{}
+		for _, targetModel := range targets {
+			if seenTargetIDs[targetModel.ID] {
+				continue
+			}
+			seenTargetIDs[targetModel.ID] = true
+			if _, changed, mErr := a.mergeModelCapabilities(targetModel.ID, targetModel.Data, profiles, false); mErr == nil && changed {
+				updatedModelSet[targetModel.ID] = true
+			}
+		}
+	}
+
+	modelsUpdated := len(updatedModelSet)
+	lastErr := ""
+	if len(pageErrors) > 0 {
+		lastErr = strings.Join(pageErrors, "; ")
+	}
+	a.recordArtificialAnalysisSyncMeta(firstEvID, recordsMatched, modelsUpdated, lastErr)
+	res := Object{
+		"status":          "normalized",
+		"checked_at":      checkedAt,
+		"evidence_id":     firstEvID,
+		"pages_fetched":   pagesFetched,
+		"total_records":   len(allRows),
+		"records_matched": recordsMatched,
+		"models_updated":  modelsUpdated,
+	}
+	if len(pageErrors) > 0 {
+		res["page_errors"] = pageErrors
+	}
+	return res, nil
+}
+
+var (
+	reAAClaudeFamVer  = regexp.MustCompile(`^claude-(sonnet|opus|haiku)-(\d+(?:-\d+)?)$`)
+	reAAClaudeVerFam  = regexp.MustCompile(`^claude-(\d+(?:-\d+)?)-(sonnet|opus|haiku)$`)
+	reAABedrockVerSfx = regexp.MustCompile(`-v\d+:\d+$`)
+	reAANovaShortVer  = regexp.MustCompile(`^nova-(\d+)-(lite|pro|micro|omni|sonic)$`)
+)
+
+// canonicalAASlugKeys returns deterministic, exact-same-model slug variants for a given
+// publisher + model ID (handling only known vendor packaging/word-order conventions such as
+// Anthropic claude-sonnet-4-5 <-> claude-4-5-sonnet, Amazon amazon.nova-2-lite-v1:0 <-> nova-2-0-lite,
+// Tencent tencent-hy4 <-> hy4, and NVIDIA/Perplexity vendor prefixes).
+func canonicalAASlugKeys(pub, rawID string) []string {
+	seen := map[string]bool{}
+	out := []string{}
+	add := func(k string) {
+		k = strings.TrimSpace(strings.ToLower(k))
+		if k != "" && !seen[k] {
+			seen[k] = true
+			out = append(out, k)
+		}
+	}
+	low := strings.ToLower(strings.TrimSpace(rawID))
+	norm := normalizeAAVersionSlug(low)
+	add(low)
+	add(norm)
+
+	switch pub {
+	case "anthropic":
+		if m := reAAClaudeFamVer.FindStringSubmatch(norm); len(m) == 3 {
+			add("claude-" + m[2] + "-" + m[1])
+		}
+		if m := reAAClaudeVerFam.FindStringSubmatch(norm); len(m) == 3 {
+			add("claude-" + m[2] + "-" + m[1])
+		}
+	case "amazon-nova":
+		s := strings.TrimPrefix(norm, "amazon.")
+		s = reAABedrockVerSfx.ReplaceAllString(s, "")
+		add(s)
+		if m := reAANovaShortVer.FindStringSubmatch(s); len(m) == 3 {
+			add("nova-" + m[1] + "-0-" + m[2])
+		}
+	case "tencent-hunyuan":
+		if strings.HasPrefix(norm, "tencent-") {
+			add(strings.TrimPrefix(norm, "tencent-"))
+		} else {
+			add("tencent-" + norm)
+		}
+	case "nvidia":
+		trimmed := strings.TrimPrefix(strings.TrimPrefix(norm, "nvidia/"), "nvidia-")
+		add(trimmed)
+		add("nvidia-" + trimmed)
+	case "perplexity":
+		add(strings.TrimPrefix(norm, "perplexity/"))
+	}
+	return out
+}
+
+func normalizeAAVersionSlug(s string) string {
+	out := strings.ToLower(strings.TrimSpace(s))
+	// Replace digit.digit repeatedly so 3.5.1 -> 3-5-1.
+	for i := 0; i < 3; i++ {
+		next := reDigitDotDigit.ReplaceAllString(out, "$1-$2")
+		if next == out {
+			break
+		}
+		out = next
+	}
+	return out
+}
+
+func normalizeAACreatorToPublisher(raw string) string {
+	s := strings.ToLower(strings.TrimSpace(raw))
+	switch s {
+	case "openai":
+		return "openai"
+	case "anthropic":
+		return "anthropic"
+	case "google":
+		return "google-gemini"
+	case "xai", "x.ai", "spacexai":
+		return "xai"
+	case "deepseek":
+		return "deepseek"
+	case "alibaba", "qwen":
+		return "alibaba-qwen"
+	case "z ai", "zhipu", "zhipu ai":
+		return "zhipu"
+	case "moonshot", "moonshot ai", "kimi":
+		return "moonshot-kimi"
+	case "minimax":
+		return "minimax-cn"
+	case "bytedance", "bytedance seed", "seed":
+		return "bytedance-ark"
+	case "mistral", "mistral ai":
+		return "mistral"
+	case "meta":
+		return "meta"
+	case "microsoft":
+		return "microsoft"
+	case "nvidia":
+		return "nvidia"
+	case "amazon":
+		return "amazon-nova"
+	case "cohere":
+		return "cohere"
+	case "perplexity":
+		return "perplexity"
+	case "inception":
+		return "inception"
+	case "stepfun":
+		return "stepfun"
+	case "baidu":
+		return "baidu-qianfan"
+	case "tencent":
+		return "tencent-hunyuan"
+	case "xiaomi":
+		return "xiaomi-mimo"
+	case "meituan", "longcat":
+		return "meituan-longcat"
+	case "inclusionai", "ant", "ant group":
+		return "ant-ling"
+	case "thinking machines":
+		return "thinkingmachines"
+	case "reflection":
+		return "reflection"
+	case "reka", "reka ai":
+		return "reka"
+	case "ai21", "ai21 labs":
+		return "ai21"
+	case "upstage":
+		return "upstage"
+	case "ibm":
+		return "ibm"
+	case "allenai", "allen institute for ai":
+		return "allenai"
+	case "lg", "lg ai research":
+		return "lg-exaone"
+	case "arcee", "arcee ai":
+		return "arcee"
+	case "liquid", "liquid ai":
+		return "liquid-ai"
+	case "nous research":
+		return "nous-research"
+	case "writer":
+		return "writer"
+	default:
+		return ""
+	}
+}
+
+func filterTargetsByCreator(list []Resource, creatorPub string) []Resource {
+	if creatorPub == "" {
+		return list
+	}
+	matched := []Resource{}
+	for _, m := range list {
+		if normalizePublisherKey(str(m.Data, "publisher_id")) == creatorPub {
+			matched = append(matched, m)
+		}
+	}
+	return matched
+}
+
+func sameOfficialID(list []Resource) bool {
+	if len(list) == 0 {
+		return false
+	}
+	first := strings.ToLower(strings.TrimSpace(str(list[0].Data, "official_id")))
+	for _, m := range list[1:] {
+		if strings.ToLower(strings.TrimSpace(str(m.Data, "official_id"))) != first {
+			return false
+		}
+	}
+	return first != ""
+}
+
+func extractArtificialAnalysisPerfFields(row map[string]any, rawURL, evID, checkedAt string) Object {
+	perf := object(Object(row), "performance")
+	perfV3 := object(Object(row), "performance_v3")
+	pick := func(candidates ...any) any {
+		for _, c := range candidates {
+			if v := numberOrNil(c); v != nil {
+				return v
+			}
+		}
+		return nil
+	}
+	fields := Object{}
+	add := func(key string, val any) {
+		if val == nil {
+			return
+		}
+		fields[key] = Object{
+			"value":       val,
+			"origin":      "benchmark",
+			"url":         rawURL,
+			"evidence_id": evID,
+			"checked_at":  checkedAt,
+		}
+	}
+	// Prefer Artificial Analysis Methodology v3.0 (performance_v3 mean across multi-turn/long-context
+	// workloads, matching the current website leaderboard), falling back to legacy performance (v2 median).
+	add("output_tps", pick(
+		perfV3["mean_output_tokens_per_second"],
+		perf["median_output_tokens_per_second"],
+		row["median_output_tokens_per_second"],
+	))
+	add("first_token_seconds", pick(
+		perfV3["mean_time_to_first_token_seconds"],
+		perf["median_time_to_first_token_seconds"],
+		row["median_time_to_first_token_seconds"],
+	))
+	add("first_answer_token_seconds", pick(
+		perfV3["mean_time_to_first_answer_token_seconds"],
+		perf["median_time_to_first_answer_token_seconds"],
+		perf["median_time_to_first_answer_token"],
+		row["median_time_to_first_answer_token_seconds"],
+		row["median_time_to_first_answer_token"],
+	))
+	add("median_e2e_seconds", pick(
+		perf["median_end_to_end_response_time_seconds"],
+		row["median_end_to_end_response_time_seconds"],
+	))
+	return fields
+}
+
+func numberOrNil(v any) any {
+	switch n := v.(type) {
+	case float64:
+		if n > 0 {
+			return n
+		}
+	case int:
+		if n > 0 {
+			return n
+		}
+	case int64:
+		if n > 0 {
+			return n
+		}
+	}
+	return nil
+}
+
+func (a *App) recordArtificialAnalysisSyncMeta(evID string, matched, updated int, errMsg string) {
+	current := Object{"url": defaultArtificialAnalysisURL}
+	version := int64(0)
+	if old, err := a.store.Get("settings", artificialAnalysisSettingID); err == nil {
+		current = clone(old.Data)
+		version = old.Version
+	}
+	current["last_synced_at"] = now()
+	current["records_matched"] = matched
+	current["models_updated"] = updated
+	current["last_error"] = errMsg
+	if evID != "" {
+		current["evidence_id"] = evID
+	}
+	_, _ = a.store.Put("settings", artificialAnalysisSettingID, current, version)
+}
+
+type openRouterCapPayload struct {
+	Data []struct {
+		ID            string `json:"id"`
+		ContextLength int    `json:"context_length"`
+		TopProvider   *struct {
+			ContextLength       int `json:"context_length"`
+			MaxCompletionTokens int `json:"max_completion_tokens"`
+		} `json:"top_provider"`
+		Architecture *struct {
+			InputModalities  []string `json:"input_modalities"`
+			OutputModalities []string `json:"output_modalities"`
+		} `json:"architecture"`
+		SupportedParameters []string `json:"supported_parameters"`
+	} `json:"data"`
+}
+
+var (
+	reORAmazonColVer = regexp.MustCompile(`:\d+$`)
+	reORSolarHyphen  = regexp.MustCompile(`^(solar-(?:pro|mini))-(\d+)$`)
+	reORSolarCompact = regexp.MustCompile(`^(solar-(?:pro|mini))(\d+)$`)
+)
+
+func canonicalOpenRouterSpecKeys(pub, rawID string) []string {
+	seen := map[string]bool{}
+	out := []string{}
+	add := func(k string) {
+		k = strings.TrimSpace(strings.ToLower(k))
+		if k != "" && !seen[k] {
+			seen[k] = true
+			out = append(out, k)
+		}
+	}
+	low := strings.ToLower(strings.TrimSpace(rawID))
+	norm := normalizeAAVersionSlug(low)
+	add(low)
+	add(norm)
+	switch pub {
+	case "amazon-nova":
+		s := strings.TrimPrefix(low, "amazon.")
+		s = reORAmazonColVer.ReplaceAllString(s, "")
+		add(s)
+		add(normalizeAAVersionSlug(s))
+	case "bytedance-ark":
+		if strings.HasPrefix(norm, "doubao-") {
+			add(strings.TrimPrefix(norm, "doubao-"))
+		} else if strings.HasPrefix(norm, "seed-") {
+			add("doubao-" + norm)
+		}
+	case "upstage":
+		if m := reORSolarHyphen.FindStringSubmatch(norm); len(m) == 3 {
+			add(m[1] + m[2])
+		}
+		if m := reORSolarCompact.FindStringSubmatch(norm); len(m) == 3 {
+			add(m[1] + "-" + m[2])
+		}
+	}
+	return out
+}
+
+func (a *App) enrichCapabilitiesFromOpenRouterBody(body, rawURL, evID string) (int, error) {
+	var parsed openRouterCapPayload
+	if err := json.Unmarshal([]byte(body), &parsed); err != nil || len(parsed.Data) == 0 {
+		return 0, err
+	}
+
+	models, err := a.store.List("models")
+	if err != nil {
+		return 0, err
+	}
+
+	type pubKey struct {
+		pub string
+		id  string
+	}
+	byORExact := map[string][]Resource{}
+	byPubExact := map[pubKey][]Resource{}
+	byPubCanon := map[pubKey][]Resource{}
+	for _, m := range models {
+		oid := strings.ToLower(strings.TrimSpace(str(m.Data, "official_id")))
+		if oid == "" {
+			continue
+		}
+		if str(m.Data, "source_id") == "openrouter" {
+			byORExact[oid] = append(byORExact[oid], m)
+			if orID := strings.ToLower(strings.TrimSpace(str(m.Data, "openrouter_model_id"))); orID != "" {
+				byORExact[orID] = append(byORExact[orID], m)
+			}
+		}
+		if str(m.Data, "identity_status") == "provider_id_only" {
+			continue
+		}
+		pub := normalizePublisherKey(str(m.Data, "publisher_id"))
+		bare := oid
+		if strings.Contains(oid, "/") {
+			if p2, b2, ok := resolveNamespacedVendorSlug(oid); ok {
+				pub = p2
+				bare = strings.ToLower(b2)
+			} else {
+				continue
+			}
+		}
+		if pub == "" || bare == "" {
+			continue
+		}
+		byPubExact[pubKey{pub, bare}] = append(byPubExact[pubKey{pub, bare}], m)
+		for _, ck := range canonicalOpenRouterSpecKeys(pub, bare) {
+			byPubCanon[pubKey{pub, ck}] = append(byPubCanon[pubKey{pub, ck}], m)
+		}
+	}
+
+	checkedAt := now()
+	updatedIDs := map[string]bool{}
+	for _, item := range parsed.Data {
+		rawID := strings.TrimSpace(item.ID)
+		if rawID == "" || strings.Contains(rawID, ":") || strings.HasPrefix(rawID, "~") || strings.HasPrefix(strings.ToLower(rawID), "openrouter/") {
+			continue
+		}
+		rawLower := strings.ToLower(rawID)
+		matched := []Resource{}
+		seenTarget := map[string]bool{}
+		addTargets := func(list []Resource) {
+			for _, m := range list {
+				if !seenTarget[m.ID] {
+					seenTarget[m.ID] = true
+					matched = append(matched, m)
+				}
+			}
+		}
+		addTargets(byORExact[rawLower])
+		if pub, bare, ok := resolveNamespacedVendorSlug(rawID); ok && pub != "" && bare != "" {
+			bareLower := strings.ToLower(bare)
+			addTargets(byPubExact[pubKey{pub, bareLower}])
+			for _, ck := range canonicalOpenRouterSpecKeys(pub, bareLower) {
+				addTargets(byPubCanon[pubKey{pub, ck}])
+			}
+		}
+		if len(matched) == 0 {
+			continue
+		}
+
+		fields := Object{}
+		addFact := func(key string, val any) {
+			fields[key] = Object{
+				"value":       val,
+				"origin":      "reference",
+				"url":         rawURL,
+				"evidence_id": evID,
+				"checked_at":  checkedAt,
+			}
+		}
+
+		ctxLen := item.ContextLength
+		if ctxLen <= 0 && item.TopProvider != nil && item.TopProvider.ContextLength > 0 {
+			ctxLen = item.TopProvider.ContextLength
+		}
+		if ctxLen > 0 {
+			addFact("context_window", ctxLen)
+		}
+		if item.TopProvider != nil && item.TopProvider.MaxCompletionTokens > 0 {
+			addFact("max_output_tokens", item.TopProvider.MaxCompletionTokens)
+		}
+		if item.Architecture != nil {
+			if len(item.Architecture.InputModalities) > 0 {
+				addFact("input_modalities", item.Architecture.InputModalities)
+				for _, mod := range item.Architecture.InputModalities {
+					switch strings.ToLower(strings.TrimSpace(mod)) {
+					case "image":
+						addFact("image_input", true)
+					case "audio":
+						addFact("audio_input", true)
+					case "file":
+						addFact("pdf_input", true)
+					}
+				}
+			}
+			if len(item.Architecture.OutputModalities) > 0 {
+				addFact("output_modalities", item.Architecture.OutputModalities)
+				for _, mod := range item.Architecture.OutputModalities {
+					if strings.EqualFold(strings.TrimSpace(mod), "image") {
+						addFact("image_generation", true)
+					}
+				}
+			}
+		}
+		for _, param := range item.SupportedParameters {
+			switch strings.ToLower(strings.TrimSpace(param)) {
+			case "tools", "tool_choice":
+				addFact("function_calling", true)
+			case "structured_outputs":
+				addFact("structured_outputs", true)
+			case "reasoning", "include_reasoning":
+				addFact("reasoning", true)
+			}
+		}
+		if len(fields) == 0 {
+			continue
+		}
+
+		profiles := Object{
+			"openrouter": Object{
+				"provider_id": "openrouter",
+				"scope":       "openrouter",
+				"conditions":  Object{},
+				"fields":      fields,
+			},
+		}
+		for _, targetModel := range matched {
+			if _, changed, mErr := a.mergeModelCapabilities(targetModel.ID, targetModel.Data, profiles, false); mErr == nil && changed {
+				updatedIDs[targetModel.ID] = true
+			}
+		}
+	}
+	return len(updatedIDs), nil
+}
+
+func (a *App) extensionsRoute(r *http.Request, p []string) (any, error) {
+	if len(p) == 2 && p[1] == "artificial-analysis" {
+		switch r.Method {
+		case http.MethodGet:
+			return a.getArtificialAnalysisConfig()
+		case http.MethodPut:
+			var d Object
+			if err := decode(r, &d); err != nil {
+				return nil, err
+			}
+			return a.saveArtificialAnalysisConfig(d)
+		default:
+			return nil, &APIError{405, "method_not_allowed", "仅支持 GET 或 PUT 请求", nil}
+		}
+	}
+	if len(p) == 3 && p[1] == "artificial-analysis" && p[2] == "sync" {
+		if r.Method != http.MethodPost {
+			return nil, &APIError{405, "method_not_allowed", "仅支持 POST 请求", nil}
+		}
+		return a.syncArtificialAnalysisGlobal(r.Context())
+	}
+	if len(p) == 3 && p[1] == "openrouter-capabilities" && p[2] == "sync" {
+		if r.Method != http.MethodPost {
+			return nil, &APIError{405, "method_not_allowed", "仅支持 POST 请求", nil}
+		}
+		return a.refreshSource(r.Context(), "", "openrouter")
+	}
+	return nil, ErrNotFound
+}

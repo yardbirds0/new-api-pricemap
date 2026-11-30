@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "test": "node scripts/test-workflows.mjs && node scripts/test-site-models.mjs",
+    "test": "node scripts/test-workflows.mjs && node scripts/test-site-models.mjs && node scripts/test-capabilities.mjs",
     "dev": "vite --host 127.0.0.1 --port 5173",
     "build": "tsc -b && vite build",
     "preview": "vite preview --host 127.0.0.1 --port 5173"

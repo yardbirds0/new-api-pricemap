@@ -31,6 +31,21 @@ export interface PaginatedList<T = Record<string, any>> {
   limit: number
 }
 
+export interface CapabilityFieldEntry {
+  value: any
+  origin?: 'official' | 'local' | 'reference' | 'benchmark' | string
+  url?: string
+  checked_at?: string
+  evidence_id?: string
+}
+
+export interface CapabilityProfile {
+  scope: string
+  provider_id?: string
+  conditions?: Record<string, any>
+  fields: Record<string, CapabilityFieldEntry>
+}
+
 export interface ModelData {
   official_id: string
   publisher_id: string
@@ -48,6 +63,7 @@ export interface ModelData {
   last_seen_at?: string
   notes?: string
   locked?: boolean
+  capability_profiles?: Record<string, CapabilityProfile>
 }
 
 export interface OfferingData {
@@ -92,8 +108,33 @@ export interface SchedulePeriod {
 export interface PriceSchedule {
   timezone: string
   calendar_id?: string
+  exclude_holidays?: boolean
+  peak_day_mode?: 'everyday' | 'workdays' | 'weekends' | string
+  peak_windows?: Array<{ start: string; end: string }>
+  peak_summary?: string
+  offpeak_summary?: string
   default_multiplier?: string
   periods?: SchedulePeriod[]
+  source_note?: string
+}
+
+export interface ExtendedContextTier {
+  min_prompt_tokens: number
+  input?: string
+  output?: string
+  cache_read?: string
+  cache_write?: string
+  unit?: string
+  unit_size?: string
+}
+
+export interface PriceExtendedPricing {
+  cache_write_1h?: {
+    amount: string
+    unit: string
+    unit_size: string
+  }
+  context_tiers?: ExtendedContextTier[]
 }
 
 export interface PriceData {
@@ -105,6 +146,10 @@ export interface PriceData {
   components: PriceComponent[]
   conditions?: PriceConditions
   schedule?: PriceSchedule
+  extended_pricing?: PriceExtendedPricing
+  fallback_for_source?: string
+  openrouter_model_id?: string
+  openrouter_price_id?: string
   effective_from?: string
   effective_to?: string
   stale?: boolean
@@ -195,6 +240,70 @@ export interface SourceParser {
   prices?: Record<string, SourceParserPriceRule>
 }
 
+export type SourceTargetRole = 'pricing' | 'release_dates' | 'capabilities' | 'performance'
+
+export type SourceTargetAuthType = 'bearer' | 'x-api-key' | 'x-goog-api-key'
+
+export interface SourceTargetAuth {
+  type: SourceTargetAuthType | string
+}
+
+export interface SourceTargetParser {
+  type?: 'json' | 'table' | 'document' | 'index' | 'id_list' | 'evidence' | 'json_models' | string
+  items_path?: string
+  id_field?: string
+  fields?: Record<string, string>
+  link_pattern?: string
+  detail?: Record<string, any>
+  [key: string]: any
+}
+
+export interface SourceTargetLatest {
+  status?: 'normalized' | 'fetched_requires_extraction' | 'partial_failure' | 'failed' | string
+  target_id?: string
+  url?: string
+  role?: SourceTargetRole | string
+  checked_at?: string
+  source_id?: string
+  normalized_models?: number
+  release_dates_updated?: number
+  records_matched?: number
+  models_updated?: number
+  retained_previous_data?: boolean
+  evidence?: EvidenceSummary[]
+  errors?: string[]
+}
+
+export interface SourceTargetConfig {
+  id: string
+  label?: string
+  role: SourceTargetRole
+  enabled?: boolean
+  url: string
+  parser?: SourceTargetParser
+  auth?: SourceTargetAuth
+  profile?: string
+  provider_id?: string
+  origin?: string
+  match_only?: boolean
+  conditions?: Record<string, any>
+  anthropic_version?: string
+  [key: string]: any
+}
+
+export interface SourceTargetItem extends SourceTargetConfig {
+  legacy?: boolean
+  credential_configured?: boolean
+  latest?: SourceTargetLatest
+}
+
+export interface SourceTargetsResponse {
+  source_id: string
+  version: number
+  enabled: boolean
+  items: SourceTargetItem[]
+}
+
 export interface EvidenceSummary {
   id: string
   url: string
@@ -203,7 +312,8 @@ export interface EvidenceSummary {
   content_type?: string
   bytes?: number
   source_id?: string
-  role?: 'pricing' | 'release_dates' | string
+  target_id?: string
+  role?: SourceTargetRole | string
 }
 
 export interface EvidenceDetail extends EvidenceSummary {
@@ -222,6 +332,142 @@ export interface SourceFetchHistoryItem {
   errors?: string[]
 }
 
+export interface OpenRouterCrossCheckDiff {
+  dimension: string
+  official_usd_per_1m: string
+  openrouter_usd_per_1m: string
+  delta_usd_per_1m: string
+  delta_pct: string
+}
+
+export interface OpenRouterCrossCheckItem {
+  status: 'matched' | 'drift' | 'official_only' | 'openrouter_only' | string
+  match_mode?: string
+  official_model_id?: string
+  official_id?: string
+  official_price_id?: string
+  openrouter_model_id?: string
+  openrouter_bare_id?: string
+  openrouter_price_id?: string
+  official_usd_per_1m?: Record<string, string>
+  openrouter_usd_per_1m?: Record<string, string>
+  diffs?: OpenRouterCrossCheckDiff[]
+}
+
+export interface OpenRouterCrossCheckSourceSummary {
+  checked_at?: string
+  openrouter_prices_loaded?: number
+  openrouter_cache_reused?: boolean
+  openrouter_refreshed?: boolean
+  matched: number
+  drift: number
+  official_only: number
+  openrouter_only: number
+  drift_items?: OpenRouterCrossCheckItem[]
+  openrouter_only_items?: OpenRouterCrossCheckItem[]
+  openrouter_refresh_error?: string
+  error?: string
+}
+
+export interface OpenRouterCrossCheckSourceReport {
+  source_id: string
+  publisher_id: string
+  openrouter_prefix: string
+  summary: {
+    matched: number
+    drift: number
+    official_only: number
+    openrouter_only: number
+  }
+  items: OpenRouterCrossCheckItem[]
+}
+
+export interface OpenRouterCrossCheckResponse {
+  checked_at: string
+  supported_sources: string[]
+  openrouter_prices_loaded: number
+  summary: {
+    matched: number
+    drift: number
+    official_only: number
+    openrouter_only: number
+  }
+  sources: OpenRouterCrossCheckSourceReport[]
+}
+
+export interface OpenRouterFallbackStatus {
+  supported?: boolean
+  available?: boolean
+  active?: boolean
+  auto_applied?: boolean
+  applied_at?: string
+  resolved_at?: string
+  source_id?: string
+  fallback_basis?: string
+  provider_id?: string
+  openrouter_prices_loaded?: number
+  openrouter_cache_reused?: boolean
+  openrouter_refreshed?: boolean
+  matched_models?: number
+  applied_count?: number
+  skipped_locked_count?: number
+  openrouter_only_models?: number
+  sample_models?: string[]
+  suggested_action?: string
+  note?: string
+  error?: string
+  openrouter_refresh_error?: string
+}
+
+export interface OpenRouterFallbackResponse {
+  source_id: string
+  apply: boolean
+  refreshed_openrouter: boolean
+  basis: 'channel' | string
+  provider_id: string
+  openrouter_prices_loaded: number
+  matched_count: number
+  applied_count: number
+  skipped_locked_count: number
+  official_unmatched_count: number
+  openrouter_only_count: number
+  items: Array<{
+    official_model_id: string
+    official_id: string
+    openrouter_model_id: string
+    openrouter_price_id: string
+    fallback_price_id: string
+    match_mode: string
+    basis: string
+    provider_id: string
+    action: string
+    official_stale?: boolean
+    official_usd_per_1m?: Record<string, string>
+    openrouter_usd_per_1m?: Record<string, string>
+    diffs?: OpenRouterCrossCheckDiff[]
+  }>
+  openrouter_only_models: Array<{
+    openrouter_model_id: string
+    openrouter_bare_id: string
+    openrouter_price_id: string
+    openrouter_usd_per_1m?: Record<string, string>
+  }>
+  note: string
+}
+
+export interface SourceCalendarStatus {
+  calendar_id: string
+  name?: string
+  coverage_from?: string
+  coverage_to?: string
+  holiday_count?: number
+  makeup_count?: number
+  covered_today?: boolean
+  auto_refreshed?: boolean
+  refresh_error?: string
+  error?: string
+}
+
 export interface SourceData {
   name: string
   publisher_id?: string
@@ -234,6 +480,7 @@ export interface SourceData {
   identity?: { urls?: string[]; method?: string; notes?: string }
   pricing?: { urls?: string[]; method?: string; notes?: string }
   release_dates?: { urls?: string[]; method?: string; retrieval?: string; format?: string; notes?: string }
+  targets?: SourceTargetConfig[]
   parser?: SourceParser
   max_bytes?: number
   last_checked_at?: string
@@ -241,19 +488,109 @@ export interface SourceData {
   last_errors?: string[]
   latest_evidence?: EvidenceSummary[]
   normalized_models?: number
+  openrouter_crosscheck?: OpenRouterCrossCheckSourceSummary
+  openrouter_fallback?: OpenRouterFallbackStatus
+  calendar_status?: SourceCalendarStatus
   notes?: string
   locked?: boolean
 }
 
 export interface CalendarData {
   name?: string
+  region?: string
   timezone: string
   coverage_from: string
   coverage_to: string
   holidays: string[]
+  makeup_workdays?: string[]
   source_url?: string
+  source_urls?: string[]
+  papers?: string[]
+  evidence_ids?: string[]
+  checked_at?: string
+  origin?: string
   notes?: string
   locked?: boolean
+}
+
+export interface CalendarRefreshResponse {
+  status: string
+  calendar: Resource<CalendarData>
+  holiday_count: number
+  makeup_count: number
+  fetched_urls: string[]
+  errors: string[]
+}
+
+export interface OpenRouterConflictItem {
+  conflict_id: string
+  source_id: string
+  publisher_id: string
+  official_model_id: string
+  official_id: string
+  official_price_id: string
+  openrouter_model_id: string
+  openrouter_price_id: string
+  official_usd_per_1m: Record<string, string>
+  openrouter_usd_per_1m: Record<string, string>
+  diffs?: OpenRouterCrossCheckDiff[]
+  fingerprint: string
+  resolved: boolean
+  choice?: string
+  resolved_at?: string
+}
+
+export interface OpenRouterFallbackBannerItem {
+  source_id: string
+  publisher_id: string
+  applied_at: string
+  applied_count: number
+  matched_models: number
+  fallback_basis: string
+  provider_id: string
+  note?: string
+}
+
+export interface OpenRouterNewModelDiscovery {
+  discovery_id: string
+  source_id: string
+  publisher_id: string
+  openrouter_model_id: string
+  openrouter_bare_id: string
+  openrouter_price_id: string
+  released_at?: string
+  openrouter_usd_per_1m: Record<string, string>
+  resolved: boolean
+  choice?: string
+}
+
+export interface OpenRouterConflictsResponse {
+  checked_at: string
+  unresolved_conflicts: number
+  active_fallbacks: number
+  new_models_count: number
+  conflicts: OpenRouterConflictItem[]
+  fallbacks: OpenRouterFallbackBannerItem[]
+  new_models: OpenRouterNewModelDiscovery[]
+}
+
+export interface ArtificialAnalysisConfig {
+  url: string
+  api_key_configured: boolean
+  last_synced_at?: string
+  records_matched?: number
+  models_updated?: number
+  last_error?: string
+  evidence_id?: string
+}
+
+export interface ArtificialAnalysisSyncResult {
+  status: string
+  checked_at: string
+  evidence_id: string
+  total_records: number
+  records_matched: number
+  models_updated: number
 }
 
 export interface QuoteLine {

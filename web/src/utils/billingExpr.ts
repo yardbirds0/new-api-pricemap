@@ -1,4 +1,4 @@
-import type { PriceData, SiteModelPricingEntry } from '../types/api';
+import type { CalendarData, PriceData, SiteModelPricingEntry } from '../types/api';
 import {
   formatCleanRate,
   normalizeSitePricingEntry,
@@ -27,6 +27,10 @@ export interface TimeConditionSpec {
   rawCondition?: string;
   /** True if rawCondition includes non-time predicates like len / header / param. */
   isCustomPredicate?: boolean;
+  /** True when statutory holidays from calendarId should be excluded from this peak period. */
+  excludeHolidays?: boolean;
+  /** Local calendar resource ID (e.g. "cn-public-holidays") used when excludeHolidays is enabled. */
+  calendarId?: string;
   /** Set true once user edits time settings in UI so compiler regenerates condition from structured fields. */
   dirty?: boolean;
 }
@@ -675,7 +679,82 @@ export function formatTimeConditionLabel(
         ? (en ? 'all day' : '全天')
         : '';
 
-  return [dayPart, winPart].filter(Boolean).join(' ') + tzNote;
+  const holidayNote = s.excludeHolidays
+    ? en
+      ? ' (excl. holidays)'
+      : '（不含法定节假日）'
+    : '';
+
+  return [dayPart, winPart].filter(Boolean).join(' ') + tzNote + holidayNote;
+}
+
+export function compileHolidayExclusionClause(
+  calendar: CalendarData | undefined,
+  tz: string,
+  year: number,
+  dayMode: DayFilterMode,
+): { clause?: string; applied: boolean } {
+  if (!calendar || !Array.isArray(calendar.holidays) || !year) {
+    return { applied: false };
+  }
+  const from = (calendar.coverage_from || '').trim();
+  const to = (calendar.coverage_to || '').trim();
+  const yPrefix = `${year}-`;
+  if (!from || !to || `${year}-01-01` < from || `${year}-12-31` > to) {
+    return { applied: false };
+  }
+
+  const byMonth = new Map<number, number[]>();
+  for (const rawDate of calendar.holidays) {
+    const s = String(rawDate || '').trim();
+    if (!s.startsWith(yPrefix)) continue;
+    const m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) continue;
+    const y = Number(m[1]);
+    const mo = Number(m[2]);
+    const d = Number(m[3]);
+    const wd = new Date(Date.UTC(y, mo - 1, d)).getUTCDay(); // 0=Sun..6=Sat
+    if (dayMode === 'workdays' && (wd === 0 || wd === 6)) continue;
+    if (dayMode === 'weekends' && wd !== 0 && wd !== 6) continue;
+    const list = byMonth.get(mo) ?? [];
+    list.push(d);
+    byMonth.set(mo, list);
+  }
+
+  if (byMonth.size === 0) {
+    return { applied: true };
+  }
+
+  const months = [...byMonth.keys()].sort((a, b) => a - b);
+  const monthClauses: string[] = [];
+  for (const mo of months) {
+    const days = [...new Set(byMonth.get(mo) ?? [])].sort((a, b) => a - b);
+    const ranges: Array<{ start: number; end: number }> = [];
+    for (const d of days) {
+      const last = ranges[ranges.length - 1];
+      if (!last || d > last.end + 1) {
+        ranges.push({ start: d, end: d });
+      } else {
+        last.end = d;
+      }
+    }
+    const dayParts: string[] = [];
+    for (const r of ranges) {
+      if (r.start === r.end) {
+        dayParts.push(`day("${tz}") == ${r.start}`);
+      } else if (r.end === r.start + 1) {
+        dayParts.push(`day("${tz}") == ${r.start}`, `day("${tz}") == ${r.end}`);
+      } else {
+        dayParts.push(`(day("${tz}") >= ${r.start} && day("${tz}") <= ${r.end})`);
+      }
+    }
+    const dayExpr = dayParts.length === 1 ? dayParts[0] : `(${dayParts.join(' || ')})`;
+    monthClauses.push(`(month("${tz}") == ${mo} && ${dayExpr})`);
+  }
+
+  const clause =
+    monthClauses.length === 1 ? `!${monthClauses[0]}` : `!(${monthClauses.join(' || ')})`;
+  return { clause, applied: true };
 }
 
 function compileSingleWindowExpr(tz: string, win: TimeWindow): string | null {
@@ -707,8 +786,11 @@ function compileSingleWindowExpr(tz: string, win: TimeWindow): string | null {
 export function compileScheduleCondition(
   schedule: TimeConditionSpec,
   locale?: 'zh' | 'en',
+  calendarsById?: Record<string, CalendarData>,
+  targetYear?: number,
 ): {
   cond?: string;
+  holidayCalendarApplied?: boolean;
   error?: string;
 } {
   const en = isEnLocale(locale);
@@ -778,6 +860,23 @@ export function compileScheduleCondition(
     clauses.push(`(${winExprs.join(' || ')})`);
   }
 
+  let holidayCalendarApplied = false;
+  if (schedule.excludeHolidays && schedule.calendarId && calendarsById?.[schedule.calendarId]) {
+    const year = targetYear ?? new Date().getFullYear();
+    const hol = compileHolidayExclusionClause(
+      calendarsById[schedule.calendarId],
+      tz,
+      year,
+      schedule.dayMode,
+    );
+    if (hol.applied) {
+      holidayCalendarApplied = true;
+      if (hol.clause) {
+        clauses.push(hol.clause);
+      }
+    }
+  }
+
   if (clauses.length === 0) {
     return {
       error: en
@@ -786,7 +885,7 @@ export function compileScheduleCondition(
     };
   }
 
-  return { cond: clauses.join(' && ') };
+  return { cond: clauses.join(' && '), holidayCalendarApplied };
 }
 
 function normalizeDecimalField(raw: string, label: string, enLabel: string, required: boolean, en = false): {
@@ -849,7 +948,9 @@ export function compileBillingTiersToExpr(
   tiers: BillingTierRow[],
   requestRuleExpr?: string,
   locale?: 'zh' | 'en',
-): { expr?: string; error?: string } {
+  calendarsById?: Record<string, CalendarData>,
+  targetYear?: number,
+): { expr?: string; holidayCalendarApplied?: boolean; error?: string } {
   const en = isEnLocale(locale);
   if (tiers.length === 0) {
     return { error: en ? 'At least one billing tier is required' : '至少需要一行计费设置' };
@@ -868,15 +969,19 @@ export function compileBillingTiersToExpr(
   if (fallbackLeaf.error) return { error: fallbackLeaf.error };
 
   let acc = fallbackLeaf.leaf!;
+  let holidayCalendarApplied = false;
   for (let i = lastIdx - 1; i >= 0; i--) {
     const row = tiers[i];
-    const condRes = compileScheduleCondition(row.schedule, locale);
+    const condRes = compileScheduleCondition(row.schedule, locale, calendarsById, targetYear);
     if (condRes.error || !condRes.cond) {
       return {
         error: en
           ? `Tier ${i + 1} schedule invalid: ${condRes.error || 'missing schedule condition'}`
           : `第 ${i + 1} 行时段设置无效：${condRes.error || '缺少时段条件'}`,
       };
+    }
+    if (condRes.holidayCalendarApplied) {
+      holidayCalendarApplied = true;
     }
     const leafRes = compileTierLeafExpr({ ...row, isFallback: false }, i, en);
     if (leafRes.error) return { error: en ? `Tier ${i + 1}: ${leafRes.error}` : `第 ${i + 1} 行：${leafRes.error}` };
@@ -889,13 +994,15 @@ export function compileBillingTiersToExpr(
   }
 
   const finalExpr = requestRuleExpr ? `(${acc}) * ${requestRuleExpr}` : acc;
-  return { expr: finalExpr };
+  return { expr: finalExpr, holidayCalendarApplied };
 }
 
 export function compileTargetTiersToNewApiPayload(
   tiers: BillingTierRow[],
   requestRuleExpr?: string,
   locale?: 'zh' | 'en',
+  calendarsById?: Record<string, CalendarData>,
+  targetYear?: number,
 ): {
   mode: 'ratio' | 'tiered_expr';
   payload?: Record<string, string>;
@@ -906,6 +1013,7 @@ export function compileTargetTiersToNewApiPayload(
     CreateCacheRatio?: string;
   };
   exprPreview?: string;
+  holidayCalendarApplied?: boolean;
   error?: string;
 } {
   const en = isEnLocale(locale);
@@ -938,7 +1046,7 @@ export function compileTargetTiersToNewApiPayload(
     };
   }
 
-  const exprRes = compileBillingTiersToExpr(tiers, requestRuleExpr, locale);
+  const exprRes = compileBillingTiersToExpr(tiers, requestRuleExpr, locale, calendarsById, targetYear);
   if (exprRes.error || !exprRes.expr) {
     return {
       mode: 'tiered_expr',
@@ -952,6 +1060,7 @@ export function compileTargetTiersToNewApiPayload(
       'billing_setting.billing_expr': exprRes.expr,
     },
     exprPreview: exprRes.expr,
+    holidayCalendarApplied: exprRes.holidayCalendarApplied,
   };
 }
 
@@ -1048,10 +1157,14 @@ export function inferOfficialPeakSchedule(
           ? 'weekends'
           : 'everyday';
     if (wins.length > 0) {
+      const excludeHolidays = Boolean(sched.exclude_holidays);
+      const calendarId = typeof sched.calendar_id === 'string' && sched.calendar_id.trim() ? sched.calendar_id.trim() : undefined;
       const peakSpec = createDefaultSchedule({
         timezone: tz,
         dayMode,
         windows: wins,
+        excludeHolidays,
+        calendarId,
         dirty: true,
       });
       const autoPeakSummary = formatTimeConditionLabel(
@@ -1093,10 +1206,14 @@ export function inferOfficialPeakSchedule(
           { start: '09:00', end: '12:00' },
           { start: '14:00', end: '18:00' },
         ],
+        excludeHolidays: true,
+        calendarId: 'cn-public-holidays',
         dirty: true,
       }),
-      peakSummary: en ? 'Workdays 09:00–12:00, 14:00–18:00 (UTC+8)' : '工作日 09:00–12:00, 14:00–18:00',
-      offpeakSummary: en ? 'Other hours (incl. weekends)' : '其余时段（含周末全天）',
+      peakSummary: en
+        ? 'Workdays 09:00–12:00, 14:00–18:00 (UTC+8, excl. CN holidays)'
+        : '工作日 09:00–12:00, 14:00–18:00（不含法定节假日）',
+      offpeakSummary: en ? 'Other hours (incl. weekends & holidays)' : '其余时段（含周末及法定节假日全天）',
     };
   }
 
@@ -1173,7 +1290,9 @@ export function extractReferenceTiers(
 
   const getDim = (...dims: string[]) => {
     for (const d of dims) {
-      const c = comps.find((item) => item.dimension === d && item.unit === 'token');
+      const c = comps.find(
+        (item) => item.dimension === d && (item.unit === 'token' || item.unit === 'tokens'),
+      );
       if (c && c.amount !== undefined && c.amount !== '') {
         return scaleAmountToUsdString(c.amount, c.unit_size, currency, cnyPerUsdStr, multiplierStr);
       }

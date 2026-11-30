@@ -50,8 +50,23 @@ func (a *App) catalog(r *http.Request, p []string) (any, error) {
 				models = officialModels
 			}
 			canonical, ids := canonicalModels(models)
+			profilesByModel := map[string]Object{}
+			for _, model := range models {
+				id := ids[model.ID]
+				if id == model.ID || len(object(model.Data, "capability_profiles")) == 0 {
+					continue
+				}
+				if profilesByModel[id] == nil {
+					profilesByModel[id] = Object{}
+				}
+				mergeProfiles(profilesByModel[id], object(model.Data, "capability_profiles"), true)
+			}
 			out := []Object{}
 			for _, m := range canonical {
+				if profiles := profilesByModel[m.ID]; len(profiles) > 0 {
+					m.Data = clone(m.Data)
+					mergeProfiles(m.Data, object(profiles, "capability_profiles"), true)
+				}
 				o := []Resource{}
 				pr := []Resource{}
 				for _, x := range offerings {

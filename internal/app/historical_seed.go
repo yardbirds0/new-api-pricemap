@@ -323,6 +323,9 @@ func (a *App) seedBundledResource(kind, id string, next Object) error {
 	if boolean(old.Data, "locked") || str(old.Data, "origin") != "bundled_baseline" {
 		return nil
 	}
+	if kind == "models" && old.Data["capability_profiles"] != nil {
+		normalized["capability_profiles"] = old.Data["capability_profiles"]
+	}
 	if encoded(old.Data) == encoded(normalized) {
 		return nil
 	}

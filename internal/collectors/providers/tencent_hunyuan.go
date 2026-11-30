@@ -37,6 +37,36 @@ func (p *TencentHunyuanProvider) Parse(body, url string) ([]collectors.Extracted
 		displayName string
 		baseCond    string
 		comps       map[string]collectors.ExtractedComponent
+		peakWins    []kit.TimeWindow
+		offpeakWins []kit.TimeWindow
+		schedNote   string
+	}
+
+	var pagePeakWins, pageOffpeakWins []kit.TimeWindow
+	var pageSchedNote string
+	for _, line := range strings.Split(kit.ReadableText(body), "\n") {
+		clean := strings.TrimSpace(kit.CleanTableCell(line))
+		if clean == "" {
+			continue
+		}
+		if !(strings.Contains(clean, "空闲") || strings.Contains(clean, "闲时") || strings.Contains(clean, "高峰") || strings.Contains(clean, "峰谷")) {
+			continue
+		}
+		ws := kit.ParseTimeWindowsFromText(clean)
+		if len(ws) == 0 {
+			continue
+		}
+		if strings.Contains(clean, "空闲") || strings.Contains(clean, "闲时") {
+			pageOffpeakWins = append(pageOffpeakWins, ws...)
+			if pageSchedNote == "" {
+				pageSchedNote = clean
+			}
+		} else if strings.Contains(clean, "高峰") {
+			pagePeakWins = append(pagePeakWins, ws...)
+			if pageSchedNote == "" {
+				pageSchedNote = clean
+			}
+		}
 	}
 
 	globalSeen := map[string]bool{}
@@ -174,10 +204,20 @@ func (p *TencentHunyuanProvider) Parse(body, url string) ([]collectors.Extracted
 				cond = strings.TrimSpace(row[condCol])
 			}
 			isOffpeak := false
+			var rowPeakWins, rowOffpeakWins []kit.TimeWindow
+			rowSchedNote := ""
 			if peakCol >= 0 && peakCol < len(row) {
 				pk := row[peakCol]
 				if strings.Contains(pk, "空闲") || strings.Contains(pk, "闲时") || strings.Contains(pk, "谷") {
 					isOffpeak = true
+				}
+				if ws := kit.ParseTimeWindowsFromText(pk); len(ws) > 0 {
+					if isOffpeak {
+						rowOffpeakWins = ws
+					} else {
+						rowPeakWins = ws
+					}
+					rowSchedNote = kit.CleanTableCell(pk)
 				}
 			}
 
@@ -224,11 +264,16 @@ func (p *TencentHunyuanProvider) Parse(body, url string) ([]collectors.Extracted
 					setComp("input_offpeak", inAmt)
 					setComp("output_offpeak", outAmt)
 					setComp("cache_read_offpeak", cacheReadAmt)
+					acc.offpeakWins = append(acc.offpeakWins, rowOffpeakWins...)
 				} else {
 					setComp("input", inAmt)
 					setComp("output", outAmt)
 					setComp("cache_read", cacheReadAmt)
 					setComp("cache_write", cacheWriteAmt)
+					acc.peakWins = append(acc.peakWins, rowPeakWins...)
+				}
+				if rowSchedNote != "" && acc.schedNote == "" {
+					acc.schedNote = rowSchedNote
 				}
 			}
 		}
@@ -240,8 +285,12 @@ func (p *TencentHunyuanProvider) Parse(body, url string) ([]collectors.Extracted
 				continue
 			}
 			var comps []collectors.ExtractedComponent
+			hasOffpeak := false
 			for _, d := range dimOrder {
 				if c, ok := acc.comps[d]; ok && c.Amount != "" {
+					if strings.HasSuffix(d, "_offpeak") {
+						hasOffpeak = true
+					}
 					comps = append(comps, c)
 				}
 			}
@@ -250,8 +299,35 @@ func (p *TencentHunyuanProvider) Parse(body, url string) ([]collectors.Extracted
 			if strings.TrimSpace(acc.baseCond) != "" {
 				conditions = map[string]any{"source_condition": acc.baseCond}
 			}
+			var sched map[string]any
+			if hasOffpeak {
+				peakWins := kit.NormalizeTimeWindows(acc.peakWins)
+				if len(peakWins) == 0 && len(acc.offpeakWins) > 0 {
+					peakWins = kit.ComplementDailyWindows(acc.offpeakWins)
+				}
+				if len(peakWins) == 0 && len(pagePeakWins) > 0 {
+					peakWins = kit.NormalizeTimeWindows(pagePeakWins)
+				}
+				if len(peakWins) == 0 && len(pageOffpeakWins) > 0 {
+					peakWins = kit.ComplementDailyWindows(pageOffpeakWins)
+				}
+				if len(peakWins) > 0 {
+					note := acc.schedNote
+					if note == "" {
+						note = pageSchedNote
+					}
+					sched = kit.BuildPeakOffpeakSchedule(kit.ScheduleSpec{
+						Timezone:          "Asia/Shanghai",
+						PeakDayMode:       "everyday",
+						PeakWindows:       peakWins,
+						DefaultMultiplier: kit.ComputeUniformOffpeakMultiplier(comps),
+						SourceNote:        note,
+					})
+				}
+			}
 			models = append(models, collectors.ExtractedModel{
 				Conditions:  conditions,
+				Schedule:    sched,
 				OfficialID:  id,
 				DisplayName: acc.displayName,
 				Currency:    "CNY",

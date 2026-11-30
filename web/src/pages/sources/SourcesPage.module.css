@@ -446,3 +446,57 @@
   color: var(--meta);
   font-size: 12px;
 }
+
+.target-summary-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.target-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 6px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-soft);
+  background: var(--surface);
+  color: var(--fg-2);
+  font-size: 11px;
+  line-height: 1.45;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.target-pill-btn:hover {
+  border-color: var(--brand, var(--accent));
+  color: var(--brand, var(--accent));
+}
+
+.target-pill-active {
+  border-color: color-mix(in srgb, var(--success, #16a34a) 35%, var(--border));
+  color: var(--fg);
+}
+
+.target-pill-auth {
+  border-color: color-mix(in srgb, var(--warn, #d97706) 38%, var(--border));
+  color: var(--fg-2);
+}
+
+.drawer-section-divider {
+  margin-top: 4px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.drawer-section-title {
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--fg);
+}

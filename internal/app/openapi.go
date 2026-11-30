@@ -13,11 +13,31 @@ func openAPI() Object {
 		"Instance":       Object{"type": "object", "required": []string{"base_url"}, "properties": Object{"name": stringField, "base_url": Object{"type": "string", "format": "uri"}, "user_id": Object{"type": "integer"}, "admin_token": Object{"type": "string", "writeOnly": true}, "inference_token": Object{"type": "string", "writeOnly": true}, "allow_legacy_writes": Object{"type": "boolean", "default": false}}},
 		"Model":          Object{"type": "object", "required": []string{"official_id", "publisher_id"}, "properties": Object{"official_id": stringField, "publisher_id": stringField, "display_name": stringField, "source_id": stringField, "identity_status": Object{"type": "string", "enum": []string{"verified", "provider_id_only", "pending"}}, "locked": Object{"type": "boolean"}, "evidence_ids": Object{"type": "array", "items": stringField}}},
 		"PriceComponent": Object{"type": "object", "required": []string{"dimension", "amount", "unit", "unit_size"}, "properties": Object{"dimension": stringField, "amount": Object{"type": "string", "example": "2.50"}, "unit": stringField, "unit_size": Object{"type": "string", "example": "1000000"}, "schedule_exempt": Object{"type": "boolean"}}},
-		"Price":          Object{"type": "object", "required": []string{"model_id", "provider_id", "currency", "basis", "components"}, "properties": Object{"model_id": stringField, "provider_id": stringField, "currency": stringField, "basis": Object{"type": "string", "enum": []string{"official", "channel", "retail"}}, "components": Object{"type": "array", "items": ref("PriceComponent")}, "conditions": free, "schedule": free, "locked": Object{"type": "boolean"}}},
+		"Price":          Object{"type": "object", "required": []string{"model_id", "provider_id", "currency", "basis", "components"}, "properties": Object{"model_id": stringField, "provider_id": stringField, "currency": stringField, "basis": Object{"type": "string", "enum": []string{"official", "channel", "retail"}}, "components": Object{"type": "array", "items": ref("PriceComponent")}, "conditions": free, "schedule": free, "extended_pricing": free, "locked": Object{"type": "boolean"}}},
 		"AgentConfig":    Object{"type": "object", "required": []string{"instance_id", "channel_id", "model"}, "properties": Object{"instance_id": stringField, "channel_id": stringField, "model": stringField, "context_window": Object{"type": "integer"}, "max_tokens": Object{"type": "integer"}}},
 		"JobInput":       Object{"type": "object", "required": []string{"type", "input"}, "properties": Object{"type": Object{"type": "string", "enum": []string{"agent", "refresh_source", "sync_channels", "apply_change", "rollback_change"}}, "input": free}},
 		"Quote":          Object{"type": "object", "required": []string{"usage"}, "properties": Object{"price_id": stringField, "price": ref("Price"), "usage": Object{"type": "object", "additionalProperties": Object{"type": "string"}, "example": Object{"input": "1000000", "output": "500000"}}, "at": Object{"type": "string", "format": "date-time"}, "input_includes_cache": Object{"type": "boolean"}, "region": stringField, "context_tokens": Object{"type": "integer"}, "markup_multiplier": stringField, "group_multiplier": stringField, "fx_rate": stringField, "target_currency": stringField}},
 	}
+	schemas["CapabilityFact"] = Object{"type": "object", "required": []string{"value", "origin"}, "properties": Object{
+		"value": Object{}, "origin": stringField, "url": stringField, "checked_at": stringField, "evidence_id": stringField,
+	}}
+	schemas["CapabilityProfile"] = Object{"type": "object", "properties": Object{
+		"scope": stringField, "provider_id": stringField, "conditions": free,
+		"fields": Object{"type": "object", "additionalProperties": ref("CapabilityFact")},
+	}}
+	object(object(schemas, "Model"), "properties")["capability_profiles"] = Object{"type": "object", "additionalProperties": ref("CapabilityProfile")}
+	schemas["SourceTarget"] = Object{"type": "object", "required": []string{"id", "role", "url"}, "properties": Object{
+		"id": stringField, "role": Object{"type": "string", "enum": []string{"pricing", "release_dates", "capabilities", "performance"}},
+		"url": stringField, "label": stringField, "enabled": Object{"type": "boolean", "default": true}, "auth": free, "parser": free,
+		"legacy": Object{"type": "boolean", "readOnly": true}, "credential_configured": Object{"type": "boolean", "readOnly": true}, "latest": free,
+	}}
+	schemas["Source"] = Object{"type": "object", "properties": Object{
+		"targets": Object{"type": "array", "items": ref("SourceTarget")},
+	}}
+	schemas["SourceTargets"] = Object{"type": "object", "properties": Object{
+		"source_id": stringField, "version": Object{"type": "integer"}, "enabled": Object{"type": "boolean"},
+		"items": Object{"type": "array", "items": ref("SourceTarget")},
+	}}
 	paths := Object{}
 	parameter := func(name, in string, required bool) Object {
 		return Object{"name": name, "in": in, "required": required, "schema": stringField}
@@ -33,7 +53,7 @@ func openAPI() Object {
 		}
 		op := Object{"summary": summary, "operationId": method + "_" + path, "responses": responses}
 		parameters := []Object{}
-		for _, name := range []string{"id", "channel_id"} {
+		for _, name := range []string{"id", "channel_id", "target_id"} {
 			if contains(path, "{"+name+"}") {
 				parameters = append(parameters, parameter(name, "path", true))
 			}
@@ -57,6 +77,8 @@ func openAPI() Object {
 	for _, kind := range []string{"instances", "sources", "models", "offerings", "prices", "mappings", "agent-configs", "schedules", "calendars", "decisions", "settings"} {
 		schema := any(free)
 		switch kind {
+		case "sources":
+			schema = ref("Source")
 		case "instances":
 			schema = ref("Instance")
 		case "models":
@@ -80,10 +102,13 @@ func openAPI() Object {
 		add(base+"/{id}", "delete", "删除本地记录", nil, free, true)
 		add(base+"/{id}/history", "get", "历史版本", nil, Object{"type": "array", "items": ref("Resource")}, false)
 	}
-	for _, row := range [][]string{{"instances", "probe"}, {"instances", "sync"}, {"instances", "inference-token"}, {"sources", "refresh"}, {"sources", "discover"}, {"agent-configs", "test"}} {
+	for _, row := range [][]string{{"instances", "probe"}, {"instances", "sync"}, {"instances", "inference-token"}, {"sources", "refresh"}, {"sources", "discover"}, {"sources", "openrouter-fallback"}, {"calendars", "refresh"}, {"agent-configs", "test"}} {
 		add("/api/v1/"+row[0]+"/{id}/"+row[1], "post", row[0]+" "+row[1], free, free, false)
 	}
 	add("/api/v1/sources/{id}/fetch-history", "get", "读取价格源每次抓取历史记录", nil, free, false)
+	add("/api/v1/sources/{id}/targets", "get", "读取厂商采集入口、凭据状态及各入口最新结果", nil, ref("SourceTargets"), false)
+	add("/api/v1/sources/{id}/targets/{target_id}/refresh", "post", "独立刷新一条采集入口", nil, ref("Resource"), false)
+	add("/api/v1/sources/{id}/targets/{target_id}/credential", "post", "加密保存单条入口的 API Key", Object{"type": "object", "required": []string{"api_key"}, "properties": Object{"api_key": Object{"type": "string", "writeOnly": true}}}, free, false)
 	add("/api/v1/instances/{id}/site-pricing", "get", "读取当前站点模型的远端定价配置快照", nil, free, false)
 	add("/api/v1/instances/{id}/channels/{channel_id}/models", "post", "读取渠道配置中的模型和映射", free, free, false)
 	add("/api/v1/instances/{id}/channels/{channel_id}/upstream-models", "post", "调用 New API 扫描该渠道上游并保存本地发现项", free, free, false)
@@ -99,6 +124,17 @@ func openAPI() Object {
 	add("/api/v1/pricing/exchange-rate", "get", "读取当前 USD/CNY 折算汇率与来源", nil, free, false)
 	add("/api/v1/pricing/exchange-rate", "put", "手动保存 USD/CNY 折算汇率", free, free, false)
 	add("/api/v1/pricing/exchange-rate/refresh", "post", "从公开汇率源同步最新 USD/CNY 汇率", free, free, false)
+	add("/api/v1/pricing/openrouter-crosscheck", "get", "以 OpenRouter 渠道价对海外闭源主力厂商（OpenAI/Anthropic/Google/xAI）执行交叉校验", nil, free, false)
+	crossCheckOp := paths["/api/v1/pricing/openrouter-crosscheck"].(Object)["get"].(Object)
+	crossCheckOp["parameters"] = []Object{parameter("source_id", "query", false), parameter("include_legacy", "query", false), parameter("include_stale", "query", false)}
+	add("/api/v1/pricing/openrouter-conflicts", "get", "读取未解决的 OpenRouter 价格冲突、生效中兜底与排除历史旧版后的新发现模型", nil, free, false)
+	conflictsOp := paths["/api/v1/pricing/openrouter-conflicts"].(Object)["get"].(Object)
+	conflictsOp["parameters"] = []Object{parameter("source_id", "query", false), parameter("include_resolved", "query", false)}
+	add("/api/v1/pricing/openrouter-conflicts/resolve", "post", "处理单条 OpenRouter 价格冲突（保留官网价/采用 OpenRouter 价）或新发现模型（收入目录/忽略）", free, free, false)
+	add("/api/v1/extensions/artificial-analysis", "get", "读取全局 Artificial Analysis 跑分数据源配置（不含明文 Key）", nil, free, false)
+	add("/api/v1/extensions/artificial-analysis", "put", "保存全局 Artificial Analysis API Key 与接口地址（加密存储）", free, free, false)
+	add("/api/v1/extensions/artificial-analysis/sync", "post", "使用全局 Artificial Analysis Key 一次性同步全网模型吞吐与延迟指标", free, free, false)
+	add("/api/v1/extensions/openrouter-capabilities/sync", "post", "从 OpenRouter 免 Key 同步并补全各官方模型的上下文与能力规格", free, free, false)
 	add("/api/v1/pricing/sales-plan", "post", "计算默认/渠道/模型定价策略与独立别名，不写远端", free, free, false)
 	add("/api/v1/catalog/site-mapping-preview", "post", "从当前站点已配置模型创建渠道映射写回预览", free, ref("Resource"), false)
 	add("/api/v1/pricing/sales-preview", "post", "根据定价策略创建带版本保护的远端变更预览", free, ref("Resource"), false)

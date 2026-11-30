@@ -97,6 +97,11 @@ func sourceURLs(d Object) []string {
 			}
 		}
 	}
+	for _, target := range array(d, "targets") {
+		if row, ok := target.(map[string]any); ok && str(row, "url") != "" {
+			out = append(out, str(row, "url"))
+		}
+	}
 	return out
 }
 func allowedSourceURL(d Object, raw string) bool {
@@ -120,6 +125,10 @@ func allowedSourceURL(d Object, raw string) bool {
 	return false
 }
 func (a *App) fetchEvidence(ctx context.Context, source Resource, raw string) (Object, error) {
+	return a.fetchSourceEvidence(ctx, source, raw, nil)
+}
+
+func (a *App) fetchSourceEvidence(ctx context.Context, source Resource, raw string, target Object) (Object, error) {
 	if !allowedSourceURL(source.Data, raw) {
 		return nil, bad("目标 URL 域名不属于该价格源配置的官方安全域名")
 	}
@@ -128,18 +137,44 @@ func (a *App) fetchEvidence(ctx context.Context, source Resource, raw string) (O
 		return nil, e
 	}
 	req.Header.Set("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36")
+	var secret string
+	if auth := str(object(target, "auth"), "type"); auth != "" {
+		base, _ := url.Parse(str(target, "url"))
+		if req.URL.Scheme != "https" || !strings.EqualFold(req.URL.Host, base.Host) {
+			return nil, bad("带凭据的抓取只能访问配置的 HTTPS 主机")
+		}
+		secret, e = a.store.Secret(sourceTargetSecretRef(source.ID, target))
+		if e != nil {
+			return nil, bad("该采集入口尚未保存凭据")
+		}
+		if auth == "bearer" {
+			req.Header.Set("Authorization", "Bearer "+secret)
+		} else {
+			req.Header.Set(auth, secret)
+		}
+		if version := str(target, "anthropic_version"); version != "" {
+			req.Header.Set("anthropic-version", version)
+		}
+	}
 	if (str(object(source.Data, "parser"), "type") == "kimi_static_tables" || strings.Contains(raw, "platform.kimi.")) && strings.HasSuffix(raw, "/pricing/chat") {
 		req.Header.Set("Accept", "text/html")
 	}
 	client := *a.client
 	client.CheckRedirect = func(req *http.Request, via []*http.Request) error {
-		if len(via) > 5 || !allowedSourceURL(source.Data, req.URL.String()) {
+		if len(via) > 5 || !allowedSourceURL(source.Data, req.URL.String()) ||
+			(secret != "" && (req.URL.Scheme != "https" || !strings.EqualFold(req.URL.Host, via[0].URL.Host) ||
+				!validTargetURL(req.URL.String()) || strings.Contains(req.URL.String(), secret) || strings.Contains(req.URL.String(), url.QueryEscape(secret)))) {
 			return bad("网页重定向跳出了该价格源允许的官方域名范围")
 		}
 		return nil
 	}
 	resp, e := client.Do(req)
 	if e != nil {
+		if secret != "" {
+			if requestError, ok := e.(*url.Error); ok {
+				return nil, fmt.Errorf("采集入口请求失败：%s", strings.ReplaceAll(requestError.Err.Error(), secret, "[REDACTED]"))
+			}
+		}
 		return nil, e
 	}
 	defer resp.Body.Close()
@@ -159,6 +194,11 @@ func (a *App) fetchEvidence(ctx context.Context, source Resource, raw string) (O
 	}
 	if len(body) == 0 || int64(len(body)) > maxBytes {
 		return nil, bad("价格源响应内容为空或超出单页大小上限")
+	}
+	if secret != "" {
+		text := strings.ReplaceAll(string(body), secret, "[REDACTED]")
+		escaped := encoded(secret)
+		body = []byte(strings.ReplaceAll(text, escaped[1:len(escaped)-1], "[REDACTED]"))
 	}
 	ct := resp.Header.Get("Content-Type")
 	if strings.Contains(ct, "image/") || strings.Contains(ct, "application/pdf") {
@@ -188,6 +228,18 @@ func lookup(v any, path string) any {
 	return v
 }
 func (a *App) refreshSource(ctx context.Context, job, id string) (any, error) {
+	return a.refreshSourceTarget(ctx, job, id, "")
+}
+
+func (a *App) refreshSourceTarget(ctx context.Context, job, id, targetID string) (any, error) {
+	slot, _ := a.sourceRefresh.LoadOrStore(id, make(chan struct{}, 1))
+	gate := slot.(chan struct{})
+	select {
+	case gate <- struct{}{}:
+		defer func() { <-gate }()
+	case <-ctx.Done():
+		return nil, ctx.Err()
+	}
 	source, e := a.store.Get("sources", id)
 	if e != nil {
 		return nil, e
@@ -195,23 +247,47 @@ func (a *App) refreshSource(ctx context.Context, job, id string) (any, error) {
 	if !boolean(source.Data, "enabled") {
 		return nil, bad("该价格源当前已停用")
 	}
-	previous, e := a.store.List("prices")
-	if e != nil {
-		return nil, e
+	if targetID != "" {
+		target, e := a.refreshableTarget(id, targetID)
+		if e != nil {
+			return nil, e
+		}
+		return a.runSourceTarget(ctx, job, source, target)
 	}
-	for _, old := range previous {
-		if str(old.Data, "source_id") == id && str(old.Data, "origin") == "collector" && !boolean(old.Data, "locked") {
-			old.Data["stale"] = true
-			old.Data["stale_reason"] = "尚未在最近一次价格源抓取中确认"
-			if _, e = a.store.Put(old.Kind, old.ID, old.Data, old.Version); e != nil {
-				return nil, e
+	return a.refreshLegacySource(ctx, job, source, sourceURLsForRole(source, "pricing"), sourceURLsForRole(source, "release_dates"), true, nil)
+}
+
+func (a *App) refreshLegacySource(ctx context.Context, job string, source Resource, urls, releaseURLs []string, full bool, priceParser Object) (any, error) {
+	id := source.ID
+	parser := object(source.Data, "parser")
+	overridePriceParser := len(priceParser) > 0
+	if overridePriceParser {
+		parser = priceParser
+	}
+	if full && len(urls) > 0 {
+		previous, e := a.store.List("prices")
+		if e != nil {
+			return nil, e
+		}
+		for _, old := range previous {
+			if str(old.Data, "source_id") == id && str(old.Data, "origin") == "collector" && !boolean(old.Data, "locked") {
+				old.Data["stale"] = true
+				old.Data["stale_reason"] = "尚未在最近一次价格源抓取中确认"
+				if _, e = a.store.Put(old.Kind, old.ID, old.Data, old.Version); e != nil {
+					return nil, e
+				}
 			}
 		}
 	}
-	urls := targetPricingURLs(source)
-	releaseURLs := targetReleaseDateURLs(source)
-	if len(urls) == 0 && len(releaseURLs) == 0 {
-		return nil, bad("该价格源未配置可抓取的定价地址或发布日期地址")
+	existingModelsBefore := map[string]bool{}
+	if full {
+		if allM, mErr := a.store.List("models"); mErr == nil {
+			for _, m := range allM {
+				if str(m.Data, "source_id") == id {
+					existingModelsBefore[m.ID] = true
+				}
+			}
+		}
 	}
 	evidence := []Object{}
 	errors := []string{}
@@ -220,6 +296,7 @@ func (a *App) refreshSource(ctx context.Context, job, id string) (any, error) {
 	seenDocModels := map[string]bool{}
 	fetchedBodies := map[string]string{}
 	fetchedEvByURL := map[string]Object{}
+	releaseEvByURL := map[string]Object{}
 	for index := 0; index < len(urls); index++ {
 		raw := urls[index]
 		if visited[raw] {
@@ -248,17 +325,19 @@ func (a *App) refreshSource(ctx context.Context, job, id string) (any, error) {
 		_, _ = a.store.Event(job, "source.fetched", ev)
 
 		// 1. Registered dedicated provider collector
-		if _, isRegistered := collectors.Get(source.ID); isRegistered {
+		if _, isRegistered := collectors.Get(source.ID); isRegistered && !overridePriceParser {
 			n, pe := a.parseDocumentPrices(source, ev, body, seenDocModels)
 			normalized += n
 			if pe != nil {
 				errors = append(errors, pe.Error())
+			} else if source.ID == "openrouter" && n > 0 {
+				_, _ = a.enrichCapabilitiesFromOpenRouterBody(body, raw, str(ev, "id"))
+				_ = a.reconcileOpenRouterStandardEndpoints(ctx, source, raw, nil)
 			}
 			continue
 		}
 
 		// 2. Generic json_models recipe
-		parser := object(source.Data, "parser")
 		parserType := str(parser, "type")
 		matchesPage := str(parser, "url") == "" || str(parser, "url") == raw
 		if !matchesPage && str(parser, "next_path") != "" {
@@ -321,6 +400,7 @@ func (a *App) refreshSource(ctx context.Context, job, id string) (any, error) {
 				relBody = cachedBody
 				if cachedEv, ok2 := fetchedEvByURL[rawRel]; ok2 {
 					relEvID = str(cachedEv, "id")
+					releaseEvByURL[rawRel] = cachedEv
 				}
 			} else {
 				ev, fe := a.fetchEvidence(ctx, source, rawRel)
@@ -333,6 +413,7 @@ func (a *App) refreshSource(ctx context.Context, job, id string) (any, error) {
 				delete(ev, "body")
 				ev["role"] = "release_dates"
 				relEvID = str(ev, "id")
+				releaseEvByURL[rawRel] = ev
 				evidence = append(evidence, ev)
 				_, _ = a.store.Event(job, "source.fetched", ev)
 			}
@@ -369,28 +450,94 @@ func (a *App) refreshSource(ctx context.Context, job, id string) (any, error) {
 	if dateErr != nil {
 		errors = append(errors, dateErr.Error())
 	}
+	result := Object{"source_id": id, "evidence": evidence, "normalized_models": normalized, "release_dates_updated": updatedDates, "errors": errors, "status": fetchStatus(len(evidence), len(errors), normalized+updatedDates), "retained_previous_data": true}
+	if !full {
+		return result, nil
+	}
+	results := []Object{}
+	for _, target := range configuredSourceTargets(source) {
+		if !sourceTargetEnabled(target) || str(target, "url") == "" {
+			continue
+		}
+		if len(object(target, "auth")) > 0 {
+			if _, err := a.store.Secret(sourceTargetSecretRef(id, target)); err != nil {
+				continue
+			}
+		}
+		if err := ctx.Err(); err != nil {
+			return nil, err
+		}
+		targetResult, targetErr := a.runSourceTarget(ctx, job, source, target)
+		if targetResult != nil {
+			results = append(results, targetResult)
+		}
+		if targetErr != nil && (targetResult == nil || str(targetResult, "status") != "failed") {
+			return result, targetErr
+		}
+		for _, item := range array(targetResult, "evidence") {
+			if ev, ok := item.(map[string]any); ok {
+				evidence = append(evidence, ev)
+			}
+		}
+		errors = append(errors, stringsFromField(targetResult, "errors")...)
+		normalized += int(integer(targetResult, "normalized_models"))
+		updatedDates += int(integer(targetResult, "release_dates_updated"))
+	}
+	result["targets"] = results
+	if len(urls) == 0 && len(releaseURLs) == 0 && len(results) == 0 {
+		return nil, bad("该厂商没有配置可刷新的 URL")
+	}
+	result["evidence"], result["errors"] = evidence, errors
+	result["normalized_models"], result["release_dates_updated"] = normalized, updatedDates
+	newModelsAdded := 0
+	if allM, mErr := a.store.List("models"); mErr == nil {
+		for _, m := range allM {
+			if str(m.Data, "source_id") == id && !existingModelsBefore[m.ID] {
+				newModelsAdded++
+			}
+		}
+	}
+	result["new_models_added"] = newModelsAdded
 	// Missing entries stay stale; a partial scrape must not delete referenced identities.
 	current, e := a.store.Get("sources", id)
 	if e != nil {
 		return nil, e
 	}
 	checkedAt := now()
+	a.syncLegacyTargetStates(current, fetchedEvByURL, releaseEvByURL, normalized, updatedDates, errors, checkedAt)
 	current.Data["last_checked_at"] = checkedAt
 	current.Data["last_errors"] = errors
 	current.Data["latest_evidence"] = evidence
-	current.Data["status"] = "fetched_requires_extraction"
-	if normalized > 0 || updatedDates > 0 {
-		current.Data["status"] = "normalized"
+	recordsMatched := 0
+	for _, item := range array(result, "targets") {
+		recordsMatched += int(integer(asCapabilityObject(item), "records_matched"))
 	}
-	if len(errors) > 0 {
-		current.Data["status"] = "partial_failure"
-	}
-	if len(evidence) == 0 {
-		current.Data["status"] = "failed"
-	} else {
+	current.Data["status"] = fetchStatus(len(evidence), len(errors), normalized+updatedDates+recordsMatched)
+	if len(evidence) > 0 {
 		current.Data["last_success_at"] = checkedAt
 	}
 	current.Data["normalized_models"] = normalized
+
+	crossCheck, fallback := a.autoHandleOpenRouterOnSourceRefresh(ctx, job, id, urls, normalized, errors, checkedAt)
+	if crossCheck != nil {
+		current.Data["openrouter_crosscheck"] = crossCheck
+		result["openrouter_crosscheck"] = crossCheck
+		if prevFB := object(current.Data, "openrouter_fallback"); boolean(prevFB, "active") {
+			nextFB := clone(prevFB)
+			nextFB["active"] = false
+			nextFB["resolved_at"] = checkedAt
+			current.Data["openrouter_fallback"] = nextFB
+		}
+	}
+	if fallback != nil {
+		current.Data["openrouter_fallback"] = fallback
+		result["openrouter_fallback"] = fallback
+	}
+	if calStatus := a.ensureSourceScheduleCalendars(ctx, id, urls); calStatus != nil {
+		current.Data["calendar_status"] = calStatus
+		result["calendar_status"] = calStatus
+	}
+
 	_, e = a.store.Put(current.Kind, current.ID, current.Data, current.Version)
 	if e != nil {
 		return nil, e
@@ -400,14 +547,17 @@ func (a *App) refreshSource(ctx context.Context, job, id string) (any, error) {
 		primaryURL = urls[0]
 	} else if len(releaseURLs) > 0 {
 		primaryURL = releaseURLs[0]
+	} else if len(results) > 0 {
+		primaryURL = str(results[0], "url")
 	}
 	if _, he := a.store.AppendSourceFetchHistory(id, checkedAt, "live_fetch", str(current.Data, "status"), primaryURL, normalized, evidence, errors); he != nil {
 		return nil, he
 	}
 	if len(evidence) == 0 {
-		return nil, fmt.Errorf("所有价格源页面抓取均失败：%s", strings.Join(errors, "；"))
+		return result, fmt.Errorf("所有价格源页面抓取均失败：%s", strings.Join(errors, "；"))
 	}
-	return Object{"source_id": id, "evidence": evidence, "normalized_models": normalized, "release_dates_updated": updatedDates, "errors": errors, "status": current.Data["status"], "retained_previous_data": true}, nil
+	result["status"] = current.Data["status"]
+	return result, nil
 }
 
 func (a *App) getSourceFetchHistory(id string) (any, error) {
@@ -638,6 +788,9 @@ func (a *App) upsertCollected(kind, id string, d Object) error {
 				}
 			}
 			if kind == "models" {
+				if profiles, ok := old.Data["capability_profiles"]; ok {
+					next["capability_profiles"] = profiles
+				}
 				if merged := kit.MergeReleaseDate(str(old.Data, "released_at"), str(next, "released_at")); merged != "" {
 					next["released_at"] = merged
 				}

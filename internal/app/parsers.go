@@ -145,6 +145,16 @@ func mapOrgNamespaceToPublisher(org string) (string, bool) {
 		return "meituan-longcat", true
 	case "arcee-ai", "arcee":
 		return "arcee", true
+	case "meta-llama", "meta", "meta-models":
+		return "meta", true
+	case "amazon":
+		return "amazon-nova", true
+	case "writer":
+		return "writer", true
+	case "inception":
+		return "inception", true
+	case "perplexity":
+		return "perplexity", true
 	}
 	return "", false
 }
@@ -416,6 +426,7 @@ func (a *App) parseDocumentPrices(source Resource, ev Object, body string, seenM
 			"provider_model_id": m.ProviderModelID,
 			"conditions":        m.Conditions,
 			"schedule":          m.Schedule,
+			"extended_pricing":  m.ExtendedPricing,
 			"legacy":            m.Legacy,
 			"legacy_note":       m.LegacyNote,
 			"released_at":       m.ReleasedAt,
@@ -527,6 +538,9 @@ func (a *App) upsertExtractedModelAndPrice(
 		}
 		if s := object(metadata[0], "schedule"); len(s) > 0 {
 			priceObj["schedule"] = s
+		}
+		if ep := object(metadata[0], "extended_pricing"); len(ep) > 0 {
+			priceObj["extended_pricing"] = ep
 		}
 	}
 	if e := a.upsertCollected("prices", pid, priceObj); e != nil {

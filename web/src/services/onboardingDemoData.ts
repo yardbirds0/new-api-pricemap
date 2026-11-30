@@ -964,6 +964,36 @@ export function resolveOnboardingDemoRequest<T>(
   if (pathname.endsWith('/fetch-history')) {
     return ok({ source_id: 'openai', items: [], total: 0 });
   }
+  const targetsMatch = pathname.match(/^\/sources\/([^/]+)\/targets$/);
+  if (targetsMatch) {
+    const sourceId = decodeURIComponent(targetsMatch[1]);
+    const matched = DEMO_SOURCES.find((s) => s.id === sourceId);
+    const items = [];
+    if (matched?.data.pricing?.urls?.[0]) {
+      items.push({
+        id: `legacy-pricing-demo`,
+        role: 'pricing',
+        url: matched.data.pricing.urls[0],
+        enabled: true,
+        legacy: true,
+      });
+    }
+    if (matched?.data.release_dates?.urls?.[0]) {
+      items.push({
+        id: `legacy-release_dates-demo`,
+        role: 'release_dates',
+        url: matched.data.release_dates.urls[0],
+        enabled: true,
+        legacy: true,
+      });
+    }
+    return ok({
+      source_id: sourceId,
+      version: matched?.version ?? 1,
+      enabled: matched?.data.enabled ?? true,
+      items,
+    });
+  }
 
   return ok({ items: [], total: 0, offset: 0, limit: 0 });
 }

@@ -18,6 +18,11 @@ func (a *App) startJob(kind string, input Object) (Resource, error) {
 	default:
 		return Resource{}, bad("不支持的任务类型")
 	}
+	if kind == "refresh_source" && str(input, "target_id") != "" {
+		if _, e := a.refreshableTarget(str(input, "source_id"), str(input, "target_id")); e != nil {
+			return Resource{}, e
+		}
+	}
 	if kind == "agent" {
 		if str(input, "config_id") == "" || strings.TrimSpace(str(input, "message")) == "" {
 			return Resource{}, bad("请提供智能体配置 config_id 与消息内容 message")
@@ -89,7 +94,7 @@ func (a *App) launch(j Resource) {
 		input := object(j.Data, "input")
 		switch str(j.Data, "type") {
 		case "refresh_source":
-			result, e = a.refreshSource(ctx, j.ID, str(input, "source_id"))
+			result, e = a.refreshSourceTarget(ctx, j.ID, str(input, "source_id"), str(input, "target_id"))
 		case "sync_channels":
 			result, e = a.syncChannels(ctx, j.ID, str(input, "instance_id"))
 		case "agent":

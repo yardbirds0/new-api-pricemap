@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"regexp"
 	"strings"
+	"unicode/utf8"
 
 	"new-api-pricemap/internal/collectors"
 	"new-api-pricemap/internal/collectors/kit"
@@ -33,30 +34,54 @@ var (
 	reBaichuanModelID = regexp.MustCompile(`\b(Baichuan[0-9a-zA-Z\-_]+)\b`)
 	reBaichuanIn      = regexp.MustCompile(`输入[：:\s]*([0-9]+(?:\.[0-9]+)?)\s*元\s*/\s*千\s*tokens`)
 	reBaichuanOut     = regexp.MustCompile(`输出[：:\s]*([0-9]+(?:\.[0-9]+)?)\s*元\s*/\s*千\s*tokens`)
-	reBaichuanOffpeak = regexp.MustCompile(`00:00[^0-9元]{0,25}?([0-9]+(?:\.[0-9]+)?)\s*元\s*/\s*千\s*tokens`)
-	reBaichuanPeak    = regexp.MustCompile(`0?8:00[^0-9元]{0,25}?([0-9]+(?:\.[0-9]+)?)\s*元\s*/\s*千\s*tokens`)
+	reBaichuanOffpeak = regexp.MustCompile(`00:00\s*[-~～–—至到]\s*0?8:00[^0-9元]{0,25}?([0-9]+(?:\.[0-9]+)?)\s*元\s*/\s*千\s*tokens`)
+	reBaichuanPeak    = regexp.MustCompile(`0?8:00\s*[-~～–—至到]\s*(?:24:00|23:59|00:00)[^0-9元]{0,25}?([0-9]+(?:\.[0-9]+)?)\s*元\s*/\s*千\s*tokens`)
 	reBaichuanSingle  = regexp.MustCompile(`([0-9]+(?:\.[0-9]+)?)\s*元\s*/\s*千\s*tokens`)
 )
 
-func parseBaichuanPriceText(id, text string) []collectors.ExtractedComponent {
+func parseBaichuanPriceText(id, text string) ([]collectors.ExtractedComponent, map[string]any) {
 	inM := reBaichuanIn.FindStringSubmatch(text)
 	outM := reBaichuanOut.FindStringSubmatch(text)
 	if inM != nil && outM != nil {
 		return []collectors.ExtractedComponent{
 			{Dimension: "input", Amount: inM[1], UnitSize: "1000", Unit: "token"},
 			{Dimension: "output", Amount: outM[1], UnitSize: "1000", Unit: "token"},
-		}
+		}, nil
 	}
 
 	offM := reBaichuanOffpeak.FindStringSubmatch(text)
 	peakM := reBaichuanPeak.FindStringSubmatch(text)
 	if offM != nil && peakM != nil {
-		return []collectors.ExtractedComponent{
+		comps := []collectors.ExtractedComponent{
 			{Dimension: "input", Amount: peakM[1], UnitSize: "1000", Unit: "token"},
 			{Dimension: "input_offpeak", Amount: offM[1], UnitSize: "1000", Unit: "token"},
 			{Dimension: "output", Amount: peakM[1], UnitSize: "1000", Unit: "token"},
 			{Dimension: "output_offpeak", Amount: offM[1], UnitSize: "1000", Unit: "token"},
 		}
+		peakWins := kit.ParseTimeWindowsFromText(peakM[0])
+		if len(peakWins) == 0 {
+			if offWins := kit.ParseTimeWindowsFromText(offM[0]); len(offWins) > 0 {
+				peakWins = kit.ComplementDailyWindows(offWins)
+			}
+		}
+		if len(peakWins) == 0 {
+			for _, w := range kit.ParseTimeWindowsFromText(text) {
+				if w.Start != "00:00" {
+					peakWins = append(peakWins, w)
+				}
+			}
+		}
+		var sched map[string]any
+		if len(peakWins) > 0 {
+			sched = kit.BuildPeakOffpeakSchedule(kit.ScheduleSpec{
+				Timezone:          "Asia/Shanghai",
+				PeakDayMode:       "everyday",
+				PeakWindows:       peakWins,
+				DefaultMultiplier: kit.ComputeUniformOffpeakMultiplier(comps),
+				SourceNote:        kit.CleanTableCell(offM[0] + "；" + peakM[0]),
+			})
+		}
+		return comps, sched
 	}
 
 	singleM := reBaichuanSingle.FindStringSubmatch(text)
@@ -65,14 +90,14 @@ func parseBaichuanPriceText(id, text string) []collectors.ExtractedComponent {
 		if strings.Contains(strings.ToLower(id), "embedding") {
 			return []collectors.ExtractedComponent{
 				{Dimension: "input", Amount: amt, UnitSize: "1000", Unit: "token"},
-			}
+			}, nil
 		}
 		return []collectors.ExtractedComponent{
 			{Dimension: "input", Amount: amt, UnitSize: "1000", Unit: "token"},
 			{Dimension: "output", Amount: amt, UnitSize: "1000", Unit: "token"},
-		}
+		}, nil
 	}
-	return nil
+	return nil, nil
 }
 
 func (p *BaichuanProvider) Parse(body, url string) ([]collectors.ExtractedModel, error) {
@@ -110,12 +135,13 @@ func (p *BaichuanProvider) Parse(body, url string) ([]collectors.ExtractedModel,
 				if seen[id] {
 					continue
 				}
-				if comps := parseBaichuanPriceText(id, row[priceCol]); len(comps) > 0 {
+				if comps, sched := parseBaichuanPriceText(id, row[priceCol]); len(comps) > 0 {
 					seen[id] = true
 					models = append(models, collectors.ExtractedModel{
 						OfficialID:  id,
 						DisplayName: id,
 						Currency:    "CNY",
+						Schedule:    sched,
 						Components:  comps,
 					})
 				}
@@ -140,13 +166,17 @@ func (p *BaichuanProvider) Parse(body, url string) ([]collectors.ExtractedModel,
 		if end > len(body) {
 			end = len(body)
 		}
+		for end > loc[1] && end < len(body) && !utf8.RuneStart(body[end]) {
+			end--
+		}
 		snippet := kit.CleanTableCell(body[loc[1]:end])
-		if comps := parseBaichuanPriceText(id, snippet); len(comps) > 0 {
+		if comps, sched := parseBaichuanPriceText(id, snippet); len(comps) > 0 {
 			seen[id] = true
 			models = append(models, collectors.ExtractedModel{
 				OfficialID:  id,
 				DisplayName: id,
 				Currency:    "CNY",
+				Schedule:    sched,
 				Components:  comps,
 			})
 		}

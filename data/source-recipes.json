@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "checked_on": "2026-11-10",
+  "checked_on": "2026-11-19",
   "kind": "runtime_source_recipes",
   "source_count": 37,
   "public_github_repository": null,
@@ -69,7 +69,37 @@
         ],
         "retrieval": "http_get",
         "format": "markdown_or_html"
-      }
+      },
+      "targets": [
+        {
+          "id": "model-specs",
+          "role": "capabilities",
+          "url": "https://developers.openai.com/api/docs/models/all.md",
+          "parser": {
+            "type": "index",
+            "link_pattern": "^/api/docs/models/[^/]+\\.md$",
+            "detail": {
+              "type": "document",
+              "fields": {
+                "context_window": "(?mi)^- ([0-9][0-9,.]*\\s*[KkMm]?) context window",
+                "max_input_tokens": "(?mi)^- Maximum input tokens: ([0-9][0-9,.]*\\s*[KkMm]?)",
+                "max_output_tokens": "(?mi)^- ([0-9][0-9,.]*\\s*[KkMm]?) max output tokens",
+                "knowledge_cutoff": "(?mi)^- ([^\\n]+) knowledge cutoff"
+              },
+              "lists": {
+                "input_modalities": "(?mi)^- Input modalities: *([^\\n]+)",
+                "output_modalities": "(?mi)^- Output modalities: *([^\\n]+)",
+                "unsupported_modalities": "(?mi)^- Unsupported modalities: *([^\\n]+)"
+              },
+              "support": {},
+              "feature_sections": {
+                "supported features": true,
+                "unsupported features": false
+              }
+            }
+          }
+        }
+      ]
     },
     {
       "id": "anthropic",
@@ -131,7 +161,59 @@
         ],
         "retrieval": "http_get",
         "format": "markdown_or_html"
-      }
+      },
+      "targets": [
+        {
+          "id": "model-specs",
+          "role": "capabilities",
+          "url": "https://platform.claude.com/llms.txt",
+          "parser": {
+            "type": "index",
+            "link_pattern": "^/docs/en/models/[^/]+/overview\\.md$",
+            "detail": {
+              "type": "document",
+              "fields": {
+                "context_window": "(?mi)^Context window: ([0-9][0-9,.]*\\s*[KkMm]?) tokens",
+                "max_output_tokens": "(?mi)^Context window:[^\\n]*?Max output: ([0-9][0-9,.]*\\s*[KkMm]?) tokens",
+                "max_batch_output_tokens": "(?mi)^\\| \\[Max output \\(Batch API, beta\\)\\][^|]+\\|\\s*([0-9][0-9,.]*\\s*[KkMm]?)",
+                "reasoning_default": "(?mi)^\\| \\[Default effort\\][^|]+\\|\\s*`([a-z]+)`",
+                "reasoning_mode": "(?mi)^\\| \\[Thinking\\][^|]+\\|\\s*([^|\\n]+)",
+                "knowledge_cutoff": "(?mi)^\\| Reliable knowledge cutoff\\s*\\|\\s*([^|\\n]+)",
+                "training_data_cutoff": "(?mi)^\\| Training data cutoff\\s*\\|\\s*([^|\\n]+)"
+              }
+            }
+          }
+        },
+        {
+          "id": "models-api",
+          "role": "capabilities",
+          "url": "https://api.anthropic.com/v1/models",
+          "parser": {
+            "type": "json",
+            "items_path": "data",
+            "id_field": "id",
+            "fields": {
+              "max_input_tokens": "max_input_tokens",
+              "max_output_tokens": "max_tokens",
+              "pdf_input": "capabilities.pdf_input.supported",
+              "vision": "capabilities.image_input.supported",
+              "batch": "capabilities.batch.supported",
+              "reasoning_controls": "capabilities.effort",
+              "thinking_modes": "capabilities.thinking.types",
+              "structured_outputs": "capabilities.structured_outputs.supported",
+              "lifecycle": "lifecycle",
+              "retired_at": "retires_at"
+            },
+            "cursor_param": "after_id",
+            "cursor_path": "last_id",
+            "has_more_path": "has_more"
+          },
+          "anthropic_version": "2026-10-21",
+          "auth": {
+            "type": "x-api-key"
+          }
+        }
+      ]
     },
     {
       "id": "google-gemini",
@@ -194,7 +276,59 @@
         ],
         "retrieval": "http_get",
         "format": "markdown_or_html"
-      }
+      },
+      "targets": [
+        {
+          "id": "model-specs",
+          "role": "capabilities",
+          "url": "https://aistudio.google.com/docs/models.md",
+          "parser": {
+            "type": "index",
+            "link_pattern": "^/docs/models/[a-zA-Z0-9.\\-]+(?:\\.md)?$",
+            "detail": {
+              "type": "document",
+              "id_pattern": "(?ms)Model code\\s*\\{% /section %\\}\\s*\\* *`([A-Za-z0-9._-]+)`",
+              "fields": {
+                "max_input_tokens": "(?mi)\\*\\*Input token limit\\*\\* *([0-9][0-9,.]*\\s*[KkMm]?)",
+                "max_output_tokens": "(?mi)\\*\\*Output token limit\\*\\* *([0-9][0-9,.]*\\s*[KkMm]?)"
+              },
+              "lists": {
+                "input_modalities": "(?mi)\\*\\*Inputs?\\*\\* *([^\\n]+)",
+                "output_modalities": "(?mi)\\*\\*Outputs?\\*\\* *([^\\n]+)",
+                "reasoning_effort": "(?mi)label=Supported \\(([a-z, ]+)\\)"
+              },
+              "support": {
+                "function_calling": "(?i)\\[\\*\\*Function calling\\*\\*\\]\\([^\\n]+\\)\\s*\\{% badge[^\\n]*type=\"(supported|not-supported)\"",
+                "structured_outputs": "(?i)\\[\\*\\*Structured outputs\\*\\*\\]\\([^\\n]+\\)\\s*\\{% badge[^\\n]*type=\"(supported|not-supported)\"",
+                "prompt_caching": "(?i)\\[\\*\\*Context caching\\*\\*\\]\\([^\\n]+\\)\\s*\\{% badge[^\\n]*type=\"(supported|not-supported)\"",
+                "realtime": "(?i)\\[\\*\\*Live API\\*\\*\\]\\([^\\n]+\\)\\s*\\{% badge[^\\n]*type=\"(supported|not-supported)\"",
+                "file_search": "(?i)\\[\\*\\*File search\\*\\*\\]\\([^\\n]+\\)\\s*\\{% badge[^\\n]*type=\"(supported|not-supported)\""
+              }
+            }
+          }
+        },
+        {
+          "id": "models-api",
+          "role": "capabilities",
+          "url": "https://generativelanguage.googleapis.com/v1beta/models",
+          "parser": {
+            "type": "json",
+            "items_path": "models",
+            "id_field": "name",
+            "fields": {
+              "max_input_tokens": "inputTokenLimit",
+              "max_output_tokens": "outputTokenLimit",
+              "api_methods": "supportedGenerationMethods"
+            },
+            "id_prefix": "models/",
+            "cursor_param": "pageToken",
+            "cursor_path": "nextPageToken"
+          },
+          "auth": {
+            "type": "x-goog-api-key"
+          }
+        }
+      ]
     },
     {
       "id": "deepseek",
@@ -230,9 +364,9 @@
           "https://api-docs.deepseek.com/quick_start/pricing.md"
         ],
         "time_pricing": {
-          "checked_on": "2026-11-10",
+          "checked_on": "2026-11-30",
           "source_content_retrieved": true,
-          "normalized_schedule_collector_implemented": false,
+          "normalized_schedule_collector_implemented": true,
           "timezone": "Asia/Shanghai",
           "peak_weekdays": [
             "MON",
@@ -275,7 +409,7 @@
         "anonymous_status_observed": 401
       },
       "reproduction_command": "python research/source-reproducibility/probe_sources.py --recipes research/source-reproducibility/source-recipes.json --only deepseek --all-urls --output research/source-reproducibility/recheck-deepseek.json",
-      "collector_implemented": false,
+      "collector_implemented": true,
       "new_api_writeback_tested": false,
       "runtime_discovery": {
         "model_allowlist": false,
@@ -293,7 +427,55 @@
         ],
         "retrieval": "http_get",
         "format": "markdown_or_html"
-      }
+      },
+      "targets": [
+        {
+          "id": "model-specs",
+          "role": "capabilities",
+          "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing.md",
+          "parser": {
+            "type": "table",
+            "id_field": "模型",
+            "fields": {
+              "context_window": "上下文长度",
+              "max_output_tokens": "输出长度",
+              "reasoning_mode": "思考模式"
+            },
+            "transpose": true,
+            "id_trim_suffix": "(1)",
+            "value_aliases": {
+              "context_window": {
+                "1M": 1048576
+              },
+              "max_output_tokens": {
+                "最大 384K": 393216
+              }
+            }
+          }
+        },
+        {
+          "id": "models-api",
+          "role": "capabilities",
+          "url": "https://api.deepseek.com/models",
+          "parser": {
+            "type": "json",
+            "items_path": "data",
+            "id_field": "id",
+            "fields": {
+              "context_window": "context_window",
+              "max_output_tokens": "max_output_tokens",
+              "input_modalities": "input_modalities",
+              "output_modalities": "output_modalities",
+              "reasoning_effort": "effort.supported_levels",
+              "reasoning_default": "effort.default_level",
+              "api_capabilities": "api_capabilities"
+            }
+          },
+          "auth": {
+            "type": "bearer"
+          }
+        }
+      ]
     },
     {
       "id": "xai",
@@ -367,7 +549,60 @@
         ],
         "retrieval": "http_get",
         "format": "markdown_or_html"
-      }
+      },
+      "targets": [
+        {
+          "id": "model-specs",
+          "role": "capabilities",
+          "url": "https://docs.x.ai/developers/models.md",
+          "parser": {
+            "type": "table",
+            "id_field": "Model",
+            "fields": {
+              "context_window": "Context"
+            },
+            "id_pattern": "^(grok-[A-Za-z0-9.-]+)(?: \\([^)]*\\))?$"
+          }
+        },
+        {
+          "id": "models-api",
+          "role": "capabilities",
+          "url": "https://api.x.ai/v1/models",
+          "parser": {
+            "type": "json",
+            "items_path": "data",
+            "id_field": "id",
+            "fields": {
+              "context_window": "context_length",
+              "aliases": "aliases",
+              "reasoning_effort": "capabilities.reasoning_effort",
+              "reasoning_default": "capabilities.default_reasoning_effort"
+            }
+          },
+          "auth": {
+            "type": "bearer"
+          }
+        },
+        {
+          "id": "language-models",
+          "role": "capabilities",
+          "url": "https://api.x.ai/v1/language-models",
+          "parser": {
+            "type": "json",
+            "items_path": "models",
+            "id_field": "id",
+            "fields": {
+              "input_modalities": "input_modalities",
+              "output_modalities": "output_modalities",
+              "reasoning_effort": "capabilities.reasoning_effort",
+              "reasoning_default": "capabilities.default_reasoning_effort"
+            }
+          },
+          "auth": {
+            "type": "bearer"
+          }
+        }
+      ]
     },
     {
       "id": "alibaba-qwen",
@@ -441,7 +676,71 @@
         ],
         "retrieval": "http_get",
         "format": "markdown_or_html"
-      }
+      },
+      "targets": [
+        {
+          "id": "model-specs",
+          "role": "capabilities",
+          "url": "https://www.alibabacloud.com/help/en/model-studio/text-generation-model.md",
+          "profile": "service:bailian-international",
+          "conditions": {
+            "service": "Alibaba Cloud Model Studio",
+            "document_region": "international"
+          },
+          "parser": {
+            "type": "table",
+            "id_field": "Model ID",
+            "require_id_prefix": "qwen",
+            "fields": {
+              "context_window": "Context",
+              "max_output_tokens": "Max output",
+              "output_limits_by_mode_label": "Max output",
+              "reasoning": "Thinking mode",
+              "function_calling": "Function Calling",
+              "built_in_tools": "Built-in tools",
+              "structured_outputs": "Structured output",
+              "max_image_pixels_label": "Max pixels/image",
+              "max_video_duration_label": "Max video duration"
+            },
+            "boolean_fields": [
+              "reasoning",
+              "function_calling",
+              "built_in_tools",
+              "structured_outputs"
+            ]
+          }
+        },
+        {
+          "id": "models-api",
+          "role": "capabilities",
+          "url": "",
+          "label": "百炼地域与工作空间 Models API",
+          "documentation": "https://help.aliyun.com/zh/model-studio/list-models",
+          "auth": {
+            "type": "bearer"
+          },
+          "match_only": true,
+          "parser": {
+            "type": "json",
+            "items_path": "output.models",
+            "id_field": "model",
+            "page_param": "page_no",
+            "total_path": "output.total",
+            "page_size": 20,
+            "fields": {
+              "context_window": "model_info.context_window",
+              "max_input_tokens": "model_info.max_input_tokens",
+              "max_output_tokens": "model_info.max_output_tokens",
+              "max_reasoning_tokens": "model_info.max_reasoning_tokens",
+              "reasoning_max_input_tokens": "model_info.reasoning_max_input_tokens",
+              "reasoning_max_output_tokens": "model_info.reasoning_max_output_tokens",
+              "input_modalities": "inference_metadata.request_modality",
+              "output_modalities": "inference_metadata.response_modality",
+              "published_time": "published_time"
+            }
+          }
+        }
+      ]
     },
     {
       "id": "zhipu",
@@ -495,7 +794,28 @@
         ],
         "retrieval": "http_get",
         "format": "markdown_or_html"
-      }
+      },
+      "targets": [
+        {
+          "id": "model-specs",
+          "role": "capabilities",
+          "url": "https://docs.bigmodel.cn/cn/guide/start/model-overview.md",
+          "parser": {
+            "type": "table",
+            "id_field": "模型",
+            "fields": {
+              "context_window": "上下文",
+              "max_output_tokens": "最大输出",
+              "official_output_tps_up_to": "特点"
+            },
+            "require_id_prefix": "GLM-",
+            "patterns": {
+              "official_output_tps_up_to": "达\\s*([0-9]+)\\s*tokens/s"
+            }
+          },
+          "match_only": false
+        }
+      ]
     },
     {
       "id": "moonshot-kimi",
@@ -555,7 +875,40 @@
         ],
         "retrieval": "http_get",
         "format": "markdown_or_html"
-      }
+      },
+      "targets": [
+        {
+          "id": "model-specs",
+          "url": "https://platform.kimi.com/docs/models.md",
+          "role": "capabilities",
+          "parser": {
+            "type": "table",
+            "id_field": "模型名称",
+            "fields": {
+              "capability_summary": "描述"
+            }
+          }
+        },
+        {
+          "id": "models-api",
+          "role": "capabilities",
+          "url": "https://api.moonshot.cn/v1/models",
+          "parser": {
+            "type": "json",
+            "items_path": "data",
+            "id_field": "id",
+            "fields": {
+              "context_window": "context_length",
+              "vision": "supports_image_in",
+              "video_input": "supports_video_in",
+              "reasoning": "supports_reasoning"
+            }
+          },
+          "auth": {
+            "type": "bearer"
+          }
+        }
+      ]
     },
     {
       "id": "minimax-cn",
@@ -616,7 +969,22 @@
         ],
         "retrieval": "http_get",
         "format": "markdown_or_html"
-      }
+      },
+      "targets": [
+        {
+          "id": "model-specs",
+          "role": "capabilities",
+          "url": "https://platform.minimaxi.com/docs/guides/text-generation.md",
+          "parser": {
+            "type": "table",
+            "id_field": "模型名称",
+            "fields": {
+              "context_window": "上下文窗口",
+              "capability_summary": "模型介绍"
+            }
+          }
+        }
+      ]
     },
     {
       "id": "bytedance-ark",
@@ -698,7 +1066,59 @@
         ],
         "retrieval": "http_get",
         "format": "markdown_or_html"
-      }
+      },
+      "targets": [
+        {
+          "id": "model-specs",
+          "role": "capabilities",
+          "url": "https://ark.volcengine.com/models.json",
+          "parser": {
+            "type": "index",
+            "link_pattern": "^/models/[^/]+\\.md$",
+            "detail": {
+              "type": "document",
+              "fields": {
+                "version": "(?mi)^- 主版本：([^\\n]+)",
+                "model_updated_at": "(?mi)^- 更新时间：([^\\n]+)"
+              },
+              "lists": {
+                "task_types": "(?mi)^- 任务类型：([^\\n]+)"
+              }
+            },
+            "items_path": "models",
+            "link_field": "markdownUrl",
+            "filter_field": "vendor",
+            "filter_value": "字节跳动"
+          }
+        },
+        {
+          "id": "models-api",
+          "role": "capabilities",
+          "url": "https://ark.cn-beijing.volces.com/api/v3/models",
+          "parser": {
+            "type": "json",
+            "items_path": "data",
+            "id_field": "id",
+            "fields": {
+              "context_window": "token_limits.context_window",
+              "max_input_tokens": "token_limits.max_input_token_length",
+              "max_output_tokens": "token_limits.max_output_token_length",
+              "max_reasoning_tokens": "token_limits.max_reasoning_token_length",
+              "input_modalities": "modalities.input_modalities",
+              "output_modalities": "modalities.output_modalities",
+              "reasoning_effort": "effort.supported_levels",
+              "reasoning_default": "effort.default_level",
+              "features": "features",
+              "endpoints": "api_supported"
+            }
+          },
+          "match_only": true,
+          "auth": {
+            "type": "bearer"
+          },
+          "profile": "service:bytedance-ark"
+        }
+      ]
     },
     {
       "id": "tencent-hunyuan",
@@ -767,7 +1187,26 @@
       },
       "verification_level": "source_content_checked_not_complete_normalized_import",
       "publisher_id": "tencent-hunyuan",
-      "enabled": true
+      "enabled": true,
+      "targets": [
+        {
+          "id": "model-specs",
+          "role": "capabilities",
+          "url": "https://cloud.tencent.com/document/product/1823/130051",
+          "parser": {
+            "type": "table",
+            "id_field": "model（调用参数）",
+            "fields": {
+              "context_window": "上下文窗口（Token）",
+              "max_input_tokens": "最大输入（Token）",
+              "max_output_tokens": "最大输出（Token）",
+              "features_label": "能力支持"
+            },
+            "id_pattern": "([A-Za-z0-9][A-Za-z0-9._/-]+)",
+            "require_id_prefix": "hy"
+          }
+        }
+      ]
     },
     {
       "id": "stepfun",
@@ -821,7 +1260,28 @@
       },
       "verification_level": "source_content_checked_not_complete_normalized_import",
       "publisher_id": "stepfun",
-      "enabled": true
+      "enabled": true,
+      "targets": [
+        {
+          "id": "model-specs",
+          "role": "capabilities",
+          "url": "https://platform.stepfun.com/docs/zh/guides/models/list.md",
+          "parser": {
+            "type": "index",
+            "link_pattern": "^/docs/zh/guides/models/step[^/]+\\.md$",
+            "detail": {
+              "type": "document",
+              "id_pattern": "(?mi)^\\|\\s*(?:\\*\\*)?模型 ID(?:\\*\\*)?\\s*\\|\\s*`([A-Za-z0-9._-]+)`",
+              "fields": {
+                "context_window": "(?mi)^\\|\\s*(?:\\*\\*)?上下文窗口(?:\\*\\*)?\\s*\\|\\s*(?:\\*\\*)?([0-9][0-9,.]*\\s*[KkMm]?)",
+                "max_input_tokens": "(?mi)^\\|\\s*(?:\\*\\*)?最大输入(?:\\*\\*)?\\s*\\|\\s*(?:\\*\\*)?([0-9][0-9,.]*\\s*[KkMm]?)",
+                "max_output_tokens": "(?mi)^\\|\\s*(?:\\*\\*)?最大输出(?:\\*\\*)?\\s*\\|\\s*(?:\\*\\*)?([0-9][0-9,.]*\\s*[KkMm]?)",
+                "reasoning_notes": "(?mi)^\\|\\s*推理强度\\s*\\|\\s*([^|\\n]+)"
+              }
+            }
+          }
+        }
+      ]
     },
     {
       "id": "baidu-qianfan",
@@ -877,7 +1337,34 @@
         ],
         "retrieval": "http_get",
         "format": "markdown_or_html"
-      }
+      },
+      "targets": [
+        {
+          "id": "models-api",
+          "role": "capabilities",
+          "url": "https://qianfan.baidubce.com/v2/models",
+          "parser": {
+            "type": "json",
+            "items_path": "data",
+            "id_field": "id",
+            "fields": {
+              "context_window": "context_length",
+              "max_input_tokens": "prompt_tokens",
+              "max_output_tokens": "max_tokens",
+              "max_combined_output_tokens": "max_completions_tokens",
+              "input_modalities": "architecture.input_modalities",
+              "output_modalities": "architecture.output_modalities",
+              "features": "features",
+              "endpoints": "endpoints"
+            }
+          },
+          "match_only": true,
+          "auth": {
+            "type": "bearer"
+          },
+          "profile": "service:baidu-qianfan"
+        }
+      ]
     },
     {
       "id": "iflytek-spark",
@@ -938,7 +1425,26 @@
         ],
         "retrieval": "http_get",
         "format": "markdown_or_html"
-      }
+      },
+      "targets": [
+        {
+          "id": "model-specs",
+          "role": "capabilities",
+          "url": "https://www.xfyun.cn/doc/spark/Spark-X2.5%E6%A8%A1%E5%9E%8B%E4%BB%8B%E7%BB%8D.html",
+          "parser": {
+            "type": "table",
+            "id_field": "Model ID",
+            "require_id_prefix": "spark-",
+            "fields": {
+              "context_window": "上下文长度",
+              "input_modalities_label": "输入模态",
+              "output_modalities_label": "输出模态",
+              "features_label": "支持功能",
+              "model_published_at_label": "上架时间"
+            }
+          }
+        }
+      ]
     },
     {
       "id": "baichuan",
@@ -986,7 +1492,15 @@
       },
       "verification_level": "source_content_checked_not_complete_normalized_import",
       "publisher_id": "baichuan",
-      "enabled": true
+      "enabled": true,
+      "targets": [
+        {
+          "id": "model-specs",
+          "role": "capabilities",
+          "url": "",
+          "parser": {}
+        }
+      ]
     },
     {
       "id": "ant-ling",
@@ -1042,7 +1556,24 @@
         ],
         "retrieval": "http_get",
         "format": "markdown_or_html"
-      }
+      },
+      "targets": [
+        {
+          "id": "model-specs",
+          "role": "capabilities",
+          "url": "https://developer.ant-ling.com/zh-CN/docs/api-reference/",
+          "parser": {
+            "type": "table",
+            "id_field": "型号名称",
+            "require_id_prefix": "Ling-",
+            "fields": {
+              "context_window": "上下文窗口",
+              "capability_summary": "描述"
+            }
+          },
+          "documentation": "https://developer.ant-ling.com/zh-CN/docs/models/ling/"
+        }
+      ]
     },
     {
       "id": "xiaomi-mimo",
@@ -1098,7 +1629,49 @@
         ],
         "retrieval": "http_get",
         "format": "markdown_or_html"
-      }
+      },
+      "targets": [
+        {
+          "id": "model-specs",
+          "role": "capabilities",
+          "url": "https://mimo.mi.com/static/docs/quick-start/summary/model.md",
+          "parser": {
+            "type": "table",
+            "id_field": "Model ID (Model ID)",
+            "id_pattern": "(mimo-[A-Za-z0-9.-]+)",
+            "fields": {
+              "context_window": "Length Limit (token)",
+              "max_output_tokens": "Length Limit (token)",
+              "features_label": "Capability Support",
+              "rate_limits_label": "Rate Limiting"
+            },
+            "patterns": {
+              "context_window": "(?i)Context Window:\\s*([\\d,.]+[kKmM]?)",
+              "max_output_tokens": "(?i)Maximum Output:\\s*([\\d,.]+[kKmM]?)"
+            }
+          }
+        },
+        {
+          "id": "audio-specs",
+          "role": "capabilities",
+          "url": "https://mimo.mi.com/static/docs/quick-start/summary/model.md",
+          "parser": {
+            "type": "table",
+            "id_field": "Model ID",
+            "id_pattern": "(mimo-[A-Za-z0-9.-]+)",
+            "fields": {
+              "context_window": "Length Limit (token)",
+              "max_output_tokens": "Length Limit (token)",
+              "features_label": "Capability Support",
+              "rate_limits_label": "Rate Limiting"
+            },
+            "patterns": {
+              "context_window": "(?i)Context Window:\\s*([\\d,.]+[kKmM]?)",
+              "max_output_tokens": "(?i)Maximum Output:\\s*([\\d,.]+[kKmM]?)"
+            }
+          }
+        }
+      ]
     },
     {
       "id": "meituan-longcat",
@@ -1148,7 +1721,52 @@
       },
       "verification_level": "source_content_checked_not_complete_normalized_import",
       "publisher_id": "meituan-longcat",
-      "enabled": true
+      "enabled": true,
+      "targets": [
+        {
+          "id": "model-specs",
+          "role": "capabilities",
+          "url": "https://longcat.ai/platform/docs/api/model-params",
+          "parser": {
+            "type": "table",
+            "id_field": "__first_column__",
+            "fields": {
+              "context_window": "Context length",
+              "max_output_tokens": "max_tokens limit"
+            },
+            "transpose": true,
+            "patterns": {
+              "max_output_tokens": "^([\\d,]+)",
+              "context_window": "^([\\d,]+)"
+            }
+          }
+        },
+        {
+          "id": "models-api",
+          "role": "capabilities",
+          "url": "https://api.longcat.chat/openai/v1/models",
+          "auth": {
+            "type": "bearer"
+          },
+          "parser": {
+            "type": "id_list",
+            "items_path": "data",
+            "id_field": "id",
+            "detail_template": "/openai/v1/models/{model}",
+            "detail": {
+              "type": "json",
+              "single": true,
+              "id_field": "id",
+              "fields": {
+                "context_window": "context_length",
+                "input_modalities": "architecture.input_modalities",
+                "output_modalities": "architecture.output_modalities",
+                "supported_parameters": "supported_parameters"
+              }
+            }
+          }
+        }
+      ]
     },
     {
       "id": "mistral",
@@ -1207,7 +1825,48 @@
         ],
         "retrieval": "http_get",
         "format": "markdown_or_html"
-      }
+      },
+      "targets": [
+        {
+          "id": "model-specs",
+          "role": "capabilities",
+          "url": "https://docs.mistral.ai/models.md",
+          "parser": {
+            "type": "table",
+            "id_field": "API name",
+            "fields": {
+              "context_window": "Context",
+              "lifecycle": "Status",
+              "retired_at": "Retirement Date"
+            },
+            "patterns": {
+              "context_window": "^([\\d,.]+[kKmM]?)$"
+            }
+          },
+          "match_only": true,
+          "profile": "service:mistral"
+        },
+        {
+          "id": "models-api",
+          "role": "capabilities",
+          "url": "https://api.mistral.ai/v1/models",
+          "parser": {
+            "type": "json",
+            "items_path": "data",
+            "id_field": "id",
+            "fields": {
+              "context_window": "max_context_length",
+              "features": "capabilities",
+              "aliases": "aliases"
+            }
+          },
+          "match_only": true,
+          "auth": {
+            "type": "bearer"
+          },
+          "profile": "service:mistral"
+        }
+      ]
     },
     {
       "id": "cohere",
@@ -1268,7 +1927,48 @@
         ],
         "retrieval": "http_get",
         "format": "markdown_or_html"
-      }
+      },
+      "targets": [
+        {
+          "id": "model-specs",
+          "role": "capabilities",
+          "url": "https://docs.cohere.com/docs/models.md",
+          "parser": {
+            "type": "table",
+            "id_field": "Model Name",
+            "fields": {
+              "context_window": "Context Length",
+              "max_output_tokens": "Maximum Output Tokens",
+              "input_modalities_label": "Modality",
+              "endpoints_label": "Endpoints",
+              "lifecycle": "Status"
+            },
+            "require_id_prefix": "command-"
+          }
+        },
+        {
+          "id": "models-api",
+          "role": "capabilities",
+          "url": "https://api.cohere.com/v1/models",
+          "parser": {
+            "type": "json",
+            "items_path": "models",
+            "id_field": "name",
+            "fields": {
+              "context_window": "context_length",
+              "endpoints": "endpoints",
+              "features": "features",
+              "sampling_defaults": "default_sampling_parameters",
+              "deprecated": "deprecated"
+            },
+            "cursor_param": "page_token",
+            "cursor_path": "next_page_token"
+          },
+          "auth": {
+            "type": "bearer"
+          }
+        }
+      ]
     },
     {
       "id": "ai21",
@@ -1326,7 +2026,25 @@
         ],
         "retrieval": "http_get",
         "format": "markdown_or_html"
-      }
+      },
+      "targets": [
+        {
+          "id": "model-specs",
+          "role": "capabilities",
+          "url": "https://docs.ai21.com/docs/jamba-foundation-models.md",
+          "parser": {
+            "type": "table",
+            "id_field": "API Endpoint",
+            "fields": {
+              "context_window": "Max Tokens",
+              "snapshot_label": "Snapshot",
+              "version": "Version",
+              "lifecycle_end_at": "Deprecation Date"
+            },
+            "require_id_prefix": "jamba-"
+          }
+        }
+      ]
     },
     {
       "id": "upstage",
@@ -1386,7 +2104,15 @@
         ],
         "retrieval": "http_get",
         "format": "markdown_or_html"
-      }
+      },
+      "targets": [
+        {
+          "id": "model-specs",
+          "role": "capabilities",
+          "url": "",
+          "parser": {}
+        }
+      ]
     },
     {
       "id": "arcee",
@@ -1436,7 +2162,15 @@
       },
       "verification_level": "source_content_checked_not_complete_normalized_import",
       "publisher_id": "arcee",
-      "enabled": true
+      "enabled": true,
+      "targets": [
+        {
+          "id": "model-specs",
+          "role": "capabilities",
+          "url": "",
+          "parser": {}
+        }
+      ]
     },
     {
       "id": "voyage-ai",
@@ -1514,7 +2248,23 @@
         ],
         "retrieval": "http_get",
         "format": "markdown_or_html"
-      }
+      },
+      "targets": [
+        {
+          "id": "model-specs",
+          "role": "capabilities",
+          "url": "https://docs.voyageai.com/docs/embeddings.md",
+          "parser": {
+            "type": "table",
+            "id_field": "Model",
+            "fields": {
+              "context_window": "Context Length (tokens)",
+              "embedding_dimensions_label": "Embedding Dimension"
+            },
+            "require_id_prefix": "voyage-"
+          }
+        }
+      ]
     },
     {
       "id": "meta",
@@ -1536,7 +2286,24 @@
         "retrieval": "http_get",
         "format": "markdown_or_html",
         "availability": "verified_content"
-      }
+      },
+      "targets": [
+        {
+          "id": "model-specs",
+          "role": "capabilities",
+          "url": "https://dev.meta.ai/docs/models.md",
+          "parser": {
+            "type": "table",
+            "id_field": "Model ID",
+            "fields": {
+              "context_window": "Context window",
+              "input_modalities_label": "Input",
+              "output_modalities_label": "Output"
+            },
+            "id_pattern": "((?:muse-|sam-)[a-z0-9.\\-]+)"
+          }
+        }
+      ]
     },
     {
       "id": "amazon-nova",
@@ -1565,7 +2332,15 @@
         ],
         "retrieval": "http_get",
         "format": "markdown_or_html"
-      }
+      },
+      "targets": [
+        {
+          "id": "model-specs",
+          "role": "capabilities",
+          "url": "",
+          "parser": {}
+        }
+      ]
     },
     {
       "id": "writer",
@@ -1594,7 +2369,25 @@
         ],
         "retrieval": "http_get",
         "format": "markdown_or_html"
-      }
+      },
+      "targets": [
+        {
+          "id": "model-specs",
+          "role": "capabilities",
+          "url": "https://dev.writer.com/home/models.md",
+          "parser": {
+            "type": "table",
+            "id_field": "API model ID",
+            "fields": {
+              "context_window": "Context window",
+              "capability_summary": "Description",
+              "max_output_tokens": "Max output"
+            },
+            "transpose": true,
+            "require_id_prefix": "palmyra-"
+          }
+        }
+      ]
     },
     {
       "id": "inception",
@@ -1616,7 +2409,15 @@
         "retrieval": "http_get",
         "format": "markdown_or_html",
         "availability": "verified_content"
-      }
+      },
+      "targets": [
+        {
+          "id": "model-specs",
+          "role": "capabilities",
+          "url": "",
+          "parser": {}
+        }
+      ]
     },
     {
       "id": "perplexity",
@@ -1645,7 +2446,15 @@
         ],
         "retrieval": "http_get",
         "format": "markdown_or_html"
-      }
+      },
+      "targets": [
+        {
+          "id": "model-specs",
+          "role": "capabilities",
+          "url": "",
+          "parser": {}
+        }
+      ]
     },
     {
       "id": "together-ai",
@@ -1710,7 +2519,15 @@
       },
       "verification_level": "source_content_checked_not_complete_normalized_import",
       "publisher_id": "together-ai",
-      "enabled": true
+      "enabled": true,
+      "targets": [
+        {
+          "id": "model-specs",
+          "role": "capabilities",
+          "url": "",
+          "parser": {}
+        }
+      ]
     },
     {
       "id": "fireworks-ai",
@@ -1776,7 +2593,15 @@
       },
       "verification_level": "source_content_checked_not_complete_normalized_import",
       "publisher_id": "fireworks-ai",
-      "enabled": true
+      "enabled": true,
+      "targets": [
+        {
+          "id": "model-specs",
+          "role": "capabilities",
+          "url": "",
+          "parser": {}
+        }
+      ]
     },
     {
       "id": "siliconflow",
@@ -1844,7 +2669,15 @@
       },
       "verification_level": "source_content_checked_not_complete_normalized_import",
       "publisher_id": "siliconflow",
-      "enabled": true
+      "enabled": true,
+      "targets": [
+        {
+          "id": "model-specs",
+          "role": "capabilities",
+          "url": "",
+          "parser": {}
+        }
+      ]
     },
     {
       "id": "deepinfra",
@@ -1913,7 +2746,15 @@
       },
       "verification_level": "source_content_checked_not_complete_normalized_import",
       "publisher_id": "deepinfra",
-      "enabled": true
+      "enabled": true,
+      "targets": [
+        {
+          "id": "model-specs",
+          "role": "capabilities",
+          "url": "",
+          "parser": {}
+        }
+      ]
     },
     {
       "id": "novita",
@@ -2005,7 +2846,15 @@
           }
         }
       },
-      "enabled": true
+      "enabled": true,
+      "targets": [
+        {
+          "id": "model-specs",
+          "role": "capabilities",
+          "url": "",
+          "parser": {}
+        }
+      ]
     },
     {
       "id": "openrouter",
@@ -2049,7 +2898,7 @@
       },
       "notes": [
         "Anonymous public machine source returned actual current model identities and prices. This is OpenRouter platform price, not proof of each original publisher direct price.",
-        "本次公开JSON实际返回模型ID、canonical_slug与pricing。其名称/报价用于平台渠道与发现线索，不作为各模型原厂身份和价格的最终依据。"
+        "OpenRouter 采集器会过滤 :batch/:free 等修饰后缀、openrouter/* 路由模型、~ 浮动别名及负价/零价非 token 条目，并将单价统一换算为 USD/百万 tokens，同时保留 UTC 分时优惠规则；其报价作为集合商渠道参考，不替代原厂官方定价。"
       ],
       "request_headers": {
         "User-Agent": "Mozilla/5.0",
@@ -2059,7 +2908,7 @@
       "dynamic_new_models": "Enumerate current source records and follow current official index links at runtime; no hardcoded model-name list or hardcoded single-model URL required.",
       "pure_code_retrieval_tested": true,
       "reproduction_command": "python research/source-reproducibility/probe_sources.py --recipes research/source-reproducibility/source-recipes.json --only openrouter --all-urls --output research/source-reproducibility/recheck-openrouter.json",
-      "collector_implemented": false,
+      "collector_implemented": true,
       "new_api_writeback_tested": false,
       "runtime_discovery": {
         "model_allowlist": false,
@@ -2093,7 +2942,15 @@
           }
         }
       },
-      "enabled": true
+      "enabled": true,
+      "targets": [
+        {
+          "id": "model-specs",
+          "role": "capabilities",
+          "url": "",
+          "parser": {}
+        }
+      ]
     },
     {
       "id": "nebius-token-factory",
@@ -2157,7 +3014,15 @@
       },
       "verification_level": "source_content_checked_not_complete_normalized_import",
       "publisher_id": "nebius-token-factory",
-      "enabled": true
+      "enabled": true,
+      "targets": [
+        {
+          "id": "model-specs",
+          "role": "capabilities",
+          "url": "",
+          "parser": {}
+        }
+      ]
     },
     {
       "id": "sambanova",
@@ -2223,7 +3088,15 @@
       },
       "verification_level": "source_content_checked_not_complete_normalized_import",
       "publisher_id": "sambanova",
-      "enabled": true
+      "enabled": true,
+      "targets": [
+        {
+          "id": "model-specs",
+          "role": "capabilities",
+          "url": "",
+          "parser": {}
+        }
+      ]
     }
   ],
   "product_name": "new-api-pricemap"

@@ -2,7 +2,10 @@ import type {
   AgentCallRecord,
   AgentRecordsListResponse,
   AgentSessionDetail,
+  ArtificialAnalysisConfig,
+  ArtificialAnalysisSyncResult,
   AuthSessionInfo,
+  CalendarRefreshResponse,
   CatalogGroup,
   ChangeData,
   CompiledPriceResult,
@@ -11,6 +14,9 @@ import type {
   InstanceData,
   JobData,
   JobEvent,
+  OpenRouterConflictsResponse,
+  OpenRouterCrossCheckResponse,
+  OpenRouterFallbackResponse,
   PaginatedList,
   QuoteResult,
   Resource,
@@ -19,6 +25,7 @@ import type {
   RuntimeInfo,
   SitePricingSnapshot,
   SourceFetchHistoryItem,
+  SourceTargetsResponse,
 } from '../types/api'
 import { trackJob } from './jobProgress'
 import { resolveOnboardingDemoRequest } from './onboardingDemoData'
@@ -481,8 +488,8 @@ export const api = {
   },
 
   // Catalog & Baseline
-  getCatalogGroups(): Promise<{ items: CatalogGroup[]; total: number }> {
-    return request('GET', '/catalog/groups')
+  getCatalogGroups(includeChannel = false): Promise<{ items: CatalogGroup[]; total: number }> {
+    return request('GET', includeChannel ? '/catalog/groups?include_channel=true' : '/catalog/groups')
   },
 
   matchCatalog(payload: { instance_id?: string; apply_exact?: boolean; configured_only?: boolean }): Promise<{
@@ -563,6 +570,30 @@ export const api = {
   async refreshSource(id: string): Promise<Resource<JobData>> {
     const job = await request<Resource<JobData>>('POST', `/sources/${encodeURIComponent(id)}/refresh`, {})
     return waitForJob(job)
+  },
+
+  getSourceTargets(id: string): Promise<SourceTargetsResponse> {
+    return request('GET', `/sources/${encodeURIComponent(id)}/targets`)
+  },
+
+  startSourceTargetRefresh(sourceId: string, targetId: string): Promise<Resource<JobData>> {
+    return request(
+      'POST',
+      `/sources/${encodeURIComponent(sourceId)}/targets/${encodeURIComponent(targetId)}/refresh`,
+      {}
+    )
+  },
+
+  saveSourceTargetCredential(
+    sourceId: string,
+    targetId: string,
+    apiKey: string
+  ): Promise<{ credential_configured: boolean }> {
+    return request(
+      'POST',
+      `/sources/${encodeURIComponent(sourceId)}/targets/${encodeURIComponent(targetId)}/credential`,
+      { api_key: apiKey }
+    )
   },
 
   discoverSource(id: string): Promise<{
@@ -744,6 +775,77 @@ export const api = {
 
   getAgentSession(sessionOrJobId: string): Promise<AgentSessionDetail> {
     return request('GET', `/agent-records/session/${encodeURIComponent(sessionOrJobId)}`)
+  },
+
+  // OpenRouter cross-check & official-scrape fallback for global closed-source vendors
+  getOpenRouterCrossCheck(params?: {
+    source_id?: string
+    include_legacy?: boolean
+    include_stale?: boolean
+  }): Promise<OpenRouterCrossCheckResponse> {
+    const search = new URLSearchParams()
+    if (params?.source_id) search.set('source_id', params.source_id)
+    if (params?.include_legacy) search.set('include_legacy', 'true')
+    if (params?.include_stale) search.set('include_stale', 'true')
+    const qs = search.toString()
+    return request('GET', `/pricing/openrouter-crosscheck${qs ? `?${qs}` : ''}`)
+  },
+
+  runOpenRouterFallback(
+    sourceId: string,
+    payload?: {
+      refresh_openrouter?: boolean
+      apply?: boolean
+      include_stale_official?: boolean
+      include_legacy?: boolean
+    }
+  ): Promise<OpenRouterFallbackResponse> {
+    return request('POST', `/sources/${encodeURIComponent(sourceId)}/openrouter-fallback`, payload ?? {})
+  },
+
+  refreshCalendar(calendarId: string): Promise<CalendarRefreshResponse> {
+    return request('POST', `/calendars/${encodeURIComponent(calendarId)}/refresh`, {})
+  },
+
+  getOpenRouterConflicts(params?: {
+    source_id?: string
+    include_resolved?: boolean
+  }): Promise<OpenRouterConflictsResponse> {
+    const search = new URLSearchParams()
+    if (params?.source_id) search.set('source_id', params.source_id)
+    if (params?.include_resolved) search.set('include_resolved', 'true')
+    const qs = search.toString()
+    return request('GET', `/pricing/openrouter-conflicts${qs ? `?${qs}` : ''}`)
+  },
+
+  resolveOpenRouterConflict(payload: {
+    source_id: string
+    action: 'keep_official' | 'use_openrouter' | 'adopt_new_model' | 'dismiss_new_model'
+    official_id?: string
+    openrouter_bare_id?: string
+    openrouter_model_id?: string
+  }): Promise<Record<string, any>> {
+    return request('POST', '/pricing/openrouter-conflicts/resolve', payload)
+  },
+
+  getArtificialAnalysisConfig(): Promise<ArtificialAnalysisConfig> {
+    return request('GET', '/extensions/artificial-analysis')
+  },
+
+  saveArtificialAnalysisConfig(payload: {
+    api_key?: string
+    url?: string
+    clear_api_key?: boolean
+  }): Promise<ArtificialAnalysisConfig> {
+    return request('PUT', '/extensions/artificial-analysis', payload)
+  },
+
+  syncArtificialAnalysis(): Promise<ArtificialAnalysisSyncResult> {
+    return request('POST', '/extensions/artificial-analysis/sync', {})
+  },
+
+  syncOpenRouterCapabilities(): Promise<Record<string, any>> {
+    return request('POST', '/extensions/openrouter-capabilities/sync', {})
   },
 }
 

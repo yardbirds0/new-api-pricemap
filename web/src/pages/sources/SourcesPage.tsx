@@ -1,12 +1,13 @@
 import React from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Button, Input, Spin, Table, Tooltip } from 'antd';
+import { Button, Input, Segmented, Spin, Table, Tooltip } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import {
   DownOutlined,
   EditOutlined,
   EyeOutlined,
   FileTextOutlined,
+  KeyOutlined,
   PlusOutlined,
   ReloadOutlined,
   StopOutlined,
@@ -36,11 +37,15 @@ import { localizeLegacyNote, localizeSourceName } from '../../i18n/catalogNames'
 import type {
   EvidenceDetail,
   ModelData,
+  OpenRouterConflictItem,
+  OpenRouterNewModelDiscovery,
   PriceComponent,
   PriceData,
+  PriceExtendedPricing,
   Resource,
   SourceData,
   SourceFetchHistoryItem,
+  SourceTargetItem,
 } from '../../types/api';
 import {
   compareReleaseDateDesc,
@@ -51,6 +56,8 @@ import {
   type CatalogViewScope,
 } from '../../utils/catalogScope';
 import { formatShortTime, formatTime } from '../../utils/format';
+import { getTargetRoleShortLabel } from '../../utils/sourceTargets';
+import { SourceTargetsPanel, type RunningTargetJob } from './SourceTargetsPanel';
 import styles from './SourcesPage.module.css';
 
 function formatByteSize(bytes?: number): string {
@@ -192,6 +199,9 @@ interface VendorModelPriceRow {
   inputOffpeakPer1M: number | null;
   outputOffpeakPer1M: number | null;
   specialRuleDisplay?: string;
+  scheduleSummary?: string;
+  excludeHolidays?: boolean;
+  extendedPricing?: PriceExtendedPricing;
   modelRatio: string | null;
   completionRatio: string | null;
   cacheRatio: string | null;
@@ -289,12 +299,9 @@ export const SourcesPage: React.FC = () => {
   const [priceSourceId, setPriceSourceId] = React.useState<string | null>(null);
   const [modelSearch, setModelSearch] = React.useState('');
 
-  // Path & fetch history drawer state ("修改路径")
+  // Path, collection targets & fetch history drawer state ("采集配置")
   const [pathSourceId, setPathSourceId] = React.useState<string | null>(null);
-  const [editUrl, setEditUrl] = React.useState('');
-  const [editReleaseUrl, setEditReleaseUrl] = React.useState('');
-  const [editName, setEditName] = React.useState('');
-  const [savingSource, setSavingSource] = React.useState(false);
+  const [runningTargets, setRunningTargets] = React.useState<Record<string, RunningTargetJob>>({});
   const [expandedSeqs, setExpandedSeqs] = React.useState<Record<number, boolean>>({});
   const [pageIdxBySeq, setPageIdxBySeq] = React.useState<Record<number, number>>({});
   const [evidenceCache, setEvidenceCache] = React.useState<Record<string, EvidenceDetail>>({});
@@ -306,6 +313,20 @@ export const SourcesPage: React.FC = () => {
   const [newUrl, setNewUrl] = React.useState('');
   const [newReleaseUrl, setNewReleaseUrl] = React.useState('');
   const [creatingSource, setCreatingSource] = React.useState(false);
+
+  // Conflict & new-model resolution drawer state (only shown when real conflicts/discoveries exist)
+  const [conflictDrawerOpen, setConflictDrawerOpen] = React.useState(false);
+  const [conflictFilterSource, setConflictFilterSource] = React.useState<string>('all');
+  const [conflictTab, setConflictTab] = React.useState<'conflicts' | 'new_models'>('conflicts');
+  const [resolvingKey, setResolvingKey] = React.useState<string | null>(null);
+  const [adoptAllProgress, setAdoptAllProgress] = React.useState<{ done: number; total: number } | null>(null);
+  const [refreshingOpenRouterForCheck, setRefreshingOpenRouterForCheck] = React.useState(false);
+
+  // Global Artificial Analysis API Key drawer state
+  const [extensionsDrawerOpen, setExtensionsDrawerOpen] = React.useState(false);
+  const [aaKeyInput, setAaKeyInput] = React.useState('');
+  const [savingAaConfig, setSavingAaConfig] = React.useState(false);
+  const [syncingAa, setSyncingAa] = React.useState(false);
 
   const sourcesQuery = useQuery({
     queryKey: ['sources'],
@@ -321,6 +342,28 @@ export const SourcesPage: React.FC = () => {
     queryKey: ['prices'],
     queryFn: () => api.listAllResources<PriceData>('prices'),
   });
+
+  const conflictsQuery = useQuery({
+    queryKey: ['openrouter-conflicts'],
+    queryFn: () => api.getOpenRouterConflicts(),
+    staleTime: 30_000,
+  });
+
+  const aaConfigQuery = useQuery({
+    queryKey: ['ext-artificial-analysis'],
+    queryFn: () => api.getArtificialAnalysisConfig(),
+    enabled: extensionsDrawerOpen,
+  });
+
+  const conflictCountBySource = React.useMemo(() => {
+    const map = new Map<string, number>();
+    for (const c of conflictsQuery.data?.conflicts ?? []) {
+      if (!c.resolved) {
+        map.set(c.source_id, (map.get(c.source_id) ?? 0) + 1);
+      }
+    }
+    return map;
+  }, [conflictsQuery.data?.conflicts]);
 
   // Group extracted model prices by source_id into official vs channel reference pools
   const { officialPricesBySource, channelPricesBySource } = React.useMemo(() => {
@@ -415,6 +458,9 @@ export const SourcesPage: React.FC = () => {
         inputOffpeakPer1M,
         outputOffpeakPer1M,
         specialRuleDisplay,
+        scheduleSummary: p.data.schedule?.peak_summary,
+        excludeHolidays: Boolean(p.data.schedule?.exclude_holidays),
+        extendedPricing: p.data.extended_pricing,
         modelRatio,
         completionRatio,
         cacheRatio,
@@ -661,6 +707,9 @@ export const SourcesPage: React.FC = () => {
           inputOffpeakPer1M,
           outputOffpeakPer1M,
           specialRuleDisplay,
+          scheduleSummary: p.data.schedule?.peak_summary,
+          excludeHolidays: Boolean(p.data.schedule?.exclude_holidays),
+          extendedPricing: p.data.extended_pricing,
           modelRatio,
           completionRatio,
           cacheRatio,
@@ -772,9 +821,13 @@ export const SourcesPage: React.FC = () => {
       }
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: ['sources'] }),
+        queryClient.invalidateQueries({ queryKey: ['source-targets', item.id] }),
         queryClient.invalidateQueries({ queryKey: ['prices'] }),
         queryClient.invalidateQueries({ queryKey: ['models'] }),
+        queryClient.invalidateQueries({ queryKey: ['catalog-groups'] }),
         queryClient.invalidateQueries({ queryKey: ['source-fetch-history'] }),
+        queryClient.invalidateQueries({ queryKey: ['calendars'] }),
+        queryClient.invalidateQueries({ queryKey: ['openrouter-conflicts'] }),
       ]);
     }
 
@@ -852,12 +905,127 @@ export const SourcesPage: React.FC = () => {
   const openPathDrawer = (record: Resource<SourceData>) => {
     setPriceSourceId(null);
     setPathSourceId(record.id);
-    setEditName(record.data.name || record.id);
-    setEditUrl(getPrimaryUrl(record.data));
-    setEditReleaseUrl(getReleaseDateUrl(record.data));
     setExpandedSeqs({});
     setPageIdxBySeq({});
   };
+
+  const handleRefreshTarget = React.useCallback(
+    async (sourceId: string, target: SourceTargetItem) => {
+      const runKey = `${sourceId}:${target.id}`;
+      const targetName = target.label || target.id;
+      try {
+        const startedJob = await api.startSourceTargetRefresh(sourceId, target.id);
+        setRunningTargets((prev) => ({
+          ...prev,
+          [runKey]: {
+            sourceId,
+            targetId: target.id,
+            jobId: startedJob.id,
+            status: startedJob.data.status || 'queued',
+            fetchedCount: 0,
+            failedCount: 0,
+          },
+        }));
+
+        const completedJob = await api.waitForJob(startedJob, (ev) => {
+          if (ev.type === 'job.started') {
+            setRunningTargets((prev) =>
+              prev[runKey] ? { ...prev, [runKey]: { ...prev[runKey], status: 'running' } } : prev,
+            );
+          } else if (ev.type === 'source.fetched') {
+            if (!ev.data?.target_id || ev.data.target_id === target.id) {
+              setRunningTargets((prev) =>
+                prev[runKey]
+                  ? {
+                      ...prev,
+                      [runKey]: {
+                        ...prev[runKey],
+                        status: 'running',
+                        fetchedCount: prev[runKey].fetchedCount + 1,
+                      },
+                    }
+                  : prev,
+              );
+            }
+          } else if (ev.type === 'source.fetch.failed') {
+            if (!ev.data?.target_id || ev.data.target_id === target.id) {
+              setRunningTargets((prev) =>
+                prev[runKey]
+                  ? {
+                      ...prev,
+                      [runKey]: {
+                        ...prev[runKey],
+                        status: 'running',
+                        failedCount: prev[runKey].failedCount + 1,
+                      },
+                    }
+                  : prev,
+              );
+            }
+          }
+        });
+
+        const res = completedJob.data?.result ?? {};
+        const status = String(res.status || '');
+        if (status === 'partial_failure') {
+          toast.warning(tr(`入口「${targetName}」部分成功`, `Target "${targetName}" partially succeeded`), {
+            detail: tr('请展开该入口的错误详情查看失败项。', 'Expand error details on this target row for failures.'),
+          });
+        } else if (status === 'fetched_requires_extraction') {
+          toast.info(tr(`入口「${targetName}」已获取网页`, `Target "${targetName}" fetched`), {
+            detail: tr('已获取网页，未识别可入库的新数据。', 'Page fetched; no new structured data recognized.'),
+          });
+        } else {
+          const matched = typeof res.records_matched === 'number' ? res.records_matched : undefined;
+          const updated = typeof res.models_updated === 'number' ? res.models_updated : undefined;
+          const norm = typeof res.normalized_models === 'number' ? res.normalized_models : undefined;
+          let detail: string | undefined;
+          if (matched !== undefined || updated !== undefined) {
+            detail = tr(
+              `匹配 ${matched ?? 0} 条记录，更新 ${updated ?? 0} 个模型`,
+              `Matched ${matched ?? 0} records, updated ${updated ?? 0} models`,
+            );
+          } else if (norm !== undefined && norm > 0) {
+            detail = tr(`提取 ${norm} 个模型价格`, `Extracted prices for ${norm} models`);
+          }
+          toast.success(tr(`入口「${targetName}」已同步`, `Target "${targetName}" synced`), { detail });
+        }
+      } catch (err: any) {
+        if (err?.isCancelled || err?.code === 'cancelled') {
+          toast.info(tr(`已取消刷新入口「${targetName}」`, `Cancelled refresh for "${targetName}"`));
+        } else {
+          toast.error(tr(`入口「${targetName}」刷新失败`, `Failed to refresh "${targetName}"`), { error: err });
+        }
+      } finally {
+        setRunningTargets((prev) => {
+          if (!prev[runKey]) return prev;
+          const next = { ...prev };
+          delete next[runKey];
+          return next;
+        });
+        await Promise.all([
+          queryClient.invalidateQueries({ queryKey: ['source-targets', sourceId] }),
+          queryClient.invalidateQueries({ queryKey: ['sources'] }),
+          queryClient.invalidateQueries({ queryKey: ['models'] }),
+          queryClient.invalidateQueries({ queryKey: ['prices'] }),
+          queryClient.invalidateQueries({ queryKey: ['catalog-groups'] }),
+          queryClient.invalidateQueries({ queryKey: ['source-fetch-history', sourceId] }),
+        ]);
+      }
+    },
+    [queryClient, toast, tr],
+  );
+
+  const handleCancelTargetJob = React.useCallback(
+    async (jobId: string) => {
+      try {
+        await api.cancelJob(jobId);
+      } catch (err) {
+        toast.error(tr('取消任务失败', 'Failed to cancel job'), { error: err });
+      }
+    },
+    [toast, tr],
+  );
 
   const handleFetchSource = async (
     record: Resource<SourceData>,
@@ -869,19 +1037,38 @@ export const SourcesPage: React.FC = () => {
       const job = await api.waitForJob(await api.refreshSource(record.id));
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: ['sources'] }),
+        queryClient.invalidateQueries({ queryKey: ['source-targets', record.id] }),
         queryClient.invalidateQueries({ queryKey: ['models'] }),
         queryClient.invalidateQueries({ queryKey: ['prices'] }),
         queryClient.invalidateQueries({ queryKey: ['catalog-groups'] }),
         queryClient.invalidateQueries({ queryKey: ['source-fetch-history'] }),
+        queryClient.invalidateQueries({ queryKey: ['calendars'] }),
+        queryClient.invalidateQueries({ queryKey: ['openrouter-conflicts'] }),
       ]);
       const modelsCount = job.data?.result?.normalized_models ?? 0;
+      const newModelsAdded = job.data?.result?.new_models_added ?? 0;
+      const fb = job.data?.result?.openrouter_fallback;
+      const cc = job.data?.result?.openrouter_crosscheck;
       if (['failed', 'partial_failure'].includes(job.data.result?.status)) {
-        toast.warning(tr(`${sourceLabel} 未完整获取`, `${sourceLabel} fetched with issues`), {
-          detail: tr(
-            `提取 ${modelsCount} 个模型；失败部分保留旧数据，请查看来源错误。`,
-            `Extracted ${modelsCount} models; failed items kept previous data. Check source errors for details.`,
-          ),
-        });
+        toast.warning(
+          fb?.active
+            ? tr(
+                `${sourceLabel} 官网抓取失败，已自动启用 OpenRouter 渠道兜底`,
+                `${sourceLabel} official scrape failed; OpenRouter channel fallback auto-applied`,
+              )
+            : tr(`${sourceLabel} 未完整同步`, `${sourceLabel} synced with issues`),
+          {
+            detail: fb?.active
+              ? tr(
+                  `已自动写入 ${fb.applied_count ?? fb.matched_models ?? 0} 个模型的 OpenRouter 渠道兜底价（basis=channel，原官方数据保留）。`,
+                  `Applied OpenRouter channel fallback (basis=channel) for ${fb.applied_count ?? fb.matched_models ?? 0} models while retaining official records.`,
+                )
+              : tr(
+                  `提取 ${modelsCount} 个模型；失败部分保留旧数据，请查看来源错误。`,
+                  `Extracted ${modelsCount} models; failed items kept previous data. Check source errors for details.`,
+                ),
+          },
+        );
         if (openAfterFetch) {
           if (modelsCount > 0 || (pricesBySource.get(record.id)?.length ?? 0) > 0) {
             openPricesDrawer(record);
@@ -891,16 +1078,24 @@ export const SourcesPage: React.FC = () => {
         }
         return;
       }
-      toast.success(tr(`${sourceLabel} 价格获取完成`, `${sourceLabel} prices fetched`), {
+      const addedNote =
+        newModelsAdded > 0
+          ? tr(`（新增 ${newModelsAdded} 个新模型）`, ` (${newModelsAdded} new)`)
+          : '';
+      const driftNote =
+        cc && cc.drift > 0
+          ? tr(`；检测到 ${cc.drift} 项与 OpenRouter 价格冲突`, `; ${cc.drift} OpenRouter price conflict(s) detected`)
+          : '';
+      toast.success(tr(`${sourceLabel} 同步完成`, `${sourceLabel} synced`), {
         detail:
           modelsCount > 0
             ? tr(
-                `已成功提取 ${modelsCount} 个模型的官方价格`,
-                `Extracted official prices for ${modelsCount} models`,
+                `已同步 ${modelsCount} 个模型与定价${addedNote}${driftNote}`,
+                `Synced ${modelsCount} models & prices${addedNote}${driftNote}`,
               )
             : tr(
-                '页面已获取，但未识别到结构化模型价格表',
-                'Page fetched, but no structured model pricing table was recognized',
+                '已完成已启用入口的刷新检查',
+                'Completed refresh for all enabled targets',
               ),
       });
       if (openAfterFetch) {
@@ -911,61 +1106,153 @@ export const SourcesPage: React.FC = () => {
         }
       }
     } catch (err) {
-      toast.error(tr(`${sourceLabel} 获取失败`, `Failed to fetch ${sourceLabel}`), { error: err });
-      await queryClient.invalidateQueries({ queryKey: ['sources'] });
+      toast.error(tr(`${sourceLabel} 同步失败`, `Failed to sync ${sourceLabel}`), { error: err });
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['sources'] }),
+        queryClient.invalidateQueries({ queryKey: ['source-targets', record.id] }),
+        queryClient.invalidateQueries({ queryKey: ['prices'] }),
+        queryClient.invalidateQueries({ queryKey: ['openrouter-conflicts'] }),
+      ]);
     } finally {
       setRefreshingId(null);
     }
   };
 
-  const handleSaveAndFetch = async (fetchAfterSave: boolean) => {
-    if (!pathSource) return;
-    const trimmedUrl = editUrl.trim();
-    const trimmedReleaseUrl = editReleaseUrl.trim();
-    if (!trimmedUrl) {
-      toast.warning(tr('请填写价格获取路径 (URL)', 'Please enter a pricing source URL'));
-      return;
-    }
-    setSavingSource(true);
+  const handleRefreshOpenRouterConflicts = async () => {
+    setRefreshingOpenRouterForCheck(true);
     try {
-      const updatedData: SourceData = {
-        ...pathSource.data,
-        name: editName.trim() || pathSource.data.name || pathSource.id,
-        pricing: {
-          ...(pathSource.data.pricing ?? {}),
-          urls: [trimmedUrl],
-        },
-        release_dates: {
-          ...(pathSource.data.release_dates ?? {}),
-          urls: trimmedReleaseUrl ? [trimmedReleaseUrl] : [],
-          retrieval: pathSource.data.release_dates?.retrieval || 'http_get',
-        },
-      };
-      if (updatedData.parser) {
-        updatedData.parser = {
-          ...updatedData.parser,
-          url: trimmedUrl,
-        };
-      }
-      const saved = await api.updateResource<SourceData>(
-        'sources',
-        pathSource.id,
-        updatedData,
-        pathSource.version,
-      );
-      toast.success(tr('获取路径已保存', 'Source URL saved'));
-      await queryClient.invalidateQueries({ queryKey: ['sources'] });
-      if (fetchAfterSave) {
-        await handleFetchSource(saved, false);
-        setExpandedSeqs({});
-        setPageIdxBySeq({});
-      } else {
-        setPathSourceId(null);
-      }
+      await api.waitForJob(await api.refreshSource('openrouter'));
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['sources'] }),
+        queryClient.invalidateQueries({ queryKey: ['models'] }),
+        queryClient.invalidateQueries({ queryKey: ['prices'] }),
+        queryClient.invalidateQueries({ queryKey: ['openrouter-conflicts'] }),
+      ]);
+      toast.success(tr('已重新同步 OpenRouter 并刷新冲突列表', 'Refreshed OpenRouter and re-checked conflicts'));
     } catch (err) {
-      toast.error(tr('保存路径失败', 'Failed to save source URL'), { error: err });
+      toast.error(tr('刷新 OpenRouter 失败', 'Failed to refresh OpenRouter'), { error: err });
     } finally {
-      setSavingSource(false);
+      setRefreshingOpenRouterForCheck(false);
+    }
+  };
+
+  const handleResolveConflict = async (
+    key: string,
+    payload: {
+      source_id: string
+      action: 'keep_official' | 'use_openrouter' | 'adopt_new_model' | 'dismiss_new_model'
+      official_id?: string
+      openrouter_bare_id?: string
+      openrouter_model_id?: string
+    },
+  ) => {
+    setResolvingKey(key);
+    try {
+      await api.resolveOpenRouterConflict(payload);
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['openrouter-conflicts'] }),
+        queryClient.invalidateQueries({ queryKey: ['models'] }),
+        queryClient.invalidateQueries({ queryKey: ['prices'] }),
+        queryClient.invalidateQueries({ queryKey: ['catalog-groups'] }),
+      ]);
+      const msgMap: Record<string, [string, string]> = {
+        keep_official: ['已保留官网价', 'Kept official price'],
+        use_openrouter: ['已采用 OpenRouter 渠道参考价', 'Applied OpenRouter channel price'],
+        adopt_new_model: ['已收入本地模型目录', 'Added model to local catalog'],
+        dismiss_new_model: ['已忽略该发现项', 'Dismissed discovery'],
+      };
+      const [zh, en] = msgMap[payload.action] ?? ['已处理', 'Resolved'];
+      toast.success(tr(zh, en));
+    } catch (err) {
+      toast.error(tr('处理冲突失败', 'Failed to resolve item'), { error: err });
+    } finally {
+      setResolvingKey(null);
+    }
+  };
+
+  const handleAdoptAllNewModels = async (items: OpenRouterNewModelDiscovery[]) => {
+    if (items.length === 0 || adoptAllProgress) return;
+    setAdoptAllProgress({ done: 0, total: items.length });
+    let added = 0;
+    let failed = 0;
+    try {
+      for (let i = 0; i < items.length; i++) {
+        const item = items[i];
+        try {
+          await api.resolveOpenRouterConflict({
+            source_id: item.source_id,
+            action: 'adopt_new_model',
+            openrouter_bare_id: item.openrouter_bare_id,
+            openrouter_model_id: item.openrouter_model_id,
+          });
+          added++;
+        } catch {
+          failed++;
+        }
+        setAdoptAllProgress({ done: i + 1, total: items.length });
+      }
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['openrouter-conflicts'] }),
+        queryClient.invalidateQueries({ queryKey: ['models'] }),
+        queryClient.invalidateQueries({ queryKey: ['prices'] }),
+        queryClient.invalidateQueries({ queryKey: ['catalog-groups'] }),
+      ]);
+      if (failed === 0) {
+        toast.success(
+          tr(`已全部收录 ${added} 个新模型到本地目录`, `Added all ${added} new models to local catalog`),
+        );
+      } else {
+        toast.warning(
+          tr(
+            `已收录 ${added} 个新模型，${failed} 个失败`,
+            `Added ${added} new models, ${failed} failed`,
+          ),
+        );
+      }
+    } finally {
+      setAdoptAllProgress(null);
+    }
+  };
+
+  const handleSaveAaConfig = async (clearKey = false) => {
+    setSavingAaConfig(true);
+    try {
+      await api.saveArtificialAnalysisConfig(
+        clearKey ? { clear_api_key: true } : { api_key: aaKeyInput.trim() },
+      );
+      setAaKeyInput('');
+      await queryClient.invalidateQueries({ queryKey: ['ext-artificial-analysis'] });
+      toast.success(
+        clearKey
+          ? tr('已清除 Artificial Analysis API Key', 'Cleared Artificial Analysis API Key')
+          : tr('已加密保存 Artificial Analysis API Key', 'Saved Artificial Analysis API Key securely'),
+      );
+    } catch (err) {
+      toast.error(tr('保存配置失败', 'Failed to save configuration'), { error: err });
+    } finally {
+      setSavingAaConfig(false);
+    }
+  };
+
+  const handleSyncAaGlobal = async () => {
+    setSyncingAa(true);
+    try {
+      const res = await api.syncArtificialAnalysis();
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['ext-artificial-analysis'] }),
+        queryClient.invalidateQueries({ queryKey: ['models'] }),
+        queryClient.invalidateQueries({ queryKey: ['catalog-groups'] }),
+      ]);
+      toast.success(tr('全网性能指标同步完成', 'Global performance benchmark sync completed'), {
+        detail: tr(
+          `匹配 ${res.records_matched} 条记录，更新 ${res.models_updated} 个模型`,
+          `Matched ${res.records_matched} records, updated ${res.models_updated} models`,
+        ),
+      });
+    } catch (err) {
+      toast.error(tr('同步 Artificial Analysis 失败', 'Failed to sync Artificial Analysis'), { error: err });
+    } finally {
+      setSyncingAa(false);
     }
   };
 
@@ -1084,6 +1371,9 @@ export const SourcesPage: React.FC = () => {
       render: (_, record) => {
         const pricingUrl = getPrimaryUrl(record.data);
         const releaseUrl = getReleaseDateUrl(record.data);
+        const activeTargetCount = Object.values(runningTargets).filter(
+          (r) => r.sourceId === record.id,
+        ).length;
         return (
           <div className={styles['url-stack']}>
             <div className={styles['url-cell']}>
@@ -1099,22 +1389,26 @@ export const SourcesPage: React.FC = () => {
                 <span className={styles['url-empty-hint']}>{tr('未配置', 'Not set')}</span>
               )}
             </div>
-            <div className={styles['url-cell']}>
-              <span className={styles['url-role-label']}>{tr('发布日期', 'Release')}</span>
-              {releaseUrl ? (
-                <>
-                  <code className={styles['url-code']} title={releaseUrl}>
-                    {releaseUrl}
-                  </code>
-                  <CopyButton
-                    text={releaseUrl}
-                    label={tr('复制发布日期路径', 'Copy Release Date URL')}
-                  />
-                </>
-              ) : (
-                <span className={styles['url-empty-hint']}>{tr('未配置', 'Not set')}</span>
-              )}
-            </div>
+            {releaseUrl && (
+              <div className={styles['url-cell']}>
+                <span className={styles['url-role-label']}>{tr('发布日期', 'Release')}</span>
+                <code className={styles['url-code']} title={releaseUrl}>
+                  {releaseUrl}
+                </code>
+                <CopyButton
+                  text={releaseUrl}
+                  label={tr('复制发布日期路径', 'Copy Release Date URL')}
+                />
+              </div>
+            )}
+            {activeTargetCount > 0 && (
+              <div className={styles['target-summary-row']}>
+                <Tag size="small" tone="accent">
+                  <SyncOutlined spin style={{ marginRight: 4 }} />
+                  {tr(`${activeTargetCount} 条刷新中`, `${activeTargetCount} running`)}
+                </Tag>
+              </div>
+            )}
           </div>
         );
       },
@@ -1122,13 +1416,56 @@ export const SourcesPage: React.FC = () => {
     {
       title: tr('状态 / 模型数', 'Status / Models'),
       key: 'status',
-      width: 170,
+      width: 185,
       render: (_, record) => {
         const rows = pricesBySource.get(record.id) ?? [];
         const liveCount = rows.filter((r) => !r.isLegacy).length;
         const info = describeSourceStatus(record.data, rows.length, liveCount, locale);
         const badge = <StatusLabel tone={info.tone}>{info.label}</StatusLabel>;
-        return info.detail ? <Tooltip title={info.detail}>{badge}</Tooltip> : badge;
+        const orFallback = record.data.openrouter_fallback;
+        const rowConflicts = conflictCountBySource.get(record.id) ?? 0;
+        return (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 4, alignItems: 'flex-start' }}>
+            {info.detail ? <Tooltip title={info.detail}>{badge}</Tooltip> : badge}
+            {orFallback?.active && (
+              <button
+                type="button"
+                className={`${styles['target-pill-btn']} ${styles['target-pill-auth']}`}
+                onClick={() => {
+                  setConflictFilterSource(record.id);
+                  setConflictTab('conflicts');
+                  setConflictDrawerOpen(true);
+                }}
+                title={tr(
+                  '官网抓取失败，已自动使用 OpenRouter 渠道兜底价（basis=channel），点击查看',
+                  'Official scrape failed; OpenRouter channel fallback active. Click to inspect.',
+                )}
+              >
+                {tr(
+                  `OR 兜底中 (${orFallback.applied_count ?? orFallback.matched_models ?? 0})`,
+                  `OR Fallback (${orFallback.applied_count ?? orFallback.matched_models ?? 0})`,
+                )}
+              </button>
+            )}
+            {!orFallback?.active && rowConflicts > 0 && (
+              <button
+                type="button"
+                className={`${styles['target-pill-btn']} ${styles['target-pill-auth']}`}
+                onClick={() => {
+                  setConflictFilterSource(record.id);
+                  setConflictTab('conflicts');
+                  setConflictDrawerOpen(true);
+                }}
+                title={tr(
+                  `检测到 ${rowConflicts} 项与 OpenRouter 的价格冲突，点击选择保留官网价或采用 OpenRouter 价`,
+                  `${rowConflicts} OpenRouter price conflict(s) detected. Click to resolve.`,
+                )}
+              >
+                {tr(`${rowConflicts} 项价格冲突`, `${rowConflicts} conflict(s)`)}
+              </button>
+            )}
+          </div>
+        );
       },
     },
     {
@@ -1145,21 +1482,28 @@ export const SourcesPage: React.FC = () => {
       title: tr('操作', 'Actions'),
       key: 'actions',
       align: 'right',
-      width: isEn ? 285 : 275,
+      width: isEn ? 265 : 255,
       render: (_, record, rowIndex) => {
         const pCount = pricesBySource.get(record.id)?.length ?? 0;
         return (
           <div className={styles['row-actions']}>
-            <Button
-              size="small"
-              type="primary"
-              icon={<SyncOutlined spin={refreshingId === record.id} />}
-              loading={refreshingId === record.id}
-              onClick={() => void handleFetchSource(record, true)}
-              data-tour={rowIndex === 0 ? 'sources-sync-first' : undefined}
+            <Tooltip
+              title={tr(
+                '拉取该厂商最新发布的模型、官方定价、发布日期与规格',
+                'Sync latest models, official prices, release dates, and specs',
+              )}
             >
-              {tr('获取价格', 'Sync')}
-            </Button>
+              <Button
+                size="small"
+                type="primary"
+                icon={<SyncOutlined spin={refreshingId === record.id} />}
+                loading={refreshingId === record.id}
+                onClick={() => void handleFetchSource(record, true)}
+                data-tour={rowIndex === 0 ? 'sources-sync-first' : undefined}
+              >
+                {tr('同步', 'Sync')}
+              </Button>
+            </Tooltip>
             {pCount > 0 && (
               <Button
                 size="small"
@@ -1174,7 +1518,7 @@ export const SourcesPage: React.FC = () => {
               icon={<EditOutlined />}
               onClick={() => openPathDrawer(record)}
             >
-              {tr('修改路径', 'Edit URL')}
+              {tr('采集配置', 'Targets')}
             </Button>
           </div>
         );
@@ -1347,9 +1691,49 @@ export const SourcesPage: React.FC = () => {
               key="rule"
               className={styles['ratio-pill']}
               style={{ borderColor: 'var(--success)', color: 'var(--success)' }}
-              title={tr('峰谷时段规则', 'Peak / off-peak pricing rule')}
+              title={
+                row.scheduleSummary ||
+                tr('峰谷时段规则', 'Peak / off-peak pricing rule')
+              }
             >
               {row.specialRuleDisplay}
+              {row.excludeHolidays ? tr(' · 含假日', ' · Holidays') : ''}
+            </span>,
+          );
+        }
+        if (row.extendedPricing?.cache_write_1h?.amount) {
+          pills.push(
+            <span
+              key="cw1h"
+              className={styles['ratio-pill']}
+              style={{ borderColor: 'var(--brand)', color: 'var(--brand)' }}
+              title={tr(
+                `1 小时缓存写入单价：$${row.extendedPricing.cache_write_1h.amount} / 1M tokens`,
+                `1h cache write rate: $${row.extendedPricing.cache_write_1h.amount} / 1M tokens`,
+              )}
+            >
+              {tr(
+                `1h写 $${row.extendedPricing.cache_write_1h.amount}`,
+                `1h CW $${row.extendedPricing.cache_write_1h.amount}`,
+              )}
+            </span>,
+          );
+        }
+        if ((row.extendedPricing?.context_tiers?.length ?? 0) > 0) {
+          const tiers = row.extendedPricing!.context_tiers!;
+          pills.push(
+            <span
+              key="ctiers"
+              className={styles['ratio-pill']}
+              style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}
+              title={tiers
+                .map(
+                  (t) =>
+                    `>=${Math.round(t.min_prompt_tokens / 1000)}K: In $${t.input ?? '—'} / Out $${t.output ?? '—'}`,
+                )
+                .join(' | ')}
+            >
+              {tr(`长上下文 ×${tiers.length}`, `Long-Ctx ×${tiers.length}`)}
             </span>,
           );
         }
@@ -1380,68 +1764,69 @@ export const SourcesPage: React.FC = () => {
         subtitle={
           viewScope === 'channel'
             ? tr(
-                '汇总集合商平台与云平台托管第三方模型的渠道报价，仅供跨渠道比价参考，不参与官方标准命名、默认定价与智能体基准对齐',
-                'Aggregated third-party channel quotes for cross-channel price comparison only; excluded from official canonical naming, default pricing, and agent alignment.',
+                '集合商与云平台托管的第三方模型渠道报价，用于在倍率写回中按渠道进货成本定价或跨渠道比价，不覆盖原厂官方标准定价',
+                'Third-party aggregator & cloud channel quotes for cost-based writeback or cross-channel comparison; never overrides official pricing.',
               )
             : tr(
-                '仅展示拥有原厂模型定价权的官方厂商价格源，点击「获取价格」即可提取原厂模型的输入/输出官方单价与 New API 倍率',
-                'First-party model vendors only. Sync any source to extract official input/output model prices and New API ratios.',
+                '同步各原厂最新发布的模型、官方定价、分时规则与规格参数；海外闭源 4 家支持官网优先 + 失败自动 OpenRouter 兜底',
+                'Sync latest models, official pricing, time-of-use schedules, and specs from first-party vendors (with automatic OpenRouter fallback & conflict checks).',
               )
         }
         actions={
           <div className={styles['header-actions-group']}>
-            {viewScope === 'official' ? (
-              <Button onClick={() => handleSwitchScope('channel')}>
-                {tr(
-                  `查看集合商参考源 (${channelSortedSources.length})`,
-                  `Aggregator Sources (${channelSortedSources.length})`,
-                )}
-              </Button>
-            ) : (
-              <Button type="primary" ghost onClick={() => handleSwitchScope('official')}>
-                {tr(
-                  `返回官方价格源 (${officialSortedSources.length})`,
-                  `Back to Official Sources (${officialSortedSources.length})`,
-                )}
-              </Button>
-            )}
             <Button
+              type="primary"
               icon={<SyncOutlined spin={batchState?.mode === 'all'} />}
               disabled={Boolean(batchState?.running)}
               onClick={() => void handleRunBatch('all')}
               title={tr(
-                '重新获取并更新当前列表全部来源的最新价格',
-                'Re-fetch and update prices for all sources in the current view',
+                '拉取并更新当前列表全部厂商的最新模型、价格、发布日期与规格',
+                'Sync latest models, prices, release dates, and specs for all sources in the current view',
               )}
             >
-              {tr('全量同步价格', 'Sync All')}
+              {tr('全量同步模型与价格', 'Sync Models & Prices')}
             </Button>
-            <Button
-              icon={<ThunderboltOutlined />}
-              disabled={Boolean(batchState?.running) || notRefreshedCount === 0}
-              onClick={() => void handleRunBatch('pending')}
-              title={tr(
-                '仅针对尚未获取价格的来源执行获取',
-                'Fetch only sources whose prices have not been fetched yet',
-              )}
-            >
-              {tr(`补全待获取 (${notRefreshedCount})`, `Sync Pending (${notRefreshedCount})`)}
-            </Button>
-            <Button
-              icon={<ReloadOutlined />}
-              danger={failedCount > 0}
-              disabled={Boolean(batchState?.running) || failedCount === 0}
-              onClick={() => void handleRunBatch('failed')}
-              title={tr(
-                '仅重试最近获取报错或失败的来源',
-                'Retry only sources whose latest fetch failed',
-              )}
-            >
-              {tr(`重试失败 (${failedCount})`, `Retry Failed (${failedCount})`)}
-            </Button>
+            {failedCount > 0 && (
+              <Button
+                icon={<ReloadOutlined />}
+                danger
+                disabled={Boolean(batchState?.running)}
+                onClick={() => void handleRunBatch('failed')}
+                title={tr(
+                  '仅重试最近同步报错或失败的来源',
+                  'Retry only sources whose latest sync failed',
+                )}
+              >
+                {tr(`重试失败 (${failedCount})`, `Retry Failed (${failedCount})`)}
+              </Button>
+            )}
+            {notRefreshedCount > 0 && (
+              <Button
+                icon={<ThunderboltOutlined />}
+                disabled={Boolean(batchState?.running)}
+                onClick={() => void handleRunBatch('pending')}
+                title={tr(
+                  '仅同步尚未拉取过数据的来源',
+                  'Sync only sources that have not been fetched yet',
+                )}
+              >
+                {tr(`补全待同步 (${notRefreshedCount})`, `Sync Pending (${notRefreshedCount})`)}
+              </Button>
+            )}
             {viewScope === 'official' && (
               <Button
-                type="primary"
+                icon={<KeyOutlined />}
+                onClick={() => setExtensionsDrawerOpen(true)}
+                title={tr(
+                  '可选：配置 Artificial Analysis API Key 以同步全网 TPS / TTFT 性能指标',
+                  'Optional: set Artificial Analysis API Key to sync global TPS / TTFT benchmarks',
+                )}
+              >
+                {tr('性能跑分 Key', 'Benchmark Key')}
+              </Button>
+            )}
+            {viewScope === 'official' && (
+              <Button
                 icon={<PlusOutlined />}
                 onClick={() => {
                   setNewName('');
@@ -1462,8 +1847,8 @@ export const SourcesPage: React.FC = () => {
             <SyncOutlined spin style={{ color: 'var(--brand)', fontSize: 16 }} />
             <span className={styles['batch-progress-title']}>
               {tr(
-                `正在批量同步官方价格 (${batchState.current} / ${batchState.total})：`,
-                `Syncing official prices (${batchState.current} / ${batchState.total}):`,
+                `正在全量同步模型与价格 (${batchState.current} / ${batchState.total})：`,
+                `Syncing models & prices (${batchState.current} / ${batchState.total}):`,
               )}
             </span>
             <span className={styles['batch-progress-name']}>
@@ -1486,6 +1871,95 @@ export const SourcesPage: React.FC = () => {
         </div>
       )}
 
+      {viewScope === 'official' &&
+        conflictsQuery.data &&
+        (conflictsQuery.data.unresolved_conflicts > 0 ||
+          conflictsQuery.data.active_fallbacks > 0 ||
+          conflictsQuery.data.new_models_count > 0) && (
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: 12,
+              flexWrap: 'wrap',
+              padding: '10px 14px',
+              marginBottom: 14,
+              borderRadius: 8,
+              border:
+                conflictsQuery.data.unresolved_conflicts > 0 ||
+                conflictsQuery.data.active_fallbacks > 0
+                  ? '1px solid var(--warn)'
+                  : '1px solid var(--border)',
+              background: 'var(--surface-elevated)',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', fontSize: 13 }}>
+              {conflictsQuery.data.unresolved_conflicts > 0 && (
+                <Tag tone="warn">
+                  {tr(
+                    `检测到 ${conflictsQuery.data.unresolved_conflicts} 项价格冲突`,
+                    `${conflictsQuery.data.unresolved_conflicts} price conflict(s)`,
+                  )}
+                </Tag>
+              )}
+              {conflictsQuery.data.active_fallbacks > 0 && (
+                <Tag tone="warn">
+                  {tr(
+                    `${conflictsQuery.data.active_fallbacks} 家官网抓取失败已启用 OpenRouter 兜底`,
+                    `${conflictsQuery.data.active_fallbacks} source(s) using OpenRouter fallback`,
+                  )}
+                </Tag>
+              )}
+              {conflictsQuery.data.new_models_count > 0 && (
+                <Tag tone="accent">
+                  {tr(
+                    `发现 ${conflictsQuery.data.new_models_count} 个 OpenRouter 新模型可收入`,
+                    `${conflictsQuery.data.new_models_count} new OpenRouter model(s) discovered`,
+                  )}
+                </Tag>
+              )}
+              <span style={{ color: 'var(--muted)', fontSize: 12 }}>
+                {tr(
+                  '仅列出存在差异或官网尚未上架的新型号，处理后不再重复提醒',
+                  'Shows only real price conflicts or newly released models; resolved items stay quiet until prices change',
+                )}
+              </span>
+            </div>
+            <div style={{ display: 'flex', gap: 8 }}>
+              {(conflictsQuery.data.unresolved_conflicts > 0 ||
+                conflictsQuery.data.active_fallbacks > 0) && (
+                <Button
+                  size="small"
+                  type="primary"
+                  onClick={() => {
+                    setConflictFilterSource('all');
+                    setConflictTab('conflicts');
+                    setConflictDrawerOpen(true);
+                  }}
+                >
+                  {tr('处理冲突', 'Resolve Conflicts')}
+                </Button>
+              )}
+              {conflictsQuery.data.new_models_count > 0 && (
+                <Button
+                  size="small"
+                  onClick={() => {
+                    setConflictFilterSource('all');
+                    setConflictTab('new_models');
+                    setConflictDrawerOpen(true);
+                  }}
+                >
+                  {tr(
+                    `查看新模型 (${conflictsQuery.data.new_models_count})`,
+                    `View New (${conflictsQuery.data.new_models_count})`,
+                  )}
+                </Button>
+              )}
+            </div>
+          </div>
+        )}
+
       {sourcesQuery.isError && (
         <LoadFailure
           title={tr('读取官方价格源失败', 'Failed to load official price sources')}
@@ -1503,6 +1977,26 @@ export const SourcesPage: React.FC = () => {
         />
 
         <Toolbar className={styles['toolbar']}>
+          <Segmented
+            value={viewScope}
+            onChange={(val) => handleSwitchScope(val as CatalogViewScope)}
+            options={[
+              {
+                label: tr(
+                  `官方原厂 (${officialSortedSources.length})`,
+                  `Official (${officialSortedSources.length})`,
+                ),
+                value: 'official',
+              },
+              {
+                label: tr(
+                  `渠道与聚合平台 (${channelSortedSources.length})`,
+                  `Channels & Aggregators (${channelSortedSources.length})`,
+                ),
+                value: 'channel',
+              },
+            ]}
+          />
           <SearchInput
             className={styles['search']}
             value={search}
@@ -1629,7 +2123,7 @@ export const SourcesPage: React.FC = () => {
         )}
       </AppDrawer>
 
-      {/* 修改路径抽屉：上方修改获取路径，下方直接折叠展示抓取原文（含获取时间与渲染切换） */}
+      {/* 采集配置与抓取历史抽屉：上方管理多用途采集入口与单条刷新，下方折叠展示抓取历史原文 */}
       <AppDrawer
         open={Boolean(pathSource)}
         onClose={() => setPathSourceId(null)}
@@ -1639,270 +2133,664 @@ export const SourcesPage: React.FC = () => {
               <LobeIcon name={pathSource.data.publisher_id || pathSource.id} size={20} />
               <span>
                 {tr(
-                  `${pathSourceDisplayName} · 修改价格获取路径`,
-                  `${pathSourceDisplayName} · Edit Pricing URL`,
+                  `${pathSourceDisplayName} · 采集配置与记录`,
+                  `${pathSourceDisplayName} · Collection Targets & History`,
                 )}
               </span>
             </span>
           ) : (
-            tr('修改价格获取路径', 'Edit Pricing URL')
+            tr('采集配置与记录', 'Collection Targets & History')
           )
         }
-        width={820}
+        width={920}
         footerActions={
           pathSource ? (
-            <>
-              <Button onClick={() => setPathSourceId(null)}>{tr('取消', 'Cancel')}</Button>
-              <Button
-                loading={savingSource && refreshingId !== pathSource.id}
-                disabled={refreshingId === pathSource.id}
-                onClick={() => void handleSaveAndFetch(false)}
-              >
-                {tr('保存路径', 'Save URL')}
-              </Button>
-              <Button
-                type="primary"
-                icon={<SyncOutlined spin={refreshingId === pathSource.id} />}
-                loading={savingSource || refreshingId === pathSource.id}
-                onClick={() => void handleSaveAndFetch(true)}
-              >
-                {tr('保存并获取价格', 'Save & Fetch')}
-              </Button>
-            </>
+            <Button onClick={() => setPathSourceId(null)}>{tr('关闭', 'Close')}</Button>
           ) : undefined
         }
       >
         {pathSource && (
           <div className={styles['drawer-stack']}>
-            <div className={styles['path-editor-card']}>
-              <div className={styles['form-field']}>
-                <label className={styles['form-label']}>
-                  {tr('价格获取路径 (URL)', 'Pricing Source URL')}
-                </label>
-                <Input
-                  value={editUrl}
-                  onChange={(e) => setEditUrl(e.target.value)}
-                  placeholder="https://..."
-                />
-                <span className={styles['form-hint']}>
-                  {tr('当前生效价格路径：', 'Active pricing URL: ')}
-                  {getPrimaryUrl(pathSource.data) || tr('未配置', 'Not configured')}
-                </span>
-              </div>
-              <div className={styles['form-field']}>
-                <label className={styles['form-label']}>
-                  {tr('发布日期获取路径 (URL)', 'Release Date Source URL')}
-                </label>
-                <Input
-                  value={editReleaseUrl}
-                  onChange={(e) => setEditReleaseUrl(e.target.value)}
-                  placeholder="https://..."
-                />
-                <span className={styles['form-hint']}>
-                  {tr('当前生效发布日期路径：', 'Active release date URL: ')}
-                  {getReleaseDateUrl(pathSource.data) ||
-                    tr(
-                      '未配置（同步时将自动跳过或按模型 ID 中的年份日期解析）',
-                      'Not configured (optional changelog / release notes URL)',
-                    )}
-                </span>
-              </div>
-            </div>
+            <SourceTargetsPanel
+              sourceId={pathSource.id}
+              sourceDisplayName={pathSourceDisplayName}
+              runningTargets={runningTargets}
+              refreshingWholeSource={refreshingId === pathSource.id}
+              onRefreshTarget={handleRefreshTarget}
+              onCancelTargetJob={handleCancelTargetJob}
+              onRefreshWholeSource={() => handleFetchSource(pathSource, false)}
+            />
 
-            <div className={styles['history-list']}>
-              {fetchHistoryQuery.isLoading && fetchHistoryItems.length === 0 ? (
-                <div className={styles['raw-section']}>
-                  <div className={styles['raw-toggle']}>
-                    <div className={styles['raw-toggle-main']}>
-                      <FileTextOutlined style={{ color: 'var(--brand)', fontSize: 15 }} />
-                      <span className={styles['raw-toggle-title']}>
-                        {tr('正在加载获取历史记录...', 'Loading fetch history...')}
-                      </span>
+            <div className={styles['drawer-section-divider']}>
+              <h4 className={styles['drawer-section-title']}>
+                {tr('整厂抓取历史记录', 'Source Fetch History')}
+              </h4>
+              <div className={styles['history-list']}>
+                {fetchHistoryQuery.isLoading && fetchHistoryItems.length === 0 ? (
+                  <div className={styles['raw-section']}>
+                    <div className={styles['raw-toggle']}>
+                      <div className={styles['raw-toggle-main']}>
+                        <FileTextOutlined style={{ color: 'var(--brand)', fontSize: 15 }} />
+                        <span className={styles['raw-toggle-title']}>
+                          {tr('正在加载获取历史记录...', 'Loading fetch history...')}
+                        </span>
+                      </div>
                     </div>
                   </div>
-                </div>
-              ) : fetchHistoryItems.length === 0 ? (
-                <div className={styles['raw-section']}>
-                  <div className={styles['raw-toggle']}>
-                    <div className={styles['raw-toggle-main']}>
-                      <FileTextOutlined style={{ color: 'var(--brand)', fontSize: 15 }} />
-                      <span className={styles['raw-toggle-title']}>
-                        {tr('获取历史记录', 'Fetch History')}
-                      </span>
-                      <span className={styles['raw-toggle-time']}>
-                        {tr(
-                          '尚未获取原文（点击「获取价格」或下方「保存并获取价格」后即可查看）',
-                          'No fetch history yet (click "Sync" or "Save & Fetch" to create one)',
-                        )}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              ) : (
-                fetchHistoryItems.map((rec, idx) => {
-                  const isLatest = idx === 0;
-                  const isExpanded = Boolean(expandedSeqs[rec.seq]);
-                  const evList = rec.evidence ?? [];
-                  const pageIdx = pageIdxBySeq[rec.seq] ?? 0;
-                  const currentEv = evList[pageIdx] ?? evList[0] ?? null;
-                  const loadedEv = currentEv?.id ? evidenceCache[currentEv.id] ?? null : null;
-                  const isBundled = rec.origin === 'bundled_baseline' && evList.length === 0;
-                  const isFailed = rec.status === 'failed';
-                  const isPartial = rec.status === 'partial_failure';
-                  const bundledRows =
-                    pricesBySource.get(pathSource.id) ??
-                    channelPricesBySource.get(pathSource.id) ??
-                    [];
-
-                  return (
-                    <div key={rec.seq} className={styles['raw-section']}>
-                      <button
-                        type="button"
-                        className={styles['raw-toggle']}
-                        aria-expanded={isExpanded}
-                        onClick={() =>
-                          setExpandedSeqs((prev) => ({
-                            ...prev,
-                            [rec.seq]: !prev[rec.seq],
-                          }))
-                        }
-                      >
-                        <div className={styles['raw-toggle-main']}>
-                          <FileTextOutlined style={{ color: 'var(--brand)', fontSize: 15 }} />
-                          {isLatest && (
-                            <span className={styles['history-latest-badge']}>
-                              {tr('(最新)', '(Latest)')}
-                            </span>
-                          )}
-                          <span className={styles['raw-toggle-title']}>
-                            {isBundled
-                              ? tr('内置价格清单', 'Built-in Price List')
-                              : tr('获取原文', 'Fetched Raw Content')}
-                          </span>
-                          <span className={styles['raw-toggle-time']}>
-                            {isBundled
-                              ? `${tr('清单日期：', 'Baseline Date: ')}${formatFetchRecordTime(rec.checked_at)}`
-                              : `${tr('获取时间：', 'Fetched at: ')}${formatFetchRecordTime(rec.checked_at)}`}
-                          </span>
-                          {rec.normalized_models > 0 && (
-                            <span className={styles['raw-toggle-size']}>
-                              {tr(`${rec.normalized_models} 个模型`, `${rec.normalized_models} models`)}
-                            </span>
-                          )}
-                          {currentEv?.bytes ? (
-                            <span className={styles['raw-toggle-size']}>
-                              {formatByteSize(currentEv.bytes)}
-                            </span>
-                          ) : null}
-                          {isFailed && (
-                            <Tag tone="danger" size="small">
-                              {tr('获取失败', 'Failed')}
-                            </Tag>
-                          )}
-                          {isPartial && (
-                            <Tag tone="warn" size="small">
-                              {tr('部分失败', 'Partial')}
-                            </Tag>
-                          )}
-                        </div>
-                        <span className={styles['raw-toggle-action']}>
-                          <span>
-                            {isExpanded
-                              ? tr('收起原文', 'Collapse')
-                              : isBundled
-                                ? tr('展开清单', 'Expand')
-                                : tr('展开原文', 'Expand')}
-                          </span>
-                          {isExpanded ? (
-                            <UpOutlined style={{ fontSize: 11 }} />
-                          ) : (
-                            <DownOutlined style={{ fontSize: 11 }} />
+                ) : fetchHistoryItems.length === 0 ? (
+                  <div className={styles['raw-section']}>
+                    <div className={styles['raw-toggle']}>
+                      <div className={styles['raw-toggle-main']}>
+                        <FileTextOutlined style={{ color: 'var(--brand)', fontSize: 15 }} />
+                        <span className={styles['raw-toggle-title']}>
+                          {tr('获取历史记录', 'Fetch History')}
+                        </span>
+                        <span className={styles['raw-toggle-time']}>
+                          {tr(
+                            '尚未执行整厂刷新（点击上方「整厂刷新」或各入口的「刷新」按钮即可采集）',
+                            'No fetch history yet (click "Refresh All" or refresh any target above)',
                           )}
                         </span>
-                      </button>
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  fetchHistoryItems.map((rec, idx) => {
+                    const isLatest = idx === 0;
+                    const isExpanded = Boolean(expandedSeqs[rec.seq]);
+                    const evList = rec.evidence ?? [];
+                    const pageIdx = pageIdxBySeq[rec.seq] ?? 0;
+                    const currentEv = evList[pageIdx] ?? evList[0] ?? null;
+                    const loadedEv = currentEv?.id ? evidenceCache[currentEv.id] ?? null : null;
+                    const isBundled = rec.origin === 'bundled_baseline' && evList.length === 0;
+                    const isFailed = rec.status === 'failed';
+                    const isPartial = rec.status === 'partial_failure';
+                    const bundledRows =
+                      pricesBySource.get(pathSource.id) ??
+                      channelPricesBySource.get(pathSource.id) ??
+                      [];
 
-                      {isExpanded && (
-                        <div className={styles['raw-expanded-body']}>
-                          {(rec.errors?.length ?? 0) > 0 && (
-                            <Notice
-                              tone="error"
-                              title={tr('本次获取异常信息', 'Fetch Error Details')}
-                              detail={rec.errors!.join(' | ')}
-                            />
-                          )}
-
-                          {evList.length > 1 && (
-                            <div className={styles['raw-page-tabs']}>
-                              {evList.map((ev, pIdx) => {
-                                const roleLabel =
-                                  ev.role === 'release_dates'
-                                    ? tr('发布日期', 'Release')
-                                    : ev.role === 'pricing'
-                                      ? tr('价格', 'Pricing')
-                                      : tr('页面', 'Page');
-                                return (
-                                  <Button
-                                    key={`${rec.seq}-${ev.id}-${pIdx}`}
-                                    size="small"
-                                    type={pageIdx === pIdx ? 'primary' : 'default'}
-                                    onClick={() =>
-                                      setPageIdxBySeq((prev) => ({ ...prev, [rec.seq]: pIdx }))
-                                    }
-                                  >
-                                    {`${roleLabel} #${pIdx + 1}${ev.bytes ? ` (${formatByteSize(ev.bytes)})` : ''}`}
-                                  </Button>
-                                );
-                              })}
-                            </div>
-                          )}
-
-                          {evList.length > 0 ? (
-                            loadingEvidenceId === currentEv?.id && !loadedEv ? (
-                              <div style={{ padding: '44px 0', textAlign: 'center' }}>
-                                <Spin tip={tr('正在读取原文内容...', 'Loading raw content...')} />
-                              </div>
+                    return (
+                      <div key={rec.seq} className={styles['raw-section']}>
+                        <button
+                          type="button"
+                          className={styles['raw-toggle']}
+                          aria-expanded={isExpanded}
+                          onClick={() =>
+                            setExpandedSeqs((prev) => ({
+                              ...prev,
+                              [rec.seq]: !prev[rec.seq],
+                            }))
+                          }
+                        >
+                          <div className={styles['raw-toggle-main']}>
+                            <FileTextOutlined style={{ color: 'var(--brand)', fontSize: 15 }} />
+                            {isLatest && (
+                              <span className={styles['history-latest-badge']}>
+                                {tr('(最新)', '(Latest)')}
+                              </span>
+                            )}
+                            <span className={styles['raw-toggle-title']}>
+                              {isBundled
+                                ? tr('内置价格清单', 'Built-in Price List')
+                                : tr('获取原文', 'Fetched Raw Content')}
+                            </span>
+                            <span className={styles['raw-toggle-time']}>
+                              {isBundled
+                                ? `${tr('清单日期：', 'Baseline Date: ')}${formatFetchRecordTime(rec.checked_at)}`
+                                : `${tr('获取时间：', 'Fetched at: ')}${formatFetchRecordTime(rec.checked_at)}`}
+                            </span>
+                            {rec.normalized_models > 0 && (
+                              <span className={styles['raw-toggle-size']}>
+                                {tr(`${rec.normalized_models} 个模型`, `${rec.normalized_models} models`)}
+                              </span>
+                            )}
+                            {currentEv?.bytes ? (
+                              <span className={styles['raw-toggle-size']}>
+                                {formatByteSize(currentEv.bytes)}
+                              </span>
+                            ) : null}
+                            {isFailed && (
+                              <Tag tone="danger" size="small">
+                                {tr('获取失败', 'Failed')}
+                              </Tag>
+                            )}
+                            {isPartial && (
+                              <Tag tone="warn" size="small">
+                                {tr('部分失败', 'Partial')}
+                              </Tag>
+                            )}
+                          </div>
+                          <span className={styles['raw-toggle-action']}>
+                            <span>
+                              {isExpanded
+                                ? tr('收起原文', 'Collapse')
+                                : isBundled
+                                  ? tr('展开清单', 'Expand')
+                                  : tr('展开原文', 'Expand')}
+                            </span>
+                            {isExpanded ? (
+                              <UpOutlined style={{ fontSize: 11 }} />
                             ) : (
+                              <DownOutlined style={{ fontSize: 11 }} />
+                            )}
+                          </span>
+                        </button>
+
+                        {isExpanded && (
+                          <div className={styles['raw-expanded-body']}>
+                            {(rec.errors?.length ?? 0) > 0 && (
+                              <Notice
+                                tone="error"
+                                title={tr('本次获取异常信息', 'Fetch Error Details')}
+                                detail={rec.errors!.join(' | ')}
+                              />
+                            )}
+
+                            {evList.length > 1 && (
+                              <div className={styles['raw-page-tabs']}>
+                                {evList.map((ev, pIdx) => {
+                                  const roleLabel = ev.role
+                                    ? getTargetRoleShortLabel(ev.role, locale)
+                                    : tr('页面', 'Page');
+                                  return (
+                                    <Button
+                                      key={`${rec.seq}-${ev.id}-${pIdx}`}
+                                      size="small"
+                                      type={pageIdx === pIdx ? 'primary' : 'default'}
+                                      onClick={() =>
+                                        setPageIdxBySeq((prev) => ({ ...prev, [rec.seq]: pIdx }))
+                                      }
+                                    >
+                                      {`${roleLabel}${ev.target_id ? ` · ${ev.target_id}` : ''} #${pIdx + 1}${ev.bytes ? ` (${formatByteSize(ev.bytes)})` : ''}`}
+                                    </Button>
+                                  );
+                                })}
+                              </div>
+                            )}
+
+                            {evList.length > 0 ? (
+                              loadingEvidenceId === currentEv?.id && !loadedEv ? (
+                                <div style={{ padding: '44px 0', textAlign: 'center' }}>
+                                  <Spin tip={tr('正在读取原文内容...', 'Loading raw content...')} />
+                                </div>
+                              ) : (
+                                <MarkdownContentViewer
+                                  content={loadedEv?.text}
+                                  contentType={loadedEv?.content_type || currentEv?.content_type}
+                                  defaultMode="rendered"
+                                  maxHeight={480}
+                                  meta={loadedEv?.url || currentEv?.url}
+                                />
+                              )
+                            ) : isBundled ? (
                               <MarkdownContentViewer
-                                content={loadedEv?.text}
-                                contentType={loadedEv?.content_type || currentEv?.content_type}
+                                content={buildBundledBaselineMarkdown(
+                                  pathSourceDisplayName,
+                                  rec.checked_at,
+                                  bundledRows,
+                                  locale,
+                                )}
+                                contentType="text/markdown"
                                 defaultMode="rendered"
                                 maxHeight={480}
-                                meta={loadedEv?.url || currentEv?.url}
+                                meta={rec.url || getPrimaryUrl(pathSource.data)}
                               />
-                            )
-                          ) : isBundled ? (
-                            <MarkdownContentViewer
-                              content={buildBundledBaselineMarkdown(
-                                pathSourceDisplayName,
-                                rec.checked_at,
-                                bundledRows,
-                                locale,
-                              )}
-                              contentType="text/markdown"
-                              defaultMode="rendered"
-                              maxHeight={480}
-                              meta={rec.url || getPrimaryUrl(pathSource.data)}
-                            />
-                          ) : (
-                            <Notice
-                              tone="warning"
-                              title={tr('该次获取未获取到页面正文', 'No raw page body recorded for this fetch')}
-                              detail={
-                                rec.url
-                                  ? `${tr('目标路径：', 'Target URL: ')}${rec.url}`
-                                  : undefined
-                              }
-                            />
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  );
-                })
-              )}
+                            ) : (
+                              <Notice
+                                tone="warning"
+                                title={tr('该次获取未获取到页面正文', 'No raw page body recorded for this fetch')}
+                                detail={
+                                  rec.url
+                                    ? `${tr('目标路径：', 'Target URL: ')}${rec.url}`
+                                    : undefined
+                                }
+                              />
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })
+                )}
+              </div>
             </div>
           </div>
         )}
+      </AppDrawer>
+
+      {/* 价格冲突与新模型处理抽屉（仅展示真实冲突、生效中兜底与排除历史旧版后的新发现模型） */}
+      <AppDrawer
+        open={conflictDrawerOpen}
+        onClose={() => setConflictDrawerOpen(false)}
+        title={tr('价格冲突与新模型处理', 'Price Conflicts & New Models')}
+        width={980}
+        footerActions={
+          <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%' }}>
+            <Button
+              icon={<SyncOutlined spin={refreshingOpenRouterForCheck} />}
+              loading={refreshingOpenRouterForCheck}
+              onClick={() => void handleRefreshOpenRouterConflicts()}
+            >
+              {tr('重新同步 OpenRouter 核对', 'Refresh OpenRouter & Re-Check')}
+            </Button>
+            <Button onClick={() => setConflictDrawerOpen(false)}>{tr('关闭', 'Close')}</Button>
+          </div>
+        }
+      >
+        <div className={styles['drawer-stack']}>
+          <div className={styles['drawer-toolbar']} style={{ flexWrap: 'wrap', gap: 8 }}>
+            <Segmented
+              value={conflictTab}
+              onChange={(val) => setConflictTab(val as 'conflicts' | 'new_models')}
+              options={[
+                {
+                  label: tr(
+                    `价格冲突 (${(conflictsQuery.data?.unresolved_conflicts ?? 0) + (conflictsQuery.data?.active_fallbacks ?? 0)})`,
+                    `Conflicts (${(conflictsQuery.data?.unresolved_conflicts ?? 0) + (conflictsQuery.data?.active_fallbacks ?? 0)})`,
+                  ),
+                  value: 'conflicts',
+                },
+                {
+                  label: tr(
+                    `新发现模型 (${conflictsQuery.data?.new_models_count ?? 0})`,
+                    `New Models (${conflictsQuery.data?.new_models_count ?? 0})`,
+                  ),
+                  value: 'new_models',
+                },
+              ]}
+            />
+            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+              {(['all', 'openai', 'anthropic', 'google-gemini', 'xai'] as const).map((sid) => (
+                <Button
+                  key={sid}
+                  size="small"
+                  type={conflictFilterSource === sid ? 'primary' : 'default'}
+                  onClick={() => setConflictFilterSource(sid)}
+                >
+                  {sid === 'all' ? tr('全部', 'All') : localizeSourceName(sid, sid, locale)}
+                </Button>
+              ))}
+            </div>
+          </div>
+
+          {conflictsQuery.isLoading ? (
+            <div style={{ padding: '48px 0', textAlign: 'center' }}>
+              <Spin tip={tr('正在加载冲突明细...', 'Loading conflicts...')} />
+            </div>
+          ) : conflictsQuery.isError ? (
+            <LoadFailure
+              title={tr('加载冲突数据失败', 'Failed to load conflict data')}
+              error={conflictsQuery.error}
+              onRetry={() => void conflictsQuery.refetch()}
+            />
+          ) : conflictTab === 'conflicts' ? (
+            (() => {
+              const visibleFallbacks = (conflictsQuery.data?.fallbacks ?? []).filter(
+                (f) => conflictFilterSource === 'all' || f.source_id === conflictFilterSource,
+              );
+              const visibleConflicts = (conflictsQuery.data?.conflicts ?? []).filter(
+                (c) =>
+                  !c.resolved &&
+                  (conflictFilterSource === 'all' || c.source_id === conflictFilterSource),
+              );
+              if (visibleFallbacks.length === 0 && visibleConflicts.length === 0) {
+                return (
+                  <EmptyState
+                    title={tr('当前没有待处理的价格冲突', 'No unresolved price conflicts')}
+                    description={tr(
+                      '所有在售模型官网价与 OpenRouter 均一致或已确认，后续若价格变动会自动重新提醒。',
+                      'All active official prices match OpenRouter or have been resolved. Future price changes will resurface automatically.',
+                    )}
+                  />
+                );
+              }
+              return (
+                <>
+                  {visibleFallbacks.map((fb) => (
+                    <Notice
+                      key={fb.source_id}
+                      tone="warning"
+                      title={tr(
+                        `${localizeSourceName(fb.source_id, fb.source_id, locale)} 官网抓取失败 · 已自动启用 OpenRouter 渠道兜底`,
+                        `${localizeSourceName(fb.source_id, fb.source_id, locale)} Official Scrape Failed · OpenRouter Fallback Active`,
+                      )}
+                      detail={tr(
+                        `已自动写入 ${fb.applied_count || fb.matched_models} 个模型的渠道参考价（basis=channel，不覆盖官方价）；待官网恢复后重新点击该厂商「同步」即可自动解除兜底。`,
+                        `Applied ${fb.applied_count || fb.matched_models} OpenRouter channel fallback prices (basis=channel). Re-sync the official source once recovered to clear.`,
+                      )}
+                    />
+                  ))}
+                  {visibleConflicts.length > 0 && (
+                    <Table<OpenRouterConflictItem>
+                      className="data-table"
+                      size="small"
+                      rowKey="conflict_id"
+                      pagination={{ pageSize: 10, showSizeChanger: false }}
+                      dataSource={visibleConflicts}
+                      columns={[
+                        {
+                          title: tr('厂商 / 模型', 'Vendor / Model'),
+                          key: 'model',
+                          render: (_, r) => (
+                            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                              <LobeIcon name={r.publisher_id} modelId={r.official_id} size={18} />
+                              <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+                                <code>{r.official_id}</code>
+                                <span style={{ fontSize: 11, color: 'var(--muted)' }}>
+                                  {localizeSourceName(r.source_id, r.source_id, locale)}
+                                </span>
+                              </div>
+                            </div>
+                          ),
+                        },
+                        {
+                          title: tr('官网价 ($/1M)', 'Official ($/1M)'),
+                          key: 'official',
+                          width: 175,
+                          render: (_, r) => (
+                            <span style={{ fontSize: 12 }}>
+                              In ${r.official_usd_per_1m.input ?? '—'} / Out $
+                              {r.official_usd_per_1m.output ?? '—'}
+                            </span>
+                          ),
+                        },
+                        {
+                          title: tr('OpenRouter ($/1M)', 'OpenRouter ($/1M)'),
+                          key: 'or',
+                          width: 175,
+                          render: (_, r) => (
+                            <span style={{ fontSize: 12 }}>
+                              In ${r.openrouter_usd_per_1m.input ?? '—'} / Out $
+                              {r.openrouter_usd_per_1m.output ?? '—'}
+                            </span>
+                          ),
+                        },
+                        {
+                          title: tr('偏差', 'Delta'),
+                          key: 'diffs',
+                          width: 145,
+                          render: (_, r) => (
+                            <span style={{ fontSize: 12, color: 'var(--warn)' }}>
+                              {(r.diffs ?? [])
+                                .map((d) => `${d.dimension} ${d.delta_pct}%`)
+                                .join(' · ')}
+                            </span>
+                          ),
+                        },
+                        {
+                          title: tr('选择应用哪一个', 'Resolution'),
+                          key: 'action',
+                          align: 'right',
+                          width: 235,
+                          render: (_, r) => (
+                            <div style={{ display: 'inline-flex', gap: 6 }}>
+                              <Button
+                                size="small"
+                                loading={resolvingKey === `${r.conflict_id}:keep`}
+                                onClick={() =>
+                                  void handleResolveConflict(`${r.conflict_id}:keep`, {
+                                    source_id: r.source_id,
+                                    action: 'keep_official',
+                                    official_id: r.official_id,
+                                  })
+                                }
+                              >
+                                {tr('保留官网价', 'Keep Official')}
+                              </Button>
+                              <Tooltip
+                                title={tr(
+                                  '写入 OpenRouter 渠道参考价（basis=channel），不覆盖官网价，可在倍率写回中选择使用',
+                                  'Save OpenRouter channel reference price (basis=channel) without overwriting official price',
+                                )}
+                              >
+                                <Button
+                                  size="small"
+                                  type="primary"
+                                  loading={resolvingKey === `${r.conflict_id}:or`}
+                                  onClick={() =>
+                                    void handleResolveConflict(`${r.conflict_id}:or`, {
+                                      source_id: r.source_id,
+                                      action: 'use_openrouter',
+                                      official_id: r.official_id,
+                                    })
+                                  }
+                                >
+                                  {tr('采用 OpenRouter', 'Use OpenRouter')}
+                                </Button>
+                              </Tooltip>
+                            </div>
+                          ),
+                        },
+                      ]}
+                    />
+                  )}
+                </>
+              );
+            })()
+          ) : (
+            (() => {
+              const visibleNew = (conflictsQuery.data?.new_models ?? []).filter(
+                (n) =>
+                  !n.resolved &&
+                  (conflictFilterSource === 'all' || n.source_id === conflictFilterSource),
+              );
+              if (visibleNew.length === 0) {
+                return (
+                  <EmptyState
+                    title={tr('暂无待处理的新发现模型', 'No new models to review')}
+                    description={tr(
+                      '已自动排除全部已知在售与历史归档旧模型；当 OpenRouter 抢先上架新发布型号时会出现在这里。',
+                      'Retired legacy models are automatically excluded; newly released models appearing on OpenRouter before official docs will show here.',
+                    )}
+                  />
+                );
+              }
+              return (
+                <>
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: 12,
+                      flexWrap: 'wrap',
+                      marginBottom: 8,
+                    }}
+                  >
+                    <span style={{ fontSize: 12, color: 'var(--muted)' }}>
+                      {tr(
+                        `当前共 ${visibleNew.length} 个未收录模型（以渠道参考价 basis=channel 收入本地目录，不覆盖官网价）`,
+                        `${visibleNew.length} undiscovered model(s) (added with basis=channel reference pricing without overwriting official records)`,
+                      )}
+                    </span>
+                    <Button
+                      size="small"
+                      type="primary"
+                      loading={Boolean(adoptAllProgress)}
+                      disabled={Boolean(resolvingKey)}
+                      onClick={() => void handleAdoptAllNewModels(visibleNew)}
+                    >
+                      {adoptAllProgress
+                        ? tr(
+                            `正在收录 (${adoptAllProgress.done}/${adoptAllProgress.total})...`,
+                            `Adding (${adoptAllProgress.done}/${adoptAllProgress.total})...`,
+                          )
+                        : tr(`全部收录 (${visibleNew.length})`, `Add All (${visibleNew.length})`)}
+                    </Button>
+                  </div>
+                  <Table<OpenRouterNewModelDiscovery>
+                  className="data-table"
+                  size="small"
+                  rowKey="discovery_id"
+                  pagination={{ pageSize: 10, showSizeChanger: false }}
+                  dataSource={visibleNew}
+                  columns={[
+                    {
+                      title: tr('新发现模型', 'Discovered Model'),
+                      key: 'model',
+                      render: (_, r) => (
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                          <LobeIcon name={r.publisher_id} modelId={r.openrouter_bare_id} size={18} />
+                          <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+                            <code>{r.openrouter_bare_id}</code>
+                            <span style={{ fontSize: 11, color: 'var(--muted)' }}>
+                              {localizeSourceName(r.source_id, r.source_id, locale)} · {r.openrouter_model_id}
+                            </span>
+                          </div>
+                        </div>
+                      ),
+                    },
+                    {
+                      title: tr('上架日期', 'Released'),
+                      key: 'released',
+                      width: 110,
+                      render: (_, r) => (
+                        <code style={{ fontSize: 12, color: 'var(--muted)' }}>
+                          {r.released_at || '—'}
+                        </code>
+                      ),
+                    },
+                    {
+                      title: tr('OpenRouter 参考价 ($/1M)', 'OpenRouter Rate ($/1M)'),
+                      key: 'price',
+                      width: 195,
+                      render: (_, r) => (
+                        <span style={{ fontSize: 12 }}>
+                          In ${r.openrouter_usd_per_1m.input ?? '—'} / Out $
+                          {r.openrouter_usd_per_1m.output ?? '—'}
+                        </span>
+                      ),
+                    },
+                    {
+                      title: tr('操作', 'Action'),
+                      key: 'action',
+                      align: 'right',
+                      width: 185,
+                      render: (_, r) => (
+                        <div style={{ display: 'inline-flex', gap: 6 }}>
+                          <Button
+                            size="small"
+                            type="primary"
+                            loading={resolvingKey === `${r.discovery_id}:adopt`}
+                            disabled={Boolean(adoptAllProgress)}
+                            onClick={() =>
+                              void handleResolveConflict(`${r.discovery_id}:adopt`, {
+                                source_id: r.source_id,
+                                action: 'adopt_new_model',
+                                openrouter_bare_id: r.openrouter_bare_id,
+                                openrouter_model_id: r.openrouter_model_id,
+                              })
+                            }
+                          >
+                            {tr('收入目录', 'Add Model')}
+                          </Button>
+                          <Button
+                            size="small"
+                            loading={resolvingKey === `${r.discovery_id}:dismiss`}
+                            disabled={Boolean(adoptAllProgress)}
+                            onClick={() =>
+                              void handleResolveConflict(`${r.discovery_id}:dismiss`, {
+                                source_id: r.source_id,
+                                action: 'dismiss_new_model',
+                                openrouter_bare_id: r.openrouter_bare_id,
+                                openrouter_model_id: r.openrouter_model_id,
+                              })
+                            }
+                          >
+                            {tr('忽略', 'Dismiss')}
+                          </Button>
+                        </div>
+                      ),
+                    },
+                  ]}
+                />
+                </>
+              );
+            })()
+          )}
+        </div>
+      </AppDrawer>
+
+      {/* Artificial Analysis 全局性能跑分 Key 抽屉（仅展示需要填写 API Key 的外部数据源） */}
+      <AppDrawer
+        open={extensionsDrawerOpen}
+        onClose={() => setExtensionsDrawerOpen(false)}
+        title={tr('Artificial Analysis 性能跑分 Key', 'Artificial Analysis Benchmark Key')}
+        width={480}
+        footerActions={
+          <Button onClick={() => setExtensionsDrawerOpen(false)}>{tr('关闭', 'Close')}</Button>
+        }
+      >
+        <div className={styles['form-stack']}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <span style={{ fontSize: 13, fontWeight: 500 }}>
+              {tr('全局凭证状态', 'Global Credential Status')}
+            </span>
+            <StatusLabel tone={aaConfigQuery.data?.api_key_configured ? 'success' : 'neutral'}>
+              {aaConfigQuery.data?.api_key_configured
+                ? tr('已配置', 'Configured')
+                : tr('未配置（可选）', 'Not Configured (Optional)')}
+            </StatusLabel>
+          </div>
+          <div style={{ fontSize: 12, color: 'var(--muted)' }}>
+            {tr(
+              '填写 1 次即可同步全网模型的实测输出速度（TPS）与首字延迟（TTFT），自动匹配到对应厂商模型。Key 加密保存在本地，不参与导出。',
+              'Enter once to sync real-world TPS & TTFT benchmarks across all vendors. Stored encrypted locally and never exported.',
+            )}
+          </div>
+          <div className={styles['form-field']}>
+            <label className={styles['form-label']}>Artificial Analysis API Key</label>
+            <Input.Password
+              value={aaKeyInput}
+              onChange={(e) => setAaKeyInput(e.target.value)}
+              placeholder={
+                aaConfigQuery.data?.api_key_configured
+                  ? tr('已加密保存，输入新 Key 可覆盖', 'Saved (encrypted). Enter a new key to replace')
+                  : tr('输入 x-api-key', 'Enter x-api-key')
+              }
+            />
+          </div>
+          {aaConfigQuery.data?.last_synced_at && (
+            <div style={{ fontSize: 12, color: 'var(--muted)' }}>
+              {tr(
+                `最近同步：${formatShortTime(aaConfigQuery.data.last_synced_at)} · 匹配 ${aaConfigQuery.data.records_matched ?? 0} 条 · 更新 ${aaConfigQuery.data.models_updated ?? 0} 个模型`,
+                `Last synced: ${formatShortTime(aaConfigQuery.data.last_synced_at)} · matched ${aaConfigQuery.data.records_matched ?? 0}, updated ${aaConfigQuery.data.models_updated ?? 0}`,
+              )}
+            </div>
+          )}
+          {aaConfigQuery.data?.last_error && (
+            <Notice
+              tone="error"
+              title={tr('上次同步失败', 'Previous Sync Failed')}
+              detail={aaConfigQuery.data.last_error}
+            />
+          )}
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', paddingTop: 4 }}>
+            <Button
+              type="primary"
+              icon={<KeyOutlined />}
+              loading={savingAaConfig}
+              disabled={!aaKeyInput.trim()}
+              onClick={() => void handleSaveAaConfig(false)}
+            >
+              {tr('保存 Key', 'Save Key')}
+            </Button>
+            <Button
+              icon={<SyncOutlined spin={syncingAa} />}
+              loading={syncingAa}
+              disabled={!aaConfigQuery.data?.api_key_configured}
+              onClick={() => void handleSyncAaGlobal()}
+            >
+              {tr('立即同步全网性能', 'Sync Global Benchmarks')}
+            </Button>
+            {aaConfigQuery.data?.api_key_configured && (
+              <Button danger loading={savingAaConfig} onClick={() => void handleSaveAaConfig(true)}>
+                {tr('清除 Key', 'Clear Key')}
+              </Button>
+            )}
+          </div>
+        </div>
       </AppDrawer>
 
       {/* 添加自定义价格源抽屉 */}

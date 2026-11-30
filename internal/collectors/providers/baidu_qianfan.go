@@ -52,6 +52,9 @@ func (p *BaiduQianfanProvider) Parse(body, url string) ([]collectors.ExtractedMo
 	type modelAcc struct {
 		displayName string
 		comps       map[string]collectors.ExtractedComponent
+		peakWins    []kit.TimeWindow
+		offpeakWins []kit.TimeWindow
+		schedNote   string
 	}
 	accMap := map[string]*modelAcc{}
 	var order []string
@@ -218,6 +221,16 @@ func (p *BaiduQianfanProvider) Parse(body, url string) ([]collectors.ExtractedMo
 				UnitSize:  "1000000",
 				Unit:      "token",
 			}
+			if wins := kit.ParseTimeWindowsFromText(subItem); len(wins) > 0 {
+				if isOffpeak {
+					acc.offpeakWins = append(acc.offpeakWins, wins...)
+				} else if strings.Contains(subItem, "高峰") || strings.Contains(subItem, "峰时") {
+					acc.peakWins = append(acc.peakWins, wins...)
+				}
+				if acc.schedNote == "" {
+					acc.schedNote = kit.CleanTableCell(subItem)
+				}
+			}
 		}
 	}
 
@@ -240,14 +253,18 @@ func (p *BaiduQianfanProvider) Parse(body, url string) ([]collectors.ExtractedMo
 		}
 		var schedule map[string]any
 		if hasOffpeak {
-			schedule = map[string]any{
-				"timezone":        "Asia/Shanghai",
-				"peak_summary":    "每天 08:00–22:00",
-				"offpeak_summary": "其余时段 22:00–08:00",
-				"peak_day_mode":   "everyday",
-				"peak_windows": []map[string]string{
-					{"start": "08:00", "end": "22:00"},
-				},
+			peakWins := kit.NormalizeTimeWindows(acc.peakWins)
+			if len(peakWins) == 0 && len(acc.offpeakWins) > 0 {
+				peakWins = kit.ComplementDailyWindows(acc.offpeakWins)
+			}
+			if len(peakWins) > 0 {
+				schedule = kit.BuildPeakOffpeakSchedule(kit.ScheduleSpec{
+					Timezone:          "Asia/Shanghai",
+					PeakDayMode:       "everyday",
+					PeakWindows:       peakWins,
+					DefaultMultiplier: kit.ComputeUniformOffpeakMultiplier(comps),
+					SourceNote:        acc.schedNote,
+				})
 			}
 		}
 		models = append(models, collectors.ExtractedModel{

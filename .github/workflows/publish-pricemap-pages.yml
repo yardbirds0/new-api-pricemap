@@ -1,4 +1,4 @@
-name: Publish PriceMap Upstream Pricing Pages
+name: Publish PriceMap Open Data & New API Pages
 
 on:
   push:
@@ -9,27 +9,33 @@ on:
       - "data/**"
       - "internal/**"
       - "cmd/ghpages/**"
+      - "docs/PUBLIC-DATA.md"
       - "go.mod"
       - "go.sum"
       - ".github/workflows/publish-pricemap-pages.yml"
   schedule:
-    # 每日 UTC 20:00（北京时间 04:00）自动刷新公开官方价格与汇率并更新静态接口
+    # 每日 UTC 20:00（北京时间 04:00）自动刷新公开官方价格、汇率、节假日、免 Key 规格与可选 AA 性能并发布
     - cron: "0 20 * * *"
   workflow_dispatch:
     inputs:
       refresh_sources:
-        description: "构建前从各公开官方来源实时同步最新价格与汇率"
+        description: "构建前从各公开官方来源实时同步最新模型、价格、汇率与规格"
+        required: false
+        default: true
+        type: boolean
+      sync_aa:
+        description: "若已配置 ARTIFICIAL_ANALYSIS_API_KEY Secret，同步 AA v3 实测性能"
         required: false
         default: true
         type: boolean
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
 concurrency:
-  group: "pages"
+  group: "pages-and-data"
   cancel-in-progress: false
 
 jobs:
@@ -45,22 +51,65 @@ jobs:
           go-version-file: go.mod
           cache: true
 
-      - name: Build static New API upstream pricing endpoints
+      - name: Build Open Data & New API static endpoints
         env:
           EVENT_NAME: ${{ github.event_name }}
           INPUT_REFRESH: ${{ inputs.refresh_sources }}
+          INPUT_SYNC_AA: ${{ inputs.sync_aa }}
+          ARTIFICIAL_ANALYSIS_API_KEY: ${{ secrets.ARTIFICIAL_ANALYSIS_API_KEY }}
         run: |
           REFRESH_FLAG="false"
+          SYNC_AA_FLAG="true"
           if [ "$EVENT_NAME" = "schedule" ]; then
             REFRESH_FLAG="true"
-          elif [ "$EVENT_NAME" = "workflow_dispatch" ] && [ "$INPUT_REFRESH" = "true" ]; then
-            REFRESH_FLAG="true"
+          elif [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            if [ "$INPUT_REFRESH" = "true" ]; then
+              REFRESH_FLAG="true"
+            fi
+            if [ "$INPUT_SYNC_AA" = "false" ]; then
+              SYNC_AA_FLAG="false"
+            fi
           fi
           go run ./cmd/ghpages \
             -catalog data/catalog/catalog.json \
             -sources data/source-recipes.json \
             -out gh-pages-dist \
-            -refresh-sources="$REFRESH_FLAG"
+            -refresh-sources="$REFRESH_FLAG" \
+            -sync-aa="$SYNC_AA_FLAG"
+
+      - name: Publish snapshot to dedicated data branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          DATA_DIR="$(mktemp -d)"
+          trap 'rm -rf "$DATA_DIR"' EXIT
+
+          AUTH_REMOTE="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads "$AUTH_REMOTE" data >/dev/null 2>&1; then
+            git clone --depth 1 --branch data "$AUTH_REMOTE" "$DATA_DIR"
+            find "$DATA_DIR" -mindepth 1 -maxdepth 1 ! -name '.git' -exec rm -rf {} +
+          else
+            git init -b data "$DATA_DIR"
+            git -C "$DATA_DIR" remote add origin "$AUTH_REMOTE"
+          fi
+
+          cp -a gh-pages-dist/. "$DATA_DIR/"
+          if [ -f docs/PUBLIC-DATA.md ]; then
+            cp docs/PUBLIC-DATA.md "$DATA_DIR/README.md"
+          fi
+
+          git -C "$DATA_DIR" config user.name "github-actions[bot]"
+          git -C "$DATA_DIR" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C "$DATA_DIR" add -A
+
+          if git -C "$DATA_DIR" diff --cached --quiet; then
+            echo "No changes to publish on data branch."
+          else
+            SYNC_DATE="$(date -u +%Y-%m-%d)"
+            git -C "$DATA_DIR" commit -m "chore(data): daily sync ${SYNC_DATE}"
+            git -C "$DATA_DIR" push origin HEAD:refs/heads/data
+          fi
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

@@ -94,6 +94,22 @@ func validatePrice(d Object) error {
 				}
 			}
 		}
+		for _, v := range array(sch, "peak_windows") {
+			m, ok := v.(map[string]any)
+			if !ok {
+				return bad("高峰窗口 peak_windows 格式无效")
+			}
+			w := Object(m)
+			startStr, endStr := str(w, "start"), str(w, "end")
+			if _, e1 := time.Parse("15:04", startStr); e1 != nil {
+				return bad("高峰窗口开始时间必须为 HH:MM")
+			}
+			if endStr != "24:00" {
+				if _, e2 := time.Parse("15:04", endStr); e2 != nil {
+					return bad("高峰窗口结束时间必须为 HH:MM 或 24:00")
+				}
+			}
+		}
 	}
 	return nil
 }
@@ -116,6 +132,37 @@ func (a *App) pricing(r *http.Request, p []string) (any, error) {
 			return nil, &APIError{405, "method_not_allowed", "仅支持 POST 请求", nil}
 		}
 		return a.refreshExchangeRate(r.Context())
+	}
+	if len(p) == 2 && p[1] == "openrouter-crosscheck" {
+		if r.Method != http.MethodGet {
+			return nil, &APIError{405, "method_not_allowed", "仅支持 GET 请求", nil}
+		}
+		q := r.URL.Query()
+		return a.openRouterCrossCheck(
+			strings.TrimSpace(q.Get("source_id")),
+			strings.EqualFold(q.Get("include_legacy"), "true") || q.Get("include_legacy") == "1",
+			strings.EqualFold(q.Get("include_stale"), "true") || q.Get("include_stale") == "1",
+		)
+	}
+	if len(p) == 2 && p[1] == "openrouter-conflicts" {
+		if r.Method != http.MethodGet {
+			return nil, &APIError{405, "method_not_allowed", "仅支持 GET 请求", nil}
+		}
+		q := r.URL.Query()
+		return a.getOpenRouterConflicts(
+			strings.TrimSpace(q.Get("source_id")),
+			strings.EqualFold(q.Get("include_resolved"), "true") || q.Get("include_resolved") == "1",
+		)
+	}
+	if len(p) == 3 && p[1] == "openrouter-conflicts" && p[2] == "resolve" {
+		if r.Method != http.MethodPost {
+			return nil, &APIError{405, "method_not_allowed", "仅支持 POST 请求", nil}
+		}
+		var d Object
+		if e := decode(r, &d); e != nil {
+			return nil, e
+		}
+		return a.resolveOpenRouterConflict(d)
 	}
 	if r.Method != "POST" || len(p) != 2 {
 		return nil, ErrNotFound
@@ -197,12 +244,25 @@ func (a *App) quote(d Object) (any, error) {
 	if e != nil {
 		return nil, e
 	}
+	compList := array(price, "components")
+	offpeakByBase := map[string]Object{}
+	for _, v := range compList {
+		c := Object(v.(map[string]any))
+		dim := str(c, "dimension")
+		if strings.HasSuffix(dim, "_offpeak") {
+			offpeakByBase[strings.TrimSuffix(dim, "_offpeak")] = c
+		}
+	}
+	isOffpeakPeriod := len(object(price, "schedule")) > 0 && period != "peak" && period != "standard"
 	dims := map[string]bool{}
 	lines := []Object{}
 	total := new(big.Rat)
-	for _, v := range array(price, "components") {
+	for _, v := range compList {
 		c := Object(v.(map[string]any))
 		dim := str(c, "dimension")
+		if strings.HasSuffix(dim, "_offpeak") {
+			continue
+		}
 		dims[dim] = true
 		quantity := new(big.Rat)
 		if raw, ok := usage[dim]; ok {
@@ -211,16 +271,24 @@ func (a *App) quote(d Object) (any, error) {
 				return nil, bad("计费维度用量不能为负数：" + dim)
 			}
 		}
-		rate, _ := decimal(c["amount"])
-		size, _ := decimal(c["unit_size"])
+		activeComp := c
+		useExplicitOffpeak := false
+		if isOffpeakPeriod && !boolean(c, "schedule_exempt") {
+			if offComp, ok := offpeakByBase[dim]; ok {
+				activeComp = offComp
+				useExplicitOffpeak = true
+			}
+		}
+		rate, _ := decimal(activeComp["amount"])
+		size, _ := decimal(activeComp["unit_size"])
 		line := new(big.Rat).Quo(new(big.Rat).Mul(quantity, rate), size)
 		applied := new(big.Rat).SetInt64(1)
-		if !boolean(c, "schedule_exempt") {
+		if !boolean(c, "schedule_exempt") && !useExplicitOffpeak {
 			applied = multiplier
 			line.Mul(line, applied)
 		}
 		total.Add(total, line)
-		lines = append(lines, Object{"dimension": dim, "quantity": amount(quantity), "unit": c["unit"], "rate": c["amount"], "unit_size": c["unit_size"], "multiplier": amount(applied), "subtotal": amount(line)})
+		lines = append(lines, Object{"dimension": dim, "quantity": amount(quantity), "unit": activeComp["unit"], "rate": activeComp["amount"], "unit_size": activeComp["unit_size"], "multiplier": amount(applied), "subtotal": amount(line)})
 	}
 	for k, v := range usage {
 		n, e := decimal(v)
@@ -282,7 +350,8 @@ func (a *App) scheduleMultiplier(s Object, at time.Time) (*big.Rat, string, erro
 			}
 		}
 	}
-	for _, v := range array(s, "periods") {
+	periods := array(s, "periods")
+	for _, v := range periods {
 		p := Object(v.(map[string]any))
 		if boolean(p, "exclude_holidays") && holiday {
 			continue
@@ -313,6 +382,43 @@ func (a *App) scheduleMultiplier(s Object, at time.Time) (*big.Rat, string, erro
 		}
 		n, e := decimal(p["multiplier"])
 		return n, str(p, "name"), e
+	}
+	// Support collector schedules that carry peak_windows / peak_day_mode without explicit periods.
+	if len(periods) == 0 {
+		if wins := array(s, "peak_windows"); len(wins) > 0 {
+			if !(boolean(s, "exclude_holidays") && holiday) {
+				dayOK := true
+				wd := t.Weekday()
+				switch str(s, "peak_day_mode") {
+				case "workdays":
+					dayOK = wd >= time.Monday && wd <= time.Friday
+				case "weekends":
+					dayOK = wd == time.Saturday || wd == time.Sunday
+				}
+				if dayOK {
+					hm := t.Format("15:04")
+					for _, rawW := range wins {
+						if wm, ok := rawW.(map[string]any); ok {
+							startStr, endStr := str(Object(wm), "start"), str(Object(wm), "end")
+							if startStr < endStr {
+								if hm >= startStr && hm < endStr {
+									return one, "peak", nil
+								}
+							} else if startStr > endStr {
+								if hm >= startStr || hm < endStr {
+									return one, "peak", nil
+								}
+							}
+						}
+					}
+				}
+			}
+			if v, ok := s["default_multiplier"]; ok {
+				n, e := decimal(v)
+				return n, "off_peak", e
+			}
+			return one, "off_peak", nil
+		}
 	}
 	if v, ok := s["default_multiplier"]; ok {
 		n, e := decimal(v)

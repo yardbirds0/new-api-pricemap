@@ -1,0 +1,1153 @@
+package app
+
+import (
+	"bytes"
+	"context"
+	"crypto/sha256"
+	"encoding/csv"
+	"encoding/hex"
+	"encoding/json"
+	"fmt"
+	"io/fs"
+	"math/big"
+	"os"
+	"path/filepath"
+	"sort"
+	"strings"
+	"time"
+)
+
+var publicVendorPopularityOrder = []string{
+	"openai",
+	"anthropic",
+	"google-gemini",
+	"deepseek",
+	"xai",
+	"alibaba-qwen",
+	"zhipu",
+	"moonshot-kimi",
+	"minimax-cn",
+	"bytedance-ark",
+	"mistral",
+	"meta",
+	"microsoft",
+	"nvidia",
+	"amazon-nova",
+	"tencent-hunyuan",
+	"stepfun",
+	"baidu-qianfan",
+	"cohere",
+	"perplexity",
+	"inception",
+	"upstage",
+	"xiaomi-mimo",
+	"meituan-longcat",
+	"ant-ling",
+	"baichuan",
+	"iflytek-spark",
+	"voyage-ai",
+	"ai21",
+	"writer",
+	"ibm",
+	"allenai",
+	"arcee",
+}
+
+var publicVendorRank = func() map[string]int {
+	m := make(map[string]int, len(publicVendorPopularityOrder))
+	for i, id := range publicVendorPopularityOrder {
+		m[id] = i
+	}
+	return m
+}()
+
+func publicVendorOrderRank(vendorID string) int {
+	if r, ok := publicVendorRank[strings.ToLower(strings.TrimSpace(vendorID))]; ok {
+		return r
+	}
+	return 9999
+}
+
+// PublicFeedSummary summarizes the generated general-purpose Open Data feed (no New API fields).
+type PublicFeedSummary struct {
+	GeneratedAt         string
+	ExchangeRate        string
+	ExchangeRateSource  string
+	OfficialModels      int
+	ActiveOfficialCount int
+	LegacyOfficialCount int
+	ChannelModels       int
+	VendorCount         int
+	ModelsWithSpecs     int
+	ModelsWithPerf      int
+	OffpeakModels       int
+	Vendors             []Object
+	Files               map[string]Object
+}
+
+type publicModelCandidate struct {
+	model   Resource
+	price   Resource
+	hasP    bool
+	rank    exportCandidateRank
+	entry   Object
+	vendor  string
+	relDate string
+	legacy  bool
+	hasSpec bool
+	hasPerf bool
+	offpeak bool
+}
+
+func extractRawPer1MRates(priceData Object) (currency string, native map[string]*big.Rat, offpeak map[string]*big.Rat) {
+	currency = strings.ToUpper(strings.TrimSpace(str(priceData, "currency")))
+	if currency == "" {
+		currency = "USD"
+	}
+	native = map[string]*big.Rat{}
+	offpeak = map[string]*big.Rat{}
+	million := big.NewRat(1_000_000, 1)
+
+	for _, rawComp := range array(priceData, "components") {
+		var comp Object
+		if o, ok := rawComp.(Object); ok {
+			comp = o
+		} else if m, ok := rawComp.(map[string]any); ok {
+			comp = Object(m)
+		} else {
+			continue
+		}
+		unit := strings.ToLower(strings.TrimSpace(str(comp, "unit")))
+		if unit != "" && unit != "token" && unit != "tokens" {
+			continue
+		}
+		amt, err := decimal(comp["amount"])
+		if err != nil || amt.Sign() < 0 {
+			continue
+		}
+		unitSizeStr := strings.TrimSpace(str(comp, "unit_size"))
+		if unitSizeStr == "" {
+			unitSizeStr = "1000000"
+		}
+		unitSize, err := decimal(unitSizeStr)
+		if err != nil || unitSize.Sign() <= 0 {
+			continue
+		}
+		per1M := new(big.Rat).Mul(new(big.Rat).Quo(amt, unitSize), million)
+		dim := strings.ToLower(strings.TrimSpace(str(comp, "dimension")))
+		switch dim {
+		case "input", "output", "cache_read", "cache_write", "cache_write_5m":
+			if dim == "cache_write_5m" {
+				dim = "cache_write"
+			}
+			native[dim] = per1M
+		case "input_offpeak":
+			offpeak["input"] = per1M
+		case "output_offpeak":
+			offpeak["output"] = per1M
+		case "cache_read_offpeak":
+			offpeak["cache_read"] = per1M
+		case "cache_write_offpeak":
+			offpeak["cache_write"] = per1M
+		}
+	}
+	return currency, native, offpeak
+}
+
+func formatRatesMap(rates map[string]*big.Rat) Object {
+	out := Object{}
+	for _, dim := range []string{"input", "output", "cache_read", "cache_write"} {
+		if r, ok := rates[dim]; ok && r != nil {
+			out[dim] = formatCleanRat(r)
+		}
+	}
+	return out
+}
+
+func convertRatesToUSD(currency string, rates map[string]*big.Rat, cnyPerUSD *big.Rat) Object {
+	out := Object{}
+	for _, dim := range []string{"input", "output", "cache_read", "cache_write"} {
+		r, ok := rates[dim]
+		if !ok || r == nil {
+			continue
+		}
+		switch currency {
+		case "USD":
+			out[dim] = formatCleanRat(r)
+		case "CNY":
+			if cnyPerUSD != nil && cnyPerUSD.Sign() > 0 {
+				out[dim] = formatCleanRat(new(big.Rat).Quo(r, cnyPerUSD))
+			}
+		}
+	}
+	return out
+}
+
+func extractPublicPricingSchedule(priceData Object) Object {
+	sched := object(priceData, "schedule")
+	if len(sched) == 0 {
+		return nil
+	}
+	out := Object{}
+	if tz := strings.TrimSpace(str(sched, "timezone")); tz != "" {
+		out["timezone"] = tz
+	}
+	if dm := strings.TrimSpace(str(sched, "peak_day_mode")); dm != "" {
+		out["peak_day_mode"] = dm
+	}
+	if wins := array(sched, "peak_windows"); len(wins) > 0 {
+		out["peak_windows"] = wins
+	}
+	if boolean(sched, "exclude_holidays") {
+		out["exclude_holidays"] = true
+		if cid := strings.TrimSpace(str(sched, "holiday_calendar_id")); cid != "" {
+			out["holiday_calendar_id"] = cid
+		}
+	}
+	if sum := strings.TrimSpace(str(sched, "peak_summary")); sum != "" {
+		out["summary"] = sum
+	}
+	if len(out) == 0 {
+		return nil
+	}
+	return out
+}
+
+func extractPublicExtendedPricing(priceData Object) Object {
+	ep := object(priceData, "extended_pricing")
+	if len(ep) == 0 {
+		return nil
+	}
+	out := Object{}
+	if cw1h := object(ep, "cache_write_1h"); len(cw1h) > 0 {
+		if amt := strings.TrimSpace(str(cw1h, "amount")); amt != "" {
+			out["cache_write_1h"] = amt
+		}
+	}
+	if tiers := array(ep, "context_tiers"); len(tiers) > 0 {
+		out["context_tiers"] = tiers
+	}
+	if len(out) == 0 {
+		return nil
+	}
+	return out
+}
+
+func publicProfilePriority(scope string) int {
+	switch {
+	case scope == "official":
+		return 0
+	case strings.HasPrefix(scope, "service:"):
+		return 1
+	case scope == "openrouter":
+		return 2
+	case strings.HasPrefix(scope, "reference:"):
+		return 3
+	default:
+		return 4
+	}
+}
+
+var publicSpecAllowedKeys = []string{
+	"context_window",
+	"max_input_tokens",
+	"max_output_tokens",
+	"max_reasoning_tokens",
+	"input_modalities",
+	"output_modalities",
+	"image_input",
+	"vision",
+	"audio_input",
+	"pdf_input",
+	"file_uploads",
+	"image_generation",
+	"reasoning",
+	"reasoning_mode",
+	"reasoning_effort",
+	"reasoning_can_disable",
+	"function_calling",
+	"parallel_tool_calls",
+	"structured_outputs",
+	"json_mode",
+	"prompt_caching",
+	"cache_retention",
+	"streaming",
+	"batch",
+	"web_search",
+	"fine_tuning",
+	"realtime",
+	"knowledge_cutoff",
+	"open_weights",
+	"lifecycle",
+	"deprecation_scheduled_at",
+	"retired_at",
+}
+
+func mergePublicModelSpecs(modelData Object) Object {
+	rawProfiles := object(modelData, "capability_profiles")
+	if len(rawProfiles) == 0 {
+		return nil
+	}
+	type scopedProfile struct {
+		scope  string
+		order  int
+		fields Object
+	}
+	profiles := []scopedProfile{}
+	for scopeKey, raw := range rawProfiles {
+		if strings.HasPrefix(scopeKey, "performance:") {
+			continue
+		}
+		prof := asCapabilityObject(raw)
+		fields := object(prof, "fields")
+		if len(fields) == 0 {
+			continue
+		}
+		profiles = append(profiles, scopedProfile{
+			scope:  scopeKey,
+			order:  publicProfilePriority(scopeKey),
+			fields: fields,
+		})
+	}
+	if len(profiles) == 0 {
+		return nil
+	}
+	sort.Slice(profiles, func(i, j int) bool {
+		if profiles[i].order != profiles[j].order {
+			return profiles[i].order < profiles[j].order
+		}
+		return profiles[i].scope < profiles[j].scope
+	})
+
+	allowed := make(map[string]bool, len(publicSpecAllowedKeys))
+	for _, k := range publicSpecAllowedKeys {
+		allowed[k] = true
+	}
+
+	merged := Object{}
+	usedSources := []string{}
+	seenSources := map[string]bool{}
+	for _, p := range profiles {
+		contributed := false
+		for key, rawFact := range p.fields {
+			if !allowed[key] {
+				continue
+			}
+			if _, exists := merged[key]; exists {
+				continue
+			}
+			fact := asCapabilityObject(rawFact)
+			val, hasVal := fact["value"]
+			if !hasVal || val == nil {
+				continue
+			}
+			merged[key] = val
+			contributed = true
+		}
+		if contributed && !seenSources[p.scope] {
+			seenSources[p.scope] = true
+			usedSources = append(usedSources, p.scope)
+		}
+	}
+	if len(merged) == 0 {
+		return nil
+	}
+	merged["sources"] = usedSources
+	return merged
+}
+
+func extractPublicModelPerformance(modelData Object) Object {
+	rawProfiles := object(modelData, "capability_profiles")
+	if len(rawProfiles) == 0 {
+		return nil
+	}
+	aaProf := asCapabilityObject(rawProfiles["performance:artificial-analysis"])
+	fields := object(aaProf, "fields")
+	if len(fields) == 0 {
+		return nil
+	}
+	out := Object{}
+	var checkedAt string
+	for _, key := range []string{"output_tps", "first_token_seconds", "first_answer_token_seconds", "median_e2e_seconds"} {
+		fact := asCapabilityObject(fields[key])
+		if val, ok := fact["value"]; ok && val != nil {
+			out[key] = val
+			if checkedAt == "" {
+				checkedAt = str(fact, "checked_at")
+			}
+		}
+	}
+	if len(out) == 0 {
+		return nil
+	}
+	out["source"] = "artificial-analysis"
+	out["methodology"] = "v3"
+	if checkedAt != "" {
+		out["checked_at"] = checkedAt
+	}
+	return out
+}
+
+func buildPublicModelPricingObject(priceData Object, cnyPerUSD *big.Rat) (Object, bool) {
+	currency, native, offpeak := extractRawPer1MRates(priceData)
+	nativeFmt := formatRatesMap(native)
+	if len(nativeFmt) == 0 {
+		return nil, false
+	}
+	pObj := Object{
+		"currency": currency,
+		"unit":     "per_1m_tokens",
+	}
+	for k, v := range nativeFmt {
+		pObj[k] = v
+	}
+	if usdFmt := convertRatesToUSD(currency, native, cnyPerUSD); len(usdFmt) > 0 {
+		pObj["usd"] = usdFmt
+	}
+	hasOffpeak := false
+	if offFmt := formatRatesMap(offpeak); len(offFmt) > 0 {
+		hasOffpeak = true
+		offObj := Object{}
+		for k, v := range offFmt {
+			offObj[k] = v
+		}
+		if offUSD := convertRatesToUSD(currency, offpeak, cnyPerUSD); len(offUSD) > 0 {
+			offObj["usd"] = offUSD
+		}
+		pObj["offpeak"] = offObj
+	}
+	if sched := extractPublicPricingSchedule(priceData); len(sched) > 0 {
+		pObj["schedule"] = sched
+	}
+	if ext := extractPublicExtendedPricing(priceData); len(ext) > 0 {
+		pObj["extended"] = ext
+	}
+	if obs := strings.TrimSpace(str(priceData, "observed_at")); obs != "" {
+		pObj["observed_at"] = obs
+	}
+	return pObj, hasOffpeak
+}
+
+func fileSHA256AndSize(path string) (string, int64, error) {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return "", 0, err
+	}
+	sum := sha256.Sum256(data)
+	return hex.EncodeToString(sum[:]), int64(len(data)), nil
+}
+
+func renderPublicPricingMarkdown(
+	generatedAt string,
+	fxRate string,
+	activeOfficial []Object,
+	vendorOrder []string,
+) string {
+	byVendor := map[string][]Object{}
+	for _, m := range activeOfficial {
+		v := str(m, "publisher")
+		if v == "" {
+			v = str(m, "source_id")
+		}
+		byVendor[v] = append(byVendor[v], m)
+	}
+
+	var b strings.Builder
+	b.WriteString("# PriceMap Open LLM Pricing & Specs\n\n")
+	b.WriteString(fmt.Sprintf("- **Generated At (UTC)**: `%s`\n", generatedAt))
+	b.WriteString(fmt.Sprintf("- **Exchange Rate**: `1 USD = %s CNY`\n", fxRate))
+	b.WriteString(fmt.Sprintf("- **Active Official Models**: `%d` across `%d` vendors\n", len(activeOfficial), len(vendorOrder)))
+	b.WriteString("- **Machine-Readable JSON**: [`/api/v1/models.json`](./api/v1/models.json) · [`/api/v1/meta.json`](./api/v1/meta.json) · [`/api/v1/pricing.csv`](./api/v1/pricing.csv)\n\n")
+	b.WriteString("> All prices are per 1M tokens in decimal strings. Missing fields indicate unknown/unreported (never zero).\n\n")
+
+	fmtCell := func(currency, val string) string {
+		if val == "" {
+			return "—"
+		}
+		if currency == "CNY" {
+			return "¥" + val
+		}
+		return "$" + val
+	}
+	fmtTokens := func(v any) string {
+		n, err := decimal(v)
+		if err != nil || n.Sign() <= 0 {
+			return "—"
+		}
+		f, _ := n.Float64()
+		switch {
+		case f >= 1_000_000:
+			s := strings.TrimRight(strings.TrimRight(fmt.Sprintf("%.2f", f/1_000_000), "0"), ".")
+			return s + "M"
+		case f >= 1_000:
+			s := strings.TrimRight(strings.TrimRight(fmt.Sprintf("%.1f", f/1_000), "0"), ".")
+			return s + "K"
+		default:
+			return fmt.Sprintf("%.0f", f)
+		}
+	}
+
+	for _, vendor := range vendorOrder {
+		items := byVendor[vendor]
+		if len(items) == 0 {
+			continue
+		}
+		b.WriteString(fmt.Sprintf("## %s (%d)\n\n", vendor, len(items)))
+		b.WriteString("| Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |\n")
+		b.WriteString("| --- | --- | --- | --- | --- | --- | --- | --- |\n")
+		for _, m := range items {
+			id := strings.ReplaceAll(str(m, "id"), "|", "\\|")
+			rel := str(m, "released_at")
+			if rel == "" {
+				rel = "—"
+			}
+			p := object(m, "pricing")
+			cur := str(p, "currency")
+			inCell := fmtCell(cur, str(p, "input"))
+			outCell := fmtCell(cur, str(p, "output"))
+			crCell := fmtCell(cur, str(p, "cache_read"))
+			if off := object(p, "offpeak"); len(off) > 0 {
+				if oi := str(off, "input"); oi != "" {
+					inCell += " (off-peak " + fmtCell(cur, oi) + ")"
+				}
+			}
+			specs := object(m, "specs")
+			ctxCell := fmtTokens(specs["context_window"])
+			maxOutCell := fmtTokens(specs["max_output_tokens"])
+			tpsCell := "—"
+			if perf := object(m, "performance"); len(perf) > 0 {
+				if tps := perf["output_tps"]; tps != nil {
+					tpsCell = fmt.Sprintf("%v tok/s", tps)
+				}
+			}
+			b.WriteString(fmt.Sprintf("| `%s` | %s | %s | %s | %s | %s | %s | %s |\n",
+				id, rel, inCell, outCell, crCell, ctxCell, maxOutCell, tpsCell))
+		}
+		b.WriteString("\n")
+	}
+	return b.String()
+}
+
+func renderPublicPricingCSV(models []Object) ([]byte, error) {
+	var buf bytes.Buffer
+	w := csv.NewWriter(&buf)
+	header := []string{
+		"publisher", "source_id", "model_id", "display_name", "released_at", "legacy",
+		"currency", "input_per_1m", "output_per_1m", "cache_read_per_1m", "cache_write_per_1m",
+		"usd_input_per_1m", "usd_output_per_1m", "has_offpeak",
+		"context_window", "max_output_tokens", "reasoning", "function_calling",
+		"output_tps", "first_token_seconds",
+	}
+	if err := w.Write(header); err != nil {
+		return nil, err
+	}
+	optStr := func(v any) string {
+		if v == nil {
+			return ""
+		}
+		return fmt.Sprint(v)
+	}
+	for _, m := range models {
+		p := object(m, "pricing")
+		usd := object(p, "usd")
+		specs := object(m, "specs")
+		perf := object(m, "performance")
+		hasOffpeak := "false"
+		if len(object(p, "offpeak")) > 0 {
+			hasOffpeak = "true"
+		}
+		row := []string{
+			str(m, "publisher"),
+			str(m, "source_id"),
+			str(m, "id"),
+			str(m, "display_name"),
+			str(m, "released_at"),
+			fmt.Sprint(boolean(m, "legacy")),
+			str(p, "currency"),
+			str(p, "input"),
+			str(p, "output"),
+			str(p, "cache_read"),
+			str(p, "cache_write"),
+			str(usd, "input"),
+			str(usd, "output"),
+			hasOffpeak,
+			optStr(specs["context_window"]),
+			optStr(specs["max_output_tokens"]),
+			optStr(specs["reasoning"]),
+			optStr(specs["function_calling"]),
+			optStr(perf["output_tps"]),
+			optStr(perf["first_token_seconds"]),
+		}
+		if err := w.Write(row); err != nil {
+			return nil, err
+		}
+	}
+	w.Flush()
+	return buf.Bytes(), w.Error()
+}
+
+// BuildPublicOpenDataFeed compiles general-purpose, New-API-free JSON/CSV/Markdown datasets
+// under outDir (/api/v1/models.json, /api/v1/models-active.json, /api/v1/vendors/*.json,
+// /api/v1/channels.json, /api/v1/calendars.json, /api/v1/pricing.csv, /PRICING.md, /api/v1/meta.json).
+func (a *App) BuildPublicOpenDataFeed(outDir string, cnyPerUSDOverride string, syncReport Object) (*PublicFeedSummary, error) {
+	fxObj, err := a.getExchangeRate()
+	if err != nil {
+		return nil, err
+	}
+	fxStr := str(fxObj, "rate")
+	if fxStr == "" {
+		fxStr = "7.20"
+	}
+	fxSource := str(fxObj, "source")
+	if strings.TrimSpace(cnyPerUSDOverride) != "" {
+		norm, e := normalizeFXRate(cnyPerUSDOverride)
+		if e != nil {
+			return nil, e
+		}
+		fxStr = norm
+		fxSource = "override"
+	}
+	cnyPerUSD, err := decimal(fxStr)
+	if err != nil || cnyPerUSD.Sign() <= 0 {
+		return nil, bad("汇率 cny_per_usd 必须为正数")
+	}
+
+	sources, err := a.store.List("sources")
+	if err != nil {
+		return nil, err
+	}
+	models, err := a.store.List("models")
+	if err != nil {
+		return nil, err
+	}
+	prices, err := a.store.List("prices")
+	if err != nil {
+		return nil, err
+	}
+	calendars, err := a.store.List("calendars")
+	if err != nil {
+		return nil, err
+	}
+
+	sourceByID := make(map[string]Resource, len(sources))
+	for _, s := range sources {
+		sourceByID[s.ID] = s
+	}
+
+	// Pick best price per model_id separated into official vs channel pools.
+	bestOfficialPrice := map[string]Resource{}
+	bestOfficialRank := map[string]exportCandidateRank{}
+	bestChannelPrice := map[string]Resource{}
+	bestChannelRank := map[string]exportCandidateRank{}
+
+	for _, p := range prices {
+		mid := strings.TrimSpace(str(p.Data, "model_id"))
+		if mid == "" {
+			continue
+		}
+		srcID := str(p.Data, "source_id")
+		if srcID == "" {
+			srcID = str(p.Data, "provider_id")
+		}
+		basis := strings.ToLower(strings.TrimSpace(str(p.Data, "basis")))
+		if basis == "" {
+			basis = "official"
+		}
+		isPureAgg := isPureAggregatorSource(srcID)
+		isOfficial := !isPureAgg && basis == "official"
+
+		freshRank := 1
+		if boolean(p.Data, "stale") {
+			freshRank = 0
+		}
+		currRank := 0
+		if strings.EqualFold(str(p.Data, "currency"), "USD") {
+			currRank = 1
+		}
+		rank := exportCandidateRank{
+			basisRank:    map[bool]int{true: 2, false: 1}[isOfficial],
+			uncondRank:   1,
+			freshRank:    freshRank,
+			authorRank:   1,
+			currencyRank: currRank,
+			sourceID:     srcID,
+			priceID:      p.ID,
+		}
+		if isOfficial {
+			if prev, exists := bestOfficialRank[mid]; !exists || candidateBeats(rank, prev) {
+				bestOfficialRank[mid] = rank
+				bestOfficialPrice[mid] = p
+			}
+		} else {
+			if prev, exists := bestChannelRank[mid]; !exists || candidateBeats(rank, prev) {
+				bestChannelRank[mid] = rank
+				bestChannelPrice[mid] = p
+			}
+		}
+	}
+
+	generatedAt := time.Now().UTC().Format(time.RFC3339)
+
+	// Deduplicate official models cleanly by (publisher, lowercase official_id).
+	type officialKey struct {
+		pub string
+		id  string
+	}
+	officialBest := map[officialKey]publicModelCandidate{}
+	channelEntries := []Object{}
+
+	for _, m := range models {
+		oid := strings.TrimSpace(str(m.Data, "official_id"))
+		if oid == "" {
+			continue
+		}
+		srcID := strings.TrimSpace(str(m.Data, "source_id"))
+		pub := normalizePublisherKey(str(m.Data, "publisher_id"))
+		if pub == "" {
+			pub = srcID
+		}
+		isLegacy := boolean(m.Data, "legacy") || strings.EqualFold(str(m.Data, "status"), "legacy")
+		basis := strings.ToLower(strings.TrimSpace(str(m.Data, "basis")))
+		isPureAgg := isPureAggregatorSource(srcID)
+		isOfficialModel := !isPureAgg && basis != "channel" && str(m.Data, "identity_status") != "provider_id_only"
+
+		if isOfficialModel {
+			pRes, hasP := bestOfficialPrice[m.ID]
+			if !hasP {
+				continue
+			}
+			pObj, hasOffpeak := buildPublicModelPricingObject(pRes.Data, cnyPerUSD)
+			if pObj == nil {
+				continue
+			}
+			isLegacy = isLegacy || boolean(pRes.Data, "legacy") || strings.EqualFold(str(pRes.Data, "status"), "historical_reference")
+			entry := Object{
+				"id":        oid,
+				"publisher": pub,
+				"source_id": srcID,
+				"basis":     "official",
+				"legacy":    isLegacy,
+				"pricing":   pObj,
+			}
+			if dn := strings.TrimSpace(str(m.Data, "display_name")); dn != "" && dn != oid {
+				entry["display_name"] = dn
+			}
+			rel := strings.TrimSpace(str(m.Data, "released_at"))
+			if rel != "" {
+				entry["released_at"] = rel
+			}
+			specs := mergePublicModelSpecs(m.Data)
+			if len(specs) > 0 {
+				entry["specs"] = specs
+			}
+			perf := extractPublicModelPerformance(m.Data)
+			if len(perf) > 0 {
+				entry["performance"] = perf
+			}
+
+			key := officialKey{pub: pub, id: strings.ToLower(oid)}
+			cand := publicModelCandidate{
+				model:   m,
+				price:   pRes,
+				hasP:    true,
+				rank:    bestOfficialRank[m.ID],
+				entry:   entry,
+				vendor:  pub,
+				relDate: rel,
+				legacy:  isLegacy,
+				hasSpec: len(specs) > 0,
+				hasPerf: len(perf) > 0,
+				offpeak: hasOffpeak,
+			}
+			if prev, exists := officialBest[key]; !exists || (!cand.legacy && prev.legacy) || (cand.legacy == prev.legacy && candidateBeats(cand.rank, prev.rank)) {
+				officialBest[key] = cand
+			}
+			continue
+		}
+
+		// Channel / aggregator model
+		pRes, hasP := bestChannelPrice[m.ID]
+		if !hasP {
+			continue
+		}
+		pObj, _ := buildPublicModelPricingObject(pRes.Data, cnyPerUSD)
+		if pObj == nil {
+			continue
+		}
+		chEntry := Object{
+			"id":             oid,
+			"channel_source": srcID,
+			"publisher":      pub,
+			"basis":          "channel",
+			"legacy":         isLegacy || boolean(pRes.Data, "legacy"),
+			"pricing":        pObj,
+		}
+		if dn := strings.TrimSpace(str(m.Data, "display_name")); dn != "" && dn != oid {
+			chEntry["display_name"] = dn
+		}
+		if rel := strings.TrimSpace(str(m.Data, "released_at")); rel != "" {
+			chEntry["released_at"] = rel
+		}
+		if specs := mergePublicModelSpecs(m.Data); len(specs) > 0 {
+			chEntry["specs"] = specs
+		}
+		channelEntries = append(channelEntries, chEntry)
+	}
+
+	officialCands := make([]publicModelCandidate, 0, len(officialBest))
+	for _, c := range officialBest {
+		officialCands = append(officialCands, c)
+	}
+	sort.Slice(officialCands, func(i, j int) bool {
+		ri, rj := publicVendorOrderRank(officialCands[i].vendor), publicVendorOrderRank(officialCands[j].vendor)
+		if ri != rj {
+			return ri < rj
+		}
+		if officialCands[i].vendor != officialCands[j].vendor {
+			return officialCands[i].vendor < officialCands[j].vendor
+		}
+		if officialCands[i].legacy != officialCands[j].legacy {
+			return !officialCands[i].legacy
+		}
+		if officialCands[i].relDate != officialCands[j].relDate {
+			return officialCands[i].relDate > officialCands[j].relDate
+		}
+		return strings.ToLower(str(officialCands[i].entry, "id")) < strings.ToLower(str(officialCands[j].entry, "id"))
+	})
+
+	sort.Slice(channelEntries, func(i, j int) bool {
+		si, sj := str(channelEntries[i], "channel_source"), str(channelEntries[j], "channel_source")
+		if si != sj {
+			return si < sj
+		}
+		return strings.ToLower(str(channelEntries[i], "id")) < strings.ToLower(str(channelEntries[j], "id"))
+	})
+
+	allOfficial := make([]Object, 0, len(officialCands))
+	activeOfficial := make([]Object, 0, len(officialCands))
+	byVendor := map[string][]Object{}
+	vendorSet := map[string]bool{}
+	specsCount := 0
+	perfCount := 0
+	offpeakCount := 0
+	legacyCount := 0
+
+	for _, c := range officialCands {
+		allOfficial = append(allOfficial, c.entry)
+		if c.legacy {
+			legacyCount++
+		} else {
+			activeOfficial = append(activeOfficial, c.entry)
+		}
+		if c.hasSpec {
+			specsCount++
+		}
+		if c.hasPerf {
+			perfCount++
+		}
+		if c.offpeak {
+			offpeakCount++
+		}
+		byVendor[c.vendor] = append(byVendor[c.vendor], c.entry)
+		vendorSet[c.vendor] = true
+	}
+
+	vendorList := make([]string, 0, len(vendorSet))
+	for v := range vendorSet {
+		vendorList = append(vendorList, v)
+	}
+	sort.Slice(vendorList, func(i, j int) bool {
+		ri, rj := publicVendorOrderRank(vendorList[i]), publicVendorOrderRank(vendorList[j])
+		if ri != rj {
+			return ri < rj
+		}
+		return vendorList[i] < vendorList[j]
+	})
+
+	fxMeta := Object{
+		"base":   "USD",
+		"quote":  "CNY",
+		"rate":   formatCleanRat(cnyPerUSD),
+		"source": fxSource,
+	}
+
+	// 1. /api/v1/models.json
+	modelsDoc := Object{
+		"schema_version": "1.0",
+		"generated_at":   generatedAt,
+		"exchange_rate":  fxMeta,
+		"total":          len(allOfficial),
+		"active_count":   len(activeOfficial),
+		"legacy_count":   legacyCount,
+		"models":         allOfficial,
+	}
+	if err := writeFormattedJSONFile(filepath.Join(outDir, "api", "v1", "models.json"), modelsDoc); err != nil {
+		return nil, err
+	}
+
+	// 2. /api/v1/models-active.json
+	activeDoc := Object{
+		"schema_version": "1.0",
+		"generated_at":   generatedAt,
+		"exchange_rate":  fxMeta,
+		"total":          len(activeOfficial),
+		"models":         activeOfficial,
+	}
+	if err := writeFormattedJSONFile(filepath.Join(outDir, "api", "v1", "models-active.json"), activeDoc); err != nil {
+		return nil, err
+	}
+
+	// 3. /api/v1/vendors/{vendor}.json
+	vendorSummaries := make([]Object, 0, len(vendorList))
+	writtenRelPaths := []string{
+		"api/v1/models.json",
+		"api/v1/models-active.json",
+	}
+	for _, vendor := range vendorList {
+		items := byVendor[vendor]
+		activeCnt := 0
+		for _, it := range items {
+			if !boolean(it, "legacy") {
+				activeCnt++
+			}
+		}
+		vendorName := vendor
+		if src, ok := sourceByID[vendor]; ok && str(src.Data, "name") != "" {
+			vendorName = str(src.Data, "name")
+		}
+		relPath := "api/v1/vendors/" + vendor + ".json"
+		vDoc := Object{
+			"schema_version": "1.0",
+			"generated_at":   generatedAt,
+			"exchange_rate":  fxMeta,
+			"vendor":         vendor,
+			"vendor_name":    vendorName,
+			"total":          len(items),
+			"active_count":   activeCnt,
+			"models":         items,
+		}
+		if err := writeFormattedJSONFile(filepath.Join(outDir, filepath.FromSlash(relPath)), vDoc); err != nil {
+			return nil, err
+		}
+		writtenRelPaths = append(writtenRelPaths, relPath)
+		vendorSummaries = append(vendorSummaries, Object{
+			"id":           vendor,
+			"name":         vendorName,
+			"total":        len(items),
+			"active_count": activeCnt,
+			"path":         "/" + relPath,
+		})
+	}
+
+	// 4. /api/v1/channels.json
+	channelsDoc := Object{
+		"schema_version": "1.0",
+		"generated_at":   generatedAt,
+		"exchange_rate":  fxMeta,
+		"total":          len(channelEntries),
+		"models":         channelEntries,
+	}
+	if err := writeFormattedJSONFile(filepath.Join(outDir, "api", "v1", "channels.json"), channelsDoc); err != nil {
+		return nil, err
+	}
+	writtenRelPaths = append(writtenRelPaths, "api/v1/channels.json")
+
+	// 5. /api/v1/calendars.json
+	calItems := make([]Object, 0, len(calendars))
+	sort.Slice(calendars, func(i, j int) bool { return calendars[i].ID < calendars[j].ID })
+	for _, cal := range calendars {
+		cData := clone(cal.Data)
+		delete(cData, "evidence_ids")
+		cData["id"] = cal.ID
+		calItems = append(calItems, cData)
+	}
+	calendarsDoc := Object{
+		"schema_version": "1.0",
+		"generated_at":   generatedAt,
+		"total":          len(calItems),
+		"calendars":      calItems,
+	}
+	if err := writeFormattedJSONFile(filepath.Join(outDir, "api", "v1", "calendars.json"), calendarsDoc); err != nil {
+		return nil, err
+	}
+	writtenRelPaths = append(writtenRelPaths, "api/v1/calendars.json")
+
+	// 6. /api/v1/pricing.csv
+	csvBytes, err := renderPublicPricingCSV(allOfficial)
+	if err != nil {
+		return nil, err
+	}
+	if err := os.WriteFile(filepath.Join(outDir, "api", "v1", "pricing.csv"), csvBytes, 0o644); err != nil {
+		return nil, err
+	}
+	writtenRelPaths = append(writtenRelPaths, "api/v1/pricing.csv")
+
+	// 7. /PRICING.md
+	mdContent := renderPublicPricingMarkdown(generatedAt, formatCleanRat(cnyPerUSD), activeOfficial, vendorList)
+	if err := os.WriteFile(filepath.Join(outDir, "PRICING.md"), []byte(mdContent), 0o644); err != nil {
+		return nil, err
+	}
+	writtenRelPaths = append(writtenRelPaths, "PRICING.md")
+
+	// Compute SHA256 + byte size for every generated Open Data file.
+	filesIndex := map[string]Object{}
+	for _, rel := range writtenRelPaths {
+		full := filepath.Join(outDir, filepath.FromSlash(rel))
+		shaHex, sz, sErr := fileSHA256AndSize(full)
+		if sErr != nil {
+			return nil, sErr
+		}
+		filesIndex["/"+rel] = Object{
+			"size_bytes": sz,
+			"sha256":     shaHex,
+		}
+	}
+
+	// 8. /api/v1/meta.json
+	metaDoc := Object{
+		"schema_version": "1.0",
+		"product":        "new-api-pricemap",
+		"generated_at":   generatedAt,
+		"exchange_rate":  fxMeta,
+		"counts": Object{
+			"official_models":         len(allOfficial),
+			"active_official_models":  len(activeOfficial),
+			"legacy_official_models":  legacyCount,
+			"channel_models":          len(channelEntries),
+			"vendors":                 len(vendorList),
+			"models_with_specs":       specsCount,
+			"models_with_performance": perfCount,
+			"offpeak_models":          offpeakCount,
+		},
+		"endpoints": Object{
+			"meta":          "/api/v1/meta.json",
+			"models":        "/api/v1/models.json",
+			"models_active": "/api/v1/models-active.json",
+			"channels":      "/api/v1/channels.json",
+			"calendars":     "/api/v1/calendars.json",
+			"pricing_csv":   "/api/v1/pricing.csv",
+			"pricing_md":    "/PRICING.md",
+		},
+		"vendors": vendorSummaries,
+		"files":   filesIndex,
+	}
+	if len(syncReport) > 0 {
+		metaDoc["sync_report"] = syncReport
+	}
+	if err := writeFormattedJSONFile(filepath.Join(outDir, "api", "v1", "meta.json"), metaDoc); err != nil {
+		return nil, err
+	}
+
+	return &PublicFeedSummary{
+		GeneratedAt:         generatedAt,
+		ExchangeRate:        formatCleanRat(cnyPerUSD),
+		ExchangeRateSource:  fxSource,
+		OfficialModels:      len(allOfficial),
+		ActiveOfficialCount: len(activeOfficial),
+		LegacyOfficialCount: legacyCount,
+		ChannelModels:       len(channelEntries),
+		VendorCount:         len(vendorList),
+		ModelsWithSpecs:     specsCount,
+		ModelsWithPerf:      perfCount,
+		OffpeakModels:       offpeakCount,
+		Vendors:             vendorSummaries,
+		Files:               filesIndex,
+	}, nil
+}
+
+// SetArtificialAnalysisAPIKeyTemp stores an Artificial Analysis API key inside an ephemeral
+// builder App instance (used by cmd/ghpages when ARTIFICIAL_ANALYSIS_API_KEY env var is set).
+func (a *App) SetArtificialAnalysisAPIKeyTemp(apiKey string) error {
+	_, err := a.saveArtificialAnalysisConfig(Object{"api_key": strings.TrimSpace(apiKey)})
+	return err
+}
+
+// SyncArtificialAnalysisGlobal triggers a global Artificial Analysis v3 performance sync.
+func (a *App) SyncArtificialAnalysisGlobal(ctx context.Context) (Object, error) {
+	return a.syncArtificialAnalysisGlobal(ctx)
+}
+
+// EnsureAllCalendarsUpToDate refreshes bundled public holiday calendars in the background.
+func (a *App) EnsureAllCalendarsUpToDate(ctx context.Context) {
+	a.ensureAllCalendarsUpToDate(ctx)
+}
+
+// ValidateGitHubPagesOutput runs pre-publish quality & credential-leak guardrails on outDir.
+func ValidateGitHubPagesOutput(outDir string, forbiddenSecrets ...string) error {
+	required := []string{
+		"index.html",
+		"PRICING.md",
+		"api/v1/meta.json",
+		"api/v1/models.json",
+		"api/v1/models-active.json",
+		"api/v1/channels.json",
+		"api/v1/calendars.json",
+		"api/v1/pricing.csv",
+		"api/newapi/ratio_config-v1-base.json",
+		"api/newapi/manifest.json",
+	}
+	for _, rel := range required {
+		p := filepath.Join(outDir, filepath.FromSlash(rel))
+		info, err := os.Stat(p)
+		if err != nil || info.Size() == 0 {
+			return fmt.Errorf("missing or empty required artifact: %s", rel)
+		}
+	}
+
+	// Verify /api/v1/models.json parses cleanly, has official models, and contains ZERO New API fields.
+	modelsRaw, err := os.ReadFile(filepath.Join(outDir, "api", "v1", "models.json"))
+	if err != nil {
+		return err
+	}
+	var modelsDoc struct {
+		Total  int              `json:"total"`
+		Models []map[string]any `json:"models"`
+	}
+	if err := json.Unmarshal(modelsRaw, &modelsDoc); err != nil {
+		return fmt.Errorf("invalid api/v1/models.json: %w", err)
+	}
+	if modelsDoc.Total == 0 || len(modelsDoc.Models) == 0 {
+		return fmt.Errorf("api/v1/models.json contains 0 official models")
+	}
+	forbiddenNewAPIKeys := []string{"model_ratio", "completion_ratio", "cache_ratio", "create_cache_ratio", "billing_expr", "billing_mode", "quota_type"}
+	for _, m := range modelsDoc.Models {
+		for _, badKey := range forbiddenNewAPIKeys {
+			if _, exists := m[badKey]; exists {
+				return fmt.Errorf("api/v1/models.json must not contain New API field %q", badKey)
+			}
+		}
+		if _, hasNA := m["newapi"]; hasNA {
+			return fmt.Errorf("api/v1/models.json must not contain newapi section")
+		}
+	}
+
+	// Scan every output file to ensure zero secrets ever leaked.
+	cleanSecrets := []string{}
+	for _, s := range forbiddenSecrets {
+		s = strings.TrimSpace(s)
+		if len(s) >= 6 {
+			cleanSecrets = append(cleanSecrets, s)
+		}
+	}
+	if len(cleanSecrets) > 0 {
+		err = filepath.WalkDir(outDir, func(path string, d fs.DirEntry, wErr error) error {
+			if wErr != nil || d.IsDir() {
+				return wErr
+			}
+			b, rErr := os.ReadFile(path)
+			if rErr != nil {
+				return rErr
+			}
+			for _, sec := range cleanSecrets {
+				if bytes.Contains(b, []byte(sec)) {
+					return fmt.Errorf("credential leak detected in generated artifact %s", path)
+				}
+			}
+			return nil
+		})
+		if err != nil {
+			return err
+		}
+	}
+	return nil
+}

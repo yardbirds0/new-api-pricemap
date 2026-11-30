@@ -31,6 +31,7 @@ import {
 import { LoadFailure, Notice, useToast } from '../../components/feedback';
 import { api } from '../../services/api';
 import type {
+  CalendarData,
   ChangeData,
   ChangeOperation,
   ModelData,
@@ -132,8 +133,8 @@ function cloneTiers(tiers: BillingTierRow[]): BillingTierRow[] {
 
 function buildPriceHint(price: PriceData): string {
   const comps = price.components ?? [];
-  const inC = comps.find((c) => c.dimension === 'input' && c.unit === 'token');
-  const outC = comps.find((c) => c.dimension === 'output' && c.unit === 'token');
+  const inC = comps.find((c) => c.dimension === 'input' && (c.unit === 'token' || c.unit === 'tokens'));
+  const outC = comps.find((c) => c.dimension === 'output' && (c.unit === 'token' || c.unit === 'tokens'));
   if (!inC?.amount || !outC?.amount) return '';
   const sym = (price.currency || 'USD').toUpperCase() === 'CNY' ? '¥' : '$';
   const scale = (amt: string, u?: string) => {
@@ -395,6 +396,20 @@ export const ChangesPage: React.FC = () => {
     queryFn: () => api.listResources<SourceData>('sources', { limit: 200 }),
   });
 
+  const calendarsQuery = useQuery({
+    queryKey: ['calendars'],
+    queryFn: () => api.listResources<CalendarData>('calendars', { limit: 50 }),
+    staleTime: 60_000,
+  });
+
+  const calendarsById = React.useMemo<Record<string, CalendarData>>(() => {
+    const out: Record<string, CalendarData> = {};
+    for (const cal of calendarsQuery.data?.items ?? []) {
+      out[cal.id] = cal.data;
+    }
+    return out;
+  }, [calendarsQuery.data?.items]);
+
   const changesQuery = useQuery({
     queryKey: ['changes'],
     queryFn: () => api.listChanges(),
@@ -457,11 +472,16 @@ export const ChangesPage: React.FC = () => {
       if (
         p.data.origin !== 'collector' &&
         p.data.origin !== 'bundled_baseline' &&
-        p.data.origin !== 'local'
+        p.data.origin !== 'local' &&
+        p.data.origin !== 'openrouter_fallback'
       ) {
         continue;
       }
-      if (!p.data.components?.some((c) => c.dimension === 'input' && c.unit === 'token')) {
+      if (
+        !p.data.components?.some(
+          (c) => c.dimension === 'input' && (c.unit === 'token' || c.unit === 'tokens'),
+        )
+      ) {
         continue;
       }
       const m = modelById.get(p.data.model_id);
@@ -726,7 +746,12 @@ export const ChangesPage: React.FC = () => {
       }
 
       const comparison = compareTargetAgainstSite(sitePres, tiers, locale);
-      const compiled = compileTargetTiersToNewApiPayload(tiers, requestRuleExpr, locale);
+      const compiled = compileTargetTiersToNewApiPayload(
+        tiers,
+        requestRuleExpr,
+        locale,
+        calendarsById,
+      );
 
       return {
         outbound,
@@ -752,6 +777,7 @@ export const ChangesPage: React.FC = () => {
     priceById,
     cnyPerUsd,
     locale,
+    calendarsById,
   ]);
 
   const diffRows = React.useMemo(
