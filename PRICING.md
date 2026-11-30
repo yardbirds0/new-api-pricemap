@@ -1,8 +1,8 @@
 # PriceMap Open LLM Pricing & Specs
 
-- **Generated At (UTC)**: `2026-11-30T13:36:15Z`
+- **Generated At (UTC)**: `2026-11-30T14:34:12Z`
 - **Exchange Rate**: `1 USD = 6.6639 CNY`
-- **Active Official Models**: `413` across `29` vendors
+- **Active Official Models**: `414` across `29` vendors
 - **Machine-Readable JSON**: [`/api/v1/models.json`](./api/v1/models.json) · [`/api/v1/meta.json`](./api/v1/meta.json) · [`/api/v1/pricing.csv`](./api/v1/pricing.csv)
 
 > All prices are per 1M tokens in decimal strings. Missing fields indicate unknown/unreported (never zero).
@@ -318,21 +318,22 @@
 | `doubao-embedding-vision` | — | ¥0.7 | — | — | — | — | — |
 | `doubao-seed-character` | — | ¥0.8 | ¥2 | ¥0.16 | — | — | — |
 | `doubao-seed-evolving` | — | ¥6 | ¥30 | ¥1.2 | — | — | — |
-| `doubao-seed-translation` | — | ¥1.2 | ¥3.6 | — | — | — | — |
+| `doubao-seed-translation` | — | ¥1.2 | ¥3.6 | — | 4K | — | — |
 
-## mistral (9)
+## mistral (10)
 
 | Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `mistral-large-4` | 2026-10-06 | $0.7 | $2.1 | $0.07 | — | 262.1K | 93.52 tok/s |
-| `mistral-small-2603` | 2026-03 | $0.15 | $0.6 | — | 256K | 209.7K | — |
-| `ministral-14b-2512` | 2025-12 | $0.2 | $0.2 | — | 256K | 209.7K | — |
-| `ministral-3b-2512` | 2025-12 | $0.1 | $0.1 | — | 256K | 104.9K | — |
-| `ministral-8b-2512` | 2025-12 | $0.15 | $0.15 | — | 256K | 209.7K | — |
-| `codestral-2508` | 2025-07 | $0.3 | $0.9 | — | 128K | 204.8K | — |
-| `voxtral-small-2507` | 2025-07 | $0.1 | $0.4 | — | 32K | 32K | — |
-| `codestral-embed-2505` | 2025-05 | $0.15 | — | — | 8K | — | — |
-| `mistral-embed-2312` | 2023-12 | $0.1 | — | — | 8K | — | — |
+| `mistral-large-4` | 2026-10-05 | $0.7 | $2.1 | $0.07 | — | 262.1K | 93.52 tok/s |
+| `mistral-small-2603` | 2026-03-16 | $0.15 | $0.6 | — | 256K | 209.7K | — |
+| `mistral-moderation-2603` | 2026-03-01 | $0 | — | — | 128K | — | — |
+| `ministral-14b-2512` | 2025-12-02 | $0.2 | $0.2 | — | 256K | 209.7K | — |
+| `ministral-3b-2512` | 2025-12-02 | $0.1 | $0.1 | — | 256K | 104.9K | — |
+| `ministral-8b-2512` | 2025-12-02 | $0.15 | $0.15 | — | 256K | 209.7K | — |
+| `codestral-2508` | 2025-07-30 | $0.3 | $0.9 | — | 128K | 204.8K | — |
+| `voxtral-small-2507` | 2025-07-15 | $0.1 | $0.3 | — | 32K | 32K | — |
+| `codestral-embed-2505` | 2025-05-28 | $0.15 | — | — | 8K | — | — |
+| `mistral-embed-2312` | 2023-12-11 | $0.1 | — | — | 8K | — | — |
 
 ## meta (7)
 
@@ -366,18 +367,18 @@
 
 | Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `hy4` | 2026-11-04 | ¥6 | ¥18 | ¥0.3 | — | 65.5K | 100.48 tok/s |
+| `hy4` | 2026-11-04 | ¥6 | ¥18 | ¥0.3 | — | 64K | 100.48 tok/s |
 | `hy4-preview` | 2026-08-28 | ¥6 | ¥18 | ¥0.3 | — | 64K | — |
-| `hy3` | 2026-07-06 | ¥1 | ¥4 | ¥0.25 | 262.1K | 128K | 76.4 tok/s |
-| `hy-mt2-lite` | 2026-05-21 | ¥0.3 | ¥1.2 | — | — | — | — |
-| `hy-mt2-plus` | 2026-05-21 | ¥0.5 | ¥2 | — | — | — | — |
-| `hy-mt2-pro` | 2026-05-21 | ¥0.5 | ¥2 | — | — | — | — |
+| `hy3` | 2026-07-06 | ¥1 | ¥4 | ¥0.25 | 256K | 128K | 76.4 tok/s |
+| `hy-mt2-lite` | 2026-05-21 | ¥0.3 | ¥1.2 | — | 8K | 4K | — |
+| `hy-mt2-plus` | 2026-05-21 | ¥0.5 | ¥2 | — | 8K | 4K | — |
+| `hy-mt2-pro` | 2026-05-21 | ¥0.5 | ¥2 | — | 8K | 4K | — |
 | `hunyuan-role-latest` | — | ¥2.4 | ¥9.6 | — | — | — | — |
-| `hy-mt3-lite` | — | ¥0.3 | ¥1.2 | — | — | — | — |
-| `hy-mt3-plus` | — | ¥0.5 | ¥2 | — | — | — | — |
-| `hy-mt3-pro` | — | ¥0.5 | ¥2 | — | — | — | — |
-| `hy-role` | — | ¥2.4 | ¥9.6 | — | — | — | — |
-| `hy4-flash` | — | ¥0.5 | ¥2 | ¥0.02 | — | 65.5K | — |
+| `hy-mt3-lite` | — | ¥0.3 | ¥1.2 | — | 8K | 4K | — |
+| `hy-mt3-plus` | — | ¥0.5 | ¥2 | — | 8K | 4K | — |
+| `hy-mt3-pro` | — | ¥0.5 | ¥2 | — | 8K | 4K | — |
+| `hy-role` | — | ¥2.4 | ¥9.6 | — | 32K | 4K | — |
+| `hy4-flash` | — | ¥0.5 | ¥2 | ¥0.02 | — | 64K | — |
 
 ## stepfun (10)
 

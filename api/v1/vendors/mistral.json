@@ -1,12 +1,12 @@
 {
-  "active_count": 9,
+  "active_count": 10,
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
     "rate": "6.6639",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-11-30T13:36:15Z",
+  "generated_at": "2026-11-30T14:34:12Z",
   "models": [
     {
       "basis": "official",
@@ -14,7 +14,7 @@
       "id": "mistral-large-4",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-11-30T13:36:14.045505424Z",
+        "checked_at": "2026-11-30T14:34:11.334446053Z",
         "first_answer_token_seconds": 45.15,
         "first_token_seconds": 2.77,
         "median_e2e_seconds": 29.11,
@@ -26,7 +26,7 @@
         "cache_read": "0.07",
         "currency": "USD",
         "input": "0.7",
-        "observed_at": "2026-11-14T06:42:15.4419241Z",
+        "observed_at": "2026-11-30T14:33:37.595339757Z",
         "output": "2.1",
         "unit": "per_1m_tokens",
         "usd": {
@@ -36,22 +36,25 @@
         }
       },
       "publisher": "mistral",
-      "released_at": "2026-10-06",
+      "released_at": "2026-10-05",
       "source_id": "mistral",
       "specs": {
+        "batch": true,
         "context_window": 1000000,
         "function_calling": true,
+        "image_input": true,
         "input_modalities": [
           "text",
-          "image",
-          "pdf"
+          "image"
         ],
-        "lifecycle": "GA",
+        "lifecycle": "ga",
         "max_output_tokens": 262144,
         "open_weights": false,
         "output_modalities": [
+          "reasoning",
           "text"
         ],
+        "pdf_input": true,
         "reasoning": true,
         "sources": [
           "service:mistral",
@@ -68,7 +71,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.15",
-        "observed_at": "2026-11-14T06:42:15.441405Z",
+        "observed_at": "2026-11-30T14:33:37.59581464Z",
         "output": "0.6",
         "unit": "per_1m_tokens",
         "usd": {
@@ -77,9 +80,10 @@
         }
       },
       "publisher": "mistral",
-      "released_at": "2026-03",
+      "released_at": "2026-03-16",
       "source_id": "mistral",
       "specs": {
+        "batch": true,
         "context_window": 256000,
         "function_calling": true,
         "image_input": true,
@@ -88,12 +92,14 @@
           "image"
         ],
         "knowledge_cutoff": "2025-06",
-        "lifecycle": "GA",
+        "lifecycle": "ga",
         "max_output_tokens": 209715,
         "open_weights": true,
         "output_modalities": [
+          "reasoning",
           "text"
         ],
+        "pdf_input": true,
         "reasoning": true,
         "sources": [
           "service:mistral",
@@ -105,13 +111,45 @@
     },
     {
       "basis": "official",
+      "display_name": "Mistral Moderation 2",
+      "id": "mistral-moderation-2603",
+      "legacy": false,
+      "pricing": {
+        "currency": "USD",
+        "input": "0",
+        "observed_at": "2026-11-30T14:33:37.598217509Z",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "0"
+        }
+      },
+      "publisher": "mistral",
+      "released_at": "2026-03-01",
+      "source_id": "mistral",
+      "specs": {
+        "batch": true,
+        "context_window": 128000,
+        "input_modalities": [
+          "text"
+        ],
+        "lifecycle": "ga",
+        "output_modalities": [
+          "scores"
+        ],
+        "sources": [
+          "service:mistral"
+        ]
+      }
+    },
+    {
+      "basis": "official",
       "display_name": "Ministral 3 14B",
       "id": "ministral-14b-2512",
       "legacy": false,
       "pricing": {
         "currency": "USD",
         "input": "0.2",
-        "observed_at": "2026-11-14T06:42:15.4432177Z",
+        "observed_at": "2026-11-30T14:33:37.596024248Z",
         "output": "0.2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -120,9 +158,10 @@
         }
       },
       "publisher": "mistral",
-      "released_at": "2025-12",
+      "released_at": "2025-12-02",
       "source_id": "mistral",
       "specs": {
+        "batch": true,
         "context_window": 256000,
         "function_calling": true,
         "image_input": true,
@@ -130,12 +169,13 @@
           "text",
           "image"
         ],
-        "lifecycle": "GA",
+        "lifecycle": "ga",
         "max_output_tokens": 209715,
         "open_weights": true,
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "reasoning": false,
         "sources": [
           "service:mistral",
@@ -153,7 +193,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-11-14T06:42:15.4437446Z",
+        "observed_at": "2026-11-30T14:33:37.597269803Z",
         "output": "0.1",
         "unit": "per_1m_tokens",
         "usd": {
@@ -162,9 +202,10 @@
         }
       },
       "publisher": "mistral",
-      "released_at": "2025-12",
+      "released_at": "2025-12-02",
       "source_id": "mistral",
       "specs": {
+        "batch": true,
         "context_window": 256000,
         "function_calling": true,
         "image_input": true,
@@ -172,12 +213,13 @@
           "text",
           "image"
         ],
-        "lifecycle": "GA",
+        "lifecycle": "ga",
         "max_output_tokens": 104857,
         "open_weights": true,
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "reasoning": false,
         "sources": [
           "service:mistral",
@@ -195,7 +237,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.15",
-        "observed_at": "2026-11-14T06:42:15.4432177Z",
+        "observed_at": "2026-11-30T14:33:37.596748298Z",
         "output": "0.15",
         "unit": "per_1m_tokens",
         "usd": {
@@ -204,9 +246,10 @@
         }
       },
       "publisher": "mistral",
-      "released_at": "2025-12",
+      "released_at": "2025-12-02",
       "source_id": "mistral",
       "specs": {
+        "batch": true,
         "context_window": 256000,
         "function_calling": true,
         "image_input": true,
@@ -214,12 +257,13 @@
           "text",
           "image"
         ],
-        "lifecycle": "GA",
+        "lifecycle": "ga",
         "max_output_tokens": 209715,
         "open_weights": true,
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "reasoning": false,
         "sources": [
           "service:mistral",
@@ -237,7 +281,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.3",
-        "observed_at": "2026-11-14T06:42:15.4448079Z",
+        "observed_at": "2026-11-30T14:33:37.59773655Z",
         "output": "0.9",
         "unit": "per_1m_tokens",
         "usd": {
@@ -246,16 +290,16 @@
         }
       },
       "publisher": "mistral",
-      "released_at": "2025-07",
+      "released_at": "2025-07-30",
       "source_id": "mistral",
       "specs": {
+        "batch": true,
         "context_window": 128000,
         "function_calling": true,
         "input_modalities": [
-          "text",
-          "file"
+          "text"
         ],
-        "lifecycle": "GA",
+        "lifecycle": "ga",
         "max_output_tokens": 204800,
         "open_weights": false,
         "output_modalities": [
@@ -279,31 +323,33 @@
       "pricing": {
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-11-14T06:42:15.4442786Z",
-        "output": "0.4",
+        "observed_at": "2026-11-30T14:33:37.597504212Z",
+        "output": "0.3",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.1",
-          "output": "0.4"
+          "output": "0.3"
         }
       },
       "publisher": "mistral",
-      "released_at": "2025-07",
+      "released_at": "2025-07-15",
       "source_id": "mistral",
       "specs": {
+        "audio_input": true,
+        "batch": true,
         "context_window": 32000,
         "function_calling": true,
         "input_modalities": [
-          "text",
           "audio",
-          "pdf"
+          "text"
         ],
-        "lifecycle": "GA",
+        "lifecycle": "ga",
         "max_output_tokens": 32000,
         "open_weights": true,
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "reasoning": false,
         "sources": [
           "service:mistral",
@@ -320,18 +366,25 @@
       "pricing": {
         "currency": "USD",
         "input": "0.15",
-        "observed_at": "2026-11-14T06:42:15.4453196Z",
+        "observed_at": "2026-11-30T14:33:37.597913929Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.15"
         }
       },
       "publisher": "mistral",
-      "released_at": "2025-05",
+      "released_at": "2025-05-28",
       "source_id": "mistral",
       "specs": {
+        "batch": true,
         "context_window": 8000,
-        "lifecycle": "GA",
+        "input_modalities": [
+          "text"
+        ],
+        "lifecycle": "ga",
+        "output_modalities": [
+          "embeddings"
+        ],
         "sources": [
           "service:mistral"
         ]
@@ -345,18 +398,25 @@
       "pricing": {
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-11-14T06:42:15.4458512Z",
+        "observed_at": "2026-11-30T14:33:37.598074136Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.1"
         }
       },
       "publisher": "mistral",
-      "released_at": "2023-12",
+      "released_at": "2023-12-11",
       "source_id": "mistral",
       "specs": {
+        "batch": true,
         "context_window": 8000,
-        "lifecycle": "GA",
+        "input_modalities": [
+          "text"
+        ],
+        "lifecycle": "ga",
+        "output_modalities": [
+          "embeddings"
+        ],
         "sources": [
           "service:mistral"
         ]
@@ -808,7 +868,7 @@
     }
   ],
   "schema_version": "1.0",
-  "total": 25,
+  "total": 26,
   "vendor": "mistral",
   "vendor_name": "Mistral AI"
 }

@@ -6,7 +6,7 @@
     "rate": "6.6639",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-11-30T13:36:15Z",
+  "generated_at": "2026-11-30T14:34:12Z",
   "models": [
     {
       "basis": "official",
@@ -16,7 +16,7 @@
         "cache_read": "0.16",
         "currency": "CNY",
         "input": "0.8",
-        "observed_at": "2026-11-14T06:42:25.5763173Z",
+        "observed_at": "2026-11-30T14:33:42.380687307Z",
         "output": "2.7",
         "unit": "per_1m_tokens",
         "usd": {
@@ -37,7 +37,7 @@
         "cache_read": "1.2",
         "currency": "CNY",
         "input": "6",
-        "observed_at": "2026-11-14T06:42:25.5763173Z",
+        "observed_at": "2026-11-30T14:33:42.380518108Z",
         "output": "30",
         "unit": "per_1m_tokens",
         "usd": {
@@ -58,7 +58,7 @@
         "cache_read": "0.6",
         "currency": "CNY",
         "input": "3",
-        "observed_at": "2026-11-14T06:42:25.5773283Z",
+        "observed_at": "2026-11-30T14:33:42.380897754Z",
         "output": "15",
         "unit": "per_1m_tokens",
         "usd": {
@@ -100,6 +100,7 @@
         "input": "3.2",
         "observed_at": "2026-11-14T06:42:25.5783285Z",
         "output": "16",
+        "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
           "cache_read": "0.09604",
@@ -109,7 +110,8 @@
       },
       "publisher": "bytedance-ark",
       "released_at": "2026-02-14",
-      "source_id": "bytedance-ark"
+      "source_id": "bytedance-ark",
+      "stale": true
     },
     {
       "basis": "official",
@@ -119,7 +121,7 @@
         "cache_read": "0.12",
         "currency": "CNY",
         "input": "0.6",
-        "observed_at": "2026-11-14T06:42:25.5783285Z",
+        "observed_at": "2026-11-30T14:33:42.38124817Z",
         "output": "3.6",
         "unit": "per_1m_tokens",
         "usd": {
@@ -159,7 +161,7 @@
         "cache_read": "0.04",
         "currency": "CNY",
         "input": "0.2",
-        "observed_at": "2026-11-14T06:42:25.5783285Z",
+        "observed_at": "2026-11-30T14:33:42.38142845Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -199,7 +201,7 @@
         "cache_read": "0.64",
         "currency": "CNY",
         "input": "3.2",
-        "observed_at": "2026-11-14T06:42:25.5773283Z",
+        "observed_at": "2026-11-30T14:33:42.381056348Z",
         "output": "16",
         "unit": "per_1m_tokens",
         "usd": {
@@ -219,7 +221,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.7",
-        "observed_at": "2026-11-14T06:42:25.5823224Z",
+        "observed_at": "2026-11-30T14:33:42.383103217Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.105044"
@@ -236,7 +238,7 @@
         "cache_read": "0.16",
         "currency": "CNY",
         "input": "0.8",
-        "observed_at": "2026-11-14T06:42:25.5793226Z",
+        "observed_at": "2026-11-30T14:33:42.38162607Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -256,7 +258,7 @@
         "cache_read": "1.2",
         "currency": "CNY",
         "input": "6",
-        "observed_at": "2026-11-14T06:42:25.5758026Z",
+        "observed_at": "2026-11-30T14:33:42.380303385Z",
         "output": "30",
         "unit": "per_1m_tokens",
         "usd": {
@@ -266,7 +268,13 @@
         }
       },
       "publisher": "bytedance-ark",
-      "source_id": "bytedance-ark"
+      "source_id": "bytedance-ark",
+      "specs": {
+        "context_window": 1000000,
+        "sources": [
+          "official"
+        ]
+      }
     },
     {
       "basis": "official",
@@ -275,7 +283,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "1.2",
-        "observed_at": "2026-11-14T06:42:25.5793226Z",
+        "observed_at": "2026-11-30T14:33:42.381792827Z",
         "output": "3.6",
         "unit": "per_1m_tokens",
         "usd": {
@@ -284,7 +292,13 @@
         }
       },
       "publisher": "bytedance-ark",
-      "source_id": "bytedance-ark"
+      "source_id": "bytedance-ark",
+      "specs": {
+        "context_window": 4000,
+        "sources": [
+          "official"
+        ]
+      }
     },
     {
       "basis": "official",

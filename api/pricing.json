@@ -6934,6 +6934,23 @@
       ]
     },
     {
+      "billing_expr": "tier(\"standard\", p * 0 + c * 0)",
+      "billing_mode": "tiered_expr",
+      "completion_ratio": 1,
+      "description": "Mistral Moderation 2",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "mistral-moderation-2603",
+      "model_price": 0,
+      "model_ratio": 0,
+      "owner_by": "mistral",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
       "billing_expr": "tier(\"standard\", p * 0.2 + c * 0.6)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 3,
@@ -9883,9 +9900,9 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.1 + c * 0.4)",
+      "billing_expr": "tier(\"standard\", p * 0.1 + c * 0.3)",
       "billing_mode": "tiered_expr",
-      "completion_ratio": 4,
+      "completion_ratio": 3,
       "description": "Voxtral Small",
       "enable_groups": [
         "default"
