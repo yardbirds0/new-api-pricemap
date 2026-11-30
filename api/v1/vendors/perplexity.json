@@ -1,12 +1,12 @@
 {
-  "active_count": 8,
+  "active_count": 10,
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.6849",
+    "rate": "6.6639",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-11-30T13:11:50Z",
+  "generated_at": "2026-11-30T13:13:43Z",
   "models": [
     {
       "basis": "official",
@@ -15,7 +15,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.01",
-        "observed_at": "2026-11-14T06:42:10.9655779Z",
+        "observed_at": "2026-11-30T13:13:30.375663479Z",
         "output": "0",
         "unit": "per_1m_tokens",
         "usd": {
@@ -34,7 +34,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.02",
-        "observed_at": "2026-11-14T06:42:10.9650406Z",
+        "observed_at": "2026-11-30T13:13:30.37549999Z",
         "output": "0",
         "unit": "per_1m_tokens",
         "usd": {
@@ -48,12 +48,46 @@
     },
     {
       "basis": "official",
+      "id": "pplx-embed-v2-context-0.6b",
+      "legacy": false,
+      "pricing": {
+        "currency": "USD",
+        "input": "0.4",
+        "observed_at": "2026-11-30T13:13:30.374492342Z",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "0.4"
+        }
+      },
+      "publisher": "perplexity",
+      "released_at": "2026-11",
+      "source_id": "perplexity"
+    },
+    {
+      "basis": "official",
+      "id": "pplx-embed-v2-context-9b",
+      "legacy": false,
+      "pricing": {
+        "currency": "USD",
+        "input": "0.42",
+        "observed_at": "2026-11-30T13:13:30.374705741Z",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "0.42"
+        }
+      },
+      "publisher": "perplexity",
+      "released_at": "2026-11",
+      "source_id": "perplexity"
+    },
+    {
+      "basis": "official",
       "id": "pplx-decider-flash-v1.2",
       "legacy": false,
       "pricing": {
         "currency": "USD",
         "input": "0.01",
-        "observed_at": "2026-11-14T06:42:10.9666279Z",
+        "observed_at": "2026-11-30T13:13:30.37593894Z",
         "output": "0",
         "unit": "per_1m_tokens",
         "usd": {
@@ -72,7 +106,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.02",
-        "observed_at": "2026-11-14T06:42:10.9660988Z",
+        "observed_at": "2026-11-30T13:13:30.375806063Z",
         "output": "0",
         "unit": "per_1m_tokens",
         "usd": {
@@ -91,7 +125,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.008",
-        "observed_at": "2026-11-14T06:42:10.9634529Z",
+        "observed_at": "2026-11-30T13:13:30.375217308Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.008"
@@ -108,7 +142,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.05",
-        "observed_at": "2026-11-14T06:42:10.9645181Z",
+        "observed_at": "2026-11-30T13:13:30.37536146Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.05"
@@ -125,7 +159,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.004",
-        "observed_at": "2026-11-14T06:42:10.9622062Z",
+        "observed_at": "2026-11-30T13:13:30.37487753Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.004"
@@ -142,7 +176,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.03",
-        "observed_at": "2026-11-14T06:42:10.9629158Z",
+        "observed_at": "2026-11-30T13:13:30.375058127Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.03"
@@ -154,7 +188,7 @@
     }
   ],
   "schema_version": "1.0",
-  "total": 8,
+  "total": 10,
   "vendor": "perplexity",
   "vendor_name": "Perplexity"
 }

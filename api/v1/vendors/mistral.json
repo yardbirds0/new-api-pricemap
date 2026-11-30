@@ -3,16 +3,25 @@
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.6849",
+    "rate": "6.6639",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-11-30T13:11:50Z",
+  "generated_at": "2026-11-30T13:13:43Z",
   "models": [
     {
       "basis": "official",
       "display_name": "Mistral Large 4",
       "id": "mistral-large-4",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:13:42.208351341Z",
+        "first_answer_token_seconds": 45.15,
+        "first_token_seconds": 2.77,
+        "median_e2e_seconds": 29.11,
+        "methodology": "v3",
+        "output_tps": 93.52,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.07",
         "currency": "USD",
@@ -48,7 +57,25 @@
       },
       "publisher": "mistral",
       "released_at": "2026-03",
-      "source_id": "mistral"
+      "source_id": "mistral",
+      "specs": {
+        "context_window": 262144,
+        "function_calling": true,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "max_output_tokens": 209715,
+        "output_modalities": [
+          "text"
+        ],
+        "reasoning": true,
+        "sources": [
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
     },
     {
       "basis": "official",
@@ -68,7 +95,24 @@
       },
       "publisher": "mistral",
       "released_at": "2025-12",
-      "source_id": "mistral"
+      "source_id": "mistral",
+      "specs": {
+        "context_window": 262144,
+        "function_calling": true,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "max_output_tokens": 209715,
+        "output_modalities": [
+          "text"
+        ],
+        "sources": [
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
     },
     {
       "basis": "official",
@@ -88,7 +132,24 @@
       },
       "publisher": "mistral",
       "released_at": "2025-12",
-      "source_id": "mistral"
+      "source_id": "mistral",
+      "specs": {
+        "context_window": 131072,
+        "function_calling": true,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "max_output_tokens": 104857,
+        "output_modalities": [
+          "text"
+        ],
+        "sources": [
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
     },
     {
       "basis": "official",
@@ -108,7 +169,24 @@
       },
       "publisher": "mistral",
       "released_at": "2025-12",
-      "source_id": "mistral"
+      "source_id": "mistral",
+      "specs": {
+        "context_window": 262144,
+        "function_calling": true,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "max_output_tokens": 209715,
+        "output_modalities": [
+          "text"
+        ],
+        "sources": [
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
     },
     {
       "basis": "official",
@@ -128,7 +206,24 @@
       },
       "publisher": "mistral",
       "released_at": "2025-07",
-      "source_id": "mistral"
+      "source_id": "mistral",
+      "specs": {
+        "context_window": 256000,
+        "function_calling": true,
+        "input_modalities": [
+          "text",
+          "file"
+        ],
+        "max_output_tokens": 204800,
+        "output_modalities": [
+          "text"
+        ],
+        "pdf_input": true,
+        "sources": [
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
     },
     {
       "basis": "official",
@@ -380,7 +475,24 @@
       },
       "publisher": "mistral",
       "released_at": "2024-07",
-      "source_id": "mistral"
+      "source_id": "mistral",
+      "specs": {
+        "context_window": 131072,
+        "function_calling": true,
+        "input_modalities": [
+          "text",
+          "file"
+        ],
+        "max_output_tokens": 104857,
+        "output_modalities": [
+          "text"
+        ],
+        "pdf_input": true,
+        "sources": [
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
     },
     {
       "basis": "official",

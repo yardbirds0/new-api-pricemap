@@ -3,22 +3,31 @@
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.6849",
+    "rate": "6.6639",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-11-30T13:11:50Z",
+  "generated_at": "2026-11-30T13:13:43Z",
   "models": [
     {
       "basis": "official",
       "display_name": "Claude Fable 5.2",
       "id": "claude-fable-5-2",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:13:42.208351341Z",
+        "first_answer_token_seconds": 203.21,
+        "first_token_seconds": 203.21,
+        "median_e2e_seconds": 217.21,
+        "methodology": "v3",
+        "output_tps": 111.27,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.2",
         "cache_write": "10",
         "currency": "USD",
         "input": "8",
-        "observed_at": "2026-11-14T06:42:26.137429Z",
+        "observed_at": "2026-11-30T13:13:35.996631092Z",
         "output": "40",
         "unit": "per_1m_tokens",
         "usd": {
@@ -30,7 +39,27 @@
       },
       "publisher": "anthropic",
       "released_at": "2026-11-09",
-      "source_id": "anthropic"
+      "source_id": "anthropic",
+      "specs": {
+        "context_window": 1000000,
+        "function_calling": true,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image",
+          "file"
+        ],
+        "max_output_tokens": 128000,
+        "output_modalities": [
+          "text"
+        ],
+        "pdf_input": true,
+        "reasoning": true,
+        "sources": [
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
     },
     {
       "basis": "official",
@@ -42,7 +71,7 @@
         "cache_write": "10",
         "currency": "USD",
         "input": "8",
-        "observed_at": "2026-11-14T06:42:26.1379649Z",
+        "observed_at": "2026-11-30T13:13:35.996834855Z",
         "output": "40",
         "unit": "per_1m_tokens",
         "usd": {
@@ -61,12 +90,21 @@
       "display_name": "Claude Haiku 5.5",
       "id": "claude-haiku-5-5",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:13:42.208351341Z",
+        "first_answer_token_seconds": 203.38,
+        "first_token_seconds": 203.38,
+        "median_e2e_seconds": 295.4,
+        "methodology": "v3",
+        "output_tps": 249.03,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.01",
         "cache_write": "0.125",
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-11-14T06:42:26.1493798Z",
+        "observed_at": "2026-11-30T13:13:36.000295855Z",
         "output": "0.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -78,19 +116,48 @@
       },
       "publisher": "anthropic",
       "released_at": "2026-10-07",
-      "source_id": "anthropic"
+      "source_id": "anthropic",
+      "specs": {
+        "context_window": 1000000,
+        "function_calling": true,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image",
+          "file"
+        ],
+        "max_output_tokens": 128000,
+        "output_modalities": [
+          "text"
+        ],
+        "pdf_input": true,
+        "reasoning": true,
+        "sources": [
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
     },
     {
       "basis": "official",
       "display_name": "Claude Sonnet 5.5",
       "id": "claude-sonnet-5-5",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:13:42.208351341Z",
+        "first_answer_token_seconds": 263.06,
+        "first_token_seconds": 263.06,
+        "median_e2e_seconds": 404.64,
+        "methodology": "v3",
+        "output_tps": 153.12,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.1",
         "cache_write": "2.5",
         "currency": "USD",
         "input": "2",
-        "observed_at": "2026-11-14T06:42:26.1467756Z",
+        "observed_at": "2026-11-30T13:13:35.999357977Z",
         "output": "10",
         "unit": "per_1m_tokens",
         "usd": {
@@ -102,19 +169,48 @@
       },
       "publisher": "anthropic",
       "released_at": "2026-09-28",
-      "source_id": "anthropic"
+      "source_id": "anthropic",
+      "specs": {
+        "context_window": 1000000,
+        "function_calling": true,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image",
+          "file"
+        ],
+        "max_output_tokens": 128000,
+        "output_modalities": [
+          "text"
+        ],
+        "pdf_input": true,
+        "reasoning": true,
+        "sources": [
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
     },
     {
       "basis": "official",
       "display_name": "Claude Opus 5.5",
       "id": "claude-opus-5-5",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:13:42.208351341Z",
+        "first_answer_token_seconds": 359.66,
+        "first_token_seconds": 359.66,
+        "median_e2e_seconds": 614.86,
+        "methodology": "v3",
+        "output_tps": 115.9,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.2",
         "cache_write": "5",
         "currency": "USD",
         "input": "4",
-        "observed_at": "2026-11-14T06:42:26.1411865Z",
+        "observed_at": "2026-11-30T13:13:35.997798679Z",
         "output": "20",
         "unit": "per_1m_tokens",
         "usd": {
@@ -126,19 +222,48 @@
       },
       "publisher": "anthropic",
       "released_at": "2026-09-22",
-      "source_id": "anthropic"
+      "source_id": "anthropic",
+      "specs": {
+        "context_window": 1000000,
+        "function_calling": true,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image",
+          "file"
+        ],
+        "max_output_tokens": 128000,
+        "output_modalities": [
+          "text"
+        ],
+        "pdf_input": true,
+        "reasoning": true,
+        "sources": [
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
     },
     {
       "basis": "official",
       "display_name": "Claude Fable 5.1",
       "id": "claude-fable-5-1",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:13:42.208351341Z",
+        "first_answer_token_seconds": 137.19,
+        "first_token_seconds": 137.19,
+        "median_e2e_seconds": 249.22,
+        "methodology": "v3",
+        "output_tps": 89,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.25",
         "cache_write": "12.5",
         "currency": "USD",
         "input": "10",
-        "observed_at": "2026-11-14T06:42:26.1385269Z",
+        "observed_at": "2026-11-30T13:13:35.997066836Z",
         "output": "50",
         "unit": "per_1m_tokens",
         "usd": {
@@ -150,7 +275,27 @@
       },
       "publisher": "anthropic",
       "released_at": "2026-09-01",
-      "source_id": "anthropic"
+      "source_id": "anthropic",
+      "specs": {
+        "context_window": 1000000,
+        "function_calling": true,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image",
+          "file"
+        ],
+        "max_output_tokens": 128000,
+        "output_modalities": [
+          "text"
+        ],
+        "pdf_input": true,
+        "reasoning": true,
+        "sources": [
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
     },
     {
       "basis": "official",
@@ -162,7 +307,7 @@
         "cache_write": "12.5",
         "currency": "USD",
         "input": "10",
-        "observed_at": "2026-11-14T06:42:26.1390564Z",
+        "observed_at": "2026-11-30T13:13:35.997258703Z",
         "output": "50",
         "unit": "per_1m_tokens",
         "usd": {
@@ -181,12 +326,21 @@
       "display_name": "Claude Opus 5",
       "id": "claude-opus-5",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:13:42.208351341Z",
+        "first_answer_token_seconds": 38.5,
+        "first_token_seconds": 38.5,
+        "median_e2e_seconds": 76.39,
+        "methodology": "v3",
+        "output_tps": 80.71,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.5",
         "cache_write": "6.25",
         "currency": "USD",
         "input": "5",
-        "observed_at": "2026-11-14T06:42:26.141728Z",
+        "observed_at": "2026-11-30T13:13:35.998016083Z",
         "output": "25",
         "unit": "per_1m_tokens",
         "usd": {
@@ -198,19 +352,48 @@
       },
       "publisher": "anthropic",
       "released_at": "2026-07-24",
-      "source_id": "anthropic"
+      "source_id": "anthropic",
+      "specs": {
+        "context_window": 1000000,
+        "function_calling": true,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image",
+          "file"
+        ],
+        "max_output_tokens": 128000,
+        "output_modalities": [
+          "text"
+        ],
+        "pdf_input": true,
+        "reasoning": true,
+        "sources": [
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
     },
     {
       "basis": "official",
       "display_name": "Claude Sonnet 5",
       "id": "claude-sonnet-5",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:13:42.208351341Z",
+        "first_answer_token_seconds": 120.05,
+        "first_token_seconds": 120.05,
+        "median_e2e_seconds": 197.23,
+        "methodology": "v3",
+        "output_tps": 104.97,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.2",
         "cache_write": "2.5",
         "currency": "USD",
         "input": "2",
-        "observed_at": "2026-11-14T06:42:26.1472981Z",
+        "observed_at": "2026-11-30T13:13:35.999545934Z",
         "output": "10",
         "unit": "per_1m_tokens",
         "usd": {
@@ -222,19 +405,48 @@
       },
       "publisher": "anthropic",
       "released_at": "2026-06-30",
-      "source_id": "anthropic"
+      "source_id": "anthropic",
+      "specs": {
+        "context_window": 1000000,
+        "function_calling": true,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image",
+          "file"
+        ],
+        "max_output_tokens": 128000,
+        "output_modalities": [
+          "text"
+        ],
+        "pdf_input": true,
+        "reasoning": true,
+        "sources": [
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
     },
     {
       "basis": "official",
       "display_name": "Claude Fable 5",
       "id": "claude-fable-5",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:13:42.208351341Z",
+        "first_answer_token_seconds": 67.89,
+        "first_token_seconds": 67.89,
+        "median_e2e_seconds": 103.9,
+        "methodology": "v3",
+        "output_tps": 87.44,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "1",
         "cache_write": "12.5",
         "currency": "USD",
         "input": "10",
-        "observed_at": "2026-11-14T06:42:26.1401074Z",
+        "observed_at": "2026-11-30T13:13:35.997458808Z",
         "output": "50",
         "unit": "per_1m_tokens",
         "usd": {
@@ -246,7 +458,27 @@
       },
       "publisher": "anthropic",
       "released_at": "2026-06-09",
-      "source_id": "anthropic"
+      "source_id": "anthropic",
+      "specs": {
+        "context_window": 1000000,
+        "function_calling": true,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image",
+          "file"
+        ],
+        "max_output_tokens": 128000,
+        "output_modalities": [
+          "text"
+        ],
+        "pdf_input": true,
+        "reasoning": true,
+        "sources": [
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
     },
     {
       "basis": "official",
@@ -258,7 +490,7 @@
         "cache_write": "12.5",
         "currency": "USD",
         "input": "10",
-        "observed_at": "2026-11-14T06:42:26.1406535Z",
+        "observed_at": "2026-11-30T13:13:35.9976089Z",
         "output": "50",
         "unit": "per_1m_tokens",
         "usd": {
@@ -277,12 +509,21 @@
       "display_name": "Claude Opus 4.8",
       "id": "claude-opus-4-8",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:13:42.208351341Z",
+        "first_answer_token_seconds": 31.01,
+        "first_token_seconds": 31.01,
+        "median_e2e_seconds": 37.64,
+        "methodology": "v3",
+        "output_tps": 83.17,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.5",
         "cache_write": "6.25",
         "currency": "USD",
         "input": "5",
-        "observed_at": "2026-11-14T06:42:26.1422569Z",
+        "observed_at": "2026-11-30T13:13:35.9982139Z",
         "output": "25",
         "unit": "per_1m_tokens",
         "usd": {
@@ -294,19 +535,48 @@
       },
       "publisher": "anthropic",
       "released_at": "2026-05-28",
-      "source_id": "anthropic"
+      "source_id": "anthropic",
+      "specs": {
+        "context_window": 1000000,
+        "function_calling": true,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image",
+          "file"
+        ],
+        "max_output_tokens": 128000,
+        "output_modalities": [
+          "text"
+        ],
+        "pdf_input": true,
+        "reasoning": true,
+        "sources": [
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
     },
     {
       "basis": "official",
       "display_name": "Claude Opus 4.7",
       "id": "claude-opus-4-7",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:13:42.208351341Z",
+        "first_answer_token_seconds": 20.87,
+        "first_token_seconds": 20.87,
+        "median_e2e_seconds": 33.51,
+        "methodology": "v3",
+        "output_tps": 83.33,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.5",
         "cache_write": "6.25",
         "currency": "USD",
         "input": "5",
-        "observed_at": "2026-11-14T06:42:26.1427871Z",
+        "observed_at": "2026-11-30T13:13:35.998410739Z",
         "output": "25",
         "unit": "per_1m_tokens",
         "usd": {
@@ -318,19 +588,48 @@
       },
       "publisher": "anthropic",
       "released_at": "2026-04-16",
-      "source_id": "anthropic"
+      "source_id": "anthropic",
+      "specs": {
+        "context_window": 1000000,
+        "function_calling": true,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image",
+          "file"
+        ],
+        "max_output_tokens": 128000,
+        "output_modalities": [
+          "text"
+        ],
+        "pdf_input": true,
+        "reasoning": true,
+        "sources": [
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
     },
     {
       "basis": "official",
       "display_name": "Claude Sonnet 4.6",
       "id": "claude-sonnet-4-6",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:13:42.208351341Z",
+        "first_answer_token_seconds": 1.62,
+        "first_token_seconds": 1.62,
+        "median_e2e_seconds": 12.47,
+        "methodology": "v3",
+        "output_tps": 54.62,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.3",
         "cache_write": "3.75",
         "currency": "USD",
         "input": "3",
-        "observed_at": "2026-11-14T06:42:26.1478184Z",
+        "observed_at": "2026-11-30T13:13:35.999730664Z",
         "output": "15",
         "unit": "per_1m_tokens",
         "usd": {
@@ -342,19 +641,48 @@
       },
       "publisher": "anthropic",
       "released_at": "2026-02-17",
-      "source_id": "anthropic"
+      "source_id": "anthropic",
+      "specs": {
+        "context_window": 1000000,
+        "function_calling": true,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image",
+          "file"
+        ],
+        "max_output_tokens": 128000,
+        "output_modalities": [
+          "text"
+        ],
+        "pdf_input": true,
+        "reasoning": true,
+        "sources": [
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
     },
     {
       "basis": "official",
       "display_name": "Claude Opus 4.6",
       "id": "claude-opus-4-6",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:13:42.208351341Z",
+        "first_answer_token_seconds": 2.34,
+        "first_token_seconds": 2.34,
+        "median_e2e_seconds": 14.46,
+        "methodology": "v3",
+        "output_tps": 46.85,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.5",
         "cache_write": "6.25",
         "currency": "USD",
         "input": "5",
-        "observed_at": "2026-11-14T06:42:26.1433585Z",
+        "observed_at": "2026-11-30T13:13:35.998601915Z",
         "output": "25",
         "unit": "per_1m_tokens",
         "usd": {
@@ -366,19 +694,48 @@
       },
       "publisher": "anthropic",
       "released_at": "2026-02-05",
-      "source_id": "anthropic"
+      "source_id": "anthropic",
+      "specs": {
+        "context_window": 1000000,
+        "function_calling": true,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image",
+          "file"
+        ],
+        "max_output_tokens": 128000,
+        "output_modalities": [
+          "text"
+        ],
+        "pdf_input": true,
+        "reasoning": true,
+        "sources": [
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
     },
     {
       "basis": "official",
       "display_name": "Claude Opus 4.5",
       "id": "claude-opus-4-5",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:13:42.208351341Z",
+        "first_answer_token_seconds": 1.07,
+        "first_token_seconds": 1.07,
+        "median_e2e_seconds": 11.52,
+        "methodology": "v3",
+        "output_tps": 62.05,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.5",
         "cache_write": "6.25",
         "currency": "USD",
         "input": "5",
-        "observed_at": "2026-11-14T06:42:26.1444225Z",
+        "observed_at": "2026-11-30T13:13:35.998793256Z",
         "output": "25",
         "unit": "per_1m_tokens",
         "usd": {
@@ -390,19 +747,48 @@
       },
       "publisher": "anthropic",
       "released_at": "2025-11-24",
-      "source_id": "anthropic"
+      "source_id": "anthropic",
+      "specs": {
+        "context_window": 200000,
+        "function_calling": true,
+        "image_input": true,
+        "input_modalities": [
+          "file",
+          "image",
+          "text"
+        ],
+        "max_output_tokens": 64000,
+        "output_modalities": [
+          "text"
+        ],
+        "pdf_input": true,
+        "reasoning": true,
+        "sources": [
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
     },
     {
       "basis": "official",
       "display_name": "Claude Haiku 4.5",
       "id": "claude-haiku-4-5",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:13:42.208351341Z",
+        "first_answer_token_seconds": 0.89,
+        "first_token_seconds": 0.89,
+        "median_e2e_seconds": 6.64,
+        "methodology": "v3",
+        "output_tps": 96.99,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.1",
         "cache_write": "1.25",
         "currency": "USD",
         "input": "1",
-        "observed_at": "2026-11-14T06:42:26.1499101Z",
+        "observed_at": "2026-11-30T13:13:36.000486069Z",
         "output": "5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -414,19 +800,48 @@
       },
       "publisher": "anthropic",
       "released_at": "2025-10-15",
-      "source_id": "anthropic"
+      "source_id": "anthropic",
+      "specs": {
+        "context_window": 200000,
+        "function_calling": true,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image",
+          "file"
+        ],
+        "max_output_tokens": 64000,
+        "output_modalities": [
+          "text"
+        ],
+        "pdf_input": true,
+        "reasoning": true,
+        "sources": [
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
     },
     {
       "basis": "official",
       "display_name": "Claude Sonnet 4.5",
       "id": "claude-sonnet-4-5",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:13:42.208351341Z",
+        "first_answer_token_seconds": 1.17,
+        "first_token_seconds": 1.17,
+        "median_e2e_seconds": 13.1,
+        "methodology": "v3",
+        "output_tps": 57.59,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.3",
         "cache_write": "3.75",
         "currency": "USD",
         "input": "3",
-        "observed_at": "2026-11-14T06:42:26.1483427Z",
+        "observed_at": "2026-11-30T13:13:35.999919339Z",
         "output": "15",
         "unit": "per_1m_tokens",
         "usd": {
@@ -438,7 +853,27 @@
       },
       "publisher": "anthropic",
       "released_at": "2025-09-29",
-      "source_id": "anthropic"
+      "source_id": "anthropic",
+      "specs": {
+        "context_window": 1000000,
+        "function_calling": true,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image",
+          "file"
+        ],
+        "max_output_tokens": 64000,
+        "output_modalities": [
+          "text"
+        ],
+        "pdf_input": true,
+        "reasoning": true,
+        "sources": [
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
     },
     {
       "basis": "official",
@@ -450,7 +885,7 @@
         "cache_write": "18.75",
         "currency": "USD",
         "input": "15",
-        "observed_at": "2026-11-14T06:42:26.1457091Z",
+        "observed_at": "2026-11-30T13:13:35.999005398Z",
         "output": "75",
         "unit": "per_1m_tokens",
         "usd": {
@@ -462,7 +897,26 @@
       },
       "publisher": "anthropic",
       "released_at": "2025-08-05",
-      "source_id": "anthropic"
+      "source_id": "anthropic",
+      "specs": {
+        "context_window": 200000,
+        "function_calling": true,
+        "image_input": true,
+        "input_modalities": [
+          "image",
+          "text",
+          "file"
+        ],
+        "max_output_tokens": 32000,
+        "output_modalities": [
+          "text"
+        ],
+        "pdf_input": true,
+        "reasoning": true,
+        "sources": [
+          "openrouter"
+        ]
+      }
     },
     {
       "basis": "official",
@@ -474,7 +928,7 @@
         "cache_write": "18.75",
         "currency": "USD",
         "input": "15",
-        "observed_at": "2026-11-14T06:42:26.1462412Z",
+        "observed_at": "2026-11-30T13:13:35.999170553Z",
         "output": "75",
         "unit": "per_1m_tokens",
         "usd": {
@@ -498,7 +952,7 @@
         "cache_write": "3.75",
         "currency": "USD",
         "input": "3",
-        "observed_at": "2026-11-14T06:42:26.1488655Z",
+        "observed_at": "2026-11-30T13:13:36.000102586Z",
         "output": "15",
         "unit": "per_1m_tokens",
         "usd": {

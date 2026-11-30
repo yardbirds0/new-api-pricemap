@@ -3,10 +3,10 @@
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.6849",
+    "rate": "6.6639",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-11-30T13:11:50Z",
+  "generated_at": "2026-11-30T13:13:43Z",
   "models": [
     {
       "basis": "official",
@@ -16,7 +16,7 @@
         "cache_read": "0.004",
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-11-14T06:42:05.0193179Z",
+        "observed_at": "2026-11-30T13:13:34.770939567Z",
         "output": "0.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -37,7 +37,7 @@
         "cache_read": "0.2",
         "currency": "USD",
         "input": "4",
-        "observed_at": "2026-11-14T06:42:05.0155601Z",
+        "observed_at": "2026-11-30T13:13:34.768897359Z",
         "output": "20",
         "unit": "per_1m_tokens",
         "usd": {
@@ -54,11 +54,20 @@
       "basis": "official",
       "id": "muse-spark-1.3",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:13:42.208351341Z",
+        "first_answer_token_seconds": 35.99,
+        "first_token_seconds": 35.99,
+        "median_e2e_seconds": 49.72,
+        "methodology": "v3",
+        "output_tps": 117.51,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.15",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-11-14T06:42:05.0166389Z",
+        "observed_at": "2026-11-30T13:13:34.769368673Z",
         "output": "4.25",
         "unit": "per_1m_tokens",
         "usd": {
@@ -69,7 +78,28 @@
       },
       "publisher": "meta",
       "released_at": "2026-09-02",
-      "source_id": "meta"
+      "source_id": "meta",
+      "specs": {
+        "context_window": 1048576,
+        "function_calling": true,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image",
+          "video",
+          "file"
+        ],
+        "max_output_tokens": 943718,
+        "output_modalities": [
+          "text"
+        ],
+        "pdf_input": true,
+        "reasoning": true,
+        "sources": [
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
     },
     {
       "basis": "official",
@@ -79,7 +109,7 @@
         "cache_read": "0.002",
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-11-14T06:42:05.0182412Z",
+        "observed_at": "2026-11-30T13:13:34.770489119Z",
         "output": "0.2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -90,7 +120,28 @@
       },
       "publisher": "meta",
       "released_at": "2026-09-02",
-      "source_id": "meta"
+      "source_id": "meta",
+      "specs": {
+        "context_window": 1048576,
+        "function_calling": true,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image",
+          "video",
+          "file"
+        ],
+        "max_output_tokens": 943718,
+        "output_modalities": [
+          "text"
+        ],
+        "pdf_input": true,
+        "reasoning": true,
+        "sources": [
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
     },
     {
       "basis": "official",
@@ -100,7 +151,7 @@
         "cache_read": "0.002",
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-11-14T06:42:05.0187778Z",
+        "observed_at": "2026-11-30T13:13:34.770736345Z",
         "output": "0.2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -111,17 +162,47 @@
       },
       "publisher": "meta",
       "released_at": "2026-08-21",
-      "source_id": "meta"
+      "source_id": "meta",
+      "specs": {
+        "context_window": 1048576,
+        "function_calling": true,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image",
+          "video",
+          "file"
+        ],
+        "max_output_tokens": 943718,
+        "output_modalities": [
+          "text"
+        ],
+        "pdf_input": true,
+        "reasoning": true,
+        "sources": [
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
     },
     {
       "basis": "official",
       "id": "muse-spark-1.2",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:13:42.208351341Z",
+        "first_answer_token_seconds": 8.69,
+        "first_token_seconds": 8.69,
+        "median_e2e_seconds": 22.12,
+        "methodology": "v3",
+        "output_tps": 195.36,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.15",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-11-14T06:42:05.0171657Z",
+        "observed_at": "2026-11-30T13:13:34.769887206Z",
         "output": "4.25",
         "unit": "per_1m_tokens",
         "usd": {
@@ -132,17 +213,47 @@
       },
       "publisher": "meta",
       "released_at": "2026-08-05",
-      "source_id": "meta"
+      "source_id": "meta",
+      "specs": {
+        "context_window": 1048576,
+        "function_calling": true,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image",
+          "video",
+          "file"
+        ],
+        "max_output_tokens": 943718,
+        "output_modalities": [
+          "text"
+        ],
+        "pdf_input": true,
+        "reasoning": true,
+        "sources": [
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
     },
     {
       "basis": "official",
       "id": "muse-spark-1.1",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:13:42.208351341Z",
+        "first_answer_token_seconds": 7.17,
+        "first_token_seconds": 7.17,
+        "median_e2e_seconds": 19.03,
+        "methodology": "v3",
+        "output_tps": 243.8,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.15",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-11-14T06:42:05.0177057Z",
+        "observed_at": "2026-11-30T13:13:34.770224836Z",
         "output": "4.25",
         "unit": "per_1m_tokens",
         "usd": {
@@ -153,7 +264,28 @@
       },
       "publisher": "meta",
       "released_at": "2026-07-16",
-      "source_id": "meta"
+      "source_id": "meta",
+      "specs": {
+        "context_window": 1048576,
+        "function_calling": true,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image",
+          "video",
+          "file"
+        ],
+        "max_output_tokens": 943718,
+        "output_modalities": [
+          "text"
+        ],
+        "pdf_input": true,
+        "reasoning": true,
+        "sources": [
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
     }
   ],
   "schema_version": "1.0",
