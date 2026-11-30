@@ -1110,6 +1110,9 @@ func (a *App) LoadMaintainerCatalog(catalogPath string) error {
 				if mergedRel, changed := mergeBundledReleaseDates(object(data, "release_dates"), object(existing.Data, "release_dates")); changed {
 					data["release_dates"] = mergedRel
 				}
+				if mergedTargets := mergeBundledSourceTargets(array(data, "targets"), array(existing.Data, "targets")); len(mergedTargets) > 0 {
+					data["targets"] = mergedTargets
+				}
 			}
 			if r.Kind == "models" {
 				if str(data, "released_at") == "" && str(existing.Data, "released_at") != "" {
@@ -1134,6 +1137,45 @@ func (a *App) LoadMaintainerCatalog(catalogPath string) error {
 		_, _ = a.store.Put(r.Kind, r.ID, data, ver)
 	}
 	return nil
+}
+
+func isObsoletePerformanceTarget(tObj map[string]any) bool {
+	role := str(Object(tObj), "role")
+	u := strings.ToLower(strings.TrimSpace(str(Object(tObj), "url")))
+	return role == "performance" && (u == "" || strings.Contains(u, "artificialanalysis.ai"))
+}
+
+// mergeBundledSourceTargets preserves fresh bundled targets from source-recipes.json when
+// LoadMaintainerCatalog reloads older catalog.json source snapshots, while keeping any
+// additional non-obsolete targets defined in the catalog.
+func mergeBundledSourceTargets(catalogTargets, existingTargets []any) []any {
+	out := make([]any, 0, len(existingTargets)+len(catalogTargets))
+	seen := map[string]bool{}
+	for _, rawT := range existingTargets {
+		tObj, ok := rawT.(map[string]any)
+		if !ok || isObsoletePerformanceTarget(tObj) {
+			continue
+		}
+		id := str(Object(tObj), "id")
+		if id == "" || seen[id] {
+			continue
+		}
+		seen[id] = true
+		out = append(out, clone(Object(tObj)))
+	}
+	for _, rawT := range catalogTargets {
+		tObj, ok := rawT.(map[string]any)
+		if !ok || isObsoletePerformanceTarget(tObj) {
+			continue
+		}
+		id := str(Object(tObj), "id")
+		if id == "" || seen[id] {
+			continue
+		}
+		seen[id] = true
+		out = append(out, clone(Object(tObj)))
+	}
+	return out
 }
 
 // RefreshPublicSources refreshes holiday calendars, USD/CNY exchange rate, OpenRouter
@@ -1242,15 +1284,16 @@ func (a *App) RefreshPublicSources(ctx context.Context) Object {
 			capJobs = append(capJobs, capJob{srcID: src.ID, targetID: str(target, "id")})
 		}
 	}
+	capSem := make(chan struct{}, 6)
 	var capWG sync.WaitGroup
 	for _, cj := range capJobs {
 		jobItem := cj
 		capWG.Add(1)
 		go func() {
 			defer capWG.Done()
-			sem <- struct{}{}
-			defer func() { <-sem }()
-			cCtx, cancel := context.WithTimeout(ctx, 60*time.Second)
+			capSem <- struct{}{}
+			defer func() { <-capSem }()
+			cCtx, cancel := context.WithTimeout(ctx, 90*time.Second)
 			defer cancel()
 			_, cErr := a.refreshSourceTarget(cCtx, "ghpages-sync", jobItem.srcID, jobItem.targetID)
 			mu.Lock()

@@ -791,6 +791,9 @@ func (a *App) BuildPublicOpenDataFeed(outDir string, cnyPerUSDOverride string, s
 		if specs := mergePublicModelSpecs(m.Data); len(specs) > 0 {
 			chEntry["specs"] = specs
 		}
+		if perf := extractPublicModelPerformance(m.Data); len(perf) > 0 {
+			chEntry["performance"] = perf
+		}
 		channelEntries = append(channelEntries, chEntry)
 	}
 

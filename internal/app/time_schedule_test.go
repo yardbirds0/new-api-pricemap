@@ -824,7 +824,17 @@ func TestOpenRouterRegionalEndpointReconciliationEliminatesFalseDrift(t *testing
 
 func TestBuildPublicOpenDataFeedAndGuardrails(t *testing.T) {
 	a := testApp(t)
-	put(t, a, "sources", "openai", Object{"name": "OpenAI", "publisher_id": "openai", "enabled": true})
+	put(t, a, "sources", "openai", Object{
+		"name":         "OpenAI",
+		"publisher_id": "openai",
+		"enabled":      true,
+		"targets": []Object{{
+			"id":     "model-specs",
+			"role":   "capabilities",
+			"url":    "https://developers.openai.com/api/docs/models/all.md",
+			"parser": Object{"type": "index"},
+		}},
+	})
 	put(t, a, "sources", "deepseek", Object{"name": "DeepSeek", "publisher_id": "deepseek", "enabled": true})
 	put(t, a, "sources", "openrouter", Object{"name": "OpenRouter", "publisher_id": "openrouter", "enabled": true, "source_role": "aggregator"})
 
@@ -920,6 +930,14 @@ func TestBuildPublicOpenDataFeedAndGuardrails(t *testing.T) {
 		"basis":        "channel",
 		"status":       "active",
 		"origin":       "collector",
+		"capability_profiles": Object{
+			"performance:artificial-analysis": Object{
+				"scope": "performance:artificial-analysis",
+				"fields": Object{
+					"output_tps": Object{"value": 50.74, "origin": "benchmark"},
+				},
+			},
+		},
 	})
 	put(t, a, "prices", hash(Object{"source": "openrouter", "model": orMid, "basis": "channel", "currency": "USD"}), Object{
 		"model_id":    orMid,
@@ -997,6 +1015,10 @@ func TestBuildPublicOpenDataFeedAndGuardrails(t *testing.T) {
 	if integer(chDoc, "total") != 1 {
 		t.Fatalf("expected 1 channel model in channels.json, got %+v", chDoc)
 	}
+	ch0 := Object(array(chDoc, "models")[0].(map[string]any))
+	if object(ch0, "performance")["output_tps"] != 50.74 {
+		t.Fatalf("expected AA performance on channel model in channels.json, got %+v", ch0)
+	}
 
 	// Verify vendor shard & meta.json sha256 index
 	if _, err := os.Stat(filepath.Join(outDir, "api", "v1", "vendors", "openai.json")); err != nil {
@@ -1022,29 +1044,57 @@ func TestBuildPublicOpenDataFeedAndGuardrails(t *testing.T) {
 		t.Fatal("expected ValidateGitHubPagesOutput to fail on credential leak")
 	}
 
-	// Verify LoadMaintainerCatalog preserves existing bundled capability_profiles when catalog.json omits them!
+	// Verify LoadMaintainerCatalog preserves existing bundled capability_profiles AND source targets when catalog.json omits them!
+	openaiSrcBefore, err := a.store.Get("sources", "openai")
+	if err != nil {
+		t.Fatal(err)
+	}
+	openaiBareData := clone(openaiSrcBefore.Data)
+	delete(openaiBareData, "targets")
 	catPath := filepath.Join(t.TempDir(), "bare-catalog.json")
 	bareDoc := Object{
 		"schema_version": "1",
-		"resources": []Resource{{
-			ID:      gptMid,
-			Kind:    "models",
-			Version: 1,
-			Data: Object{
-				"official_id":  "gpt-6.1-sol",
-				"publisher_id": "openai",
-				"source_id":    "openai",
-				"basis":        "official",
-				"status":       "active",
-				"origin":       "collector",
+		"resources": []Resource{
+			{
+				ID:      "openai",
+				Kind:    "sources",
+				Version: 1,
+				Data:    openaiBareData,
 			},
-		}},
+			{
+				ID:      gptMid,
+				Kind:    "models",
+				Version: 1,
+				Data: Object{
+					"official_id":  "gpt-6.1-sol",
+					"publisher_id": "openai",
+					"source_id":    "openai",
+					"basis":        "official",
+					"status":       "active",
+					"origin":       "collector",
+				},
+			},
+		},
 	}
 	if err := writeFormattedJSONFile(catPath, bareDoc); err != nil {
 		t.Fatal(err)
 	}
 	if err := a.LoadMaintainerCatalog(catPath); err != nil {
 		t.Fatalf("LoadMaintainerCatalog failed: %v", err)
+	}
+	openaiSrcAfter, err := a.store.Get("sources", "openai")
+	if err != nil {
+		t.Fatal(err)
+	}
+	hasCapTarget := false
+	for _, rawT := range array(openaiSrcAfter.Data, "targets") {
+		if tObj, ok := rawT.(map[string]any); ok && str(Object(tObj), "role") == "capabilities" && str(Object(tObj), "url") != "" {
+			hasCapTarget = true
+			break
+		}
+	}
+	if !hasCapTarget {
+		t.Fatalf("LoadMaintainerCatalog wiped bundled capability targets on openai source: %+v", openaiSrcAfter.Data["targets"])
 	}
 	afterReload, err := a.store.Get("models", gptMid)
 	if err != nil {
