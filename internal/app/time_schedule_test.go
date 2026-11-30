@@ -1105,3 +1105,116 @@ func TestBuildPublicOpenDataFeedAndGuardrails(t *testing.T) {
 		t.Fatalf("LoadMaintainerCatalog wiped existing capability_profiles: %+v", afterReload.Data["capability_profiles"])
 	}
 }
+
+func TestTencentSpacedHeadersByteDanceDotMatchAndHonestSyncReport(t *testing.T) {
+	// 1. Tencent Hunyuan spaced table headers ("上下文窗口 （Token）") + features_label normalization
+	tencentHTML := `<table><tr><th>模型名称</th><th>model（调用参数）</th><th>能力支持</th><th>上下文窗口 （Token）</th><th>最大输入 （Token）</th><th>最大输出 （Token）</th></tr>` +
+		`<tr><td>Hy4</td><td>hy4</td><td>深度思考（保留式思考） 结构化输出 Function Calling Cache 缓存 图片理解</td><td>1M</td><td>960k</td><td>64k</td></tr></table>`
+	parser := Object{
+		"type":     "table",
+		"id_field": "model（调用参数）",
+		"fields": Object{
+			"context_window":    "上下文窗口（Token）",
+			"max_input_tokens":  "最大输入（Token）",
+			"max_output_tokens": "最大输出（Token）",
+			"features_label":    "能力支持",
+		},
+	}
+	rows := parseCapabilityTable(tencentHTML, parser)
+	if len(rows) != 1 || rows[0].ID != "hy4" {
+		t.Fatalf("expected 1 hy4 row from spaced Tencent header, got %+v", rows)
+	}
+	if rows[0].Fields["context_window"] != int64(1000000) || rows[0].Fields["max_output_tokens"] != int64(64000) {
+		t.Fatalf("unexpected Tencent token limits: %+v", rows[0].Fields)
+	}
+	if rows[0].Fields["reasoning"] != true || rows[0].Fields["function_calling"] != true || rows[0].Fields["structured_outputs"] != true || rows[0].Fields["prompt_caching"] != true || rows[0].Fields["image_input"] != true {
+		t.Fatalf("expected derived feature flags from features_label, got %+v", rows[0].Fields)
+	}
+
+	// 2. ByteDance Ark hyphenated spec ID (doubao-seed-2-1-lite) merges into dot-versioned priced model (doubao-seed-2.1-lite)
+	a := testApp(t)
+	put(t, a, "sources", "bytedance-ark", Object{"name": "火山方舟", "publisher_id": "bytedance-ark", "enabled": true})
+	arkDotID := hash(Object{"publisher": "bytedance-ark", "official_id": "doubao-seed-2.1-lite"})
+	put(t, a, "models", arkDotID, Object{
+		"official_id":     "doubao-seed-2.1-lite",
+		"publisher_id":    "bytedance-ark",
+		"source_id":       "bytedance-ark",
+		"basis":           "official",
+		"identity_status": "verified",
+		"status":          "active",
+		"origin":          "collector",
+	})
+	arkSrc, _ := a.store.Get("sources", "bytedance-ark")
+	appliedID, changed, err := a.applyTargetCapabilities(arkSrc, Object{"id": "model-specs", "role": "capabilities"}, capabilityRow{
+		ID:     "doubao-seed-2-1-lite",
+		Fields: Object{"context_window": int64(1000000)},
+	}, Object{"id": "ev-ark", "url": "https://ark.volcengine.com/models/doubao-seed-2-1-lite.md", "checked_at": now()})
+	if err != nil || !changed || appliedID != arkDotID {
+		t.Fatalf("expected hyphenated doubao-seed-2-1-lite to merge onto dot-versioned model %s, got id=%s changed=%v err=%v", arkDotID, appliedID, changed, err)
+	}
+
+	// 3. Stale active model is flagged stale=true in Open Data & counted in meta.json
+	put(t, a, "prices", hash(Object{"source": "bytedance-ark", "model": arkDotID, "basis": "official", "currency": "CNY"}), Object{
+		"model_id":    arkDotID,
+		"provider_id": "bytedance-ark",
+		"source_id":   "bytedance-ark",
+		"currency":    "CNY",
+		"basis":       "official",
+		"stale":       true,
+		"origin":      "collector",
+		"observed_at": "2026-11-14T00:00:00Z",
+		"components": []Object{
+			{"dimension": "input", "amount": "0.8", "unit": "token", "unit_size": "1000000"},
+			{"dimension": "output", "amount": "2.7", "unit": "token", "unit_size": "1000000"},
+		},
+	})
+	outDir := filepath.Join(t.TempDir(), "stale-check")
+	summary, err := a.BuildPublicOpenDataFeed(outDir, "7.0", nil)
+	if err != nil {
+		t.Fatalf("BuildPublicOpenDataFeed failed: %v", err)
+	}
+	if summary.StaleOfficialCount != 1 {
+		t.Fatalf("expected StaleOfficialCount=1, got %d", summary.StaleOfficialCount)
+	}
+	activeRaw, err := os.ReadFile(filepath.Join(outDir, "api", "v1", "models-active.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var activeDoc Object
+	if err := json.Unmarshal(activeRaw, &activeDoc); err != nil {
+		t.Fatal(err)
+	}
+	m0 := Object(array(activeDoc, "models")[0].(map[string]any))
+	if !boolean(m0, "stale") || !boolean(object(m0, "pricing"), "stale") {
+		t.Fatalf("expected stale:true on model and pricing in models-active.json, got %+v", m0)
+	}
+
+	// 4. RefreshPublicSources must NOT falsely count a partial_failure (0 models parsed) as succeeded!
+	emptySrv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/html")
+		_, _ = w.Write([]byte("<html><body><h1>Empty pricing page without tables</h1></body></html>"))
+	}))
+	defer emptySrv.Close()
+	put(t, a, "sources", "mistral", Object{
+		"name":         "Mistral AI",
+		"publisher_id": "mistral",
+		"enabled":      true,
+		"pricing":      Object{"urls": []string{emptySrv.URL}},
+	})
+	// Disable bytedance-ark and stub FX provider so test stays 100% offline against local test server
+	arkSrc.Data["enabled"] = false
+	_, _ = a.store.Put("sources", "bytedance-ark", arkSrc.Data, arkSrc.Version)
+	fxSrv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		_, _ = w.Write([]byte(`{"result":"success","rates":{"CNY":7.0}}`))
+	}))
+	defer fxSrv.Close()
+	a.fxProviders = []fxProvider{{
+		Name:  "mock-fx",
+		URL:   fxSrv.URL,
+		Parse: func([]byte) (string, error) { return "7.0", nil },
+	}}
+	report := a.RefreshPublicSources(context.Background())
+	if integer(report, "succeeded") != 0 || len(stringsFromField(report, "failed")) != 1 {
+		t.Fatalf("expected empty mistral page to be reported in failed (succeeded=0), got %+v", report)
+	}
+}

@@ -113,7 +113,9 @@ func (a *App) Start(ctx context.Context) {
 	a.wg.Add(1)
 	go func() {
 		defer a.wg.Done()
-		_, _ = a.refreshExchangeRate(ctx)
+		if curFX, fxErr := a.getExchangeRate(); fxErr != nil || !boolean(curFX, "manual") {
+			_, _ = a.refreshExchangeRate(ctx)
+		}
 		a.ensureAllCalendarsUpToDate(ctx)
 		a.mu.Lock()
 		a.lastCalCheck = time.Now()
@@ -140,6 +142,9 @@ func (a *App) Start(ctx context.Context) {
 				}
 				a.mu.Unlock()
 				if due {
+					if curFX, fxErr := a.getExchangeRate(); fxErr != nil || !boolean(curFX, "manual") {
+						_, _ = a.refreshExchangeRate(ctx)
+					}
 					a.ensureAllCalendarsUpToDate(ctx)
 				}
 			}
@@ -211,6 +216,29 @@ func (a *App) seed() error {
 			if relObj := object(d, "release_dates"); len(relObj) > 0 {
 				if nextRel, changed := mergeBundledReleaseDates(object(oldSource.Data, "release_dates"), relObj); changed {
 					next["release_dates"] = nextRel
+				}
+			}
+			// Migrate deprecated bundled Mistral .md endpoints (now empty upstream) on non-local sources.
+			if id == "mistral" {
+				if pURLs := stringsFromField(object(next, "pricing"), "urls"); len(pURLs) == 1 && pURLs[0] == "https://docs.mistral.ai/inference/pricing.md" {
+					if bundledP := object(d, "pricing"); len(bundledP) > 0 {
+						next["pricing"] = clone(bundledP)
+					}
+				}
+				if rURLs := stringsFromField(object(next, "release_dates"), "urls"); len(rURLs) == 1 && rURLs[0] == "https://docs.mistral.ai/models.md" {
+					if bundledR := object(d, "release_dates"); len(bundledR) > 0 {
+						next["release_dates"] = clone(bundledR)
+					}
+				}
+				if curTargets := array(next, "targets"); len(curTargets) > 0 {
+					for i, rawT := range curTargets {
+						if tObj, ok := rawT.(map[string]any); ok && str(Object(tObj), "id") == "model-specs" && str(Object(tObj), "url") == "https://docs.mistral.ai/models.md" {
+							tCopy := clone(Object(tObj))
+							tCopy["url"] = "https://docs.mistral.ai/inference/pricing"
+							curTargets[i] = tCopy
+						}
+					}
+					next["targets"] = curTargets
 				}
 			}
 			if encoded(next) != encoded(oldSource.Data) {

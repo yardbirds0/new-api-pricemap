@@ -58,13 +58,11 @@ jobs:
           INPUT_SYNC_AA: ${{ inputs.sync_aa }}
           ARTIFICIAL_ANALYSIS_API_KEY: ${{ secrets.ARTIFICIAL_ANALYSIS_API_KEY }}
         run: |
-          REFRESH_FLAG="false"
+          REFRESH_FLAG="true"
           SYNC_AA_FLAG="true"
-          if [ "$EVENT_NAME" = "schedule" ]; then
-            REFRESH_FLAG="true"
-          elif [ "$EVENT_NAME" = "workflow_dispatch" ]; then
-            if [ "$INPUT_REFRESH" = "true" ]; then
-              REFRESH_FLAG="true"
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            if [ "$INPUT_REFRESH" = "false" ]; then
+              REFRESH_FLAG="false"
             fi
             if [ "$INPUT_SYNC_AA" = "false" ]; then
               SYNC_AA_FLAG="false"

@@ -11,6 +11,7 @@ import (
 	"strings"
 
 	"new-api-pricemap/internal/collectors/kit"
+	"new-api-pricemap/internal/collectors/providers"
 )
 
 type capabilityRow struct {
@@ -180,10 +181,21 @@ func parseCapabilityTable(body string, parser Object) []capabilityRow {
 			table = columns
 		}
 		headers := table[0]
+		compactHeader := func(s string) string {
+			return strings.ToLower(strings.Join(strings.Fields(strings.ReplaceAll(s, "\u200b", "")), ""))
+		}
 		find := func(name string) int {
 			for i, header := range headers {
 				if strings.EqualFold(strings.TrimSpace(header), name) {
 					return i
+				}
+			}
+			wantCompact := compactHeader(name)
+			if wantCompact != "" {
+				for i, header := range headers {
+					if compactHeader(header) == wantCompact {
+						return i
+					}
 				}
 			}
 			return -1
@@ -229,6 +241,7 @@ func parseCapabilityTable(body string, parser Object) []capabilityRow {
 			for _, id := range ids {
 				id = strings.TrimSuffix(id, str(parser, "id_trim_suffix"))
 				if capabilityModelID.MatchString(id) && len(fields) > 0 {
+					enrichDerivedFeatureSpecs(fields)
 					out = append(out, capabilityRow{id, fields})
 				}
 			}
@@ -454,6 +467,9 @@ func (a *App) collectCapabilityTarget(ctx context.Context, job string, source Re
 			}
 		case "table":
 			rows = parseCapabilityTable(body, pageParser)
+			if len(rows) == 0 && source.ID == "mistral" {
+				rows = parseMistralRSCCapabilityRows(body)
+			}
 		case "document":
 			rows = parseCapabilityDocument(body, pageParser)
 		case "index":
@@ -511,4 +527,121 @@ func (a *App) collectCapabilityTarget(ctx context.Context, job string, source Re
 	}
 	status := fetchStatus(len(evidence), len(issues), matched)
 	return Object{"source_id": source.ID, "evidence": evidence, "errors": issues, "status": status, "models_updated": len(updated), "records_matched": matched, "retained_previous_data": true}, nil
+}
+
+// enrichDerivedFeatureSpecs extracts standard boolean capability flags from Chinese/English
+// capability summaries (e.g. Tencent Hunyuan / iFlytek Spark "能力支持" column) without guessing false values.
+func enrichDerivedFeatureSpecs(fields Object) {
+	label, ok := fields["features_label"].(string)
+	if !ok || strings.TrimSpace(label) == "" {
+		return
+	}
+	low := strings.ToLower(label)
+	setTrue := func(k string) {
+		if _, exists := fields[k]; !exists {
+			fields[k] = true
+		}
+	}
+	if strings.Contains(label, "深度思考") || strings.Contains(label, "慢思考") || strings.Contains(low, "reasoning") {
+		setTrue("reasoning")
+	}
+	if strings.Contains(label, "结构化输出") || strings.Contains(low, "structured output") || strings.Contains(low, "json") {
+		setTrue("structured_outputs")
+	}
+	if strings.Contains(low, "function calling") || strings.Contains(label, "工具调用") || strings.Contains(label, "函数调用") {
+		setTrue("function_calling")
+	}
+	if strings.Contains(low, "cache") || strings.Contains(label, "缓存") {
+		setTrue("prompt_caching")
+	}
+	if strings.Contains(label, "图片理解") || strings.Contains(label, "图像理解") || strings.Contains(label, "视觉理解") {
+		setTrue("image_input")
+	}
+	if strings.Contains(label, "联网搜索") || strings.Contains(low, "web search") {
+		setTrue("web_search")
+	}
+}
+
+func parseMistralRSCCapabilityRows(body string) []capabilityRow {
+	models := providers.ParseMistralRSCModels(body)
+	if len(models) == 0 {
+		return nil
+	}
+	var out []capabilityRow
+	seen := map[string]bool{}
+	for _, m := range models {
+		fields := Object{}
+		if m.ContextWindow > 0 {
+			fields["context_window"] = m.ContextWindow
+		}
+		if m.MaxOutputTokens > 0 {
+			fields["max_output_tokens"] = m.MaxOutputTokens
+		}
+		if len(m.Inputs) > 0 {
+			inputs := make([]string, 0, len(m.Inputs))
+			for _, in := range m.Inputs {
+				v := strings.ToLower(strings.TrimSpace(in))
+				if v != "" && !slices.Contains(inputs, v) {
+					inputs = append(inputs, v)
+				}
+			}
+			if len(inputs) > 0 {
+				fields["input_modalities"] = inputs
+				if slices.Contains(inputs, "image") {
+					fields["image_input"] = true
+				}
+				if slices.Contains(inputs, "audio") {
+					fields["audio_input"] = true
+				}
+			}
+		}
+		if len(m.Outputs) > 0 {
+			outputs := make([]string, 0, len(m.Outputs))
+			for _, o := range m.Outputs {
+				v := strings.ToLower(strings.TrimSpace(o))
+				if v == "reasoning" {
+					fields["reasoning"] = true
+				}
+				if v != "" && !slices.Contains(outputs, v) {
+					outputs = append(outputs, v)
+				}
+			}
+			if len(outputs) > 0 {
+				fields["output_modalities"] = outputs
+			}
+		}
+		for _, feat := range m.Features {
+			switch strings.ToLower(strings.TrimSpace(feat)) {
+			case "function-calling":
+				fields["function_calling"] = true
+			case "structured-outputs":
+				fields["structured_outputs"] = true
+			case "batching":
+				fields["batch"] = true
+			case "document-qna":
+				fields["pdf_input"] = true
+			}
+		}
+		if st := strings.TrimSpace(m.Status); st != "" {
+			fields["lifecycle"] = st
+		}
+		if dep := kit.NormalizeReleaseDate(m.DeprecationDate); dep != "" {
+			fields["deprecation_scheduled_at"] = dep
+		}
+		if ret := kit.NormalizeReleaseDate(m.RetirementDate); ret != "" {
+			fields["retired_at"] = ret
+		}
+		if len(fields) == 0 {
+			continue
+		}
+		for _, rawID := range m.ModelIDs {
+			id := strings.TrimSpace(rawID)
+			if !capabilityModelID.MatchString(id) || seen[id] {
+				continue
+			}
+			seen[id] = true
+			out = append(out, capabilityRow{ID: id, Fields: clone(fields)})
+		}
+	}
+	return out
 }

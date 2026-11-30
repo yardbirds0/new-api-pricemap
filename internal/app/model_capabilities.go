@@ -5,10 +5,13 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strings"
 
 	"new-api-pricemap/internal/collectors/kit"
 )
+
+var reDigitHyphenDigit = regexp.MustCompile(`(\d)-(\d)`)
 
 type capabilitySeed struct {
 	SourceID   string `json:"source_id"`
@@ -28,6 +31,27 @@ func capabilityModel(source Resource, id string) (string, Object) {
 
 func (a *App) applyTargetCapabilities(source Resource, target Object, row capabilityRow, evidence Object) (string, bool, error) {
 	modelID, identity := capabilityModel(source, row.ID)
+	// When a vendor spec page uses hyphenated versions (e.g. doubao-seed-2-1-lite) while the
+	// pricing catalog already tracks dot-versioned official IDs (doubao-seed-2.1-lite), match the
+	// existing priced official model rather than creating an unpriced duplicate identity.
+	if !boolean(target, "match_only") && str(target, "role") != "performance" {
+		if _, err := a.store.Get("models", modelID); err == ErrNotFound {
+			dotID := row.ID
+			for {
+				next := reDigitHyphenDigit.ReplaceAllString(dotID, "$1.$2")
+				if next == dotID {
+					break
+				}
+				dotID = next
+			}
+			if dotID != row.ID {
+				altID, altIdentity := capabilityModel(source, dotID)
+				if existing, gErr := a.store.Get("models", altID); gErr == nil && str(existing.Data, "publisher_id") == str(altIdentity, "publisher_id") {
+					modelID, identity = altID, altIdentity
+				}
+			}
+		}
+	}
 	if boolean(target, "match_only") || str(target, "role") == "performance" {
 		rows, err := a.store.List("models")
 		if err != nil {

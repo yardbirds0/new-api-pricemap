@@ -1078,6 +1078,7 @@
             "detail": {
               "type": "document",
               "fields": {
+                "context_window": "(?mi)(?:支持|具备)\\s*([0-9][0-9,.]*\\s*[KkMm])\\s*(?:超长)?上下文",
                 "version": "(?mi)^- 主版本：([^\\n]+)",
                 "model_updated_at": "(?mi)^- 更新时间：([^\\n]+)"
               },
@@ -1789,7 +1790,7 @@
       },
       "pricing": {
         "urls": [
-          "https://docs.mistral.ai/inference/pricing.md"
+          "https://docs.mistral.ai/inference/pricing"
         ],
         "retrieval": "http_get",
         "format": "auto_json_markdown_html",
@@ -1821,7 +1822,7 @@
       "enabled": true,
       "release_dates": {
         "urls": [
-          "https://docs.mistral.ai/models.md"
+          "https://docs.mistral.ai/inference/pricing"
         ],
         "retrieval": "http_get",
         "format": "markdown_or_html"
@@ -1830,7 +1831,7 @@
         {
           "id": "model-specs",
           "role": "capabilities",
-          "url": "https://docs.mistral.ai/models.md",
+          "url": "https://docs.mistral.ai/inference/pricing",
           "parser": {
             "type": "table",
             "id_field": "API name",

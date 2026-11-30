@@ -173,47 +173,65 @@ func (a *App) refreshCalendar(ctx context.Context, id string) (any, error) {
 	errors := []string{}
 	minYear, maxYear := 0, 0
 
+	fetchCalendarURL := func(targetURL string) ([]byte, string, error) {
+		req, err := http.NewRequestWithContext(ctx, http.MethodGet, targetURL, nil)
+		if err != nil {
+			return nil, "", err
+		}
+		req.Header.Set("User-Agent", "Mozilla/5.0 (compatible; PriceMap/1.0)")
+		resp, err := a.client.Do(req)
+		if err != nil {
+			return nil, "", fmt.Errorf("%s: %w", targetURL, err)
+		}
+		body, rerr := io.ReadAll(io.LimitReader(resp.Body, 4<<20))
+		resp.Body.Close()
+		if rerr != nil {
+			return nil, "", fmt.Errorf("%s: %w", targetURL, rerr)
+		}
+		if resp.StatusCode != http.StatusOK {
+			return nil, "", fmt.Errorf("%s: HTTP %d", targetURL, resp.StatusCode)
+		}
+		return body, resp.Header.Get("Content-Type"), nil
+	}
+
 	for _, rawURL := range urls {
 		if !allowedCalendarURL(rawURL, configured) {
 			errors = append(errors, "不允许的日历来源域名："+rawURL)
 			continue
 		}
-		req, err := http.NewRequestWithContext(ctx, http.MethodGet, rawURL, nil)
-		if err != nil {
-			errors = append(errors, err.Error())
-			continue
+		usedURL := rawURL
+		body, ct, ferr := fetchCalendarURL(rawURL)
+		if ferr != nil {
+			// Automatic jsDelivr CDN fallback for NateScarlet/holiday-cn when raw.githubusercontent.com is unreachable.
+			const ghPrefix = "https://raw.githubusercontent.com/NateScarlet/holiday-cn/master/"
+			if strings.HasPrefix(rawURL, ghPrefix) {
+				mirrorURL := "https://cdn.jsdelivr.net/gh/NateScarlet/holiday-cn@master/" + strings.TrimPrefix(rawURL, ghPrefix)
+				if mBody, mCT, mErr := fetchCalendarURL(mirrorURL); mErr == nil {
+					body, ct, usedURL, ferr = mBody, mCT, mirrorURL, nil
+				} else {
+					ferr = fmt.Errorf("%v (mirror failed: %v)", ferr, mErr)
+				}
+			}
 		}
-		req.Header.Set("User-Agent", "Mozilla/5.0 (compatible; PriceMap/1.0)")
-		resp, err := a.client.Do(req)
-		if err != nil {
-			errors = append(errors, fmt.Sprintf("%s: %v", rawURL, err))
-			continue
-		}
-		body, rerr := io.ReadAll(io.LimitReader(resp.Body, 4<<20))
-		resp.Body.Close()
-		if rerr != nil {
-			errors = append(errors, fmt.Sprintf("%s: %v", rawURL, rerr))
-			continue
-		}
-		if resp.StatusCode != http.StatusOK {
-			errors = append(errors, fmt.Sprintf("%s: HTTP %d", rawURL, resp.StatusCode))
+		if ferr != nil {
+			errors = append(errors, ferr.Error())
 			continue
 		}
 		yr, hols, makeups, papers, perr := parseHolidayCNPayload(body)
 		if perr != nil {
-			errors = append(errors, fmt.Sprintf("%s: %v", rawURL, perr))
+			errors = append(errors, fmt.Sprintf("%s: %v", usedURL, perr))
 			continue
 		}
 		sha := sha256.Sum256(body)
 		shaStr := hex.EncodeToString(sha[:])
-		evID := hash(Object{"url": rawURL, "sha256": shaStr})
+		evID := hash(Object{"url": usedURL, "sha256": shaStr})
 		at := now()
 		_, _ = a.store.db.Exec(
 			"INSERT INTO evidence(id,url,sha256,checked_at,content_type,body) VALUES(?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET checked_at=excluded.checked_at",
-			evID, rawURL, shaStr, at, resp.Header.Get("Content-Type"), body,
+			evID, usedURL, shaStr, at, ct, body,
 		)
 		evidenceIDs = append(evidenceIDs, evID)
-		fetchedURLs = append(fetchedURLs, rawURL)
+		fetchedURLs = append(fetchedURLs, usedURL)
 		if minYear == 0 || yr < minYear {
 			minYear = yr
 		}

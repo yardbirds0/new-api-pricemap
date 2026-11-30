@@ -81,6 +81,7 @@ type PublicFeedSummary struct {
 	ModelsWithSpecs     int
 	ModelsWithPerf      int
 	OffpeakModels       int
+	StaleOfficialCount  int
 	Vendors             []Object
 	Files               map[string]Object
 }
@@ -94,6 +95,7 @@ type publicModelCandidate struct {
 	vendor  string
 	relDate string
 	legacy  bool
+	stale   bool
 	hasSpec bool
 	hasPerf bool
 	offpeak bool
@@ -721,6 +723,10 @@ func (a *App) BuildPublicOpenDataFeed(outDir string, cnyPerUSDOverride string, s
 				continue
 			}
 			isLegacy = isLegacy || boolean(pRes.Data, "legacy") || strings.EqualFold(str(pRes.Data, "status"), "historical_reference")
+			isStale := !isLegacy && boolean(pRes.Data, "stale")
+			if isStale {
+				pObj["stale"] = true
+			}
 			entry := Object{
 				"id":        oid,
 				"publisher": pub,
@@ -728,6 +734,9 @@ func (a *App) BuildPublicOpenDataFeed(outDir string, cnyPerUSDOverride string, s
 				"basis":     "official",
 				"legacy":    isLegacy,
 				"pricing":   pObj,
+			}
+			if isStale {
+				entry["stale"] = true
 			}
 			if dn := strings.TrimSpace(str(m.Data, "display_name")); dn != "" && dn != oid {
 				entry["display_name"] = dn
@@ -755,6 +764,7 @@ func (a *App) BuildPublicOpenDataFeed(outDir string, cnyPerUSDOverride string, s
 				vendor:  pub,
 				relDate: rel,
 				legacy:  isLegacy,
+				stale:   isStale,
 				hasSpec: len(specs) > 0,
 				hasPerf: len(perf) > 0,
 				offpeak: hasOffpeak,
@@ -834,6 +844,7 @@ func (a *App) BuildPublicOpenDataFeed(outDir string, cnyPerUSDOverride string, s
 	perfCount := 0
 	offpeakCount := 0
 	legacyCount := 0
+	staleCount := 0
 
 	for _, c := range officialCands {
 		allOfficial = append(allOfficial, c.entry)
@@ -841,6 +852,9 @@ func (a *App) BuildPublicOpenDataFeed(outDir string, cnyPerUSDOverride string, s
 			legacyCount++
 		} else {
 			activeOfficial = append(activeOfficial, c.entry)
+			if c.stale {
+				staleCount++
+			}
 		}
 		if c.hasSpec {
 			specsCount++
@@ -1016,6 +1030,7 @@ func (a *App) BuildPublicOpenDataFeed(outDir string, cnyPerUSDOverride string, s
 			"official_models":         len(allOfficial),
 			"active_official_models":  len(activeOfficial),
 			"legacy_official_models":  legacyCount,
+			"stale_official_models":   staleCount,
 			"channel_models":          len(channelEntries),
 			"vendors":                 len(vendorList),
 			"models_with_specs":       specsCount,
@@ -1053,6 +1068,7 @@ func (a *App) BuildPublicOpenDataFeed(outDir string, cnyPerUSDOverride string, s
 		ModelsWithSpecs:     specsCount,
 		ModelsWithPerf:      perfCount,
 		OffpeakModels:       offpeakCount,
+		StaleOfficialCount:  staleCount,
 		Vendors:             vendorSummaries,
 		Files:               filesIndex,
 	}, nil
