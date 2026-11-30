@@ -1,6 +1,6 @@
 # PriceMap 公开数据与自动同步使用文档
 
-PriceMap 通过 GitHub Actions 每天定时（UTC 20:00 / 北京时间 04:00，支持手动触发）从各原厂官方文档与公开接口拉取最新模型、价格、汇率、法定节假日、通用规格（OpenRouter 免 Key 补齐，已去除区域 +10% 溢价）以及可选的 Artificial Analysis v3 实测性能，并同步发布到两个路径完全一致的分发渠道：
+PriceMap 通过 GitHub Actions 每天定时（UTC 20:00 / 北京时间 04:00，支持手动触发）从各原厂官方文档与公开接口拉取最新模型、价格、汇率、法定节假日、官方模型规格与能力（辅以 OpenRouter 免 Key 补齐，已去除区域 +10% 溢价）以及可选的 Artificial Analysis v3 实测性能，并同步发布到两个路径完全一致的分发渠道：
 
 - **GitHub Pages**：`https://yardbirds0.github.io/new-api-pricemap`
 - **独立 `data` 分支（Raw / jsDelivr CDN）**：
