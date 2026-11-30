@@ -1,12 +1,12 @@
 {
-  "active_count": 4,
+  "active_count": 3,
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.6639",
+    "rate": "6.6849",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-11-30T13:13:43Z",
+  "generated_at": "2026-11-30T13:23:21Z",
   "models": [
     {
       "basis": "official",
@@ -16,33 +16,25 @@
         "cache_read": "0.4",
         "currency": "CNY",
         "input": "2",
-        "observed_at": "2026-11-30T13:13:36.771907976Z",
+        "observed_at": "2026-11-14T06:42:26.4766699Z",
         "output": "6",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.060025",
-          "input": "0.300125",
-          "output": "0.900374"
+          "cache_read": "0.059836",
+          "input": "0.299182",
+          "output": "0.897545"
         }
       },
       "publisher": "ant-ling",
       "released_at": "2026-10-02",
       "source_id": "ant-ling",
       "specs": {
-        "context_window": 1048576,
+        "context_window": 1000000,
         "function_calling": true,
-        "input_modalities": [
-          "text"
-        ],
-        "max_output_tokens": 262144,
-        "output_modalities": [
-          "text"
-        ],
         "reasoning": true,
         "sources": [
-          "openrouter"
-        ],
-        "structured_outputs": true
+          "official"
+        ]
       }
     },
     {
@@ -53,145 +45,61 @@
         "cache_read": "0.1",
         "currency": "CNY",
         "input": "0.5",
-        "observed_at": "2026-11-30T13:13:36.800658617Z",
+        "observed_at": "2026-11-14T06:42:26.4777426Z",
         "output": "1.5",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.015006",
-          "input": "0.075031",
-          "output": "0.225093"
+          "cache_read": "0.014959",
+          "input": "0.074795",
+          "output": "0.224386"
         }
       },
       "publisher": "ant-ling",
       "released_at": "2026-09-10",
-      "source_id": "ant-ling",
-      "specs": {
-        "context_window": 131072,
-        "function_calling": true,
-        "image_input": true,
-        "input_modalities": [
-          "text",
-          "image",
-          "video"
-        ],
-        "max_output_tokens": 32768,
-        "output_modalities": [
-          "text"
-        ],
-        "reasoning": true,
-        "sources": [
-          "openrouter"
-        ],
-        "structured_outputs": true
-      }
+      "source_id": "ant-ling"
     },
     {
       "basis": "official",
       "id": "Ling-3.0-flash",
       "legacy": false,
-      "performance": {
-        "checked_at": "2026-11-30T13:13:42.208351341Z",
-        "first_answer_token_seconds": 6.87,
-        "first_token_seconds": 1.91,
-        "median_e2e_seconds": 13.69,
-        "methodology": "v3",
-        "output_tps": 169.08,
-        "source": "artificial-analysis"
-      },
       "pricing": {
         "cache_read": "0.1",
         "currency": "CNY",
         "input": "0.5",
-        "observed_at": "2026-11-30T13:13:36.82794157Z",
+        "observed_at": "2026-11-14T06:42:26.4782903Z",
         "output": "1.5",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.015006",
-          "input": "0.075031",
-          "output": "0.225093"
+          "cache_read": "0.014959",
+          "input": "0.074795",
+          "output": "0.224386"
         }
       },
       "publisher": "ant-ling",
       "released_at": "2026-07-23",
       "source_id": "ant-ling",
       "specs": {
-        "context_window": 262144,
+        "context_window": 256000,
         "function_calling": true,
-        "input_modalities": [
-          "text"
-        ],
-        "max_output_tokens": 32768,
-        "output_modalities": [
-          "text"
-        ],
         "reasoning": true,
+        "reasoning_can_disable": true,
         "sources": [
-          "openrouter"
-        ],
-        "structured_outputs": true
-      }
-    },
-    {
-      "basis": "official",
-      "id": "Ling-3.2-flash",
-      "legacy": false,
-      "pricing": {
-        "cache_read": "0.4",
-        "currency": "CNY",
-        "input": "2",
-        "observed_at": "2026-11-30T13:13:36.708373641Z",
-        "output": "6",
-        "unit": "per_1m_tokens",
-        "usd": {
-          "cache_read": "0.060025",
-          "input": "0.300125",
-          "output": "0.900374"
-        }
-      },
-      "publisher": "ant-ling",
-      "source_id": "ant-ling",
-      "specs": {
-        "context_window": 1000000,
-        "function_calling": true,
-        "image_input": true,
-        "input_modalities": [
-          "text",
-          "image",
-          "video"
-        ],
-        "max_output_tokens": 262144,
-        "output_modalities": [
-          "text"
-        ],
-        "reasoning": true,
-        "sources": [
-          "official",
-          "openrouter"
-        ],
-        "structured_outputs": true
+          "official"
+        ]
       }
     },
     {
       "basis": "official",
       "id": "Ling-flash-2.0",
       "legacy": true,
-      "performance": {
-        "checked_at": "2026-11-30T13:13:42.208351341Z",
-        "first_answer_token_seconds": 4.65,
-        "first_token_seconds": 4.65,
-        "median_e2e_seconds": 92.07,
-        "methodology": "v3",
-        "output_tps": 27.34,
-        "source": "artificial-analysis"
-      },
       "pricing": {
         "currency": "CNY",
         "input": "1",
         "output": "4",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.150062",
-          "output": "0.600249"
+          "input": "0.149591",
+          "output": "0.598363"
         }
       },
       "publisher": "ant-ling",
@@ -208,8 +116,8 @@
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.075031",
-          "output": "0.300125"
+          "input": "0.074795",
+          "output": "0.299182"
         }
       },
       "publisher": "ant-ling",
@@ -218,7 +126,7 @@
     }
   ],
   "schema_version": "1.0",
-  "total": 6,
+  "total": 5,
   "vendor": "ant-ling",
   "vendor_name": "蚂蚁百灵 / inclusionAI / Ling、Ming"
 }

@@ -3,10 +3,10 @@
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.6639",
+    "rate": "6.6849",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-11-30T13:13:43Z",
+  "generated_at": "2026-11-30T13:23:21Z",
   "models": [
     {
       "basis": "official",
@@ -17,67 +17,88 @@
         "cache_write": "26",
         "currency": "CNY",
         "input": "26",
-        "observed_at": "2026-11-30T13:13:30.267718305Z",
+        "observed_at": "2026-11-14T06:42:15.1513291Z",
         "output": "136",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.195081",
-          "cache_write": "3.901619",
-          "input": "3.901619",
-          "output": "20.40847"
+          "cache_read": "0.194468",
+          "cache_write": "3.889363",
+          "input": "3.889363",
+          "output": "20.344358"
         }
       },
       "publisher": "moonshot-kimi",
       "released_at": "2026-10-23",
-      "source_id": "moonshot-kimi"
+      "source_id": "moonshot-kimi",
+      "specs": {
+        "cache_retention": [
+          "5m"
+        ],
+        "context_window": 1048576,
+        "function_calling": true,
+        "input_modalities": [
+          "text",
+          "image",
+          "video"
+        ],
+        "max_output_tokens": 1048576,
+        "open_weights": true,
+        "output_modalities": [
+          "text"
+        ],
+        "prompt_caching": true,
+        "reasoning": true,
+        "sources": [
+          "official",
+          "reference:models-dev"
+        ],
+        "structured_outputs": true
+      }
     },
     {
       "basis": "official",
       "id": "kimi-k3.1-pro",
       "legacy": false,
-      "performance": {
-        "checked_at": "2026-11-30T13:13:42.208351341Z",
-        "first_answer_token_seconds": 142.67,
-        "first_token_seconds": 3.39,
-        "median_e2e_seconds": 82.2,
-        "methodology": "v3",
-        "output_tps": 35.83,
-        "source": "artificial-analysis"
-      },
       "pricing": {
         "cache_read": "1.3",
         "cache_write": "13",
         "currency": "CNY",
         "input": "13",
-        "observed_at": "2026-11-30T13:13:30.267523271Z",
+        "observed_at": "2026-11-14T06:42:15.14972Z",
         "output": "68",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.195081",
-          "cache_write": "1.95081",
-          "input": "1.95081",
-          "output": "10.204235"
+          "cache_read": "0.194468",
+          "cache_write": "1.944681",
+          "input": "1.944681",
+          "output": "10.172179"
         }
       },
       "publisher": "moonshot-kimi",
       "released_at": "2026-10",
       "source_id": "moonshot-kimi",
       "specs": {
+        "batch": true,
+        "cache_retention": [
+          "5m"
+        ],
         "context_window": 1048576,
         "function_calling": true,
-        "image_input": true,
         "input_modalities": [
           "text",
           "image",
           "video"
         ],
-        "max_output_tokens": 943718,
+        "max_output_tokens": 1048576,
+        "open_weights": true,
         "output_modalities": [
           "text"
         ],
+        "prompt_caching": true,
         "reasoning": true,
         "sources": [
-          "openrouter"
+          "official",
+          "reference:models-dev"
         ],
         "structured_outputs": true
       }
@@ -86,49 +107,46 @@
       "basis": "official",
       "id": "kimi-k3",
       "legacy": false,
-      "performance": {
-        "checked_at": "2026-11-30T13:13:42.208351341Z",
-        "first_answer_token_seconds": 66.49,
-        "first_token_seconds": 4.82,
-        "median_e2e_seconds": 60.05,
-        "methodology": "v3",
-        "output_tps": 40.69,
-        "source": "artificial-analysis"
-      },
       "pricing": {
         "cache_read": "2",
         "cache_write": "20",
         "currency": "CNY",
         "input": "20",
-        "observed_at": "2026-11-30T13:13:30.267924551Z",
+        "observed_at": "2026-11-14T06:42:15.1529164Z",
         "output": "100",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.300125",
-          "cache_write": "3.001246",
-          "input": "3.001246",
-          "output": "15.006228"
+          "cache_read": "0.299182",
+          "cache_write": "2.991817",
+          "input": "2.991817",
+          "output": "14.959087"
         }
       },
       "publisher": "moonshot-kimi",
       "released_at": "2026-07",
       "source_id": "moonshot-kimi",
       "specs": {
+        "batch": true,
+        "cache_retention": [
+          "5m"
+        ],
         "context_window": 1048576,
         "function_calling": true,
-        "image_input": true,
         "input_modalities": [
           "text",
           "image",
           "video"
         ],
-        "max_output_tokens": 943718,
+        "max_output_tokens": 1048576,
+        "open_weights": true,
         "output_modalities": [
           "text"
         ],
+        "prompt_caching": true,
         "reasoning": true,
         "sources": [
-          "openrouter"
+          "official",
+          "reference:models-dev"
         ],
         "structured_outputs": true
       }
@@ -141,43 +159,54 @@
         "cache_read": "2.6",
         "currency": "CNY",
         "input": "13",
-        "observed_at": "2026-11-30T13:13:30.268311541Z",
+        "observed_at": "2026-11-14T06:42:15.1550274Z",
         "output": "54",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.390162",
-          "input": "1.95081",
-          "output": "8.103363"
+          "cache_read": "0.388936",
+          "input": "1.944681",
+          "output": "8.077907"
         }
       },
       "publisher": "moonshot-kimi",
       "released_at": "2026-06-12",
-      "source_id": "moonshot-kimi"
+      "source_id": "moonshot-kimi",
+      "specs": {
+        "context_window": 262144,
+        "function_calling": true,
+        "input_modalities": [
+          "text",
+          "image",
+          "video"
+        ],
+        "knowledge_cutoff": "2025-01",
+        "max_output_tokens": 262144,
+        "open_weights": true,
+        "output_modalities": [
+          "text"
+        ],
+        "reasoning": true,
+        "sources": [
+          "reference:models-dev"
+        ],
+        "structured_outputs": true
+      }
     },
     {
       "basis": "official",
       "id": "kimi-k2.7-code",
       "legacy": false,
-      "performance": {
-        "checked_at": "2026-11-30T13:13:42.208351341Z",
-        "first_answer_token_seconds": 25.31,
-        "first_token_seconds": 6.37,
-        "median_e2e_seconds": 30.93,
-        "methodology": "v3",
-        "output_tps": 73.61,
-        "source": "artificial-analysis"
-      },
       "pricing": {
         "cache_read": "1.3",
         "currency": "CNY",
         "input": "6.5",
-        "observed_at": "2026-11-30T13:13:30.268154932Z",
+        "observed_at": "2026-11-14T06:42:15.1539705Z",
         "output": "27",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.195081",
-          "input": "0.975405",
-          "output": "4.051681"
+          "cache_read": "0.194468",
+          "input": "0.972341",
+          "output": "4.038953"
         }
       },
       "publisher": "moonshot-kimi",
@@ -186,18 +215,20 @@
       "specs": {
         "context_window": 262144,
         "function_calling": true,
-        "image_input": true,
         "input_modalities": [
           "text",
-          "image"
+          "image",
+          "video"
         ],
-        "max_output_tokens": 235929,
+        "knowledge_cutoff": "2025-01",
+        "max_output_tokens": 262144,
+        "open_weights": true,
         "output_modalities": [
           "text"
         ],
         "reasoning": true,
         "sources": [
-          "openrouter"
+          "reference:models-dev"
         ],
         "structured_outputs": true
       }
@@ -206,26 +237,17 @@
       "basis": "official",
       "id": "kimi-k2.6",
       "legacy": false,
-      "performance": {
-        "checked_at": "2026-11-30T13:13:42.208351341Z",
-        "first_answer_token_seconds": 83.8,
-        "first_token_seconds": 6.56,
-        "median_e2e_seconds": 123.37,
-        "methodology": "v3",
-        "output_tps": 36.76,
-        "source": "artificial-analysis"
-      },
       "pricing": {
         "cache_read": "1.1",
         "currency": "CNY",
         "input": "6.5",
-        "observed_at": "2026-11-30T13:13:30.268498277Z",
+        "observed_at": "2026-11-14T06:42:15.1560719Z",
         "output": "27",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.165069",
-          "input": "0.975405",
-          "output": "4.051681"
+          "cache_read": "0.16455",
+          "input": "0.972341",
+          "output": "4.038953"
         }
       },
       "publisher": "moonshot-kimi",
@@ -234,18 +256,20 @@
       "specs": {
         "context_window": 262144,
         "function_calling": true,
-        "image_input": true,
         "input_modalities": [
           "text",
-          "image"
+          "image",
+          "video"
         ],
-        "max_output_tokens": 235929,
+        "knowledge_cutoff": "2025-01",
+        "max_output_tokens": 262144,
+        "open_weights": true,
         "output_modalities": [
           "text"
         ],
         "reasoning": true,
         "sources": [
-          "openrouter"
+          "reference:models-dev"
         ],
         "structured_outputs": true
       }
@@ -255,15 +279,6 @@
       "display_name": "Kimi K2 Thinking",
       "id": "kimi-k2-thinking",
       "legacy": true,
-      "performance": {
-        "checked_at": "2026-11-30T13:13:42.208351341Z",
-        "first_answer_token_seconds": 35.8,
-        "first_token_seconds": 4.19,
-        "median_e2e_seconds": 16.74,
-        "methodology": "v3",
-        "output_tps": 91.54,
-        "source": "artificial-analysis"
-      },
       "pricing": {
         "cache_read": "1",
         "currency": "CNY",
@@ -271,9 +286,9 @@
         "output": "16",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.150062",
-          "input": "0.600249",
-          "output": "2.400996"
+          "cache_read": "0.149591",
+          "input": "0.598363",
+          "output": "2.393454"
         }
       },
       "publisher": "moonshot-kimi",
@@ -285,15 +300,6 @@
       "display_name": "Kimi K2.5",
       "id": "kimi-k2.5",
       "legacy": true,
-      "performance": {
-        "checked_at": "2026-11-30T13:13:42.208351341Z",
-        "first_answer_token_seconds": 52.1,
-        "first_token_seconds": 3.07,
-        "median_e2e_seconds": 46.7,
-        "methodology": "v3",
-        "output_tps": 46.4,
-        "source": "artificial-analysis"
-      },
       "pricing": {
         "cache_read": "0.7",
         "currency": "CNY",
@@ -301,32 +307,14 @@
         "output": "21",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.105044",
-          "input": "0.600249",
-          "output": "3.151308"
+          "cache_read": "0.104714",
+          "input": "0.598363",
+          "output": "3.141408"
         }
       },
       "publisher": "moonshot-kimi",
       "released_at": "2026-01",
-      "source_id": "moonshot-kimi",
-      "specs": {
-        "context_window": 262144,
-        "function_calling": true,
-        "image_input": true,
-        "input_modalities": [
-          "text",
-          "image"
-        ],
-        "max_output_tokens": 131072,
-        "output_modalities": [
-          "text"
-        ],
-        "reasoning": true,
-        "sources": [
-          "openrouter"
-        ],
-        "structured_outputs": true
-      }
+      "source_id": "moonshot-kimi"
     },
     {
       "basis": "official",
@@ -340,9 +328,9 @@
         "output": "16",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.150062",
-          "input": "0.600249",
-          "output": "2.400996"
+          "cache_read": "0.149591",
+          "input": "0.598363",
+          "output": "2.393454"
         }
       },
       "publisher": "moonshot-kimi",
@@ -361,9 +349,9 @@
         "output": "58",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.150062",
-          "input": "1.200498",
-          "output": "8.703612"
+          "cache_read": "0.149591",
+          "input": "1.196727",
+          "output": "8.67627"
         }
       },
       "publisher": "moonshot-kimi",
@@ -382,9 +370,9 @@
         "output": "16",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.150062",
-          "input": "0.600249",
-          "output": "2.400996"
+          "cache_read": "0.149591",
+          "input": "0.598363",
+          "output": "2.393454"
         }
       },
       "publisher": "moonshot-kimi",
@@ -402,8 +390,8 @@
         "output": "30",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "1.500623",
-          "output": "4.501868"
+          "input": "1.495909",
+          "output": "4.487726"
         }
       },
       "publisher": "moonshot-kimi",
@@ -421,8 +409,8 @@
         "output": "20",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.750311",
-          "output": "3.001246"
+          "input": "0.747954",
+          "output": "2.991817"
         }
       },
       "publisher": "moonshot-kimi",
@@ -440,8 +428,8 @@
         "output": "10",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.300125",
-          "output": "1.500623"
+          "input": "0.299182",
+          "output": "1.495909"
         }
       },
       "publisher": "moonshot-kimi",

@@ -3,10 +3,10 @@
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.6639",
+    "rate": "6.6849",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-11-30T13:13:43Z",
+  "generated_at": "2026-11-30T13:23:21Z",
   "models": [
     {
       "basis": "official",
@@ -16,7 +16,7 @@
       "pricing": {
         "currency": "USD",
         "input": "2.5",
-        "observed_at": "2026-11-30T13:13:32.35216044Z",
+        "observed_at": "2026-11-14T06:42:27.1387551Z",
         "output": "10",
         "unit": "per_1m_tokens",
         "usd": {
@@ -33,12 +33,17 @@
         "input_modalities": [
           "text"
         ],
+        "knowledge_cutoff": "2024-06-01",
+        "lifecycle": "Live",
         "max_output_tokens": 4000,
+        "open_weights": true,
         "output_modalities": [
           "text"
         ],
+        "reasoning": false,
         "sources": [
-          "openrouter"
+          "official",
+          "reference:models-dev"
         ],
         "structured_outputs": true
       }
@@ -51,7 +56,7 @@
       "pricing": {
         "currency": "USD",
         "input": "3",
-        "observed_at": "2026-11-30T13:13:32.350890748Z",
+        "observed_at": "2026-11-14T06:42:27.1362433Z",
         "output": "15",
         "unit": "per_1m_tokens",
         "usd": {
@@ -61,7 +66,15 @@
       },
       "publisher": "cohere",
       "released_at": "2024-04",
-      "source_id": "cohere"
+      "source_id": "cohere",
+      "specs": {
+        "context_window": 128000,
+        "lifecycle": "Deprecated Sept 15, 2025",
+        "max_output_tokens": 4000,
+        "sources": [
+          "official"
+        ]
+      }
     },
     {
       "basis": "official",
@@ -71,7 +84,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.5",
-        "observed_at": "2026-11-30T13:13:32.350710116Z",
+        "observed_at": "2026-11-14T06:42:27.1317446Z",
         "output": "1.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -81,7 +94,15 @@
       },
       "publisher": "cohere",
       "released_at": "2024-03",
-      "source_id": "cohere"
+      "source_id": "cohere",
+      "specs": {
+        "context_window": 128000,
+        "lifecycle": "Deprecated Sept 15, 2025",
+        "max_output_tokens": 4000,
+        "sources": [
+          "official"
+        ]
+      }
     },
     {
       "basis": "official",
@@ -91,7 +112,7 @@
       "pricing": {
         "currency": "USD",
         "input": "1",
-        "observed_at": "2026-11-30T13:13:32.321336298Z",
+        "observed_at": "2026-11-14T06:42:27.126082Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -111,7 +132,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.3",
-        "observed_at": "2026-11-30T13:13:32.33529028Z",
+        "observed_at": "2026-11-14T06:42:27.1297344Z",
         "output": "0.6",
         "unit": "per_1m_tokens",
         "usd": {
@@ -121,7 +142,15 @@
       },
       "publisher": "cohere",
       "released_at": "2023-03",
-      "source_id": "cohere"
+      "source_id": "cohere",
+      "specs": {
+        "context_window": 4000,
+        "lifecycle": "Deprecated Sept 15, 2025",
+        "max_output_tokens": 4000,
+        "sources": [
+          "official"
+        ]
+      }
     },
     {
       "basis": "official",
@@ -157,7 +186,27 @@
       },
       "publisher": "cohere",
       "released_at": "2025-03",
-      "source_id": "cohere"
+      "source_id": "cohere",
+      "specs": {
+        "context_window": 256000,
+        "function_calling": true,
+        "input_modalities": [
+          "text"
+        ],
+        "knowledge_cutoff": "2024-06-01",
+        "lifecycle": "Live",
+        "max_output_tokens": 8000,
+        "open_weights": true,
+        "output_modalities": [
+          "text"
+        ],
+        "reasoning": false,
+        "sources": [
+          "official",
+          "reference:models-dev"
+        ],
+        "structured_outputs": true
+      }
     },
     {
       "basis": "official",
@@ -183,12 +232,17 @@
         "input_modalities": [
           "text"
         ],
+        "knowledge_cutoff": "2024-06-01",
+        "lifecycle": "Live",
         "max_output_tokens": 4000,
+        "open_weights": true,
         "output_modalities": [
           "text"
         ],
+        "reasoning": false,
         "sources": [
-          "openrouter"
+          "official",
+          "reference:models-dev"
         ],
         "structured_outputs": true
       }
@@ -217,12 +271,17 @@
         "input_modalities": [
           "text"
         ],
+        "knowledge_cutoff": "2024-06-01",
+        "lifecycle": "Live",
         "max_output_tokens": 4000,
+        "open_weights": true,
         "output_modalities": [
           "text"
         ],
+        "reasoning": false,
         "sources": [
-          "openrouter"
+          "official",
+          "reference:models-dev"
         ],
         "structured_outputs": true
       }
@@ -244,7 +303,15 @@
       },
       "publisher": "cohere",
       "released_at": "2024-04-02",
-      "source_id": "cohere"
+      "source_id": "cohere",
+      "specs": {
+        "context_window": 128000,
+        "lifecycle": "Deprecated Sept 15, 2025",
+        "max_output_tokens": 4000,
+        "sources": [
+          "official"
+        ]
+      }
     },
     {
       "basis": "official",
@@ -263,7 +330,15 @@
       },
       "publisher": "cohere",
       "released_at": "2024-03-12",
-      "source_id": "cohere"
+      "source_id": "cohere",
+      "specs": {
+        "context_window": 128000,
+        "lifecycle": "Deprecated Sept 15, 2025",
+        "max_output_tokens": 4000,
+        "sources": [
+          "official"
+        ]
+      }
     },
     {
       "basis": "official",

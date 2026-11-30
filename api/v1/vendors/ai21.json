@@ -3,10 +3,10 @@
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.6639",
+    "rate": "6.6849",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-11-30T13:13:43Z",
+  "generated_at": "2026-11-30T13:23:21Z",
   "models": [
     {
       "basis": "official",
@@ -16,7 +16,7 @@
       "pricing": {
         "currency": "USD",
         "input": "2",
-        "observed_at": "2026-11-30T13:13:28.391456614Z",
+        "observed_at": "2026-11-14T06:42:07.7485089Z",
         "output": "8",
         "unit": "per_1m_tokens",
         "usd": {
@@ -26,7 +26,13 @@
       },
       "publisher": "ai21",
       "released_at": "2025-08-03",
-      "source_id": "ai21"
+      "source_id": "ai21",
+      "specs": {
+        "context_window": 256000,
+        "sources": [
+          "official"
+        ]
+      }
     },
     {
       "basis": "official",
@@ -36,7 +42,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.2",
-        "observed_at": "2026-11-30T13:13:28.391278051Z",
+        "observed_at": "2026-11-14T06:42:07.7479839Z",
         "output": "0.4",
         "unit": "per_1m_tokens",
         "usd": {
@@ -46,7 +52,13 @@
       },
       "publisher": "ai21",
       "released_at": "2025-05-06",
-      "source_id": "ai21"
+      "source_id": "ai21",
+      "specs": {
+        "context_window": 256000,
+        "sources": [
+          "official"
+        ]
+      }
     },
     {
       "basis": "official",

@@ -3,10 +3,10 @@
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.6639",
+    "rate": "6.6849",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-11-30T13:13:43Z",
+  "generated_at": "2026-11-30T13:23:21Z",
   "models": [
     {
       "basis": "official",
@@ -17,13 +17,13 @@
         "cache_read": "0.08",
         "currency": "CNY",
         "input": "0.9",
-        "observed_at": "2026-11-30T13:13:39.402697554Z",
+        "observed_at": "2026-11-14T06:42:21.9620241Z",
         "output": "3.6",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.012005",
-          "input": "0.135056",
-          "output": "0.540224"
+          "cache_read": "0.011967",
+          "input": "0.134632",
+          "output": "0.538527"
         }
       },
       "publisher": "iflytek-spark",
@@ -37,12 +37,12 @@
       "pricing": {
         "currency": "CNY",
         "input": "1",
-        "observed_at": "2026-11-30T13:13:39.404546663Z",
+        "observed_at": "2026-11-14T06:42:21.9802018Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.150062",
-          "output": "0.300125"
+          "input": "0.149591",
+          "output": "0.299182"
         }
       },
       "publisher": "iflytek-spark",
@@ -62,14 +62,26 @@
         "output": "3.6",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.021009",
-          "input": "0.14406",
-          "output": "0.540224"
+          "cache_read": "0.020943",
+          "input": "0.143607",
+          "output": "0.538527"
         }
       },
       "publisher": "iflytek-spark",
       "released_at": "2026-09-01",
-      "source_id": "iflytek-spark"
+      "source_id": "iflytek-spark",
+      "specs": {
+        "context_window": 256000,
+        "input_modalities": [
+          "text"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "sources": [
+          "official"
+        ]
+      }
     },
     {
       "basis": "official",
@@ -79,12 +91,12 @@
       "pricing": {
         "currency": "CNY",
         "input": "2",
-        "observed_at": "2026-11-30T13:13:39.411037173Z",
+        "observed_at": "2026-11-14T06:42:21.9938432Z",
         "output": "8",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.300125",
-          "output": "1.200498"
+          "input": "0.299182",
+          "output": "1.196727"
         }
       },
       "publisher": "iflytek-spark",
@@ -98,12 +110,12 @@
       "pricing": {
         "currency": "CNY",
         "input": "2",
-        "observed_at": "2026-11-30T13:13:39.407738024Z",
+        "observed_at": "2026-11-14T06:42:21.9938432Z",
         "output": "8",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.300125",
-          "output": "1.200498"
+          "input": "0.299182",
+          "output": "1.196727"
         }
       },
       "publisher": "iflytek-spark",
@@ -117,12 +129,12 @@
       "pricing": {
         "currency": "CNY",
         "input": "2",
-        "observed_at": "2026-11-30T13:13:39.411224125Z",
+        "observed_at": "2026-11-14T06:42:21.9948454Z",
         "output": "8",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.300125",
-          "output": "1.200498"
+          "input": "0.299182",
+          "output": "1.196727"
         }
       },
       "publisher": "iflytek-spark",
@@ -158,8 +170,8 @@
         "output": "21",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "3.151308",
-          "output": "3.151308"
+          "input": "3.141408",
+          "output": "3.141408"
         }
       },
       "publisher": "iflytek-spark",

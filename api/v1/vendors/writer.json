@@ -3,10 +3,10 @@
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.6639",
+    "rate": "6.6849",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-11-30T13:13:43Z",
+  "generated_at": "2026-11-30T13:23:21Z",
   "models": [
     {
       "basis": "official",
@@ -16,7 +16,7 @@
       "pricing": {
         "currency": "USD",
         "input": "2",
-        "observed_at": "2026-11-30T13:13:31.039659611Z",
+        "observed_at": "2026-11-14T06:42:07.6407685Z",
         "output": "8",
         "unit": "per_1m_tokens",
         "usd": {
@@ -26,7 +26,14 @@
       },
       "publisher": "writer",
       "released_at": "2026-08-13",
-      "source_id": "writer"
+      "source_id": "writer",
+      "specs": {
+        "context_window": 1000000,
+        "max_output_tokens": 8192,
+        "sources": [
+          "official"
+        ]
+      }
     },
     {
       "basis": "official",
@@ -36,7 +43,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.6",
-        "observed_at": "2026-11-30T13:13:31.039875989Z",
+        "observed_at": "2026-11-14T06:42:07.641296Z",
         "output": "6",
         "unit": "per_1m_tokens",
         "usd": {
@@ -48,16 +55,13 @@
       "released_at": "2025-04-28",
       "source_id": "writer",
       "specs": {
-        "context_window": 1040000,
-        "input_modalities": [
-          "text"
-        ],
+        "context_window": 1000000,
+        "deprecation_scheduled_at": "2026-12-14",
+        "image_input": true,
         "max_output_tokens": 8192,
-        "output_modalities": [
-          "text"
-        ],
+        "reasoning": true,
         "sources": [
-          "openrouter"
+          "official"
         ]
       }
     },
@@ -69,7 +73,7 @@
       "pricing": {
         "currency": "USD",
         "input": "2.5",
-        "observed_at": "2026-11-30T13:13:31.040568927Z",
+        "observed_at": "2026-11-14T06:42:07.6418091Z",
         "output": "10",
         "unit": "per_1m_tokens",
         "usd": {
@@ -79,7 +83,15 @@
       },
       "publisher": "writer",
       "released_at": "2025-02-27",
-      "source_id": "writer"
+      "source_id": "writer",
+      "specs": {
+        "context_window": 128000,
+        "deprecation_scheduled_at": "2026-12-14",
+        "max_output_tokens": 4096,
+        "sources": [
+          "official"
+        ]
+      }
     }
   ],
   "schema_version": "1.0",
