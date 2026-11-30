@@ -3,20 +3,29 @@
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.6849",
+    "rate": "6.6639",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-11-30T13:23:21Z",
+  "generated_at": "2026-11-30T13:24:20Z",
   "models": [
     {
       "basis": "official",
       "id": "grok-4.7",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:24:19.07402408Z",
+        "first_answer_token_seconds": 43.97,
+        "first_token_seconds": 43.97,
+        "median_e2e_seconds": 56.42,
+        "methodology": "v3",
+        "output_tps": 76.05,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.5",
         "currency": "USD",
         "input": "2",
-        "observed_at": "2026-11-14T06:42:28.0159334Z",
+        "observed_at": "2026-11-30T13:24:03.576716345Z",
         "output": "6",
         "unit": "per_1m_tokens",
         "usd": {
@@ -31,17 +40,19 @@
       "specs": {
         "context_window": 500000,
         "function_calling": true,
+        "image_input": true,
         "input_modalities": [
           "text",
           "image",
-          "pdf"
+          "file"
         ],
         "knowledge_cutoff": "2026-05",
-        "max_output_tokens": 500000,
+        "max_output_tokens": 450000,
         "open_weights": false,
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "reasoning": true,
         "reasoning_can_disable": false,
         "reasoning_effort": [
@@ -52,6 +63,7 @@
         ],
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "structured_outputs": true
@@ -61,11 +73,20 @@
       "basis": "official",
       "id": "grok-4.6",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:24:19.07402408Z",
+        "first_answer_token_seconds": 21.5,
+        "first_token_seconds": 21.5,
+        "median_e2e_seconds": 39.57,
+        "methodology": "v3",
+        "output_tps": 77.21,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.5",
         "currency": "USD",
         "input": "2",
-        "observed_at": "2026-11-14T06:42:28.0243185Z",
+        "observed_at": "2026-11-30T13:24:03.576233241Z",
         "output": "6",
         "unit": "per_1m_tokens",
         "usd": {
@@ -80,20 +101,23 @@
       "specs": {
         "context_window": 500000,
         "function_calling": true,
+        "image_input": true,
         "input_modalities": [
           "text",
           "image",
-          "pdf"
+          "file"
         ],
         "knowledge_cutoff": "2026-02-01",
-        "max_output_tokens": 500000,
+        "max_output_tokens": 450000,
         "open_weights": false,
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "reasoning": true,
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "structured_outputs": true
@@ -103,11 +127,20 @@
       "basis": "official",
       "id": "grok-4.5",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:24:19.07402408Z",
+        "first_answer_token_seconds": 6.49,
+        "first_token_seconds": 6.49,
+        "median_e2e_seconds": 14.44,
+        "methodology": "v3",
+        "output_tps": 75.47,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.3",
         "currency": "USD",
         "input": "2",
-        "observed_at": "2026-11-14T06:42:28.0149273Z",
+        "observed_at": "2026-11-30T13:24:03.575771999Z",
         "output": "6",
         "unit": "per_1m_tokens",
         "usd": {
@@ -122,19 +155,22 @@
       "specs": {
         "context_window": 500000,
         "function_calling": true,
+        "image_input": true,
         "input_modalities": [
           "text",
           "image",
-          "pdf"
+          "file"
         ],
-        "max_output_tokens": 500000,
+        "max_output_tokens": 450000,
         "open_weights": false,
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "reasoning": true,
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "structured_outputs": true
@@ -185,11 +221,20 @@
       "basis": "official",
       "id": "grok-4.3",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:24:19.07402408Z",
+        "first_answer_token_seconds": 15.45,
+        "first_token_seconds": 15.45,
+        "median_e2e_seconds": 33.04,
+        "methodology": "v3",
+        "output_tps": 82.01,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.2",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-11-14T06:42:28.0149273Z",
+        "observed_at": "2026-11-30T13:24:03.575348894Z",
         "output": "2.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -204,19 +249,22 @@
       "specs": {
         "context_window": 1000000,
         "function_calling": true,
+        "image_input": true,
         "input_modalities": [
           "text",
           "image",
-          "pdf"
+          "file"
         ],
-        "max_output_tokens": 30000,
+        "max_output_tokens": 900000,
         "open_weights": false,
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "reasoning": true,
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "structured_outputs": true
@@ -230,7 +278,7 @@
         "cache_read": "0.2",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-11-14T06:42:28.0169436Z",
+        "observed_at": "2026-11-30T13:24:03.572813155Z",
         "output": "2.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -271,7 +319,7 @@
         "cache_read": "0.2",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-11-14T06:42:28.0200438Z",
+        "observed_at": "2026-11-30T13:24:03.573512599Z",
         "output": "2.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -312,7 +360,7 @@
         "cache_read": "0.2",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-11-14T06:42:28.0254947Z",
+        "observed_at": "2026-11-30T13:24:03.574584885Z",
         "output": "2.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -349,11 +397,20 @@
       "basis": "official",
       "id": "grok-4.20-non-reasoning",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:24:19.07402408Z",
+        "first_answer_token_seconds": 1.16,
+        "first_token_seconds": 1.16,
+        "median_e2e_seconds": 4.02,
+        "methodology": "v3",
+        "output_tps": 124.85,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.2",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-11-14T06:42:28.0179415Z",
+        "observed_at": "2026-11-30T13:24:03.57313427Z",
         "output": "2.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -374,7 +431,7 @@
         "cache_read": "0.2",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-11-14T06:42:28.0210388Z",
+        "observed_at": "2026-11-30T13:24:03.574213395Z",
         "output": "2.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -391,11 +448,20 @@
       "basis": "official",
       "id": "grok-4.20",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:24:19.07402408Z",
+        "first_answer_token_seconds": 7.33,
+        "first_token_seconds": 7.33,
+        "median_e2e_seconds": 15.86,
+        "methodology": "v3",
+        "output_tps": 145.01,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.2",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-11-14T06:42:28.0210388Z",
+        "observed_at": "2026-11-30T13:24:03.573886132Z",
         "output": "2.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -406,7 +472,27 @@
       },
       "publisher": "xai",
       "released_at": "2026-03",
-      "source_id": "xai"
+      "source_id": "xai",
+      "specs": {
+        "context_window": 2000000,
+        "function_calling": true,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image",
+          "file"
+        ],
+        "max_output_tokens": 1800000,
+        "output_modalities": [
+          "text"
+        ],
+        "pdf_input": true,
+        "reasoning": true,
+        "sources": [
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
     },
     {
       "basis": "official",
@@ -416,7 +502,7 @@
         "cache_read": "0.2",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-11-14T06:42:28.0264938Z",
+        "observed_at": "2026-11-30T13:24:03.574949684Z",
         "output": "2.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -427,7 +513,26 @@
       },
       "publisher": "xai",
       "released_at": "2026-03",
-      "source_id": "xai"
+      "source_id": "xai",
+      "specs": {
+        "context_window": 2000000,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image",
+          "file"
+        ],
+        "max_output_tokens": 1800000,
+        "output_modalities": [
+          "text"
+        ],
+        "pdf_input": true,
+        "reasoning": true,
+        "sources": [
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
     },
     {
       "basis": "official",

@@ -3,10 +3,10 @@
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.6849",
+    "rate": "6.6639",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-11-30T13:23:21Z",
+  "generated_at": "2026-11-30T13:24:20Z",
   "models": [
     {
       "basis": "official",
@@ -16,7 +16,7 @@
         "cache_read": "0.004",
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-11-14T06:42:05.0193179Z",
+        "observed_at": "2026-11-30T13:24:07.94740486Z",
         "output": "0.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -72,7 +72,7 @@
         "cache_read": "0.2",
         "currency": "USD",
         "input": "4",
-        "observed_at": "2026-11-14T06:42:05.0155601Z",
+        "observed_at": "2026-11-30T13:24:07.944645742Z",
         "output": "20",
         "unit": "per_1m_tokens",
         "usd": {
@@ -124,11 +124,20 @@
       "basis": "official",
       "id": "muse-spark-1.3",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:24:19.07402408Z",
+        "first_answer_token_seconds": 35.99,
+        "first_token_seconds": 35.99,
+        "median_e2e_seconds": 49.72,
+        "methodology": "v3",
+        "output_tps": 117.51,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.15",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-11-14T06:42:05.0166389Z",
+        "observed_at": "2026-11-30T13:24:07.945178209Z",
         "output": "4.25",
         "unit": "per_1m_tokens",
         "usd": {
@@ -152,7 +161,7 @@
           "audio",
           "pdf"
         ],
-        "max_output_tokens": 131072,
+        "max_output_tokens": 943718,
         "open_weights": false,
         "output_modalities": [
           "text"
@@ -170,6 +179,7 @@
         ],
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "structured_outputs": true,
@@ -184,7 +194,7 @@
         "cache_read": "0.002",
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-11-14T06:42:05.0182412Z",
+        "observed_at": "2026-11-30T13:24:07.946529817Z",
         "output": "0.2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -208,7 +218,7 @@
           "audio",
           "pdf"
         ],
-        "max_output_tokens": 131072,
+        "max_output_tokens": 943718,
         "open_weights": false,
         "output_modalities": [
           "text"
@@ -225,6 +235,7 @@
         ],
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "structured_outputs": true,
@@ -239,7 +250,7 @@
         "cache_read": "0.002",
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-11-14T06:42:05.0187778Z",
+        "observed_at": "2026-11-30T13:24:07.946988645Z",
         "output": "0.2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -263,7 +274,7 @@
           "audio",
           "pdf"
         ],
-        "max_output_tokens": 131072,
+        "max_output_tokens": 943718,
         "open_weights": false,
         "output_modalities": [
           "text"
@@ -280,6 +291,7 @@
         ],
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "structured_outputs": true,
@@ -290,11 +302,20 @@
       "basis": "official",
       "id": "muse-spark-1.2",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:24:19.07402408Z",
+        "first_answer_token_seconds": 8.69,
+        "first_token_seconds": 8.69,
+        "median_e2e_seconds": 22.12,
+        "methodology": "v3",
+        "output_tps": 195.36,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.15",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-11-14T06:42:05.0171657Z",
+        "observed_at": "2026-11-30T13:24:07.94574754Z",
         "output": "4.25",
         "unit": "per_1m_tokens",
         "usd": {
@@ -318,7 +339,7 @@
           "audio",
           "pdf"
         ],
-        "max_output_tokens": 131072,
+        "max_output_tokens": 943718,
         "open_weights": false,
         "output_modalities": [
           "text"
@@ -335,6 +356,7 @@
         ],
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "structured_outputs": true,
@@ -345,11 +367,20 @@
       "basis": "official",
       "id": "muse-spark-1.1",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:24:19.07402408Z",
+        "first_answer_token_seconds": 7.17,
+        "first_token_seconds": 7.17,
+        "median_e2e_seconds": 19.03,
+        "methodology": "v3",
+        "output_tps": 243.8,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.15",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-11-14T06:42:05.0177057Z",
+        "observed_at": "2026-11-30T13:24:07.946123306Z",
         "output": "4.25",
         "unit": "per_1m_tokens",
         "usd": {
@@ -373,7 +404,7 @@
           "audio",
           "pdf"
         ],
-        "max_output_tokens": 131072,
+        "max_output_tokens": 943718,
         "open_weights": false,
         "output_modalities": [
           "text"
@@ -390,6 +421,7 @@
         ],
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "structured_outputs": true,

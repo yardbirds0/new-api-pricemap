@@ -1,13 +1,278 @@
 {
-  "active_count": 50,
+  "active_count": 57,
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.6849",
+    "rate": "6.6639",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-11-30T13:23:21Z",
+  "generated_at": "2026-11-30T13:24:20Z",
   "models": [
+    {
+      "basis": "official",
+      "id": "gpt-6-astra-healthcare",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "1",
+        "currency": "USD",
+        "input": "10",
+        "observed_at": "2026-11-30T13:24:06.927085723Z",
+        "output": "50",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "1",
+          "input": "10",
+          "output": "50"
+        }
+      },
+      "publisher": "openai",
+      "released_at": "2026-11-24",
+      "source_id": "openai"
+    },
+    {
+      "basis": "official",
+      "id": "gpt-6.1-sol-healthcare",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.1",
+        "currency": "USD",
+        "input": "2",
+        "observed_at": "2026-11-30T13:24:06.927328712Z",
+        "output": "10",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.1",
+          "input": "2",
+          "output": "10"
+        }
+      },
+      "publisher": "openai",
+      "released_at": "2026-11-24",
+      "source_id": "openai"
+    },
+    {
+      "basis": "official",
+      "id": "gpt-6.2-astra-healthcare",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.4",
+        "cache_write": "10",
+        "currency": "USD",
+        "input": "8",
+        "observed_at": "2026-11-30T13:24:06.926534849Z",
+        "output": "40",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.4",
+          "cache_write": "10",
+          "input": "8",
+          "output": "40"
+        }
+      },
+      "publisher": "openai",
+      "released_at": "2026-11-24",
+      "source_id": "openai"
+    },
+    {
+      "basis": "official",
+      "id": "gpt-6.2-sol-healthcare",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.1",
+        "cache_write": "2.5",
+        "currency": "USD",
+        "input": "2",
+        "observed_at": "2026-11-30T13:24:06.926809826Z",
+        "output": "10",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.1",
+          "cache_write": "2.5",
+          "input": "2",
+          "output": "10"
+        }
+      },
+      "publisher": "openai",
+      "released_at": "2026-11-24",
+      "source_id": "openai"
+    },
+    {
+      "basis": "official",
+      "id": "gpt-6.2-astra",
+      "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:24:19.07402408Z",
+        "first_answer_token_seconds": 187.62,
+        "first_token_seconds": 187.62,
+        "median_e2e_seconds": 326.43,
+        "methodology": "v3",
+        "output_tps": 41.48,
+        "source": "artificial-analysis"
+      },
+      "pricing": {
+        "cache_read": "0.4",
+        "cache_write": "10",
+        "currency": "USD",
+        "input": "8",
+        "observed_at": "2026-11-30T13:24:06.602164495Z",
+        "output": "40",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.4",
+          "cache_write": "10",
+          "input": "8",
+          "output": "40"
+        }
+      },
+      "publisher": "openai",
+      "released_at": "2026-11-17",
+      "source_id": "openai",
+      "specs": {
+        "batch": true,
+        "cache_retention": {
+          "chat_completions": [
+            "30m"
+          ],
+          "responses": [
+            "30m",
+            "12h"
+          ]
+        },
+        "context_window": 1050000,
+        "fine_tuning": false,
+        "function_calling": true,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "knowledge_cutoff": "2026-05-18",
+        "max_input_tokens": 922000,
+        "max_output_tokens": 128000,
+        "open_weights": false,
+        "output_modalities": [
+          "text"
+        ],
+        "parallel_tool_calls": true,
+        "pdf_input": true,
+        "prompt_caching": true,
+        "reasoning": true,
+        "reasoning_can_disable": false,
+        "reasoning_effort": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "sources": [
+          "official"
+        ],
+        "streaming": true,
+        "structured_outputs": true,
+        "web_search": true
+      }
+    },
+    {
+      "basis": "official",
+      "id": "gpt-6.2-astra-law",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.4",
+        "cache_write": "10",
+        "currency": "USD",
+        "input": "8",
+        "observed_at": "2026-11-30T13:24:06.925976404Z",
+        "output": "40",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.4",
+          "cache_write": "10",
+          "input": "8",
+          "output": "40"
+        }
+      },
+      "publisher": "openai",
+      "released_at": "2026-11-17",
+      "source_id": "openai"
+    },
+    {
+      "basis": "official",
+      "id": "gpt-6.2-sol",
+      "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:24:19.07402408Z",
+        "first_answer_token_seconds": 101.07,
+        "first_token_seconds": 101.07,
+        "median_e2e_seconds": 217.55,
+        "methodology": "v3",
+        "output_tps": 64.18,
+        "source": "artificial-analysis"
+      },
+      "pricing": {
+        "cache_read": "0.1",
+        "cache_write": "2.5",
+        "currency": "USD",
+        "input": "2",
+        "observed_at": "2026-11-30T13:24:06.602723701Z",
+        "output": "10",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.1",
+          "cache_write": "2.5",
+          "input": "2",
+          "output": "10"
+        }
+      },
+      "publisher": "openai",
+      "released_at": "2026-11-17",
+      "source_id": "openai",
+      "specs": {
+        "batch": true,
+        "cache_retention": {
+          "chat_completions": [
+            "30m"
+          ],
+          "responses": [
+            "30m",
+            "12h"
+          ]
+        },
+        "context_window": 1050000,
+        "fine_tuning": false,
+        "function_calling": true,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "knowledge_cutoff": "2026-06-01",
+        "max_input_tokens": 922000,
+        "max_output_tokens": 128000,
+        "open_weights": false,
+        "output_modalities": [
+          "text"
+        ],
+        "parallel_tool_calls": true,
+        "pdf_input": true,
+        "prompt_caching": true,
+        "reasoning": true,
+        "reasoning_can_disable": false,
+        "reasoning_effort": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "sources": [
+          "official"
+        ],
+        "streaming": true,
+        "structured_outputs": true,
+        "web_search": true
+      }
+    },
     {
       "basis": "official",
       "id": "gpt-6-cyber",
@@ -17,7 +282,7 @@
         "cache_write": "25",
         "currency": "USD",
         "input": "20",
-        "observed_at": "2026-11-14T06:42:15.1752858Z",
+        "observed_at": "2026-11-30T13:24:06.923995115Z",
         "output": "100",
         "unit": "per_1m_tokens",
         "usd": {
@@ -71,18 +336,18 @@
       "id": "gpt-6-rosalind",
       "legacy": false,
       "pricing": {
-        "cache_read": "1.5",
-        "cache_write": "18.75",
+        "cache_read": "1",
+        "cache_write": "12.5",
         "currency": "USD",
-        "input": "15",
-        "observed_at": "2026-11-14T06:42:15.1767977Z",
-        "output": "75",
+        "input": "10",
+        "observed_at": "2026-11-30T13:24:06.925007502Z",
+        "output": "50",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "1.5",
-          "cache_write": "18.75",
-          "input": "15",
-          "output": "75"
+          "cache_read": "1",
+          "cache_write": "12.5",
+          "input": "10",
+          "output": "50"
         }
       },
       "publisher": "openai",
@@ -99,12 +364,21 @@
       "basis": "official",
       "id": "gpt-6.1-terra",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:24:19.07402408Z",
+        "first_answer_token_seconds": 172.81,
+        "first_token_seconds": 172.81,
+        "median_e2e_seconds": 347.34,
+        "methodology": "v3",
+        "output_tps": 66.4,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.05",
         "cache_write": "1.25",
         "currency": "USD",
         "input": "1",
-        "observed_at": "2026-11-14T06:42:15.1080087Z",
+        "observed_at": "2026-11-30T13:24:06.606660093Z",
         "output": "5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -172,7 +446,7 @@
         "cache_read": "0.125",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-11-14T06:42:15.1788068Z",
+        "observed_at": "2026-11-30T13:24:06.928350943Z",
         "output": "10",
         "unit": "per_1m_tokens",
         "usd": {
@@ -189,12 +463,21 @@
       "basis": "official",
       "id": "gpt-6.1-sol",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:24:19.07402408Z",
+        "first_answer_token_seconds": 138.3,
+        "first_token_seconds": 138.3,
+        "median_e2e_seconds": 316.5,
+        "methodology": "v3",
+        "output_tps": 50.74,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.1",
         "cache_write": "2.5",
         "currency": "USD",
         "input": "2",
-        "observed_at": "2026-11-14T06:42:15.1074602Z",
+        "observed_at": "2026-11-30T13:24:06.606006482Z",
         "output": "10",
         "unit": "per_1m_tokens",
         "usd": {
@@ -257,12 +540,21 @@
       "basis": "official",
       "id": "gpt-6-luna",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:24:19.07402408Z",
+        "first_answer_token_seconds": 55.41,
+        "first_token_seconds": 55.41,
+        "median_e2e_seconds": 87.2,
+        "methodology": "v3",
+        "output_tps": 140.73,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.01",
         "cache_write": "0.125",
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-11-14T06:42:15.1085421Z",
+        "observed_at": "2026-11-30T13:24:06.607656946Z",
         "output": "0.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -290,10 +582,12 @@
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "prompt_caching": true,
         "reasoning": true,
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "streaming": true,
@@ -305,12 +599,21 @@
       "basis": "official",
       "id": "gpt-6-sol",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:24:19.07402408Z",
+        "first_answer_token_seconds": 36.07,
+        "first_token_seconds": 36.07,
+        "median_e2e_seconds": 87.88,
+        "methodology": "v3",
+        "output_tps": 127.91,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.2",
         "cache_write": "2.5",
         "currency": "USD",
         "input": "2",
-        "observed_at": "2026-11-14T06:42:15.1090712Z",
+        "observed_at": "2026-11-30T13:24:06.608878837Z",
         "output": "10",
         "unit": "per_1m_tokens",
         "usd": {
@@ -338,10 +641,12 @@
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "prompt_caching": true,
         "reasoning": true,
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "streaming": true,
@@ -357,7 +662,7 @@
         "cache_read": "0.5",
         "currency": "USD",
         "input": "5",
-        "observed_at": "2026-11-14T06:42:15.1767977Z",
+        "observed_at": "2026-11-30T13:24:06.925361805Z",
         "output": "25",
         "unit": "per_1m_tokens",
         "usd": {
@@ -374,12 +679,21 @@
       "basis": "official",
       "id": "gpt-6-astra",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:24:19.07402408Z",
+        "first_answer_token_seconds": 159.52,
+        "first_token_seconds": 159.52,
+        "median_e2e_seconds": 324.91,
+        "methodology": "v3",
+        "output_tps": 47.77,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "1",
         "cache_write": "12.5",
         "currency": "USD",
         "input": "10",
-        "observed_at": "2026-11-14T06:42:15.1069203Z",
+        "observed_at": "2026-11-30T13:24:06.604798653Z",
         "output": "50",
         "unit": "per_1m_tokens",
         "usd": {
@@ -407,10 +721,12 @@
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "prompt_caching": true,
         "reasoning": true,
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "streaming": true,
@@ -426,7 +742,7 @@
         "cache_read": "1",
         "currency": "USD",
         "input": "10",
-        "observed_at": "2026-11-14T06:42:15.1778051Z",
+        "observed_at": "2026-11-30T13:24:06.926250789Z",
         "output": "50",
         "unit": "per_1m_tokens",
         "usd": {
@@ -448,7 +764,7 @@
         "cache_write": "15.625",
         "currency": "USD",
         "input": "12.5",
-        "observed_at": "2026-11-14T06:42:15.1757916Z",
+        "observed_at": "2026-11-30T13:24:06.924366334Z",
         "output": "75",
         "unit": "per_1m_tokens",
         "usd": {
@@ -488,12 +804,21 @@
       "basis": "official",
       "id": "gpt-5.6-luna",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:24:19.07402408Z",
+        "first_answer_token_seconds": 59.77,
+        "first_token_seconds": 59.77,
+        "median_e2e_seconds": 118.07,
+        "methodology": "v3",
+        "output_tps": 103.3,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.02",
         "cache_write": "0.25",
         "currency": "USD",
         "input": "0.2",
-        "observed_at": "2026-11-14T06:42:15.1106468Z",
+        "observed_at": "2026-11-30T13:24:06.612609354Z",
         "output": "1.2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -521,10 +846,12 @@
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "prompt_caching": true,
         "reasoning": true,
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "streaming": true,
@@ -536,12 +863,21 @@
       "basis": "official",
       "id": "gpt-5.6-sol",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:24:19.07402408Z",
+        "first_answer_token_seconds": 44.48,
+        "first_token_seconds": 44.48,
+        "median_e2e_seconds": 70.27,
+        "methodology": "v3",
+        "output_tps": 111.91,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.4",
         "cache_write": "5",
         "currency": "USD",
         "input": "4",
-        "observed_at": "2026-11-14T06:42:15.1095952Z",
+        "observed_at": "2026-11-30T13:24:06.610261505Z",
         "output": "20",
         "unit": "per_1m_tokens",
         "usd": {
@@ -569,10 +905,12 @@
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "prompt_caching": true,
         "reasoning": true,
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "streaming": true,
@@ -584,12 +922,21 @@
       "basis": "official",
       "id": "gpt-5.6-terra",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:24:19.07402408Z",
+        "first_answer_token_seconds": 68.88,
+        "first_token_seconds": 68.88,
+        "median_e2e_seconds": 146.1,
+        "methodology": "v3",
+        "output_tps": 106.21,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.2",
         "cache_write": "2.5",
         "currency": "USD",
         "input": "2",
-        "observed_at": "2026-11-14T06:42:15.1101262Z",
+        "observed_at": "2026-11-30T13:24:06.611581616Z",
         "output": "12",
         "unit": "per_1m_tokens",
         "usd": {
@@ -617,10 +964,12 @@
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "prompt_caching": true,
         "reasoning": true,
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "streaming": true,
@@ -636,7 +985,7 @@
         "cache_read": "0.4",
         "currency": "USD",
         "input": "4",
-        "observed_at": "2026-11-14T06:42:15.1529164Z",
+        "observed_at": "2026-11-30T13:24:06.652368123Z",
         "output": "24",
         "unit": "per_1m_tokens",
         "usd": {
@@ -681,7 +1030,7 @@
         "cache_read": "0.06",
         "currency": "USD",
         "input": "0.6",
-        "observed_at": "2026-11-14T06:42:15.1539705Z",
+        "observed_at": "2026-11-30T13:24:06.652898332Z",
         "output": "2.4",
         "unit": "per_1m_tokens",
         "usd": {
@@ -721,7 +1070,7 @@
         "cache_read": "1.25",
         "currency": "USD",
         "input": "12.5",
-        "observed_at": "2026-11-14T06:42:15.1757916Z",
+        "observed_at": "2026-11-30T13:24:06.924689662Z",
         "output": "75",
         "unit": "per_1m_tokens",
         "usd": {
@@ -742,7 +1091,7 @@
         "cache_read": "0.4",
         "currency": "USD",
         "input": "4",
-        "observed_at": "2026-11-14T06:42:15.1550274Z",
+        "observed_at": "2026-11-30T13:24:06.688756865Z",
         "output": "24",
         "unit": "per_1m_tokens",
         "usd": {
@@ -782,7 +1131,7 @@
         "cache_read": "0.5",
         "currency": "USD",
         "input": "5",
-        "observed_at": "2026-11-14T06:42:15.1788068Z",
+        "observed_at": "2026-11-30T13:24:06.927657138Z",
         "output": "30",
         "unit": "per_1m_tokens",
         "usd": {
@@ -819,11 +1168,20 @@
       "basis": "official",
       "id": "gpt-5.5",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:24:19.07402408Z",
+        "first_answer_token_seconds": 34.99,
+        "first_token_seconds": 34.99,
+        "median_e2e_seconds": 49.16,
+        "methodology": "v3",
+        "output_tps": 82.1,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.5",
         "currency": "USD",
         "input": "5",
-        "observed_at": "2026-11-14T06:42:15.1111796Z",
+        "observed_at": "2026-11-30T13:24:06.614411913Z",
         "output": "30",
         "unit": "per_1m_tokens",
         "usd": {
@@ -851,10 +1209,12 @@
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "prompt_caching": true,
         "reasoning": true,
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "streaming": true,
@@ -869,7 +1229,7 @@
       "pricing": {
         "currency": "USD",
         "input": "30",
-        "observed_at": "2026-11-14T06:42:15.1117038Z",
+        "observed_at": "2026-11-30T13:24:06.61652845Z",
         "output": "180",
         "unit": "per_1m_tokens",
         "usd": {
@@ -896,9 +1256,11 @@
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "reasoning": true,
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "structured_outputs": true,
@@ -913,7 +1275,7 @@
         "cache_read": "0.5",
         "currency": "USD",
         "input": "5",
-        "observed_at": "2026-11-14T06:42:15.1767977Z",
+        "observed_at": "2026-11-30T13:24:06.925672294Z",
         "output": "25",
         "unit": "per_1m_tokens",
         "usd": {
@@ -930,11 +1292,20 @@
       "basis": "official",
       "id": "gpt-5.4-mini",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:24:19.07402408Z",
+        "first_answer_token_seconds": 83.84,
+        "first_token_seconds": 83.84,
+        "median_e2e_seconds": 132.72,
+        "methodology": "v3",
+        "output_tps": 198.81,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.075",
         "currency": "USD",
         "input": "0.75",
-        "observed_at": "2026-11-14T06:42:15.1132901Z",
+        "observed_at": "2026-11-30T13:24:06.619471409Z",
         "output": "4.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -962,10 +1333,12 @@
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "prompt_caching": true,
         "reasoning": true,
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "streaming": true,
@@ -977,11 +1350,20 @@
       "basis": "official",
       "id": "gpt-5.4-nano",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:24:19.07402408Z",
+        "first_answer_token_seconds": 47.84,
+        "first_token_seconds": 47.84,
+        "median_e2e_seconds": 68.77,
+        "methodology": "v3",
+        "output_tps": 153.62,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.02",
         "currency": "USD",
         "input": "0.2",
-        "observed_at": "2026-11-14T06:42:15.1132901Z",
+        "observed_at": "2026-11-30T13:24:06.620237666Z",
         "output": "1.25",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1009,10 +1391,12 @@
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "prompt_caching": true,
         "reasoning": true,
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "streaming": true,
@@ -1024,11 +1408,20 @@
       "basis": "official",
       "id": "gpt-5.4",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:24:19.07402408Z",
+        "first_answer_token_seconds": 89.7,
+        "first_token_seconds": 89.7,
+        "median_e2e_seconds": 160.1,
+        "methodology": "v3",
+        "output_tps": 84.77,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.25",
         "currency": "USD",
         "input": "2.5",
-        "observed_at": "2026-11-14T06:42:15.1122384Z",
+        "observed_at": "2026-11-30T13:24:06.617937081Z",
         "output": "15",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1056,10 +1449,12 @@
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "prompt_caching": true,
         "reasoning": true,
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "streaming": true,
@@ -1074,7 +1469,7 @@
       "pricing": {
         "currency": "USD",
         "input": "30",
-        "observed_at": "2026-11-14T06:42:15.1127678Z",
+        "observed_at": "2026-11-30T13:24:06.618708116Z",
         "output": "180",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1101,13 +1496,15 @@
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "reasoning": true,
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "streaming": true,
-        "structured_outputs": false,
+        "structured_outputs": true,
         "web_search": true
       }
     },
@@ -1115,11 +1512,20 @@
       "basis": "official",
       "id": "gpt-5.3-codex",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:24:19.07402408Z",
+        "first_answer_token_seconds": 34.29,
+        "first_token_seconds": 34.29,
+        "median_e2e_seconds": 59.77,
+        "methodology": "v3",
+        "output_tps": 98.15,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.175",
         "currency": "USD",
         "input": "1.75",
-        "observed_at": "2026-11-14T06:42:15.1788068Z",
+        "observed_at": "2026-11-30T13:24:06.928077279Z",
         "output": "14",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1146,10 +1552,12 @@
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "prompt_caching": true,
         "reasoning": true,
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "streaming": true,
@@ -1164,7 +1572,7 @@
       "pricing": {
         "currency": "USD",
         "input": "2.5",
-        "observed_at": "2026-11-14T06:42:15.174278Z",
+        "observed_at": "2026-11-30T13:24:06.839121571Z",
         "output": "10",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1202,7 +1610,7 @@
         "cache_read": "0.4",
         "currency": "USD",
         "input": "4",
-        "observed_at": "2026-11-14T06:42:15.1560719Z",
+        "observed_at": "2026-11-30T13:24:06.723888149Z",
         "output": "16",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1238,11 +1646,20 @@
       "basis": "official",
       "id": "gpt-5.2",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:24:19.07402408Z",
+        "first_answer_token_seconds": 61.84,
+        "first_token_seconds": 61.84,
+        "median_e2e_seconds": 112.99,
+        "methodology": "v3",
+        "output_tps": 70.33,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.175",
         "currency": "USD",
         "input": "1.75",
-        "observed_at": "2026-11-14T06:42:15.1138082Z",
+        "observed_at": "2026-11-30T13:24:06.620893871Z",
         "output": "14",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1270,10 +1687,12 @@
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "prompt_caching": true,
         "reasoning": true,
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "streaming": true,
@@ -1288,7 +1707,7 @@
       "pricing": {
         "currency": "USD",
         "input": "21",
-        "observed_at": "2026-11-14T06:42:15.1143351Z",
+        "observed_at": "2026-11-30T13:24:06.621535979Z",
         "output": "168",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1315,13 +1734,15 @@
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "reasoning": true,
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "streaming": true,
-        "structured_outputs": false,
+        "structured_outputs": true,
         "web_search": true
       }
     },
@@ -1329,11 +1750,20 @@
       "basis": "official",
       "id": "gpt-5.1",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:24:19.07402408Z",
+        "first_answer_token_seconds": 26.68,
+        "first_token_seconds": 26.68,
+        "median_e2e_seconds": 30.64,
+        "methodology": "v3",
+        "output_tps": 114.23,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.125",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-11-14T06:42:15.114899Z",
+        "observed_at": "2026-11-30T13:24:06.623840354Z",
         "output": "10",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1361,10 +1791,12 @@
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "prompt_caching": true,
         "reasoning": true,
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "streaming": true,
@@ -1379,7 +1811,7 @@
       "pricing": {
         "currency": "USD",
         "input": "15",
-        "observed_at": "2026-11-14T06:42:15.1183407Z",
+        "observed_at": "2026-11-30T13:24:06.627669147Z",
         "output": "120",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1406,9 +1838,11 @@
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "reasoning": true,
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "streaming": true,
@@ -1423,7 +1857,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.6",
-        "observed_at": "2026-11-14T06:42:15.174278Z",
+        "observed_at": "2026-11-30T13:24:06.923034215Z",
         "output": "2.4",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1435,6 +1869,7 @@
       "released_at": "2025-10-06",
       "source_id": "openai",
       "specs": {
+        "audio_input": true,
         "context_window": 128000,
         "function_calling": true,
         "input_modalities": [
@@ -1449,8 +1884,10 @@
         ],
         "prompt_caching": true,
         "sources": [
-          "official"
-        ]
+          "official",
+          "openrouter"
+        ],
+        "structured_outputs": true
       }
     },
     {
@@ -1461,7 +1898,7 @@
         "cache_read": "0.06",
         "currency": "USD",
         "input": "0.6",
-        "observed_at": "2026-11-14T06:42:15.1732182Z",
+        "observed_at": "2026-11-30T13:24:06.738296876Z",
         "output": "2.4",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1500,7 +1937,7 @@
       "pricing": {
         "currency": "USD",
         "input": "2.5",
-        "observed_at": "2026-11-14T06:42:15.1752858Z",
+        "observed_at": "2026-11-30T13:24:06.923528666Z",
         "output": "10",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1512,6 +1949,7 @@
       "released_at": "2025-08-28",
       "source_id": "openai",
       "specs": {
+        "audio_input": true,
         "context_window": 128000,
         "function_calling": true,
         "input_modalities": [
@@ -1525,9 +1963,11 @@
           "audio"
         ],
         "sources": [
-          "official"
+          "official",
+          "openrouter"
         ],
-        "streaming": true
+        "streaming": true,
+        "structured_outputs": true
       }
     },
     {
@@ -1538,7 +1978,7 @@
         "cache_read": "0.4",
         "currency": "USD",
         "input": "4",
-        "observed_at": "2026-11-14T06:42:15.173742Z",
+        "observed_at": "2026-11-30T13:24:06.823546611Z",
         "output": "16",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1574,11 +2014,20 @@
       "basis": "official",
       "id": "gpt-5",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:24:19.07402408Z",
+        "first_answer_token_seconds": 40.47,
+        "first_token_seconds": 40.47,
+        "median_e2e_seconds": 55.41,
+        "methodology": "v3",
+        "output_tps": 106.35,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.125",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-11-14T06:42:15.1159539Z",
+        "observed_at": "2026-11-30T13:24:06.62454821Z",
         "output": "10",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1606,10 +2055,12 @@
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "prompt_caching": true,
         "reasoning": true,
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "streaming": true,
@@ -1621,11 +2072,20 @@
       "basis": "official",
       "id": "gpt-5-mini",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:24:19.07402408Z",
+        "first_answer_token_seconds": 52.35,
+        "first_token_seconds": 52.35,
+        "median_e2e_seconds": 74.33,
+        "methodology": "v3",
+        "output_tps": 91.98,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.025",
         "currency": "USD",
         "input": "0.25",
-        "observed_at": "2026-11-14T06:42:15.1164789Z",
+        "observed_at": "2026-11-30T13:24:06.625444034Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1653,9 +2113,11 @@
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "reasoning": true,
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "streaming": true,
@@ -1667,11 +2129,20 @@
       "basis": "official",
       "id": "gpt-5-nano",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:24:19.07402408Z",
+        "first_answer_token_seconds": 41.53,
+        "first_token_seconds": 41.53,
+        "median_e2e_seconds": 50.15,
+        "methodology": "v3",
+        "output_tps": 211.02,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.005",
         "currency": "USD",
         "input": "0.05",
-        "observed_at": "2026-11-14T06:42:15.1164789Z",
+        "observed_at": "2026-11-30T13:24:06.626761326Z",
         "output": "0.4",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1699,10 +2170,12 @@
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "prompt_caching": true,
         "reasoning": true,
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "streaming": true,
@@ -1713,11 +2186,20 @@
       "basis": "official",
       "id": "o3",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:24:19.07402408Z",
+        "first_answer_token_seconds": 4.17,
+        "first_token_seconds": 4.17,
+        "median_e2e_seconds": 9.12,
+        "methodology": "v3",
+        "output_tps": 133.15,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.5",
         "currency": "USD",
         "input": "2",
-        "observed_at": "2026-11-14T06:42:15.1518653Z",
+        "observed_at": "2026-11-30T13:24:06.651382132Z",
         "output": "8",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1744,10 +2226,12 @@
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "prompt_caching": true,
         "reasoning": true,
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "streaming": true,
@@ -1761,7 +2245,7 @@
       "pricing": {
         "currency": "USD",
         "input": "20",
-        "observed_at": "2026-11-14T06:42:15.1502709Z",
+        "observed_at": "2026-11-30T13:24:06.650647531Z",
         "output": "80",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1786,9 +2270,11 @@
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "reasoning": true,
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "structured_outputs": true
@@ -1798,11 +2284,20 @@
       "basis": "official",
       "id": "gpt-4.1",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:24:19.07402408Z",
+        "first_answer_token_seconds": 3.65,
+        "first_token_seconds": 3.65,
+        "median_e2e_seconds": 4.11,
+        "methodology": "v3",
+        "output_tps": 126.53,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.5",
         "currency": "USD",
         "input": "2",
-        "observed_at": "2026-11-14T06:42:15.1189163Z",
+        "observed_at": "2026-11-30T13:24:06.628237728Z",
         "output": "8",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1830,10 +2325,12 @@
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "prompt_caching": true,
         "reasoning": false,
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "streaming": true,
@@ -1845,11 +2342,20 @@
       "basis": "official",
       "id": "gpt-4.1-mini",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:24:19.07402408Z",
+        "first_answer_token_seconds": 2.1,
+        "first_token_seconds": 2.1,
+        "median_e2e_seconds": 7.5,
+        "methodology": "v3",
+        "output_tps": 65.09,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.1",
         "currency": "USD",
         "input": "0.4",
-        "observed_at": "2026-11-14T06:42:15.119446Z",
+        "observed_at": "2026-11-30T13:24:06.628842346Z",
         "output": "1.6",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1877,9 +2383,11 @@
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "reasoning": false,
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "streaming": true,
@@ -1894,7 +2402,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0",
-        "observed_at": "2026-11-14T06:42:15.1813182Z",
+        "observed_at": "2026-11-30T13:24:06.929632397Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0"
@@ -1921,11 +2429,20 @@
       "basis": "official",
       "id": "gpt-4o-mini",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:24:19.07402408Z",
+        "first_answer_token_seconds": 2.7,
+        "first_token_seconds": 2.7,
+        "median_e2e_seconds": 9.37,
+        "methodology": "v3",
+        "output_tps": 57.74,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.075",
         "currency": "USD",
         "input": "0.15",
-        "observed_at": "2026-11-14T06:42:15.1486718Z",
+        "observed_at": "2026-11-30T13:24:06.649588942Z",
         "output": "0.6",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1953,9 +2470,11 @@
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "reasoning": false,
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "streaming": true,
@@ -1967,11 +2486,20 @@
       "basis": "official",
       "id": "gpt-4o",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:24:19.07402408Z",
+        "first_answer_token_seconds": 1.88,
+        "first_token_seconds": 1.88,
+        "median_e2e_seconds": 3.96,
+        "methodology": "v3",
+        "output_tps": 121.93,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "1.25",
         "currency": "USD",
         "input": "2.5",
-        "observed_at": "2026-11-14T06:42:15.1441316Z",
+        "observed_at": "2026-11-30T13:24:06.648140637Z",
         "output": "10",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1999,9 +2527,11 @@
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "reasoning": false,
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "streaming": true,
@@ -2016,7 +2546,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.13",
-        "observed_at": "2026-11-14T06:42:15.1803109Z",
+        "observed_at": "2026-11-30T13:24:06.929028174Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.13"
@@ -2051,7 +2581,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.02",
-        "observed_at": "2026-11-14T06:42:15.1798057Z",
+        "observed_at": "2026-11-30T13:24:06.928695803Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.02"
@@ -2086,7 +2616,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-11-14T06:42:15.1803109Z",
+        "observed_at": "2026-11-30T13:24:06.92932958Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.1"
@@ -2119,6 +2649,14 @@
       "display_name": "OpenAI o4-mini",
       "id": "o4-mini",
       "legacy": true,
+      "performance": {
+        "checked_at": "2026-11-30T13:24:19.07402408Z",
+        "first_answer_token_seconds": 25.63,
+        "first_token_seconds": 25.63,
+        "methodology": "v3",
+        "output_tps": 101.94,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.275",
         "currency": "USD",
@@ -2165,6 +2703,15 @@
       "display_name": "GPT-4.1 Nano",
       "id": "gpt-4.1-nano",
       "legacy": true,
+      "performance": {
+        "checked_at": "2026-11-30T13:24:19.07402408Z",
+        "first_answer_token_seconds": 1.02,
+        "first_token_seconds": 1.02,
+        "median_e2e_seconds": 2.27,
+        "methodology": "v3",
+        "output_tps": 177.32,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.025",
         "currency": "USD",
@@ -2196,10 +2743,12 @@
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "prompt_caching": true,
         "reasoning": false,
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "streaming": true,
@@ -2252,6 +2801,14 @@
       "display_name": "OpenAI o3-mini",
       "id": "o3-mini",
       "legacy": true,
+      "performance": {
+        "checked_at": "2026-11-30T13:24:19.07402408Z",
+        "first_answer_token_seconds": 5.17,
+        "first_token_seconds": 5.17,
+        "methodology": "v3",
+        "output_tps": 184.59,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.55",
         "currency": "USD",
@@ -2356,9 +2913,11 @@
       "specs": {
         "context_window": 128000,
         "function_calling": true,
+        "image_input": true,
         "input_modalities": [
           "text",
-          "image"
+          "image",
+          "file"
         ],
         "knowledge_cutoff": "2023-09",
         "max_output_tokens": 16384,
@@ -2366,8 +2925,10 @@
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "reasoning": false,
         "sources": [
+          "openrouter",
           "reference:models-dev"
         ],
         "structured_outputs": true
@@ -2454,6 +3015,15 @@
       "display_name": "GPT-4o (2024-08-06)",
       "id": "gpt-4o-2024-08-06",
       "legacy": true,
+      "performance": {
+        "checked_at": "2026-11-30T13:24:19.07402408Z",
+        "first_answer_token_seconds": 1.85,
+        "first_token_seconds": 1.85,
+        "median_e2e_seconds": 4.53,
+        "methodology": "v3",
+        "output_tps": 104.86,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "1.25",
         "currency": "USD",
@@ -2472,9 +3042,11 @@
       "specs": {
         "context_window": 128000,
         "function_calling": true,
+        "image_input": true,
         "input_modalities": [
           "text",
-          "image"
+          "image",
+          "file"
         ],
         "knowledge_cutoff": "2023-09",
         "max_output_tokens": 16384,
@@ -2482,8 +3054,10 @@
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "reasoning": false,
         "sources": [
+          "openrouter",
           "reference:models-dev"
         ],
         "structured_outputs": true
@@ -2544,13 +3118,41 @@
       },
       "publisher": "openai",
       "released_at": "2024-07-18",
-      "source_id": "openai"
+      "source_id": "openai",
+      "specs": {
+        "context_window": 128000,
+        "function_calling": true,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image",
+          "file"
+        ],
+        "max_output_tokens": 16384,
+        "output_modalities": [
+          "text"
+        ],
+        "pdf_input": true,
+        "sources": [
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
     },
     {
       "basis": "official",
       "display_name": "GPT-4o (2024-05-13)",
       "id": "gpt-4o-2024-05-13",
       "legacy": true,
+      "performance": {
+        "checked_at": "2026-11-30T13:24:19.07402408Z",
+        "first_answer_token_seconds": 1.75,
+        "first_token_seconds": 1.75,
+        "median_e2e_seconds": 4.49,
+        "methodology": "v3",
+        "output_tps": 110.39,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "currency": "USD",
         "input": "5",
@@ -2567,9 +3169,11 @@
       "specs": {
         "context_window": 128000,
         "function_calling": true,
+        "image_input": true,
         "input_modalities": [
           "text",
-          "image"
+          "image",
+          "file"
         ],
         "knowledge_cutoff": "2023-09",
         "max_output_tokens": 4096,
@@ -2577,8 +3181,10 @@
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "reasoning": false,
         "sources": [
+          "openrouter",
           "reference:models-dev"
         ],
         "structured_outputs": true
@@ -2684,6 +3290,15 @@
       "display_name": "GPT-4 Turbo",
       "id": "gpt-4-turbo",
       "legacy": true,
+      "performance": {
+        "checked_at": "2026-11-30T13:24:19.07402408Z",
+        "first_answer_token_seconds": 1.37,
+        "first_token_seconds": 1.37,
+        "median_e2e_seconds": 4.57,
+        "methodology": "v3",
+        "output_tps": 89.49,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "currency": "USD",
         "input": "10",
@@ -2841,7 +3456,22 @@
       },
       "publisher": "openai",
       "released_at": "2023-06-13",
-      "source_id": "openai"
+      "source_id": "openai",
+      "specs": {
+        "context_window": 4095,
+        "function_calling": true,
+        "input_modalities": [
+          "text"
+        ],
+        "max_output_tokens": 3685,
+        "output_modalities": [
+          "text"
+        ],
+        "sources": [
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
     },
     {
       "basis": "official",
@@ -2860,7 +3490,22 @@
       },
       "publisher": "openai",
       "released_at": "2023-06-13",
-      "source_id": "openai"
+      "source_id": "openai",
+      "specs": {
+        "context_window": 16385,
+        "function_calling": true,
+        "input_modalities": [
+          "text"
+        ],
+        "max_output_tokens": 4096,
+        "output_modalities": [
+          "text"
+        ],
+        "sources": [
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
     },
     {
       "basis": "official",
@@ -2915,6 +3560,7 @@
         "reasoning": false,
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "streaming": true,
@@ -2981,7 +3627,7 @@
     }
   ],
   "schema_version": "1.0",
-  "total": 78,
+  "total": 85,
   "vendor": "openai",
   "vendor_name": "OpenAI"
 }
