@@ -3,26 +3,35 @@
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.6849",
+    "rate": "6.6639",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-11-30T13:34:41Z",
+  "generated_at": "2026-11-30T13:36:15Z",
   "models": [
     {
       "basis": "official",
       "id": "MiniMax-M3.1-Flash",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:36:14.045505424Z",
+        "first_answer_token_seconds": 49.54,
+        "first_token_seconds": 1.46,
+        "median_e2e_seconds": 19.54,
+        "methodology": "v3",
+        "output_tps": 129.29,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.1",
         "currency": "CNY",
         "input": "1",
-        "observed_at": "2026-11-14T06:42:19.8824819Z",
+        "observed_at": "2026-11-30T13:35:34.708623883Z",
         "output": "4",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.014959",
-          "input": "0.149591",
-          "output": "0.598363"
+          "cache_read": "0.015006",
+          "input": "0.150062",
+          "output": "0.600249"
         }
       },
       "publisher": "minimax-cn",
@@ -31,6 +40,7 @@
       "specs": {
         "context_window": 1000000,
         "function_calling": true,
+        "image_input": true,
         "input_modalities": [
           "text",
           "image",
@@ -51,9 +61,10 @@
         ],
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
-        "structured_outputs": false
+        "structured_outputs": true
       }
     },
     {
@@ -63,12 +74,12 @@
       "pricing": {
         "currency": "CNY",
         "input": "5.8",
-        "observed_at": "2026-11-14T06:42:19.884104Z",
+        "observed_at": "2026-11-30T13:35:34.709510364Z",
         "output": "23",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.867627",
-          "output": "3.44059"
+          "input": "0.870361",
+          "output": "3.451432"
         }
       },
       "publisher": "minimax-cn",
@@ -79,17 +90,26 @@
       "basis": "official",
       "id": "MiniMax-M3",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:36:14.045505424Z",
+        "first_answer_token_seconds": 74.08,
+        "first_token_seconds": 1.76,
+        "median_e2e_seconds": 23.43,
+        "methodology": "v3",
+        "output_tps": 107.82,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.42",
         "currency": "CNY",
         "input": "2.1",
-        "observed_at": "2026-11-14T06:42:19.8835643Z",
+        "observed_at": "2026-11-30T13:35:34.709184996Z",
         "output": "8.4",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.062828",
-          "input": "0.314141",
-          "output": "1.256563"
+          "cache_read": "0.063026",
+          "input": "0.315131",
+          "output": "1.260523"
         }
       },
       "publisher": "minimax-cn",
@@ -98,12 +118,13 @@
       "specs": {
         "context_window": 1000000,
         "function_calling": true,
+        "image_input": true,
         "input_modalities": [
           "text",
           "image",
           "video"
         ],
-        "max_output_tokens": 524288,
+        "max_output_tokens": 512000,
         "open_weights": true,
         "output_modalities": [
           "text"
@@ -111,15 +132,25 @@
         "reasoning": true,
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
-        "structured_outputs": false
+        "structured_outputs": true
       }
     },
     {
       "basis": "official",
       "id": "MiniMax-M2.7",
       "legacy": true,
+      "performance": {
+        "checked_at": "2026-11-30T13:36:14.045505424Z",
+        "first_answer_token_seconds": 13.68,
+        "first_token_seconds": 4.49,
+        "median_e2e_seconds": 55.41,
+        "methodology": "v3",
+        "output_tps": 50.07,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.42",
         "currency": "CNY",
@@ -127,16 +158,16 @@
         "output": "8.4",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.062828",
-          "input": "0.314141",
-          "output": "1.256563"
+          "cache_read": "0.063026",
+          "input": "0.315131",
+          "output": "1.260523"
         }
       },
       "publisher": "minimax-cn",
       "released_at": "2026-03-18",
       "source_id": "minimax-cn",
       "specs": {
-        "context_window": 204800,
+        "context_window": 196608,
         "function_calling": true,
         "input_modalities": [
           "text"
@@ -148,6 +179,7 @@
         ],
         "reasoning": true,
         "sources": [
+          "openrouter",
           "reference:models-dev"
         ]
       }
@@ -156,6 +188,15 @@
       "basis": "official",
       "id": "MiniMax-M2.5",
       "legacy": true,
+      "performance": {
+        "checked_at": "2026-11-30T13:36:14.045505424Z",
+        "first_answer_token_seconds": 10.35,
+        "first_token_seconds": 3.96,
+        "median_e2e_seconds": 42.56,
+        "methodology": "v3",
+        "output_tps": 53.94,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.42",
         "currency": "CNY",
@@ -163,29 +204,31 @@
         "output": "8.4",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.062828",
-          "input": "0.314141",
-          "output": "1.256563"
+          "cache_read": "0.063026",
+          "input": "0.315131",
+          "output": "1.260523"
         }
       },
       "publisher": "minimax-cn",
       "released_at": "2026-02",
       "source_id": "minimax-cn",
       "specs": {
-        "context_window": 204800,
+        "context_window": 65536,
         "function_calling": true,
         "input_modalities": [
           "text"
         ],
-        "max_output_tokens": 131072,
+        "max_output_tokens": 58982,
         "open_weights": true,
         "output_modalities": [
           "text"
         ],
         "reasoning": true,
         "sources": [
+          "openrouter",
           "reference:models-dev"
-        ]
+        ],
+        "structured_outputs": true
       }
     },
     {
@@ -198,8 +241,8 @@
         "output": "8.4",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.314141",
-          "output": "1.256563"
+          "input": "0.315131",
+          "output": "1.260523"
         }
       },
       "publisher": "minimax-cn",
@@ -226,14 +269,23 @@
       "basis": "official",
       "id": "MiniMax-M2",
       "legacy": true,
+      "performance": {
+        "checked_at": "2026-11-30T13:36:14.045505424Z",
+        "first_answer_token_seconds": 13.96,
+        "first_token_seconds": 1.59,
+        "median_e2e_seconds": 21.54,
+        "methodology": "v3",
+        "output_tps": 94.49,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "currency": "CNY",
         "input": "2.1",
         "output": "8.4",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.314141",
-          "output": "1.256563"
+          "input": "0.315131",
+          "output": "1.260523"
         }
       },
       "publisher": "minimax-cn",
@@ -266,8 +318,8 @@
         "output": "8",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.149591",
-          "output": "1.196727"
+          "input": "0.150062",
+          "output": "1.200498"
         }
       },
       "publisher": "minimax-cn",
@@ -284,8 +336,8 @@
         "output": "8",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.149591",
-          "output": "1.196727"
+          "input": "0.150062",
+          "output": "1.200498"
         }
       },
       "publisher": "minimax-cn",
@@ -302,8 +354,8 @@
         "output": "30",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "4.487726",
-          "output": "4.487726"
+          "input": "4.501868",
+          "output": "4.501868"
         }
       },
       "publisher": "minimax-cn",
@@ -320,8 +372,8 @@
         "output": "10",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "1.495909",
-          "output": "1.495909"
+          "input": "1.500623",
+          "output": "1.500623"
         }
       },
       "publisher": "minimax-cn",
@@ -338,8 +390,8 @@
         "output": "15",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "2.243863",
-          "output": "2.243863"
+          "input": "2.250934",
+          "output": "2.250934"
         }
       },
       "publisher": "minimax-cn",
@@ -356,8 +408,8 @@
         "output": "5",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.747954",
-          "output": "0.747954"
+          "input": "0.750311",
+          "output": "0.750311"
         }
       },
       "publisher": "minimax-cn",

@@ -3,10 +3,10 @@
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.6849",
+    "rate": "6.6639",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-11-30T13:34:41Z",
+  "generated_at": "2026-11-30T13:36:15Z",
   "models": [
     {
       "basis": "official",
@@ -16,7 +16,7 @@
       "pricing": {
         "currency": "USD",
         "input": "2",
-        "observed_at": "2026-11-14T06:42:07.6407685Z",
+        "observed_at": "2026-11-30T13:35:49.443941541Z",
         "output": "8",
         "unit": "per_1m_tokens",
         "usd": {
@@ -43,7 +43,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.6",
-        "observed_at": "2026-11-14T06:42:07.641296Z",
+        "observed_at": "2026-11-30T13:35:49.444525458Z",
         "output": "6",
         "unit": "per_1m_tokens",
         "usd": {
@@ -58,10 +58,17 @@
         "context_window": 1000000,
         "deprecation_scheduled_at": "2026-12-14",
         "image_input": true,
+        "input_modalities": [
+          "text"
+        ],
         "max_output_tokens": 8192,
+        "output_modalities": [
+          "text"
+        ],
         "reasoning": true,
         "sources": [
-          "official"
+          "official",
+          "openrouter"
         ]
       }
     },
@@ -73,7 +80,7 @@
       "pricing": {
         "currency": "USD",
         "input": "2.5",
-        "observed_at": "2026-11-14T06:42:07.6418091Z",
+        "observed_at": "2026-11-30T13:35:49.445060622Z",
         "output": "10",
         "unit": "per_1m_tokens",
         "usd": {

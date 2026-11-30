@@ -1,12 +1,12 @@
 {
-  "active_count": 7,
+  "active_count": 8,
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.6849",
+    "rate": "6.6639",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-11-30T13:34:41Z",
+  "generated_at": "2026-11-30T13:36:15Z",
   "models": [
     {
       "basis": "official",
@@ -17,7 +17,7 @@
         "cache_read": "0.01",
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-11-14T06:42:09.1860465Z",
+        "observed_at": "2026-11-30T13:35:24.504097283Z",
         "output": "0.4",
         "unit": "per_1m_tokens",
         "usd": {
@@ -28,7 +28,23 @@
       },
       "publisher": "upstage",
       "released_at": "2026-09-22",
-      "source_id": "upstage"
+      "source_id": "upstage",
+      "specs": {
+        "context_window": 524288,
+        "function_calling": true,
+        "input_modalities": [
+          "text"
+        ],
+        "max_output_tokens": 131072,
+        "output_modalities": [
+          "text"
+        ],
+        "reasoning": true,
+        "sources": [
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
     },
     {
       "basis": "official",
@@ -39,7 +55,7 @@
         "cache_read": "0.06",
         "currency": "USD",
         "input": "0.3",
-        "observed_at": "2026-11-14T06:42:09.1833032Z",
+        "observed_at": "2026-11-30T13:35:24.486097242Z",
         "output": "1.2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -50,13 +66,38 @@
       },
       "publisher": "upstage",
       "released_at": "2026-08-06",
-      "source_id": "upstage"
+      "source_id": "upstage",
+      "specs": {
+        "context_window": 524288,
+        "function_calling": true,
+        "input_modalities": [
+          "text"
+        ],
+        "max_output_tokens": 131072,
+        "output_modalities": [
+          "text"
+        ],
+        "reasoning": true,
+        "sources": [
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
     },
     {
       "basis": "official",
       "display_name": "Solar Pro 3",
       "id": "solar-pro-3",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:36:14.045505424Z",
+        "first_answer_token_seconds": 13.52,
+        "first_token_seconds": 1.72,
+        "median_e2e_seconds": 15.99,
+        "methodology": "v3",
+        "output_tps": 117.38,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.015",
         "currency": "USD",
@@ -101,6 +142,14 @@
       "display_name": "Solar Mini",
       "id": "solar-mini",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:36:14.045505424Z",
+        "first_answer_token_seconds": 0.82,
+        "first_token_seconds": 0.82,
+        "methodology": "v3",
+        "output_tps": 54.55,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "currency": "USD",
         "input": "0.15",
@@ -124,7 +173,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.02",
-        "observed_at": "2026-11-14T06:42:09.1890715Z",
+        "observed_at": "2026-11-30T13:35:24.54010959Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.02"
@@ -142,7 +191,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-11-14T06:42:09.18819Z",
+        "observed_at": "2026-11-30T13:35:24.539703951Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.1"
@@ -150,6 +199,27 @@
       },
       "publisher": "upstage",
       "released_at": "2024-05",
+      "source_id": "upstage"
+    },
+    {
+      "basis": "official",
+      "display_name": "Solar Mini 4.5 Preview",
+      "id": "solar-mini-4.5-preview",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.01",
+        "currency": "USD",
+        "input": "0.1",
+        "observed_at": "2026-11-30T13:35:24.502478692Z",
+        "output": "0.4",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.01",
+          "input": "0.1",
+          "output": "0.4"
+        }
+      },
+      "publisher": "upstage",
       "source_id": "upstage"
     },
     {
@@ -192,7 +262,7 @@
     }
   ],
   "schema_version": "1.0",
-  "total": 9,
+  "total": 10,
   "vendor": "upstage",
   "vendor_name": "Upstage / Solar"
 }

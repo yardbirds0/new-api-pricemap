@@ -1,23 +1,91 @@
 {
-  "active_count": 21,
+  "active_count": 22,
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.6849",
+    "rate": "6.6639",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-11-30T13:34:41Z",
+  "generated_at": "2026-11-30T13:36:15Z",
   "models": [
+    {
+      "basis": "official",
+      "id": "gemini-4-neon",
+      "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:36:14.045505424Z",
+        "first_answer_token_seconds": 67.88,
+        "first_token_seconds": 67.88,
+        "median_e2e_seconds": 115.51,
+        "methodology": "v3",
+        "output_tps": 101.21,
+        "source": "artificial-analysis"
+      },
+      "pricing": {
+        "cache_read": "0.15",
+        "currency": "USD",
+        "input": "3",
+        "observed_at": "2026-11-30T13:35:32.673085378Z",
+        "output": "15",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.15",
+          "input": "3",
+          "output": "15"
+        }
+      },
+      "publisher": "google-gemini",
+      "released_at": "2026-11-18",
+      "source_id": "google-gemini",
+      "specs": {
+        "audio_input": true,
+        "context_window": 1048576,
+        "function_calling": true,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image",
+          "video",
+          "audio",
+          "pdf"
+        ],
+        "max_output_tokens": 943718,
+        "output_modalities": [
+          "text"
+        ],
+        "pdf_input": true,
+        "reasoning": true,
+        "reasoning_effort": [
+          "defaults",
+          "to",
+          "static"
+        ],
+        "sources": [
+          "official",
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
+    },
     {
       "basis": "official",
       "display_name": "Gemini 4 Hydrogen",
       "id": "gemini-4-hydrogen",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:36:14.045505424Z",
+        "first_answer_token_seconds": 42.91,
+        "first_token_seconds": 42.91,
+        "median_e2e_seconds": 65.52,
+        "methodology": "v3",
+        "output_tps": 174.83,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.075",
         "currency": "USD",
         "input": "1.5",
-        "observed_at": "2026-11-14T06:42:21.4908625Z",
+        "observed_at": "2026-11-30T13:35:32.673550887Z",
         "output": "7.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -30,8 +98,10 @@
       "released_at": "2026-11-12",
       "source_id": "google-gemini",
       "specs": {
+        "audio_input": true,
         "context_window": 1048576,
         "function_calling": true,
+        "image_input": true,
         "input_modalities": [
           "text",
           "image",
@@ -40,11 +110,12 @@
           "pdf"
         ],
         "knowledge_cutoff": "2026-03",
-        "max_output_tokens": 65536,
+        "max_output_tokens": 943718,
         "open_weights": false,
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "reasoning": true,
         "reasoning_effort": [
           "defaults",
@@ -53,6 +124,7 @@
         ],
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "structured_outputs": true
@@ -66,7 +138,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-11-14T06:42:21.4967066Z",
+        "observed_at": "2026-11-30T13:35:32.678996847Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.1"
@@ -105,11 +177,20 @@
       "display_name": "Gemini 4 Carbon",
       "id": "gemini-4-carbon",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:36:14.045505424Z",
+        "first_answer_token_seconds": 72.8,
+        "first_token_seconds": 72.8,
+        "median_e2e_seconds": 136.03,
+        "methodology": "v3",
+        "output_tps": 60.67,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.1",
         "currency": "USD",
         "input": "2",
-        "observed_at": "2026-11-14T06:42:21.4898118Z",
+        "observed_at": "2026-11-30T13:35:32.672275581Z",
         "output": "10",
         "unit": "per_1m_tokens",
         "usd": {
@@ -122,8 +203,10 @@
       "released_at": "2026-11-10",
       "source_id": "google-gemini",
       "specs": {
+        "audio_input": true,
         "context_window": 1048576,
         "function_calling": true,
+        "image_input": true,
         "input_modalities": [
           "text",
           "image",
@@ -132,11 +215,12 @@
           "pdf"
         ],
         "knowledge_cutoff": "2026-03",
-        "max_output_tokens": 32768,
+        "max_output_tokens": 943718,
         "open_weights": false,
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "reasoning": true,
         "reasoning_effort": [
           "defaults",
@@ -145,6 +229,7 @@
         ],
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "structured_outputs": true
@@ -158,7 +243,7 @@
       "pricing": {
         "currency": "USD",
         "input": "1.5",
-        "observed_at": "2026-11-14T06:42:21.4929633Z",
+        "observed_at": "2026-11-30T13:35:32.675161496Z",
         "output": "9",
         "unit": "per_1m_tokens",
         "usd": {
@@ -168,18 +253,45 @@
       },
       "publisher": "google-gemini",
       "released_at": "2026-11-05",
-      "source_id": "google-gemini"
+      "source_id": "google-gemini",
+      "specs": {
+        "context_window": 131072,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image",
+          "video"
+        ],
+        "max_output_tokens": 65536,
+        "output_modalities": [
+          "text",
+          "video"
+        ],
+        "reasoning": true,
+        "sources": [
+          "openrouter"
+        ]
+      }
     },
     {
       "basis": "official",
       "display_name": "Gemini 4 Argon",
       "id": "gemini-4-argon",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:36:14.045505424Z",
+        "first_answer_token_seconds": 38.63,
+        "first_token_seconds": 38.63,
+        "median_e2e_seconds": 54.09,
+        "methodology": "v3",
+        "output_tps": 78.37,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.1",
         "currency": "USD",
         "input": "2",
-        "observed_at": "2026-11-14T06:42:21.490333Z",
+        "observed_at": "2026-11-30T13:35:32.672713219Z",
         "output": "10",
         "unit": "per_1m_tokens",
         "usd": {
@@ -192,8 +304,10 @@
       "released_at": "2026-10-13",
       "source_id": "google-gemini",
       "specs": {
+        "audio_input": true,
         "context_window": 1048576,
         "function_calling": true,
+        "image_input": true,
         "input_modalities": [
           "text",
           "image",
@@ -202,11 +316,12 @@
           "pdf"
         ],
         "knowledge_cutoff": "2026-03",
-        "max_output_tokens": 32768,
+        "max_output_tokens": 943718,
         "open_weights": false,
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "reasoning": true,
         "reasoning_effort": [
           "defaults",
@@ -215,6 +330,7 @@
         ],
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "structured_outputs": true
@@ -228,7 +344,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.75",
-        "observed_at": "2026-11-14T06:42:21.4935032Z",
+        "observed_at": "2026-11-30T13:35:32.675800976Z",
         "output": "4.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -265,11 +381,20 @@
       "display_name": "Gemini 3.8 Flash",
       "id": "gemini-3.8-flash",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:36:14.045505424Z",
+        "first_answer_token_seconds": 24.65,
+        "first_token_seconds": 24.65,
+        "median_e2e_seconds": 32.77,
+        "methodology": "v3",
+        "output_tps": 104.19,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.075",
         "currency": "USD",
         "input": "0.75",
-        "observed_at": "2026-11-14T06:42:21.4913884Z",
+        "observed_at": "2026-11-30T13:35:32.673974413Z",
         "output": "3.75",
         "unit": "per_1m_tokens",
         "usd": {
@@ -282,8 +407,10 @@
       "released_at": "2026-09-02",
       "source_id": "google-gemini",
       "specs": {
+        "audio_input": true,
         "context_window": 1048576,
         "function_calling": true,
+        "image_input": true,
         "input_modalities": [
           "text",
           "image",
@@ -297,6 +424,7 @@
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "reasoning": true,
         "reasoning_effort": [
           "low",
@@ -305,6 +433,7 @@
         ],
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "structured_outputs": true
@@ -318,7 +447,7 @@
       "pricing": {
         "currency": "USD",
         "input": "1.5",
-        "observed_at": "2026-11-14T06:42:21.4935032Z",
+        "observed_at": "2026-11-30T13:35:32.675484982Z",
         "output": "9",
         "unit": "per_1m_tokens",
         "usd": {
@@ -328,7 +457,25 @@
       },
       "publisher": "google-gemini",
       "released_at": "2026-08-27",
-      "source_id": "google-gemini"
+      "source_id": "google-gemini",
+      "specs": {
+        "context_window": 131072,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image",
+          "video"
+        ],
+        "max_output_tokens": 65536,
+        "output_modalities": [
+          "text",
+          "video"
+        ],
+        "reasoning": true,
+        "sources": [
+          "openrouter"
+        ]
+      }
     },
     {
       "basis": "official",
@@ -339,7 +486,7 @@
         "cache_read": "0.1",
         "currency": "USD",
         "input": "1",
-        "observed_at": "2026-11-14T06:42:21.4977981Z",
+        "observed_at": "2026-11-30T13:35:32.679887204Z",
         "output": "5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -360,7 +507,7 @@
       "pricing": {
         "currency": "USD",
         "input": "1",
-        "observed_at": "2026-11-14T06:42:21.4983342Z",
+        "observed_at": "2026-11-30T13:35:32.680187305Z",
         "output": "5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -377,11 +524,20 @@
       "display_name": "Gemini 3.5 Flash-Lite",
       "id": "gemini-3.5-flash-lite",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:36:14.045505424Z",
+        "first_answer_token_seconds": 4.28,
+        "first_token_seconds": 4.28,
+        "median_e2e_seconds": 8,
+        "methodology": "v3",
+        "output_tps": 327.16,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.03",
         "currency": "USD",
         "input": "0.3",
-        "observed_at": "2026-11-14T06:42:21.4924481Z",
+        "observed_at": "2026-11-30T13:35:32.674812862Z",
         "output": "2.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -394,8 +550,10 @@
       "released_at": "2026-07-21",
       "source_id": "google-gemini",
       "specs": {
+        "audio_input": true,
         "context_window": 1048576,
         "function_calling": true,
+        "image_input": true,
         "input_modalities": [
           "text",
           "image",
@@ -410,9 +568,11 @@
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "reasoning": true,
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "structured_outputs": true
@@ -423,11 +583,20 @@
       "display_name": "Gemini 3.6 Flash",
       "id": "gemini-3.6-flash",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:36:14.045505424Z",
+        "first_answer_token_seconds": 12.52,
+        "first_token_seconds": 12.52,
+        "median_e2e_seconds": 18.8,
+        "methodology": "v3",
+        "output_tps": 158.81,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.075",
         "currency": "USD",
         "input": "0.75",
-        "observed_at": "2026-11-14T06:42:21.4919188Z",
+        "observed_at": "2026-11-30T13:35:32.674418189Z",
         "output": "3.75",
         "unit": "per_1m_tokens",
         "usd": {
@@ -440,8 +609,10 @@
       "released_at": "2026-07-21",
       "source_id": "google-gemini",
       "specs": {
+        "audio_input": true,
         "context_window": 1048576,
         "function_calling": true,
+        "image_input": true,
         "input_modalities": [
           "text",
           "image",
@@ -456,9 +627,14 @@
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "reasoning": true,
+        "reasoning_effort": [
+          "preview"
+        ],
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "structured_outputs": true
@@ -473,7 +649,7 @@
         "cache_read": "0.025",
         "currency": "USD",
         "input": "0.25",
-        "observed_at": "2026-11-14T06:42:21.4940412Z",
+        "observed_at": "2026-11-30T13:35:32.676208058Z",
         "output": "1.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -486,8 +662,10 @@
       "released_at": "2026-05-07",
       "source_id": "google-gemini",
       "specs": {
+        "audio_input": true,
         "context_window": 1048576,
         "function_calling": true,
+        "image_input": true,
         "input_modalities": [
           "text",
           "image",
@@ -502,9 +680,11 @@
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "reasoning": true,
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "structured_outputs": true
@@ -518,7 +698,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.2",
-        "observed_at": "2026-11-14T06:42:21.497279Z",
+        "observed_at": "2026-11-30T13:35:32.679315886Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.2"
@@ -554,11 +734,20 @@
       "display_name": "Gemini 3.1 Pro Preview",
       "id": "gemini-3.1-pro-preview",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:36:14.045505424Z",
+        "first_answer_token_seconds": 14.3,
+        "first_token_seconds": 14.3,
+        "median_e2e_seconds": 23.67,
+        "methodology": "v3",
+        "output_tps": 119.25,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.2",
         "currency": "USD",
         "input": "2",
-        "observed_at": "2026-11-14T06:42:21.4945827Z",
+        "observed_at": "2026-11-30T13:35:32.676612415Z",
         "output": "12",
         "unit": "per_1m_tokens",
         "usd": {
@@ -571,8 +760,10 @@
       "released_at": "2026-02-19",
       "source_id": "google-gemini",
       "specs": {
+        "audio_input": true,
         "context_window": 1048576,
         "function_calling": true,
+        "image_input": true,
         "input_modalities": [
           "text",
           "image",
@@ -587,9 +778,11 @@
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "reasoning": true,
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "structured_outputs": true
@@ -604,7 +797,7 @@
         "cache_read": "0.05",
         "currency": "USD",
         "input": "0.5",
-        "observed_at": "2026-11-14T06:42:21.4951125Z",
+        "observed_at": "2026-11-30T13:35:32.677070233Z",
         "output": "3",
         "unit": "per_1m_tokens",
         "usd": {
@@ -617,8 +810,10 @@
       "released_at": "2025-12-17",
       "source_id": "google-gemini",
       "specs": {
+        "audio_input": true,
         "context_window": 1048576,
         "function_calling": true,
+        "image_input": true,
         "input_modalities": [
           "text",
           "image",
@@ -633,9 +828,11 @@
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "reasoning": true,
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "structured_outputs": true
@@ -649,7 +846,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.5",
-        "observed_at": "2026-11-14T06:42:21.4961654Z",
+        "observed_at": "2026-11-30T13:35:32.678704808Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -682,11 +879,20 @@
       "display_name": "Gemini 2.5 Flash-Lite",
       "id": "gemini-2.5-flash-lite",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:36:14.045505424Z",
+        "first_answer_token_seconds": 0.39,
+        "first_token_seconds": 0.39,
+        "median_e2e_seconds": 2.17,
+        "methodology": "v3",
+        "output_tps": 264.39,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.01",
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-11-14T06:42:21.4961654Z",
+        "observed_at": "2026-11-30T13:35:32.678378989Z",
         "output": "0.4",
         "unit": "per_1m_tokens",
         "usd": {
@@ -699,8 +905,10 @@
       "released_at": "2025-07-22",
       "source_id": "google-gemini",
       "specs": {
+        "audio_input": true,
         "context_window": 1048576,
         "function_calling": true,
+        "image_input": true,
         "input_modalities": [
           "text",
           "image",
@@ -715,9 +923,11 @@
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "reasoning": true,
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "structured_outputs": true
@@ -731,7 +941,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.15",
-        "observed_at": "2026-11-14T06:42:21.4977981Z",
+        "observed_at": "2026-11-30T13:35:32.679630909Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.15"
@@ -763,11 +973,20 @@
       "display_name": "Gemini 2.5 Flash",
       "id": "gemini-2.5-flash",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:36:14.045505424Z",
+        "first_answer_token_seconds": 0.64,
+        "first_token_seconds": 0.64,
+        "median_e2e_seconds": 3,
+        "methodology": "v3",
+        "output_tps": 166.8,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.03",
         "currency": "USD",
         "input": "0.3",
-        "observed_at": "2026-11-14T06:42:21.4956501Z",
+        "observed_at": "2026-11-30T13:35:32.677946639Z",
         "output": "2.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -780,8 +999,10 @@
       "released_at": "2025-06-17",
       "source_id": "google-gemini",
       "specs": {
+        "audio_input": true,
         "context_window": 1048576,
         "function_calling": true,
+        "image_input": true,
         "input_modalities": [
           "text",
           "images",
@@ -795,9 +1016,11 @@
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "reasoning": true,
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "structured_outputs": true
@@ -808,11 +1031,20 @@
       "display_name": "Gemini 2.5 Pro",
       "id": "gemini-2.5-pro",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-11-30T13:36:14.045505424Z",
+        "first_answer_token_seconds": 15.79,
+        "first_token_seconds": 15.79,
+        "median_e2e_seconds": 24.83,
+        "methodology": "v3",
+        "output_tps": 128.13,
+        "source": "artificial-analysis"
+      },
       "pricing": {
         "cache_read": "0.125",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-11-14T06:42:21.4951125Z",
+        "observed_at": "2026-11-30T13:35:32.677534761Z",
         "output": "10",
         "unit": "per_1m_tokens",
         "usd": {
@@ -825,8 +1057,10 @@
       "released_at": "2025-06-05",
       "source_id": "google-gemini",
       "specs": {
+        "audio_input": true,
         "context_window": 1048576,
         "function_calling": true,
+        "image_input": true,
         "input_modalities": [
           "audio",
           "images",
@@ -841,9 +1075,11 @@
         "output_modalities": [
           "text"
         ],
+        "pdf_input": true,
         "reasoning": true,
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "structured_outputs": true
@@ -1078,7 +1314,7 @@
     }
   ],
   "schema_version": "1.0",
-  "total": 31,
+  "total": 32,
   "vendor": "google-gemini",
   "vendor_name": "Google / Gemini"
 }
