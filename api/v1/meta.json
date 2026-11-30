@@ -1,0 +1,377 @@
+{
+  "counts": {
+    "active_official_models": 394,
+    "channel_models": 855,
+    "legacy_official_models": 198,
+    "models_with_performance": 0,
+    "models_with_specs": 0,
+    "official_models": 592,
+    "offpeak_models": 6,
+    "vendors": 29
+  },
+  "endpoints": {
+    "calendars": "/api/v1/calendars.json",
+    "channels": "/api/v1/channels.json",
+    "meta": "/api/v1/meta.json",
+    "models": "/api/v1/models.json",
+    "models_active": "/api/v1/models-active.json",
+    "pricing_csv": "/api/v1/pricing.csv",
+    "pricing_md": "/PRICING.md"
+  },
+  "exchange_rate": {
+    "base": "USD",
+    "quote": "CNY",
+    "rate": "6.6849",
+    "source": "open.er-api.com"
+  },
+  "files": {
+    "/PRICING.md": {
+      "sha256": "f13b89e552312298fd74f5666a734d22e4d2dc8fafbd11266008642878b75204",
+      "size_bytes": 34104
+    },
+    "/api/v1/calendars.json": {
+      "sha256": "b5a91ef87ca137bbf1ff10c5cabc4715ba38ccd7d4fe04eaab0bff1ed06782df",
+      "size_bytes": 2656
+    },
+    "/api/v1/channels.json": {
+      "sha256": "c5962025068e056840cef261abe7abef4be2bf2bb9c313893dd4fb15004c1f8d",
+      "size_bytes": 480888
+    },
+    "/api/v1/models-active.json": {
+      "sha256": "d9409c305e2a33bd46fdadde00b9ac9f82831743e9abc184df2df7e6b3c38f2d",
+      "size_bytes": 198370
+    },
+    "/api/v1/models.json": {
+      "sha256": "a5eeb5866a022693b63a7a55fe7ecaf7844044da8a3e6c7ca7e6d356125b4adf",
+      "size_bytes": 291987
+    },
+    "/api/v1/pricing.csv": {
+      "sha256": "30a09cbd74441eb85772db6e23c74fd04e3ccd503d146dca400d9073b0343a6f",
+      "size_bytes": 58327
+    },
+    "/api/v1/vendors/ai21.json": {
+      "sha256": "55445f4aab3e176c7a65bb21491518bf2c91f9219593b130ecdd56a791c2bbce",
+      "size_bytes": 3412
+    },
+    "/api/v1/vendors/alibaba-qwen.json": {
+      "sha256": "0be4827b660555cb6c6a2b12c4012f9dc822be91887e80ce47cecf2da6037c46",
+      "size_bytes": 46219
+    },
+    "/api/v1/vendors/amazon-nova.json": {
+      "sha256": "7afd9b19eb62123059c4265469266c6928daf7be947499bbbbefc5d9ca49824b",
+      "size_bytes": 6257
+    },
+    "/api/v1/vendors/ant-ling.json": {
+      "sha256": "7648ca068f11bb6e1167998ebb3fad5e7a73c64da545be5063c1cd8c046316b9",
+      "size_bytes": 2751
+    },
+    "/api/v1/vendors/anthropic.json": {
+      "sha256": "c5ad0b6bff661ff4782c7669974c9961e4ca9cbe9e2aeb2935568df3c80b2e85",
+      "size_bytes": 21006
+    },
+    "/api/v1/vendors/arcee.json": {
+      "sha256": "26dc43dca38ad4e0818a384c3c291cec1655b970489b3e5ea66461d6351517b7",
+      "size_bytes": 2557
+    },
+    "/api/v1/vendors/baichuan.json": {
+      "sha256": "6003f728f46635981cf06ded6a0cc97799c2f1cbf2aa522d67d9825f84c6338a",
+      "size_bytes": 7512
+    },
+    "/api/v1/vendors/baidu-qianfan.json": {
+      "sha256": "e2c0ee7a8bbc463f3db28c35d9cd81f5b2d2fe2940765c449b23e0293817c57d",
+      "size_bytes": 8291
+    },
+    "/api/v1/vendors/bytedance-ark.json": {
+      "sha256": "bffc00ae54faebe0305e2d3a1c3940ec2334ea7a63b4911c3862e6497677c12a",
+      "size_bytes": 10880
+    },
+    "/api/v1/vendors/cohere.json": {
+      "sha256": "8d5b5ebf553be55161f52b066970bc85c55644b1cf3e3a7546a31fc133710846",
+      "size_bytes": 6210
+    },
+    "/api/v1/vendors/deepseek.json": {
+      "sha256": "332e7d8593f826e0d0d958bbd88c89d04577b7da99427f692f342a589cc3364b",
+      "size_bytes": 12203
+    },
+    "/api/v1/vendors/google-gemini.json": {
+      "sha256": "5eb3016e6c9bc4573fbd0d6437f5be5c5ec63b7cfedf663228753b55ba40e32c",
+      "size_bytes": 17078
+    },
+    "/api/v1/vendors/iflytek-spark.json": {
+      "sha256": "8ee7cc891344bd45c8731e06832426fdf3ec205817d24eefda45793fbf428ad7",
+      "size_bytes": 4316
+    },
+    "/api/v1/vendors/inception.json": {
+      "sha256": "b6f5864c0ee168e5e6ee0b9fd0e8cbdd4c4b480c165c2e2795c4c49661a0228f",
+      "size_bytes": 3675
+    },
+    "/api/v1/vendors/meituan-longcat.json": {
+      "sha256": "d815dc538ef29a3f95a248b5f1cec3944d4113e1d32eb679d0707d96cf83dd75",
+      "size_bytes": 1381
+    },
+    "/api/v1/vendors/meta.json": {
+      "sha256": "cc5bb89ab330f91ac92f1c9de3e40bce890072b00891b461585b7feff2d3c831",
+      "size_bytes": 3929
+    },
+    "/api/v1/vendors/minimax-cn.json": {
+      "sha256": "f7070019071096a11f5e3e48ad3a509ad826d4102734115961b3f536b7465b03",
+      "size_bytes": 6139
+    },
+    "/api/v1/vendors/mistral.json": {
+      "sha256": "80b7b35a2d7b2e50af5daffc2e706f1aa82d9bfd1ff6d3d1a915b54696042938",
+      "size_bytes": 12058
+    },
+    "/api/v1/vendors/moonshot-kimi.json": {
+      "sha256": "ca3a60de9f649f9d11d51ce950d01ba3f01903c1e04c65f9ec681cabbb9c1e14",
+      "size_bytes": 7785
+    },
+    "/api/v1/vendors/openai.json": {
+      "sha256": "d361e89d29bda4c6443194d62108e862accc24be9ff38b066e4f9fdcea70a3bc",
+      "size_bytes": 38626
+    },
+    "/api/v1/vendors/perplexity.json": {
+      "sha256": "c5ef97c9b38f91205d947ba6de2ef5e2b8cab24b8b9144cbeb70b2a9756e1d9f",
+      "size_bytes": 3855
+    },
+    "/api/v1/vendors/stepfun.json": {
+      "sha256": "76b4ddf8443f375989f33aba8b54449c8356b45f508694db5d910d9c3b4115e7",
+      "size_bytes": 8275
+    },
+    "/api/v1/vendors/tencent-hunyuan.json": {
+      "sha256": "15e41f3fdd9282320a651162ccf6efa2f0c10ae4a479352e9cc7b78791f272c0",
+      "size_bytes": 9605
+    },
+    "/api/v1/vendors/upstage.json": {
+      "sha256": "0fbc3ed6f6e4e1d3116aaf5976dba1971fe8a1d48831b07e495a21337d7caaca",
+      "size_bytes": 4780
+    },
+    "/api/v1/vendors/voyage-ai.json": {
+      "sha256": "44541ef6b7099ac69b907614e3693bacc07752e796c824520fa18aaed8efadb9",
+      "size_bytes": 14675
+    },
+    "/api/v1/vendors/writer.json": {
+      "sha256": "c90e76d3a0e5cd60c5c0c04117130d1ebf3f0c7d10bf691ae7277707e5500f3b",
+      "size_bytes": 1752
+    },
+    "/api/v1/vendors/xai.json": {
+      "sha256": "6321a5340c73f3ef6e558bcc86685ae91ff33f19945271513db664fb8669592b",
+      "size_bytes": 10727
+    },
+    "/api/v1/vendors/xiaomi-mimo.json": {
+      "sha256": "c4c422c50d3327f35a8f20e7f115bee4b295bda34706a4d8a70f3d7a89a3253d",
+      "size_bytes": 2973
+    },
+    "/api/v1/vendors/zhipu.json": {
+      "sha256": "845b3d6da57135b9d199840d6c8c9b1fe18e5a6ef7b70b6d32d49af7ebd27d11",
+      "size_bytes": 21751
+    }
+  },
+  "generated_at": "2026-11-30T13:11:50Z",
+  "product": "new-api-pricemap",
+  "schema_version": "1.0",
+  "vendors": [
+    {
+      "active_count": 50,
+      "id": "openai",
+      "name": "OpenAI",
+      "path": "/api/v1/vendors/openai.json",
+      "total": 78
+    },
+    {
+      "active_count": 21,
+      "id": "anthropic",
+      "name": "Anthropic / Claude",
+      "path": "/api/v1/vendors/anthropic.json",
+      "total": 35
+    },
+    {
+      "active_count": 21,
+      "id": "google-gemini",
+      "name": "Google / Gemini",
+      "path": "/api/v1/vendors/google-gemini.json",
+      "total": 31
+    },
+    {
+      "active_count": 2,
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "path": "/api/v1/vendors/deepseek.json",
+      "total": 17
+    },
+    {
+      "active_count": 13,
+      "id": "xai",
+      "name": "xAI / Grok",
+      "path": "/api/v1/vendors/xai.json",
+      "total": 22
+    },
+    {
+      "active_count": 88,
+      "id": "alibaba-qwen",
+      "name": "阿里百炼 / Qwen",
+      "path": "/api/v1/vendors/alibaba-qwen.json",
+      "total": 100
+    },
+    {
+      "active_count": 37,
+      "id": "zhipu",
+      "name": "智谱 / GLM",
+      "path": "/api/v1/vendors/zhipu.json",
+      "total": 45
+    },
+    {
+      "active_count": 6,
+      "id": "moonshot-kimi",
+      "name": "Moonshot / Kimi",
+      "path": "/api/v1/vendors/moonshot-kimi.json",
+      "total": 14
+    },
+    {
+      "active_count": 3,
+      "id": "minimax-cn",
+      "name": "MiniMax（国内入口）",
+      "path": "/api/v1/vendors/minimax-cn.json",
+      "total": 13
+    },
+    {
+      "active_count": 11,
+      "id": "bytedance-ark",
+      "name": "火山方舟 / 豆包 Seed",
+      "path": "/api/v1/vendors/bytedance-ark.json",
+      "total": 21
+    },
+    {
+      "active_count": 9,
+      "id": "mistral",
+      "name": "Mistral AI",
+      "path": "/api/v1/vendors/mistral.json",
+      "total": 25
+    },
+    {
+      "active_count": 7,
+      "id": "meta",
+      "name": "Meta / Muse",
+      "path": "/api/v1/vendors/meta.json",
+      "total": 7
+    },
+    {
+      "active_count": 11,
+      "id": "amazon-nova",
+      "name": "Amazon / Nova",
+      "path": "/api/v1/vendors/amazon-nova.json",
+      "total": 11
+    },
+    {
+      "active_count": 8,
+      "id": "tencent-hunyuan",
+      "name": "腾讯混元 / TokenHub",
+      "path": "/api/v1/vendors/tencent-hunyuan.json",
+      "total": 19
+    },
+    {
+      "active_count": 10,
+      "id": "stepfun",
+      "name": "阶跃星辰 / StepFun",
+      "path": "/api/v1/vendors/stepfun.json",
+      "total": 16
+    },
+    {
+      "active_count": 7,
+      "id": "baidu-qianfan",
+      "name": "百度 / ERNIE 文心 / 千帆",
+      "path": "/api/v1/vendors/baidu-qianfan.json",
+      "total": 17
+    },
+    {
+      "active_count": 5,
+      "id": "cohere",
+      "name": "Cohere / Command / Aya / Embed / Rerank",
+      "path": "/api/v1/vendors/cohere.json",
+      "total": 13
+    },
+    {
+      "active_count": 8,
+      "id": "perplexity",
+      "name": "Perplexity",
+      "path": "/api/v1/vendors/perplexity.json",
+      "total": 8
+    },
+    {
+      "active_count": 6,
+      "id": "inception",
+      "name": "Inception / Mercury",
+      "path": "/api/v1/vendors/inception.json",
+      "total": 6
+    },
+    {
+      "active_count": 7,
+      "id": "upstage",
+      "name": "Upstage / Solar",
+      "path": "/api/v1/vendors/upstage.json",
+      "total": 9
+    },
+    {
+      "active_count": 3,
+      "id": "xiaomi-mimo",
+      "name": "小米 / MiMo",
+      "path": "/api/v1/vendors/xiaomi-mimo.json",
+      "total": 5
+    },
+    {
+      "active_count": 1,
+      "id": "meituan-longcat",
+      "name": "美团 / LongCat",
+      "path": "/api/v1/vendors/meituan-longcat.json",
+      "total": 2
+    },
+    {
+      "active_count": 3,
+      "id": "ant-ling",
+      "name": "蚂蚁百灵 / inclusionAI / Ling、Ming",
+      "path": "/api/v1/vendors/ant-ling.json",
+      "total": 5
+    },
+    {
+      "active_count": 12,
+      "id": "baichuan",
+      "name": "百川智能 / Baichuan",
+      "path": "/api/v1/vendors/baichuan.json",
+      "total": 15
+    },
+    {
+      "active_count": 6,
+      "id": "iflytek-spark",
+      "name": "科大讯飞 / 星火 / 星辰 MaaS",
+      "path": "/api/v1/vendors/iflytek-spark.json",
+      "total": 8
+    },
+    {
+      "active_count": 34,
+      "id": "voyage-ai",
+      "name": "Voyage AI",
+      "path": "/api/v1/vendors/voyage-ai.json",
+      "total": 35
+    },
+    {
+      "active_count": 2,
+      "id": "ai21",
+      "name": "AI21 Labs / Jamba",
+      "path": "/api/v1/vendors/ai21.json",
+      "total": 7
+    },
+    {
+      "active_count": 3,
+      "id": "writer",
+      "name": "Writer / Palmyra",
+      "path": "/api/v1/vendors/writer.json",
+      "total": 3
+    },
+    {
+      "active_count": 0,
+      "id": "arcee",
+      "name": "Arcee AI",
+      "path": "/api/v1/vendors/arcee.json",
+      "total": 5
+    }
+  ]
+}

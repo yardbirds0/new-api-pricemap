@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PriceMap 公开模型价格与规格总表 · Open Data &amp; New API 上游源</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --line: #e2e8f0;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --brand: #0369a1;
+      --brand-bg: #f0f9ff;
+      --code-bg: #f1f5f9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 36px 20px 64px; }
+    .head { margin-bottom: 24px; }
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--brand);
+      background: var(--brand-bg);
+      border: 1px solid #bae6fd;
+      margin-bottom: 8px;
+    }
+    h1 { margin: 0 0 8px; font-size: 26px; letter-spacing: -0.01em; }
+    .sub { margin: 0; color: var(--muted); font-size: 14px; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin: 20px 0 24px;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .stat-k { font-size: 12px; color: var(--muted); }
+    .stat-v { font-size: 22px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .card h2 { margin: 0 0 8px; font-size: 16px; }
+    .card-desc { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
+    .steps { margin: 0; padding-left: 20px; font-size: 14px; color: #1e293b; }
+    .steps li { margin-bottom: 8px; }
+    .ep-list { display: flex; flex-direction: column; gap: 10px; }
+    .ep {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ep-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .ep-title { font-weight: 600; font-size: 14px; }
+    .ep-meta { font-size: 12px; color: var(--muted); }
+    .url-row { display: flex; align-items: center; gap: 8px; }
+    code.url {
+      flex: 1;
+      padding: 7px 10px;
+      border-radius: 6px;
+      background: var(--code-bg);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      word-break: break-all;
+    }
+    pre.snippet {
+      margin: 12px 0 0;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      overflow-x: auto;
+    }
+    button.copy {
+      flex-shrink: 0;
+      padding: 7px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--brand);
+      background: var(--brand);
+      color: #fff;
+      font-size: 12.5px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    button.copy:hover { opacity: 0.92; }
+    code.inline {
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--code-bg);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <span class="badge">每日自动同步 · 通用开放数据 &amp; New API 上游源</span>
+      <h1>PriceMap 公开模型价格与规格总表</h1>
+      <p class="sub">构建时间：2026-11-30T13:11:50Z · 折算基准：1 USD = 6.6849 CNY · 同步发布至 GitHub Pages 与独立 <code class="inline">data</code> 分支</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-k">官方模型数（在售 / 总计）</div>
+        <div class="stat-v">394 / 592</div>
+      </div>
+      <div class="stat">
+        <div class="stat-k">覆盖原厂厂商</div>
+        <div class="stat-v">29</div>
+      </div>
+      <div class="stat">
+        <div class="stat-k">含规格能力模型</div>
+        <div class="stat-v">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-k">含实测性能模型</div>
+        <div class="stat-v">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-k">渠道参考模型</div>
+        <div class="stat-v">855</div>
+      </div>
+      <div class="stat">
+        <div class="stat-k">峰谷分时模型</div>
+        <div class="stat-v">6</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>一、通用开放数据接口（给其他项目 / 脚本 / AI Agent · 不含 New API 专用字段）</h2>
+      <p class="card-desc">金额全部为每 1M tokens 十进制字符串，同时提供原币种与 USD 折算价；未知字段省略不填 0；官方价与渠道价严格分文件存放。</p>
+      <div class="ep-list">
+        <div class="ep">
+          <div class="ep-top">
+            <span class="ep-title">1. 元数据与增量校验索引（meta.json）</span>
+            <span class="ep-meta">含构建时间、汇率、厂商分片目录及每个文件的 SHA256 校验和</span>
+          </div>
+          <div class="url-row">
+            <code class="url" data-rel="api/v1/meta.json">/api/v1/meta.json</code>
+            <button class="copy" onclick="copyUrl(this)">复制完整 URL</button>
+          </div>
+        </div>
+
+        <div class="ep">
+          <div class="ep-top">
+            <span class="ep-title">2. 全部官方模型总表（models.json）</span>
+            <span class="ep-meta">共 592 个官方模型（含定价、分时规则、规格能力与 AA v3 实测吞吐/延迟）</span>
+          </div>
+          <div class="url-row">
+            <code class="url" data-rel="api/v1/models.json">/api/v1/models.json</code>
+            <button class="copy" onclick="copyUrl(this)">复制完整 URL</button>
+          </div>
+        </div>
+
+        <div class="ep">
+          <div class="ep-top">
+            <span class="ep-title">3. 仅在售官方模型（models-active.json）</span>
+            <span class="ep-meta">共 394 个在售官方模型（排除已下架历史旧模型）</span>
+          </div>
+          <div class="url-row">
+            <code class="url" data-rel="api/v1/models-active.json">/api/v1/models-active.json</code>
+            <button class="copy" onclick="copyUrl(this)">复制完整 URL</button>
+          </div>
+        </div>
+
+        <div class="ep">
+          <div class="ep-top">
+            <span class="ep-title">4. 按原厂分片（vendors/{vendor}.json）</span>
+            <span class="ep-meta">如 openai.json / anthropic.json / google-gemini.json / deepseek.json（完整列表见 meta.json）</span>
+          </div>
+          <div class="url-row">
+            <code class="url" data-rel="api/v1/vendors/openai.json">/api/v1/vendors/openai.json</code>
+            <button class="copy" onclick="copyUrl(this)">复制完整 URL</button>
+          </div>
+        </div>
+
+        <div class="ep">
+          <div class="ep-top">
+            <span class="ep-title">5. 集合商与第三方渠道参考价（channels.json）</span>
+            <span class="ep-meta">共 855 条渠道报价（OpenRouter、SiliconFlow 等，独立存放不污染官方价）</span>
+          </div>
+          <div class="url-row">
+            <code class="url" data-rel="api/v1/channels.json">/api/v1/channels.json</code>
+            <button class="copy" onclick="copyUrl(this)">复制完整 URL</button>
+          </div>
+        </div>
+
+        <div class="ep">
+          <div class="ep-top">
+            <span class="ep-title">6. 法定节假日日历（calendars.json）</span>
+            <span class="ep-meta">供解析分时定价中的 exclude_holidays 规则</span>
+          </div>
+          <div class="url-row">
+            <code class="url" data-rel="api/v1/calendars.json">/api/v1/calendars.json</code>
+            <button class="copy" onclick="copyUrl(this)">复制完整 URL</button>
+          </div>
+        </div>
+
+        <div class="ep">
+          <div class="ep-top">
+            <span class="ep-title">7. 表格与可读文档（pricing.csv / PRICING.md）</span>
+            <span class="ep-meta">适合 Excel 分析、直接查阅或喂给 AI Agent / RAG</span>
+          </div>
+          <div class="url-row">
+            <code class="url" data-rel="api/v1/pricing.csv">/api/v1/pricing.csv</code>
+            <button class="copy" onclick="copyUrl(this)">复制完整 URL</button>
+          </div>
+          <div class="url-row">
+            <code class="url" data-rel="PRICING.md">/PRICING.md</code>
+            <button class="copy" onclick="copyUrl(this)">复制完整 URL</button>
+          </div>
+        </div>
+      </div>
+      <pre class="snippet"># 通过 jsDelivr CDN 拉取（同步自独立 data 分支，路径与本站完全一致）：
+curl -s https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/models-active.json | jq '.models[0]'</pre>
+    </div>
+
+    <div class="card">
+      <h2>二、New API「获取上游价格 → 选择价格来源」专用接口</h2>
+      <ol class="steps" style="margin-bottom: 14px;">
+        <li>打开 New API 管理后台的<strong>「获取上游价格 → 选择价格来源」</strong>弹窗。</li>
+        <li><strong>方式 A（custom 预设，推荐）：</strong>同步端点选 <code class="inline">custom</code>，直接粘贴下方完整 URL（或左侧填 <code class="inline" id="base-origin">当前站点根地址</code>，右侧保持 <code class="inline">/api/newapi/ratio_config-v1-base.json</code>）。</li>
+        <li><strong>方式 B（标准端点）：</strong>左侧填 <code class="inline" id="base-origin-2">当前站点根地址</code>，同步端点选 <code class="inline">ratio_config</code> 或 <code class="inline">pricing</code>。</li>
+      </ol>
+      <div class="ep-list">
+        <div class="ep">
+          <div class="ep-top">
+            <span class="ep-title">1. 纯原厂 v1 计费表达式预设（推荐 · 含峰谷分时与节假日规则）</span>
+            <span class="ep-meta">共 591 个原厂模型（含历史旧模型）</span>
+          </div>
+          <div class="url-row">
+            <code class="url" data-rel="api/newapi/ratio_config-v1-base.json">/api/newapi/ratio_config-v1-base.json</code>
+            <button class="copy" onclick="copyUrl(this)">复制完整 URL</button>
+          </div>
+        </div>
+
+        <div class="ep">
+          <div class="ep-top">
+            <span class="ep-title">2. 仅现行在售原厂模型 v1 预设</span>
+            <span class="ep-meta">共 393 个在售原厂模型</span>
+          </div>
+          <div class="url-row">
+            <code class="url" data-rel="api/newapi/ratio_config-v1-active.json">/api/newapi/ratio_config-v1-active.json</code>
+            <button class="copy" onclick="copyUrl(this)">复制完整 URL</button>
+          </div>
+        </div>
+
+        <div class="ep">
+          <div class="ep-top">
+            <span class="ep-title">3. 混合兼容预设（常规数字倍率 + 分时表达式）</span>
+            <span class="ep-meta">共 591 个模型</span>
+          </div>
+          <div class="url-row">
+            <code class="url" data-rel="api/newapi/ratio_config-hybrid.json">/api/newapi/ratio_config-hybrid.json</code>
+            <button class="copy" onclick="copyUrl(this)">复制完整 URL</button>
+          </div>
+        </div>
+
+        <div class="ep">
+          <div class="ep-top">
+            <span class="ep-title">4. 经典数字倍率预设（model_ratio / completion_ratio / cache_ratio）</span>
+            <span class="ep-meta">共 591 个模型</span>
+          </div>
+          <div class="url-row">
+            <code class="url" data-rel="api/newapi/ratio_config-ratio.json">/api/newapi/ratio_config-ratio.json</code>
+            <button class="copy" onclick="copyUrl(this)">复制完整 URL</button>
+          </div>
+        </div>
+
+        <div class="ep">
+          <div class="ep-top">
+            <span class="ep-title">5. 标准 /api/pricing 端点</span>
+            <span class="ep-meta">共 591 个模型</span>
+          </div>
+          <div class="url-row">
+            <code class="url" data-rel="api/pricing">/api/pricing</code>
+            <button class="copy" onclick="copyUrl(this)">复制完整 URL</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var base = window.location.origin + window.location.pathname.replace(/\/index\.html$/, '').replace(/\/+$/, '');
+      document.getElementById('base-origin').textContent = base;
+      document.getElementById('base-origin-2').textContent = base;
+      var codes = document.querySelectorAll('code.url[data-rel]');
+      for (var i = 0; i < codes.length; i++) {
+        codes[i].textContent = base + '/' + codes[i].getAttribute('data-rel');
+      }
+    })();
+    function copyUrl(btn) {
+      var code = btn.parentElement.querySelector('code.url');
+      if (!code) return;
+      navigator.clipboard.writeText(code.textContent).then(function () {
+        var old = btn.textContent;
+        btn.textContent = '已复制';
+        setTimeout(function () { btn.textContent = old; }, 1500);
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,481 @@
+{
+  "active_count": 2,
+  "exchange_rate": {
+    "base": "USD",
+    "quote": "CNY",
+    "rate": "6.6849",
+    "source": "open.er-api.com"
+  },
+  "generated_at": "2026-11-30T13:11:50Z",
+  "models": [
+    {
+      "basis": "official",
+      "display_name": "DeepSeek-V4.1-Flash-1017",
+      "id": "deepseek-flash",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.04",
+        "currency": "CNY",
+        "input": "2",
+        "observed_at": "2026-11-30T08:18:01.0807279Z",
+        "offpeak": {
+          "cache_read": "0.02",
+          "input": "1",
+          "output": "4",
+          "usd": {
+            "cache_read": "0.00299182",
+            "input": "0.149591",
+            "output": "0.598363"
+          }
+        },
+        "output": "8",
+        "schedule": {
+          "exclude_holidays": true,
+          "peak_day_mode": "workdays",
+          "peak_windows": [
+            {
+              "end": "12:00",
+              "start": "09:00"
+            },
+            {
+              "end": "18:00",
+              "start": "14:00"
+            }
+          ],
+          "summary": "工作日 09:00–12:00, 14:00–18:00（不含法定节假日）",
+          "timezone": "Asia/Shanghai"
+        },
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.00598363",
+          "input": "0.299182",
+          "output": "1.196727"
+        }
+      },
+      "publisher": "deepseek",
+      "released_at": "2026-09-10",
+      "source_id": "deepseek"
+    },
+    {
+      "basis": "official",
+      "display_name": "DeepSeek-V4-Pro-0813",
+      "id": "deepseek-v4-pro",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.3",
+        "currency": "CNY",
+        "input": "9",
+        "observed_at": "2026-11-30T08:18:01.0812603Z",
+        "offpeak": {
+          "cache_read": "0.15",
+          "input": "4.5",
+          "output": "13.5",
+          "usd": {
+            "cache_read": "0.022439",
+            "input": "0.673159",
+            "output": "2.019477"
+          }
+        },
+        "output": "27",
+        "schedule": {
+          "exclude_holidays": true,
+          "peak_day_mode": "workdays",
+          "peak_windows": [
+            {
+              "end": "12:00",
+              "start": "09:00"
+            },
+            {
+              "end": "18:00",
+              "start": "14:00"
+            }
+          ],
+          "summary": "工作日 09:00–12:00, 14:00–18:00（不含法定节假日）",
+          "timezone": "Asia/Shanghai"
+        },
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.044877",
+          "input": "1.346318",
+          "output": "4.038953"
+        }
+      },
+      "publisher": "deepseek",
+      "released_at": "2026-04-24",
+      "source_id": "deepseek"
+    },
+    {
+      "basis": "official",
+      "display_name": "DeepSeek-V4-Flash-Vision-Exp",
+      "id": "deepseek-v4-flash-vision-exp",
+      "legacy": true,
+      "pricing": {
+        "cache_read": "0.04",
+        "currency": "CNY",
+        "input": "2",
+        "observed_at": "2026-11-30T08:18:01.0817895Z",
+        "offpeak": {
+          "cache_read": "0.02",
+          "input": "1",
+          "output": "4",
+          "usd": {
+            "cache_read": "0.00299182",
+            "input": "0.149591",
+            "output": "0.598363"
+          }
+        },
+        "output": "8",
+        "schedule": {
+          "exclude_holidays": true,
+          "peak_day_mode": "workdays",
+          "peak_windows": [
+            {
+              "end": "12:00",
+              "start": "09:00"
+            },
+            {
+              "end": "18:00",
+              "start": "14:00"
+            }
+          ],
+          "summary": "工作日 09:00–12:00, 14:00–18:00（不含法定节假日）",
+          "timezone": "Asia/Shanghai"
+        },
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.00598363",
+          "input": "0.299182",
+          "output": "1.196727"
+        }
+      },
+      "publisher": "deepseek",
+      "released_at": "2026-08-21",
+      "source_id": "deepseek"
+    },
+    {
+      "basis": "official",
+      "display_name": "DeepSeek-V4-Flash",
+      "id": "deepseek-v4-flash",
+      "legacy": true,
+      "pricing": {
+        "cache_read": "0.04",
+        "currency": "CNY",
+        "input": "2",
+        "observed_at": "2026-11-30T08:18:01.0817895Z",
+        "offpeak": {
+          "cache_read": "0.02",
+          "input": "1",
+          "output": "4",
+          "usd": {
+            "cache_read": "0.00299182",
+            "input": "0.149591",
+            "output": "0.598363"
+          }
+        },
+        "output": "8",
+        "schedule": {
+          "exclude_holidays": true,
+          "peak_day_mode": "workdays",
+          "peak_windows": [
+            {
+              "end": "12:00",
+              "start": "09:00"
+            },
+            {
+              "end": "18:00",
+              "start": "14:00"
+            }
+          ],
+          "summary": "工作日 09:00–12:00, 14:00–18:00（不含法定节假日）",
+          "timezone": "Asia/Shanghai"
+        },
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.00598363",
+          "input": "0.299182",
+          "output": "1.196727"
+        }
+      },
+      "publisher": "deepseek",
+      "released_at": "2026-04-24",
+      "source_id": "deepseek"
+    },
+    {
+      "basis": "official",
+      "display_name": "DeepSeek-V3.2",
+      "id": "deepseek-v3.2",
+      "legacy": true,
+      "pricing": {
+        "cache_read": "0.2",
+        "currency": "CNY",
+        "input": "2",
+        "output": "3",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.029918",
+          "input": "0.299182",
+          "output": "0.448773"
+        }
+      },
+      "publisher": "deepseek",
+      "released_at": "2025-12-01",
+      "source_id": "deepseek"
+    },
+    {
+      "basis": "official",
+      "display_name": "DeepSeek-V3.2-Exp",
+      "id": "deepseek-v3.2-exp",
+      "legacy": true,
+      "pricing": {
+        "cache_read": "0.2",
+        "currency": "CNY",
+        "input": "2",
+        "output": "3",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.029918",
+          "input": "0.299182",
+          "output": "0.448773"
+        }
+      },
+      "publisher": "deepseek",
+      "released_at": "2025-09-29",
+      "source_id": "deepseek"
+    },
+    {
+      "basis": "official",
+      "display_name": "DeepSeek-V3.1-Terminus",
+      "id": "deepseek-v3.1-terminus",
+      "legacy": true,
+      "pricing": {
+        "cache_read": "0.5",
+        "currency": "CNY",
+        "input": "4",
+        "output": "12",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.074795",
+          "input": "0.598363",
+          "output": "1.79509"
+        }
+      },
+      "publisher": "deepseek",
+      "released_at": "2025-09-22",
+      "source_id": "deepseek"
+    },
+    {
+      "basis": "official",
+      "display_name": "DeepSeek-V3.1",
+      "id": "deepseek-v3.1",
+      "legacy": true,
+      "pricing": {
+        "cache_read": "0.5",
+        "currency": "CNY",
+        "input": "4",
+        "output": "12",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.074795",
+          "input": "0.598363",
+          "output": "1.79509"
+        }
+      },
+      "publisher": "deepseek",
+      "released_at": "2025-08-21",
+      "source_id": "deepseek"
+    },
+    {
+      "basis": "official",
+      "display_name": "DeepSeek-R1-0528",
+      "id": "deepseek-r1-0528",
+      "legacy": true,
+      "pricing": {
+        "cache_read": "1",
+        "currency": "CNY",
+        "input": "4",
+        "output": "16",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.149591",
+          "input": "0.598363",
+          "output": "2.393454"
+        }
+      },
+      "publisher": "deepseek",
+      "released_at": "2025-05-28",
+      "source_id": "deepseek"
+    },
+    {
+      "basis": "official",
+      "display_name": "DeepSeek-V3-0324",
+      "id": "deepseek-v3-0324",
+      "legacy": true,
+      "pricing": {
+        "cache_read": "0.5",
+        "currency": "CNY",
+        "input": "2",
+        "output": "8",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.074795",
+          "input": "0.299182",
+          "output": "1.196727"
+        }
+      },
+      "publisher": "deepseek",
+      "released_at": "2025-03-24",
+      "source_id": "deepseek"
+    },
+    {
+      "basis": "official",
+      "display_name": "DeepSeek-R1",
+      "id": "deepseek-r1",
+      "legacy": true,
+      "pricing": {
+        "cache_read": "1",
+        "currency": "CNY",
+        "input": "4",
+        "output": "16",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.149591",
+          "input": "0.598363",
+          "output": "2.393454"
+        }
+      },
+      "publisher": "deepseek",
+      "released_at": "2025-01-20",
+      "source_id": "deepseek"
+    },
+    {
+      "basis": "official",
+      "display_name": "DeepSeek-Reasoner (Legacy Alias)",
+      "id": "deepseek-reasoner",
+      "legacy": true,
+      "pricing": {
+        "cache_read": "1",
+        "currency": "CNY",
+        "input": "4",
+        "output": "16",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.149591",
+          "input": "0.598363",
+          "output": "2.393454"
+        }
+      },
+      "publisher": "deepseek",
+      "released_at": "2025-01-20",
+      "source_id": "deepseek"
+    },
+    {
+      "basis": "official",
+      "display_name": "DeepSeek-V3",
+      "id": "deepseek-v3",
+      "legacy": true,
+      "pricing": {
+        "cache_read": "0.5",
+        "currency": "CNY",
+        "input": "2",
+        "output": "8",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.074795",
+          "input": "0.299182",
+          "output": "1.196727"
+        }
+      },
+      "publisher": "deepseek",
+      "released_at": "2024-12-26",
+      "source_id": "deepseek"
+    },
+    {
+      "basis": "official",
+      "display_name": "DeepSeek-V2.5",
+      "id": "deepseek-v2.5",
+      "legacy": true,
+      "pricing": {
+        "cache_read": "0.1",
+        "currency": "CNY",
+        "input": "1",
+        "output": "2",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.014959",
+          "input": "0.149591",
+          "output": "0.299182"
+        }
+      },
+      "publisher": "deepseek",
+      "released_at": "2024-09-05",
+      "source_id": "deepseek"
+    },
+    {
+      "basis": "official",
+      "display_name": "DeepSeek-Coder-V2",
+      "id": "deepseek-coder",
+      "legacy": true,
+      "pricing": {
+        "cache_read": "0.1",
+        "currency": "CNY",
+        "input": "1",
+        "output": "2",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.014959",
+          "input": "0.149591",
+          "output": "0.299182"
+        }
+      },
+      "publisher": "deepseek",
+      "released_at": "2024-06-14",
+      "source_id": "deepseek"
+    },
+    {
+      "basis": "official",
+      "display_name": "DeepSeek-Chat (Legacy Alias)",
+      "id": "deepseek-chat",
+      "legacy": true,
+      "pricing": {
+        "cache_read": "0.5",
+        "currency": "CNY",
+        "input": "2",
+        "output": "8",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.074795",
+          "input": "0.299182",
+          "output": "1.196727"
+        }
+      },
+      "publisher": "deepseek",
+      "released_at": "2024-05-17",
+      "source_id": "deepseek"
+    },
+    {
+      "basis": "official",
+      "display_name": "DeepSeek-V2",
+      "id": "deepseek-v2",
+      "legacy": true,
+      "pricing": {
+        "cache_read": "0.1",
+        "currency": "CNY",
+        "input": "1",
+        "output": "2",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.014959",
+          "input": "0.149591",
+          "output": "0.299182"
+        }
+      },
+      "publisher": "deepseek",
+      "released_at": "2024-05-06",
+      "source_id": "deepseek"
+    }
+  ],
+  "schema_version": "1.0",
+  "total": 17,
+  "vendor": "deepseek",
+  "vendor_name": "DeepSeek"
+}

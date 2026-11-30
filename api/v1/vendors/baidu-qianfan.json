@@ -1,0 +1,346 @@
+{
+  "active_count": 7,
+  "exchange_rate": {
+    "base": "USD",
+    "quote": "CNY",
+    "rate": "6.6849",
+    "source": "open.er-api.com"
+  },
+  "generated_at": "2026-11-30T13:11:50Z",
+  "models": [
+    {
+      "basis": "official",
+      "display_name": "ERNIE-5.5-Flash",
+      "id": "ERNIE-5.5-Flash-Preview",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.1",
+        "currency": "CNY",
+        "input": "1",
+        "observed_at": "2026-11-30T08:18:04.8668966Z",
+        "offpeak": {
+          "cache_read": "0.05",
+          "input": "0.5",
+          "output": "2",
+          "usd": {
+            "cache_read": "0.00747954",
+            "input": "0.074795",
+            "output": "0.299182"
+          }
+        },
+        "output": "4",
+        "schedule": {
+          "peak_day_mode": "everyday",
+          "peak_windows": [
+            {
+              "end": "22:00",
+              "start": "08:00"
+            }
+          ],
+          "summary": "每天 08:00–22:00",
+          "timezone": "Asia/Shanghai"
+        },
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.014959",
+          "input": "0.149591",
+          "output": "0.598363"
+        }
+      },
+      "publisher": "baidu-qianfan",
+      "released_at": "2026-11-11",
+      "source_id": "baidu-qianfan"
+    },
+    {
+      "basis": "official",
+      "display_name": "ERNIE 5.1",
+      "id": "ERNIE-5.1",
+      "legacy": false,
+      "pricing": {
+        "currency": "CNY",
+        "input": "4",
+        "observed_at": "2026-11-30T08:18:04.8690733Z",
+        "output": "18",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "0.598363",
+          "output": "2.692636"
+        }
+      },
+      "publisher": "baidu-qianfan",
+      "released_at": "2026-05",
+      "source_id": "baidu-qianfan"
+    },
+    {
+      "basis": "official",
+      "id": "bce-reranker-base",
+      "legacy": false,
+      "pricing": {
+        "currency": "CNY",
+        "input": "0.5",
+        "observed_at": "2026-11-30T08:18:04.8958063Z",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "0.074795"
+        }
+      },
+      "publisher": "baidu-qianfan",
+      "source_id": "baidu-qianfan"
+    },
+    {
+      "basis": "official",
+      "id": "Embedding-V1",
+      "legacy": false,
+      "pricing": {
+        "currency": "CNY",
+        "input": "0.5",
+        "observed_at": "2026-11-30T08:18:04.8880436Z",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "0.074795"
+        }
+      },
+      "publisher": "baidu-qianfan",
+      "source_id": "baidu-qianfan"
+    },
+    {
+      "basis": "official",
+      "display_name": "ERNIE-Light-DT",
+      "id": "ERNIE-Light-DT-1.0",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.8",
+        "currency": "CNY",
+        "input": "8",
+        "observed_at": "2026-11-30T08:18:04.8680104Z",
+        "output": "28",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.119673",
+          "input": "1.196727",
+          "output": "4.188544"
+        }
+      },
+      "publisher": "baidu-qianfan",
+      "source_id": "baidu-qianfan"
+    },
+    {
+      "basis": "official",
+      "id": "Qianfan-OCR",
+      "legacy": false,
+      "pricing": {
+        "currency": "CNY",
+        "input": "0.45",
+        "observed_at": "2026-11-30T08:18:04.8869609Z",
+        "output": "1.8",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "0.067316",
+          "output": "0.269264"
+        }
+      },
+      "publisher": "baidu-qianfan",
+      "source_id": "baidu-qianfan"
+    },
+    {
+      "basis": "official",
+      "id": "tao-8k",
+      "legacy": false,
+      "pricing": {
+        "currency": "CNY",
+        "input": "0.5",
+        "observed_at": "2026-11-30T08:18:04.8920056Z",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "0.074795"
+        }
+      },
+      "publisher": "baidu-qianfan",
+      "source_id": "baidu-qianfan"
+    },
+    {
+      "basis": "official",
+      "id": "ERNIE-4.5-Turbo-128K",
+      "legacy": true,
+      "pricing": {
+        "currency": "CNY",
+        "input": "0.8",
+        "output": "3.2",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "0.119673",
+          "output": "0.478691"
+        }
+      },
+      "publisher": "baidu-qianfan",
+      "released_at": "2025-03",
+      "source_id": "baidu-qianfan"
+    },
+    {
+      "basis": "official",
+      "id": "ERNIE-4.5-Turbo-32K",
+      "legacy": true,
+      "pricing": {
+        "currency": "CNY",
+        "input": "0.8",
+        "output": "3.2",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "0.119673",
+          "output": "0.478691"
+        }
+      },
+      "publisher": "baidu-qianfan",
+      "released_at": "2025-03",
+      "source_id": "baidu-qianfan"
+    },
+    {
+      "basis": "official",
+      "id": "ERNIE-X1-Turbo-32K",
+      "legacy": true,
+      "pricing": {
+        "currency": "CNY",
+        "input": "1",
+        "output": "4",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "0.149591",
+          "output": "0.598363"
+        }
+      },
+      "publisher": "baidu-qianfan",
+      "released_at": "2025-03",
+      "source_id": "baidu-qianfan"
+    },
+    {
+      "basis": "official",
+      "id": "ERNIE-4.0-Turbo-128K",
+      "legacy": true,
+      "pricing": {
+        "currency": "CNY",
+        "input": "3",
+        "output": "9",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "0.448773",
+          "output": "1.346318"
+        }
+      },
+      "publisher": "baidu-qianfan",
+      "released_at": "2024-06-28",
+      "source_id": "baidu-qianfan"
+    },
+    {
+      "basis": "official",
+      "id": "ERNIE-4.0-Turbo-8K",
+      "legacy": true,
+      "pricing": {
+        "currency": "CNY",
+        "input": "3",
+        "output": "9",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "0.448773",
+          "output": "1.346318"
+        }
+      },
+      "publisher": "baidu-qianfan",
+      "released_at": "2024-06-28",
+      "source_id": "baidu-qianfan"
+    },
+    {
+      "basis": "official",
+      "id": "ERNIE-Lite-8K",
+      "legacy": true,
+      "pricing": {
+        "currency": "CNY",
+        "input": "0",
+        "output": "0",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "0",
+          "output": "0"
+        }
+      },
+      "publisher": "baidu-qianfan",
+      "released_at": "2024-03",
+      "source_id": "baidu-qianfan"
+    },
+    {
+      "basis": "official",
+      "id": "ERNIE-Speed-128K",
+      "legacy": true,
+      "pricing": {
+        "currency": "CNY",
+        "input": "0",
+        "output": "0",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "0",
+          "output": "0"
+        }
+      },
+      "publisher": "baidu-qianfan",
+      "released_at": "2024-03",
+      "source_id": "baidu-qianfan"
+    },
+    {
+      "basis": "official",
+      "id": "ERNIE-4.0-8K",
+      "legacy": true,
+      "pricing": {
+        "currency": "CNY",
+        "input": "4",
+        "output": "16",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "0.598363",
+          "output": "2.393454"
+        }
+      },
+      "publisher": "baidu-qianfan",
+      "released_at": "2023-10",
+      "source_id": "baidu-qianfan"
+    },
+    {
+      "basis": "official",
+      "id": "ERNIE-3.5-128K",
+      "legacy": true,
+      "pricing": {
+        "currency": "CNY",
+        "input": "0.8",
+        "output": "2",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "0.119673",
+          "output": "0.299182"
+        }
+      },
+      "publisher": "baidu-qianfan",
+      "released_at": "2023-08",
+      "source_id": "baidu-qianfan"
+    },
+    {
+      "basis": "official",
+      "id": "ERNIE-3.5-8K",
+      "legacy": true,
+      "pricing": {
+        "currency": "CNY",
+        "input": "0.8",
+        "output": "2",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "0.119673",
+          "output": "0.299182"
+        }
+      },
+      "publisher": "baidu-qianfan",
+      "released_at": "2023-06",
+      "source_id": "baidu-qianfan"
+    }
+  ],
+  "schema_version": "1.0",
+  "total": 17,
+  "vendor": "baidu-qianfan",
+  "vendor_name": "百度 / ERNIE 文心 / 千帆"
+}

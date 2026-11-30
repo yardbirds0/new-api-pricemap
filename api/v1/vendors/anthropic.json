@@ -1,0 +1,826 @@
+{
+  "active_count": 21,
+  "exchange_rate": {
+    "base": "USD",
+    "quote": "CNY",
+    "rate": "6.6849",
+    "source": "open.er-api.com"
+  },
+  "generated_at": "2026-11-30T13:11:50Z",
+  "models": [
+    {
+      "basis": "official",
+      "display_name": "Claude Fable 5.2",
+      "id": "claude-fable-5-2",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.2",
+        "cache_write": "10",
+        "currency": "USD",
+        "input": "8",
+        "observed_at": "2026-11-14T06:42:26.137429Z",
+        "output": "40",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.2",
+          "cache_write": "10",
+          "input": "8",
+          "output": "40"
+        }
+      },
+      "publisher": "anthropic",
+      "released_at": "2026-11-09",
+      "source_id": "anthropic"
+    },
+    {
+      "basis": "official",
+      "display_name": "Claude Mythos 5.2",
+      "id": "claude-mythos-5-2",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.2",
+        "cache_write": "10",
+        "currency": "USD",
+        "input": "8",
+        "observed_at": "2026-11-14T06:42:26.1379649Z",
+        "output": "40",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.2",
+          "cache_write": "10",
+          "input": "8",
+          "output": "40"
+        }
+      },
+      "publisher": "anthropic",
+      "released_at": "2026-11-09",
+      "source_id": "anthropic"
+    },
+    {
+      "basis": "official",
+      "display_name": "Claude Haiku 5.5",
+      "id": "claude-haiku-5-5",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.01",
+        "cache_write": "0.125",
+        "currency": "USD",
+        "input": "0.1",
+        "observed_at": "2026-11-14T06:42:26.1493798Z",
+        "output": "0.5",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.01",
+          "cache_write": "0.125",
+          "input": "0.1",
+          "output": "0.5"
+        }
+      },
+      "publisher": "anthropic",
+      "released_at": "2026-10-07",
+      "source_id": "anthropic"
+    },
+    {
+      "basis": "official",
+      "display_name": "Claude Sonnet 5.5",
+      "id": "claude-sonnet-5-5",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.1",
+        "cache_write": "2.5",
+        "currency": "USD",
+        "input": "2",
+        "observed_at": "2026-11-14T06:42:26.1467756Z",
+        "output": "10",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.1",
+          "cache_write": "2.5",
+          "input": "2",
+          "output": "10"
+        }
+      },
+      "publisher": "anthropic",
+      "released_at": "2026-09-28",
+      "source_id": "anthropic"
+    },
+    {
+      "basis": "official",
+      "display_name": "Claude Opus 5.5",
+      "id": "claude-opus-5-5",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.2",
+        "cache_write": "5",
+        "currency": "USD",
+        "input": "4",
+        "observed_at": "2026-11-14T06:42:26.1411865Z",
+        "output": "20",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.2",
+          "cache_write": "5",
+          "input": "4",
+          "output": "20"
+        }
+      },
+      "publisher": "anthropic",
+      "released_at": "2026-09-22",
+      "source_id": "anthropic"
+    },
+    {
+      "basis": "official",
+      "display_name": "Claude Fable 5.1",
+      "id": "claude-fable-5-1",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.25",
+        "cache_write": "12.5",
+        "currency": "USD",
+        "input": "10",
+        "observed_at": "2026-11-14T06:42:26.1385269Z",
+        "output": "50",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.25",
+          "cache_write": "12.5",
+          "input": "10",
+          "output": "50"
+        }
+      },
+      "publisher": "anthropic",
+      "released_at": "2026-09-01",
+      "source_id": "anthropic"
+    },
+    {
+      "basis": "official",
+      "display_name": "Claude Mythos 5.1",
+      "id": "claude-mythos-5-1",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.25",
+        "cache_write": "12.5",
+        "currency": "USD",
+        "input": "10",
+        "observed_at": "2026-11-14T06:42:26.1390564Z",
+        "output": "50",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.25",
+          "cache_write": "12.5",
+          "input": "10",
+          "output": "50"
+        }
+      },
+      "publisher": "anthropic",
+      "released_at": "2026-09-01",
+      "source_id": "anthropic"
+    },
+    {
+      "basis": "official",
+      "display_name": "Claude Opus 5",
+      "id": "claude-opus-5",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.5",
+        "cache_write": "6.25",
+        "currency": "USD",
+        "input": "5",
+        "observed_at": "2026-11-14T06:42:26.141728Z",
+        "output": "25",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.5",
+          "cache_write": "6.25",
+          "input": "5",
+          "output": "25"
+        }
+      },
+      "publisher": "anthropic",
+      "released_at": "2026-07-24",
+      "source_id": "anthropic"
+    },
+    {
+      "basis": "official",
+      "display_name": "Claude Sonnet 5",
+      "id": "claude-sonnet-5",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.2",
+        "cache_write": "2.5",
+        "currency": "USD",
+        "input": "2",
+        "observed_at": "2026-11-14T06:42:26.1472981Z",
+        "output": "10",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.2",
+          "cache_write": "2.5",
+          "input": "2",
+          "output": "10"
+        }
+      },
+      "publisher": "anthropic",
+      "released_at": "2026-06-30",
+      "source_id": "anthropic"
+    },
+    {
+      "basis": "official",
+      "display_name": "Claude Fable 5",
+      "id": "claude-fable-5",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "1",
+        "cache_write": "12.5",
+        "currency": "USD",
+        "input": "10",
+        "observed_at": "2026-11-14T06:42:26.1401074Z",
+        "output": "50",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "1",
+          "cache_write": "12.5",
+          "input": "10",
+          "output": "50"
+        }
+      },
+      "publisher": "anthropic",
+      "released_at": "2026-06-09",
+      "source_id": "anthropic"
+    },
+    {
+      "basis": "official",
+      "display_name": "Claude Mythos 5",
+      "id": "claude-mythos-5",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "1",
+        "cache_write": "12.5",
+        "currency": "USD",
+        "input": "10",
+        "observed_at": "2026-11-14T06:42:26.1406535Z",
+        "output": "50",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "1",
+          "cache_write": "12.5",
+          "input": "10",
+          "output": "50"
+        }
+      },
+      "publisher": "anthropic",
+      "released_at": "2026-06-09",
+      "source_id": "anthropic"
+    },
+    {
+      "basis": "official",
+      "display_name": "Claude Opus 4.8",
+      "id": "claude-opus-4-8",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.5",
+        "cache_write": "6.25",
+        "currency": "USD",
+        "input": "5",
+        "observed_at": "2026-11-14T06:42:26.1422569Z",
+        "output": "25",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.5",
+          "cache_write": "6.25",
+          "input": "5",
+          "output": "25"
+        }
+      },
+      "publisher": "anthropic",
+      "released_at": "2026-05-28",
+      "source_id": "anthropic"
+    },
+    {
+      "basis": "official",
+      "display_name": "Claude Opus 4.7",
+      "id": "claude-opus-4-7",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.5",
+        "cache_write": "6.25",
+        "currency": "USD",
+        "input": "5",
+        "observed_at": "2026-11-14T06:42:26.1427871Z",
+        "output": "25",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.5",
+          "cache_write": "6.25",
+          "input": "5",
+          "output": "25"
+        }
+      },
+      "publisher": "anthropic",
+      "released_at": "2026-04-16",
+      "source_id": "anthropic"
+    },
+    {
+      "basis": "official",
+      "display_name": "Claude Sonnet 4.6",
+      "id": "claude-sonnet-4-6",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.3",
+        "cache_write": "3.75",
+        "currency": "USD",
+        "input": "3",
+        "observed_at": "2026-11-14T06:42:26.1478184Z",
+        "output": "15",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.3",
+          "cache_write": "3.75",
+          "input": "3",
+          "output": "15"
+        }
+      },
+      "publisher": "anthropic",
+      "released_at": "2026-02-17",
+      "source_id": "anthropic"
+    },
+    {
+      "basis": "official",
+      "display_name": "Claude Opus 4.6",
+      "id": "claude-opus-4-6",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.5",
+        "cache_write": "6.25",
+        "currency": "USD",
+        "input": "5",
+        "observed_at": "2026-11-14T06:42:26.1433585Z",
+        "output": "25",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.5",
+          "cache_write": "6.25",
+          "input": "5",
+          "output": "25"
+        }
+      },
+      "publisher": "anthropic",
+      "released_at": "2026-02-05",
+      "source_id": "anthropic"
+    },
+    {
+      "basis": "official",
+      "display_name": "Claude Opus 4.5",
+      "id": "claude-opus-4-5",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.5",
+        "cache_write": "6.25",
+        "currency": "USD",
+        "input": "5",
+        "observed_at": "2026-11-14T06:42:26.1444225Z",
+        "output": "25",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.5",
+          "cache_write": "6.25",
+          "input": "5",
+          "output": "25"
+        }
+      },
+      "publisher": "anthropic",
+      "released_at": "2025-11-24",
+      "source_id": "anthropic"
+    },
+    {
+      "basis": "official",
+      "display_name": "Claude Haiku 4.5",
+      "id": "claude-haiku-4-5",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.1",
+        "cache_write": "1.25",
+        "currency": "USD",
+        "input": "1",
+        "observed_at": "2026-11-14T06:42:26.1499101Z",
+        "output": "5",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.1",
+          "cache_write": "1.25",
+          "input": "1",
+          "output": "5"
+        }
+      },
+      "publisher": "anthropic",
+      "released_at": "2025-10-15",
+      "source_id": "anthropic"
+    },
+    {
+      "basis": "official",
+      "display_name": "Claude Sonnet 4.5",
+      "id": "claude-sonnet-4-5",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.3",
+        "cache_write": "3.75",
+        "currency": "USD",
+        "input": "3",
+        "observed_at": "2026-11-14T06:42:26.1483427Z",
+        "output": "15",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.3",
+          "cache_write": "3.75",
+          "input": "3",
+          "output": "15"
+        }
+      },
+      "publisher": "anthropic",
+      "released_at": "2025-09-29",
+      "source_id": "anthropic"
+    },
+    {
+      "basis": "official",
+      "display_name": "Claude Opus 4.1",
+      "id": "claude-opus-4-1",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "1.5",
+        "cache_write": "18.75",
+        "currency": "USD",
+        "input": "15",
+        "observed_at": "2026-11-14T06:42:26.1457091Z",
+        "output": "75",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "1.5",
+          "cache_write": "18.75",
+          "input": "15",
+          "output": "75"
+        }
+      },
+      "publisher": "anthropic",
+      "released_at": "2025-08-05",
+      "source_id": "anthropic"
+    },
+    {
+      "basis": "official",
+      "display_name": "Claude Opus 4",
+      "id": "claude-opus-4",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "1.5",
+        "cache_write": "18.75",
+        "currency": "USD",
+        "input": "15",
+        "observed_at": "2026-11-14T06:42:26.1462412Z",
+        "output": "75",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "1.5",
+          "cache_write": "18.75",
+          "input": "15",
+          "output": "75"
+        }
+      },
+      "publisher": "anthropic",
+      "released_at": "2025-05-22",
+      "source_id": "anthropic"
+    },
+    {
+      "basis": "official",
+      "display_name": "Claude Sonnet 4",
+      "id": "claude-sonnet-4",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.3",
+        "cache_write": "3.75",
+        "currency": "USD",
+        "input": "3",
+        "observed_at": "2026-11-14T06:42:26.1488655Z",
+        "output": "15",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.3",
+          "cache_write": "3.75",
+          "input": "3",
+          "output": "15"
+        }
+      },
+      "publisher": "anthropic",
+      "released_at": "2025-05-22",
+      "source_id": "anthropic"
+    },
+    {
+      "basis": "official",
+      "display_name": "Claude 3.7 Sonnet",
+      "id": "claude-3-7-sonnet-latest",
+      "legacy": true,
+      "pricing": {
+        "cache_read": "0.3",
+        "cache_write": "3.75",
+        "currency": "USD",
+        "input": "3",
+        "output": "15",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.3",
+          "cache_write": "3.75",
+          "input": "3",
+          "output": "15"
+        }
+      },
+      "publisher": "anthropic",
+      "released_at": "2025-02-24",
+      "source_id": "anthropic"
+    },
+    {
+      "basis": "official",
+      "display_name": "Claude 3.7 Sonnet (20250219)",
+      "id": "claude-3-7-sonnet-20250219",
+      "legacy": true,
+      "pricing": {
+        "cache_read": "0.3",
+        "cache_write": "3.75",
+        "currency": "USD",
+        "input": "3",
+        "output": "15",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.3",
+          "cache_write": "3.75",
+          "input": "3",
+          "output": "15"
+        }
+      },
+      "publisher": "anthropic",
+      "released_at": "2025-02-19",
+      "source_id": "anthropic"
+    },
+    {
+      "basis": "official",
+      "display_name": "Claude 3.5 Haiku (20241022)",
+      "id": "claude-3-5-haiku-20241022",
+      "legacy": true,
+      "pricing": {
+        "cache_read": "0.08",
+        "cache_write": "1",
+        "currency": "USD",
+        "input": "0.8",
+        "output": "4",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.08",
+          "cache_write": "1",
+          "input": "0.8",
+          "output": "4"
+        }
+      },
+      "publisher": "anthropic",
+      "released_at": "2024-10-22",
+      "source_id": "anthropic"
+    },
+    {
+      "basis": "official",
+      "display_name": "Claude 3.5 Haiku",
+      "id": "claude-3-5-haiku-latest",
+      "legacy": true,
+      "pricing": {
+        "cache_read": "0.08",
+        "cache_write": "1",
+        "currency": "USD",
+        "input": "0.8",
+        "output": "4",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.08",
+          "cache_write": "1",
+          "input": "0.8",
+          "output": "4"
+        }
+      },
+      "publisher": "anthropic",
+      "released_at": "2024-10-22",
+      "source_id": "anthropic"
+    },
+    {
+      "basis": "official",
+      "display_name": "Claude 3.5 Sonnet (20241022)",
+      "id": "claude-3-5-sonnet-20241022",
+      "legacy": true,
+      "pricing": {
+        "cache_read": "0.3",
+        "cache_write": "3.75",
+        "currency": "USD",
+        "input": "3",
+        "output": "15",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.3",
+          "cache_write": "3.75",
+          "input": "3",
+          "output": "15"
+        }
+      },
+      "publisher": "anthropic",
+      "released_at": "2024-10-22",
+      "source_id": "anthropic"
+    },
+    {
+      "basis": "official",
+      "display_name": "Claude 3.5 Sonnet",
+      "id": "claude-3-5-sonnet-latest",
+      "legacy": true,
+      "pricing": {
+        "cache_read": "0.3",
+        "cache_write": "3.75",
+        "currency": "USD",
+        "input": "3",
+        "output": "15",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.3",
+          "cache_write": "3.75",
+          "input": "3",
+          "output": "15"
+        }
+      },
+      "publisher": "anthropic",
+      "released_at": "2024-10-22",
+      "source_id": "anthropic"
+    },
+    {
+      "basis": "official",
+      "display_name": "Claude 3.5 Sonnet (20240620)",
+      "id": "claude-3-5-sonnet-20240620",
+      "legacy": true,
+      "pricing": {
+        "cache_read": "0.3",
+        "cache_write": "3.75",
+        "currency": "USD",
+        "input": "3",
+        "output": "15",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.3",
+          "cache_write": "3.75",
+          "input": "3",
+          "output": "15"
+        }
+      },
+      "publisher": "anthropic",
+      "released_at": "2024-06-20",
+      "source_id": "anthropic"
+    },
+    {
+      "basis": "official",
+      "display_name": "Claude 3 Haiku (20240307)",
+      "id": "claude-3-haiku-20240307",
+      "legacy": true,
+      "pricing": {
+        "cache_read": "0.03",
+        "cache_write": "0.3",
+        "currency": "USD",
+        "input": "0.25",
+        "output": "1.25",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.03",
+          "cache_write": "0.3",
+          "input": "0.25",
+          "output": "1.25"
+        }
+      },
+      "publisher": "anthropic",
+      "released_at": "2024-03-07",
+      "source_id": "anthropic"
+    },
+    {
+      "basis": "official",
+      "display_name": "Claude 3 Opus (20240229)",
+      "id": "claude-3-opus-20240229",
+      "legacy": true,
+      "pricing": {
+        "cache_read": "1.5",
+        "cache_write": "18.75",
+        "currency": "USD",
+        "input": "15",
+        "output": "75",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "1.5",
+          "cache_write": "18.75",
+          "input": "15",
+          "output": "75"
+        }
+      },
+      "publisher": "anthropic",
+      "released_at": "2024-02-29",
+      "source_id": "anthropic"
+    },
+    {
+      "basis": "official",
+      "display_name": "Claude 3 Opus",
+      "id": "claude-3-opus-latest",
+      "legacy": true,
+      "pricing": {
+        "cache_read": "1.5",
+        "cache_write": "18.75",
+        "currency": "USD",
+        "input": "15",
+        "output": "75",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "1.5",
+          "cache_write": "18.75",
+          "input": "15",
+          "output": "75"
+        }
+      },
+      "publisher": "anthropic",
+      "released_at": "2024-02-29",
+      "source_id": "anthropic"
+    },
+    {
+      "basis": "official",
+      "display_name": "Claude 3 Sonnet (20240229)",
+      "id": "claude-3-sonnet-20240229",
+      "legacy": true,
+      "pricing": {
+        "currency": "USD",
+        "input": "3",
+        "output": "15",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "3",
+          "output": "15"
+        }
+      },
+      "publisher": "anthropic",
+      "released_at": "2024-02-29",
+      "source_id": "anthropic"
+    },
+    {
+      "basis": "official",
+      "display_name": "Claude 2.1",
+      "id": "claude-2.1",
+      "legacy": true,
+      "pricing": {
+        "currency": "USD",
+        "input": "8",
+        "output": "24",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "8",
+          "output": "24"
+        }
+      },
+      "publisher": "anthropic",
+      "released_at": "2023-11-21",
+      "source_id": "anthropic"
+    },
+    {
+      "basis": "official",
+      "display_name": "Claude Instant 1.2",
+      "id": "claude-instant-1.2",
+      "legacy": true,
+      "pricing": {
+        "currency": "USD",
+        "input": "0.8",
+        "output": "2.4",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "0.8",
+          "output": "2.4"
+        }
+      },
+      "publisher": "anthropic",
+      "released_at": "2023-08-09",
+      "source_id": "anthropic"
+    },
+    {
+      "basis": "official",
+      "display_name": "Claude 2.0",
+      "id": "claude-2.0",
+      "legacy": true,
+      "pricing": {
+        "currency": "USD",
+        "input": "8",
+        "output": "24",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "8",
+          "output": "24"
+        }
+      },
+      "publisher": "anthropic",
+      "released_at": "2023-07-11",
+      "source_id": "anthropic"
+    }
+  ],
+  "schema_version": "1.0",
+  "total": 35,
+  "vendor": "anthropic",
+  "vendor_name": "Anthropic / Claude"
+}
