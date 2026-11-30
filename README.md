@@ -4,48 +4,212 @@
 
 # PriceMap (`new-api-pricemap`)
 
-**New API 模型命名映射、官方价格同步与倍率写回管理工具**
+**每日自动更新的 AI 模型公开价格 / 规格 / 性能数据源，以及 New API 命名映射与倍率写回管理面板**
 
-从 29 家原厂官方文档拉取模型单价与发布日期并留存原文快照，将各上游渠道的模型名称映射为官方标准 ID，<br/>完成汇率折算、倍率换算与分时计费表达式生成，核对差价后写回 New API 后台。
+每日自动从 29 家原厂官方文档同步模型定价、能力规格、实时汇率、节假日分时规则与 Artificial Analysis v3 实测性能，<br/>直接提供开箱即用的开放数据接口（JSON / CSV / Markdown）与 New API 上游价格源；也支持自部署面板完成渠道映射、差价核对与倍率写回。
 
 <p>
   <strong>简体中文</strong> · <a href="./README.en.md">English</a>
 </p>
 
 <p>
+  <a href="https://yardbirds0.github.io/new-api-pricemap/"><img src="https://img.shields.io/badge/在线公开价格站-GitHub_Pages-0369A1?style=flat-square&logo=githubpages&logoColor=white" alt="GitHub Pages" /></a>
+  <a href="https://github.com/yardbirds0/new-api-pricemap/tree/data"><img src="https://img.shields.io/badge/数据分支-data_(CDN_直连)-10B981?style=flat-square&logo=jsdelivr&logoColor=white" alt="Data Branch CDN" /></a>
   <img src="https://img.shields.io/badge/Go-1.26+-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go 1.26+" />
   <img src="https://img.shields.io/badge/React-19-087EA4?style=flat-square&logo=react&logoColor=white" alt="React 19" />
   <img src="https://img.shields.io/badge/SQLite-Pure_Go_(Zero_CGO)-003B57?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite Pure Go" />
   <img src="https://img.shields.io/badge/New_API-Compatible-0284C7?style=flat-square" alt="New API Compatible" />
   <img src="https://img.shields.io/badge/Docker-amd64_%7C_arm64-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker Multi-Arch" />
-  <img src="https://img.shields.io/badge/GOMEMLIMIT-256MiB-10B981?style=flat-square" alt="GOMEMLIMIT 256MiB" />
 </p>
 
 <p>
-  <a href="#核心功能">核心功能</a> ·
+  <a href="#在线公开价格与规格源免部署每日自动更新">公开数据源（免部署）</a> ·
+  <a href="#一给其他项目--脚本--ai-agent-直接使用不含-new-api-字段">非 New API 通用接入</a> ·
+  <a href="#二给-new-api-站长同步上游价格">New API 上游同步</a> ·
+  <a href="#核心功能">关于本项目</a> ·
   <a href="#功能说明与界面展示">界面展示</a> ·
   <a href="#部署方式">部署方式</a> ·
-  <a href="#使用流程">使用流程</a> ·
-  <a href="#new-api-上游价格源">上游价格源</a>
+  <a href="#使用流程">使用流程</a>
 </p>
 
 </div>
 
 ---
 
+## 在线公开价格与规格源（免部署，每日自动更新）
+
+如果你只需要一份**实时准确、免部署、开箱即用**的 AI 模型价格、规格能力与实测性能数据源，可以直接使用本项目托管并每日自动同步的静态站点与 CDN 数据分支，**无需安装或部署任何服务**。
+
+- **在线索引与地址复制页（GitHub Pages）**：https://yardbirds0.github.io/new-api-pricemap/
+- **jsDelivr CDN（`data` 分支，国内网络推荐）**：`https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data`
+- **GitHub Raw（`data` 分支，实时无 CDN 缓存延迟）**：`https://raw.githubusercontent.com/yardbirds0/new-api-pricemap/data`
+
+> [!TIP]
+> **每日自动同步机制**：GitHub Actions 每天 **UTC 20:00（北京时间 04:00）** 自动拉取 **29 家原厂官方价格页**、**23 个官方免鉴权规格文档**、**OpenRouter 免 Key 通用规格**（已自动消除区域 +10% 溢价）、**实时 USD/CNY 汇率**、**中国法定节假日日历**及 **Artificial Analysis v3 实测吞吐与延迟**，校验无误后同时发布到 GitHub Pages 与独立的 [`data`](https://github.com/yardbirds0/new-api-pricemap/tree/data) 分支。两套访问地址下的所有文件路径完全一致。
+
+本站提供**两套完全隔离的公开接口**：
+1. **通用开放数据接口（`/api/v1/*`、`PRICING.md`）**：面向任意应用、脚本、计费系统、比价站与 AI Agent，**不含任何 New API 专用字段**。
+2. **New API 专用同步接口（`/api/newapi/*`、`/api/ratio_config`、`/api/pricing`）**：专为 New API 后台「获取上游价格」设计。
+
+---
+
+### 一、给其他项目 / 脚本 / AI Agent 直接使用（不含 New API 字段）
+
+#### 1. 可用文件清单
+
+将下方路径拼接到 `https://yardbirds0.github.io/new-api-pricemap` 或 `https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data` 即可直接访问：
+
+| 路径 | 用途 | 内容说明 |
+| :--- | :--- | :--- |
+| `/api/v1/meta.json` | 索引与增量校验 | 最新构建时间、当日实时汇率、厂商分片清单、每个文件的 `sha256` 与字节数、同步状态报告 |
+| `/api/v1/models-active.json` | 仅在售官方模型（推荐） | 排除已下架历史旧模型（410+ 在售原厂模型），适合线上系统与比价程序直接消费 |
+| `/api/v1/models.json` | 全量官方模型 | 全部 29 家原厂 610+ 官方模型（含 `legacy: true` 历史归档型号），含定价、分时、规格与性能 |
+| `/api/v1/vendors/{vendor}.json` | 按原厂分片 | 按需拉取单个厂商（如 `openai.json`、`anthropic.json`、`google-gemini.json`、`deepseek.json`） |
+| `/api/v1/channels.json` | 第三方渠道参考价 | OpenRouter、SiliconFlow 等 870+ 条渠道报价（`basis: "channel"`），含规格与性能，与官方价严格分离 |
+| `/api/v1/calendars.json` | 公开节假日日历 | 如 `cn-public-holidays`（法定节假日与调休补班日），配合分时价格的 `schedule.exclude_holidays` 使用 |
+| `/api/v1/pricing.csv` | CSV 价格与规格表 | 适合直接导入 Excel、Pandas、DuckDB 或数据库 |
+| `/PRICING.md` | Markdown 速查文档 | 适合人类直接查阅，或直接喂给 LLM / RAG / AI Agent 作为上下文 |
+
+#### 2. 核心数据约定
+
+- **金额一律采用十进制字符串**（如 `"0.75"`、`"3.75"`），单位固定为 `per_1m_tokens`（每百万 tokens），避免浮点数精度误差。
+- **原币种 + USD 双口径**：人民币计价的原厂模型（如 DeepSeek、通义千问、智谱 GLM、豆包等）在顶层保留 `currency: "CNY"` 原始报价，同时在 `pricing.usd` 中提供按当日实时汇率折算的 USD 价，方便跨厂统一比价。
+- **未知字段直接省略，绝不填 `0` 或 `false`**；未收录的规格或性能字段直接缺失，避免误判为免费或不支持。
+- **官方价与渠道价严格分离**：`models.json` / `models-active.json` 仅包含 `basis: "official"` 原厂官方模型，第三方渠道与集合商报价统一放在 `channels.json`（`basis: "channel"`）。
+- **规格合并与来源可追溯**：模型能力（`specs`）按 `official > service:* > openrouter > reference:*` 优先级合并，并在 `specs.sources` 标明实际来源；字段覆盖 `context_window`、`max_output_tokens`、`input_modalities`、`reasoning`、`reasoning_effort`、`function_calling`、`structured_outputs`、`prompt_caching`、`knowledge_cutoff` 等。
+- **实测性能（`performance`）**：自动拉取 Artificial Analysis Methodology v3.0 基准，提供 `output_tps`（输出速度）、`first_token_seconds`（首字延迟）、`median_e2e_seconds`（端到端中位耗时）。
+
+#### 3. 快速调用示例
+
+**先查 `meta.json` 校验变更，再按需拉取（curl）：**
+
+```bash
+# 1. 拉取约 2KB 的索引文件，检查 generated_at 与目标文件 sha256
+curl -s https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/meta.json
+
+# 2. 按需拉取单个厂商（例如 OpenAI）
+curl -s https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/vendors/openai.json
+```
+
+**Python（推荐使用 `Decimal` 精确计费）：**
+
+```python
+from decimal import Decimal
+import json, urllib.request
+
+url = "https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/models-active.json"
+data = json.loads(urllib.request.urlopen(url, timeout=15).read().decode("utf-8"))
+by_id = {m["id"]: m for m in data["models"]}
+
+m = by_id["gpt-6.1-sol"]
+input_usd = Decimal(m["pricing"]["usd"]["input"])    # 每百万输入 tokens 美元价
+output_usd = Decimal(m["pricing"]["usd"]["output"])  # 每百万输出 tokens 美元价
+ctx = m.get("specs", {}).get("context_window")       # 上下文窗口（未知时为 None）
+tps = m.get("performance", {}).get("output_tps")     # AA v3 实测输出速度（tok/s）
+print(m["id"], input_usd, output_usd, ctx, tps)
+```
+
+**Node.js / TypeScript：**
+
+```ts
+const base = "https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data";
+const meta = await fetch(`${base}/api/v1/meta.json`).then((r) => r.json());
+const { models } = await fetch(`${base}/api/v1/models-active.json`).then((r) => r.json());
+console.log(`更新时间: ${meta.generated_at}, 在售模型数: ${models.length}, 汇率: ${meta.exchange_rate.rate}`);
+```
+
+<details>
+<summary>点击展开单条模型 JSON 结构示例（<code>/api/v1/models-active.json</code>）</summary>
+
+```json
+{
+  "id": "gpt-6.1-sol",
+  "display_name": "GPT-6.1 Sol",
+  "publisher": "openai",
+  "source_id": "openai",
+  "basis": "official",
+  "released_at": "2026-09-29",
+  "legacy": false,
+  "pricing": {
+    "currency": "USD",
+    "unit": "per_1m_tokens",
+    "input": "2",
+    "output": "10",
+    "cache_read": "0.1",
+    "cache_write": "2.5",
+    "usd": {
+      "input": "2",
+      "output": "10",
+      "cache_read": "0.1",
+      "cache_write": "2.5"
+    },
+    "observed_at": "2026-11-30T13:36:00Z"
+  },
+  "specs": {
+    "context_window": 1050000,
+    "max_input_tokens": 922000,
+    "max_output_tokens": 128000,
+    "input_modalities": ["text", "image"],
+    "output_modalities": ["text"],
+    "reasoning": true,
+    "reasoning_effort": ["low", "medium", "high", "xhigh", "max"],
+    "function_calling": true,
+    "structured_outputs": true,
+    "prompt_caching": true,
+    "knowledge_cutoff": "2026-04-30",
+    "sources": ["official"]
+  },
+  "performance": {
+    "source": "artificial-analysis",
+    "methodology": "v3",
+    "output_tps": 50.74,
+    "first_token_seconds": 138.3,
+    "first_answer_token_seconds": 138.3,
+    "median_e2e_seconds": 316.5
+  }
+}
+```
+
+</details>
+
+更完整的字段说明与维护者自动化说明见 [`docs/PUBLIC-DATA.md`](./docs/PUBLIC-DATA.md)。
+
+---
+
+### 二、给 New API 站长同步上游价格
+
+如果你是 New API 站长，无需部署管理面板，直接在 New API 管理后台打开 **「获取上游价格 → 选择价格来源」** 即可一键同步纯原厂官方倍率表：
+
+- **方式 A（推荐，同步端点选 `custom`）**：直接粘贴下表中的任意完整 URL（国内服务器可将域名替换为 `https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data`）：
+
+| 预设类型 | 完整同步 URL | 适用场景 |
+| :--- | :--- | :--- |
+| **全量原厂 v1 表达式（推荐）** | `https://yardbirds0.github.io/new-api-pricemap/api/newapi/ratio_config-v1-base.json` | 全部原厂模型（含历史旧模型），支持峰谷分时与节假日 `billing_expr` 计费表达式 |
+| **仅在售原厂 v1 表达式** | `https://yardbirds0.github.io/new-api-pricemap/api/newapi/ratio_config-v1-active.json` | 仅包含官网现行在售原厂模型 |
+| **混合兼容模式** | `https://yardbirds0.github.io/new-api-pricemap/api/newapi/ratio_config-hybrid.json` | 常规模型使用数字倍率，分时优惠模型使用 `billing_expr` 表达式 |
+| **经典数字倍率** | `https://yardbirds0.github.io/new-api-pricemap/api/newapi/ratio_config-ratio.json` | 经典 `model_ratio` / `completion_ratio` / `cache_ratio` / `create_cache_ratio` 纯数字倍率 |
+
+- **方式 B（标准端点）**：左侧 API 地址填 `https://yardbirds0.github.io/new-api-pricemap`，右侧同步端点选择 `ratio_config` 或 `pricing`。
+
+---
+
+## 关于 PriceMap 管理面板（进阶自部署）
+
+如果你不仅需要公开价格数据，还希望在自己的 New API 站点上完成 **多渠道非标模型命名归并（`model_mapping`）**、**按模型自定义价格系数与多时段分时计费**、**写回前差价对比与按单回退**，或者使用 **内置智能体巡检价格与维护私有价格源**，可以自托管部署完整的 PriceMap Web 管理面板。
+
 ## 核心功能
 
-1. **官方价格采集与原文留档**
-   内置 OpenAI、Anthropic、Google Gemini、Meta Muse、DeepSeek、xAI、Amazon Nova、阿里百炼、智谱 GLM、Moonshot Kimi、MiniMax、火山方舟、腾讯混元、百度千帆、Mistral、Perplexity、Inception、Writer、Cohere 等 **29 家原厂**价格源与 **590+ 官方标准模型**定价。每个厂商支持分别配置价格获取 URL 与发布日期 URL，按时间留存获取记录与 Markdown 原文对照，同时保留官网已下架的历史旧版模型，并提供集合商报价供比价参考。
+1. **官方价格、规格与性能采集留档**
+   内置 OpenAI、Anthropic、Google Gemini、Meta Muse、DeepSeek、xAI、Amazon Nova、阿里百炼、智谱 GLM、Moonshot Kimi、MiniMax、火山方舟、腾讯混元、百度千帆、Mistral、Perplexity、Inception、Writer、Cohere 等 **29 家原厂**价格源与 **610+ 官方标准模型**。每个厂商支持分别配置价格 URL、发布日期 URL 与官方规格入口，按时间留存抓取历史与 Markdown 原文快照，保留已下架历史旧模型，并支持接入 OpenRouter 免 Key 交叉核验与 Artificial Analysis v3 实测性能。
 
-2. **官方模型检索与排序**
-   按行展示模型的输入、输出、缓存读取、缓存写入单价与发布时间，含分时优惠的模型自动展开各时段价格。列表默认按官方价格源顺序与发布时间倒序排列（同厂商内最新发布的模型置顶），支持按模型名称、发布时间或任意价格项升/降序排列。
+2. **官方模型检索、能力对照与排序**
+   按行展示模型的输入、输出、缓存读取、缓存写入单价、发布时间、上下文窗口与实测吞吐，含分时优惠的模型自动展开峰谷时段价格。列表默认按厂商优先级与发布时间倒序排列（最新发布的模型置顶），支持按模型名称、发布时间或任意价格项升/降序排列。
 
 3. **渠道模型映射与出站归并**
    拉取 New API 站点渠道与已配置模型，支持探测渠道上游 `/v1/models` 发现新增模型；自动识别渠道前缀与日期后缀，按名称相似度推荐对应的官方标准模型 ID，更新渠道 `model_mapping` 并按标准出站模型汇总承载渠道。
 
 4. **倍率换算、分时计费与历史回退**
-   按 `$2 / 1M tokens = 1 倍率` 基准换算输入（`ModelRatio`）、输出（`CompletionRatio`）、缓存读（`CacheRatio`）、缓存写（`CreateCacheRatio`）倍率；人民币计价模型自动按实时汇率折算为美元单价，支持按模型设置价格系数（如 `1.0x`、`0.8x`、`1.2x`）与多时段计费规则（自动编译 `billing_setting.billing_expr`）。每次写回前自动备份远端原值，支持在历史记录中按单回退。
+   按 `$2 / 1M tokens = 1 倍率` 基准换算输入（`ModelRatio`）、输出（`CompletionRatio`）、缓存读（`CacheRatio`）、缓存写（`CreateCacheRatio`）倍率；人民币计价模型自动按实时汇率折算为美元单价，支持按模型设置价格系数（如 `1.0x`、`0.8x`、`1.2x`）与多时段/节假日计费规则（自动编译 `billing_setting.billing_expr`）。每次写回前自动备份远端原值，支持在历史记录中按单回退。
 
 5. **智能体辅助与调用记录**
    直接使用当前 New API 站点的推理 Key（`sk-...`）调用已接入模型，执行官方目录查询、映射检查与改价预览；涉及远端变更的操作均先生成预览单，确认后才执行写回。「请求记录」页按时间记录每次模型调用的渠道、推理档位、耗时、首字延迟（TTFT）、TPS、输入/输出 Token 与缓存命中率。
@@ -57,7 +221,7 @@
 ### 1. 倍率换算、分时计费与写回回退
 
 - **倍率与汇率折算**：统一计算输入、输出、缓存读、缓存写四项倍率参数；人民币定价模型支持实时拉取或手动指定美元汇率折算，并可按模型单独调整价格系数。
-- **分时计费表达式编译**：可为模型添加多个计费时段（时区、起止时间与对应单价），自动生成并写回 New API 的 `billing_setting.billing_expr` 表达式。
+- **分时计费表达式编译**：可为模型添加多个计费时段（时区、起止时间、节假日排除与对应单价），自动生成并写回 New API 的 `billing_setting.billing_expr` 表达式。
 - **差价对比与按单回退**：写回前逐项标出高于现价、低于现价与新增设价字段，写回后自动回读核验；如需撤销，可在「写回历史记录与回退」中按变更单恢复原配置。
 
 <table>
@@ -164,7 +328,7 @@
 
 ### 4. 官方价格源与官方模型列表
 
-- **价格与发布日期双路径获取**：支持为各原厂配置价格文档 URL 与发布说明 URL，同步拉取单价与模型发布时间，并在抽屉中切换查看渲染视图、Markdown 原文及历史获取记录。
+- **价格、发布日期与规格多入口获取**：支持为各原厂配置价格文档 URL、发布说明 URL 与官方规格入口，同步拉取单价、发布时间与能力规格，并在抽屉中切换查看渲染视图、Markdown 原文及历史获取记录。
 - **筛选与排序**：支持按价格源、厂商、币种、在售/历史状态筛选；默认按厂商优先级与发布时间倒序展示，也可按模型名称、发布时间或输入、输出、缓存读、缓存写单价升/降序排列。
 
 <table>
@@ -300,7 +464,7 @@ npm --prefix web test
 | `PRICEMAP_ADMIN_PASS` | `-admin-pass` | 空 | 管理员密码；未设置时服务器模式首次启动自动生成随机初始密码 |
 | `PRICEMAP_ALLOW_WEB_SETUP` | `-allow-web-setup` | `auto` | 是否允许首次通过网页创建管理员账号（`auto` / `true` / `false`） |
 | `GOMEMLIMIT` | — | `256MiB` | Go 运行时软内存上限 |
-| `MANAGER_API_TOKEN` | — | 空 | 可选：外部脚本调用 `/api/v1/*` 接口的 `Bearer` 令牌 |
+| `MANAGER_API_TOKEN` | — | 空 | 可选：外部脚本调用本地管理接口的 `Bearer` 令牌 |
 | `HTTPS_PROXY` / `HTTP_PROXY` | — | 空 | 可选：拉取海外厂商官方文档时使用的网络代理 |
 
 ---
@@ -364,7 +528,7 @@ flowchart LR
 
 ### 3. 按需刷新官方价格源
 
-进入 **「定价与来源 → 官方价格源」**。内置价格清单可直接用于映射与算价；当原厂发布新模型或调价时，点击对应厂商的 **「获取价格」**（或顶部 **「全量同步价格」**）即可同时拉取价格文档与发布日期并留存历史版本。
+进入 **「定价与来源 → 官方价格源」**。内置价格清单可直接用于映射与算价；当原厂发布新模型或调价时，点击对应厂商的 **「获取价格」**（或顶部 **「全量同步价格」**）即可同时拉取价格文档、发布日期与官方规格并留存历史版本。
 
 ### 4. 归并渠道模型映射
 
@@ -373,21 +537,3 @@ flowchart LR
 ### 5. 核对差价并写回倍率
 
 进入 **「网关接入 → 倍率写回」**，核对出站模型目标单价、实时汇率与分时时段设置，点击单行 **「确认写回」** 或右上角 **「确认写回变动」** 批量同步至 New API。如需撤销修改，打开右上角 **「历史记录与回退」** 选择对应变更单回退。
-
----
-
-## New API 上游价格源
-
-如果不部署管理面板、仅需在 New API 后台直接同步一份纯原厂官方倍率表，可直接使用本项目托管并每日自动更新的静态上游价格源：
-
-- **价格源根地址**：`https://yardbirds0.github.io/new-api-pricemap`
-
-在 New API 管理后台 **「获取上游价格 → 选择价格来源」** 中可按需选用以下端点：
-
-| 同步方式 | 端点路径 / 完整地址 | 说明 |
-| :--- | :--- | :--- |
-| **标准 `ratio_config`** | API 地址填 `https://yardbirds0.github.io/new-api-pricemap`，同步端点选 `ratio_config` | 标准倍率配置接口（对应 `/api/ratio_config`） |
-| **标准 `pricing`** | API 地址填 `https://yardbirds0.github.io/new-api-pricemap`，同步端点选 `pricing` | 标准模型列表定价接口（对应 `/api/pricing`） |
-| **自定义 `custom`（v1 推荐）** | `https://yardbirds0.github.io/new-api-pricemap/api/newapi/ratio_config-v1-base.json` | 原厂模型输入/输出/缓存计费与分时表达式（含历史旧版模型） |
-| **自定义 `custom`（仅现行在售）** | `https://yardbirds0.github.io/new-api-pricemap/api/newapi/ratio_config-v1-active.json` | 仅包含官网现行在售原厂模型 |
-| **自定义 `custom`（经典数字倍率）** | `https://yardbirds0.github.io/new-api-pricemap/api/newapi/ratio_config-ratio.json` | 标准数字倍率（`model_ratio` / `completion_ratio` / `cache_ratio` / `create_cache_ratio`） |
