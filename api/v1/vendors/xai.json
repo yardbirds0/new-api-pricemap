@@ -3,30 +3,31 @@
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.6639",
+    "rate": "6.6676",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-11-30T14:34:12Z",
+  "generated_at": "2026-12-01T09:17:22Z",
   "models": [
     {
       "basis": "official",
       "id": "grok-4.7",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-11-30T14:34:11.334446053Z",
-        "first_answer_token_seconds": 43.97,
-        "first_token_seconds": 43.97,
-        "median_e2e_seconds": 56.42,
+        "checked_at": "2026-12-01T09:17:21.677960552Z",
+        "first_answer_token_seconds": 48.47,
+        "first_token_seconds": 48.47,
+        "median_e2e_seconds": 62.42,
         "methodology": "v3",
-        "output_tps": 76.05,
+        "output_tps": 75.93,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.5",
         "currency": "USD",
         "input": "2",
-        "observed_at": "2026-11-30T14:33:35.372219761Z",
+        "observed_at": "2026-11-14T06:42:28.0159334Z",
         "output": "6",
+        "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
           "cache_read": "0.5",
@@ -67,27 +68,29 @@
           "reference:models-dev"
         ],
         "structured_outputs": true
-      }
+      },
+      "stale": true
     },
     {
       "basis": "official",
       "id": "grok-4.6",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-11-30T14:34:11.334446053Z",
-        "first_answer_token_seconds": 21.5,
-        "first_token_seconds": 21.5,
-        "median_e2e_seconds": 39.57,
+        "checked_at": "2026-12-01T09:17:21.677960552Z",
+        "first_answer_token_seconds": 22.16,
+        "first_token_seconds": 22.16,
+        "median_e2e_seconds": 41.54,
         "methodology": "v3",
-        "output_tps": 77.21,
+        "output_tps": 76.26,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.5",
         "currency": "USD",
         "input": "2",
-        "observed_at": "2026-11-30T14:33:35.371960951Z",
+        "observed_at": "2026-11-14T06:42:28.0243185Z",
         "output": "6",
+        "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
           "cache_read": "0.5",
@@ -121,27 +124,29 @@
           "reference:models-dev"
         ],
         "structured_outputs": true
-      }
+      },
+      "stale": true
     },
     {
       "basis": "official",
       "id": "grok-4.5",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-11-30T14:34:11.334446053Z",
-        "first_answer_token_seconds": 6.49,
-        "first_token_seconds": 6.49,
-        "median_e2e_seconds": 14.44,
+        "checked_at": "2026-12-01T09:17:21.677960552Z",
+        "first_answer_token_seconds": 6.21,
+        "first_token_seconds": 6.21,
+        "median_e2e_seconds": 15.16,
         "methodology": "v3",
-        "output_tps": 75.47,
+        "output_tps": 74.46,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.3",
         "currency": "USD",
         "input": "2",
-        "observed_at": "2026-11-30T14:33:35.3717221Z",
+        "observed_at": "2026-11-14T06:42:28.0149273Z",
         "output": "6",
+        "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
           "cache_read": "0.3",
@@ -174,7 +179,8 @@
           "reference:models-dev"
         ],
         "structured_outputs": true
-      }
+      },
+      "stale": true
     },
     {
       "basis": "official",
@@ -224,20 +230,21 @@
       "id": "grok-4.3",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-11-30T14:34:11.334446053Z",
-        "first_answer_token_seconds": 15.45,
-        "first_token_seconds": 15.45,
-        "median_e2e_seconds": 33.04,
+        "checked_at": "2026-12-01T09:17:21.677960552Z",
+        "first_answer_token_seconds": 15.42,
+        "first_token_seconds": 15.42,
+        "median_e2e_seconds": 32.33,
         "methodology": "v3",
-        "output_tps": 82.01,
+        "output_tps": 80.87,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.2",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-11-30T14:33:35.371446302Z",
+        "observed_at": "2026-11-14T06:42:28.0149273Z",
         "output": "2.5",
+        "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
           "cache_read": "0.2",
@@ -270,7 +277,8 @@
           "reference:models-dev"
         ],
         "structured_outputs": true
-      }
+      },
+      "stale": true
     },
     {
       "basis": "official",
@@ -280,8 +288,9 @@
         "cache_read": "0.2",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-11-30T14:33:35.369827125Z",
+        "observed_at": "2026-11-14T06:42:28.0169436Z",
         "output": "2.5",
+        "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
           "cache_read": "0.2",
@@ -311,7 +320,8 @@
           "reference:models-dev"
         ],
         "structured_outputs": true
-      }
+      },
+      "stale": true
     },
     {
       "basis": "official",
@@ -321,8 +331,9 @@
         "cache_read": "0.2",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-11-30T14:33:35.370334634Z",
+        "observed_at": "2026-11-14T06:42:28.0200438Z",
         "output": "2.5",
+        "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
           "cache_read": "0.2",
@@ -352,7 +363,8 @@
           "reference:models-dev"
         ],
         "structured_outputs": true
-      }
+      },
+      "stale": true
     },
     {
       "basis": "official",
@@ -362,8 +374,9 @@
         "cache_read": "0.2",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-11-30T14:33:35.370937812Z",
+        "observed_at": "2026-11-14T06:42:28.0254947Z",
         "output": "2.5",
+        "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
           "cache_read": "0.2",
@@ -393,27 +406,29 @@
           "reference:models-dev"
         ],
         "structured_outputs": true
-      }
+      },
+      "stale": true
     },
     {
       "basis": "official",
       "id": "grok-4.20-non-reasoning",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-11-30T14:34:11.334446053Z",
-        "first_answer_token_seconds": 1.16,
-        "first_token_seconds": 1.16,
-        "median_e2e_seconds": 4.02,
+        "checked_at": "2026-12-01T09:17:21.677960552Z",
+        "first_answer_token_seconds": 1.13,
+        "first_token_seconds": 1.13,
+        "median_e2e_seconds": 4.16,
         "methodology": "v3",
-        "output_tps": 124.85,
+        "output_tps": 127.24,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.2",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-11-30T14:33:35.370071431Z",
+        "observed_at": "2026-11-14T06:42:28.0179415Z",
         "output": "2.5",
+        "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
           "cache_read": "0.2",
@@ -423,7 +438,8 @@
       },
       "publisher": "xai",
       "released_at": "2026-03-09",
-      "source_id": "xai"
+      "source_id": "xai",
+      "stale": true
     },
     {
       "basis": "official",
@@ -433,8 +449,9 @@
         "cache_read": "0.2",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-11-30T14:33:35.370744789Z",
+        "observed_at": "2026-11-14T06:42:28.0210388Z",
         "output": "2.5",
+        "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
           "cache_read": "0.2",
@@ -444,27 +461,29 @@
       },
       "publisher": "xai",
       "released_at": "2026-03-09",
-      "source_id": "xai"
+      "source_id": "xai",
+      "stale": true
     },
     {
       "basis": "official",
       "id": "grok-4.20",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-11-30T14:34:11.334446053Z",
-        "first_answer_token_seconds": 7.33,
-        "first_token_seconds": 7.33,
-        "median_e2e_seconds": 15.86,
+        "checked_at": "2026-12-01T09:17:21.677960552Z",
+        "first_answer_token_seconds": 7.41,
+        "first_token_seconds": 7.41,
+        "median_e2e_seconds": 15.74,
         "methodology": "v3",
-        "output_tps": 145.01,
+        "output_tps": 143.98,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.2",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-11-30T14:33:35.370579285Z",
+        "observed_at": "2026-11-14T06:42:28.0210388Z",
         "output": "2.5",
+        "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
           "cache_read": "0.2",
@@ -494,7 +513,8 @@
           "openrouter"
         ],
         "structured_outputs": true
-      }
+      },
+      "stale": true
     },
     {
       "basis": "official",
@@ -504,8 +524,9 @@
         "cache_read": "0.2",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-11-30T14:33:35.371206175Z",
+        "observed_at": "2026-11-14T06:42:28.0264938Z",
         "output": "2.5",
+        "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
           "cache_read": "0.2",
@@ -534,7 +555,8 @@
           "openrouter"
         ],
         "structured_outputs": true
-      }
+      },
+      "stale": true
     },
     {
       "basis": "official",
@@ -594,7 +616,7 @@
         }
       },
       "publisher": "xai",
-      "released_at": "2025-02-18",
+      "released_at": "2025-02-17",
       "source_id": "xai"
     },
     {
@@ -670,7 +692,7 @@
         }
       },
       "publisher": "xai",
-      "released_at": "2024-12",
+      "released_at": "2024-12-12",
       "source_id": "xai"
     },
     {

@@ -1,12 +1,12 @@
 {
-  "active_count": 8,
+  "active_count": 7,
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.6639",
+    "rate": "6.6676",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-11-30T14:34:12Z",
+  "generated_at": "2026-12-01T09:17:22Z",
   "models": [
     {
       "basis": "official",
@@ -17,8 +17,9 @@
         "cache_read": "0.01",
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-11-30T14:33:36.45225157Z",
+        "observed_at": "2026-11-14T06:42:09.1860465Z",
         "output": "0.4",
+        "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
           "cache_read": "0.01",
@@ -44,7 +45,8 @@
           "openrouter"
         ],
         "structured_outputs": true
-      }
+      },
+      "stale": true
     },
     {
       "basis": "official",
@@ -55,8 +57,9 @@
         "cache_read": "0.06",
         "currency": "USD",
         "input": "0.3",
-        "observed_at": "2026-11-30T14:33:36.450842653Z",
+        "observed_at": "2026-11-14T06:42:09.1833032Z",
         "output": "1.2",
+        "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
           "cache_read": "0.06",
@@ -82,7 +85,8 @@
           "openrouter"
         ],
         "structured_outputs": true
-      }
+      },
+      "stale": true
     },
     {
       "basis": "official",
@@ -90,12 +94,12 @@
       "id": "solar-pro-3",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-11-30T14:34:11.334446053Z",
-        "first_answer_token_seconds": 13.52,
-        "first_token_seconds": 1.72,
-        "median_e2e_seconds": 15.99,
+        "checked_at": "2026-12-01T09:17:21.677960552Z",
+        "first_answer_token_seconds": 16.32,
+        "first_token_seconds": 1.73,
+        "median_e2e_seconds": 15.9,
         "methodology": "v3",
-        "output_tps": 117.38,
+        "output_tps": 117.07,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -147,11 +151,11 @@
       "id": "solar-mini",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-11-30T14:34:11.334446053Z",
-        "first_answer_token_seconds": 0.82,
-        "first_token_seconds": 0.82,
+        "checked_at": "2026-12-01T09:17:21.677960552Z",
+        "first_answer_token_seconds": 0.84,
+        "first_token_seconds": 0.84,
         "methodology": "v3",
-        "output_tps": 54.55,
+        "output_tps": 54.54,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -179,7 +183,8 @@
       "pricing": {
         "currency": "USD",
         "input": "0.02",
-        "observed_at": "2026-11-30T14:33:36.453259908Z",
+        "observed_at": "2026-11-14T06:42:09.1890715Z",
+        "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.02"
@@ -187,7 +192,8 @@
       },
       "publisher": "upstage",
       "released_at": "2024-05",
-      "source_id": "upstage"
+      "source_id": "upstage",
+      "stale": true
     },
     {
       "basis": "official",
@@ -197,7 +203,8 @@
       "pricing": {
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-11-30T14:33:36.452426602Z",
+        "observed_at": "2026-11-14T06:42:09.18819Z",
+        "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.1"
@@ -205,28 +212,8 @@
       },
       "publisher": "upstage",
       "released_at": "2024-05",
-      "source_id": "upstage"
-    },
-    {
-      "basis": "official",
-      "display_name": "Solar Mini 4.5 Preview",
-      "id": "solar-mini-4.5-preview",
-      "legacy": false,
-      "pricing": {
-        "cache_read": "0.01",
-        "currency": "USD",
-        "input": "0.1",
-        "observed_at": "2026-11-30T14:33:36.451773498Z",
-        "output": "0.4",
-        "unit": "per_1m_tokens",
-        "usd": {
-          "cache_read": "0.01",
-          "input": "0.1",
-          "output": "0.4"
-        }
-      },
-      "publisher": "upstage",
-      "source_id": "upstage"
+      "source_id": "upstage",
+      "stale": true
     },
     {
       "basis": "official",
@@ -268,7 +255,7 @@
     }
   ],
   "schema_version": "1.0",
-  "total": 10,
+  "total": 9,
   "vendor": "upstage",
   "vendor_name": "Upstage / Solar"
 }

@@ -3,10 +3,10 @@
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.6639",
+    "rate": "6.6676",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-11-30T14:34:12Z",
+  "generated_at": "2026-12-01T09:17:22Z",
   "models": [
     {
       "basis": "official",
@@ -14,19 +14,19 @@
       "id": "mistral-large-4",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-11-30T14:34:11.334446053Z",
-        "first_answer_token_seconds": 45.15,
-        "first_token_seconds": 2.77,
-        "median_e2e_seconds": 29.11,
+        "checked_at": "2026-12-01T09:17:21.677960552Z",
+        "first_answer_token_seconds": 47.03,
+        "first_token_seconds": 2.72,
+        "median_e2e_seconds": 26.89,
         "methodology": "v3",
-        "output_tps": 93.52,
+        "output_tps": 91.15,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.07",
         "currency": "USD",
         "input": "0.7",
-        "observed_at": "2026-11-30T14:33:37.595339757Z",
+        "observed_at": "2026-12-01T09:16:39.063181478Z",
         "output": "2.1",
         "unit": "per_1m_tokens",
         "usd": {
@@ -71,7 +71,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.15",
-        "observed_at": "2026-11-30T14:33:37.59581464Z",
+        "observed_at": "2026-12-01T09:16:39.115973053Z",
         "output": "0.6",
         "unit": "per_1m_tokens",
         "usd": {
@@ -117,7 +117,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0",
-        "observed_at": "2026-11-30T14:33:37.598217509Z",
+        "observed_at": "2026-12-01T09:16:39.146729361Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0"
@@ -149,7 +149,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.2",
-        "observed_at": "2026-11-30T14:33:37.596024248Z",
+        "observed_at": "2026-12-01T09:16:39.144374172Z",
         "output": "0.2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -193,7 +193,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-11-30T14:33:37.597269803Z",
+        "observed_at": "2026-12-01T09:16:39.145599954Z",
         "output": "0.1",
         "unit": "per_1m_tokens",
         "usd": {
@@ -237,7 +237,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.15",
-        "observed_at": "2026-11-30T14:33:37.596748298Z",
+        "observed_at": "2026-12-01T09:16:39.144952091Z",
         "output": "0.15",
         "unit": "per_1m_tokens",
         "usd": {
@@ -275,55 +275,13 @@
     },
     {
       "basis": "official",
-      "display_name": "Codestral",
-      "id": "codestral-2508",
-      "legacy": false,
-      "pricing": {
-        "currency": "USD",
-        "input": "0.3",
-        "observed_at": "2026-11-30T14:33:37.59773655Z",
-        "output": "0.9",
-        "unit": "per_1m_tokens",
-        "usd": {
-          "input": "0.3",
-          "output": "0.9"
-        }
-      },
-      "publisher": "mistral",
-      "released_at": "2025-07-30",
-      "source_id": "mistral",
-      "specs": {
-        "batch": true,
-        "context_window": 128000,
-        "function_calling": true,
-        "input_modalities": [
-          "text"
-        ],
-        "lifecycle": "ga",
-        "max_output_tokens": 204800,
-        "open_weights": false,
-        "output_modalities": [
-          "text"
-        ],
-        "pdf_input": true,
-        "reasoning": false,
-        "sources": [
-          "service:mistral",
-          "openrouter",
-          "reference:models-dev"
-        ],
-        "structured_outputs": true
-      }
-    },
-    {
-      "basis": "official",
       "display_name": "Voxtral Small",
       "id": "voxtral-small-2507",
       "legacy": false,
       "pricing": {
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-11-30T14:33:37.597504212Z",
+        "observed_at": "2026-12-01T09:16:39.145995718Z",
         "output": "0.3",
         "unit": "per_1m_tokens",
         "usd": {
@@ -360,13 +318,57 @@
     },
     {
       "basis": "official",
+      "display_name": "Codestral",
+      "id": "codestral-2508",
+      "legacy": false,
+      "pricing": {
+        "currency": "USD",
+        "input": "0.3",
+        "observed_at": "2026-11-14T06:42:15.4448079Z",
+        "output": "0.9",
+        "stale": true,
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "0.3",
+          "output": "0.9"
+        }
+      },
+      "publisher": "mistral",
+      "released_at": "2025-07",
+      "source_id": "mistral",
+      "specs": {
+        "context_window": 128000,
+        "function_calling": true,
+        "input_modalities": [
+          "text",
+          "file"
+        ],
+        "lifecycle": "GA",
+        "max_output_tokens": 204800,
+        "open_weights": false,
+        "output_modalities": [
+          "text"
+        ],
+        "pdf_input": true,
+        "reasoning": false,
+        "sources": [
+          "service:mistral",
+          "openrouter",
+          "reference:models-dev"
+        ],
+        "structured_outputs": true
+      },
+      "stale": true
+    },
+    {
+      "basis": "official",
       "display_name": "Codestral Embed",
       "id": "codestral-embed-2505",
       "legacy": false,
       "pricing": {
         "currency": "USD",
         "input": "0.15",
-        "observed_at": "2026-11-30T14:33:37.597913929Z",
+        "observed_at": "2026-12-01T09:16:39.146287848Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.15"
@@ -398,7 +400,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-11-30T14:33:37.598074136Z",
+        "observed_at": "2026-12-01T09:16:39.146450553Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.1"
