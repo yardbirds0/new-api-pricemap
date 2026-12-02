@@ -14,8 +14,8 @@ on:
       - "go.sum"
       - ".github/workflows/publish-pricemap-pages.yml"
   schedule:
-    # 每日 UTC 20:00（北京时间 04:00）自动刷新公开官方价格、汇率、节假日、免 Key 规格与可选 AA 性能并发布
-    - cron: "0 20 * * *"
+    # 每日 UTC 19:23（北京时间 03:23，避开整点队列拥堵）自动刷新公开官方价格、汇率、节假日、免 Key 规格与可选 AA 性能并发布
+    - cron: "23 19 * * *"
   workflow_dispatch:
     inputs:
       refresh_sources:

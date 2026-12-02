@@ -29,16 +29,70 @@ func (p *UpstageProvider) AllowedHosts() []string {
 }
 
 var (
-	reUpstageCard   = regexp.MustCompile(`(?s)<div[^>]+class="[^"]*pricing-card-v2[^"]*"[^>]*>(.*?)</div></div></div></div>`)
-	reUpstageH4     = regexp.MustCompile(`(?i)<h4[^>]*>([^<]+)</h4>`)
-	reUpstageRate   = regexp.MustCompile(`(?i)data-rate="(input|cached|output)"[^>]*>([0-9]+(?:\.[0-9]+)?)<`)
-	reUpstageConfig = regexp.MustCompile(`modelTitle:\s*['"]([^'"]+)['"][^{]*?standard:\s*\[([^\]]+)\]`)
-	reQuotePrice    = regexp.MustCompile(`['"]\$?([0-9.]+)['"]`)
+	reUpstageCard      = regexp.MustCompile(`(?s)<div[^>]+class="[^"]*pricing-card-v2[^"]*"[^>]*>(.*?)</div></div></div></div>`)
+	reUpstageH4        = regexp.MustCompile(`(?i)<h4[^>]*>([^<]+)</h4>`)
+	reUpstageRate      = regexp.MustCompile(`(?i)data-rate="(input|cached|output)"[^>]*>([0-9]+(?:\.[0-9]+)?)<`)
+	reUpstageConfig    = regexp.MustCompile(`modelTitle:\s*['"]([^'"]+)['"][^{]*?standard:\s*\[([^\]]+)\]`)
+	reQuotePrice       = regexp.MustCompile(`['"]\$?([0-9.]+)['"]`)
+	reUpstageMDSource  = regexp.MustCompile(`(?mi)^>\s*Source:\s*/docs/models/([a-z0-9][a-z0-9._-]+)`)
+	reUpstageMDTitle   = regexp.MustCompile(`(?m)^#\s+([^\n]+)`)
+	reUpstageMDPrice   = regexp.MustCompile(`(?mi)^-\s*\*\*Price\*\*:\s*(?:\$([0-9]+(?:\.[0-9]+)?)\s*/\s*1M\s*tokens|(Free))\s*\((Input|Output|Cached)\s+Token\)`)
 )
 
 func (p *UpstageProvider) Parse(body, url string) ([]collectors.ExtractedModel, error) {
 	seen := map[string]bool{}
 	var models []collectors.ExtractedModel
+
+	// 0. Parse Upstage Console official model-card Markdown (console.upstage.ai/docs/models/*.md)
+	if srcM := reUpstageMDSource.FindStringSubmatch(body); srcM != nil {
+		modelID := strings.ToLower(strings.TrimSpace(srcM[1]))
+		if modelID != "" && !strings.HasPrefix(modelID, "document-") && !strings.HasPrefix(modelID, "information-") && !strings.HasPrefix(modelID, "prebuilt-") {
+			dispName := modelID
+			if tm := reUpstageMDTitle.FindStringSubmatch(body); tm != nil {
+				if dn := strings.TrimSpace(tm[1]); dn != "" {
+					dispName = dn
+				}
+			}
+			var comps []collectors.ExtractedComponent
+			seenDim := map[string]bool{}
+			for _, pm := range reUpstageMDPrice.FindAllStringSubmatch(body, -1) {
+				amt := strings.TrimSpace(pm[1])
+				if amt == "" && strings.EqualFold(strings.TrimSpace(pm[2]), "free") {
+					amt = "0"
+				}
+				if amt == "" {
+					continue
+				}
+				dim := ""
+				switch strings.ToLower(strings.TrimSpace(pm[3])) {
+				case "input":
+					dim = "input"
+				case "output":
+					dim = "output"
+				case "cached":
+					dim = "cache_read"
+				}
+				if dim == "" || seenDim[dim] {
+					continue
+				}
+				seenDim[dim] = true
+				comps = append(comps, collectors.ExtractedComponent{
+					Dimension: dim,
+					Amount:    amt,
+					UnitSize:  "1000000",
+					Unit:      "token",
+				})
+			}
+			if len(comps) > 0 {
+				return []collectors.ExtractedModel{{
+					OfficialID:  modelID,
+					DisplayName: dispName,
+					Currency:    "USD",
+					Components:  comps,
+				}}, nil
+			}
+		}
+	}
 
 	// 1. Parse Webflow CMS pricing cards (<div class="pricing-card-v2"> ... data-rate="input|cached|output">)
 	cardStarts := regexp.MustCompile(`class="[^"]*pricing-card-v2[^"]*"`).FindAllStringIndex(body, -1)

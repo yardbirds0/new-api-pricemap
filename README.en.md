@@ -45,7 +45,7 @@ If you just want a clean, up-to-date dataset of AI model pricing, model capabili
 - **GitHub Raw (`data` branch, zero CDN cache lag)**: `https://raw.githubusercontent.com/yardbirds0/new-api-pricemap/data`
 
 > [!TIP]
-> **Automated Daily Sync**: GitHub Actions runs daily at **UTC 20:00 (04:00 Beijing Time)** to fetch **29 first-party vendor pricing docs**, **23 unauthenticated official model spec docs**, **OpenRouter key-free capability fallbacks** (with regional +10% surcharges normalized out), **live USD/CNY exchange rates**, **public holiday calendars**, and **Artificial Analysis v3 throughput & latency benchmarks**, then publishes identical file layouts to both GitHub Pages and the dedicated [`data`](https://github.com/yardbirds0/new-api-pricemap/tree/data) branch.
+> **Automated Daily Sync**: GitHub Actions runs daily at **UTC 19:23 (03:23 Beijing Time)** to fetch **29 first-party vendor pricing docs**, **24 unauthenticated official model spec docs**, **OpenRouter key-free capability fallbacks** (with regional +10% surcharges normalized out), **live USD/CNY exchange rates**, **public holiday calendars**, and **Artificial Analysis v3 throughput & latency benchmarks**, then publishes identical file layouts to both GitHub Pages and the dedicated [`data`](https://github.com/yardbirds0/new-api-pricemap/tree/data) branch.
 
 Two cleanly separated public feeds are hosted under the same base URL:
 1. **General-Purpose Open Data (`/api/v1/*`, `PRICING.md`)**: Built for any application, billing engine, script, comparison site, or AI Agent — **strictly zero New API-specific fields**.

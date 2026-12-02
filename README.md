@@ -45,7 +45,7 @@
 - **GitHub Raw（`data` 分支，实时无 CDN 缓存延迟）**：`https://raw.githubusercontent.com/yardbirds0/new-api-pricemap/data`
 
 > [!TIP]
-> **每日自动同步机制**：GitHub Actions 每天 **UTC 20:00（北京时间 04:00）** 自动拉取 **29 家原厂官方价格页**、**23 个官方免鉴权规格文档**、**OpenRouter 免 Key 通用规格**（已自动消除区域 +10% 溢价）、**实时 USD/CNY 汇率**、**中国法定节假日日历**及 **Artificial Analysis v3 实测吞吐与延迟**，校验无误后同时发布到 GitHub Pages 与独立的 [`data`](https://github.com/yardbirds0/new-api-pricemap/tree/data) 分支。两套访问地址下的所有文件路径完全一致。
+> **每日自动同步机制**：GitHub Actions 每天 **UTC 19:23（北京时间 03:23）** 自动拉取 **29 家原厂官方价格页**、**24 个官方免鉴权规格文档**、**OpenRouter 免 Key 通用规格**（已自动消除区域 +10% 溢价）、**实时 USD/CNY 汇率**、**中国法定节假日日历**及 **Artificial Analysis v3 实测吞吐与延迟**，校验无误后同时发布到 GitHub Pages 与独立的 [`data`](https://github.com/yardbirds0/new-api-pricemap/tree/data) 分支。两套访问地址下的所有文件路径完全一致。
 
 本站提供**两套完全隔离的公开接口**：
 1. **通用开放数据接口（`/api/v1/*`、`PRICING.md`）**：面向任意应用、脚本、计费系统、比价站与 AI Agent，**不含任何 New API 专用字段**。

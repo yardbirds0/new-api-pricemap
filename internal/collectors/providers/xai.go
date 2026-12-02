@@ -22,12 +22,13 @@ func (p *XAIProvider) Name() string { return "xAI / Grok" }
 
 func (p *XAIProvider) DefaultURLs() []string {
 	return []string{
+		"https://docs.grok.com/developers/models",
 		"https://docs.x.ai/developers/models",
 	}
 }
 
 func (p *XAIProvider) AllowedHosts() []string {
-	return []string{"docs.x.ai", "api.x.ai"}
+	return []string{"docs.grok.com", "docs.x.ai", "api.x.ai"}
 }
 
 type xaiPublicModelsPayload struct {
@@ -276,7 +277,7 @@ var (
 )
 
 func (p *XAIProvider) DefaultReleaseURLs() []string {
-	return []string{"https://docs.x.ai/developers/release-notes.md"}
+	return []string{"https://docs.grok.com/developers/release-notes.md"}
 }
 
 func (p *XAIProvider) ParseReleaseDates(body, url string) (map[string]string, error) {

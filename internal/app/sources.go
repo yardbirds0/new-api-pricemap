@@ -137,6 +137,8 @@ func (a *App) fetchSourceEvidence(ctx context.Context, source Resource, raw stri
 		return nil, e
 	}
 	req.Header.Set("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36")
+	req.Header.Set("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8")
+	req.Header.Set("Accept-Language", "en-US,en;q=0.9")
 	var secret string
 	if auth := str(object(target, "auth"), "type"); auth != "" {
 		base, _ := url.Parse(str(target, "url"))

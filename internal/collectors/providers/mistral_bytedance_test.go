@@ -76,3 +76,44 @@ func TestBytedanceArkRouterMDContentParse(t *testing.T) {
 		t.Fatalf("expected peak/offpeak split for deepseek-v4-1-flash, got %+v", comps)
 	}
 }
+
+func TestXAIAllowsDocsGrokAndUpstageConsoleMarkdownParse(t *testing.T) {
+	xai := &XAIProvider{}
+	foundGrok := false
+	for _, h := range xai.AllowedHosts() {
+		if h == "docs.grok.com" {
+			foundGrok = true
+			break
+		}
+	}
+	if !foundGrok {
+		t.Fatalf("expected docs.grok.com in XAIProvider.AllowedHosts, got %+v", xai.AllowedHosts())
+	}
+
+	upstageMD := `> For the complete documentation index, see [/llms.txt](/llms.txt).
+
+# Solar Decide
+
+> Source: /docs/models/solar-decide
+
+- **Intelligence**: 4 (Higher)
+- **Price**: $0.1/1M tokens (Input Token)
+- **Price**: Free (Output Token)
+- **Price**: $0.1/1M tokens (Cached Token)
+`
+	up := &UpstageProvider{}
+	models, err := up.Parse(upstageMD, "https://console.upstage.ai/docs/models/solar-decide.md")
+	if err != nil || len(models) != 1 {
+		t.Fatalf("expected 1 Upstage model from console .md, got len=%d err=%v", len(models), err)
+	}
+	if models[0].OfficialID != "solar-decide" || models[0].DisplayName != "Solar Decide" {
+		t.Fatalf("unexpected Upstage model metadata: %+v", models[0])
+	}
+	byDim := map[string]string{}
+	for _, c := range models[0].Components {
+		byDim[c.Dimension] = c.Amount
+	}
+	if byDim["input"] != "0.1" || byDim["output"] != "0" || byDim["cache_read"] != "0.1" {
+		t.Fatalf("unexpected Upstage console .md prices: %+v", byDim)
+	}
+}

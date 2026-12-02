@@ -495,7 +495,7 @@
       },
       "pricing": {
         "urls": [
-          "https://docs.x.ai/developers/models"
+          "https://docs.grok.com/developers/models"
         ],
         "retrieval": "http_get",
         "format": "markdown_or_html",
@@ -545,7 +545,7 @@
       "enabled": true,
       "release_dates": {
         "urls": [
-          "https://docs.x.ai/developers/release-notes.md"
+          "https://docs.grok.com/developers/release-notes.md"
         ],
         "retrieval": "http_get",
         "format": "markdown_or_html"
@@ -554,7 +554,7 @@
         {
           "id": "model-specs",
           "role": "capabilities",
-          "url": "https://docs.x.ai/developers/models.md",
+          "url": "https://docs.grok.com/developers/models.md",
           "parser": {
             "type": "table",
             "id_field": "Model",
@@ -2068,7 +2068,12 @@
       },
       "pricing": {
         "urls": [
-          "https://www.upstage.ai/pricing/api"
+          "https://www.upstage.ai/pricing/api",
+          "https://console.upstage.ai/docs/models/solar-pro-4.md",
+          "https://console.upstage.ai/docs/models/solar-mini-4.md",
+          "https://console.upstage.ai/docs/models/solar-mini-4-5-preview.md",
+          "https://console.upstage.ai/docs/models/solar-decide.md",
+          "https://console.upstage.ai/docs/models/solar-decide-flash.md"
         ],
         "retrieval": "http_get",
         "format": "auto_json_markdown_html",
@@ -2110,8 +2115,19 @@
         {
           "id": "model-specs",
           "role": "capabilities",
-          "url": "",
-          "parser": {}
+          "url": "https://console.upstage.ai/docs/llms.txt",
+          "parser": {
+            "type": "index",
+            "link_pattern": "^/docs/models/solar-[a-z0-9-]+\\.md$",
+            "detail": {
+              "type": "document",
+              "id_pattern": "(?mi)^>\\s*Source:\\s*/docs/models/([a-z0-9][a-z0-9._-]+)",
+              "fields": {
+                "context_window": "(?mi)^-\\s*([0-9][0-9,.]*\\s*[KkMm])\\s+context length",
+                "knowledge_cutoff": "(?mi)^-\\s*([^\\n]+?)\\s+training data cut-off"
+              }
+            }
+          }
         }
       ]
     },

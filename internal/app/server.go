@@ -241,6 +241,29 @@ func (a *App) seed() error {
 					next["targets"] = curTargets
 				}
 			}
+			// Migrate deprecated bundled xAI docs.x.ai URLs (now redirecting to docs.grok.com).
+			if id == "xai" {
+				if pURLs := stringsFromField(object(next, "pricing"), "urls"); len(pURLs) == 1 && pURLs[0] == "https://docs.x.ai/developers/models" {
+					if bundledP := object(d, "pricing"); len(bundledP) > 0 {
+						next["pricing"] = clone(bundledP)
+					}
+				}
+				if rURLs := stringsFromField(object(next, "release_dates"), "urls"); len(rURLs) == 1 && rURLs[0] == "https://docs.x.ai/developers/release-notes.md" {
+					if bundledR := object(d, "release_dates"); len(bundledR) > 0 {
+						next["release_dates"] = clone(bundledR)
+					}
+				}
+				if curTargets := array(next, "targets"); len(curTargets) > 0 {
+					for i, rawT := range curTargets {
+						if tObj, ok := rawT.(map[string]any); ok && str(Object(tObj), "id") == "model-specs" && str(Object(tObj), "url") == "https://docs.x.ai/developers/models.md" {
+							tCopy := clone(Object(tObj))
+							tCopy["url"] = "https://docs.grok.com/developers/models.md"
+							curTargets[i] = tCopy
+						}
+					}
+					next["targets"] = curTargets
+				}
+			}
 			if encoded(next) != encoded(oldSource.Data) {
 				if _, e = a.store.Put("sources", id, next, oldSource.Version); e != nil && e != ErrConflict {
 					return e
