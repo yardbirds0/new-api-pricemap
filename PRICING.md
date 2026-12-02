@@ -1,8 +1,8 @@
 # PriceMap Open LLM Pricing & Specs
 
-- **Generated At (UTC)**: `2026-12-02T01:37:30Z`
+- **Generated At (UTC)**: `2026-12-02T01:42:03Z`
 - **Exchange Rate**: `1 USD = 6.6774 CNY`
-- **Active Official Models**: `411` across `29` vendors
+- **Active Official Models**: `415` across `29` vendors
 - **Machine-Readable JSON**: [`/api/v1/models.json`](./api/v1/models.json) · [`/api/v1/meta.json`](./api/v1/meta.json) · [`/api/v1/pricing.csv`](./api/v1/pricing.csv)
 
 > All prices are per 1M tokens in decimal strings. Missing fields indicate unknown/unreported (never zero).
@@ -363,18 +363,22 @@
 | `amazon.nova-micro-v1:0` | 2024-12-05 | $0.035 | $0.14 | $0.00875 | 128K | 5.1K | 218.84 tok/s |
 | `amazon.nova-pro-v1:0` | 2024-12-05 | $0.8 | $3.2 | $0.2 | 300K | 5.1K | 104.49 tok/s |
 
-## tencent-hunyuan (8)
+## tencent-hunyuan (12)
 
 | Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `hy4` | 2026-11-04 | ¥6 | ¥18 | ¥0.3 | — | 65.5K | 101.01 tok/s |
+| `hy4` | 2026-11-04 | ¥6 | ¥18 | ¥0.3 | — | 64K | 101.01 tok/s |
 | `hy4-preview` | 2026-08-28 | ¥6 | ¥18 | ¥0.3 | — | 64K | — |
-| `hy3` | 2026-07-06 | ¥1 | ¥4 | ¥0.25 | 262.1K | 128K | 64.08 tok/s |
-| `hy-mt2-lite` | 2026-05-21 | ¥0.3 | ¥1.2 | — | — | — | — |
-| `hy-mt2-plus` | 2026-05-21 | ¥0.5 | ¥2 | — | — | — | — |
-| `hy-mt2-pro` | 2026-05-21 | ¥0.5 | ¥2 | — | — | — | — |
+| `hy3` | 2026-07-06 | ¥1 | ¥4 | ¥0.25 | 256K | 128K | 64.08 tok/s |
+| `hy-mt2-lite` | 2026-05-21 | ¥0.3 | ¥1.2 | — | 8K | 4K | — |
+| `hy-mt2-plus` | 2026-05-21 | ¥0.5 | ¥2 | — | 8K | 4K | — |
+| `hy-mt2-pro` | 2026-05-21 | ¥0.5 | ¥2 | — | 8K | 4K | — |
 | `hunyuan-role-latest` | — | ¥2.4 | ¥9.6 | — | — | — | — |
-| `hy-role` | — | ¥2.4 | ¥9.6 | — | — | — | — |
+| `hy-mt3-lite` | — | ¥0.3 | ¥1.2 | — | 8K | 4K | — |
+| `hy-mt3-plus` | — | ¥0.5 | ¥2 | — | 8K | 4K | — |
+| `hy-mt3-pro` | — | ¥0.5 | ¥2 | — | 8K | 4K | — |
+| `hy-role` | — | ¥2.4 | ¥9.6 | — | 32K | 4K | — |
+| `hy4-flash` | — | ¥0.5 | ¥2 | ¥0.02 | — | 64K | — |
 
 ## stepfun (11)
 

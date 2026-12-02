@@ -6096,6 +6096,57 @@
       ]
     },
     {
+      "billing_expr": "tier(\"standard\", p * 0.044928 + c * 0.179711)",
+      "billing_mode": "tiered_expr",
+      "completion_ratio": 4,
+      "description": "Hy-MT3-Lite",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "hy-mt3-lite",
+      "model_price": 0,
+      "model_ratio": 0.022464,
+      "owner_by": "tencent-hunyuan",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 0.074879 + c * 0.299518)",
+      "billing_mode": "tiered_expr",
+      "completion_ratio": 4,
+      "description": "Hy-MT3-Plus",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "hy-mt3-plus",
+      "model_price": 0,
+      "model_ratio": 0.03744,
+      "owner_by": "tencent-hunyuan",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 0.074879 + c * 0.299518)",
+      "billing_mode": "tiered_expr",
+      "completion_ratio": 4,
+      "description": "Hy-MT3-Pro",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "hy-mt3-pro",
+      "model_price": 0,
+      "model_ratio": 0.03744,
+      "owner_by": "tencent-hunyuan",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
       "billing_expr": "tier(\"standard\", p * 0.359421 + c * 1.437685)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 4,
@@ -6142,6 +6193,24 @@
       "model_name": "hy4",
       "model_price": 0,
       "model_ratio": 0.449277,
+      "owner_by": "tencent-hunyuan",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 0.074879 + c * 0.299518 + cr * 0.00299518)",
+      "billing_mode": "tiered_expr",
+      "cache_ratio": 0.04,
+      "completion_ratio": 4,
+      "description": "hy4-flash",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "hy4-flash",
+      "model_price": 0,
+      "model_ratio": 0.03744,
       "owner_by": "tencent-hunyuan",
       "quota_type": 0,
       "supported_endpoint_types": [
