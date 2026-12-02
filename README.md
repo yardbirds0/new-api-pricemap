@@ -1,6 +1,6 @@
 # PriceMap 公开数据与自动同步使用文档
 
-PriceMap 通过 GitHub Actions 每天定时（UTC 20:00 / 北京时间 04:00，支持手动触发）从各原厂官方文档与公开接口拉取最新模型、价格、汇率、法定节假日、官方模型规格与能力（辅以 OpenRouter 免 Key 补齐，已去除区域 +10% 溢价）以及可选的 Artificial Analysis v3 实测性能，并同步发布到两个路径完全一致的分发渠道：
+PriceMap 通过 GitHub Actions 每天定时（UTC 19:23 / 北京时间 03:23，支持手动触发）从各原厂官方文档与公开接口拉取最新模型、价格、汇率、法定节假日、官方模型规格与能力（辅以 OpenRouter 免 Key 补齐，已去除区域 +10% 溢价）以及可选的 Artificial Analysis v3 实测性能，并同步发布到两个路径完全一致的分发渠道：
 
 - **GitHub Pages**：`https://yardbirds0.github.io/new-api-pricemap`
 - **独立 `data` 分支（Raw / jsDelivr CDN）**：
@@ -139,7 +139,7 @@ console.log(meta.generated_at, models.length);
 ## 三、维护者自动同步与 Secret 配置
 
 工作流定义在 [`.github/workflows/publish-pricemap-pages.yml`](../.github/workflows/publish-pricemap-pages.yml)：
-- **定时触发**：每日 UTC 20:00（北京时间 04:00）自动实时拉取公开源并发布。
+- **定时触发**：每日 UTC 19:23（北京时间 03:23，错峰避开整点队列拥堵）自动实时拉取公开源并发布。
 - **手动触发**：在 GitHub Actions 页面点击 **Run workflow**，可勾选是否实时刷新源（默认开启）。
 - **可选 Secret**：在仓库 `Settings → Secrets and variables → Actions` 配置 `ARTIFICIAL_ANALYSIS_API_KEY` 后，每日构建会自动同步 Artificial Analysis v3 性能数据；未配置时自动跳过。构建结束前会执行凭据扫描门禁，确保密钥绝不进入任何公开文件。
 - **数据分支**：构建产物除部署到 GitHub Pages 外，还会自动提交到独立的 `data` 分支，不污染 `main` 分支的代码提交历史。
