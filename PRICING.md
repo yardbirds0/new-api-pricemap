@@ -1,8 +1,8 @@
 # PriceMap Open LLM Pricing & Specs
 
-- **Generated At (UTC)**: `2026-12-02T01:32:21Z`
+- **Generated At (UTC)**: `2026-12-02T01:37:30Z`
 - **Exchange Rate**: `1 USD = 6.6774 CNY`
-- **Active Official Models**: `414` across `29` vendors
+- **Active Official Models**: `411` across `29` vendors
 - **Machine-Readable JSON**: [`/api/v1/models.json`](./api/v1/models.json) · [`/api/v1/meta.json`](./api/v1/meta.json) · [`/api/v1/pricing.csv`](./api/v1/pricing.csv)
 
 > All prices are per 1M tokens in decimal strings. Missing fields indicate unknown/unreported (never zero).
@@ -440,11 +440,10 @@
 | `mercury-edit-2` | 2026-03-30 | $0.25 | $0.75 | $0.025 | — | — | — |
 | `mercury-2` | 2026-02-24 | $0.25 | $0.75 | $0.025 | 128K | 50K | 331.18 tok/s |
 
-## upstage (11)
+## upstage (8)
 
 | Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `solar-mini-4-5-preview` | 2026-11-23 | $0.01 | $0.04 | $0.001 | 512K | — | — |
 | `solar-mini-4` | 2026-09-22 | $0.1 | $0.4 | $0.01 | 512K | 131.1K | — |
 | `solar-pro-4` | 2026-08-06 | $0.3 | $1.2 | $0.06 | 512K | 131.1K | — |
 | `solar-pro-3` | 2026-01-26 | $0.15 | $0.6 | $0.015 | — | — | 118.07 tok/s |
@@ -452,9 +451,7 @@
 | `solar-mini` | 2024-06-12 | $0.15 | $0.15 | — | — | — | 54.65 tok/s |
 | `embedding-2` | 2024-05 | $0.02 | — | — | — | — | — |
 | `embedding-query` | 2024-05 | $0.1 | — | — | — | — | — |
-| `solar-decide` | — | $0.1 | $0 | $0.1 | 512K | — | — |
-| `solar-decide-flash` | — | $0.1 | $0 | $0.1 | 512K | — | — |
-| `solar-mini-4.5-preview` | — | $0.1 | $0.4 | $0.01 | — | — | — |
+| `solar-mini-4.5-preview` | — | $0.1 | $0.4 | $0.01 | 512K | — | — |
 
 ## xiaomi-mimo (3)
 

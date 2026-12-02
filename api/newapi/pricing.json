@@ -9091,42 +9091,6 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.1 + c * 0 + cr * 0.1)",
-      "billing_mode": "tiered_expr",
-      "cache_ratio": 1,
-      "completion_ratio": 0,
-      "description": "Solar Decide",
-      "enable_groups": [
-        "default"
-      ],
-      "model_name": "solar-decide",
-      "model_price": 0,
-      "model_ratio": 0.05,
-      "owner_by": "upstage",
-      "quota_type": 0,
-      "supported_endpoint_types": [
-        "openai"
-      ]
-    },
-    {
-      "billing_expr": "tier(\"standard\", p * 0.1 + c * 0 + cr * 0.1)",
-      "billing_mode": "tiered_expr",
-      "cache_ratio": 1,
-      "completion_ratio": 0,
-      "description": "Solar Decide Flash",
-      "enable_groups": [
-        "default"
-      ],
-      "model_name": "solar-decide-flash",
-      "model_price": 0,
-      "model_ratio": 0.05,
-      "owner_by": "upstage",
-      "quota_type": 0,
-      "supported_endpoint_types": [
-        "openai"
-      ]
-    },
-    {
       "billing_expr": "tier(\"standard\", p * 0.15 + c * 0.15)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 1,
@@ -9155,24 +9119,6 @@
       "model_name": "solar-mini-4",
       "model_price": 0,
       "model_ratio": 0.05,
-      "owner_by": "upstage",
-      "quota_type": 0,
-      "supported_endpoint_types": [
-        "openai"
-      ]
-    },
-    {
-      "billing_expr": "tier(\"standard\", p * 0.01 + c * 0.04 + cr * 0.001)",
-      "billing_mode": "tiered_expr",
-      "cache_ratio": 0.1,
-      "completion_ratio": 4,
-      "description": "Solar Mini 4.5 Preview",
-      "enable_groups": [
-        "default"
-      ],
-      "model_name": "solar-mini-4-5-preview",
-      "model_price": 0,
-      "model_ratio": 0.005,
       "owner_by": "upstage",
       "quota_type": 0,
       "supported_endpoint_types": [

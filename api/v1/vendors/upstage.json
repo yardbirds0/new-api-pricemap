@@ -1,42 +1,13 @@
 {
-  "active_count": 11,
+  "active_count": 8,
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
     "rate": "6.6774",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-02T01:32:21Z",
+  "generated_at": "2026-12-02T01:37:30Z",
   "models": [
-    {
-      "basis": "official",
-      "display_name": "Solar Mini 4.5 Preview",
-      "id": "solar-mini-4-5-preview",
-      "legacy": false,
-      "pricing": {
-        "cache_read": "0.001",
-        "currency": "USD",
-        "input": "0.01",
-        "observed_at": "2026-12-02T01:32:02.176227707Z",
-        "output": "0.04",
-        "unit": "per_1m_tokens",
-        "usd": {
-          "cache_read": "0.001",
-          "input": "0.01",
-          "output": "0.04"
-        }
-      },
-      "publisher": "upstage",
-      "released_at": "2026-11-23",
-      "source_id": "upstage",
-      "specs": {
-        "context_window": 512000,
-        "knowledge_cutoff": "Aug, 2026",
-        "sources": [
-          "official"
-        ]
-      }
-    },
     {
       "basis": "official",
       "display_name": "Solar Mini 4",
@@ -46,7 +17,7 @@
         "cache_read": "0.01",
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-12-02T01:32:01.40644785Z",
+        "observed_at": "2026-12-02T01:37:15.620178743Z",
         "output": "0.4",
         "unit": "per_1m_tokens",
         "usd": {
@@ -86,7 +57,7 @@
         "cache_read": "0.06",
         "currency": "USD",
         "input": "0.3",
-        "observed_at": "2026-12-02T01:32:01.405845019Z",
+        "observed_at": "2026-12-02T01:37:15.619643223Z",
         "output": "1.2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -123,7 +94,7 @@
       "id": "solar-pro-3",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-02T01:32:19.697768367Z",
+        "checked_at": "2026-12-02T01:37:29.602680696Z",
         "first_answer_token_seconds": 16.07,
         "first_token_seconds": 1.75,
         "median_e2e_seconds": 15.98,
@@ -180,7 +151,7 @@
       "id": "solar-mini",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-02T01:32:19.697768367Z",
+        "checked_at": "2026-12-02T01:37:29.602680696Z",
         "first_answer_token_seconds": 0.84,
         "first_token_seconds": 0.84,
         "methodology": "v3",
@@ -212,7 +183,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.02",
-        "observed_at": "2026-12-02T01:32:01.406794559Z",
+        "observed_at": "2026-12-02T01:37:15.620491702Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.02"
@@ -230,7 +201,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-12-02T01:32:01.406633549Z",
+        "observed_at": "2026-12-02T01:37:15.620345501Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.1"
@@ -242,60 +213,6 @@
     },
     {
       "basis": "official",
-      "display_name": "Solar Decide",
-      "id": "solar-decide",
-      "legacy": false,
-      "pricing": {
-        "cache_read": "0.1",
-        "currency": "USD",
-        "input": "0.1",
-        "observed_at": "2026-12-02T01:32:02.418256601Z",
-        "output": "0",
-        "unit": "per_1m_tokens",
-        "usd": {
-          "cache_read": "0.1",
-          "input": "0.1",
-          "output": "0"
-        }
-      },
-      "publisher": "upstage",
-      "source_id": "upstage",
-      "specs": {
-        "context_window": 512000,
-        "sources": [
-          "official"
-        ]
-      }
-    },
-    {
-      "basis": "official",
-      "display_name": "Solar Decide Flash",
-      "id": "solar-decide-flash",
-      "legacy": false,
-      "pricing": {
-        "cache_read": "0.1",
-        "currency": "USD",
-        "input": "0.1",
-        "observed_at": "2026-12-02T01:32:02.656604016Z",
-        "output": "0",
-        "unit": "per_1m_tokens",
-        "usd": {
-          "cache_read": "0.1",
-          "input": "0.1",
-          "output": "0"
-        }
-      },
-      "publisher": "upstage",
-      "source_id": "upstage",
-      "specs": {
-        "context_window": 512000,
-        "sources": [
-          "official"
-        ]
-      }
-    },
-    {
-      "basis": "official",
       "display_name": "Solar Mini 4.5 Preview",
       "id": "solar-mini-4.5-preview",
       "legacy": false,
@@ -303,7 +220,7 @@
         "cache_read": "0.01",
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-12-02T01:32:01.406188053Z",
+        "observed_at": "2026-12-02T01:37:15.619965944Z",
         "output": "0.4",
         "unit": "per_1m_tokens",
         "usd": {
@@ -313,7 +230,14 @@
         }
       },
       "publisher": "upstage",
-      "source_id": "upstage"
+      "source_id": "upstage",
+      "specs": {
+        "context_window": 512000,
+        "knowledge_cutoff": "Aug, 2026",
+        "sources": [
+          "official"
+        ]
+      }
     },
     {
       "basis": "official",
@@ -355,7 +279,7 @@
     }
   ],
   "schema_version": "1.0",
-  "total": 13,
+  "total": 10,
   "vendor": "upstage",
   "vendor_name": "Upstage / Solar"
 }
