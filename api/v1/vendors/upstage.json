@@ -3,10 +3,10 @@
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.6774",
+    "rate": "6.675",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-02T01:42:03Z",
+  "generated_at": "2026-12-03T20:15:17Z",
   "models": [
     {
       "basis": "official",
@@ -17,7 +17,7 @@
         "cache_read": "0.01",
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-12-02T01:41:31.367118598Z",
+        "observed_at": "2026-12-03T20:15:08.207648912Z",
         "output": "0.4",
         "unit": "per_1m_tokens",
         "usd": {
@@ -31,21 +31,10 @@
       "source_id": "upstage",
       "specs": {
         "context_window": 512000,
-        "function_calling": true,
-        "input_modalities": [
-          "text"
-        ],
         "knowledge_cutoff": "Feb, 2026",
-        "max_output_tokens": 131072,
-        "output_modalities": [
-          "text"
-        ],
-        "reasoning": true,
         "sources": [
-          "official",
-          "openrouter"
-        ],
-        "structured_outputs": true
+          "official"
+        ]
       }
     },
     {
@@ -57,7 +46,7 @@
         "cache_read": "0.06",
         "currency": "USD",
         "input": "0.3",
-        "observed_at": "2026-12-02T01:41:31.335697062Z",
+        "observed_at": "2026-12-03T20:15:08.207120187Z",
         "output": "1.2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -94,12 +83,12 @@
       "id": "solar-pro-3",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-02T01:42:02.402824131Z",
-        "first_answer_token_seconds": 16.07,
-        "first_token_seconds": 1.75,
-        "median_e2e_seconds": 15.98,
+        "checked_at": "2026-12-03T20:15:15.681041005Z",
+        "first_answer_token_seconds": 12.84,
+        "first_token_seconds": 1.78,
+        "median_e2e_seconds": 16.24,
         "methodology": "v3",
-        "output_tps": 118.07,
+        "output_tps": 119,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -151,11 +140,11 @@
       "id": "solar-mini",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-02T01:42:02.402824131Z",
-        "first_answer_token_seconds": 0.84,
-        "first_token_seconds": 0.84,
+        "checked_at": "2026-12-03T20:15:15.681041005Z",
+        "first_answer_token_seconds": 0.86,
+        "first_token_seconds": 0.86,
         "methodology": "v3",
-        "output_tps": 54.65,
+        "output_tps": 55,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -183,7 +172,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.02",
-        "observed_at": "2026-12-02T01:41:31.368409264Z",
+        "observed_at": "2026-12-03T20:15:08.208236606Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.02"
@@ -201,7 +190,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-12-02T01:41:31.367944662Z",
+        "observed_at": "2026-12-03T20:15:08.207952529Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.1"
@@ -213,14 +202,14 @@
     },
     {
       "basis": "official",
-      "display_name": "Solar Mini 4.5 Preview",
-      "id": "solar-mini-4.5-preview",
+      "display_name": "Solar Mini 4.5",
+      "id": "solar-mini-4.5",
       "legacy": false,
       "pricing": {
         "cache_read": "0.01",
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-12-02T01:41:31.335892331Z",
+        "observed_at": "2026-12-03T20:15:08.207366488Z",
         "output": "0.4",
         "unit": "per_1m_tokens",
         "usd": {
@@ -233,10 +222,21 @@
       "source_id": "upstage",
       "specs": {
         "context_window": 512000,
+        "function_calling": true,
+        "input_modalities": [
+          "text"
+        ],
         "knowledge_cutoff": "Aug, 2026",
+        "max_output_tokens": 131072,
+        "output_modalities": [
+          "text"
+        ],
+        "reasoning": true,
         "sources": [
-          "official"
-        ]
+          "official",
+          "openrouter"
+        ],
+        "structured_outputs": true
       }
     },
     {
