@@ -13,7 +13,8 @@ Automatically syncs first-party pricing, capabilities, live FX rates, holiday ti
 </p>
 
 <p>
-  <a href="https://yardbirds0.github.io/new-api-pricemap/"><img src="https://img.shields.io/badge/Live_Pricing_Site-GitHub_Pages-0369A1?style=flat-square&logo=githubpages&logoColor=white" alt="GitHub Pages" /></a>
+  <a href="https://price.498756.xyz/"><img src="https://img.shields.io/badge/Live_Pricing_Site-price.498756.xyz-F38020?style=flat-square&logo=cloudflarepages&logoColor=white" alt="PriceMap Live Site" /></a>
+  <a href="https://yardbirds0.github.io/new-api-pricemap/"><img src="https://img.shields.io/badge/Mirror-GitHub_Pages-0369A1?style=flat-square&logo=githubpages&logoColor=white" alt="GitHub Pages Mirror" /></a>
   <a href="https://github.com/yardbirds0/new-api-pricemap/tree/data"><img src="https://img.shields.io/badge/Data_Branch-data_(CDN_Ready)-10B981?style=flat-square&logo=jsdelivr&logoColor=white" alt="Data Branch CDN" /></a>
   <img src="https://img.shields.io/badge/Go-1.26+-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go 1.26+" />
   <img src="https://img.shields.io/badge/React-19-087EA4?style=flat-square&logo=react&logoColor=white" alt="React 19" />
@@ -40,12 +41,13 @@ Automatically syncs first-party pricing, capabilities, live FX rates, holiday ti
 
 If you just want a clean, up-to-date dataset of AI model pricing, model capabilities, and speed benchmarks, you can consume our hosted static site and `data` branch directly — **no installation or server required**.
 
-- **Web Index & Copy-Ready Endpoint Directory (GitHub Pages)**: https://yardbirds0.github.io/new-api-pricemap/
-- **jsDelivr CDN (`data` branch, fast global/CN access)**: `https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data`
-- **GitHub Raw (`data` branch, zero CDN cache lag)**: `https://raw.githubusercontent.com/yardbirds0/new-api-pricemap/data`
+- **Primary Site & API Origin (Cloudflare Pages Global Edge, Recommended)**: https://price.498756.xyz/
+- **Mirror 1 (GitHub Pages)**: https://yardbirds0.github.io/new-api-pricemap/
+- **Mirror 2 (jsDelivr CDN, `data` branch)**: `https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data`
+- **Mirror 3 (GitHub Raw, `data` branch)**: `https://raw.githubusercontent.com/yardbirds0/new-api-pricemap/data`
 
 > [!TIP]
-> **Automated Daily Sync**: GitHub Actions runs daily at **UTC 19:23 (03:23 Beijing Time)** to fetch **29 first-party vendor pricing docs**, **24 unauthenticated official model spec docs**, **OpenRouter key-free capability fallbacks** (with regional +10% surcharges normalized out), **live USD/CNY exchange rates**, **public holiday calendars**, and **Artificial Analysis v3 throughput & latency benchmarks**, then publishes identical file layouts to both GitHub Pages and the dedicated [`data`](https://github.com/yardbirds0/new-api-pricemap/tree/data) branch.
+> **Automated Daily Sync**: GitHub Actions runs daily at **UTC 19:23 (03:23 Beijing Time)** to fetch **29 first-party vendor pricing docs**, **24 unauthenticated official model spec docs**, **OpenRouter key-free capability fallbacks** (with regional +10% surcharges normalized out), **live USD/CNY exchange rates**, **public holiday calendars**, and **Artificial Analysis v3 throughput & latency benchmarks**, then publishes identical file layouts to the dedicated [`data`](https://github.com/yardbirds0/new-api-pricemap/tree/data) branch (auto-deploying to Cloudflare Pages at `price.498756.xyz` within seconds) and GitHub Pages.
 
 Two cleanly separated public feeds are hosted under the same base URL:
 1. **General-Purpose Open Data (`/api/v1/*`, `PRICING.md`)**: Built for any application, billing engine, script, comparison site, or AI Agent — **strictly zero New API-specific fields**.
@@ -57,7 +59,7 @@ Two cleanly separated public feeds are hosted under the same base URL:
 
 #### Available Endpoints
 
-Append any path below to `https://yardbirds0.github.io/new-api-pricemap` or `https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data`:
+Append any path below to `https://price.498756.xyz` (or any mirror origin listed above):
 
 | Path | Purpose | Contents |
 | :--- | :--- | :--- |
@@ -85,10 +87,10 @@ Append any path below to `https://yardbirds0.github.io/new-api-pricemap` or `htt
 
 ```bash
 # 1. Inspect ~2KB manifest for generated_at and file hashes
-curl -s https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/meta.json
+curl -s https://price.498756.xyz/api/v1/meta.json
 
 # 2. Fetch a single vendor shard (e.g., OpenAI)
-curl -s https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/vendors/openai.json
+curl -s https://price.498756.xyz/api/v1/vendors/openai.json
 ```
 
 **Python (exact arithmetic with `Decimal`):**
@@ -97,7 +99,7 @@ curl -s https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/vend
 from decimal import Decimal
 import json, urllib.request
 
-url = "https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/models-active.json"
+url = "https://price.498756.xyz/api/v1/models-active.json"
 data = json.loads(urllib.request.urlopen(url, timeout=15).read().decode("utf-8"))
 by_id = {m["id"]: m for m in data["models"]}
 
@@ -112,7 +114,7 @@ print(m["id"], input_usd, output_usd, ctx, tps)
 **Node.js / TypeScript:**
 
 ```ts
-const base = "https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data";
+const base = "https://price.498756.xyz";
 const meta = await fetch(`${base}/api/v1/meta.json`).then((r) => r.json());
 const { models } = await fetch(`${base}/api/v1/models-active.json`).then((r) => r.json());
 console.log(meta.generated_at, models.length, meta.exchange_rate.rate);
@@ -180,16 +182,16 @@ See [`docs/PUBLIC-DATA.md`](./docs/PUBLIC-DATA.md) for complete schema documenta
 
 If you run New API and only want to sync clean first-party official ratios without deploying the PriceMap console, open **Fetch Upstream Pricing → Select Price Source** in New API Admin:
 
-- **Option A (Recommended — select `custom` endpoint)** and paste any full URL below (you may replace the origin with `https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data` for CDN acceleration):
+- **Option A (Recommended — select `custom` endpoint)** and paste any full URL below (you may also substitute the origin with `https://yardbirds0.github.io/new-api-pricemap` or `https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data`):
 
 | Preset | Full Sync URL | Description |
 | :--- | :--- | :--- |
-| **v1 Expressions (Recommended)** | `https://yardbirds0.github.io/new-api-pricemap/api/newapi/ratio_config-v1-base.json` | All first-party models (including legacy), with off-peak & holiday `billing_expr` rules |
-| **v1 Active Models Only** | `https://yardbirds0.github.io/new-api-pricemap/api/newapi/ratio_config-v1-active.json` | Currently active first-party official models only |
-| **Hybrid Mode** | `https://yardbirds0.github.io/new-api-pricemap/api/newapi/ratio_config-hybrid.json` | Numeric ratios for flat models + `billing_expr` for time-of-use models |
-| **Classic Numeric Ratios** | `https://yardbirds0.github.io/new-api-pricemap/api/newapi/ratio_config-ratio.json` | Classic `model_ratio` / `completion_ratio` / `cache_ratio` / `create_cache_ratio` |
+| **v1 Expressions (Recommended)** | `https://price.498756.xyz/api/newapi/ratio_config-v1-base.json` | All first-party models (including legacy), with off-peak & holiday `billing_expr` rules |
+| **v1 Active Models Only** | `https://price.498756.xyz/api/newapi/ratio_config-v1-active.json` | Currently active first-party official models only |
+| **Hybrid Mode** | `https://price.498756.xyz/api/newapi/ratio_config-hybrid.json` | Numeric ratios for flat models + `billing_expr` for time-of-use models |
+| **Classic Numeric Ratios** | `https://price.498756.xyz/api/newapi/ratio_config-ratio.json` | Classic `model_ratio` / `completion_ratio` / `cache_ratio` / `create_cache_ratio` |
 
-- **Option B (Standard Endpoint)**: Enter Base URL `https://yardbirds0.github.io/new-api-pricemap` and select `ratio_config` or `pricing`.
+- **Option B (Standard Endpoint)**: Enter Base URL `https://price.498756.xyz` and select `ratio_config` or `pricing`.
 
 ---
 

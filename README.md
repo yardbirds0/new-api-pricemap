@@ -13,7 +13,8 @@
 </p>
 
 <p>
-  <a href="https://yardbirds0.github.io/new-api-pricemap/"><img src="https://img.shields.io/badge/在线公开价格站-GitHub_Pages-0369A1?style=flat-square&logo=githubpages&logoColor=white" alt="GitHub Pages" /></a>
+  <a href="https://price.498756.xyz/"><img src="https://img.shields.io/badge/在线公开价格站-price.498756.xyz-F38020?style=flat-square&logo=cloudflarepages&logoColor=white" alt="PriceMap Live Site" /></a>
+  <a href="https://yardbirds0.github.io/new-api-pricemap/"><img src="https://img.shields.io/badge/备用镜像-GitHub_Pages-0369A1?style=flat-square&logo=githubpages&logoColor=white" alt="GitHub Pages Mirror" /></a>
   <a href="https://github.com/yardbirds0/new-api-pricemap/tree/data"><img src="https://img.shields.io/badge/数据分支-data_(CDN_直连)-10B981?style=flat-square&logo=jsdelivr&logoColor=white" alt="Data Branch CDN" /></a>
   <img src="https://img.shields.io/badge/Go-1.26+-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go 1.26+" />
   <img src="https://img.shields.io/badge/React-19-087EA4?style=flat-square&logo=react&logoColor=white" alt="React 19" />
@@ -40,12 +41,13 @@
 
 如果你只需要一份**实时准确、免部署、开箱即用**的 AI 模型价格、规格能力与实测性能数据源，可以直接使用本项目托管并每日自动同步的静态站点与 CDN 数据分支，**无需安装或部署任何服务**。
 
-- **在线索引与地址复制页（GitHub Pages）**：https://yardbirds0.github.io/new-api-pricemap/
-- **jsDelivr CDN（`data` 分支，国内网络推荐）**：`https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data`
-- **GitHub Raw（`data` 分支，实时无 CDN 缓存延迟）**：`https://raw.githubusercontent.com/yardbirds0/new-api-pricemap/data`
+- **主站与推荐接口地址（Cloudflare Pages 全球边缘加速，推荐）**：https://price.498756.xyz/
+- **备用镜像 1（GitHub Pages）**：https://yardbirds0.github.io/new-api-pricemap/
+- **备用镜像 2（jsDelivr CDN，`data` 分支）**：`https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data`
+- **备用镜像 3（GitHub Raw，`data` 分支）**：`https://raw.githubusercontent.com/yardbirds0/new-api-pricemap/data`
 
 > [!TIP]
-> **每日自动同步机制**：GitHub Actions 每天 **UTC 19:23（北京时间 03:23）** 自动拉取 **29 家原厂官方价格页**、**24 个官方免鉴权规格文档**、**OpenRouter 免 Key 通用规格**（已自动消除区域 +10% 溢价）、**实时 USD/CNY 汇率**、**中国法定节假日日历**及 **Artificial Analysis v3 实测吞吐与延迟**，校验无误后同时发布到 GitHub Pages 与独立的 [`data`](https://github.com/yardbirds0/new-api-pricemap/tree/data) 分支。两套访问地址下的所有文件路径完全一致。
+> **每日自动同步机制**：GitHub Actions 每天 **UTC 19:23（北京时间 03:23）** 自动拉取 **29 家原厂官方价格页**、**24 个官方免鉴权规格文档**、**OpenRouter 免 Key 通用规格**（已自动消除区域 +10% 溢价）、**实时 USD/CNY 汇率**、**中国法定节假日日历**及 **Artificial Analysis v3 实测吞吐与延迟**，校验无误后同时发布到 [`data`](https://github.com/yardbirds0/new-api-pricemap/tree/data) 分支（自动触发 Cloudflare Pages `price.498756.xyz` 秒级更新）与 GitHub Pages。所有镜像地址下的文件路径完全一致。
 
 本站提供**两套完全隔离的公开接口**：
 1. **通用开放数据接口（`/api/v1/*`、`PRICING.md`）**：面向任意应用、脚本、计费系统、比价站与 AI Agent，**不含任何 New API 专用字段**。
@@ -57,7 +59,7 @@
 
 #### 1. 可用文件清单
 
-将下方路径拼接到 `https://yardbirds0.github.io/new-api-pricemap` 或 `https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data` 即可直接访问：
+将下方路径拼接到 `https://price.498756.xyz`（或任一备用镜像地址）即可直接访问：
 
 | 路径 | 用途 | 内容说明 |
 | :--- | :--- | :--- |
@@ -85,10 +87,10 @@
 
 ```bash
 # 1. 拉取约 2KB 的索引文件，检查 generated_at 与目标文件 sha256
-curl -s https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/meta.json
+curl -s https://price.498756.xyz/api/v1/meta.json
 
 # 2. 按需拉取单个厂商（例如 OpenAI）
-curl -s https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/vendors/openai.json
+curl -s https://price.498756.xyz/api/v1/vendors/openai.json
 ```
 
 **Python（推荐使用 `Decimal` 精确计费）：**
@@ -97,7 +99,7 @@ curl -s https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/vend
 from decimal import Decimal
 import json, urllib.request
 
-url = "https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/models-active.json"
+url = "https://price.498756.xyz/api/v1/models-active.json"
 data = json.loads(urllib.request.urlopen(url, timeout=15).read().decode("utf-8"))
 by_id = {m["id"]: m for m in data["models"]}
 
@@ -112,7 +114,7 @@ print(m["id"], input_usd, output_usd, ctx, tps)
 **Node.js / TypeScript：**
 
 ```ts
-const base = "https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data";
+const base = "https://price.498756.xyz";
 const meta = await fetch(`${base}/api/v1/meta.json`).then((r) => r.json());
 const { models } = await fetch(`${base}/api/v1/models-active.json`).then((r) => r.json());
 console.log(`更新时间: ${meta.generated_at}, 在售模型数: ${models.length}, 汇率: ${meta.exchange_rate.rate}`);
@@ -180,16 +182,16 @@ console.log(`更新时间: ${meta.generated_at}, 在售模型数: ${models.lengt
 
 如果你是 New API 站长，无需部署管理面板，直接在 New API 管理后台打开 **「获取上游价格 → 选择价格来源」** 即可一键同步纯原厂官方倍率表：
 
-- **方式 A（推荐，同步端点选 `custom`）**：直接粘贴下表中的任意完整 URL（国内服务器可将域名替换为 `https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data`）：
+- **方式 A（推荐，同步端点选 `custom`）**：直接粘贴下表中的任意完整 URL（也可按需将域名替换为备用镜像 `https://yardbirds0.github.io/new-api-pricemap` 或 `https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data`）：
 
 | 预设类型 | 完整同步 URL | 适用场景 |
 | :--- | :--- | :--- |
-| **全量原厂 v1 表达式（推荐）** | `https://yardbirds0.github.io/new-api-pricemap/api/newapi/ratio_config-v1-base.json` | 全部原厂模型（含历史旧模型），支持峰谷分时与节假日 `billing_expr` 计费表达式 |
-| **仅在售原厂 v1 表达式** | `https://yardbirds0.github.io/new-api-pricemap/api/newapi/ratio_config-v1-active.json` | 仅包含官网现行在售原厂模型 |
-| **混合兼容模式** | `https://yardbirds0.github.io/new-api-pricemap/api/newapi/ratio_config-hybrid.json` | 常规模型使用数字倍率，分时优惠模型使用 `billing_expr` 表达式 |
-| **经典数字倍率** | `https://yardbirds0.github.io/new-api-pricemap/api/newapi/ratio_config-ratio.json` | 经典 `model_ratio` / `completion_ratio` / `cache_ratio` / `create_cache_ratio` 纯数字倍率 |
+| **全量原厂 v1 表达式（推荐）** | `https://price.498756.xyz/api/newapi/ratio_config-v1-base.json` | 全部原厂模型（含历史旧模型），支持峰谷分时与节假日 `billing_expr` 计费表达式 |
+| **仅在售原厂 v1 表达式** | `https://price.498756.xyz/api/newapi/ratio_config-v1-active.json` | 仅包含官网现行在售原厂模型 |
+| **混合兼容模式** | `https://price.498756.xyz/api/newapi/ratio_config-hybrid.json` | 常规模型使用数字倍率，分时优惠模型使用 `billing_expr` 表达式 |
+| **经典数字倍率** | `https://price.498756.xyz/api/newapi/ratio_config-ratio.json` | 经典 `model_ratio` / `completion_ratio` / `cache_ratio` / `create_cache_ratio` 纯数字倍率 |
 
-- **方式 B（标准端点）**：左侧 API 地址填 `https://yardbirds0.github.io/new-api-pricemap`，右侧同步端点选择 `ratio_config` 或 `pricing`。
+- **方式 B（标准端点）**：左侧 API 地址填 `https://price.498756.xyz`，右侧同步端点选择 `ratio_config` 或 `pricing`。
 
 ---
 
