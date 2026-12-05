@@ -2,8 +2,9 @@
 
 PriceMap 通过 GitHub Actions 每天定时（UTC 19:23 / 北京时间 03:23，支持手动触发）从各原厂官方文档与公开接口拉取最新模型、价格、汇率、法定节假日、官方模型规格与能力（辅以 OpenRouter 免 Key 补齐，已去除区域 +10% 溢价）以及可选的 Artificial Analysis v3 实测性能，并同步发布到两个路径完全一致的分发渠道：
 
-- **GitHub Pages**：`https://yardbirds0.github.io/new-api-pricemap`
-- **独立 `data` 分支（Raw / jsDelivr CDN）**：
+- **主站（Cloudflare Pages 全球加速，推荐）**：`https://price.498756.xyz`
+- **备用镜像 1（GitHub Pages）**：`https://yardbirds0.github.io/new-api-pricemap`
+- **备用镜像 2（独立 `data` 分支 Raw / jsDelivr CDN）**：
   - `https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data`
   - `https://raw.githubusercontent.com/yardbirds0/new-api-pricemap/data`
 
@@ -87,10 +88,10 @@ PriceMap 通过 GitHub Actions 每天定时（UTC 19:23 / 北京时间 03:23，�
 #### curl（先查 SHA256 再按需拉取）
 ```bash
 # 1. 仅拉取 2KB 索引查看最新构建时间与文件哈希
-curl -s https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/meta.json
+curl -s https://price.498756.xyz/api/v1/meta.json
 
 # 2. 仅拉取 OpenAI 官方模型
-curl -s https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/vendors/openai.json
+curl -s https://price.498756.xyz/api/v1/vendors/openai.json
 ```
 
 #### Python（使用 `Decimal` 精确计费）
@@ -98,7 +99,7 @@ curl -s https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/vend
 from decimal import Decimal
 import urllib.request, json
 
-url = "https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/models-active.json"
+url = "https://price.498756.xyz/api/v1/models-active.json"
 data = json.loads(urllib.request.urlopen(url, timeout=15).read().decode("utf-8"))
 by_id = {m["id"]: m for m in data["models"]}
 
@@ -110,7 +111,7 @@ print(m["id"], input_usd, output_usd, m.get("specs", {}).get("context_window"))
 
 #### Node.js / TypeScript
 ```ts
-const base = "https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data";
+const base = "https://price.498756.xyz";
 const meta = await fetch(`${base}/api/v1/meta.json`).then((r) => r.json());
 const { models } = await fetch(`${base}/api/v1/models-active.json`).then((r) => r.json());
 console.log(meta.generated_at, models.length);
@@ -124,15 +125,15 @@ console.log(meta.generated_at, models.length);
 
 - **方式 A（推荐，同步端点选 `custom`）**：直接填入以下任一地址：
   - 全量原厂 v1 计费表达式（含峰谷分时与节假日规则）：
-    `https://yardbirds0.github.io/new-api-pricemap/api/newapi/ratio_config-v1-base.json`
+    `https://price.498756.xyz/api/newapi/ratio_config-v1-base.json`
   - 仅在售原厂 v1 表达式：
-    `https://yardbirds0.github.io/new-api-pricemap/api/newapi/ratio_config-v1-active.json`
+    `https://price.498756.xyz/api/newapi/ratio_config-v1-active.json`
   - 混合模式（常规模型数字倍率 + 分时表达式）：
-    `https://yardbirds0.github.io/new-api-pricemap/api/newapi/ratio_config-hybrid.json`
+    `https://price.498756.xyz/api/newapi/ratio_config-hybrid.json`
   - 经典数字倍率模式：
-    `https://yardbirds0.github.io/new-api-pricemap/api/newapi/ratio_config-ratio.json`
-  - 国内网络可将域名替换为 `https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data`。
-- **方式 B（标准端点）**：左侧 API 地址填 `https://yardbirds0.github.io/new-api-pricemap`，同步端点选 `ratio_config` 或 `pricing`。
+    `https://price.498756.xyz/api/newapi/ratio_config-ratio.json`
+  - 备用镜像可将域名替换为 `https://yardbirds0.github.io/new-api-pricemap` 或 `https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data`。
+- **方式 B（标准端点）**：左侧 API 地址填 `https://price.498756.xyz`，同步端点选 `ratio_config` 或 `pricing`。
 
 ---
 
