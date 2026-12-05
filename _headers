@@ -1,0 +1,22 @@
+/*
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+  X-Content-Type-Options: nosniff
+
+/api/pricing
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=300
+
+/api/ratio_config
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=300
+
+/api/v1/*
+  Cache-Control: public, max-age=300
+
+/api/newapi/*
+  Cache-Control: public, max-age=300
+
+/PRICING.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=300
