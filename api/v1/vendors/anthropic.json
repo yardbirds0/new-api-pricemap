@@ -3,10 +3,10 @@
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.675",
+    "rate": "6.6806",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-03T20:15:17Z",
+  "generated_at": "2026-12-05T01:58:30Z",
   "models": [
     {
       "basis": "official",
@@ -14,12 +14,12 @@
       "id": "claude-fable-5-2",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-03T20:15:15.681041005Z",
-        "first_answer_token_seconds": 213.93,
-        "first_token_seconds": 213.93,
-        "median_e2e_seconds": 237.44,
+        "checked_at": "2026-12-05T01:58:28.824285014Z",
+        "first_answer_token_seconds": 214.7,
+        "first_token_seconds": 214.7,
+        "median_e2e_seconds": 244.52,
         "methodology": "v3",
-        "output_tps": 110,
+        "output_tps": 109,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -27,7 +27,7 @@
         "cache_write": "10",
         "currency": "USD",
         "input": "8",
-        "observed_at": "2026-12-03T20:14:57.086680952Z",
+        "observed_at": "2026-12-05T01:58:00.818024534Z",
         "output": "40",
         "unit": "per_1m_tokens",
         "usd": {
@@ -93,7 +93,7 @@
         "cache_write": "10",
         "currency": "USD",
         "input": "8",
-        "observed_at": "2026-12-03T20:14:57.087201986Z",
+        "observed_at": "2026-12-05T01:58:00.837842704Z",
         "output": "40",
         "unit": "per_1m_tokens",
         "usd": {
@@ -115,6 +115,7 @@
         "context_window": 1000000,
         "fine_tuning": false,
         "function_calling": true,
+        "image_input": true,
         "input_modalities": [
           "text",
           "image"
@@ -128,6 +129,7 @@
         "parallel_tool_calls": true,
         "pdf_input": true,
         "prompt_caching": true,
+        "reasoning": true,
         "reasoning_can_disable": false,
         "reasoning_effort": [
           "low",
@@ -138,7 +140,8 @@
         ],
         "reasoning_mode": "Adaptive (always on)",
         "sources": [
-          "official"
+          "official",
+          "openrouter"
         ],
         "streaming": true,
         "structured_outputs": true
@@ -150,12 +153,12 @@
       "id": "claude-haiku-5-5",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-03T20:15:15.681041005Z",
-        "first_answer_token_seconds": 184.77,
-        "first_token_seconds": 184.77,
-        "median_e2e_seconds": 330.68,
+        "checked_at": "2026-12-05T01:58:28.824285014Z",
+        "first_answer_token_seconds": 189.9,
+        "first_token_seconds": 189.9,
+        "median_e2e_seconds": 338.31,
         "methodology": "v3",
-        "output_tps": 250,
+        "output_tps": 243,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -163,7 +166,7 @@
         "cache_write": "0.125",
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-12-03T20:14:57.118791947Z",
+        "observed_at": "2026-12-05T01:58:01.045392071Z",
         "output": "0.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -225,12 +228,12 @@
       "id": "claude-sonnet-5-5",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-03T20:15:15.681041005Z",
-        "first_answer_token_seconds": 245.18,
-        "first_token_seconds": 245.18,
-        "median_e2e_seconds": 475.04,
+        "checked_at": "2026-12-05T01:58:28.824285014Z",
+        "first_answer_token_seconds": 233.48,
+        "first_token_seconds": 233.48,
+        "median_e2e_seconds": 492.55,
         "methodology": "v3",
-        "output_tps": 152,
+        "output_tps": 148,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -238,7 +241,7 @@
         "cache_write": "2.5",
         "currency": "USD",
         "input": "2",
-        "observed_at": "2026-12-03T20:14:57.116407678Z",
+        "observed_at": "2026-12-05T01:58:00.994436823Z",
         "output": "10",
         "unit": "per_1m_tokens",
         "usd": {
@@ -300,12 +303,12 @@
       "id": "claude-opus-5-5",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-03T20:15:15.681041005Z",
-        "first_answer_token_seconds": 333.17,
-        "first_token_seconds": 333.17,
-        "median_e2e_seconds": 777.27,
+        "checked_at": "2026-12-05T01:58:28.824285014Z",
+        "first_answer_token_seconds": 324.77,
+        "first_token_seconds": 324.77,
+        "median_e2e_seconds": 790.2,
         "methodology": "v3",
-        "output_tps": 114,
+        "output_tps": 113,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -313,7 +316,7 @@
         "cache_write": "5",
         "currency": "USD",
         "input": "4",
-        "observed_at": "2026-12-03T20:14:57.111955097Z",
+        "observed_at": "2026-12-05T01:58:00.984787446Z",
         "output": "20",
         "unit": "per_1m_tokens",
         "usd": {
@@ -375,12 +378,12 @@
       "id": "claude-fable-5-1",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-03T20:15:15.681041005Z",
-        "first_answer_token_seconds": 167.25,
-        "first_token_seconds": 167.25,
-        "median_e2e_seconds": 256.77,
+        "checked_at": "2026-12-05T01:58:28.824285014Z",
+        "first_answer_token_seconds": 156.07,
+        "first_token_seconds": 156.07,
+        "median_e2e_seconds": 267.01,
         "methodology": "v3",
-        "output_tps": 85,
+        "output_tps": 83,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -388,7 +391,7 @@
         "cache_write": "12.5",
         "currency": "USD",
         "input": "10",
-        "observed_at": "2026-12-03T20:14:57.087786556Z",
+        "observed_at": "2026-12-05T01:58:00.884148774Z",
         "output": "50",
         "unit": "per_1m_tokens",
         "usd": {
@@ -454,7 +457,7 @@
         "cache_write": "12.5",
         "currency": "USD",
         "input": "10",
-        "observed_at": "2026-12-03T20:14:57.088335042Z",
+        "observed_at": "2026-12-05T01:58:00.910332463Z",
         "output": "50",
         "unit": "per_1m_tokens",
         "usd": {
@@ -476,6 +479,7 @@
         "context_window": 1000000,
         "fine_tuning": false,
         "function_calling": true,
+        "image_input": true,
         "input_modalities": [
           "text",
           "image"
@@ -489,6 +493,7 @@
         "parallel_tool_calls": true,
         "pdf_input": true,
         "prompt_caching": true,
+        "reasoning": true,
         "reasoning_can_disable": false,
         "reasoning_effort": [
           "low",
@@ -499,7 +504,8 @@
         ],
         "reasoning_mode": "Adaptive (always on)",
         "sources": [
-          "official"
+          "official",
+          "openrouter"
         ],
         "streaming": true,
         "structured_outputs": true
@@ -511,12 +517,12 @@
       "id": "claude-opus-5",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-03T20:15:15.681041005Z",
-        "first_answer_token_seconds": 38.19,
-        "first_token_seconds": 38.19,
-        "median_e2e_seconds": 52.17,
+        "checked_at": "2026-12-05T01:58:28.824285014Z",
+        "first_answer_token_seconds": 32.3,
+        "first_token_seconds": 32.3,
+        "median_e2e_seconds": 92.04,
         "methodology": "v3",
-        "output_tps": 77,
+        "output_tps": 75,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -524,7 +530,7 @@
         "cache_write": "6.25",
         "currency": "USD",
         "input": "5",
-        "observed_at": "2026-12-03T20:14:57.112569311Z",
+        "observed_at": "2026-12-05T01:58:00.986462481Z",
         "output": "25",
         "unit": "per_1m_tokens",
         "usd": {
@@ -586,12 +592,12 @@
       "id": "claude-sonnet-5",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-03T20:15:15.681041005Z",
-        "first_answer_token_seconds": 134.5,
-        "first_token_seconds": 134.5,
-        "median_e2e_seconds": 217.89,
+        "checked_at": "2026-12-05T01:58:28.824285014Z",
+        "first_answer_token_seconds": 159.41,
+        "first_token_seconds": 159.41,
+        "median_e2e_seconds": 216.94,
         "methodology": "v3",
-        "output_tps": 101,
+        "output_tps": 97,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -599,7 +605,7 @@
         "cache_write": "2.5",
         "currency": "USD",
         "input": "2",
-        "observed_at": "2026-12-03T20:14:57.117025809Z",
+        "observed_at": "2026-12-05T01:58:00.995809118Z",
         "output": "10",
         "unit": "per_1m_tokens",
         "usd": {
@@ -661,12 +667,12 @@
       "id": "claude-fable-5",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-03T20:15:15.681041005Z",
-        "first_answer_token_seconds": 64.52,
-        "first_token_seconds": 64.52,
-        "median_e2e_seconds": 113.17,
+        "checked_at": "2026-12-05T01:58:28.824285014Z",
+        "first_answer_token_seconds": 45.56,
+        "first_token_seconds": 45.56,
+        "median_e2e_seconds": 105.82,
         "methodology": "v3",
-        "output_tps": 81,
+        "output_tps": 79,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -674,7 +680,7 @@
         "cache_write": "12.5",
         "currency": "USD",
         "input": "10",
-        "observed_at": "2026-12-03T20:14:57.088919992Z",
+        "observed_at": "2026-12-05T01:58:00.936238414Z",
         "output": "50",
         "unit": "per_1m_tokens",
         "usd": {
@@ -740,7 +746,7 @@
         "cache_write": "12.5",
         "currency": "USD",
         "input": "10",
-        "observed_at": "2026-12-03T20:14:57.111320322Z",
+        "observed_at": "2026-12-05T01:58:00.939408362Z",
         "output": "50",
         "unit": "per_1m_tokens",
         "usd": {
@@ -755,12 +761,26 @@
       "source_id": "anthropic",
       "specs": {
         "context_window": 1000000,
+        "function_calling": true,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image",
+          "file"
+        ],
         "knowledge_cutoff": "Jan 2026",
         "max_output_tokens": 128000,
+        "output_modalities": [
+          "text"
+        ],
+        "pdf_input": true,
+        "reasoning": true,
         "reasoning_mode": "Adaptive (always on)",
         "sources": [
-          "official"
-        ]
+          "official",
+          "openrouter"
+        ],
+        "structured_outputs": true
       }
     },
     {
@@ -769,10 +789,10 @@
       "id": "claude-opus-4-8",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-03T20:15:15.681041005Z",
-        "first_answer_token_seconds": 23.76,
-        "first_token_seconds": 23.76,
-        "median_e2e_seconds": 31.96,
+        "checked_at": "2026-12-05T01:58:28.824285014Z",
+        "first_answer_token_seconds": 24.98,
+        "first_token_seconds": 24.98,
+        "median_e2e_seconds": 29.96,
         "methodology": "v3",
         "output_tps": 78,
         "source": "artificial-analysis"
@@ -782,7 +802,7 @@
         "cache_write": "6.25",
         "currency": "USD",
         "input": "5",
-        "observed_at": "2026-12-03T20:14:57.113040901Z",
+        "observed_at": "2026-12-05T01:58:00.987767788Z",
         "output": "25",
         "unit": "per_1m_tokens",
         "usd": {
@@ -827,10 +847,10 @@
       "id": "claude-opus-4-7",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-03T20:15:15.681041005Z",
-        "first_answer_token_seconds": 11.49,
-        "first_token_seconds": 11.49,
-        "median_e2e_seconds": 25.24,
+        "checked_at": "2026-12-05T01:58:28.824285014Z",
+        "first_answer_token_seconds": 10.54,
+        "first_token_seconds": 10.54,
+        "median_e2e_seconds": 30.02,
         "methodology": "v3",
         "output_tps": 80,
         "source": "artificial-analysis"
@@ -840,7 +860,7 @@
         "cache_write": "6.25",
         "currency": "USD",
         "input": "5",
-        "observed_at": "2026-12-03T20:14:57.113482316Z",
+        "observed_at": "2026-12-05T01:58:00.989027536Z",
         "output": "25",
         "unit": "per_1m_tokens",
         "usd": {
@@ -885,12 +905,12 @@
       "id": "claude-sonnet-4-6",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-03T20:15:15.681041005Z",
-        "first_answer_token_seconds": 1.27,
-        "first_token_seconds": 1.27,
-        "median_e2e_seconds": 12.66,
+        "checked_at": "2026-12-05T01:58:28.824285014Z",
+        "first_answer_token_seconds": 1.2,
+        "first_token_seconds": 1.2,
+        "median_e2e_seconds": 12.77,
         "methodology": "v3",
-        "output_tps": 58,
+        "output_tps": 57,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -898,7 +918,7 @@
         "cache_write": "3.75",
         "currency": "USD",
         "input": "3",
-        "observed_at": "2026-12-03T20:14:57.117475345Z",
+        "observed_at": "2026-12-05T01:58:00.997541181Z",
         "output": "15",
         "unit": "per_1m_tokens",
         "usd": {
@@ -943,12 +963,12 @@
       "id": "claude-opus-4-6",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-03T20:15:15.681041005Z",
-        "first_answer_token_seconds": 2.15,
-        "first_token_seconds": 2.15,
-        "median_e2e_seconds": 14.76,
+        "checked_at": "2026-12-05T01:58:28.824285014Z",
+        "first_answer_token_seconds": 2.14,
+        "first_token_seconds": 2.14,
+        "median_e2e_seconds": 15.09,
         "methodology": "v3",
-        "output_tps": 46,
+        "output_tps": 51,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -956,7 +976,7 @@
         "cache_write": "6.25",
         "currency": "USD",
         "input": "5",
-        "observed_at": "2026-12-03T20:14:57.114620248Z",
+        "observed_at": "2026-12-05T01:58:00.990253633Z",
         "output": "25",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1001,12 +1021,12 @@
       "id": "claude-opus-4-5",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-03T20:15:15.681041005Z",
-        "first_answer_token_seconds": 1.26,
-        "first_token_seconds": 1.26,
-        "median_e2e_seconds": 12.04,
+        "checked_at": "2026-12-05T01:58:28.824285014Z",
+        "first_answer_token_seconds": 1.27,
+        "first_token_seconds": 1.27,
+        "median_e2e_seconds": 12.17,
         "methodology": "v3",
-        "output_tps": 57,
+        "output_tps": 59,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -1014,7 +1034,7 @@
         "cache_write": "6.25",
         "currency": "USD",
         "input": "5",
-        "observed_at": "2026-12-03T20:14:57.115056625Z",
+        "observed_at": "2026-12-05T01:58:00.991616839Z",
         "output": "25",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1057,12 +1077,12 @@
       "id": "claude-haiku-4-5",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-03T20:15:15.681041005Z",
-        "first_answer_token_seconds": 1.11,
-        "first_token_seconds": 1.11,
-        "median_e2e_seconds": 6.84,
+        "checked_at": "2026-12-05T01:58:28.824285014Z",
+        "first_answer_token_seconds": 1.05,
+        "first_token_seconds": 1.05,
+        "median_e2e_seconds": 6.74,
         "methodology": "v3",
-        "output_tps": 90,
+        "output_tps": 93,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -1070,7 +1090,7 @@
         "cache_write": "1.25",
         "currency": "USD",
         "input": "1",
-        "observed_at": "2026-12-03T20:14:57.11921891Z",
+        "observed_at": "2026-12-05T01:58:01.045925876Z",
         "output": "5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1113,12 +1133,12 @@
       "id": "claude-sonnet-4-5",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-03T20:15:15.681041005Z",
+        "checked_at": "2026-12-05T01:58:28.824285014Z",
         "first_answer_token_seconds": 1.19,
         "first_token_seconds": 1.19,
-        "median_e2e_seconds": 9.67,
+        "median_e2e_seconds": 9.46,
         "methodology": "v3",
-        "output_tps": 65,
+        "output_tps": 66,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -1126,7 +1146,7 @@
         "cache_write": "3.75",
         "currency": "USD",
         "input": "3",
-        "observed_at": "2026-12-03T20:14:57.117872533Z",
+        "observed_at": "2026-12-05T01:58:01.043325067Z",
         "output": "15",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1173,7 +1193,7 @@
         "cache_write": "18.75",
         "currency": "USD",
         "input": "15",
-        "observed_at": "2026-12-03T20:14:57.115427954Z",
+        "observed_at": "2026-12-05T01:58:00.992899217Z",
         "output": "75",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1216,7 +1236,7 @@
         "cache_write": "18.75",
         "currency": "USD",
         "input": "15",
-        "observed_at": "2026-12-03T20:14:57.115769308Z",
+        "observed_at": "2026-12-05T01:58:00.993550884Z",
         "output": "75",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1240,7 +1260,7 @@
         "cache_write": "3.75",
         "currency": "USD",
         "input": "3",
-        "observed_at": "2026-12-03T20:14:57.118222169Z",
+        "observed_at": "2026-12-05T01:58:01.044520609Z",
         "output": "15",
         "unit": "per_1m_tokens",
         "usd": {

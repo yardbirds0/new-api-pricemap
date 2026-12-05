@@ -3,10 +3,10 @@
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.675",
+    "rate": "6.6806",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-03T20:15:17Z",
+  "generated_at": "2026-12-05T01:58:30Z",
   "models": [
     {
       "basis": "official",
@@ -16,7 +16,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.75",
-        "observed_at": "2026-12-03T20:14:54.489489715Z",
+        "observed_at": "2026-12-05T01:57:58.590808196Z",
         "output": "4.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -53,19 +53,19 @@
       "id": "gemini-4-neon",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-03T20:15:15.681041005Z",
-        "first_answer_token_seconds": 64.38,
-        "first_token_seconds": 64.38,
-        "median_e2e_seconds": 108.36,
+        "checked_at": "2026-12-05T01:58:28.824285014Z",
+        "first_answer_token_seconds": 59.85,
+        "first_token_seconds": 59.85,
+        "median_e2e_seconds": 110.8,
         "methodology": "v3",
-        "output_tps": 97,
+        "output_tps": 86,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.15",
         "currency": "USD",
         "input": "3",
-        "observed_at": "2026-12-03T20:14:54.488775289Z",
+        "observed_at": "2026-12-05T01:57:58.589865209Z",
         "output": "15",
         "unit": "per_1m_tokens",
         "usd": {
@@ -87,7 +87,10 @@
           "image",
           "video",
           "audio",
-          "pdf"
+          "[documents](/docs/document-processing)",
+          "(pdf",
+          "office",
+          "opendocument)"
         ],
         "max_output_tokens": 943718,
         "output_modalities": [
@@ -113,19 +116,19 @@
       "id": "gemini-4-hydrogen",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-03T20:15:15.681041005Z",
-        "first_answer_token_seconds": 44.04,
-        "first_token_seconds": 44.04,
-        "median_e2e_seconds": 77.03,
+        "checked_at": "2026-12-05T01:58:28.824285014Z",
+        "first_answer_token_seconds": 44,
+        "first_token_seconds": 44,
+        "median_e2e_seconds": 75.16,
         "methodology": "v3",
-        "output_tps": 164,
+        "output_tps": 168,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.075",
         "currency": "USD",
         "input": "1.5",
-        "observed_at": "2026-12-03T20:14:54.489225577Z",
+        "observed_at": "2026-12-05T01:57:58.590448388Z",
         "output": "7.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -147,7 +150,10 @@
           "image",
           "video",
           "audio",
-          "pdf"
+          "[documents](/docs/document-processing)",
+          "(pdf",
+          "office",
+          "opendocument)"
         ],
         "knowledge_cutoff": "2026-03",
         "max_output_tokens": 943718,
@@ -178,7 +184,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-12-03T20:14:54.511043058Z",
+        "observed_at": "2026-12-05T01:57:58.597593599Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.1"
@@ -218,19 +224,19 @@
       "id": "gemini-4-carbon",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-03T20:15:15.681041005Z",
-        "first_answer_token_seconds": 86.08,
-        "first_token_seconds": 86.08,
-        "median_e2e_seconds": 154.25,
+        "checked_at": "2026-12-05T01:58:28.824285014Z",
+        "first_answer_token_seconds": 85.98,
+        "first_token_seconds": 85.98,
+        "median_e2e_seconds": 138.23,
         "methodology": "v3",
-        "output_tps": 58,
+        "output_tps": 51,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.2",
         "currency": "USD",
         "input": "4",
-        "observed_at": "2026-12-03T20:14:54.488387785Z",
+        "observed_at": "2026-12-05T01:57:58.589287652Z",
         "output": "20",
         "unit": "per_1m_tokens",
         "usd": {
@@ -252,7 +258,10 @@
           "image",
           "video",
           "audio",
-          "pdf"
+          "[documents](/docs/document-processing)",
+          "(pdf",
+          "office",
+          "opendocument)"
         ],
         "knowledge_cutoff": "2026-03",
         "max_output_tokens": 943718,
@@ -283,7 +292,7 @@
       "pricing": {
         "currency": "USD",
         "input": "1.5",
-        "observed_at": "2026-12-03T20:14:54.508109518Z",
+        "observed_at": "2026-12-05T01:57:58.593203518Z",
         "output": "9",
         "unit": "per_1m_tokens",
         "usd": {
@@ -319,10 +328,10 @@
       "id": "gemini-4-argon",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-03T20:15:15.681041005Z",
-        "first_answer_token_seconds": 33.11,
-        "first_token_seconds": 33.11,
-        "median_e2e_seconds": 50.88,
+        "checked_at": "2026-12-05T01:58:28.824285014Z",
+        "first_answer_token_seconds": 34.4,
+        "first_token_seconds": 34.4,
+        "median_e2e_seconds": 56.9,
         "methodology": "v3",
         "output_tps": 78,
         "source": "artificial-analysis"
@@ -331,7 +340,7 @@
         "cache_read": "0.2",
         "currency": "USD",
         "input": "4",
-        "observed_at": "2026-12-03T20:14:54.506605091Z",
+        "observed_at": "2026-12-05T01:57:58.591300473Z",
         "output": "20",
         "unit": "per_1m_tokens",
         "usd": {
@@ -353,7 +362,10 @@
           "image",
           "video",
           "audio",
-          "pdf"
+          "[documents](/docs/document-processing)",
+          "(pdf",
+          "office",
+          "opendocument)"
         ],
         "knowledge_cutoff": "2026-03",
         "max_output_tokens": 943718,
@@ -384,7 +396,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.75",
-        "observed_at": "2026-12-03T20:14:54.508760399Z",
+        "observed_at": "2026-12-05T01:57:58.594127619Z",
         "output": "4.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -422,19 +434,19 @@
       "id": "gemini-3.8-flash",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-03T20:15:15.681041005Z",
-        "first_answer_token_seconds": 22.5,
-        "first_token_seconds": 22.5,
-        "median_e2e_seconds": 30.02,
+        "checked_at": "2026-12-05T01:58:28.824285014Z",
+        "first_answer_token_seconds": 21.17,
+        "first_token_seconds": 21.17,
+        "median_e2e_seconds": 32,
         "methodology": "v3",
-        "output_tps": 91,
+        "output_tps": 97,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.075",
         "currency": "USD",
         "input": "0.75",
-        "observed_at": "2026-12-03T20:14:54.506999205Z",
+        "observed_at": "2026-12-05T01:57:58.591819631Z",
         "output": "3.75",
         "unit": "per_1m_tokens",
         "usd": {
@@ -487,7 +499,7 @@
       "pricing": {
         "currency": "USD",
         "input": "1.5",
-        "observed_at": "2026-12-03T20:14:54.508437863Z",
+        "observed_at": "2026-12-05T01:57:58.593642015Z",
         "output": "9",
         "unit": "per_1m_tokens",
         "usd": {
@@ -526,7 +538,7 @@
         "cache_read": "0.1",
         "currency": "USD",
         "input": "1",
-        "observed_at": "2026-12-03T20:14:54.511899128Z",
+        "observed_at": "2026-12-05T01:57:58.599121287Z",
         "output": "5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -547,7 +559,7 @@
       "pricing": {
         "currency": "USD",
         "input": "1",
-        "observed_at": "2026-12-03T20:14:54.512214393Z",
+        "observed_at": "2026-12-05T01:57:58.599609597Z",
         "output": "5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -565,19 +577,19 @@
       "id": "gemini-3.5-flash-lite",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-03T20:15:15.681041005Z",
-        "first_answer_token_seconds": 4.57,
-        "first_token_seconds": 4.57,
-        "median_e2e_seconds": 6.46,
+        "checked_at": "2026-12-05T01:58:28.824285014Z",
+        "first_answer_token_seconds": 4.87,
+        "first_token_seconds": 4.87,
+        "median_e2e_seconds": 7.28,
         "methodology": "v3",
-        "output_tps": 317,
+        "output_tps": 318,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.03",
         "currency": "USD",
         "input": "0.3",
-        "observed_at": "2026-12-03T20:14:54.507774103Z",
+        "observed_at": "2026-12-05T01:57:58.592816319Z",
         "output": "2.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -624,19 +636,19 @@
       "id": "gemini-3.6-flash",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-03T20:15:15.681041005Z",
-        "first_answer_token_seconds": 12.65,
-        "first_token_seconds": 12.65,
-        "median_e2e_seconds": 18.25,
+        "checked_at": "2026-12-05T01:58:28.824285014Z",
+        "first_answer_token_seconds": 11.73,
+        "first_token_seconds": 11.73,
+        "median_e2e_seconds": 17.95,
         "methodology": "v3",
-        "output_tps": 129,
+        "output_tps": 148,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.075",
         "currency": "USD",
         "input": "0.75",
-        "observed_at": "2026-12-03T20:14:54.507351857Z",
+        "observed_at": "2026-12-05T01:57:58.592316547Z",
         "output": "3.75",
         "unit": "per_1m_tokens",
         "usd": {
@@ -689,7 +701,7 @@
         "cache_read": "0.025",
         "currency": "USD",
         "input": "0.25",
-        "observed_at": "2026-12-03T20:14:54.509198629Z",
+        "observed_at": "2026-12-05T01:57:58.594805316Z",
         "output": "1.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -738,7 +750,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.2",
-        "observed_at": "2026-12-03T20:14:54.511362189Z",
+        "observed_at": "2026-12-05T01:57:58.598108509Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.2"
@@ -775,19 +787,19 @@
       "id": "gemini-3.1-pro-preview",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-03T20:15:15.681041005Z",
-        "first_answer_token_seconds": 15.73,
-        "first_token_seconds": 15.73,
-        "median_e2e_seconds": 19.81,
+        "checked_at": "2026-12-05T01:58:28.824285014Z",
+        "first_answer_token_seconds": 15.04,
+        "first_token_seconds": 15.04,
+        "median_e2e_seconds": 20.34,
         "methodology": "v3",
-        "output_tps": 122,
+        "output_tps": 118,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.2",
         "currency": "USD",
         "input": "2",
-        "observed_at": "2026-12-03T20:14:54.509605302Z",
+        "observed_at": "2026-12-05T01:57:58.595405837Z",
         "output": "12",
         "unit": "per_1m_tokens",
         "usd": {
@@ -837,7 +849,7 @@
         "cache_read": "0.05",
         "currency": "USD",
         "input": "0.5",
-        "observed_at": "2026-12-03T20:14:54.510041689Z",
+        "observed_at": "2026-12-05T01:57:58.595936337Z",
         "output": "3",
         "unit": "per_1m_tokens",
         "usd": {
@@ -886,7 +898,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.5",
-        "observed_at": "2026-12-03T20:14:54.510736686Z",
+        "observed_at": "2026-12-05T01:57:58.59710049Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -920,19 +932,19 @@
       "id": "gemini-2.5-flash-lite",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-03T20:15:15.681041005Z",
-        "first_answer_token_seconds": 0.34,
-        "first_token_seconds": 0.34,
-        "median_e2e_seconds": 2.19,
+        "checked_at": "2026-12-05T01:58:28.824285014Z",
+        "first_answer_token_seconds": 0.35,
+        "first_token_seconds": 0.35,
+        "median_e2e_seconds": 2.09,
         "methodology": "v3",
-        "output_tps": 261,
+        "output_tps": 265,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.01",
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-12-03T20:14:54.51038056Z",
+        "observed_at": "2026-12-05T01:57:58.596526578Z",
         "output": "0.4",
         "unit": "per_1m_tokens",
         "usd": {
@@ -981,7 +993,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.15",
-        "observed_at": "2026-12-03T20:14:54.511650613Z",
+        "observed_at": "2026-12-05T01:57:58.598663664Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.15"
@@ -1014,12 +1026,12 @@
       "id": "gemini-2.5-flash",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-03T20:15:15.681041005Z",
-        "first_answer_token_seconds": 0.81,
-        "first_token_seconds": 0.81,
-        "median_e2e_seconds": 2.06,
+        "checked_at": "2026-12-05T01:58:28.824285014Z",
+        "first_answer_token_seconds": 1.04,
+        "first_token_seconds": 1.04,
+        "median_e2e_seconds": 1.86,
         "methodology": "v3",
-        "output_tps": 204,
+        "output_tps": 253,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -1070,12 +1082,12 @@
       "id": "gemini-2.5-pro",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-03T20:15:15.681041005Z",
-        "first_answer_token_seconds": 18.07,
-        "first_token_seconds": 18.07,
-        "median_e2e_seconds": 28.48,
+        "checked_at": "2026-12-05T01:58:28.824285014Z",
+        "first_answer_token_seconds": 18.49,
+        "first_token_seconds": 18.49,
+        "median_e2e_seconds": 30.32,
         "methodology": "v3",
-        "output_tps": 117,
+        "output_tps": 110,
         "source": "artificial-analysis"
       },
       "pricing": {
