@@ -1020,9 +1020,14 @@ func TestBuildPublicOpenDataFeedAndGuardrails(t *testing.T) {
 		t.Fatalf("expected AA performance on channel model in channels.json, got %+v", ch0)
 	}
 
-	// Verify vendor shard & meta.json sha256 index
+	// Verify vendor shard, Cloudflare Pages files, & meta.json sha256 index
 	if _, err := os.Stat(filepath.Join(outDir, "api", "v1", "vendors", "openai.json")); err != nil {
 		t.Fatalf("missing vendor shard openai.json: %v", err)
+	}
+	for _, cfFile := range []string{"_headers", "_routes.json", filepath.Join("functions", "_middleware.js")} {
+		if info, err := os.Stat(filepath.Join(outDir, cfFile)); err != nil || info.Size() == 0 {
+			t.Fatalf("missing or empty Cloudflare Pages file %s: %v", cfFile, err)
+		}
 	}
 	metaRaw, err := os.ReadFile(filepath.Join(outDir, "api", "v1", "meta.json"))
 	if err != nil {

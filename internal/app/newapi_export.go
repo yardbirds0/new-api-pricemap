@@ -1831,5 +1831,156 @@ func (a *App) BuildGitHubPagesSiteWithReport(outDir string, cnyPerUSDOverride st
 		return nil, err
 	}
 
+	if err := writeCloudflarePagesFiles(outDir); err != nil {
+		return nil, err
+	}
+
 	return manifest, nil
+}
+
+// writeCloudflarePagesFiles emits _headers, _routes.json, and a lightweight Pages Function
+// middleware (functions/_middleware.js) for Cloudflare Pages deployments from the data branch.
+// GitHub Pages ignores these files harmlessly.
+func writeCloudflarePagesFiles(outDir string) error {
+	headersContent := `/*
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+  X-Content-Type-Options: nosniff
+
+/api/pricing
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=300
+
+/api/ratio_config
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=300
+
+/api/v1/*
+  Cache-Control: public, max-age=300
+
+/api/newapi/*
+  Cache-Control: public, max-age=300
+
+/PRICING.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=300
+`
+	if err := os.WriteFile(filepath.Join(outDir, "_headers"), []byte(headersContent), 0o644); err != nil {
+		return err
+	}
+
+	routesDoc := Object{
+		"version": 1,
+		"include": []string{
+			"/",
+			"/index.html",
+			"/PRICING.md",
+			"/api/*",
+			"/llm-metadata/*",
+		},
+		"exclude": []string{},
+	}
+	if err := writeFormattedJSONFile(filepath.Join(outDir, "_routes.json"), routesDoc); err != nil {
+		return err
+	}
+
+	middlewareJS := `function classifyFeed(pathname) {
+  if (pathname.startsWith("/api/v1/")) return "open_data";
+  if (
+    pathname.startsWith("/api/newapi/") ||
+    pathname.startsWith("/llm-metadata/") ||
+    pathname === "/api/ratio_config" ||
+    pathname === "/api/ratio_config.json" ||
+    pathname === "/api/pricing" ||
+    pathname === "/api/pricing.json"
+  ) {
+    return "new_api";
+  }
+  if (pathname.startsWith("/api/catalog/")) return "catalog";
+  if (pathname === "/PRICING.md") return "markdown";
+  if (pathname === "/" || pathname === "/index.html") return "landing";
+  return "other";
+}
+
+function classifyClient(ua) {
+  const s = (ua || "").toLowerCase();
+  if (!s) return "unknown";
+  if (s.includes("new-api") || s.includes("one-api")) return "new_api";
+  if (s.includes("curl/")) return "curl";
+  if (s.includes("python") || s.includes("httpx") || s.includes("aiohttp")) return "python";
+  if (s.includes("node") || s.includes("undici") || s.includes("deno") || s.includes("bun")) return "js_runtime";
+  if (s.includes("go-http-client")) return "go";
+  if (s.includes("bot") || s.includes("spider") || s.includes("crawler")) return "bot";
+  if (s.includes("mozilla/") || s.includes("chrome/") || s.includes("safari/")) return "browser";
+  return "other";
+}
+
+export async function onRequest(context) {
+  const { request, env, next } = context;
+  if (request.method === "OPTIONS") {
+    return new Response(null, {
+      status: 204,
+      headers: {
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS",
+        "Access-Control-Max-Age": "86400",
+      },
+    });
+  }
+
+  const url = new URL(request.url);
+  const path = url.pathname;
+  const upstream = await next();
+
+  const headers = new Headers(upstream.headers);
+  headers.set("Access-Control-Allow-Origin", "*");
+  headers.set("X-Content-Type-Options", "nosniff");
+  if (path === "/api/pricing" || path === "/api/ratio_config") {
+    headers.set("Content-Type", "application/json; charset=utf-8");
+  } else if (path === "/PRICING.md") {
+    headers.set("Content-Type", "text/markdown; charset=utf-8");
+  }
+
+  const feed = classifyFeed(path);
+  const client = classifyClient(request.headers.get("user-agent"));
+  const country = request.cf?.country || "XX";
+  const colo = request.cf?.colo || "";
+
+  // Structured privacy-friendly log for Cloudflare Workers Logs (groupable by path/feed/client/country).
+  console.log(
+    JSON.stringify({
+      event: "pricemap_request",
+      path,
+      feed,
+      method: request.method,
+      status: upstream.status,
+      country,
+      colo,
+      client,
+    })
+  );
+
+  // Optional Cloudflare Workers Analytics Engine hook if bound as PRICEMAP_ANALYTICS.
+  try {
+    env?.PRICEMAP_ANALYTICS?.writeDataPoint({
+      blobs: [path, feed, country, client, String(upstream.status)],
+      doubles: [1],
+      indexes: [feed],
+    });
+  } catch {
+    // Analytics must never break pricing responses.
+  }
+
+  return new Response(upstream.body, {
+    status: upstream.status,
+    statusText: upstream.statusText,
+    headers,
+  });
+}
+`
+	fnDir := filepath.Join(outDir, "functions")
+	if err := os.MkdirAll(fnDir, 0o755); err != nil {
+		return err
+	}
+	return os.WriteFile(filepath.Join(fnDir, "_middleware.js"), []byte(middlewareJS), 0o644)
 }
