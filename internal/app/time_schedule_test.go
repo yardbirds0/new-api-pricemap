@@ -1031,6 +1031,8 @@ func TestBuildPublicOpenDataFeedAndGuardrails(t *testing.T) {
 		"_routes.json",
 		filepath.Join("site", "app.css"),
 		filepath.Join("site", "app.js"),
+		filepath.Join("site", "icons", "openai.svg"),
+		filepath.Join("site", "icons", "deepseek.svg"),
 		filepath.Join("functions", "_middleware.js"),
 		filepath.Join("functions", "api", "stats.js"),
 		filepath.Join("stats", "index.html"),

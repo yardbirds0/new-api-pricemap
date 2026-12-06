@@ -19,7 +19,7 @@ import (
 	"new-api-pricemap/internal/collectors/kit"
 )
 
-//go:embed pages_assets/site/* pages_assets/stats/* pages_assets/functions/api/stats.js
+//go:embed pages_assets/site pages_assets/stats pages_assets/functions/api/stats.js
 var pagesAssetsFS embed.FS
 
 type NewAPIExportOptions struct {
@@ -1552,6 +1552,9 @@ func writeCloudflarePagesFiles(outDir string) error {
 /PRICING.md
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=300
+
+/site/icons/*
+  Cache-Control: public, max-age=86400
 
 /site/*
   Cache-Control: public, max-age=300

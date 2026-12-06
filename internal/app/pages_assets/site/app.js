@@ -24,7 +24,63 @@
     "mistral": "Mistral (渠道)",
   };
 
-  // Curated monogram + restrained architectural tone index (0..4)
+  // Self-hosted official MIT vendor brand SVG icons in ./site/icons/{slug}.svg
+  const VENDOR_ICON_MAP = {
+    "openai": "openai",
+    "anthropic": "anthropic",
+    "google": "google-gemini",
+    "google-gemini": "google-gemini",
+    "deepseek": "deepseek",
+    "xai": "xai",
+    "alibaba-qwen": "alibaba-qwen",
+    "qwen": "alibaba-qwen",
+    "zhipu": "zhipu",
+    "zhipu-glm": "zhipu",
+    "moonshot": "moonshot-kimi",
+    "moonshot-kimi": "moonshot-kimi",
+    "minimax": "minimax-cn",
+    "minimax-cn": "minimax-cn",
+    "bytedance-ark": "bytedance-ark",
+    "volcengine": "bytedance-ark",
+    "mistral": "mistral",
+    "meta": "meta",
+    "amazon-nova": "amazon-nova",
+    "amazon-bedrock": "amazon-nova",
+    "tencent-hunyuan": "tencent-hunyuan",
+    "stepfun": "stepfun",
+    "baidu-qianfan": "baidu-qianfan",
+    "cohere": "cohere",
+    "perplexity": "perplexity",
+    "inception": "inception",
+    "upstage": "upstage",
+    "xiaomi-mimo": "xiaomi-mimo",
+    "meituan-longcat": "meituan-longcat",
+    "ant-ling": "ant-ling",
+    "baichuan": "baichuan",
+    "iflytek-spark": "iflytek-spark",
+    "voyage": "voyage-ai",
+    "voyage-ai": "voyage-ai",
+    "ai21": "ai21",
+    "arcee": "arcee",
+    "openrouter": "openrouter",
+    "deepinfra": "deepinfra",
+    "novita": "novita",
+    "siliconflow": "siliconflow",
+    "together-ai": "together-ai",
+    "nebius-token-factory": "nebius-token-factory",
+    "fireworks-ai": "fireworks-ai",
+    "sambanova": "sambanova",
+    "nvidia": "nvidia",
+    "microsoft": "microsoft",
+    "internlm": "internlm",
+    "baai": "baai",
+    "nousresearch": "nousresearch",
+    "sakana": "sakana",
+    "yi": "yi",
+    "reflection": "reflection",
+  };
+
+  // Fallback monogram + restrained architectural tone index (0..4) for long-tail vendors
   const VENDOR_BADGES = {
     "openai": ["OA", 2],
     "anthropic": ["CL", 4],
@@ -198,6 +254,7 @@
     btnShowAll: $("#btn-show-all"),
 
     drawer: $("#detail-drawer"),
+    drawerIcon: $("#drawer-icon"),
     drawerTitle: $("#drawer-title"),
     drawerSub: $("#drawer-sub"),
     drawerBody: $("#drawer-body"),
@@ -334,6 +391,23 @@
     if (Number.isNaN(d.getTime())) return String(iso);
     const pad = (x) => String(x).padStart(2, "0"); // taste-skill-ignore: ISO clock date padding
     return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  }
+
+  function getVendorIconSlug(sourceKey, publisher) {
+    if (publisher && VENDOR_ICON_MAP[publisher]) return VENDOR_ICON_MAP[publisher];
+    if (sourceKey && VENDOR_ICON_MAP[sourceKey]) return VENDOR_ICON_MAP[sourceKey];
+    return null;
+  }
+
+  function renderVendorBadgeHtml(sourceKey, sourceName, publisher, basis) {
+    const iconSlug = basis === "channel"
+      ? getVendorIconSlug(sourceKey, publisher)
+      : getVendorIconSlug(sourceKey, null);
+    if (iconSlug) {
+      return `<span class="v-badge has-icon" aria-hidden="true"><img class="v-logo" src="./site/icons/${escHtml(iconSlug)}.svg" alt="" width="22" height="22" /></span>`;
+    }
+    const [abbr, tone] = getVendorBadge(sourceKey, sourceName);
+    return `<span class="v-badge v-tone-${tone} mono" aria-hidden="true">${escHtml(abbr)}</span>`;
   }
 
   function getVendorBadge(sourceKey, sourceName) {
@@ -964,15 +1038,22 @@
       return;
     }
 
-    els.vendorList.innerHTML = filtered.map((v) => `
+    els.vendorList.innerHTML = filtered.map((v) => {
+      const iconSlug = VENDOR_ICON_MAP[v.id];
+      const iconHtml = iconSlug
+        ? `<img class="v-icon-sm" src="./site/icons/${escHtml(iconSlug)}.svg" alt="" width="16" height="16" />`
+        : "";
+      return `
       <label class="check-row" style="${v.count === 0 && !v.checked ? "opacity:0.48;" : ""}">
         <span class="check-row-left">
           <input class="chk" type="checkbox" data-vendor-id="${escHtml(v.id)}" ${v.checked ? "checked" : ""} />
+          ${iconHtml}
           <span class="lbl" title="${escHtml(v.name)}">${escHtml(v.name)}</span>
         </span>
         <span class="cnt num">${v.count}</span>
       </label>
-    `).join("");
+    `;
+    }).join("");
   }
 
   function renderActiveChips() {
@@ -1062,7 +1143,7 @@
     const rowsHtml = visibleSlice.map((m) => {
       const checked = state.compareMap.has(m.key);
       const selected = state.activeDrawerKey === m.key;
-      const [badgeAbbr, badgeTone] = getVendorBadge(m.sourceKey, m.sourceName);
+      const badgeHtml = renderVendorBadgeHtml(m.sourceKey, m.sourceName, m.publisher, m.basis);
 
       const metaBits = [`<span class="vendor-name-txt">${escHtml(m.sourceName)}</span>`];
       if (m.basis === "channel" && m.publisher) {
@@ -1108,7 +1189,7 @@
           </td>
           <td class="model-cell">
             <div class="model-flex">
-              <span class="v-badge v-tone-${badgeTone} mono" aria-hidden="true">${escHtml(badgeAbbr)}</span>
+              ${badgeHtml}
               <div class="model-info">
                 <div class="model-id-row">
                   <span class="model-id mono" title="${escHtml(m.modelId)}">${escHtml(m.modelId)}</span>
@@ -1168,6 +1249,17 @@
     if (targetTr) targetTr.classList.add("is-selected");
 
     els.drawerTitle.textContent = m.modelId;
+    if (els.drawerIcon) {
+      const iconSlug = m.basis === "channel"
+        ? getVendorIconSlug(m.sourceKey, m.publisher)
+        : getVendorIconSlug(m.sourceKey, null);
+      if (iconSlug) {
+        els.drawerIcon.innerHTML = `<img class="v-logo" src="./site/icons/${escHtml(iconSlug)}.svg" alt="" width="21" height="21" />`;
+        els.drawerIcon.hidden = false;
+      } else {
+        els.drawerIcon.hidden = true;
+      }
+    }
 
     const subBits = [
       `<span class="cap-tag">${escHtml(m.sourceName)}</span>`,
@@ -1425,15 +1517,26 @@
     const maxTps = bestMax((m) => m.tps);
     const minTtft = bestMin((m) => m.ttft);
 
-    const colHead = models.map((m) => `
+    const colHead = models.map((m) => {
+      const iconSlug = m.basis === "channel"
+        ? getVendorIconSlug(m.sourceKey, m.publisher)
+        : getVendorIconSlug(m.sourceKey, null);
+      const iconHtml = iconSlug
+        ? `<img class="v-icon-sm" src="./site/icons/${escHtml(iconSlug)}.svg" alt="" width="16" height="16" />`
+        : "";
+      return `
       <td>
-        <div class="mono" style="font-weight:600;word-break:break-all;">${escHtml(m.modelId)}</div>
-        <div style="margin-top:4px;display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+        <div class="cmp-head-row">
+          ${iconHtml}
+          <span class="mono" style="font-weight:600;word-break:break-all;">${escHtml(m.modelId)}</span>
+        </div>
+        <div style="margin-top:5px;display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
           <span class="cap-tag">${escHtml(m.sourceName)}</span>
           <span class="cap-tag${m.basis === "official" ? " hl" : ""}">${m.basis === "official" ? "官方" : "渠道"}</span>
         </div>
       </td>
-    `).join("");
+    `;
+    }).join("");
 
     const makeRow = (label, renderCell, isBestFn) => `
       <tr>

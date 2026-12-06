@@ -987,6 +987,49 @@ table.catalog-table tbody tr:last-child td { border-bottom: 0; }
   flex: none;
   border: 1px solid transparent;
 }
+.v-badge.has-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+}
+.v-logo {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  display: block;
+}
+.v-icon-sm {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  display: block;
+  flex: none;
+}
+.v-badge-drawer {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: var(--raised);
+  border: 1px solid var(--border);
+  flex: none;
+}
+.v-badge-drawer .v-logo { width: 21px; height: 21px; }
+.drawer-head-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  min-width: 0;
+}
+.cmp-head-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
 /* 5 restrained architectural ink-on-tint families (calm, never rainbow slop) */
 .v-tone-0 { background: #e8f0fc; color: #164488; border-color: #d0e1fa; }
 .v-tone-1 { background: #e1f4f1; color: #0f5c55; border-color: #c2e8e2; }
@@ -1642,8 +1685,11 @@ table.cmp-table td.best { color: var(--accent-ink); font-weight: 600; background
   table.catalog-table thead th,
   table.catalog-table tbody td { padding: 10px 5px; }
   .col-cmp { width: 26px; padding-right: 2px !important; }
-  .v-badge { display: none; }
-  .model-cell { min-width: 136px; max-width: 170px; }
+  .v-badge { width: 20px; height: 20px; border-radius: 5px; font-size: 10px; }
+  .v-badge.has-icon { width: 20px; height: 20px; border-radius: 0; }
+  .v-badge .v-logo { width: 18px; height: 18px; }
+  .model-flex { gap: 8px; }
+  .model-cell { min-width: 144px; max-width: 176px; }
   .caps-wrap { min-width: 94px; max-width: 108px; gap: 3px; }
   .perf-bar-track { width: 48px; }
   .ep-grid { grid-template-columns: 1fr; }
