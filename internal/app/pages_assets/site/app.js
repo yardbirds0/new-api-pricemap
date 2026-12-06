@@ -24,33 +24,57 @@
     "mistral": "Mistral (渠道)",
   };
 
-  const FLAGSHIP_VENDOR_TIER = {
-    "openai": 1,
-    "anthropic": 1,
-    "google-gemini": 1,
-    "deepseek": 1,
-    "xai": 1,
-    "alibaba-qwen": 1,
-    "bytedance-ark": 1,
-    "zhipu-glm": 1,
-    "moonshot-kimi": 1,
-    "minimax": 1,
-    "mistral": 2,
-    "cohere": 2,
-    "amazon-bedrock": 2,
-    "tencent-hunyuan": 2,
-    "baidu-qianfan": 2,
-    "openrouter": 1,
-    "siliconflow": 1,
-    "deepinfra": 1,
-    "together-ai": 2,
-    "fireworks-ai": 2,
-    "novita": 2,
+  // Curated monogram + restrained architectural tone index (0..4)
+  const VENDOR_BADGES = {
+    "openai": ["OA", 2],
+    "anthropic": ["CL", 4],
+    "google-gemini": ["GE", 0],
+    "deepseek": ["DS", 0],
+    "alibaba-qwen": ["QW", 3],
+    "zhipu": ["GL", 0],
+    "zhipu-glm": ["GL", 0],
+    "minimax": ["MM", 4],
+    "minimax-cn": ["MM", 4],
+    "moonshot": ["KM", 2],
+    "moonshot-kimi": ["KM", 2],
+    "xai": ["xA", 2],
+    "bytedance-ark": ["DB", 1],
+    "volcengine": ["DB", 1],
+    "baidu-qianfan": ["BD", 0],
+    "tencent-hunyuan": ["TX", 0],
+    "mistral": ["MS", 4],
+    "cohere": ["CO", 1],
+    "amazon-bedrock": ["AW", 4],
+    "voyage": ["VY", 1],
+    "stepfun": ["SF", 3],
+    "yi": ["YI", 2],
+    "baichuan": ["BC", 4],
+    "iflytek-spark": ["XF", 0],
+    "openrouter": ["OR", 3],
+    "siliconflow": ["SF", 3],
+    "deepinfra": ["DI", 0],
+    "together-ai": ["TG", 1],
+    "fireworks-ai": ["FW", 4],
+    "novita": ["NV", 3],
+    "nebius-token-factory": ["NB", 2],
+    "sambanova": ["SN", 4],
+    "arcee": ["AC", 1],
   };
+
+  const SORT_OPTIONS = [
+    { value: "release_desc", label: "发布时间：最新优先" },
+    { value: "input_asc", label: "输入价格：从低到高" },
+    { value: "input_desc", label: "输入价格：从高到低" },
+    { value: "output_asc", label: "输出价格：从低到高" },
+    { value: "output_desc", label: "输出价格：从高到低" },
+    { value: "ctx_desc", label: "上下文窗口：从大到小" },
+    { value: "tps_desc", label: "AA v3 速度：最快优先" },
+    { value: "id_asc", label: "模型 ID：A → Z" },
+  ];
 
   const CAP_LABELS = {
     reasoning: "深度推理",
-    vision: "视觉 / 图像",
+    vision: "视觉图像",
     tools: "工具调用",
     structured: "结构化输出",
     cache: "提示词缓存",
@@ -59,18 +83,18 @@
   };
 
   const state = {
-    view: "catalog", // "catalog" | "api"
+    view: "catalog",
     meta: null,
     fxRate: 7.0,
-    vendorMap: {}, // source_id -> { id, name, path, count }
+    vendorMap: {},
     officialModels: [],
-    channelModels: null, // lazy-loaded
+    channelModels: null,
     channelLoading: false,
     channelError: null,
     officialError: null,
 
     // Filters
-    basis: "official", // "official" | "channel"
+    basis: "official",
     includeLegacy: false,
     search: "",
     caps: new Set(),
@@ -78,9 +102,9 @@
     selectedVendors: new Set(),
     vendorSearch: "",
 
-    // Presentation
-    currency: "native", // "native" | "USD" | "CNY"
-    sort: "default",
+    // Presentation (default sort: newest release date first!)
+    currency: "native",
+    sort: "release_desc",
     columns: {
       cache: true,
       context: true,
@@ -93,8 +117,10 @@
     // Interactive overlays
     filtered: [],
     activeDrawerKey: null,
-    compareMap: new Map(), // uniqueKey -> normalized model record
+    compareMap: new Map(),
     codeLang: "curl",
+    selectedVendorShard: "api/v1/vendors/openai.json",
+    vendorShardOptions: [{ value: "api/v1/vendors/openai.json", label: "OpenAI" }],
     sidebarCollapsed: false,
     mobileDrawerOpen: false,
     compareModalOpen: false,
@@ -107,6 +133,7 @@
     workspace: $("#workspace"),
     sidebar: $("#sidebar"),
     sidebarFilters: $("#sidebar-filters"),
+    sheetInner: $("#sheet-inner"),
     backdrop: $("#backdrop"),
 
     btnSidebarToggle: $("#btn-sidebar-toggle"),
@@ -119,7 +146,7 @@
     iconSwitchCatalog: $("#icon-switch-catalog"),
     btnBackCatalog: $("#btn-back-catalog"),
     brandHome: $("#brand-home"),
-    fxStamp: $("#fx-stamp"),
+    fxStampText: $("#fx-stamp-text"),
     sheetTitle: $("#sheet-title"),
     catalogHeadActions: $("#catalog-head-actions"),
     apiHeadActions: $("#api-head-actions"),
@@ -138,6 +165,8 @@
     viewApi: $("#view-api"),
     catalogSub: $("#catalog-sub"),
 
+    segBasis: $("#seg-basis"),
+    segCurrency: $("#seg-currency"),
     btnResetFilters: $("#btn-reset-filters"),
     chkIncludeLegacy: $("#chk-include-legacy"),
     legacyToggleRow: $("#legacy-toggle-row"),
@@ -151,7 +180,11 @@
     vendorList: $("#vendor-list"),
 
     scopeTabs: $("#scope-tabs"),
-    sortSelect: $("#sort-select"),
+    utabsInk: $("#utabs-ink"),
+    sortCselect: $("#sort-cselect"),
+    sortTrigger: $("#sort-trigger"),
+    sortTriggerText: $("#sort-trigger-text"),
+    sortMenu: $("#sort-menu"),
     btnExportCsv: $("#btn-export-csv"),
     resultSummary: $("#result-summary"),
     activeChips: $("#active-chips"),
@@ -183,7 +216,10 @@
     compareModalBody: $("#compare-modal-body"),
     compareModalClose: $("#compare-modal-close"),
 
-    apiVendorSelect: $("#api-vendor-select"),
+    vendorCselect: $("#vendor-cselect"),
+    vendorTrigger: $("#vendor-trigger"),
+    vendorTriggerText: $("#vendor-trigger-text"),
+    vendorMenu: $("#vendor-menu"),
     apiVendorUrl: $("#api-vendor-url"),
     apiVendorOpen: $("#api-vendor-open"),
     codeTabs: $("#code-tabs"),
@@ -281,21 +317,15 @@
       if (tokens % 1048576 === 0) return `${tokens / 1048576}M`;
       return `${trimDecimal((tokens / 1000000).toFixed(2))}M`;
     }
-    if (tokens >= 1024 && tokens % 1024 === 0) {
-      return `${tokens / 1024}K`;
-    }
-    if (tokens >= 1000) {
-      const k = Math.round(tokens / 1000);
-      return `${k}K`;
-    }
+    if (tokens >= 1024 && tokens % 1024 === 0) return `${tokens / 1024}K`;
+    if (tokens >= 1000) return `${Math.round(tokens / 1000)}K`;
     return String(tokens);
   }
 
   function formatDateShort(iso) {
     if (!iso) return "";
     const s = String(iso);
-    if (s.length >= 10) return s.slice(0, 10);
-    return s;
+    return s.length >= 10 ? s.slice(0, 10) : s;
   }
 
   function formatSyncStamp(iso) {
@@ -304,6 +334,15 @@
     if (Number.isNaN(d.getTime())) return String(iso);
     const pad = (x) => String(x).padStart(2, "0"); // taste-skill-ignore: ISO clock date padding
     return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  }
+
+  function getVendorBadge(sourceKey, sourceName) {
+    if (VENDOR_BADGES[sourceKey]) return VENDOR_BADGES[sourceKey];
+    const clean = String(sourceName || sourceKey || "AI").replace(/[^A-Za-z0-9\u4e00-\u9fa5]/g, "");
+    const abbr = clean.slice(0, 2).toUpperCase() || "AI";
+    let h = 0;
+    for (let i = 0; i < sourceKey.length; i++) h = (h * 31 + sourceKey.charCodeAt(i)) % 5;
+    return [abbr, Math.abs(h) % 5];
   }
 
   function normalizeModalities(arr) {
@@ -328,10 +367,84 @@
     return out;
   }
 
+  /* ---------- Sliding Pill & Gliding Underline Animators ---------- */
+
+  function positionSegThumb(segEl) {
+    if (!segEl) return;
+    const thumb = $(".seg-thumb", segEl);
+    const active = $('button[aria-pressed="true"]', segEl);
+    if (!thumb || !active || active.offsetWidth === 0) return;
+    thumb.style.width = `${active.offsetWidth}px`;
+    thumb.style.transform = `translateX(${active.offsetLeft - 3}px)`;
+  }
+
+  function positionTabInk() {
+    if (!els.scopeTabs || !els.utabsInk) return;
+    const active = $('.utab[aria-selected="true"]', els.scopeTabs);
+    if (!active || active.offsetWidth === 0) {
+      els.utabsInk.style.width = "0px";
+      return;
+    }
+    els.utabsInk.style.width = `${active.offsetWidth}px`;
+    els.utabsInk.style.transform = `translateX(${active.offsetLeft}px)`;
+  }
+
+  function syncAnimatedIndicators() {
+    requestAnimationFrame(() => {
+      positionSegThumb(els.segBasis);
+      positionSegThumb(els.segCurrency);
+      positionTabInk();
+    });
+  }
+
+  /* ---------- Custom Popover Select Menu ---------- */
+
+  const CHECK_SVG = `<svg class="cselect-opt-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>`;
+
+  function closeAllSelects(exceptEl = null) {
+    $$(".cselect.open").forEach((cs) => {
+      if (cs !== exceptEl) {
+        cs.classList.remove("open");
+        const trig = $(".cselect-trigger", cs);
+        if (trig) trig.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  function renderSelectMenu(menuEl, triggerTextEl, options, currentVal) {
+    if (!menuEl) return;
+    const activeOpt = options.find((o) => o.value === currentVal) || options[0];
+    if (triggerTextEl && activeOpt) {
+      triggerTextEl.textContent = activeOpt.label;
+    }
+    menuEl.innerHTML = options.map((o) => `
+      <button class="cselect-opt" type="button" role="option" data-val="${escHtml(o.value)}" aria-selected="${o.value === currentVal ? "true" : "false"}">
+        <span>${escHtml(o.label)}</span>
+        ${CHECK_SVG}
+      </button>
+    `).join("");
+  }
+
+  function bindCustomSelect(containerEl, triggerEl, menuEl, onPick) {
+    if (!containerEl || !triggerEl || !menuEl) return;
+    triggerEl.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = !containerEl.classList.contains("open");
+      closeAllSelects(containerEl);
+      containerEl.classList.toggle("open", willOpen);
+      triggerEl.setAttribute("aria-expanded", willOpen ? "true" : "false");
+    });
+    menuEl.addEventListener("click", (e) => {
+      const opt = e.target.closest(".cselect-opt");
+      if (!opt) return;
+      const val = opt.getAttribute("data-val");
+      closeAllSelects();
+      onPick(val);
+    });
+  }
+
   /* ---------- Pricing Conversion & Display ---------- */
 
-  // Resolves a single pricing field ("input" | "output" | "cache_read" | "cache_write")
-  // strictly honoring AGENTS.md: unknown is null (never 0), native strings preserved.
   function resolvePriceField(pricingObj, field, targetCurrency) {
     if (!pricingObj) return { text: null, sub: null, usdNum: null };
     const nativeCur = pricingObj.currency || "USD";
@@ -350,23 +463,16 @@
     if (targetCurrency === "native") {
       if (hasPrice(nativeRaw)) {
         const display = `${currencySymbol(nativeCur)}${trimDecimal(nativeRaw)}`;
-        let sub = null;
-        if (nativeCur !== "USD" && hasPrice(usdRaw)) {
-          sub = `≈ $${trimDecimal(usdRaw)}`;
-        }
+        const sub = nativeCur !== "USD" && usdNum !== null ? `≈ $${formatFloat(usdNum, 3)}` : null;
         return { text: display, sub, usdNum };
       }
-      if (hasPrice(usdRaw)) {
-        return { text: `$${trimDecimal(usdRaw)}`, sub: null, usdNum };
-      }
+      if (hasPrice(usdRaw)) return { text: `$${trimDecimal(usdRaw)}`, sub: null, usdNum };
       return { text: null, sub: null, usdNum: null };
     }
 
     if (targetCurrency === "USD") {
       if (hasPrice(usdRaw)) {
-        const sub = nativeCur !== "USD" && hasPrice(nativeRaw)
-          ? `原价 ${currencySymbol(nativeCur)}${trimDecimal(nativeRaw)}`
-          : null;
+        const sub = nativeCur !== "USD" && hasPrice(nativeRaw) ? `原价 ${currencySymbol(nativeCur)}${trimDecimal(nativeRaw)}` : null;
         return { text: `$${trimDecimal(usdRaw)}`, sub, usdNum };
       }
       if (usdNum !== null) {
@@ -379,7 +485,6 @@
       return { text: null, sub: null, usdNum: null };
     }
 
-    // targetCurrency === "CNY"
     if (nativeCur === "CNY" && hasPrice(nativeRaw)) {
       return { text: `¥${trimDecimal(nativeRaw)}`, sub: null, usdNum };
     }
@@ -394,12 +499,11 @@
   function resolveOffpeakPrice(pricingObj, field, targetCurrency) {
     if (!pricingObj || !pricingObj.offpeak) return null;
     const op = pricingObj.offpeak;
-    const wrapped = {
+    return resolvePriceField({
       currency: pricingObj.currency || "USD",
       [field]: op[field],
       usd: op.usd || null,
-    };
-    return resolvePriceField(wrapped, field, targetCurrency).text;
+    }, field, targetCurrency).text;
   }
 
   /* ---------- Normalization of Raw JSON Models ---------- */
@@ -515,14 +619,12 @@
       if (meta.exchange_rate && meta.exchange_rate.rate) {
         const fx = parseNum(meta.exchange_rate.rate);
         if (fx && fx > 0) state.fxRate = fx;
-        els.fxStamp.textContent = `1 USD = ${meta.exchange_rate.rate} CNY`;
+        if (els.fxStampText) els.fxStampText.textContent = `1 USD = ${meta.exchange_rate.rate} CNY`;
       }
 
       state.vendorMap = {};
       if (Array.isArray(meta.vendors)) {
-        for (const v of meta.vendors) {
-          state.vendorMap[v.id] = v;
-        }
+        for (const v of meta.vendors) state.vendorMap[v.id] = v;
         populateApiVendorPicker(meta.vendors);
       }
 
@@ -597,15 +699,11 @@
     }
   }
 
-  /* ---------- Filtering, Facet Counts & Sorting ---------- */
+  /* ---------- Filtering & Sorting (Default: Newest Release Date First) ---------- */
 
   function getBaseDataset() {
-    if (state.basis === "channel") {
-      return state.channelModels || [];
-    }
-    if (state.includeLegacy) {
-      return state.officialModels;
-    }
+    if (state.basis === "channel") return state.channelModels || [];
+    if (state.includeLegacy) return state.officialModels;
     return state.officialModels.filter((m) => !m.isLegacy);
   }
 
@@ -619,9 +717,7 @@
     for (const cap of state.caps) {
       if (!m.flags[cap]) return false;
     }
-    if (state.minContext > 0 && m.contextWindow < state.minContext) {
-      return false;
-    }
+    if (state.minContext > 0 && m.contextWindow < state.minContext) return false;
     return true;
   }
 
@@ -656,29 +752,22 @@
           return (b.contextWindow - a.contextWindow) || cmpNumAsc(a.inputUsd, b.inputUsd) || a.modelId.localeCompare(b.modelId);
         case "tps_desc":
           return cmpNumDesc(a.tps, b.tps) || a.modelId.localeCompare(b.modelId);
-        case "release_desc": {
-          const ra = a.releaseDate || "";
-          const rb = b.releaseDate || "";
-          if (ra !== rb) return rb.localeCompare(ra);
-          return a.modelId.localeCompare(b.modelId);
-        }
         case "id_asc":
           return a.modelId.localeCompare(b.modelId);
         case "id_desc":
           return b.modelId.localeCompare(a.modelId);
-        case "default":
+        case "release_desc":
         default: {
-          // Flagship editorial order: active first -> vendor tier (top labs interleaved!) -> richness (AA v3 + specs + offpeak) -> newest release -> model ID
-          if (a.isLegacy !== b.isLegacy) return a.isLegacy ? 1 : -1;
-          const tierA = FLAGSHIP_VENDOR_TIER[a.sourceKey] || 3;
-          const tierB = FLAGSHIP_VENDOR_TIER[b.sourceKey] || 3;
-          if (tierA !== tierB) return tierA - tierB;
-          const scoreA = (a.flags.perf ? 4 : 0) + (a.contextWindow > 0 ? 2 : 0) + (a.flags.offpeak ? 2 : 0);
-          const scoreB = (b.flags.perf ? 4 : 0) + (b.contextWindow > 0 ? 2 : 0) + (b.flags.offpeak ? 2 : 0);
-          if (scoreA !== scoreB) return scoreB - scoreA;
+          // Newest release date first; models without release date placed after dated models;
+          // tie-break same release day by data richness (AA v3 + specs + offpeak) then model ID.
           const ra = a.releaseDate || "";
           const rb = b.releaseDate || "";
+          if (Boolean(ra) !== Boolean(rb)) return ra ? -1 : 1;
           if (ra !== rb) return rb.localeCompare(ra);
+          if (a.isLegacy !== b.isLegacy) return a.isLegacy ? 1 : -1;
+          const scoreA = (a.flags.perf ? 3 : 0) + (a.contextWindow > 0 ? 2 : 0) + (a.flags.offpeak ? 1 : 0);
+          const scoreB = (b.flags.perf ? 3 : 0) + (b.contextWindow > 0 ? 2 : 0) + (b.flags.offpeak ? 1 : 0);
+          if (scoreA !== scoreB) return scoreB - scoreA;
           return a.modelId.localeCompare(b.modelId);
         }
       }
@@ -701,15 +790,12 @@
     syncControlsUI();
 
     if (state.basis === "channel" && state.channelModels === null) {
-      if (!state.channelLoading && !state.channelError) {
-        ensureChannelData();
-      }
+      if (!state.channelLoading && !state.channelError) ensureChannelData();
       return;
     }
 
     const base = getBaseDataset();
 
-    // Update capability chip counts against base + search + minContext + selectedVendors
     const capBase = base.filter((m) => {
       if (state.selectedVendors.size > 0 && !state.selectedVendors.has(m.sourceKey)) return false;
       if (state.minContext > 0 && m.contextWindow < state.minContext) return false;
@@ -730,7 +816,6 @@
       }
     }
 
-    // Build vendor facet counts after non-vendor filters
     const nonVendorMatches = base.filter(matchesNonVendorFilters);
     const vendorCounts = new Map();
     const vendorNames = new Map();
@@ -742,7 +827,6 @@
     }
     renderVendorList(vendorNames, vendorCounts);
 
-    // Final filtered + sorted list
     const filtered = state.selectedVendors.size > 0
       ? nonVendorMatches.filter((m) => state.selectedVendors.has(m.sourceKey))
       : nonVendorMatches;
@@ -751,16 +835,17 @@
 
     renderActiveChips();
     renderTable();
+    syncAnimatedIndicators();
   }
 
   /* ---------- UI Rendering ---------- */
 
   function syncControlsUI() {
-    // View panels & buttons
     const isCatalog = state.view === "catalog";
     els.viewCatalog.hidden = !isCatalog;
     els.viewApi.hidden = isCatalog;
     els.sidebarFilters.hidden = !isCatalog;
+    els.sheetInner.classList.toggle("api-narrow", !isCatalog);
     els.sheetTitle.textContent = isCatalog ? "公开模型价格与规格库" : "开放数据接口 & New API 上游价格源";
     els.catalogSub.hidden = !isCatalog;
     els.apiSub.hidden = isCatalog;
@@ -773,7 +858,7 @@
     if (els.iconSwitchApi) els.iconSwitchApi.toggleAttribute("hidden", !isCatalog);
     if (els.iconSwitchCatalog) els.iconSwitchCatalog.toggleAttribute("hidden", isCatalog);
 
-    // Basis controls
+    // Basis segmented
     $$("[data-basis]").forEach((btn) => {
       btn.setAttribute("aria-pressed", btn.getAttribute("data-basis") === state.basis ? "true" : "false");
     });
@@ -781,13 +866,13 @@
     els.chkIncludeLegacy.checked = state.includeLegacy;
     els.vendorSectionTitle.textContent = state.basis === "channel" ? "第三方渠道来源" : "原厂厂商";
 
-    // Capability chips
+    // Capability pills
     $$("#cap-chips .filter-chip").forEach((btn) => {
       const cap = btn.getAttribute("data-cap");
       btn.setAttribute("aria-pressed", state.caps.has(cap) ? "true" : "false");
     });
 
-    // Context pills
+    // Context floor pills
     $$("#ctx-pills .ctx-pill").forEach((btn) => {
       const v = Number(btn.getAttribute("data-ctx")) || 0;
       btn.setAttribute("aria-pressed", v === state.minContext ? "true" : "false");
@@ -798,11 +883,11 @@
       btn.setAttribute("aria-pressed", btn.getAttribute("data-currency") === state.currency ? "true" : "false");
     });
 
-    // Sort select & table header arrows
-    if (els.sortSelect.value !== state.sort) {
-      const hasOption = Array.from(els.sortSelect.options).some((o) => o.value === state.sort);
-      els.sortSelect.value = hasOption ? state.sort : "default";
-    }
+    // Custom sort dropdown menu & table header arrows
+    const sortMenuVal = SORT_OPTIONS.some((o) => o.value === state.sort) ? state.sort : "release_desc";
+    renderSelectMenu(els.sortMenu, els.sortTriggerText, SORT_OPTIONS, sortMenuVal);
+    if (state.sort === "id_desc") els.sortTriggerText.textContent = "模型 ID：Z → A";
+
     const arrowMap = {
       id_asc: ["id", "↑"],
       id_desc: ["id", "↓"],
@@ -843,14 +928,13 @@
       });
     }
 
-    // Reset & badge counts
+    // Reset & badges
     const activeCount = countActiveFilters();
     els.btnResetFilters.hidden = activeCount === 0;
     els.btnVendorsClear.hidden = state.selectedVendors.size === 0;
     els.reopenFilterBadge.hidden = activeCount === 0;
     els.reopenFilterBadge.textContent = String(activeCount);
 
-    // Search clear toggle
     const hasSearch = Boolean(state.search);
     els.searchClear.hidden = !hasSearch;
     els.searchKbd.hidden = hasSearch;
@@ -881,9 +965,9 @@
     }
 
     els.vendorList.innerHTML = filtered.map((v) => `
-      <label class="check-row" style="${v.count === 0 && !v.checked ? "opacity:0.5;" : ""}">
+      <label class="check-row" style="${v.count === 0 && !v.checked ? "opacity:0.48;" : ""}">
         <span class="check-row-left">
-          <input type="checkbox" data-vendor-id="${escHtml(v.id)}" ${v.checked ? "checked" : ""} />
+          <input class="chk" type="checkbox" data-vendor-id="${escHtml(v.id)}" ${v.checked ? "checked" : ""} />
           <span class="lbl" title="${escHtml(v.name)}">${escHtml(v.name)}</span>
         </span>
         <span class="cnt num">${v.count}</span>
@@ -893,20 +977,11 @@
 
   function renderActiveChips() {
     const chips = [];
-    if (state.search.trim()) {
-      chips.push({ label: `搜索：${state.search.trim()}`, action: "clear_search" });
-    }
-    if (state.basis === "channel") {
-      chips.push({ label: "口径：第三方渠道价", action: "clear_basis" });
-    } else if (state.includeLegacy) {
-      chips.push({ label: "包含已下架历史模型", action: "clear_legacy" });
-    }
-    for (const cap of state.caps) {
-      chips.push({ label: `能力：${CAP_LABELS[cap] || cap}`, action: `cap:${cap}` });
-    }
-    if (state.minContext > 0) {
-      chips.push({ label: `上下文 ≥ ${formatContext(state.minContext)}`, action: "clear_ctx" });
-    }
+    if (state.search.trim()) chips.push({ label: `搜索：${state.search.trim()}`, action: "clear_search" });
+    if (state.basis === "channel") chips.push({ label: "口径：第三方渠道价", action: "clear_basis" });
+    else if (state.includeLegacy) chips.push({ label: "含已下架旧模型", action: "clear_legacy" });
+    for (const cap of state.caps) chips.push({ label: `能力：${CAP_LABELS[cap] || cap}`, action: `cap:${cap}` });
+    if (state.minContext > 0) chips.push({ label: `上下文 ≥ ${formatContext(state.minContext)}`, action: "clear_ctx" });
     for (const vid of state.selectedVendors) {
       const label = state.basis === "channel"
         ? (CHANNEL_NAMES[vid] || vid)
@@ -950,16 +1025,11 @@
 
   function renderPriceCell(m, field) {
     const resolved = resolvePriceField(m.pricing, field, state.currency);
-    if (!resolved.text) {
-      return `${DASH_HTML}`;
-    }
+    if (!resolved.text) return `${DASH_HTML}`;
     const offpeakText = resolveOffpeakPrice(m.pricing, field, state.currency);
     let subHtml = "";
-    if (offpeakText) {
-      subHtml = `<div class="price-sub offpeak mono">谷时 ${escHtml(offpeakText)}</div>`;
-    } else if (resolved.sub) {
-      subHtml = `<div class="price-sub mono">${escHtml(resolved.sub)}</div>`;
-    }
+    if (offpeakText) subHtml = `<div class="price-sub offpeak mono">谷时 ${escHtml(offpeakText)}</div>`;
+    else if (resolved.sub) subHtml = `<div class="price-sub mono">${escHtml(resolved.sub)}</div>`;
     return `<div class="price-main mono">${escHtml(resolved.text)}</div>${subHtml}`;
   }
 
@@ -967,7 +1037,7 @@
     const cr = resolvePriceField(m.pricing, "cache_read", state.currency).text;
     const cw = resolvePriceField(m.pricing, "cache_write", state.currency).text;
     if (!cr && !cw) return `${DASH_HTML}`;
-    const readHtml = cr ? `<div class="price-main mono">读 ${escHtml(cr)}</div>` : `<div class="price-main dash">读 ${DASH}</div>`;
+    const readHtml = cr ? `<div class="cache-main mono">读 ${escHtml(cr)}</div>` : `<div class="cache-main dash">读 ${DASH}</div>`;
     const writeHtml = cw ? `<div class="price-sub mono">写 ${escHtml(cw)}</div>` : "";
     return `${readHtml}${writeHtml}`;
   }
@@ -987,24 +1057,23 @@
 
     els.emptyState.hidden = true;
     const visibleSlice = state.filtered.slice(0, state.limit);
-
     const cols = state.columns;
+
     const rowsHtml = visibleSlice.map((m) => {
       const checked = state.compareMap.has(m.key);
       const selected = state.activeDrawerKey === m.key;
+      const [badgeAbbr, badgeTone] = getVendorBadge(m.sourceKey, m.sourceName);
 
-      const metaTags = [`<span class="vendor-pill">${escHtml(m.sourceName)}</span>`];
+      const metaBits = [`<span class="vendor-name-txt">${escHtml(m.sourceName)}</span>`];
       if (m.basis === "channel" && m.publisher) {
-        metaTags.push(`<span>作者 ${escHtml(m.publisher)}</span>`);
+        metaBits.push(`<span class="meta-sep">·</span><span>作者 ${escHtml(m.publisher)}</span>`);
       }
-      if (m.flags.offpeak) {
-        metaTags.push(`<span class="status-tag offpeak">分时优惠</span>`);
+      if (m.releaseDate) {
+        metaBits.push(`<span class="meta-sep">·</span><span class="meta-date mono">${escHtml(formatDateShort(m.releaseDate))}</span>`);
       }
-      if (m.isLegacy) {
-        metaTags.push(`<span class="status-tag legacy">已下架</span>`);
-      } else if (m.isStale) {
-        metaTags.push(`<span class="status-tag stale">待复核</span>`);
-      }
+      if (m.flags.offpeak) metaBits.push(`<span class="status-tag offpeak">分时优惠</span>`);
+      if (m.isLegacy) metaBits.push(`<span class="status-tag legacy">已下架</span>`);
+      else if (m.isStale) metaBits.push(`<span class="status-tag stale">待复核</span>`);
 
       const ctxMain = formatContext(m.contextWindow);
       const maxOut = formatContext(m.maxOutput);
@@ -1018,7 +1087,6 @@
 
       let perfHtml = `${DASH_HTML}`;
       if (m.tps) {
-        // Sqrt scale capped at 400 tok/s so typical 30-250 tok/s differences stay visually crisp
         const pct = Math.max(12, Math.min(100, Math.round((Math.sqrt(m.tps) / Math.sqrt(400)) * 100)));
         const ttftStr = m.ttft !== null ? `<div class="price-sub mono">TTFT ${trimDecimal(m.ttft.toFixed(2))}s</div>` : "";
         perfHtml = `
@@ -1036,14 +1104,19 @@
       return `
         <tr data-model-key="${escHtml(m.key)}" class="${selected ? "is-selected" : ""}">
           <td class="col-cmp">
-            <input class="cmp-box" type="checkbox" data-cmp-key="${escHtml(m.key)}" ${checked ? "checked" : ""} aria-label="加入对比 ${escHtml(m.modelId)}" />
+            <input class="chk cmp-box" type="checkbox" data-cmp-key="${escHtml(m.key)}" ${checked ? "checked" : ""} aria-label="加入对比 ${escHtml(m.modelId)}" />
           </td>
           <td class="model-cell">
-            <div class="model-id-row">
-              <span class="model-id mono" title="${escHtml(m.modelId)}">${escHtml(m.modelId)}</span>
-              <button class="quick-copy" type="button" data-copy-id="${escHtml(m.modelId)}" title="复制模型 ID">复制</button>
+            <div class="model-flex">
+              <span class="v-badge v-tone-${badgeTone} mono" aria-hidden="true">${escHtml(badgeAbbr)}</span>
+              <div class="model-info">
+                <div class="model-id-row">
+                  <span class="model-id mono" title="${escHtml(m.modelId)}">${escHtml(m.modelId)}</span>
+                  <button class="quick-copy" type="button" data-copy-id="${escHtml(m.modelId)}" title="复制模型 ID">复制</button>
+                </div>
+                <div class="model-meta">${metaBits.join("")}</div>
+              </div>
             </div>
-            <div class="model-meta">${metaTags.join("")}</div>
           </td>
           <td class="r" data-col-cell="input">${renderPriceCell(m, "input")}</td>
           <td class="r" data-col-cell="output">${renderPriceCell(m, "output")}</td>
@@ -1081,9 +1154,7 @@
     if (found) return found;
     found = state.officialModels.find((m) => m.key === key);
     if (found) return found;
-    if (state.channelModels) {
-      found = state.channelModels.find((m) => m.key === key);
-    }
+    if (state.channelModels) found = state.channelModels.find((m) => m.key === key);
     return found || state.compareMap.get(key) || null;
   }
 
@@ -1092,7 +1163,6 @@
     if (!m) return;
     state.activeDrawerKey = key;
 
-    // Highlight selected row without full re-render
     $$("tr.is-selected", els.catalogTbody).forEach((tr) => tr.classList.remove("is-selected"));
     const targetTr = $(`tr[data-model-key="${CSS.escape(key)}"]`, els.catalogTbody);
     if (targetTr) targetTr.classList.add("is-selected");
@@ -1100,17 +1170,15 @@
     els.drawerTitle.textContent = m.modelId;
 
     const subBits = [
-      `<span class="vendor-pill">${escHtml(m.sourceName)}</span>`,
+      `<span class="cap-tag">${escHtml(m.sourceName)}</span>`,
       `<span class="cap-tag${m.basis === "official" ? " hl" : ""}">${m.basis === "official" ? "原厂官方价" : "第三方渠道参考价"}</span>`,
     ];
-    if (m.publisher && m.publisher !== m.sourceKey) {
-      subBits.push(`<span>模型作者：${escHtml(m.publisher)}</span>`);
-    }
+    if (m.publisher && m.publisher !== m.sourceKey) subBits.push(`<span>模型作者：${escHtml(m.publisher)}</span>`);
+    if (m.releaseDate) subBits.push(`<span class="mono">发布 ${escHtml(formatDateShort(m.releaseDate))}</span>`);
     if (m.isLegacy) subBits.push(`<span class="status-tag legacy">已下架</span>`);
     if (m.isStale) subBits.push(`<span class="status-tag stale">待复核</span>`);
     els.drawerSub.innerHTML = subBits.join("");
 
-    // Pricing Cards (2x2)
     const pIn = resolvePriceField(m.pricing, "input", state.currency);
     const pOut = resolvePriceField(m.pricing, "output", state.currency);
     const pCR = resolvePriceField(m.pricing, "cache_read", state.currency);
@@ -1141,7 +1209,6 @@
         </div>`;
     }
 
-    // Cost Estimator (only shown when at least input or output USD price is known)
     let calcHtml = "";
     if (m.inputUsd !== null || m.outputUsd !== null) {
       calcHtml = `
@@ -1172,14 +1239,9 @@
         </div>`;
     }
 
-    // Specs KV
     const kvRows = [];
-    if (m.displayName && m.displayName !== m.modelId) {
-      kvRows.push(["显示名称", m.displayName]);
-    }
-    if (Array.isArray(m.raw.aliases) && m.raw.aliases.length) {
-      kvRows.push(["模型别名", m.raw.aliases.join(", ")]);
-    }
+    if (m.displayName && m.displayName !== m.modelId) kvRows.push(["显示名称", m.displayName]);
+    if (Array.isArray(m.raw.aliases) && m.raw.aliases.length) kvRows.push(["模型别名", m.raw.aliases.join(", ")]);
     kvRows.push(["上下文窗口", formatContext(m.contextWindow) ? `${formatContext(m.contextWindow)} (${m.contextWindow.toLocaleString()} tokens)` : DASH]);
     kvRows.push(["最大输出", formatContext(m.maxOutput) ? `${formatContext(m.maxOutput)} (${m.maxOutput.toLocaleString()} tokens)` : DASH]);
     kvRows.push(["输入模态", m.inputMods.length ? m.inputMods.join(" / ") : DASH]);
@@ -1194,11 +1256,8 @@
     if (m.releaseDate) kvRows.push(["发布日期", formatDateShort(m.releaseDate)]);
     if (m.specs.knowledge_cutoff) kvRows.push(["知识截止", String(m.specs.knowledge_cutoff)]);
     if (m.pricing.observed_at) kvRows.push(["价格核验时间", formatSyncStamp(m.pricing.observed_at)]);
-    if (Array.isArray(m.specs.sources) && m.specs.sources.length) {
-      kvRows.push(["规格数据来源", m.specs.sources.join(" / ")]);
-    }
+    if (Array.isArray(m.specs.sources) && m.specs.sources.length) kvRows.push(["规格数据来源", m.specs.sources.join(" / ")]);
 
-    // Performance Section (AA v3)
     let perfSection = "";
     if (m.perf) {
       const pCards = [];
@@ -1245,7 +1304,6 @@
       </div>
     `;
 
-    // Bind live cost calculator
     const inEl = $("#calc-in-k", els.drawerBody);
     const outEl = $("#calc-out-k", els.drawerBody);
     if (inEl && outEl) {
@@ -1266,7 +1324,6 @@
       updateCalc();
     }
 
-    // Drawer footer buttons & JSON link
     els.drawerCopyId.onclick = () => copyText(m.modelId, `已复制模型 ID：${m.modelId}`);
     syncDrawerCompareButton(m);
     els.drawerCompareToggle.onclick = () => {
@@ -1283,7 +1340,6 @@
       els.drawerJsonLink.textContent = "查看原始 JSON →";
     }
 
-    // Prev/Next button availability
     const idx = state.filtered.findIndex((x) => x.key === key);
     els.drawerPrev.disabled = idx <= 0;
     els.drawerNext.disabled = idx < 0 || idx >= state.filtered.length - 1;
@@ -1294,8 +1350,7 @@
   }
 
   function syncDrawerCompareButton(m) {
-    const pinned = state.compareMap.has(m.key);
-    els.drawerCompareToggle.textContent = pinned ? "移出对比" : "加入对比";
+    els.drawerCompareToggle.textContent = state.compareMap.has(m.key) ? "移出对比" : "加入对比";
   }
 
   function closeDetailDrawer() {
@@ -1311,9 +1366,7 @@
     const idx = state.filtered.findIndex((x) => x.key === state.activeDrawerKey);
     if (idx < 0) return;
     const nextIdx = idx + delta;
-    if (nextIdx >= 0 && nextIdx < state.filtered.length) {
-      openDetailDrawer(state.filtered[nextIdx].key);
-    }
+    if (nextIdx >= 0 && nextIdx < state.filtered.length) openDetailDrawer(state.filtered[nextIdx].key);
   }
 
   /* ---------- Model Comparison Tray & Modal ---------- */
@@ -1336,8 +1389,7 @@
 
   function syncCompareCheckboxes() {
     $$("input.cmp-box", els.catalogTbody).forEach((box) => {
-      const k = box.getAttribute("data-cmp-key");
-      box.checked = state.compareMap.has(k);
+      box.checked = state.compareMap.has(box.getAttribute("data-cmp-key"));
     });
   }
 
@@ -1377,7 +1429,7 @@
       <td>
         <div class="mono" style="font-weight:600;word-break:break-all;">${escHtml(m.modelId)}</div>
         <div style="margin-top:4px;display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
-          <span class="vendor-pill">${escHtml(m.sourceName)}</span>
+          <span class="cap-tag">${escHtml(m.sourceName)}</span>
           <span class="cap-tag${m.basis === "official" ? " hl" : ""}">${m.basis === "official" ? "官方" : "渠道"}</span>
         </div>
       </td>
@@ -1386,10 +1438,7 @@
     const makeRow = (label, renderCell, isBestFn) => `
       <tr>
         <th>${label}</th>
-        ${models.map((m) => {
-          const isBest = isBestFn ? isBestFn(m) : false;
-          return `<td class="${isBest ? "best" : ""} num">${renderCell(m)}</td>`;
-        }).join("")}
+        ${models.map((m) => `<td class="${isBestFn && isBestFn(m) ? "best" : ""} num">${renderCell(m)}</td>`).join("")}
       </tr>
     `;
 
@@ -1401,9 +1450,7 @@
 
     els.compareModalBody.innerHTML = `
       <table class="cmp-table">
-        <thead>
-          <tr><th>对比维度</th>${colHead}</tr>
-        </thead>
+        <thead><tr><th>对比维度</th>${colHead}</tr></thead>
         <tbody>
           ${makeRow(`输入价格 (${cur} / 1M)`, (m) => fmtP(m, "input"), (m) => minIn !== null && m.inputUsd === minIn)}
           ${makeRow(`输出价格 (${cur} / 1M)`, (m) => fmtP(m, "output"), (m) => minOut !== null && m.outputUsd === minOut)}
@@ -1460,24 +1507,13 @@
       const p = m.pricing || {};
       const usd = p.usd || {};
       lines.push([
-        m.modelId,
-        m.basis,
-        m.sourceKey,
-        m.publisher,
-        p.currency || "",
-        p.input || "",
-        p.output || "",
-        p.cache_read || "",
-        p.cache_write || "",
+        m.modelId, m.basis, m.sourceKey, m.publisher, p.currency || "",
+        p.input || "", p.output || "", p.cache_read || "", p.cache_write || "",
         usd.input || (p.currency === "USD" ? (p.input || "") : ""),
         usd.output || (p.currency === "USD" ? (p.output || "") : ""),
-        m.contextWindow || "",
-        m.maxOutput || "",
-        m.capsList.join("|"),
-        m.tps !== null ? m.tps : "",
-        m.ttft !== null ? m.ttft : "",
-        m.releaseDate,
-        m.isLegacy ? "true" : "false",
+        m.contextWindow || "", m.maxOutput || "", m.capsList.join("|"),
+        m.tps !== null ? m.tps : "", m.ttft !== null ? m.ttft : "",
+        m.releaseDate, m.isLegacy ? "true" : "false",
       ].map(csvCell).join(","));
     }
 
@@ -1485,8 +1521,7 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    const today = new Date().toISOString().slice(0, 10);
-    a.download = `pricemap-${state.basis}-${today}.csv`;
+    a.download = `pricemap-${state.basis}-${new Date().toISOString().slice(0, 10)}.csv`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -1494,7 +1529,7 @@
     showToast(`已导出 ${state.filtered.length} 条模型定价 CSV`);
   }
 
-  /* ---------- View 2: API Directory Setup ---------- */
+  /* ---------- View 2: API Directory ---------- */
 
   function initApiDirectoryUrls() {
     const base = getBaseUrl();
@@ -1502,28 +1537,34 @@
     if (els.baseOrigin2) els.baseOrigin2.textContent = base;
 
     $$("code[data-rel]").forEach((code) => {
-      const rel = code.getAttribute("data-rel");
-      code.textContent = `${base}/${rel}`;
+      const full = `${base}/${code.getAttribute("data-rel")}`;
+      code.textContent = full;
+      code.title = full;
     });
     renderCodeSnippet();
   }
 
   function populateApiVendorPicker(vendors) {
-    if (!els.apiVendorSelect || !Array.isArray(vendors) || !vendors.length) return;
+    if (!Array.isArray(vendors) || !vendors.length) return;
     const sorted = vendors.slice().sort((a, b) => (b.total || b.active_count || 0) - (a.total || a.active_count || 0));
-    els.apiVendorSelect.innerHTML = sorted.map((v) => {
+    state.vendorShardOptions = sorted.map((v) => {
       const rel = String(v.path || `/api/v1/vendors/${v.id}.json`).replace(/^\/+/, "");
       const cnt = v.total != null ? ` (${v.active_count ?? v.total}/${v.total})` : "";
-      return `<option value="${escHtml(rel)}">${escHtml(v.name || v.id)}${cnt}</option>`;
-    }).join("");
+      return { value: rel, label: `${v.name || v.id}${cnt}` };
+    });
+    state.selectedVendorShard = state.vendorShardOptions[0].value;
     updateSelectedVendorShard();
   }
 
   function updateSelectedVendorShard() {
-    if (!els.apiVendorSelect || !els.apiVendorUrl) return;
-    const rel = els.apiVendorSelect.value || "api/v1/vendors/openai.json";
-    els.apiVendorUrl.setAttribute("data-rel", rel);
-    els.apiVendorUrl.textContent = `${getBaseUrl()}/${rel}`;
+    const rel = state.selectedVendorShard || "api/v1/vendors/openai.json";
+    renderSelectMenu(els.vendorMenu, els.vendorTriggerText, state.vendorShardOptions, rel);
+    if (els.apiVendorUrl) {
+      const full = `${getBaseUrl()}/${rel}`;
+      els.apiVendorUrl.setAttribute("data-rel", rel);
+      els.apiVendorUrl.textContent = full;
+      els.apiVendorUrl.title = full;
+    }
     if (els.apiVendorOpen) els.apiVendorOpen.href = `./${rel}`;
   }
 
@@ -1538,7 +1579,7 @@ url = "${base}/api/v1/models-active.json"
 data = json.loads(urllib.request.urlopen(url).read())
 for m in data["models"][:5]:
     p = m["pricing"]
-    print(m["model_id"], p.get("currency"), p.get("input"), "/", p.get("output"))`,
+    print(m["id"], p.get("currency"), p.get("input"), "/", p.get("output"))`,
       node: `const res = await fetch("${base}/api/v1/models-active.json");
 const { models, exchange_rate } = await res.json();
 console.log("FX:", exchange_rate.rate, "Models:", models.length);
@@ -1546,10 +1587,8 @@ console.log(models[0]);`,
       cdn: `# 通过 jsDelivr CDN 全球边缘拉取（与主站同源 data 分支每日自动同步）
 curl -s "https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/models-active.json" | jq '.models[0]'`,
     };
-    if (els.codeSnippet) {
-      els.codeSnippet.textContent = snippets[state.codeLang] || snippets.curl;
-    }
-    $$("#code-tabs .filter-chip").forEach((btn) => {
+    if (els.codeSnippet) els.codeSnippet.textContent = snippets[state.codeLang] || snippets.curl;
+    $$("#code-tabs .code-tab").forEach((btn) => {
       btn.setAttribute("aria-pressed", btn.getAttribute("data-lang") === state.codeLang ? "true" : "false");
     });
   }
@@ -1573,6 +1612,7 @@ curl -s "https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/mod
     } else {
       state.sidebarCollapsed = !state.sidebarCollapsed;
       els.workspace.classList.toggle("sidebar-collapsed", state.sidebarCollapsed);
+      setTimeout(syncAnimatedIndicators, 260);
     }
   }
 
@@ -1586,13 +1626,13 @@ curl -s "https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/mod
   function setView(viewName, updateHash = true) {
     state.view = viewName === "api" ? "api" : "catalog";
     closeMobileSidebar();
+    closeAllSelects();
     syncControlsUI();
     syncCompareTray();
+    syncAnimatedIndicators();
     if (updateHash) {
       const targetHash = state.view === "api" ? "#api" : "#catalog";
-      if (window.location.hash !== targetHash) {
-        history.replaceState(null, "", targetHash);
-      }
+      if (window.location.hash !== targetHash) history.replaceState(null, "", targetHash);
     }
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -1615,15 +1655,11 @@ curl -s "https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/mod
   /* ---------- Event Binding ---------- */
 
   function bindEvents() {
-    // Topbar & Sidebar navigation
     els.btnSidebarToggle.addEventListener("click", toggleSidebar);
     els.btnMobileClose.addEventListener("click", closeMobileSidebar);
     els.btnReopenFilters.addEventListener("click", toggleSidebar);
 
-    els.btnViewSwitch.addEventListener("click", () => {
-      const target = els.btnViewSwitch.getAttribute("data-target");
-      setView(target);
-    });
+    els.btnViewSwitch.addEventListener("click", () => setView(els.btnViewSwitch.getAttribute("data-target")));
     els.btnBackCatalog.addEventListener("click", () => setView("catalog"));
     els.brandHome.addEventListener("click", (e) => {
       e.preventDefault();
@@ -1632,7 +1668,6 @@ curl -s "https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/mod
     els.navCatalog.addEventListener("click", () => setView("catalog"));
     els.navApi.addEventListener("click", () => setView("api"));
 
-    // Search inputs (synced between desktop topbar & mobile input)
     let searchDebounce = null;
     const handleSearchInput = (val) => {
       state.search = val;
@@ -1650,7 +1685,6 @@ curl -s "https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/mod
       els.globalSearch.focus();
     });
 
-    // Basis switch
     $$("[data-basis]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const nextBasis = btn.getAttribute("data-basis");
@@ -1660,21 +1694,17 @@ curl -s "https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/mod
         state.vendorSearch = "";
         els.vendorSearch.value = "";
         state.limit = PAGE_SIZE;
-        if (nextBasis === "channel") {
-          ensureChannelData();
-        }
+        if (nextBasis === "channel") ensureChannelData();
         applyAndRender();
       });
     });
 
-    // Include legacy
     els.chkIncludeLegacy.addEventListener("change", (e) => {
       state.includeLegacy = e.target.checked;
       state.limit = PAGE_SIZE;
       applyAndRender();
     });
 
-    // Capability chips
     els.capChips.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-cap]");
       if (!btn) return;
@@ -1685,7 +1715,6 @@ curl -s "https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/mod
       applyAndRender();
     });
 
-    // Context pills
     els.ctxPills.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-ctx]");
       if (!btn) return;
@@ -1694,17 +1723,14 @@ curl -s "https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/mod
       applyAndRender();
     });
 
-    // Custom display columns
     els.colToggles.addEventListener("change", (e) => {
       const cb = e.target.closest("input[data-col]");
       if (!cb) return;
-      const col = cb.getAttribute("data-col");
-      state.columns[col] = cb.checked;
+      state.columns[cb.getAttribute("data-col")] = cb.checked;
       syncControlsUI();
       renderTable();
     });
 
-    // Vendor search & checkboxes
     els.vendorSearch.addEventListener("input", (e) => {
       state.vendorSearch = e.target.value;
       applyAndRender();
@@ -1726,7 +1752,6 @@ curl -s "https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/mod
     els.btnResetFilters.addEventListener("click", resetAllFilters);
     els.btnEmptyReset.addEventListener("click", resetAllFilters);
 
-    // Scope underline tabs
     els.scopeTabs.addEventListener("click", (e) => {
       const tab = e.target.closest("[data-preset]");
       if (!tab) return;
@@ -1763,47 +1788,43 @@ curl -s "https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/mod
       applyAndRender();
     });
 
-    // Currency segmented
     $$("[data-currency]").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.currency = btn.getAttribute("data-currency");
         syncControlsUI();
+        syncAnimatedIndicators();
         renderTable();
         if (state.activeDrawerKey) openDetailDrawer(state.activeDrawerKey);
         if (state.compareModalOpen) openCompareModal();
       });
     });
 
-    // Sort select & sortable table headers
-    els.sortSelect.addEventListener("change", (e) => {
-      state.sort = e.target.value;
+    bindCustomSelect(els.sortCselect, els.sortTrigger, els.sortMenu, (val) => {
+      state.sort = val;
       applyAndRender();
     });
+    bindCustomSelect(els.vendorCselect, els.vendorTrigger, els.vendorMenu, (val) => {
+      state.selectedVendorShard = val;
+      updateSelectedVendorShard();
+    });
+    document.addEventListener("click", () => closeAllSelects());
+
     $$("table.catalog-table thead th.sortable").forEach((th) => {
       th.addEventListener("click", () => {
         const baseSort = th.getAttribute("data-sort");
-        if (baseSort === "input_asc") {
-          state.sort = state.sort === "input_asc" ? "input_desc" : "input_asc";
-        } else if (baseSort === "output_asc") {
-          state.sort = state.sort === "output_asc" ? "output_desc" : "output_asc";
-        } else if (baseSort === "id_asc") {
-          state.sort = state.sort === "id_asc" ? "id_desc" : "id_asc";
-        } else {
-          state.sort = state.sort === baseSort ? "default" : baseSort;
-        }
+        if (baseSort === "input_asc") state.sort = state.sort === "input_asc" ? "input_desc" : "input_asc";
+        else if (baseSort === "output_asc") state.sort = state.sort === "output_asc" ? "output_desc" : "output_asc";
+        else if (baseSort === "id_asc") state.sort = state.sort === "id_asc" ? "id_desc" : "id_asc";
+        else state.sort = state.sort === baseSort ? "release_desc" : baseSort;
         applyAndRender();
       });
     });
 
-    // Active chips dismissal
     els.activeChips.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-chip-rm]");
       if (!btn) return;
       const act = btn.getAttribute("data-chip-rm");
-      if (act === "all") {
-        resetAllFilters();
-        return;
-      }
+      if (act === "all") { resetAllFilters(); return; }
       if (act === "clear_search") {
         state.search = "";
         els.globalSearch.value = "";
@@ -1824,7 +1845,6 @@ curl -s "https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/mod
       applyAndRender();
     });
 
-    // Table interactions: quick-copy, compare checkbox, row click -> Detail Drawer
     els.catalogTbody.addEventListener("click", (e) => {
       const copyBtn = e.target.closest("[data-copy-id]");
       if (copyBtn) {
@@ -1843,12 +1863,9 @@ curl -s "https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/mod
         return;
       }
       const tr = e.target.closest("tr[data-model-key]");
-      if (tr) {
-        openDetailDrawer(tr.getAttribute("data-model-key"));
-      }
+      if (tr) openDetailDrawer(tr.getAttribute("data-model-key"));
     });
 
-    // Pagination & Export
     els.btnLoadMore.addEventListener("click", () => {
       state.limit += PAGE_SIZE;
       renderTable();
@@ -1859,7 +1876,6 @@ curl -s "https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/mod
     });
     els.btnExportCsv.addEventListener("click", exportFilteredCSV);
 
-    // Drawer & Modal controls
     els.drawerClose.addEventListener("click", closeDetailDrawer);
     els.drawerPrev.addEventListener("click", () => stepDetailDrawer(-1));
     els.drawerNext.addEventListener("click", () => stepDetailDrawer(1));
@@ -1881,10 +1897,6 @@ curl -s "https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/mod
       else if (state.mobileDrawerOpen) closeMobileSidebar();
     });
 
-    // View 2 API interactions
-    if (els.apiVendorSelect) {
-      els.apiVendorSelect.addEventListener("change", updateSelectedVendorShard);
-    }
     els.viewApi.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-copy-url]");
       if (!btn) return;
@@ -1903,14 +1915,17 @@ curl -s "https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/mod
     });
     els.btnCopySnippet.addEventListener("click", () => {
       copyText(els.codeSnippet.textContent, "已复制示例代码");
+      const orig = els.btnCopySnippet.textContent;
+      els.btnCopySnippet.textContent = "已复制";
+      setTimeout(() => { els.btnCopySnippet.textContent = orig; }, 1400);
     });
 
-    // Keyboard shortcuts
     document.addEventListener("keydown", (e) => {
       const tag = (document.activeElement && document.activeElement.tagName || "").toLowerCase();
-      const inInput = tag === "input" || tag === "textarea" || tag === "select";
+      const inInput = tag === "input" || tag === "textarea";
 
       if (e.key === "Escape") {
+        closeAllSelects();
         if (state.compareModalOpen) closeCompareModal();
         else if (state.activeDrawerKey) closeDetailDrawer();
         else if (state.mobileDrawerOpen) closeMobileSidebar();
@@ -1936,6 +1951,10 @@ curl -s "https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/mod
       }
     });
 
+    window.addEventListener("resize", syncAnimatedIndicators);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncAnimatedIndicators);
+    }
     window.addEventListener("hashchange", () => {
       if (window.location.hash === "#api") setView("api", false);
       else setView("catalog", false);
@@ -1946,6 +1965,8 @@ curl -s "https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/mod
 
   function init() {
     initApiDirectoryUrls();
+    renderSelectMenu(els.sortMenu, els.sortTriggerText, SORT_OPTIONS, state.sort);
+    renderSelectMenu(els.vendorMenu, els.vendorTriggerText, state.vendorShardOptions, state.selectedVendorShard);
     bindEvents();
     const initialHash = window.location.hash === "#api" ? "api" : "catalog";
     setView(initialHash, false);
