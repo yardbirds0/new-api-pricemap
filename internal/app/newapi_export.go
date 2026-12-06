@@ -1893,22 +1893,35 @@ func writeCloudflarePagesFiles(outDir string) error {
 		return err
 	}
 
-	middlewareJS := `function classifyFeed(pathname) {
-  if (pathname.startsWith("/api/v1/")) return "open_data";
+	middlewareJS := `function classifyFeed(pathname, method, status) {
+  if (status >= 400 || (method !== "GET" && method !== "HEAD")) {
+    return "probe";
+  }
   if (
-    pathname.startsWith("/api/newapi/") ||
-    pathname.startsWith("/llm-metadata/") ||
+    pathname === "/api/v1/meta.json" ||
+    pathname === "/api/v1/models.json" ||
+    pathname === "/api/v1/models-active.json" ||
+    pathname === "/api/v1/channels.json" ||
+    pathname === "/api/v1/calendars.json" ||
+    pathname === "/api/v1/pricing.csv" ||
+    /^\/api\/v1\/vendors\/[a-z0-9-]+\.json$/i.test(pathname)
+  ) {
+    return "open_data";
+  }
+  if (
     pathname === "/api/ratio_config" ||
     pathname === "/api/ratio_config.json" ||
     pathname === "/api/pricing" ||
-    pathname === "/api/pricing.json"
+    pathname === "/api/pricing.json" ||
+    /^\/api\/newapi\/[a-z0-9_.-]+\.json$/i.test(pathname) ||
+    /^\/llm-metadata\/[a-z0-9_.-]+\.json$/i.test(pathname)
   ) {
     return "new_api";
   }
   if (pathname.startsWith("/api/catalog/")) return "catalog";
   if (pathname === "/PRICING.md") return "markdown";
   if (pathname === "/" || pathname === "/index.html") return "landing";
-  return "other";
+  return "probe";
 }
 
 function classifyClient(ua) {
@@ -1953,8 +1966,17 @@ export async function onRequest(context) {
     headers.set("Content-Type", "text/markdown; charset=utf-8");
   }
 
-  const feed = classifyFeed(path);
-  const client = classifyClient(request.headers.get("user-agent"));
+  const ua = request.headers.get("user-agent") || "";
+  if (ua.toLowerCase().includes("pricemap-verify")) {
+    return new Response(upstream.body, {
+      status: upstream.status,
+      statusText: upstream.statusText,
+      headers,
+    });
+  }
+
+  const feed = classifyFeed(path, request.method, upstream.status);
+  const client = classifyClient(ua);
   const country = request.cf?.country || "XX";
   const colo = request.cf?.colo || "";
 
@@ -1990,6 +2012,36 @@ export async function onRequest(context) {
   });
 }
 `
+	// Emit an explicit 404.html so Cloudflare Pages disables SPA fallback and returns real 404
+	// status codes for non-existent scanner/probe paths instead of 200 index.html.
+	notFoundHTML := `<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>404 Not Found · PriceMap</title>
+  <style>
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #f2f4f7; color: #0f172a; display: grid; place-items: center; min-height: 100vh; }
+    main { background: #fff; border: 1px solid #dce3ee; border-radius: 8px; padding: 28px 32px; max-width: 440px; }
+    h1 { margin: 0 0 8px; font-size: 20px; font-weight: 600; }
+    p { margin: 0 0 16px; font-size: 14px; color: #4b5563; line-height: 1.5; }
+    a { color: #1d5fbf; text-decoration: none; font-size: 14px; font-weight: 500; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>404 · 路径不存在</h1>
+    <p>该地址不是有效的 PriceMap 公开数据接口。完整端点清单请访问主索引页。</p>
+    <a href="/">返回 PriceMap 公开价格站</a>
+  </main>
+</body>
+</html>
+`
+	if err := os.WriteFile(filepath.Join(outDir, "404.html"), []byte(notFoundHTML), 0o644); err != nil {
+		return err
+	}
 	fnDir := filepath.Join(outDir, "functions")
 	if err := os.MkdirAll(fnDir, 0o755); err != nil {
 		return err

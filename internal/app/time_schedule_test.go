@@ -1025,6 +1025,7 @@ func TestBuildPublicOpenDataFeedAndGuardrails(t *testing.T) {
 		t.Fatalf("missing vendor shard openai.json: %v", err)
 	}
 	for _, cfFile := range []string{
+		"404.html",
 		"_headers",
 		"_routes.json",
 		filepath.Join("functions", "_middleware.js"),

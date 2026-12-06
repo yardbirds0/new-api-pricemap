@@ -34,7 +34,7 @@ const RANGE_CONFIG = {
 };
 
 const EXCLUDE_SELF = "blob1 NOT IN ('/api/stats', '/stats', '/stats/', '/stats/index.html')";
-const OK_STATUS_FILTER = "blob5 IN ('200', '201', '204', '206', '301', '302', '304', '307', '308')";
+const CLEAN_FILTER = "blob5 IN ('200', '201', '204', '206', '301', '302', '304', '307', '308') AND blob2 NOT IN ('probe', 'other') AND blob1 NOT LIKE '/api/v1/guest/%'";
 
 function jsonResponse(body, status = 200, cacheControl = "no-store") {
   return new Response(JSON.stringify(body), {
@@ -122,7 +122,7 @@ export async function onRequestGet(context) {
   const url = new URL(request.url);
   const rawRange = (url.searchParams.get("range") || "7d").toLowerCase();
   const range = RANGE_CONFIG[rawRange] ? rawRange : "7d";
-  const onlyOk = url.searchParams.get("only_ok") === "1";
+  const onlyOk = url.searchParams.get("clean") === "1" || url.searchParams.get("only_ok") === "1";
   const forceRefresh = url.searchParams.get("refresh") === "1";
 
   const accountId = (env?.CF_ACCOUNT_ID || "").trim();
@@ -152,7 +152,7 @@ export async function onRequestGet(context) {
 
   const cfg = RANGE_CONFIG[range];
   const started = Date.now();
-  const extraFilter = onlyOk ? `AND ${OK_STATUS_FILTER}` : "";
+  const extraFilter = onlyOk ? `AND ${CLEAN_FILTER}` : "";
 
   const sqlSeries = `
     SELECT

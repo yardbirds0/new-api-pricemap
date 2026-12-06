@@ -7,6 +7,7 @@
     landing: { label: '索引落地页 (/)', short: '落地页', pill: '', color: '#64748b', seg: 'seg-landing' },
     markdown: { label: 'Markdown 文档', short: 'Markdown', pill: '', color: '#94a3b8', seg: 'seg-other' },
     catalog: { label: '目录元数据', short: '目录', pill: '', color: '#94a3b8', seg: 'seg-other' },
+    probe: { label: '扫描与探测噪音', short: '扫描探测', pill: 'neg', color: '#dc2626', seg: 'seg-other' },
     other: { label: '其他路径', short: '其他', pill: '', color: '#cbd5e1', seg: 'seg-other' },
   };
 
@@ -84,7 +85,7 @@
   const state = {
     view: 'overview',
     range: '7d',
-    onlyOk: false,
+    onlyOk: true,
     chartMode: 'line',
     seriesKey: 'all',
     compare: false,
@@ -187,6 +188,8 @@
     ];
     if (onlyOk) {
       lines.push("  AND blob5 IN ('200', '201', '204', '206', '301', '302', '304', '307', '308')");
+      lines.push("  AND blob2 NOT IN ('probe', 'other')");
+      lines.push("  AND blob1 NOT LIKE '/api/v1/guest/%'");
     }
     lines.push('GROUP BY path, feed, client, country, status', 'ORDER BY requests DESC', 'LIMIT 100');
     return lines.join('\n');
@@ -1168,7 +1171,7 @@
     const meta = RANGE_META[data.range] || RANGE_META['7d'];
     $('src-host').textContent = location.host || 'price.498756.xyz';
     $('src-range').textContent = meta.label;
-    $('src-filter').textContent = state.onlyOk ? '仅有效 2xx / 3xx 响应' : '全部请求（含 404 探测）';
+    $('src-filter').textContent = state.onlyOk ? '纯净访问（已排除 4xx/5xx 与扫描探测）' : '全量记录（含扫描与 404 探测）';
     $('src-elapsed').textContent = data.query_ms != null ? `${fmtInt(data.query_ms)} ms` : '—';
     $('sql-preview').textContent = buildSQLPreview(data.range, state.onlyOk);
   }
