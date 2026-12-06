@@ -7,7 +7,7 @@
   <title>PriceMap 访问遥测 · price.498756.xyz</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" /> <!-- taste-skill-ignore: mono for paths & SQL -->
   <link rel="stylesheet" href="./app.css" />
 </head>
 <body>
@@ -21,7 +21,7 @@
       </a>
 
       <nav class="rail-nav" aria-label="主要视图">
-        <button class="rail-btn" type="button" data-view="overview" aria-current="page" title="总览" aria-label="总览">
+        <button class="rail-btn" type="button" data-view="overview" aria-current="page" title="遥测总览" aria-label="遥测总览">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M3 12h4l3-7 4 14 3-7h4" />
           </svg>
@@ -35,12 +35,12 @@
           <span class="rail-label">接口</span>
         </button>
 
-        <button class="rail-btn" type="button" data-view="clients" title="客户端与地区" aria-label="客户端与地区">
+        <button class="rail-btn" type="button" data-view="clients" title="全球与客户端" aria-label="全球与客户端">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="9" />
             <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
           </svg>
-          <span class="rail-label">来源</span>
+          <span class="rail-label">全球</span>
         </button>
 
         <button class="rail-btn" type="button" data-view="source" title="数据源与导出" aria-label="数据源与导出">
@@ -69,17 +69,24 @@
       </div>
     </aside>
 
-    <main class="sheet">
-      <header class="title-row">
+    <main class="canvas">
+      <header class="header-card">
         <div>
           <div class="title-head">
             <h1 id="page-title">PriceMap 访问遥测</h1>
-            <span class="scope-tag mono" id="scope-tag">price.498756.xyz · pricemap_requests</span>
+            <span class="live-badge">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span class="mono" id="scope-tag">price.498756.xyz · pricemap_requests</span>
+            </span>
           </div>
-          <p class="finding" id="finding-line">正在从 Cloudflare Analytics Engine 读取访问数据…</p>
+          <p class="finding" id="finding-line">正在从 Cloudflare Analytics Engine 读取全球边缘访问遥测…</p>
         </div>
 
         <div class="controls">
+          <div class="segmented" role="group" aria-label="过滤 404 探测噪音" id="ok-filter-group">
+            <button type="button" data-ok="0" aria-pressed="true">全部请求</button>
+            <button type="button" data-ok="1" aria-pressed="false">仅有效 2xx</button>
+          </div>
           <div class="segmented" role="group" aria-label="统计时间范围" id="range-group">
             <button type="button" data-range="24h" aria-pressed="false">24 小时</button>
             <button type="button" data-range="7d" aria-pressed="true">7 天</button>
@@ -102,45 +109,78 @@
         <button type="button" class="btn" id="notice-retry-btn">重试</button>
       </div>
 
-      <!-- VIEW 1: Overview (Insights with share tables) -->
+      <!-- VIEW 1: Rich Multi-Visualization Overview -->
       <div class="view" id="view-overview">
-        <section class="kpi-strip" aria-label="核心访问指标">
-          <div class="kpi-cell lead">
-            <span class="kpi-label">总请求数</span>
+        <!-- Row 1: Executive KPI Deck -->
+        <section class="kpi-deck" aria-label="核心访问指标">
+          <div class="kpi-card lead">
+            <div class="kpi-top">
+              <span class="kpi-label">总请求数</span>
+              <span class="pill pos" id="kpi-ok-pill">2xx —</span>
+            </div>
             <div class="kpi-value" id="kpi-total"><span class="skel">0,000</span></div>
             <div class="kpi-sub" id="kpi-total-sub">与上一周期对比</div>
+            <div class="kpi-meter" id="meter-total"><div class="kpi-meter-fill ok" style="width:0%"></div></div>
           </div>
-          <div class="kpi-cell">
-            <span class="kpi-label">开放数据拉取</span>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">模型数据</span>
+              <span class="pill open" id="kpi-data-share">0.0%</span>
+            </div>
+            <div class="kpi-value" id="kpi-data"><span class="skel">0,000</span></div>
+            <div class="kpi-sub" id="kpi-data-sub">开放数据 + New API + MD</div>
+            <div class="kpi-meter" id="meter-data"></div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">开放数据</span>
+              <span class="stamp num" id="kpi-open-share">0.0%</span>
+            </div>
             <div class="kpi-value" id="kpi-open"><span class="skel">0,000</span></div>
-            <div class="kpi-sub" id="kpi-open-sub">/api/v1/* 占比</div>
+            <div class="kpi-sub" id="kpi-open-sub">/api/v1/* 通用 JSON / CSV</div>
+            <div class="kpi-meter"><div class="kpi-meter-fill" id="meter-open" style="width:0%"></div></div>
           </div>
-          <div class="kpi-cell">
-            <span class="kpi-label">New API 同步</span>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">New API 同步</span>
+              <span class="stamp num" id="kpi-newapi-share">0.0%</span>
+            </div>
             <div class="kpi-value" id="kpi-newapi"><span class="skel">0,000</span></div>
-            <div class="kpi-sub" id="kpi-newapi-sub">倍率与上游接口</div>
+            <div class="kpi-sub" id="kpi-newapi-sub">倍率与定价同步端点</div>
+            <div class="kpi-meter"><div class="kpi-meter-fill teal" id="meter-newapi" style="width:0%"></div></div>
           </div>
-          <div class="kpi-cell">
-            <span class="kpi-label">活跃数据文件</span>
-            <div class="kpi-value" id="kpi-paths"><span class="skel">00</span></div>
-            <div class="kpi-sub" id="kpi-paths-sub">去重请求路径</div>
-          </div>
-          <div class="kpi-cell">
-            <span class="kpi-label">访问地区与成功率</span>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">全球覆盖</span>
+              <span class="pill" id="kpi-top-country">—</span>
+            </div>
             <div class="kpi-value" id="kpi-regions"><span class="skel">00</span></div>
-            <div class="kpi-sub" id="kpi-regions-sub">200 响应占比</div>
+            <div class="kpi-sub" id="kpi-regions-sub">覆盖地区 · 活跃路径</div>
+            <div class="kpi-meter"><div class="kpi-meter-fill ink" id="meter-regions" style="width:0%"></div></div>
           </div>
         </section>
 
-        <section class="section" aria-label="请求趋势">
-          <div class="section-head">
+        <!-- Row 2: Dual-Mode Trend Panoramic Card -->
+        <section class="card" aria-label="请求趋势全景">
+          <div class="card-head">
             <div>
-              <h2>请求趋势</h2>
-              <p class="section-desc" id="trend-desc">边缘拉取按时间桶汇总（已排除本统计页；data 分支每日 03:23 UTC+8 自动同步）。</p>
+              <h2>
+                请求趋势全景
+                <span class="pill open" id="trend-peak-pill">峰值 —</span>
+              </h2>
+              <p class="card-sub">边缘拉取按时间桶汇总（已排除本统计页；data 分支每日 03:23 UTC+8 自动同步）。</p>
             </div>
-            <div class="section-actions">
+            <div class="card-actions">
+              <div class="segmented" role="group" aria-label="图表形态" id="chart-mode-group">
+                <button type="button" data-mode="line" aria-pressed="true">折线趋势</button>
+                <button type="button" data-mode="stacked" aria-pressed="false">堆叠柱图</button>
+              </div>
               <div class="series-tabs" role="tablist" aria-label="趋势曲线筛选" id="series-tabs">
-                <button class="series-tab" type="button" role="tab" data-series="all" aria-selected="true">全部请求</button>
+                <button class="series-tab" type="button" role="tab" data-series="all" aria-selected="true">全部</button>
                 <button class="series-tab" type="button" role="tab" data-series="open_data" aria-selected="false">开放数据</button>
                 <button class="series-tab" type="button" role="tab" data-series="new_api" aria-selected="false">New API</button>
                 <button class="series-tab" type="button" role="tab" data-series="landing" aria-selected="false">落地页</button>
@@ -163,42 +203,148 @@
           </div>
         </section>
 
-        <section class="section" aria-label="文件、接口、客户端与地区分布">
-          <div class="share-grid">
-            <div class="share-block">
-              <div class="share-block-head">
-                <h2>热门数据文件</h2>
-                <button type="button" class="btn text-btn" id="goto-endpoints-btn">查看全部</button>
+        <!-- Row 3: Flagship World Choropleth Heatmap Card -->
+        <section class="card" aria-label="全球访问热力分布">
+          <div class="card-head">
+            <div>
+              <h2>全球访问热力分布</h2>
+              <p class="card-sub">基于 Natural Earth 真实国界着色（含新加坡、香港等热点节点标注），悬停地图或右侧排行可双向联动。</p>
+            </div>
+            <div class="heat-legend" aria-label="热力色阶">
+              <span>0</span>
+              <div class="heat-swatches">
+                <span class="heat-swatch" style="background:var(--heat-0)"></span>
+                <span class="heat-swatch" style="background:var(--heat-1)"></span>
+                <span class="heat-swatch" style="background:var(--heat-2)"></span>
+                <span class="heat-swatch" style="background:var(--heat-3)"></span>
+                <span class="heat-swatch" style="background:var(--heat-4)"></span>
               </div>
-              <p class="share-block-sub">点击任一路径可复制完整访问地址。</p>
+              <span id="map-max-label" class="num">峰值</span>
+            </div>
+          </div>
+
+          <div class="map-layout">
+            <div class="map-stage" id="world-map-stage">
+              <div class="empty-box" id="map-loading-placeholder">正在加载全球地理底图…</div>
+              <div class="map-tooltip" id="map-tooltip"></div>
+            </div>
+
+            <div class="map-aside">
+              <div>
+                <div class="share-cols">
+                  <span>热门国家 / 地区</span>
+                  <span class="r">占比</span>
+                  <span class="r">次数</span>
+                </div>
+                <div class="share-list" id="share-countries"></div>
+              </div>
+              <div class="map-aside-foot">
+                <span id="country-total-note" class="num">共 0 个地区</span>
+                <button type="button" class="btn text-btn" id="goto-regions-btn">查看全部地区</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Row 4: Thin Donut + Status Health  |  24x7 Local Time Rhythm Heatmap -->
+        <div class="two-col">
+          <section class="card flex-col" aria-label="接口生态与状态健康">
+            <div>
+              <div class="card-head">
+                <div>
+                  <h2>接口生态构成</h2>
+                  <p class="card-sub">悬停环段或右侧条目查看各接口实时占比。</p>
+                </div>
+                <span class="stamp num" id="feed-total-note"></span>
+              </div>
+
+              <div class="donut-layout">
+                <div class="donut-stage" id="feed-donut"></div>
+                <div class="donut-legend" id="feed-donut-legend"></div>
+              </div>
+            </div>
+
+            <div class="status-strip">
+              <div class="feed-split-head" style="margin-bottom:4px">
+                <span class="feed-split-title">HTTP 响应状态健康度</span>
+                <span class="stamp num" id="status-ok-summary"></span>
+              </div>
+              <div class="status-bar" id="status-bar" role="img" aria-label="HTTP 状态码比例条"></div>
+              <div class="status-cells" id="status-cells"></div>
+            </div>
+          </section>
+
+          <section class="card flex-col" aria-label="24x7 访问节律热力图">
+            <div>
+              <div class="card-head">
+                <div>
+                  <h2>24×7 访问节律热力图</h2>
+                  <p class="card-sub">按本地时区（北京时间）聚合每小时请求密度；03 时列标记每日同步窗口。</p>
+                </div>
+                <span class="pill open" id="rhythm-peak-pill">峰值 —</span>
+              </div>
+
+              <div class="rhythm-wrap" id="rhythm-wrap">
+                <div class="rhythm-hours" id="rhythm-hours"></div>
+                <div class="rhythm-grid" id="rhythm-grid"></div>
+                <div class="map-tooltip" id="rhythm-tooltip"></div>
+              </div>
+            </div>
+
+            <div class="daypart-grid" id="rhythm-dayparts"></div>
+
+            <div class="rhythm-foot" id="rhythm-foot">
+              <span>日均拉取 <strong class="num" id="rhythm-avg">—</strong></span>
+              <span>最活跃时段 <strong id="rhythm-top-slot">—</strong></span>
+              <span>活跃小时 <strong class="num" id="rhythm-active-hrs">—</strong></span>
+            </div>
+          </section>
+        </div>
+
+        <!-- Row 5: Top Data Files  |  Client Archetype Waffle + Breakdown -->
+        <div class="two-col asymmetric">
+          <section class="card flex-col" aria-label="热门模型数据文件">
+            <div>
+              <div class="card-head">
+                <div>
+                  <h2>热门模型数据文件</h2>
+                  <p class="card-sub">点击任一路径直接复制完整访问 URL；绿点表示全量 2xx。</p>
+                </div>
+                <div class="card-actions">
+                  <div class="segmented" role="group" aria-label="热门路径范围" id="top-file-mode">
+                    <button type="button" data-fmode="data" aria-pressed="true">数据文件</button>
+                    <button type="button" data-fmode="all" aria-pressed="false">全部路径</button>
+                  </div>
+                  <button type="button" class="btn text-btn" id="goto-endpoints-btn">查看全部</button>
+                </div>
+              </div>
+
               <div class="share-cols">
-                <span>路径</span>
+                <span>文件路径</span>
                 <span class="r">占比</span>
                 <span class="r">次数</span>
               </div>
               <div class="share-list" id="share-endpoints"></div>
             </div>
 
-            <div class="share-block">
-              <div class="share-block-head">
-                <h2>按接口分类</h2>
-                <span class="stamp" id="feed-total-note"></span>
-              </div>
-              <p class="share-block-sub">区分通用开放数据、New API 同步与人工查阅。</p>
-              <div class="share-cols">
-                <span>分类</span>
-                <span class="r">占比</span>
-                <span class="r">次数</span>
-              </div>
-              <div class="share-list" id="share-feeds"></div>
-            </div>
+            <div class="vendor-strip" id="vendor-strip" hidden></div>
+          </section>
 
-            <div class="share-block">
-              <div class="share-block-head">
-                <h2>调用客户端</h2>
-                <button type="button" class="btn text-btn" id="goto-clients-btn">查看交叉明细</button>
+          <section class="card flex-col" aria-label="调用客户端构成">
+            <div>
+              <div class="card-head">
+                <div>
+                  <h2>调用客户端构成</h2>
+                  <p class="card-sub">每 1 格代表 1% 请求量，区分程序调用、New API、浏览器与爬虫。</p>
+                </div>
+                <button type="button" class="btn text-btn" id="goto-clients-btn">交叉明细</button>
               </div>
-              <p class="share-block-sub">按 User-Agent 自动识别程序拉取、New API 与浏览器。</p>
+
+              <div class="waffle-block">
+                <div class="waffle-legend" id="waffle-legend"></div>
+                <div class="waffle-grid" id="waffle-grid" role="img" aria-label="客户端构成百格方块图"></div>
+              </div>
+
               <div class="share-cols">
                 <span>客户端类型</span>
                 <span class="r">占比</span>
@@ -206,27 +352,13 @@
               </div>
               <div class="share-list" id="share-clients"></div>
             </div>
-
-            <div class="share-block">
-              <div class="share-block-head">
-                <h2>访问地区</h2>
-                <span class="stamp" id="country-total-note"></span>
-              </div>
-              <p class="share-block-sub">来自 Cloudflare 边缘节点判定的请求来源国家/地区。</p>
-              <div class="share-cols">
-                <span>地区</span>
-                <span class="r">占比</span>
-                <span class="r">次数</span>
-              </div>
-              <div class="share-list" id="share-countries"></div>
-            </div>
-          </div>
-        </section>
+          </section>
+        </div>
       </div>
 
       <!-- VIEW 2: Full Endpoints Table -->
       <div class="view" id="view-endpoints" hidden>
-        <section class="section">
+        <section class="card">
           <div class="toolbar">
             <div class="toolbar-left">
               <input class="search-input" type="search" id="endpoint-search" placeholder="筛选路径，例如 models-active 或 openai" aria-label="筛选路径" />
@@ -247,7 +379,7 @@
                 <tr>
                   <th>文件路径</th>
                   <th>分类</th>
-                  <th class="r">200 成功</th>
+                  <th class="r">2xx 成功</th>
                   <th class="r">异常</th>
                   <th class="r">占比</th>
                   <th class="r">总请求</th>
@@ -260,13 +392,13 @@
         </section>
       </div>
 
-      <!-- VIEW 3: Clients & Regions Cross Breakdown -->
+      <!-- VIEW 3: Clients Matrix & Full Regions -->
       <div class="view" id="view-clients" hidden>
-        <section class="section">
-          <div class="section-head">
+        <section class="card">
+          <div class="card-head">
             <div>
-              <h2>客户端 × 接口分类明细</h2>
-              <p class="section-desc">查看不同客户端（程序脚本、New API 网关、浏览器、爬虫）分别拉取了哪类数据。</p>
+              <h2>客户端 × 接口分类热力矩阵</h2>
+              <p class="card-sub">按请求密度为单元格着色，一眼识别哪类客户端在拉取哪类数据。</p>
             </div>
             <span class="stamp num" id="client-cross-total"></span>
           </div>
@@ -287,15 +419,15 @@
           </div>
         </section>
 
-        <section class="section">
-          <div class="section-head">
+        <section class="card">
+          <div class="card-head">
             <div>
               <h2>全部访问国家与地区</h2>
-              <p class="section-desc">当前时间范围内所有产生请求的边缘来源地区完整排行。</p>
+              <p class="card-sub">当前时间范围内所有产生请求的 Cloudflare 边缘来源地区完整排行。</p>
             </div>
           </div>
           <div class="share-cols">
-            <span>地区</span>
+            <span>国家 / 地区</span>
             <span class="r">占比</span>
             <span class="r">次数</span>
           </div>
@@ -303,15 +435,15 @@
         </section>
       </div>
 
-      <!-- VIEW 4: Data Source, SQL & Export -->
+      <!-- VIEW 4: Source & Export -->
       <div class="view" id="view-source" hidden>
-        <section class="section">
-          <div class="section-head">
+        <section class="card">
+          <div class="card-head">
             <div>
               <h2>数据源状态与离线导出</h2>
-              <p class="section-desc">所有指标均由 Cloudflare Pages Function 实时代理查询 Analytics Engine，不暴露凭据且排除本页面自身流量。</p>
+              <p class="card-sub">所有指标均由 Cloudflare Pages Function 实时代理查询 Analytics Engine，不暴露凭据且排除本页面自身流量。</p>
             </div>
-            <div class="section-actions">
+            <div class="card-actions">
               <button type="button" class="btn" id="export-csv-btn">导出 CSV</button>
               <button type="button" class="btn" id="export-json-btn">导出 JSON</button>
             </div>
@@ -321,15 +453,15 @@
             <div class="kv-row"><span class="kv-k">站点域名</span><span class="kv-v mono" id="src-host">price.498756.xyz</span></div>
             <div class="kv-row"><span class="kv-k">数据集</span><span class="kv-v mono">pricemap_requests</span></div>
             <div class="kv-row"><span class="kv-k">当前时间窗口</span><span class="kv-v" id="src-range">过去 7 天</span></div>
+            <div class="kv-row"><span class="kv-k">噪音过滤</span><span class="kv-v" id="src-filter">全部请求</span></div>
             <div class="kv-row"><span class="kv-k">边缘缓存策略</span><span class="kv-v">60 秒（点击刷新强制穿透）</span></div>
-            <div class="kv-row"><span class="kv-k">保留周期</span><span class="kv-v">Cloudflare Analytics Engine 90 天</span></div>
             <div class="kv-row"><span class="kv-k">最近查询耗时</span><span class="kv-v num" id="src-elapsed">—</span></div>
           </div>
 
-          <div class="section-head" style="margin-top: 8px;">
+          <div class="card-head" style="margin-top: 8px;">
             <div>
               <h2>对应 Analytics Engine SQL 查询</h2>
-              <p class="section-desc">可复制到 Cloudflare SQL Studio 中做自定义分组或更细粒度排查。</p>
+              <p class="card-sub">可复制到 Cloudflare SQL Studio 中做自定义分组或更细粒度排查。</p>
             </div>
             <button type="button" class="btn" id="copy-sql-btn">复制 SQL</button>
           </div>

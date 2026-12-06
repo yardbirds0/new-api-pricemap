@@ -34,6 +34,7 @@ const RANGE_CONFIG = {
 };
 
 const EXCLUDE_SELF = "blob1 NOT IN ('/api/stats', '/stats', '/stats/', '/stats/index.html')";
+const OK_STATUS_FILTER = "blob5 IN ('200', '201', '204', '206', '301', '302', '304', '307', '308')";
 
 function jsonResponse(body, status = 200, cacheControl = "no-store") {
   return new Response(JSON.stringify(body), {
@@ -121,6 +122,7 @@ export async function onRequestGet(context) {
   const url = new URL(request.url);
   const rawRange = (url.searchParams.get("range") || "7d").toLowerCase();
   const range = RANGE_CONFIG[rawRange] ? rawRange : "7d";
+  const onlyOk = url.searchParams.get("only_ok") === "1";
   const forceRefresh = url.searchParams.get("refresh") === "1";
 
   const accountId = (env?.CF_ACCOUNT_ID || "").trim();
@@ -138,7 +140,7 @@ export async function onRequestGet(context) {
   }
 
   const cache = caches.default;
-  const cacheKey = new Request(`${url.origin}/api/stats?range=${range}`, { method: "GET" });
+  const cacheKey = new Request(`${url.origin}/api/stats?range=${range}&only_ok=${onlyOk ? "1" : "0"}`, { method: "GET" });
   if (!forceRefresh) {
     const cached = await cache.match(cacheKey);
     if (cached) {
@@ -150,6 +152,7 @@ export async function onRequestGet(context) {
 
   const cfg = RANGE_CONFIG[range];
   const started = Date.now();
+  const extraFilter = onlyOk ? `AND ${OK_STATUS_FILTER}` : "";
 
   const sqlSeries = `
     SELECT
@@ -159,6 +162,7 @@ export async function onRequestGet(context) {
     FROM pricemap_requests
     WHERE timestamp >= ${cfg.seriesCutoff}
       AND ${EXCLUDE_SELF}
+      ${extraFilter}
     GROUP BY bucket, feed
     ORDER BY bucket ASC
     LIMIT 2000
@@ -173,6 +177,7 @@ export async function onRequestGet(context) {
     FROM pricemap_requests
     WHERE timestamp >= ${cfg.currentCutoff}
       AND ${EXCLUDE_SELF}
+      ${extraFilter}
     GROUP BY path, feed, status
     ORDER BY requests DESC
     LIMIT 400
@@ -186,6 +191,7 @@ export async function onRequestGet(context) {
     FROM pricemap_requests
     WHERE timestamp >= ${cfg.currentCutoff}
       AND ${EXCLUDE_SELF}
+      ${extraFilter}
     GROUP BY client, feed
     ORDER BY requests DESC
     LIMIT 200
@@ -198,25 +204,41 @@ export async function onRequestGet(context) {
     FROM pricemap_requests
     WHERE timestamp >= ${cfg.currentCutoff}
       AND ${EXCLUDE_SELF}
+      ${extraFilter}
     GROUP BY country
     ORDER BY requests DESC
     LIMIT 200
   `;
 
+  const sqlHourly = `
+    SELECT
+      toStartOfInterval(timestamp, INTERVAL '1' HOUR) AS hr_bucket,
+      SUM(_sample_interval) AS requests
+    FROM pricemap_requests
+    WHERE timestamp >= ${cfg.currentCutoff}
+      AND ${EXCLUDE_SELF}
+      ${extraFilter}
+    GROUP BY hr_bucket
+    ORDER BY hr_bucket ASC
+    LIMIT 2500
+  `;
+
   try {
-    const [seriesRows, endpointRows, clientRows, countryRows] = await Promise.all([
+    const [seriesRows, endpointRows, clientRows, countryRows, hourlyRows] = await Promise.all([
       runAEQuery(accountId, token, sqlSeries),
       runAEQuery(accountId, token, sqlEndpoints),
       runAEQuery(accountId, token, sqlClients),
       runAEQuery(accountId, token, sqlCountries),
+      runAEQuery(accountId, token, sqlHourly),
     ]);
 
     const nowMs = Date.now();
     const series = buildBuckets(cfg, nowMs, seriesRows);
 
-    // Aggregate endpoints by path + feed with 2xx vs error split
     const epMap = new Map();
     const feedMap = new Map();
+    const vendorMap = new Map();
+    const statuses = { s2xx: 0, s3xx: 0, s4xx: 0, s5xx: 0, other: 0 };
     let totalRequests = 0;
     let okRequests = 0;
 
@@ -228,9 +250,27 @@ export async function onRequestGet(context) {
       if (count <= 0) continue;
 
       totalRequests += count;
-      if (statusNum >= 200 && statusNum < 400) okRequests += count;
+      if (statusNum >= 200 && statusNum < 300) {
+        statuses.s2xx += count;
+        okRequests += count;
+      } else if (statusNum >= 300 && statusNum < 400) {
+        statuses.s3xx += count;
+        okRequests += count;
+      } else if (statusNum >= 400 && statusNum < 500) {
+        statuses.s4xx += count;
+      } else if (statusNum >= 500 && statusNum < 600) {
+        statuses.s5xx += count;
+      } else {
+        statuses.other += count;
+      }
 
       feedMap.set(feed, (feedMap.get(feed) || 0) + count);
+
+      const vendorMatch = path.match(/^\/api\/v1\/vendors\/([a-z0-9-]+)\.json$/i);
+      if (vendorMatch) {
+        const v = vendorMatch[1].toLowerCase();
+        vendorMap.set(v, (vendorMap.get(v) || 0) + count);
+      }
 
       const key = `${path}::${feed}`;
       let entry = epMap.get(key);
@@ -247,8 +287,10 @@ export async function onRequestGet(context) {
     const feeds = [...feedMap.entries()]
       .map(([feed, requests]) => ({ feed, requests }))
       .sort((a, b) => b.requests - a.requests);
+    const vendors = [...vendorMap.entries()]
+      .map(([vendor, requests]) => ({ vendor, requests }))
+      .sort((a, b) => b.requests - a.requests);
 
-    // Aggregate clients + client x feed matrix
     const clientTotals = new Map();
     const matrixMap = new Map();
     for (const row of clientRows) {
@@ -283,13 +325,22 @@ export async function onRequestGet(context) {
       .filter((c) => c.requests > 0)
       .sort((a, b) => b.requests - a.requests);
 
+    const hourly = hourlyRows
+      .map((row) => [normalizeUTCTimestamp(row.hr_bucket), Math.round(Number(row.requests) || 0)])
+      .filter(([iso, n]) => Boolean(iso) && n > 0);
+
     const previousTotal = cfg.hasPrevious
       ? series.previous.reduce((sum, b) => sum + b.total, 0)
       : null;
 
+    const openCount = feedMap.get("open_data") || 0;
+    const newApiCount = feedMap.get("new_api") || 0;
+    const mdCount = feedMap.get("markdown") || 0;
+
     const payload = {
       ok: true,
       range,
+      only_ok: onlyOk,
       generated_at: new Date(nowMs).toISOString(),
       cached: false,
       query_ms: Date.now() - started,
@@ -297,16 +348,22 @@ export async function onRequestGet(context) {
       summary: {
         total_requests: totalRequests,
         previous_total_requests: previousTotal,
-        open_data_requests: feedMap.get("open_data") || 0,
-        new_api_requests: feedMap.get("new_api") || 0,
+        data_requests: openCount + newApiCount + mdCount,
+        open_data_requests: openCount,
+        new_api_requests: newApiCount,
+        markdown_requests: mdCount,
         unique_paths: endpoints.length,
         unique_countries: countries.length,
         ok_rate: totalRequests > 0 ? okRequests / totalRequests : 0,
         top_client: clients[0]?.client || "",
+        top_country: countries[0]?.country || "",
       },
+      statuses,
       series,
+      hourly,
       endpoints,
       feeds,
+      vendors,
       clients,
       client_matrix: clientMatrix,
       countries,

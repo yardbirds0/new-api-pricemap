@@ -1033,6 +1033,7 @@ func TestBuildPublicOpenDataFeedAndGuardrails(t *testing.T) {
 		filepath.Join("stats", "app.css"),
 		filepath.Join("stats", "charts.js"),
 		filepath.Join("stats", "stats.js"),
+		filepath.Join("stats", "world-map.json"),
 	} {
 		if info, err := os.Stat(filepath.Join(outDir, cfFile)); err != nil || info.Size() == 0 {
 			t.Fatalf("missing or empty Cloudflare Pages file %s: %v", cfFile, err)
