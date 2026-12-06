@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" /> <!-- taste-skill-ignore: mono for paths & SQL -->
-  <link rel="stylesheet" href="./app.css" />
+  <link rel="stylesheet" href="./app.css?v=3" />
 </head>
 <body>
   <div class="app">
@@ -83,9 +83,9 @@
         </div>
 
         <div class="controls">
-          <div class="segmented" role="group" aria-label="过滤 404 探测噪音" id="ok-filter-group">
-            <button type="button" data-ok="0" aria-pressed="true">全部请求</button>
-            <button type="button" data-ok="1" aria-pressed="false">仅有效 2xx</button>
+          <div class="segmented" role="group" aria-label="过滤扫描与 404 探测噪音" id="ok-filter-group">
+            <button type="button" data-ok="1" aria-pressed="true">纯净访问</button>
+            <button type="button" data-ok="0" aria-pressed="false">含扫描探测</button>
           </div>
           <div class="segmented" role="group" aria-label="统计时间范围" id="range-group">
             <button type="button" data-range="24h" aria-pressed="false">24 小时</button>
@@ -473,7 +473,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./charts.js"></script>
-  <script src="./stats.js"></script>
+  <script src="./charts.js?v=3"></script>
+  <script src="./stats.js?v=3"></script>
 </body>
 </html>

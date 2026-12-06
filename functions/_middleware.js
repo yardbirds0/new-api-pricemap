@@ -1,19 +1,32 @@
-function classifyFeed(pathname) {
-  if (pathname.startsWith("/api/v1/")) return "open_data";
+function classifyFeed(pathname, method, status) {
+  if (status >= 400 || (method !== "GET" && method !== "HEAD")) {
+    return "probe";
+  }
   if (
-    pathname.startsWith("/api/newapi/") ||
-    pathname.startsWith("/llm-metadata/") ||
+    pathname === "/api/v1/meta.json" ||
+    pathname === "/api/v1/models.json" ||
+    pathname === "/api/v1/models-active.json" ||
+    pathname === "/api/v1/channels.json" ||
+    pathname === "/api/v1/calendars.json" ||
+    pathname === "/api/v1/pricing.csv" ||
+    /^\/api\/v1\/vendors\/[a-z0-9-]+\.json$/i.test(pathname)
+  ) {
+    return "open_data";
+  }
+  if (
     pathname === "/api/ratio_config" ||
     pathname === "/api/ratio_config.json" ||
     pathname === "/api/pricing" ||
-    pathname === "/api/pricing.json"
+    pathname === "/api/pricing.json" ||
+    /^\/api\/newapi\/[a-z0-9_.-]+\.json$/i.test(pathname) ||
+    /^\/llm-metadata\/[a-z0-9_.-]+\.json$/i.test(pathname)
   ) {
     return "new_api";
   }
   if (pathname.startsWith("/api/catalog/")) return "catalog";
   if (pathname === "/PRICING.md") return "markdown";
   if (pathname === "/" || pathname === "/index.html") return "landing";
-  return "other";
+  return "probe";
 }
 
 function classifyClient(ua) {
@@ -58,8 +71,17 @@ export async function onRequest(context) {
     headers.set("Content-Type", "text/markdown; charset=utf-8");
   }
 
-  const feed = classifyFeed(path);
-  const client = classifyClient(request.headers.get("user-agent"));
+  const ua = request.headers.get("user-agent") || "";
+  if (ua.toLowerCase().includes("pricemap-verify")) {
+    return new Response(upstream.body, {
+      status: upstream.status,
+      statusText: upstream.statusText,
+      headers,
+    });
+  }
+
+  const feed = classifyFeed(path, request.method, upstream.status);
+  const client = classifyClient(ua);
   const country = request.cf?.country || "XX";
   const colo = request.cf?.colo || "";
 
