@@ -44,6 +44,9 @@ export async function onRequest(context) {
 
   const url = new URL(request.url);
   const path = url.pathname;
+  if (path === "/api/stats" || path === "/stats" || path === "/stats/" || path.startsWith("/stats/")) {
+    return next();
+  }
   const upstream = await next();
 
   const headers = new Headers(upstream.headers);
