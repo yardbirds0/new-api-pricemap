@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" /> <!-- taste-skill-ignore: IBM Plex Mono for literal model IDs and API URLs -->
-  <link rel="stylesheet" href="./site/app.css?v=2" />
+  <link rel="stylesheet" href="./site/app.css?v=3" />
 </head>
 <body>
   <div class="shell">
@@ -214,10 +214,10 @@
             <div>
               <h1 id="sheet-title">公开模型价格与规格库</h1>
               <p id="catalog-sub" class="sheet-sub num">
-                在售 419 / 共 617 个原厂官方模型 · 29 家原厂 · 另含 904 条渠道参考报价 · 最近同步 2026-12-06T11:33:13Z
+                在售 419 / 共 617 个原厂官方模型 · 29 家原厂 · 另含 904 条渠道参考报价 · 最近同步 2026-12-06T11:48:36Z
               </p>
               <p id="api-sub" class="sheet-sub num" hidden>
-                每日自动从原厂定价页与公开元数据同步构建 · 基准汇率 1 USD = 6.6859 CNY · 最近构建 2026-12-06T11:33:13Z
+                每日自动从原厂定价页与公开元数据同步构建 · 基准汇率 1 USD = 6.6859 CNY · 最近构建 2026-12-06T11:48:36Z
               </p>
             </div>
             <div id="catalog-head-actions" class="sheet-actions">
@@ -608,9 +608,12 @@
   <!-- Right-Hand Model Detail Drawer -->
   <aside id="detail-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
     <div class="drawer-head">
-      <div style="min-width:0;">
-        <div id="drawer-title" class="drawer-title mono"></div>
-        <div id="drawer-sub" class="drawer-sub"></div>
+      <div class="drawer-head-left">
+        <span id="drawer-icon" class="v-badge-drawer" hidden></span>
+        <div style="min-width:0;">
+          <div id="drawer-title" class="drawer-title mono"></div>
+          <div id="drawer-sub" class="drawer-sub"></div>
+        </div>
       </div>
       <div class="drawer-nav">
         <button id="drawer-prev" class="icon-btn" type="button" title="上一个模型 (↑)" aria-label="上一个模型">
@@ -662,6 +665,6 @@
   <!-- Floating Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="./site/app.js?v=2"></script>
+  <script src="./site/app.js?v=3"></script>
 </body>
 </html>
