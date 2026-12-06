@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" /> <!-- taste-skill-ignore: mono for paths & SQL -->
-  <link rel="stylesheet" href="./app.css?v=3" />
+  <link rel="stylesheet" href="./app.css?v=4" />
 </head>
 <body>
   <div class="app">
@@ -83,6 +83,7 @@
         </div>
 
         <div class="controls">
+          <button type="button" class="btn toggle-btn" id="day1-btn" aria-pressed="true" title="排除 2026-12-05 上线首日 CT Log 爆发与初始化测试流量">排除 12/5 首日</button>
           <div class="segmented" role="group" aria-label="过滤扫描与 404 探测噪音" id="ok-filter-group">
             <button type="button" data-ok="1" aria-pressed="true">纯净访问</button>
             <button type="button" data-ok="0" aria-pressed="false">含扫描探测</button>
@@ -354,6 +355,39 @@
             </div>
           </section>
         </div>
+
+        <!-- Row 6: ASN / Network Operator Origin Card -->
+        <section class="card" aria-label="来源运营商与机房甄别">
+          <div class="card-head">
+            <div>
+              <h2>来源运营商与机房甄别</h2>
+              <p class="card-sub">基于 Cloudflare ASN 自动识别宽带真实访客、云机房与已知扫描器（升级后新增请求实时写入）。</p>
+            </div>
+            <div class="net-pills" id="network-summary-pills"></div>
+          </div>
+
+          <div class="net-bar" id="network-bar" role="img" aria-label="网络来源类型比例条"></div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>运营商 / ASN 组织</th>
+                  <th>网络类型</th>
+                  <th class="r">模型数据</th>
+                  <th class="r">落地页</th>
+                  <th class="r">占比</th>
+                  <th class="r">合计</th>
+                </tr>
+              </thead>
+              <tbody id="network-overview-tbody"></tbody>
+            </table>
+          </div>
+          <div class="map-aside-foot">
+            <span id="network-total-note" class="num">共 0 个运营商</span>
+            <button type="button" class="btn text-btn" id="goto-networks-btn">查看全部运营商</button>
+          </div>
+        </section>
       </div>
 
       <!-- VIEW 2: Full Endpoints Table -->
@@ -394,6 +428,32 @@
 
       <!-- VIEW 3: Clients Matrix & Full Regions -->
       <div class="view" id="view-clients" hidden>
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2>全部来源运营商与网络性质</h2>
+              <p class="card-sub">区分宽带 ISP、云机房服务器与已知扫描器，以及各自拉取模型数据 vs 落地页的比例。</p>
+            </div>
+            <span class="stamp num" id="all-networks-total"></span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>运营商 / ASN 组织</th>
+                  <th>网络类型</th>
+                  <th class="r">模型数据</th>
+                  <th class="r">落地页</th>
+                  <th class="r">扫描/其它</th>
+                  <th class="r">占比</th>
+                  <th class="r">合计</th>
+                </tr>
+              </thead>
+              <tbody id="all-networks-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
         <section class="card">
           <div class="card-head">
             <div>
@@ -473,7 +533,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./charts.js?v=3"></script>
-  <script src="./stats.js?v=3"></script>
+  <script src="./charts.js?v=4"></script>
+  <script src="./stats.js?v=4"></script>
 </body>
 </html>

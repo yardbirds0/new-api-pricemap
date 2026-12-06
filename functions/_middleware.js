@@ -42,6 +42,23 @@ function classifyClient(ua) {
   return "other";
 }
 
+function classifyNetworkType(asnOrg, client) {
+  const s = (asnOrg || "").toLowerCase();
+  if (
+    client === "bot" ||
+    /censys|shodan|palo alto|netcraft|rapid7|binaryedge|stretchoid|shadowserver|internet measurement|zgrab|expanse|onyphe|bitsight|qualys|leakix|driftnet|alpha strike|criminalip|urlscan|uptimerobot|pingdom|datadog|new relic|statuscake|fofa|zoomeye|securitytrails|cyberscan|recyber/.test(s)
+  ) {
+    return "scanner";
+  }
+  if (!s || s === "unknown") return "unknown";
+  if (
+    /amazon|aws|google|microsoft|azure|hetzner|digitalocean|ovh|linode|akamai|vultr|choopa|contabo|oracle|alibaba|aliyun|tencent|huawei|byteplus|bytedance|cloudflare|fastly|fly\.io|render|railway|scaleway|upcloud|leaseweb|m247|datacamp|cogent|equinix|rackspace|softlayer|ibm|ionos|1&1|hostinger|namecheap|gcore|bunny|kamatera|frantech|buyvm|dedipath|quadranet|psychz|multacom|sharktech|zenlayer|ucloud|ksyun|baidu|vercel|netlify|heroku|racknerd|colocrossing|hostwinds|interserver|\bserver\b|\bhosting\b|datacenter|data center|\bvps\b|\bcloud\b/.test(s)
+  ) {
+    return "cloud";
+  }
+  return "isp";
+}
+
 export async function onRequest(context) {
   const { request, env, next } = context;
   if (request.method === "OPTIONS") {
@@ -84,8 +101,10 @@ export async function onRequest(context) {
   const client = classifyClient(ua);
   const country = request.cf?.country || "XX";
   const colo = request.cf?.colo || "";
+  const asnOrg = String(request.cf?.asOrganization || "").trim().slice(0, 80) || "Unknown";
+  const netType = classifyNetworkType(asnOrg, client);
 
-  // Structured privacy-friendly log for Cloudflare Workers Logs (groupable by path/feed/client/country).
+  // Structured privacy-friendly log for Cloudflare Workers Logs (groupable by path/feed/client/country/org).
   console.log(
     JSON.stringify({
       event: "pricemap_request",
@@ -96,13 +115,15 @@ export async function onRequest(context) {
       country,
       colo,
       client,
+      asn_org: asnOrg,
+      net_type: netType,
     })
   );
 
   // Optional Cloudflare Workers Analytics Engine hook if bound as PRICEMAP_ANALYTICS.
   try {
     env?.PRICEMAP_ANALYTICS?.writeDataPoint({
-      blobs: [path, feed, country, client, String(upstream.status)],
+      blobs: [path, feed, country, client, String(upstream.status), asnOrg, netType],
       doubles: [1],
       indexes: [feed],
     });
