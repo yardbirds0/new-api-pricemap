@@ -2,9 +2,11 @@ package app
 
 import (
 	"context"
+	"embed"
 	"encoding/json"
 	"fmt"
 	"html"
+	"io/fs"
 	"math/big"
 	"os"
 	"path/filepath"
@@ -16,6 +18,9 @@ import (
 
 	"new-api-pricemap/internal/collectors/kit"
 )
+
+//go:embed pages_assets/stats/* pages_assets/functions/api/stats.js
+var pagesAssetsFS embed.FS
 
 type NewAPIExportOptions struct {
 	Mode          string // "v1" (default), "hybrid", "ratio"
@@ -1864,6 +1869,10 @@ func writeCloudflarePagesFiles(outDir string) error {
 /PRICING.md
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=300
+
+/stats/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: public, max-age=300
 `
 	if err := os.WriteFile(filepath.Join(outDir, "_headers"), []byte(headersContent), 0o644); err != nil {
 		return err
@@ -1930,6 +1939,9 @@ export async function onRequest(context) {
 
   const url = new URL(request.url);
   const path = url.pathname;
+  if (path === "/api/stats" || path === "/stats" || path === "/stats/" || path.startsWith("/stats/")) {
+    return next();
+  }
   const upstream = await next();
 
   const headers = new Headers(upstream.headers);
@@ -1982,5 +1994,30 @@ export async function onRequest(context) {
 	if err := os.MkdirAll(fnDir, 0o755); err != nil {
 		return err
 	}
-	return os.WriteFile(filepath.Join(fnDir, "_middleware.js"), []byte(middlewareJS), 0o644)
+	if err := os.WriteFile(filepath.Join(fnDir, "_middleware.js"), []byte(middlewareJS), 0o644); err != nil {
+		return err
+	}
+
+	return fs.WalkDir(pagesAssetsFS, "pages_assets", func(p string, d fs.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		rel := strings.TrimPrefix(p, "pages_assets")
+		rel = strings.TrimPrefix(rel, "/")
+		if rel == "" {
+			return nil
+		}
+		dst := filepath.Join(outDir, filepath.FromSlash(rel))
+		if d.IsDir() {
+			return os.MkdirAll(dst, 0o755)
+		}
+		raw, err := pagesAssetsFS.ReadFile(p)
+		if err != nil {
+			return err
+		}
+		if err := os.MkdirAll(filepath.Dir(dst), 0o755); err != nil {
+			return err
+		}
+		return os.WriteFile(dst, raw, 0o644)
+	})
 }
