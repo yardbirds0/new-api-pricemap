@@ -1025,9 +1025,12 @@ func TestBuildPublicOpenDataFeedAndGuardrails(t *testing.T) {
 		t.Fatalf("missing vendor shard openai.json: %v", err)
 	}
 	for _, cfFile := range []string{
+		"index.html",
 		"404.html",
 		"_headers",
 		"_routes.json",
+		filepath.Join("site", "app.css"),
+		filepath.Join("site", "app.js"),
 		filepath.Join("functions", "_middleware.js"),
 		filepath.Join("functions", "api", "stats.js"),
 		filepath.Join("stats", "index.html"),
@@ -1039,6 +1042,13 @@ func TestBuildPublicOpenDataFeedAndGuardrails(t *testing.T) {
 		if info, err := os.Stat(filepath.Join(outDir, cfFile)); err != nil || info.Size() == 0 {
 			t.Fatalf("missing or empty Cloudflare Pages file %s: %v", cfFile, err)
 		}
+	}
+	indexRaw, err := os.ReadFile(filepath.Join(outDir, "index.html"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(string(indexRaw), "__FX_RATE__") || strings.Contains(string(indexRaw), "__ACTIVE_OFFICIAL__") {
+		t.Fatalf("unreplaced placeholders found in index.html")
 	}
 	metaRaw, err := os.ReadFile(filepath.Join(outDir, "api", "v1", "meta.json"))
 	if err != nil {
