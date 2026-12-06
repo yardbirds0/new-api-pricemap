@@ -82,10 +82,29 @@
     return HEAT_PALETTE[1];
   }
 
+  const NET_TYPE_META = {
+    isp: { label: '宽带 / ISP', pill: 'pos', cls: 'net-isp' },
+    cloud: { label: '云机房', pill: 'open', cls: 'net-cloud' },
+    scanner: { label: '已知扫描器', pill: 'neg', cls: 'net-scanner' },
+    unknown: { label: '未知网络', pill: '', cls: 'net-legacy' },
+    legacy: { label: '升级前历史', pill: '', cls: 'net-legacy' },
+  };
+
+  function netTypeInfo(key) {
+    return NET_TYPE_META[key] || NET_TYPE_META.unknown;
+  }
+
+  function formatOrgName(org) {
+    if (!org || org === '__legacy__') return '升级前历史记录（未采集 ASN）';
+    if (org === 'Unknown') return '未识别运营商';
+    return org;
+  }
+
   const state = {
     view: 'overview',
     range: '7d',
     onlyOk: true,
+    excludeDay1: true,
     chartMode: 'line',
     seriesKey: 'all',
     compare: false,
@@ -172,7 +191,7 @@
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
-  function buildSQLPreview(range, onlyOk) {
+  function buildSQLPreview(range, onlyOk, excludeDay1) {
     const meta = RANGE_META[range] || RANGE_META['7d'];
     const lines = [
       'SELECT',
@@ -180,30 +199,36 @@
       '  blob2 AS feed,',
       '  blob4 AS client,',
       '  blob3 AS country,',
+      '  blob6 AS asn_org,',
+      '  blob7 AS net_type,',
       '  blob5 AS status,',
       '  SUM(_sample_interval) AS requests',
       'FROM pricemap_requests',
       `WHERE timestamp >= NOW() - ${meta.sqlInterval}`,
       "  AND blob1 NOT IN ('/api/stats', '/stats', '/stats/', '/stats/index.html')",
     ];
+    if (excludeDay1) {
+      lines.push("  AND timestamp >= toDateTime('2026-12-06 00:00:00')");
+    }
     if (onlyOk) {
       lines.push("  AND blob5 IN ('200', '201', '204', '206', '301', '302', '304', '307', '308')");
       lines.push("  AND blob2 NOT IN ('probe', 'other')");
       lines.push("  AND blob1 NOT LIKE '/api/v1/guest/%'");
     }
-    lines.push('GROUP BY path, feed, client, country, status', 'ORDER BY requests DESC', 'LIMIT 100');
+    lines.push('GROUP BY path, feed, client, country, asn_org, net_type, status', 'ORDER BY requests DESC', 'LIMIT 100');
     return lines.join('\n');
   }
 
   function computeFinding(data) {
     const meta = RANGE_META[data.range] || RANGE_META['7d'];
+    const scopeNote = data.exclude_day1 ? '（12/6 起，已排除 12/5 首日）' : '';
     const total = data.summary.total_requests || 0;
     if (total === 0) {
-      return `${meta.label}暂无有效访问记录（已排除统计页自身请求）；当有脚本、New API 或访客访问后将自动展示。`;
+      return `${meta.label}${scopeNote}暂无有效访问记录；当有脚本、New API 或访客访问后将自动展示。`;
     }
     const topDataFile = (data.endpoints || []).find((e) => e.feed === 'open_data' || e.feed === 'new_api' || e.feed === 'markdown');
     const dataTotal = data.summary.data_requests || 0;
-    const parts = [`${meta.label}共 ${fmtInt(total)} 次访问（${fmtInt(data.summary.unique_countries)} 地区）`];
+    const parts = [`${meta.label}${scopeNote}共 ${fmtInt(total)} 次访问（${fmtInt(data.summary.unique_countries)} 地区）`];
     if (topDataFile) {
       parts.push(`最热门文件 ${topDataFile.path}（${fmtInt(topDataFile.requests)} 次）`);
     }
@@ -211,7 +236,8 @@
     return `${parts.join('；')}。`;
   }
 
-  function renderDeltaHTML(current, previous, prevLabel) {
+  function renderDeltaHTML(current, previous, prevLabel, excludeDay1) {
+    if (excludeDay1 && previous == null) return '已排除 12/5 首日突发流量';
     if (!prevLabel || previous == null) return '90 天保留上限';
     const diff = Math.round((current || 0) - (previous || 0));
     if (previous === 0 && current > 0) return `+${fmtInt(current)}（${esc(prevLabel)}为 0）`;
@@ -237,7 +263,7 @@
     };
 
     setVal('kpi-total', fmtInt(total), total === 0);
-    $('kpi-total-sub').innerHTML = renderDeltaHTML(total, s.previous_total_requests, meta.prevLabel);
+    $('kpi-total-sub').innerHTML = renderDeltaHTML(total, s.previous_total_requests, meta.prevLabel, data.exclude_day1);
     const okPct = total > 0 ? s.ok_rate * 100 : 0;
     const okPill = $('kpi-ok-pill');
     okPill.textContent = total > 0 ? `2xx ${okPct.toFixed(1)}%` : '2xx —';
@@ -1063,6 +1089,64 @@
       .join('');
   }
 
+  function renderNetworksOverview(data) {
+    const total = data.summary.total_requests || 0;
+    const ns = data.network_summary || { isp: 0, cloud: 0, scanner: 0, unknown: 0, legacy: 0 };
+    const nets = data.networks || [];
+    const legacyOther = (ns.legacy || 0) + (ns.unknown || 0);
+
+    const groups = [
+      { key: 'isp', label: '宽带 / ISP', count: ns.isp || 0, pill: 'pos', cls: 'net-isp' },
+      { key: 'cloud', label: '云机房', count: ns.cloud || 0, pill: 'open', cls: 'net-cloud' },
+      { key: 'scanner', label: '已知扫描器', count: ns.scanner || 0, pill: 'neg', cls: 'net-scanner' },
+      { key: 'legacy', label: '未采集/未知', count: legacyOther, pill: '', cls: 'net-legacy' },
+    ];
+
+    $('network-summary-pills').innerHTML = groups
+      .filter((g) => g.count > 0 || g.key !== 'legacy')
+      .map((g) => `<span class="pill ${g.pill}">${g.label} ${fmtInt(g.count)}</span>`)
+      .join('');
+
+    const barEl = $('network-bar');
+    if (total === 0) {
+      barEl.innerHTML = '<div class="net-legacy" style="width:100%;opacity:0.4"></div>';
+    } else {
+      barEl.innerHTML = groups
+        .filter((g) => g.count > 0)
+        .map((g) => `<div class="${g.cls}" style="width:${((g.count / total) * 100).toFixed(2)}%" title="${g.label}: ${fmtInt(g.count)} (${fmtPct(g.count / total)})"></div>`)
+        .join('');
+    }
+
+    const tbody = $('network-overview-tbody');
+    const topNets = nets.slice(0, 8);
+    if (topNets.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="6"><div class="empty-box">当前时间范围内暂无运营商记录。</div></td></tr>';
+    } else {
+      const maxReq = Math.max(1, ...topNets.map((n) => n.requests));
+      tbody.innerHTML = topNets
+        .map((n) => {
+          const info = netTypeInfo(n.net_type);
+          const share = total > 0 ? fmtPct(n.requests / total) : '0.0%';
+          const microW = Math.max(2, Math.round((n.requests / maxReq) * 100));
+          return `<tr>
+            <td class="path-cell">
+              <span class="path-main">${esc(formatOrgName(n.org))}</span>
+              <div class="path-micro-bar" style="width:${microW}%"></div>
+            </td>
+            <td><span class="pill ${info.pill}">${info.label}</span></td>
+            <td class="r num">${fmtInt(n.data_requests || 0)}</td>
+            <td class="r num">${fmtInt(n.landing_requests || 0)}</td>
+            <td class="r num">${share}</td>
+            <td class="r num" style="font-weight:500">${fmtInt(n.requests)}</td>
+          </tr>`;
+        })
+        .join('');
+    }
+
+    const realOrgCount = nets.filter((n) => n.org !== '__legacy__').length;
+    $('network-total-note').textContent = realOrgCount > 0 ? `共识别 ${realOrgCount} 个运营商` : '升级后新增请求将实时记录运营商 ASN';
+  }
+
   function renderOverview(data) {
     renderKPIs(data);
     renderTrendChart(data);
@@ -1072,6 +1156,7 @@
     renderRhythmHeatmap(data);
     renderTopEndpoints(data);
     renderClientWaffle(data);
+    renderNetworksOverview(data);
   }
 
   function renderEndpointsView(data) {
@@ -1123,6 +1208,29 @@
 
   function renderClientsView(data) {
     const total = data.summary.total_requests || 0;
+    const nets = data.networks || [];
+    $('all-networks-total').textContent = `${nets.length} 组来源 · 共 ${fmtInt(total)} 次`;
+    const netTbody = $('all-networks-tbody');
+    if (nets.length === 0) {
+      netTbody.innerHTML = '<tr><td colspan="7"><div class="empty-box">当前时间范围内暂无运营商记录。</div></td></tr>';
+    } else {
+      netTbody.innerHTML = nets
+        .map((n) => {
+          const info = netTypeInfo(n.net_type);
+          const share = total > 0 ? fmtPct(n.requests / total) : '0.0%';
+          return `<tr>
+            <td>${esc(formatOrgName(n.org))}</td>
+            <td><span class="pill ${info.pill}">${info.label}</span></td>
+            <td class="r num">${fmtInt(n.data_requests || 0)}</td>
+            <td class="r num">${fmtInt(n.landing_requests || 0)}</td>
+            <td class="r num">${fmtInt(n.probe_requests || 0)}</td>
+            <td class="r num">${share}</td>
+            <td class="r num" style="font-weight:500">${fmtInt(n.requests)}</td>
+          </tr>`;
+        })
+        .join('');
+    }
+
     const rows = data.client_matrix || [];
     $('client-cross-total').textContent = `${rows.length} 类客户端 · 共 ${fmtInt(total)} 次`;
 
@@ -1170,10 +1278,10 @@
   function renderSourceView(data) {
     const meta = RANGE_META[data.range] || RANGE_META['7d'];
     $('src-host').textContent = location.host || 'price.498756.xyz';
-    $('src-range').textContent = meta.label;
+    $('src-range').textContent = state.excludeDay1 ? `${meta.label}（12/6 起）` : meta.label;
     $('src-filter').textContent = state.onlyOk ? '纯净访问（已排除 4xx/5xx 与扫描探测）' : '全量记录（含扫描与 404 探测）';
     $('src-elapsed').textContent = data.query_ms != null ? `${fmtInt(data.query_ms)} ms` : '—';
-    $('sql-preview').textContent = buildSQLPreview(data.range, state.onlyOk);
+    $('sql-preview').textContent = buildSQLPreview(data.range, state.onlyOk, state.excludeDay1);
   }
 
   function renderActiveView() {
@@ -1267,6 +1375,7 @@
 
     const params = new URLSearchParams({ range: state.range });
     if (state.onlyOk) params.set('only_ok', '1');
+    if (state.excludeDay1) params.set('exclude_day1', '1');
     if (forceRefresh) params.set('refresh', '1');
 
     try {
@@ -1360,9 +1469,16 @@
       if (state.data) renderTrendChart(state.data);
     });
 
+    $('day1-btn').addEventListener('click', () => {
+      state.excludeDay1 = !state.excludeDay1;
+      $('day1-btn').setAttribute('aria-pressed', String(state.excludeDay1));
+      fetchStats(false);
+    });
+
     $('goto-endpoints-btn').addEventListener('click', () => setView('endpoints'));
     $('goto-clients-btn').addEventListener('click', () => setView('clients'));
     $('goto-regions-btn').addEventListener('click', () => setView('clients'));
+    $('goto-networks-btn').addEventListener('click', () => setView('clients'));
 
     $('endpoint-search').addEventListener('input', (ev) => {
       state.endpointQuery = ev.target.value || '';
@@ -1398,7 +1514,7 @@
 
   function init() {
     $('scope-tag').textContent = `${location.host || 'price.498756.xyz'} · pricemap_requests`;
-    $('sql-preview').textContent = buildSQLPreview(state.range, state.onlyOk);
+    $('sql-preview').textContent = buildSQLPreview(state.range, state.onlyOk, state.excludeDay1);
     bindEvents();
     const initialHash = location.hash.replace(/^#/, '');
     if (VIEW_TITLES[initialHash]) setView(initialHash);

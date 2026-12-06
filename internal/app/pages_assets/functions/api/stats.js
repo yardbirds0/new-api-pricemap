@@ -35,6 +35,8 @@ const RANGE_CONFIG = {
 
 const EXCLUDE_SELF = "blob1 NOT IN ('/api/stats', '/stats', '/stats/', '/stats/index.html')";
 const CLEAN_FILTER = "blob5 IN ('200', '201', '204', '206', '301', '302', '304', '307', '308') AND blob2 NOT IN ('probe', 'other') AND blob1 NOT LIKE '/api/v1/guest/%'";
+const LAUNCH_DAY_CUTOFF_SQL = "toDateTime('2026-12-06 00:00:00')";
+const LAUNCH_DAY_CUTOFF_MS = Date.UTC(2026, 11, 6, 0, 0, 0);
 
 function jsonResponse(body, status = 200, cacheControl = "no-store") {
   return new Response(JSON.stringify(body), {
@@ -123,6 +125,7 @@ export async function onRequestGet(context) {
   const rawRange = (url.searchParams.get("range") || "7d").toLowerCase();
   const range = RANGE_CONFIG[rawRange] ? rawRange : "7d";
   const onlyOk = url.searchParams.get("clean") === "1" || url.searchParams.get("only_ok") === "1";
+  const excludeDay1 = url.searchParams.get("exclude_day1") === "1";
   const forceRefresh = url.searchParams.get("refresh") === "1";
 
   const accountId = (env?.CF_ACCOUNT_ID || "").trim();
@@ -140,7 +143,10 @@ export async function onRequestGet(context) {
   }
 
   const cache = caches.default;
-  const cacheKey = new Request(`${url.origin}/api/stats?range=${range}&only_ok=${onlyOk ? "1" : "0"}`, { method: "GET" });
+  const cacheKey = new Request(
+    `${url.origin}/api/stats?range=${range}&only_ok=${onlyOk ? "1" : "0"}&exclude_day1=${excludeDay1 ? "1" : "0"}`,
+    { method: "GET" }
+  );
   if (!forceRefresh) {
     const cached = await cache.match(cacheKey);
     if (cached) {
@@ -153,6 +159,7 @@ export async function onRequestGet(context) {
   const cfg = RANGE_CONFIG[range];
   const started = Date.now();
   const extraFilter = onlyOk ? `AND ${CLEAN_FILTER}` : "";
+  const day1Filter = excludeDay1 ? `AND timestamp >= ${LAUNCH_DAY_CUTOFF_SQL}` : "";
 
   const sqlSeries = `
     SELECT
@@ -161,6 +168,7 @@ export async function onRequestGet(context) {
       SUM(_sample_interval) AS requests
     FROM pricemap_requests
     WHERE timestamp >= ${cfg.seriesCutoff}
+      ${day1Filter}
       AND ${EXCLUDE_SELF}
       ${extraFilter}
     GROUP BY bucket, feed
@@ -176,6 +184,7 @@ export async function onRequestGet(context) {
       SUM(_sample_interval) AS requests
     FROM pricemap_requests
     WHERE timestamp >= ${cfg.currentCutoff}
+      ${day1Filter}
       AND ${EXCLUDE_SELF}
       ${extraFilter}
     GROUP BY path, feed, status
@@ -190,6 +199,7 @@ export async function onRequestGet(context) {
       SUM(_sample_interval) AS requests
     FROM pricemap_requests
     WHERE timestamp >= ${cfg.currentCutoff}
+      ${day1Filter}
       AND ${EXCLUDE_SELF}
       ${extraFilter}
     GROUP BY client, feed
@@ -203,6 +213,7 @@ export async function onRequestGet(context) {
       SUM(_sample_interval) AS requests
     FROM pricemap_requests
     WHERE timestamp >= ${cfg.currentCutoff}
+      ${day1Filter}
       AND ${EXCLUDE_SELF}
       ${extraFilter}
     GROUP BY country
@@ -216,6 +227,7 @@ export async function onRequestGet(context) {
       SUM(_sample_interval) AS requests
     FROM pricemap_requests
     WHERE timestamp >= ${cfg.currentCutoff}
+      ${day1Filter}
       AND ${EXCLUDE_SELF}
       ${extraFilter}
     GROUP BY hr_bucket
@@ -223,13 +235,30 @@ export async function onRequestGet(context) {
     LIMIT 2500
   `;
 
+  const sqlNetworks = `
+    SELECT
+      blob6 AS org,
+      blob7 AS net_type,
+      blob2 AS feed,
+      SUM(_sample_interval) AS requests
+    FROM pricemap_requests
+    WHERE timestamp >= ${cfg.currentCutoff}
+      ${day1Filter}
+      AND ${EXCLUDE_SELF}
+      ${extraFilter}
+    GROUP BY org, net_type, feed
+    ORDER BY requests DESC
+    LIMIT 300
+  `;
+
   try {
-    const [seriesRows, endpointRows, clientRows, countryRows, hourlyRows] = await Promise.all([
+    const [seriesRows, endpointRows, clientRows, countryRows, hourlyRows, networkRows] = await Promise.all([
       runAEQuery(accountId, token, sqlSeries),
       runAEQuery(accountId, token, sqlEndpoints),
       runAEQuery(accountId, token, sqlClients),
       runAEQuery(accountId, token, sqlCountries),
       runAEQuery(accountId, token, sqlHourly),
+      runAEQuery(accountId, token, sqlNetworks),
     ]);
 
     const nowMs = Date.now();
@@ -329,7 +358,39 @@ export async function onRequestGet(context) {
       .map((row) => [normalizeUTCTimestamp(row.hr_bucket), Math.round(Number(row.requests) || 0)])
       .filter(([iso, n]) => Boolean(iso) && n > 0);
 
-    const previousTotal = cfg.hasPrevious
+    const netMap = new Map();
+    const netSummary = { isp: 0, cloud: 0, scanner: 0, unknown: 0, legacy: 0 };
+    for (const row of networkRows) {
+      const count = Math.round(Number(row.requests) || 0);
+      if (count <= 0) continue;
+      const rawOrg = String(row.org || "").trim();
+      const rawType = String(row.net_type || "").trim().toLowerCase();
+      const org = rawOrg || "__legacy__";
+      const netType = rawOrg ? (rawType || "unknown") : "legacy";
+      const feed = String(row.feed || "other");
+
+      if (netType in netSummary) netSummary[netType] += count;
+      else netSummary.unknown += count;
+
+      const key = `${org}::${netType}`;
+      let entry = netMap.get(key);
+      if (!entry) {
+        entry = { org, net_type: netType, requests: 0, data_requests: 0, landing_requests: 0, probe_requests: 0 };
+        netMap.set(key, entry);
+      }
+      entry.requests += count;
+      if (feed === "open_data" || feed === "new_api" || feed === "markdown" || feed === "catalog") {
+        entry.data_requests += count;
+      } else if (feed === "landing") {
+        entry.landing_requests += count;
+      } else {
+        entry.probe_requests += count;
+      }
+    }
+    const networks = [...netMap.values()].sort((a, b) => b.requests - a.requests || a.org.localeCompare(b.org));
+
+    const prevCovered = cfg.hasPrevious && (!excludeDay1 || (nowMs - cfg.count * cfg.stepMs >= LAUNCH_DAY_CUTOFF_MS));
+    const previousTotal = prevCovered
       ? series.previous.reduce((sum, b) => sum + b.total, 0)
       : null;
 
@@ -341,6 +402,7 @@ export async function onRequestGet(context) {
       ok: true,
       range,
       only_ok: onlyOk,
+      exclude_day1: excludeDay1,
       generated_at: new Date(nowMs).toISOString(),
       cached: false,
       query_ms: Date.now() - started,
@@ -359,6 +421,8 @@ export async function onRequestGet(context) {
         top_country: countries[0]?.country || "",
       },
       statuses,
+      network_summary: netSummary,
+      networks,
       series,
       hourly,
       endpoints,

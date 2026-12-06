@@ -309,6 +309,31 @@ svg { display: block; }
 }
 .btn.text-btn:hover { color: var(--accent); background: transparent; text-decoration: underline; text-underline-offset: 3px; }
 .btn.text-btn[aria-pressed="true"] { color: var(--accent); }
+.btn.toggle-btn[aria-pressed="true"] {
+  background: var(--pill-open-bg);
+  color: var(--pill-open-ink);
+  border-color: #c5daf6;
+}
+
+.net-bar {
+  display: flex;
+  height: 8px;
+  gap: 2px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--raised);
+  margin: 4px 0 14px;
+}
+.net-isp { background: var(--positive); }
+.net-cloud { background: var(--accent); }
+.net-scanner { background: var(--negative); }
+.net-legacy { background: #cbd5e1; }
+.net-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
 .btn svg { width: 14px; height: 14px; stroke-width: 1.75; }
 
 /* ---------- Inline Notice ---------- */
