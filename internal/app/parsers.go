@@ -155,6 +155,12 @@ func mapOrgNamespaceToPublisher(org string) (string, bool) {
 		return "inception", true
 	case "perplexity":
 		return "perplexity", true
+	case "thinkingmachines":
+		return "thinkingmachines", true
+	case "sakana":
+		return "sakana", true
+	case "liquid":
+		return "liquid", true
 	}
 	return "", false
 }
@@ -260,6 +266,12 @@ func inferModelPublisher(sourceID, sourcePub, officialID, displayName string) st
 			return "inception"
 		case "perplexity":
 			return "perplexity"
+		case "thinkingmachines":
+			return "thinkingmachines"
+		case "sakana":
+			return "sakana"
+		case "liquid":
+			return "liquid"
 		case "baai":
 			return "baai"
 		case "ibm-granite", "ibm":

@@ -1323,13 +1323,15 @@ func (a *App) RefreshPublicSources(ctx context.Context) Object {
 	}
 	wg.Wait()
 
-	// Re-apply OpenRouter free capability enrichment once more against any newly discovered official models.
+	// Re-apply OpenRouter free capability & release-date enrichment once more against any newly discovered official models.
 	orSpecsEnriched := 0
 	if openRouterBody != "" {
 		if n, eErr := a.enrichCapabilitiesFromOpenRouterBody(openRouterBody, openRouterURL, openRouterEvID); eErr == nil {
 			orSpecsEnriched = n
 		}
 	}
+
+	coverageGaps := a.summarizeOpenRouterCoverageGaps()
 
 	sort.Strings(failed)
 	sort.Strings(partial)
@@ -1343,6 +1345,96 @@ func (a *App) RefreshPublicSources(ctx context.Context) Object {
 		"capabilities_succeeded":   capSucceeded,
 		"capabilities_failed":      capFailed,
 		"openrouter_specs_updated": orSpecsEnriched,
+		"openrouter_coverage_gaps": coverageGaps,
+	}
+}
+
+// summarizeOpenRouterCoverageGaps inspects OpenRouter channel models whose publisher matches
+// a tracked official source, reporting any recent non-legacy models absent from official feeds
+// so collector blindspots surface automatically in daily sync logs without polluting official prices.
+func (a *App) summarizeOpenRouterCoverageGaps() Object {
+	models, err := a.store.List("models")
+	if err != nil {
+		return Object{"count": 0}
+	}
+	trackedOfficial := map[string]bool{}
+	officialKeys := map[string]map[string]bool{}
+	for _, m := range models {
+		if str(m.Data, "basis") == "channel" {
+			continue
+		}
+		sid := str(m.Data, "source_id")
+		oid := strings.ToLower(strings.TrimSpace(str(m.Data, "official_id")))
+		if sid == "" || oid == "" {
+			continue
+		}
+		pub := normalizePublisherKey(str(m.Data, "publisher_id"))
+		if pub == "" {
+			pub = sid
+		}
+		trackedOfficial[pub] = true
+		if officialKeys[pub] == nil {
+			officialKeys[pub] = map[string]bool{}
+		}
+		officialKeys[pub][oid] = true
+		for _, ck := range canonicalOpenRouterSpecKeys(pub, oid) {
+			officialKeys[pub][ck] = true
+		}
+		if dn := strings.ToLower(strings.TrimSpace(str(m.Data, "display_name"))); dn != "" && !strings.ContainsAny(dn, " \t") {
+			officialKeys[pub][dn] = true
+			for _, ck := range canonicalOpenRouterSpecKeys(pub, dn) {
+				officialKeys[pub][ck] = true
+			}
+		}
+	}
+
+	missing := []string{}
+	seenMissing := map[string]bool{}
+	for _, m := range models {
+		if str(m.Data, "source_id") != "openrouter" || boolean(m.Data, "legacy") || boolean(m.Data, "stale") {
+			continue
+		}
+		oid := strings.TrimSpace(str(m.Data, "official_id"))
+		pub, bare, ok := resolveNamespacedVendorSlug(oid)
+		if !ok || !trackedOfficial[pub] {
+			continue
+		}
+		if isOpenWeightUnderClosedSourceVendor(pub, bare) {
+			continue
+		}
+		bareLow := strings.ToLower(bare)
+		if officialKeys[pub][bareLow] {
+			continue
+		}
+		matched := false
+		for _, ck := range canonicalOpenRouterSpecKeys(pub, bareLow) {
+			if officialKeys[pub][ck] {
+				matched = true
+				break
+			}
+		}
+		if matched {
+			continue
+		}
+		// Only alert on recently released models (2026+) to keep logs focused on actionable new launches.
+		rel := str(m.Data, "released_at")
+		if rel < "2026-06-01" {
+			continue
+		}
+		label := fmt.Sprintf("%s (%s)", oid, rel)
+		if !seenMissing[oid] {
+			seenMissing[oid] = true
+			missing = append(missing, label)
+		}
+	}
+	sort.Strings(missing)
+	sample := missing
+	if len(sample) > 15 {
+		sample = sample[:15]
+	}
+	return Object{
+		"count":  len(missing),
+		"sample": sample,
 	}
 }
 

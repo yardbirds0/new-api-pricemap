@@ -3109,6 +3109,94 @@
           "parser": {}
         }
       ]
+    },
+    {
+      "id": "thinkingmachines",
+      "name": "Thinking Machines Lab / Tinker",
+      "identity": {
+        "urls": [
+          "https://tinker-docs.thinkingmachines.ai/tinker/models/"
+        ],
+        "retrieval": "http_get",
+        "format": "json_or_html"
+      },
+      "pricing": {
+        "urls": [
+          "https://tinker-docs.thinkingmachines.ai/tinker/serverless.json",
+          "https://tinker-docs.thinkingmachines.ai/tinker/models.json"
+        ],
+        "retrieval": "http_get",
+        "format": "json",
+        "availability": "verified_content",
+        "units": "USD / 1M tokens"
+      },
+      "publisher_id": "thinkingmachines",
+      "enabled": true,
+      "collector_implemented": true,
+      "targets": []
+    },
+    {
+      "id": "sakana",
+      "name": "Sakana AI / Fugu & Namazu",
+      "identity": {
+        "urls": [
+          "https://console.sakana.ai/models"
+        ],
+        "retrieval": "http_get",
+        "format": "html"
+      },
+      "pricing": {
+        "urls": [
+          "https://console.sakana.ai/pricing"
+        ],
+        "retrieval": "http_get",
+        "format": "html",
+        "availability": "verified_content",
+        "units": "USD / 1M tokens"
+      },
+      "publisher_id": "sakana",
+      "enabled": true,
+      "collector_implemented": true,
+      "targets": []
+    },
+    {
+      "id": "liquid",
+      "name": "Liquid AI / LFM",
+      "identity": {
+        "urls": [
+          "https://docs.liquid.ai/api/models.md"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown"
+      },
+      "pricing": {
+        "urls": [
+          "https://www.liquid.ai/pricing"
+        ],
+        "retrieval": "http_get",
+        "format": "html",
+        "availability": "verified_content",
+        "units": "USD / 1M tokens"
+      },
+      "publisher_id": "liquid",
+      "enabled": true,
+      "collector_implemented": true,
+      "targets": [
+        {
+          "id": "model-specs",
+          "role": "capabilities",
+          "url": "https://docs.liquid.ai/api/models.md",
+          "parser": {
+            "type": "table",
+            "id_field": "Model",
+            "fields": {
+              "context_window": "Context window",
+              "input_modalities": "Input",
+              "output_modalities": "Output"
+            }
+          }
+        }
+      ]
     }
   ],
   "product_name": "new-api-pricemap"

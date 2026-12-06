@@ -50,6 +50,7 @@ type awsOfferDoc struct {
 
 func novaCanonicalModelID(modelLabel string) string {
 	norm := strings.ToLower(strings.TrimSpace(modelLabel))
+	norm = strings.TrimPrefix(norm, "amazon ")
 	switch norm {
 	case "nova micro":
 		return "amazon.nova-micro-v1:0"
@@ -73,9 +74,17 @@ func novaCanonicalModelID(modelLabel string) string {
 		return "amazon.nova-2.5-sonic-v1:0"
 	case "nova mme":
 		return "amazon.nova-multimodal-embeddings-v1:0"
-	default:
-		return ""
 	}
+	// Dynamic discovery for newly launched Amazon Bedrock first-party families (e.g. Amazon Ergo 1.0, future Nova 3.x)
+	if strings.HasPrefix(norm, "ergo ") {
+		slug := strings.ReplaceAll(strings.TrimSpace(norm), " ", "-")
+		return "amazon." + slug
+	}
+	if strings.HasPrefix(norm, "nova ") && !strings.Contains(norm, "canvas") && !strings.Contains(norm, "reel") && !strings.Contains(norm, "latency") {
+		slug := strings.ReplaceAll(strings.TrimSpace(norm), " ", "-")
+		return "amazon." + slug + "-v1:0"
+	}
+	return ""
 }
 
 func multiplyPer1KTo1M(raw string) (string, bool) {
@@ -108,7 +117,9 @@ func (p *AmazonNovaProvider) Parse(body, url string) ([]collectors.ExtractedMode
 	for sku, prod := range doc.Products {
 		attrs := prod.Attributes
 		modelLabel := attrs["model"]
-		if !strings.Contains(strings.ToLower(modelLabel), "nova") {
+		lowerLabel := strings.ToLower(modelLabel)
+		isErgo := strings.Contains(lowerLabel, "ergo")
+		if !strings.Contains(lowerLabel, "nova") && !isErgo {
 			continue
 		}
 		officialID := novaCanonicalModelID(modelLabel)
@@ -120,10 +131,11 @@ func (p *AmazonNovaProvider) Parse(body, url string) ([]collectors.ExtractedMode
 			continue
 		}
 		ut := strings.ToLower(attrs["usagetype"])
-		// Skip batch, priority, flex, custom-model, provisioned throughput, training, or latency-optimized add-ons
+		// Skip batch, priority, flex, custom-model, provisioned throughput, training, or latency-optimized add-ons.
+		// Note: Amazon Ergo 1.0 uses "mantle" SKUs for its standard on-demand pricing, so only skip mantle on Nova.
 		if strings.Contains(ut, "batch") || strings.Contains(ut, "priority") || strings.Contains(ut, "flex") ||
 			strings.Contains(ut, "custom") || strings.Contains(ut, "provisioned") || strings.Contains(ut, "training") ||
-			strings.Contains(ut, "latency-optimized") || strings.Contains(ut, "mantle") ||
+			strings.Contains(ut, "latency-optimized") || (!isErgo && strings.Contains(ut, "mantle")) ||
 			strings.Contains(ut, "video-token") || strings.Contains(ut, "image-token") ||
 			strings.Contains(ut, "audio-token") || strings.Contains(ut, "speech-") ||
 			strings.Contains(ut, "grounding") {
@@ -180,9 +192,9 @@ func (p *AmazonNovaProvider) Parse(body, url string) ([]collectors.ExtractedMode
 			}
 			byModel[officialID] = b
 		}
-		isGlobal := strings.Contains(ut, "cross-region-global")
-		// Prefer non-global regional standard SKU if present, otherwise take global SKU
-		if _, exists := b.comps[dim]; !exists || (b.isGlob[dim] && !isGlobal) {
+		isGlobal := strings.Contains(ut, "cross-region-global") || strings.Contains(ut, "-global-")
+		// For Ergo prefer global standard SKU ($1/$3); for Nova prefer regional standard SKU when present.
+		if _, exists := b.comps[dim]; !exists || (isErgo && isGlobal && !b.isGlob[dim]) || (!isErgo && b.isGlob[dim] && !isGlobal) {
 			b.comps[dim] = amt1M
 			b.isGlob[dim] = isGlobal
 		}

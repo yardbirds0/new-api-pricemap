@@ -12,6 +12,9 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
+	"time"
+
+	"new-api-pricemap/internal/collectors/kit"
 )
 
 const (
@@ -595,6 +598,7 @@ func (a *App) recordArtificialAnalysisSyncMeta(evID string, matched, updated int
 type openRouterCapPayload struct {
 	Data []struct {
 		ID            string `json:"id"`
+		Created       int64  `json:"created"`
 		ContextLength int    `json:"context_length"`
 		TopProvider   *struct {
 			ContextLength       int `json:"context_length"`
@@ -647,6 +651,19 @@ func canonicalOpenRouterSpecKeys(pub, rawID string) []string {
 		if m := reORSolarCompact.FindStringSubmatch(norm); len(m) == 3 {
 			add(m[1] + "-" + m[2])
 		}
+	case "sakana":
+		add(strings.TrimSuffix(low, ".0"))
+		add(strings.TrimSuffix(low, "-v1.0"))
+		add(strings.TrimSuffix(norm, "-0"))
+	case "liquid":
+		if strings.HasPrefix(low, "lfm-") {
+			add("lfm" + strings.TrimPrefix(low, "lfm-"))
+		} else if strings.HasPrefix(low, "lfm") && len(low) > 3 && low[3] != '-' {
+			add("lfm-" + low[3:])
+		}
+	case "meta":
+		add(strings.TrimSuffix(low, "-1.0"))
+		add(strings.TrimSuffix(norm, "-1-0"))
 	}
 	return out
 }
@@ -786,21 +803,47 @@ func (a *App) enrichCapabilitiesFromOpenRouterBody(body, rawURL, evID string) (i
 				addFact("reasoning", true)
 			}
 		}
-		if len(fields) == 0 {
+		orReleaseDate := ""
+		if item.Created > 1_577_836_800 { // >= 2020-01-01 UTC
+			orReleaseDate = time.Unix(item.Created, 0).UTC().Format("2006-01-02")
+		}
+
+		if len(fields) == 0 && orReleaseDate == "" {
 			continue
 		}
 
-		profiles := Object{
-			"openrouter": Object{
+		profiles := Object{}
+		if len(fields) > 0 {
+			profiles["openrouter"] = Object{
 				"provider_id": "openrouter",
 				"scope":       "openrouter",
 				"conditions":  Object{},
 				"fields":      fields,
-			},
+			}
 		}
 		for _, targetModel := range matched {
-			if _, changed, mErr := a.mergeModelCapabilities(targetModel.ID, targetModel.Data, profiles, false); mErr == nil && changed {
-				updatedIDs[targetModel.ID] = true
+			curData := targetModel.Data
+			curVer := targetModel.Version
+			if len(profiles) > 0 {
+				if _, changed, mErr := a.mergeModelCapabilities(targetModel.ID, curData, profiles, false); mErr == nil && changed {
+					updatedIDs[targetModel.ID] = true
+					if fresh, gErr := a.store.Get("models", targetModel.ID); gErr == nil {
+						curData = fresh.Data
+						curVer = fresh.Version
+					}
+				}
+			}
+			// Backfill missing or coarser release dates on non-locked, non-local models from OpenRouter's created timestamp.
+			if orReleaseDate != "" && !boolean(curData, "locked") && str(curData, "origin") != "local" {
+				existingDate := kit.NormalizeReleaseDate(str(curData, "released_at"))
+				mergedDate := kit.MergeReleaseDate(existingDate, orReleaseDate)
+				if mergedDate != "" && mergedDate != existingDate {
+					nextData := clone(curData)
+					nextData["released_at"] = mergedDate
+					if _, pErr := a.store.Put("models", targetModel.ID, nextData, curVer); pErr == nil {
+						updatedIDs[targetModel.ID] = true
+					}
+				}
 			}
 		}
 	}
