@@ -6,18 +6,69 @@
     "rate": "6.6859",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-06T11:48:36Z",
+  "generated_at": "2026-12-06T14:02:44Z",
   "models": [
+    {
+      "basis": "official",
+      "id": "hy4-flash",
+      "legacy": false,
+      "performance": {
+        "checked_at": "2026-12-06T14:02:43.222028585Z",
+        "first_answer_token_seconds": 25.96,
+        "first_token_seconds": 4.07,
+        "median_e2e_seconds": 16.5,
+        "methodology": "v3",
+        "output_tps": 155,
+        "source": "artificial-analysis"
+      },
+      "pricing": {
+        "cache_read": "0.02",
+        "currency": "CNY",
+        "input": "0.5",
+        "observed_at": "2026-12-06T14:02:16.40568133Z",
+        "output": "2",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.00299137",
+          "input": "0.074784",
+          "output": "0.299137"
+        }
+      },
+      "publisher": "tencent-hunyuan",
+      "released_at": "2026-11-16",
+      "source_id": "tencent-hunyuan",
+      "specs": {
+        "context_window": 1000000,
+        "function_calling": true,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "max_input_tokens": 960000,
+        "max_output_tokens": 64000,
+        "output_modalities": [
+          "text"
+        ],
+        "prompt_caching": true,
+        "reasoning": true,
+        "sources": [
+          "official",
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
+    },
     {
       "basis": "official",
       "display_name": "Hy4",
       "id": "hy4",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-06T11:48:35.632675379Z",
+        "checked_at": "2026-12-06T14:02:43.222028585Z",
         "first_answer_token_seconds": 90.18,
         "first_token_seconds": 2.67,
-        "median_e2e_seconds": 27.26,
+        "median_e2e_seconds": 27.58,
         "methodology": "v3",
         "output_tps": 96,
         "source": "artificial-analysis"
@@ -26,7 +77,7 @@
         "cache_read": "0.3",
         "currency": "CNY",
         "input": "6",
-        "observed_at": "2026-12-06T11:48:13.536926142Z",
+        "observed_at": "2026-12-06T14:02:16.406017096Z",
         "output": "18",
         "unit": "per_1m_tokens",
         "usd": {
@@ -69,7 +120,7 @@
         "cache_read": "0.3",
         "currency": "CNY",
         "input": "6",
-        "observed_at": "2026-12-06T11:48:13.537554246Z",
+        "observed_at": "2026-12-06T14:02:16.406300173Z",
         "output": "18",
         "unit": "per_1m_tokens",
         "usd": {
@@ -107,10 +158,10 @@
       "id": "hy3",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-06T11:48:35.632675379Z",
+        "checked_at": "2026-12-06T14:02:43.222028585Z",
         "first_answer_token_seconds": 33.28,
         "first_token_seconds": 4.34,
-        "median_e2e_seconds": 39.09,
+        "median_e2e_seconds": 39.01,
         "methodology": "v3",
         "output_tps": 65,
         "source": "artificial-analysis"
@@ -119,7 +170,7 @@
         "cache_read": "0.25",
         "currency": "CNY",
         "input": "1",
-        "observed_at": "2026-12-06T11:48:13.538128299Z",
+        "observed_at": "2026-12-06T14:02:16.406568268Z",
         "output": "4",
         "unit": "per_1m_tokens",
         "usd": {
@@ -159,7 +210,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.3",
-        "observed_at": "2026-12-06T11:48:13.600208648Z",
+        "observed_at": "2026-12-06T14:02:16.407865004Z",
         "output": "1.2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -187,7 +238,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.5",
-        "observed_at": "2026-12-06T11:48:13.595460552Z",
+        "observed_at": "2026-12-06T14:02:16.407428695Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -215,7 +266,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.5",
-        "observed_at": "2026-12-06T11:48:13.53924206Z",
+        "observed_at": "2026-12-06T14:02:16.406998817Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -243,7 +294,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "2.4",
-        "observed_at": "2026-12-06T11:48:13.651799259Z",
+        "observed_at": "2026-12-06T14:02:16.408076613Z",
         "output": "9.6",
         "unit": "per_1m_tokens",
         "usd": {
@@ -262,7 +313,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.3",
-        "observed_at": "2026-12-06T11:48:13.598368299Z",
+        "observed_at": "2026-12-06T14:02:16.407635758Z",
         "output": "1.2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -289,7 +340,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.5",
-        "observed_at": "2026-12-06T11:48:13.569354057Z",
+        "observed_at": "2026-12-06T14:02:16.407190146Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -316,7 +367,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.5",
-        "observed_at": "2026-12-06T11:48:13.538567359Z",
+        "observed_at": "2026-12-06T14:02:16.406793097Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -343,7 +394,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "2.4",
-        "observed_at": "2026-12-06T11:48:13.652462989Z",
+        "observed_at": "2026-12-06T14:02:16.408385579Z",
         "output": "9.6",
         "unit": "per_1m_tokens",
         "usd": {
@@ -360,56 +411,6 @@
         "sources": [
           "official"
         ]
-      }
-    },
-    {
-      "basis": "official",
-      "id": "hy4-flash",
-      "legacy": false,
-      "performance": {
-        "checked_at": "2026-12-06T11:48:35.632675379Z",
-        "first_answer_token_seconds": 25.96,
-        "first_token_seconds": 4.07,
-        "median_e2e_seconds": 17.08,
-        "methodology": "v3",
-        "output_tps": 155,
-        "source": "artificial-analysis"
-      },
-      "pricing": {
-        "cache_read": "0.02",
-        "currency": "CNY",
-        "input": "0.5",
-        "observed_at": "2026-12-06T11:48:13.534389321Z",
-        "output": "2",
-        "unit": "per_1m_tokens",
-        "usd": {
-          "cache_read": "0.00299137",
-          "input": "0.074784",
-          "output": "0.299137"
-        }
-      },
-      "publisher": "tencent-hunyuan",
-      "source_id": "tencent-hunyuan",
-      "specs": {
-        "context_window": 1000000,
-        "function_calling": true,
-        "image_input": true,
-        "input_modalities": [
-          "text",
-          "image"
-        ],
-        "max_input_tokens": 960000,
-        "max_output_tokens": 64000,
-        "output_modalities": [
-          "text"
-        ],
-        "prompt_caching": true,
-        "reasoning": true,
-        "sources": [
-          "official",
-          "openrouter"
-        ],
-        "structured_outputs": true
       }
     },
     {

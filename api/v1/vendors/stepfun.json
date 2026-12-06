@@ -6,17 +6,67 @@
     "rate": "6.6859",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-06T11:48:36Z",
+  "generated_at": "2026-12-06T14:02:44Z",
   "models": [
+    {
+      "basis": "official",
+      "id": "step-5",
+      "legacy": false,
+      "performance": {
+        "checked_at": "2026-12-06T14:02:43.222028585Z",
+        "first_answer_token_seconds": 27.42,
+        "first_token_seconds": 1.98,
+        "median_e2e_seconds": 20.07,
+        "methodology": "v3",
+        "output_tps": 116,
+        "source": "artificial-analysis"
+      },
+      "pricing": {
+        "cache_read": "0.7",
+        "currency": "CNY",
+        "input": "7",
+        "observed_at": "2026-12-06T14:02:16.537096151Z",
+        "output": "20",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.104698",
+          "input": "1.046979",
+          "output": "2.99137"
+        }
+      },
+      "publisher": "stepfun",
+      "released_at": "2026-11-30",
+      "source_id": "stepfun",
+      "specs": {
+        "context_window": 1000000,
+        "function_calling": true,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image",
+          "video"
+        ],
+        "max_output_tokens": 64000,
+        "output_modalities": [
+          "text"
+        ],
+        "reasoning": true,
+        "sources": [
+          "official",
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
+    },
     {
       "basis": "official",
       "id": "step-5-preview",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-06T11:48:35.632675379Z",
+        "checked_at": "2026-12-06T14:02:43.222028585Z",
         "first_answer_token_seconds": 34.16,
         "first_token_seconds": 11.06,
-        "median_e2e_seconds": 22.89,
+        "median_e2e_seconds": 22.64,
         "methodology": "v3",
         "output_tps": 89,
         "source": "artificial-analysis"
@@ -25,7 +75,7 @@
         "cache_read": "0.7",
         "currency": "CNY",
         "input": "7",
-        "observed_at": "2026-12-06T11:48:19.308122933Z",
+        "observed_at": "2026-12-06T14:02:16.537418227Z",
         "output": "20",
         "unit": "per_1m_tokens",
         "usd": {
@@ -69,7 +119,7 @@
       "id": "step-3.7-flash",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-06T11:48:35.632675379Z",
+        "checked_at": "2026-12-06T14:02:43.222028585Z",
         "first_answer_token_seconds": 13.46,
         "first_token_seconds": 2.91,
         "median_e2e_seconds": 17.34,
@@ -81,7 +131,7 @@
         "cache_read": "0.27",
         "currency": "CNY",
         "input": "1.35",
-        "observed_at": "2026-12-06T11:48:19.308733565Z",
+        "observed_at": "2026-12-06T14:02:16.537690968Z",
         "output": "8.1",
         "unit": "per_1m_tokens",
         "usd": {
@@ -125,7 +175,7 @@
         "cache_read": "2",
         "currency": "CNY",
         "input": "10",
-        "observed_at": "2026-12-06T11:48:19.312473625Z",
+        "observed_at": "2026-12-06T14:02:16.539428879Z",
         "output": "105",
         "unit": "per_1m_tokens",
         "usd": {
@@ -146,7 +196,7 @@
         "cache_read": "3",
         "currency": "CNY",
         "input": "13",
-        "observed_at": "2026-12-06T11:48:19.311184636Z",
+        "observed_at": "2026-12-06T14:02:16.538752529Z",
         "output": "32",
         "unit": "per_1m_tokens",
         "usd": {
@@ -167,7 +217,7 @@
         "cache_read": "3",
         "currency": "CNY",
         "input": "13",
-        "observed_at": "2026-12-06T11:48:19.310723925Z",
+        "observed_at": "2026-12-06T14:02:16.538584145Z",
         "output": "90",
         "unit": "per_1m_tokens",
         "usd": {
@@ -188,7 +238,7 @@
         "cache_read": "0.14",
         "currency": "CNY",
         "input": "0.7",
-        "observed_at": "2026-12-06T11:48:19.309801Z",
+        "observed_at": "2026-12-06T14:02:16.538166315Z",
         "output": "2.1",
         "unit": "per_1m_tokens",
         "usd": {
@@ -225,10 +275,10 @@
       "id": "step-3.5-flash",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-06T11:48:35.632675379Z",
+        "checked_at": "2026-12-06T14:02:43.222028585Z",
         "first_answer_token_seconds": 22.05,
         "first_token_seconds": 3.55,
-        "median_e2e_seconds": 21.81,
+        "median_e2e_seconds": 21.75,
         "methodology": "v3",
         "output_tps": 97,
         "source": "artificial-analysis"
@@ -237,7 +287,7 @@
         "cache_read": "0.14",
         "currency": "CNY",
         "input": "0.7",
-        "observed_at": "2026-12-06T11:48:19.309294633Z",
+        "observed_at": "2026-12-06T14:02:16.537922968Z",
         "output": "2.1",
         "unit": "per_1m_tokens",
         "usd": {
@@ -277,7 +327,7 @@
         "cache_read": "2",
         "currency": "CNY",
         "input": "10",
-        "observed_at": "2026-12-06T11:48:19.312082454Z",
+        "observed_at": "2026-12-06T14:02:16.5392038Z",
         "output": "70",
         "unit": "per_1m_tokens",
         "usd": {
@@ -298,7 +348,7 @@
         "cache_read": "5",
         "currency": "CNY",
         "input": "25",
-        "observed_at": "2026-12-06T11:48:19.311603469Z",
+        "observed_at": "2026-12-06T14:02:16.538933442Z",
         "output": "60",
         "unit": "per_1m_tokens",
         "usd": {
@@ -319,7 +369,7 @@
         "cache_read": "0.5",
         "currency": "CNY",
         "input": "2.5",
-        "observed_at": "2026-12-06T11:48:19.310269175Z",
+        "observed_at": "2026-12-06T14:02:16.538379436Z",
         "output": "8",
         "unit": "per_1m_tokens",
         "usd": {
@@ -331,55 +381,6 @@
       "publisher": "stepfun",
       "released_at": "2025-01",
       "source_id": "stepfun"
-    },
-    {
-      "basis": "official",
-      "id": "step-5",
-      "legacy": false,
-      "performance": {
-        "checked_at": "2026-12-06T11:48:35.632675379Z",
-        "first_answer_token_seconds": 27.42,
-        "first_token_seconds": 1.98,
-        "median_e2e_seconds": 20.35,
-        "methodology": "v3",
-        "output_tps": 116,
-        "source": "artificial-analysis"
-      },
-      "pricing": {
-        "cache_read": "0.7",
-        "currency": "CNY",
-        "input": "7",
-        "observed_at": "2026-12-06T11:48:19.307528072Z",
-        "output": "20",
-        "unit": "per_1m_tokens",
-        "usd": {
-          "cache_read": "0.104698",
-          "input": "1.046979",
-          "output": "2.99137"
-        }
-      },
-      "publisher": "stepfun",
-      "source_id": "stepfun",
-      "specs": {
-        "context_window": 1000000,
-        "function_calling": true,
-        "image_input": true,
-        "input_modalities": [
-          "text",
-          "image",
-          "video"
-        ],
-        "max_output_tokens": 64000,
-        "output_modalities": [
-          "text"
-        ],
-        "reasoning": true,
-        "sources": [
-          "official",
-          "openrouter"
-        ],
-        "structured_outputs": true
-      }
     },
     {
       "basis": "official",

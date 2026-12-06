@@ -1,13 +1,53 @@
 {
-  "active_count": 11,
+  "active_count": 12,
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
     "rate": "6.6859",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-06T11:48:36Z",
+  "generated_at": "2026-12-06T14:02:44Z",
   "models": [
+    {
+      "basis": "official",
+      "display_name": "Amazon Ergo 1.0",
+      "id": "amazon.ergo-1.0",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.03",
+        "cache_write": "1.25",
+        "currency": "USD",
+        "input": "1",
+        "observed_at": "2026-12-06T14:02:23.47403794Z",
+        "output": "3",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.03",
+          "cache_write": "1.25",
+          "input": "1",
+          "output": "3"
+        }
+      },
+      "publisher": "amazon-nova",
+      "released_at": "2026-12-01",
+      "source_id": "amazon-nova",
+      "specs": {
+        "context_window": 1048576,
+        "function_calling": true,
+        "input_modalities": [
+          "text"
+        ],
+        "max_output_tokens": 131072,
+        "output_modalities": [
+          "text"
+        ],
+        "reasoning": true,
+        "sources": [
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
+    },
     {
       "basis": "official",
       "display_name": "Nova 2.5 Sonic",
@@ -16,7 +56,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.33",
-        "observed_at": "2026-12-06T11:48:23.520054616Z",
+        "observed_at": "2026-12-06T14:02:23.475755345Z",
         "output": "2.75",
         "unit": "per_1m_tokens",
         "usd": {
@@ -30,58 +70,11 @@
     },
     {
       "basis": "official",
-      "display_name": "Nova Lite",
-      "id": "amazon.nova-lite-v1:0",
-      "legacy": false,
-      "performance": {
-        "checked_at": "2026-12-06T11:48:35.632675379Z",
-        "first_answer_token_seconds": 1.63,
-        "first_token_seconds": 1.63,
-        "median_e2e_seconds": 3.74,
-        "methodology": "v3",
-        "output_tps": 129,
-        "source": "artificial-analysis"
-      },
-      "pricing": {
-        "cache_read": "0.015",
-        "currency": "USD",
-        "input": "0.06",
-        "observed_at": "2026-12-06T11:48:23.520584807Z",
-        "output": "0.24",
-        "unit": "per_1m_tokens",
-        "usd": {
-          "cache_read": "0.015",
-          "input": "0.06",
-          "output": "0.24"
-        }
-      },
-      "publisher": "amazon-nova",
-      "released_at": "2026-08-06",
-      "source_id": "amazon-nova",
-      "specs": {
-        "context_window": 300000,
-        "function_calling": true,
-        "image_input": true,
-        "input_modalities": [
-          "text",
-          "image"
-        ],
-        "max_output_tokens": 5120,
-        "output_modalities": [
-          "text"
-        ],
-        "sources": [
-          "openrouter"
-        ]
-      }
-    },
-    {
-      "basis": "official",
       "display_name": "Nova 2.0 Lite",
       "id": "amazon.nova-2-lite-v1:0",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-06T11:48:35.632675379Z",
+        "checked_at": "2026-12-06T14:02:43.222028585Z",
         "first_answer_token_seconds": 1.68,
         "first_token_seconds": 1.68,
         "median_e2e_seconds": 4.01,
@@ -93,7 +86,7 @@
         "cache_read": "0.0825",
         "currency": "USD",
         "input": "0.33",
-        "observed_at": "2026-12-06T11:48:23.518178419Z",
+        "observed_at": "2026-12-06T14:02:23.474833575Z",
         "output": "2.75",
         "unit": "per_1m_tokens",
         "usd": {
@@ -148,7 +141,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.3",
-        "observed_at": "2026-12-06T11:48:23.51858564Z",
+        "observed_at": "2026-12-06T14:02:23.475072745Z",
         "output": "2.8",
         "unit": "per_1m_tokens",
         "usd": {
@@ -166,10 +159,10 @@
       "id": "amazon.nova-2-pro-v1:0",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-06T11:48:35.632675379Z",
+        "checked_at": "2026-12-06T14:02:43.222028585Z",
         "first_answer_token_seconds": 1.4,
         "first_token_seconds": 1.4,
-        "median_e2e_seconds": 5.4,
+        "median_e2e_seconds": 5.34,
         "methodology": "v3",
         "output_tps": 108,
         "source": "artificial-analysis"
@@ -177,7 +170,7 @@
       "pricing": {
         "currency": "USD",
         "input": "1.375",
-        "observed_at": "2026-12-06T11:48:23.519063633Z",
+        "observed_at": "2026-12-06T14:02:23.475333689Z",
         "output": "11",
         "unit": "per_1m_tokens",
         "usd": {
@@ -197,7 +190,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.33",
-        "observed_at": "2026-12-06T11:48:23.519548339Z",
+        "observed_at": "2026-12-06T14:02:23.475547281Z",
         "output": "2.75",
         "unit": "per_1m_tokens",
         "usd": {
@@ -217,7 +210,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.135",
-        "observed_at": "2026-12-06T11:48:23.521591117Z",
+        "observed_at": "2026-12-06T14:02:23.476483343Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.135"
@@ -236,7 +229,7 @@
         "cache_read": "0.625",
         "currency": "USD",
         "input": "2.5",
-        "observed_at": "2026-12-06T11:48:23.522093787Z",
+        "observed_at": "2026-12-06T14:02:23.476722283Z",
         "output": "12.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -273,7 +266,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.06",
-        "observed_at": "2026-12-06T11:48:23.523103213Z",
+        "observed_at": "2026-12-06T14:02:23.477676148Z",
         "output": "0.24",
         "unit": "per_1m_tokens",
         "usd": {
@@ -287,14 +280,61 @@
     },
     {
       "basis": "official",
+      "display_name": "Nova Lite",
+      "id": "amazon.nova-lite-v1:0",
+      "legacy": false,
+      "performance": {
+        "checked_at": "2026-12-06T14:02:43.222028585Z",
+        "first_answer_token_seconds": 1.63,
+        "first_token_seconds": 1.63,
+        "median_e2e_seconds": 3.8,
+        "methodology": "v3",
+        "output_tps": 129,
+        "source": "artificial-analysis"
+      },
+      "pricing": {
+        "cache_read": "0.015",
+        "currency": "USD",
+        "input": "0.06",
+        "observed_at": "2026-12-06T14:02:23.475999403Z",
+        "output": "0.24",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.015",
+          "input": "0.06",
+          "output": "0.24"
+        }
+      },
+      "publisher": "amazon-nova",
+      "released_at": "2024-12-05",
+      "source_id": "amazon-nova",
+      "specs": {
+        "context_window": 300000,
+        "function_calling": true,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "max_output_tokens": 5120,
+        "output_modalities": [
+          "text"
+        ],
+        "sources": [
+          "openrouter"
+        ]
+      }
+    },
+    {
+      "basis": "official",
       "display_name": "Nova Micro",
       "id": "amazon.nova-micro-v1:0",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-06T11:48:35.632675379Z",
+        "checked_at": "2026-12-06T14:02:43.222028585Z",
         "first_answer_token_seconds": 1.32,
         "first_token_seconds": 1.32,
-        "median_e2e_seconds": 2.72,
+        "median_e2e_seconds": 2.68,
         "methodology": "v3",
         "output_tps": 225,
         "source": "artificial-analysis"
@@ -303,7 +343,7 @@
         "cache_read": "0.00875",
         "currency": "USD",
         "input": "0.035",
-        "observed_at": "2026-12-06T11:48:23.521140956Z",
+        "observed_at": "2026-12-06T14:02:23.476257542Z",
         "output": "0.14",
         "unit": "per_1m_tokens",
         "usd": {
@@ -336,10 +376,10 @@
       "id": "amazon.nova-pro-v1:0",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-06T11:48:35.632675379Z",
+        "checked_at": "2026-12-06T14:02:43.222028585Z",
         "first_answer_token_seconds": 2.64,
         "first_token_seconds": 2.64,
-        "median_e2e_seconds": 5.11,
+        "median_e2e_seconds": 5.08,
         "methodology": "v3",
         "output_tps": 99,
         "source": "artificial-analysis"
@@ -348,7 +388,7 @@
         "cache_read": "0.2",
         "currency": "USD",
         "input": "0.8",
-        "observed_at": "2026-12-06T11:48:23.522613007Z",
+        "observed_at": "2026-12-06T14:02:23.477319189Z",
         "output": "3.2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -379,7 +419,7 @@
     }
   ],
   "schema_version": "1.0",
-  "total": 11,
+  "total": 12,
   "vendor": "amazon-nova",
   "vendor_name": "Amazon / Nova"
 }

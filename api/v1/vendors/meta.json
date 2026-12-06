@@ -6,7 +6,7 @@
     "rate": "6.6859",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-06T11:48:36Z",
+  "generated_at": "2026-12-06T14:02:44Z",
   "models": [
     {
       "basis": "official",
@@ -16,7 +16,7 @@
         "cache_read": "0.004",
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-12-06T11:48:08.307495111Z",
+        "observed_at": "2026-12-06T14:02:13.738713317Z",
         "output": "0.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -58,6 +58,7 @@
         ],
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "structured_outputs": true,
@@ -72,7 +73,7 @@
         "cache_read": "0.2",
         "currency": "USD",
         "input": "4",
-        "observed_at": "2026-12-06T11:48:08.299400134Z",
+        "observed_at": "2026-12-06T14:02:13.649606985Z",
         "output": "20",
         "unit": "per_1m_tokens",
         "usd": {
@@ -96,7 +97,7 @@
           "audio",
           "pdf"
         ],
-        "max_output_tokens": 131072,
+        "max_output_tokens": 943718,
         "open_weights": false,
         "output_modalities": [
           "text"
@@ -114,6 +115,7 @@
         ],
         "sources": [
           "official",
+          "openrouter",
           "reference:models-dev"
         ],
         "structured_outputs": true,
@@ -125,10 +127,10 @@
       "id": "muse-spark-1.3",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-06T11:48:35.632675379Z",
+        "checked_at": "2026-12-06T14:02:43.222028585Z",
         "first_answer_token_seconds": 26.65,
         "first_token_seconds": 26.65,
-        "median_e2e_seconds": 55.87,
+        "median_e2e_seconds": 55.01,
         "methodology": "v3",
         "output_tps": 106,
         "source": "artificial-analysis"
@@ -137,7 +139,7 @@
         "cache_read": "0.15",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-12-06T11:48:08.301048137Z",
+        "observed_at": "2026-12-06T14:02:13.665376153Z",
         "output": "4.25",
         "unit": "per_1m_tokens",
         "usd": {
@@ -194,7 +196,7 @@
         "cache_read": "0.002",
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-12-06T11:48:08.304872153Z",
+        "observed_at": "2026-12-06T14:02:13.668434963Z",
         "output": "0.2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -250,7 +252,7 @@
         "cache_read": "0.002",
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-12-06T11:48:08.306288837Z",
+        "observed_at": "2026-12-06T14:02:13.669367719Z",
         "output": "0.2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -303,10 +305,10 @@
       "id": "muse-spark-1.2",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-06T11:48:35.632675379Z",
+        "checked_at": "2026-12-06T14:02:43.222028585Z",
         "first_answer_token_seconds": 6.01,
         "first_token_seconds": 6.01,
-        "median_e2e_seconds": 15.7,
+        "median_e2e_seconds": 15.44,
         "methodology": "v3",
         "output_tps": 234,
         "source": "artificial-analysis"
@@ -315,7 +317,7 @@
         "cache_read": "0.15",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-12-06T11:48:08.302278413Z",
+        "observed_at": "2026-12-06T14:02:13.665921612Z",
         "output": "4.25",
         "unit": "per_1m_tokens",
         "usd": {
@@ -368,10 +370,10 @@
       "id": "muse-spark-1.1",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-06T11:48:35.632675379Z",
+        "checked_at": "2026-12-06T14:02:43.222028585Z",
         "first_answer_token_seconds": 9.09,
         "first_token_seconds": 9.09,
-        "median_e2e_seconds": 18.26,
+        "median_e2e_seconds": 18.27,
         "methodology": "v3",
         "output_tps": 229,
         "source": "artificial-analysis"
@@ -380,7 +382,7 @@
         "cache_read": "0.15",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-12-06T11:48:08.303539092Z",
+        "observed_at": "2026-12-06T14:02:13.667036093Z",
         "output": "4.25",
         "unit": "per_1m_tokens",
         "usd": {

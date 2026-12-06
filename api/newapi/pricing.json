@@ -1382,6 +1382,76 @@
       ]
     },
     {
+      "billing_expr": "tier(\"standard\", p * 1 + c * 4.05 + cr * 0.17)",
+      "billing_mode": "tiered_expr",
+      "cache_ratio": 0.17,
+      "completion_ratio": 4.05,
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "Inkling",
+      "model_price": 0,
+      "model_ratio": 0.5,
+      "owner_by": "thinkingmachines",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 0.15 + c * 0.5 + cr * 0.015)",
+      "billing_mode": "tiered_expr",
+      "cache_ratio": 0.1,
+      "completion_ratio": 3.333333,
+      "description": "Inkling 2 Mini",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "Inkling-2-Mini",
+      "model_price": 0,
+      "model_ratio": 0.075,
+      "owner_by": "thinkingmachines",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 0.3 + c * 1 + cr * 0.03)",
+      "billing_mode": "tiered_expr",
+      "cache_ratio": 0.1,
+      "completion_ratio": 3.333333,
+      "description": "Inkling 2 Small",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "Inkling-2-Small",
+      "model_price": 0,
+      "model_ratio": 0.15,
+      "owner_by": "thinkingmachines",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 0.3 + c * 1.2 + cr * 0.06)",
+      "billing_mode": "tiered_expr",
+      "cache_ratio": 0.2,
+      "completion_ratio": 4,
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "Inkling-Small",
+      "model_price": 0,
+      "model_ratio": 0.15,
+      "owner_by": "thinkingmachines",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
       "billing_expr": "tier(\"standard\", p * 0.074784 + c * 0.224353 + cr * 0.014957)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.2,
@@ -1805,6 +1875,25 @@
       "model_price": 0,
       "model_ratio": 0.747842,
       "owner_by": "minimax-cn",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 1 + c * 3 + cr * 0.03 + cc * 1.25)",
+      "billing_mode": "tiered_expr",
+      "cache_ratio": 0.03,
+      "completion_ratio": 3,
+      "create_cache_ratio": 1.25,
+      "description": "Amazon Ergo 1.0",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "amazon.ergo-1.0",
+      "model_price": 0,
+      "model_ratio": 0.5,
+      "owner_by": "amazon-nova",
       "quota_type": 0,
       "supported_endpoint_types": [
         "openai"
@@ -3051,6 +3140,70 @@
       ]
     },
     {
+      "billing_expr": "tier(\"standard\", p * 0.042 + c * 0)",
+      "billing_mode": "tiered_expr",
+      "completion_ratio": 0,
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "d1-ultra",
+      "model_price": 0,
+      "model_ratio": 0.021,
+      "owner_by": "liquid",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 0.02 + c * 0)",
+      "billing_mode": "tiered_expr",
+      "completion_ratio": 0,
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "d1.1",
+      "model_price": 0,
+      "model_ratio": 0.01,
+      "owner_by": "liquid",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 0.02 + c * 0)",
+      "billing_mode": "tiered_expr",
+      "completion_ratio": 0,
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "d1.2",
+      "model_price": 0,
+      "model_ratio": 0.01,
+      "owner_by": "liquid",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 0.042 + c * 0)",
+      "billing_mode": "tiered_expr",
+      "completion_ratio": 0,
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "d1.2-ultra",
+      "model_price": 0,
+      "model_ratio": 0.021,
+      "owner_by": "liquid",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
       "billing_expr": "tier(\"standard\", p * 2 + c * 2)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 1,
@@ -3826,6 +3979,60 @@
       "model_price": 0,
       "model_ratio": 0.05,
       "owner_by": "upstage",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 5 + c * 25 + cr * 0.25)",
+      "billing_mode": "tiered_expr",
+      "cache_ratio": 0.05,
+      "completion_ratio": 5,
+      "description": "Fugu",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "fugu",
+      "model_price": 0,
+      "model_ratio": 2.5,
+      "owner_by": "sakana",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 2 + c * 6 + cr * 0.25)",
+      "billing_mode": "tiered_expr",
+      "cache_ratio": 0.125,
+      "completion_ratio": 3,
+      "description": "Fugu Max",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "fugu-max-v1.0",
+      "model_price": 0,
+      "model_ratio": 1,
+      "owner_by": "sakana",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 5 + c * 30 + cr * 0.5)",
+      "billing_mode": "tiered_expr",
+      "cache_ratio": 0.1,
+      "completion_ratio": 6,
+      "description": "Fugu Ultra",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "fugu-ultra-v2.0",
+      "model_price": 0,
+      "model_ratio": 2.5,
+      "owner_by": "sakana",
       "quota_type": 0,
       "supported_endpoint_types": [
         "openai"
@@ -6769,6 +6976,96 @@
       ]
     },
     {
+      "billing_expr": "tier(\"standard\", p * 0.05 + c * 0.7 + cr * 0.025)",
+      "billing_mode": "tiered_expr",
+      "cache_ratio": 0.5,
+      "completion_ratio": 14,
+      "description": "LFM2.5-24B-A2B",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "lfm2.5-24b-a2b",
+      "model_price": 0,
+      "model_ratio": 0.025,
+      "owner_by": "liquid",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 0.08 + c * 0.2 + cr * 0.02)",
+      "billing_mode": "tiered_expr",
+      "cache_ratio": 0.25,
+      "completion_ratio": 2.5,
+      "description": "LFM3-1.7B",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "lfm3-1.7b",
+      "model_price": 0,
+      "model_ratio": 0.04,
+      "owner_by": "liquid",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 0.1 + c * 1 + cr * 0.02)",
+      "billing_mode": "tiered_expr",
+      "cache_ratio": 0.2,
+      "completion_ratio": 10,
+      "description": "LFM3-Audio-2B",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "lfm3-audio-2b",
+      "model_price": 0,
+      "model_ratio": 0.05,
+      "owner_by": "liquid",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 0.1 + c * 1 + cr * 0.02)",
+      "billing_mode": "tiered_expr",
+      "cache_ratio": 0.2,
+      "completion_ratio": 10,
+      "description": "LFM3-Omni-2B",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "lfm3-omni-2b",
+      "model_price": 0,
+      "model_ratio": 0.05,
+      "owner_by": "liquid",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 0.1 + c * 0.5 + cr * 0.02)",
+      "billing_mode": "tiered_expr",
+      "cache_ratio": 0.2,
+      "completion_ratio": 5,
+      "description": "LFM3-VL-2B",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "lfm3-vl-2b",
+      "model_price": 0,
+      "model_ratio": 0.05,
+      "owner_by": "liquid",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
       "billing_expr": "tier(\"standard\", p * 0.25 + c * 0.75 + cr * 0.025)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.1,
@@ -9372,6 +9669,23 @@
       "model_price": 0,
       "model_ratio": 0.01,
       "owner_by": "voyage-ai",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 1.9 + c * 6 + cr * 0.3)",
+      "billing_mode": "tiered_expr",
+      "cache_ratio": 0.157895,
+      "completion_ratio": 3.157895,
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "sakana-namazu-v1.0",
+      "model_price": 0,
+      "model_ratio": 0.95,
+      "owner_by": "sakana",
       "quota_type": 0,
       "supported_endpoint_types": [
         "openai"

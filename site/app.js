@@ -76,6 +76,7 @@
     "baai": "baai",
     "nousresearch": "nousresearch",
     "sakana": "sakana",
+    "liquid": "liquid",
     "yi": "yi",
     "reflection": "reflection",
   };
@@ -115,6 +116,9 @@
     "nebius-token-factory": ["NB", 2],
     "sambanova": ["SN", 4],
     "arcee": ["AC", 1],
+    "thinkingmachines": ["TM", 2],
+    "sakana": ["SK", 4],
+    "liquid": ["LQ", 1],
   };
 
   const SORT_OPTIONS = [
@@ -1148,6 +1152,8 @@
       const metaBits = [`<span class="vendor-name-txt">${escHtml(m.sourceName)}</span>`];
       if (m.basis === "channel" && m.publisher) {
         metaBits.push(`<span class="meta-sep">·</span><span>作者 ${escHtml(m.publisher)}</span>`);
+      } else if (m.displayName && m.displayName.toLowerCase() !== m.modelId.toLowerCase() && !m.displayName.toLowerCase().includes(m.modelId.toLowerCase())) {
+        metaBits.push(`<span class="meta-sep">·</span><span title="${escHtml(m.displayName)}">${escHtml(m.displayName)}</span>`);
       }
       if (m.releaseDate) {
         metaBits.push(`<span class="meta-sep">·</span><span class="meta-date mono">${escHtml(formatDateShort(m.releaseDate))}</span>`);

@@ -6,8 +6,104 @@
     "rate": "6.6859",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-06T11:48:36Z",
+  "generated_at": "2026-12-06T14:02:44Z",
   "models": [
+    {
+      "basis": "official",
+      "id": "qwen4-35b-a3b",
+      "legacy": false,
+      "performance": {
+        "checked_at": "2026-12-06T14:02:43.222028585Z",
+        "first_answer_token_seconds": 19.88,
+        "first_token_seconds": 2.68,
+        "median_e2e_seconds": 11.91,
+        "methodology": "v3",
+        "output_tps": 231,
+        "source": "artificial-analysis"
+      },
+      "pricing": {
+        "currency": "CNY",
+        "input": "0.4",
+        "observed_at": "2026-12-06T14:02:26.616761026Z",
+        "output": "2.4",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "0.059827",
+          "output": "0.358964"
+        }
+      },
+      "publisher": "alibaba-qwen",
+      "released_at": "2026-12-04",
+      "source_id": "alibaba-qwen",
+      "specs": {
+        "context_window": 1000000,
+        "function_calling": true,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image",
+          "video"
+        ],
+        "max_output_tokens": 65536,
+        "output_modalities": [
+          "text"
+        ],
+        "reasoning": true,
+        "sources": [
+          "service:bailian-international",
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
+    },
+    {
+      "basis": "official",
+      "id": "qwen4-max",
+      "legacy": false,
+      "performance": {
+        "checked_at": "2026-12-06T14:02:43.222028585Z",
+        "first_answer_token_seconds": 60.06,
+        "first_token_seconds": 3.47,
+        "median_e2e_seconds": 30.25,
+        "methodology": "v3",
+        "output_tps": 93,
+        "source": "artificial-analysis"
+      },
+      "pricing": {
+        "currency": "CNY",
+        "input": "10",
+        "observed_at": "2026-12-06T14:02:26.582635996Z",
+        "output": "30",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "1.495685",
+          "output": "4.487055"
+        }
+      },
+      "publisher": "alibaba-qwen",
+      "released_at": "2026-11-16",
+      "source_id": "alibaba-qwen",
+      "specs": {
+        "context_window": 1000000,
+        "function_calling": true,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image",
+          "video"
+        ],
+        "max_output_tokens": 131072,
+        "output_modalities": [
+          "text"
+        ],
+        "reasoning": true,
+        "sources": [
+          "service:bailian-international",
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
+    },
     {
       "basis": "official",
       "id": "qwen3.8-omni-flash",
@@ -16,7 +112,7 @@
         "cache_read": "0.1",
         "currency": "CNY",
         "input": "0.8",
-        "observed_at": "2026-12-06T11:48:23.266520906Z",
+        "observed_at": "2026-12-06T14:02:26.612064642Z",
         "output": "2.7",
         "unit": "per_1m_tokens",
         "usd": {
@@ -59,7 +155,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "12",
-        "observed_at": "2026-12-06T11:48:23.247478886Z",
+        "observed_at": "2026-12-06T14:02:26.583165051Z",
         "output": "36",
         "unit": "per_1m_tokens",
         "usd": {
@@ -97,7 +193,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.8",
-        "observed_at": "2026-12-06T11:48:23.261097109Z",
+        "observed_at": "2026-12-06T14:02:26.609696097Z",
         "output": "2.7",
         "unit": "per_1m_tokens",
         "usd": {
@@ -136,10 +232,10 @@
       "id": "qwen3.8-27b",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-06T11:48:35.632675379Z",
+        "checked_at": "2026-12-06T14:02:43.222028585Z",
         "first_answer_token_seconds": 82.9,
         "first_token_seconds": 5.03,
-        "median_e2e_seconds": 43.61,
+        "median_e2e_seconds": 43.64,
         "methodology": "v3",
         "output_tps": 65,
         "source": "artificial-analysis"
@@ -147,7 +243,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "3",
-        "observed_at": "2026-12-06T11:48:23.278910411Z",
+        "observed_at": "2026-12-06T14:02:26.617203029Z",
         "output": "12",
         "unit": "per_1m_tokens",
         "usd": {
@@ -183,10 +279,10 @@
       "id": "qwen3.8-2.4t-a95b",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-06T11:48:35.632675379Z",
+        "checked_at": "2026-12-06T14:02:43.222028585Z",
         "first_answer_token_seconds": 101.42,
         "first_token_seconds": 5.62,
-        "median_e2e_seconds": 63.47,
+        "median_e2e_seconds": 62.65,
         "methodology": "v3",
         "output_tps": 42,
         "source": "artificial-analysis"
@@ -194,7 +290,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "12",
-        "observed_at": "2026-12-06T11:48:23.278338292Z",
+        "observed_at": "2026-12-06T14:02:26.61699351Z",
         "output": "36",
         "unit": "per_1m_tokens",
         "usd": {
@@ -227,7 +323,7 @@
       "id": "qwen3.8-max",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-06T11:48:35.632675379Z",
+        "checked_at": "2026-12-06T14:02:43.222028585Z",
         "first_answer_token_seconds": 85.51,
         "first_token_seconds": 3.6,
         "median_e2e_seconds": 65.47,
@@ -238,7 +334,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "12",
-        "observed_at": "2026-12-06T11:48:23.090899905Z",
+        "observed_at": "2026-12-06T14:02:26.582957866Z",
         "output": "36",
         "unit": "per_1m_tokens",
         "usd": {
@@ -278,7 +374,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.2",
-        "observed_at": "2026-12-06T11:48:23.261696459Z",
+        "observed_at": "2026-12-06T14:02:26.610038488Z",
         "output": "0.8",
         "unit": "per_1m_tokens",
         "usd": {
@@ -320,7 +416,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.2",
-        "observed_at": "2026-12-06T11:48:23.262164413Z",
+        "observed_at": "2026-12-06T14:02:26.610235949Z",
         "output": "0.8",
         "unit": "per_1m_tokens",
         "usd": {
@@ -339,7 +435,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "12",
-        "observed_at": "2026-12-06T11:48:23.250911665Z",
+        "observed_at": "2026-12-06T14:02:26.583691061Z",
         "output": "36",
         "unit": "per_1m_tokens",
         "usd": {
@@ -356,10 +452,10 @@
       "id": "qwen3.7-plus",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-06T11:48:35.632675379Z",
+        "checked_at": "2026-12-06T14:02:43.222028585Z",
         "first_answer_token_seconds": 44.02,
         "first_token_seconds": 2.62,
-        "median_e2e_seconds": 46.53,
+        "median_e2e_seconds": 46.05,
         "methodology": "v3",
         "output_tps": 57,
         "source": "artificial-analysis"
@@ -367,7 +463,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "2",
-        "observed_at": "2026-12-06T11:48:23.25305999Z",
+        "observed_at": "2026-12-06T14:02:26.606217332Z",
         "output": "8",
         "unit": "per_1m_tokens",
         "usd": {
@@ -408,7 +504,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "2",
-        "observed_at": "2026-12-06T11:48:23.253410065Z",
+        "observed_at": "2026-12-06T14:02:26.606446901Z",
         "output": "8",
         "unit": "per_1m_tokens",
         "usd": {
@@ -425,10 +521,10 @@
       "id": "qwen3.7-max",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-06T11:48:35.632675379Z",
+        "checked_at": "2026-12-06T14:02:43.222028585Z",
         "first_answer_token_seconds": 12.89,
         "first_token_seconds": 2.56,
-        "median_e2e_seconds": 16.96,
+        "median_e2e_seconds": 16.91,
         "methodology": "v3",
         "output_tps": 149,
         "source": "artificial-analysis"
@@ -436,7 +532,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "12",
-        "observed_at": "2026-12-06T11:48:23.250085842Z",
+        "observed_at": "2026-12-06T14:02:26.583494292Z",
         "output": "36",
         "unit": "per_1m_tokens",
         "usd": {
@@ -474,7 +570,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "12",
-        "observed_at": "2026-12-06T11:48:23.251683347Z",
+        "observed_at": "2026-12-06T14:02:26.584109178Z",
         "output": "36",
         "unit": "per_1m_tokens",
         "usd": {
@@ -493,7 +589,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "12",
-        "observed_at": "2026-12-06T11:48:23.251315239Z",
+        "observed_at": "2026-12-06T14:02:26.58389354Z",
         "output": "36",
         "unit": "per_1m_tokens",
         "usd": {
@@ -512,7 +608,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "12",
-        "observed_at": "2026-12-06T11:48:23.252093033Z",
+        "observed_at": "2026-12-06T14:02:26.605068033Z",
         "output": "36",
         "unit": "per_1m_tokens",
         "usd": {
@@ -529,10 +625,10 @@
       "id": "qwen3.6-27b",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-06T11:48:35.632675379Z",
+        "checked_at": "2026-12-06T14:02:43.222028585Z",
         "first_answer_token_seconds": 79.14,
         "first_token_seconds": 13.77,
-        "median_e2e_seconds": 118.48,
+        "median_e2e_seconds": 118.07,
         "methodology": "v3",
         "output_tps": 43,
         "source": "artificial-analysis"
@@ -540,7 +636,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "3",
-        "observed_at": "2026-12-06T11:48:23.280137224Z",
+        "observed_at": "2026-12-06T14:02:26.617777794Z",
         "output": "18",
         "unit": "per_1m_tokens",
         "usd": {
@@ -578,10 +674,10 @@
       "id": "qwen3.6-35b-a3b",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-06T11:48:35.632675379Z",
+        "checked_at": "2026-12-06T14:02:43.222028585Z",
         "first_answer_token_seconds": 20.32,
         "first_token_seconds": 3.17,
-        "median_e2e_seconds": 67.3,
+        "median_e2e_seconds": 65.73,
         "methodology": "v3",
         "output_tps": 101,
         "source": "artificial-analysis"
@@ -589,7 +685,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "1.8",
-        "observed_at": "2026-12-06T11:48:23.279514891Z",
+        "observed_at": "2026-12-06T14:02:26.617479069Z",
         "output": "10.8",
         "unit": "per_1m_tokens",
         "usd": {
@@ -629,7 +725,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "1.2",
-        "observed_at": "2026-12-06T11:48:23.26270819Z",
+        "observed_at": "2026-12-06T14:02:26.610541914Z",
         "output": "7.2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -670,7 +766,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.8",
-        "observed_at": "2026-12-06T11:48:23.255059016Z",
+        "observed_at": "2026-12-06T14:02:26.607449367Z",
         "output": "4.8",
         "unit": "per_1m_tokens",
         "usd": {
@@ -689,7 +785,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "1.2",
-        "observed_at": "2026-12-06T11:48:23.263217501Z",
+        "observed_at": "2026-12-06T14:02:26.610720376Z",
         "output": "7.2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -706,10 +802,10 @@
       "id": "qwen3.6-plus",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-06T11:48:35.632675379Z",
+        "checked_at": "2026-12-06T14:02:43.222028585Z",
         "first_answer_token_seconds": 34.2,
         "first_token_seconds": 2.46,
-        "median_e2e_seconds": 109.46,
+        "median_e2e_seconds": 110.11,
         "methodology": "v3",
         "output_tps": 55,
         "source": "artificial-analysis"
@@ -717,7 +813,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "2",
-        "observed_at": "2026-12-06T11:48:23.253864654Z",
+        "observed_at": "2026-12-06T14:02:26.606745506Z",
         "output": "12",
         "unit": "per_1m_tokens",
         "usd": {
@@ -759,7 +855,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "2",
-        "observed_at": "2026-12-06T11:48:23.254221751Z",
+        "observed_at": "2026-12-06T14:02:26.606946782Z",
         "output": "12",
         "unit": "per_1m_tokens",
         "usd": {
@@ -778,7 +874,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "2.2",
-        "observed_at": "2026-12-06T11:48:23.268527906Z",
+        "observed_at": "2026-12-06T14:02:26.612841244Z",
         "output": "13.3",
         "unit": "per_1m_tokens",
         "usd": {
@@ -797,7 +893,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "7",
-        "observed_at": "2026-12-06T11:48:23.267527827Z",
+        "observed_at": "2026-12-06T14:02:26.612475227Z",
         "output": "40",
         "unit": "per_1m_tokens",
         "usd": {
@@ -816,7 +912,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "1.5",
-        "observed_at": "2026-12-06T11:48:23.329407251Z",
+        "observed_at": "2026-12-06T14:02:26.797794401Z",
         "output": "4.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -835,7 +931,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.18",
-        "observed_at": "2026-12-06T11:48:23.328388677Z",
+        "observed_at": "2026-12-06T14:02:26.79730765Z",
         "output": "1.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -854,7 +950,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.2",
-        "observed_at": "2026-12-06T11:48:23.264284516Z",
+        "observed_at": "2026-12-06T14:02:26.611153686Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -871,10 +967,10 @@
       "id": "qwen3.5-397b-a17b",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-06T11:48:35.632675379Z",
+        "checked_at": "2026-12-06T14:02:43.222028585Z",
         "first_answer_token_seconds": 33.42,
         "first_token_seconds": 2.58,
-        "median_e2e_seconds": 65.59,
+        "median_e2e_seconds": 65.1,
         "methodology": "v3",
         "output_tps": 56,
         "source": "artificial-analysis"
@@ -882,7 +978,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "1.2",
-        "observed_at": "2026-12-06T11:48:23.280670901Z",
+        "observed_at": "2026-12-06T14:02:26.618063619Z",
         "output": "7.2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -923,7 +1019,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.8",
-        "observed_at": "2026-12-06T11:48:23.254634683Z",
+        "observed_at": "2026-12-06T14:02:26.607187158Z",
         "output": "4.8",
         "unit": "per_1m_tokens",
         "usd": {
@@ -963,7 +1059,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.8",
-        "observed_at": "2026-12-06T11:48:23.255567697Z",
+        "observed_at": "2026-12-06T14:02:26.607673849Z",
         "output": "4.8",
         "unit": "per_1m_tokens",
         "usd": {
@@ -980,10 +1076,10 @@
       "id": "qwen3.5-122b-a10b",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-06T11:48:35.632675379Z",
+        "checked_at": "2026-12-06T14:02:43.222028585Z",
         "first_answer_token_seconds": 17.25,
         "first_token_seconds": 4.44,
-        "median_e2e_seconds": 21.77,
+        "median_e2e_seconds": 21.61,
         "methodology": "v3",
         "output_tps": 116,
         "source": "artificial-analysis"
@@ -991,7 +1087,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.8",
-        "observed_at": "2026-12-06T11:48:23.281239985Z",
+        "observed_at": "2026-12-06T14:02:26.618359369Z",
         "output": "6.4",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1030,10 +1126,10 @@
       "id": "qwen3.5-27b",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-06T11:48:35.632675379Z",
+        "checked_at": "2026-12-06T14:02:43.222028585Z",
         "first_answer_token_seconds": 66.46,
         "first_token_seconds": 12.08,
-        "median_e2e_seconds": 112.29,
+        "median_e2e_seconds": 111.92,
         "methodology": "v3",
         "output_tps": 24,
         "source": "artificial-analysis"
@@ -1041,7 +1137,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.6",
-        "observed_at": "2026-12-06T11:48:23.281762882Z",
+        "observed_at": "2026-12-06T14:02:26.618656Z",
         "output": "4.8",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1080,10 +1176,10 @@
       "id": "qwen3.5-35b-a3b",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-06T11:48:35.632675379Z",
+        "checked_at": "2026-12-06T14:02:43.222028585Z",
         "first_answer_token_seconds": 13.28,
         "first_token_seconds": 3.62,
-        "median_e2e_seconds": 18.25,
+        "median_e2e_seconds": 18.23,
         "methodology": "v3",
         "output_tps": 121,
         "source": "artificial-analysis"
@@ -1091,7 +1187,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.4",
-        "observed_at": "2026-12-06T11:48:23.282373483Z",
+        "observed_at": "2026-12-06T14:02:26.618927203Z",
         "output": "3.2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1132,7 +1228,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.2",
-        "observed_at": "2026-12-06T11:48:23.263802926Z",
+        "observed_at": "2026-12-06T14:02:26.61096599Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1171,7 +1267,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "79",
-        "observed_at": "2026-12-06T11:48:23.276431959Z",
+        "observed_at": "2026-12-06T14:02:26.616137457Z",
         "output": "236",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1190,7 +1286,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.6",
-        "observed_at": "2026-12-06T11:48:23.27488627Z",
+        "observed_at": "2026-12-06T14:02:26.615604556Z",
         "output": "1.6",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1218,7 +1314,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.8",
-        "observed_at": "2026-12-06T11:48:23.257052903Z",
+        "observed_at": "2026-12-06T14:02:26.608362738Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1237,7 +1333,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "10",
-        "observed_at": "2026-12-06T11:48:23.31893541Z",
+        "observed_at": "2026-12-06T14:02:26.632090789Z",
         "output": "10",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1256,7 +1352,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.5",
-        "observed_at": "2026-12-06T11:48:23.320303657Z",
+        "observed_at": "2026-12-06T14:02:26.632676891Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.074784"
@@ -1273,7 +1369,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.3",
-        "observed_at": "2026-12-06T11:48:23.271241498Z",
+        "observed_at": "2026-12-06T14:02:26.613973233Z",
         "output": "0.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1292,7 +1388,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "1.8",
-        "observed_at": "2026-12-06T11:48:23.269088184Z",
+        "observed_at": "2026-12-06T14:02:26.61306815Z",
         "output": "6.9",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1332,7 +1428,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "1",
-        "observed_at": "2026-12-06T11:48:23.269634865Z",
+        "observed_at": "2026-12-06T14:02:26.613306903Z",
         "output": "10",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1371,7 +1467,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.7",
-        "observed_at": "2026-12-06T11:48:23.323458273Z",
+        "observed_at": "2026-12-06T14:02:26.634090603Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.104698"
@@ -1388,7 +1484,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "1",
-        "observed_at": "2026-12-06T11:48:23.27234455Z",
+        "observed_at": "2026-12-06T14:02:26.614530121Z",
         "output": "4",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1427,7 +1523,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.15",
-        "observed_at": "2026-12-06T11:48:23.264837559Z",
+        "observed_at": "2026-12-06T14:02:26.611394172Z",
         "output": "1.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1464,7 +1560,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.15",
-        "observed_at": "2026-12-06T11:48:23.265341812Z",
+        "observed_at": "2026-12-06T14:02:26.611593575Z",
         "output": "1.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1483,7 +1579,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "1",
-        "observed_at": "2026-12-06T11:48:23.272830959Z",
+        "observed_at": "2026-12-06T14:02:26.614721632Z",
         "output": "4",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1502,7 +1598,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "10",
-        "observed_at": "2026-12-06T11:48:23.318452136Z",
+        "observed_at": "2026-12-06T14:02:26.631853678Z",
         "output": "10",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1521,7 +1617,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.8",
-        "observed_at": "2026-12-06T11:48:23.257690925Z",
+        "observed_at": "2026-12-06T14:02:26.608570934Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1540,7 +1636,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.5",
-        "observed_at": "2026-12-06T11:48:23.325913251Z",
+        "observed_at": "2026-12-06T14:02:26.796211451Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.074784"
@@ -1557,7 +1653,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.8",
-        "observed_at": "2026-12-06T11:48:23.258647353Z",
+        "observed_at": "2026-12-06T14:02:26.608762005Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1576,7 +1672,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.3",
-        "observed_at": "2026-12-06T11:48:23.270746623Z",
+        "observed_at": "2026-12-06T14:02:26.613735055Z",
         "output": "0.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1613,7 +1709,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "2.4",
-        "observed_at": "2026-12-06T11:48:23.252502408Z",
+        "observed_at": "2026-12-06T14:02:26.605765575Z",
         "output": "9.6",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1650,7 +1746,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.8",
-        "observed_at": "2026-12-06T11:48:23.259334644Z",
+        "observed_at": "2026-12-06T14:02:26.608956411Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1669,7 +1765,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.8",
-        "observed_at": "2026-12-06T11:48:23.256585409Z",
+        "observed_at": "2026-12-06T14:02:26.60816068Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1688,7 +1784,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.8",
-        "observed_at": "2026-12-06T11:48:23.259859896Z",
+        "observed_at": "2026-12-06T14:02:26.609146921Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1707,7 +1803,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.8",
-        "observed_at": "2026-12-06T11:48:23.260392101Z",
+        "observed_at": "2026-12-06T14:02:26.609368789Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1726,7 +1822,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "5",
-        "observed_at": "2026-12-06T11:48:23.271765778Z",
+        "observed_at": "2026-12-06T14:02:26.614218777Z",
         "output": "5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1745,7 +1841,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.5",
-        "observed_at": "2026-12-06T11:48:23.32076015Z",
+        "observed_at": "2026-12-06T14:02:26.632849143Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.074784"
@@ -1762,7 +1858,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.5",
-        "observed_at": "2026-12-06T11:48:23.265883344Z",
+        "observed_at": "2026-12-06T14:02:26.611796464Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1790,7 +1886,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.8",
-        "observed_at": "2026-12-06T11:48:23.256191062Z",
+        "observed_at": "2026-12-06T14:02:26.607953294Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1828,7 +1924,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.7",
-        "observed_at": "2026-12-06T11:48:23.321207276Z",
+        "observed_at": "2026-12-06T14:02:26.633081217Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.104698"
@@ -1845,7 +1941,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.7",
-        "observed_at": "2026-12-06T11:48:23.321639944Z",
+        "observed_at": "2026-12-06T14:02:26.633267079Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.104698"
@@ -1862,7 +1958,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.3",
-        "observed_at": "2026-12-06T11:48:23.329890514Z",
+        "observed_at": "2026-12-06T14:02:26.797987104Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.044871"
@@ -1878,7 +1974,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.8",
-        "observed_at": "2026-12-06T11:48:23.326419146Z",
+        "observed_at": "2026-12-06T14:02:26.796424075Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.119655"
@@ -1894,7 +1990,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "1.5",
-        "observed_at": "2026-12-06T11:48:23.328895445Z",
+        "observed_at": "2026-12-06T14:02:26.797587826Z",
         "output": "4.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1912,7 +2008,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.7",
-        "observed_at": "2026-12-06T11:48:23.324708159Z",
+        "observed_at": "2026-12-06T14:02:26.745712042Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.104698"
@@ -1928,7 +2024,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "54",
-        "observed_at": "2026-12-06T11:48:23.275912768Z",
+        "observed_at": "2026-12-06T14:02:26.615952736Z",
         "output": "163",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1946,7 +2042,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.6",
-        "observed_at": "2026-12-06T11:48:23.275417573Z",
+        "observed_at": "2026-12-06T14:02:26.615778731Z",
         "output": "1",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1964,7 +2060,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.25",
-        "observed_at": "2026-12-06T11:48:23.3278605Z",
+        "observed_at": "2026-12-06T14:02:26.797079022Z",
         "output": "1.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1991,7 +2087,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.7",
-        "observed_at": "2026-12-06T11:48:23.274373251Z",
+        "observed_at": "2026-12-06T14:02:26.615385773Z",
         "output": "1.95",
         "unit": "per_1m_tokens",
         "usd": {
@@ -2018,7 +2114,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "1.8",
-        "observed_at": "2026-12-06T11:48:23.27386975Z",
+        "observed_at": "2026-12-06T14:02:26.615149293Z",
         "output": "5.4",
         "unit": "per_1m_tokens",
         "usd": {
@@ -2055,7 +2151,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "65",
-        "observed_at": "2026-12-06T11:48:23.273320884Z",
+        "observed_at": "2026-12-06T14:02:26.61492386Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "9.721952"
@@ -2071,7 +2167,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.8",
-        "observed_at": "2026-12-06T11:48:23.327349305Z",
+        "observed_at": "2026-12-06T14:02:26.796833298Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -2098,7 +2194,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.7",
-        "observed_at": "2026-12-06T11:48:23.323033569Z",
+        "observed_at": "2026-12-06T14:02:26.633910308Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.104698"
@@ -2114,7 +2210,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.5",
-        "observed_at": "2026-12-06T11:48:23.325506781Z",
+        "observed_at": "2026-12-06T14:02:26.795696852Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.074784"
@@ -2130,7 +2226,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.5",
-        "observed_at": "2026-12-06T11:48:23.270133437Z",
+        "observed_at": "2026-12-06T14:02:26.613483231Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -2146,10 +2242,10 @@
       "id": "qwen3.5-omni-flash",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-06T11:48:35.632675379Z",
+        "checked_at": "2026-12-06T14:02:43.222028585Z",
         "first_answer_token_seconds": 2.99,
         "first_token_seconds": 2.99,
-        "median_e2e_seconds": 24.73,
+        "median_e2e_seconds": 24.74,
         "methodology": "v3",
         "output_tps": 26,
         "source": "artificial-analysis"
@@ -2157,7 +2253,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "2.2",
-        "observed_at": "2026-12-06T11:48:23.268031198Z",
+        "observed_at": "2026-12-06T14:02:26.612643844Z",
         "output": "13.3",
         "unit": "per_1m_tokens",
         "usd": {
@@ -2173,10 +2269,10 @@
       "id": "qwen3.5-omni-plus",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-06T11:48:35.632675379Z",
+        "checked_at": "2026-12-06T14:02:43.222028585Z",
         "first_answer_token_seconds": 3.35,
         "first_token_seconds": 3.35,
-        "median_e2e_seconds": 9.43,
+        "median_e2e_seconds": 9.44,
         "methodology": "v3",
         "output_tps": 62,
         "source": "artificial-analysis"
@@ -2184,7 +2280,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "7",
-        "observed_at": "2026-12-06T11:48:23.267019307Z",
+        "observed_at": "2026-12-06T14:02:26.6122668Z",
         "output": "40",
         "unit": "per_1m_tokens",
         "usd": {
@@ -2202,7 +2298,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.5",
-        "observed_at": "2026-12-06T11:48:23.319346959Z",
+        "observed_at": "2026-12-06T14:02:26.632271394Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.074784"
@@ -2218,7 +2314,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.125",
-        "observed_at": "2026-12-06T11:48:23.319804694Z",
+        "observed_at": "2026-12-06T14:02:26.632492791Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.018696"
@@ -2234,7 +2330,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.5",
-        "observed_at": "2026-12-06T11:48:23.325137932Z",
+        "observed_at": "2026-12-06T14:02:26.7954524Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.074784"
@@ -2245,106 +2341,12 @@
     },
     {
       "basis": "official",
-      "id": "qwen4-35b-a3b",
-      "legacy": false,
-      "performance": {
-        "checked_at": "2026-12-06T11:48:35.632675379Z",
-        "first_answer_token_seconds": 19.88,
-        "first_token_seconds": 2.68,
-        "median_e2e_seconds": 11.91,
-        "methodology": "v3",
-        "output_tps": 231,
-        "source": "artificial-analysis"
-      },
-      "pricing": {
-        "currency": "CNY",
-        "input": "0.4",
-        "observed_at": "2026-12-06T11:48:23.277853887Z",
-        "output": "2.4",
-        "unit": "per_1m_tokens",
-        "usd": {
-          "input": "0.059827",
-          "output": "0.358964"
-        }
-      },
-      "publisher": "alibaba-qwen",
-      "source_id": "alibaba-qwen",
-      "specs": {
-        "context_window": 1000000,
-        "function_calling": true,
-        "image_input": true,
-        "input_modalities": [
-          "text",
-          "image",
-          "video"
-        ],
-        "max_output_tokens": 65536,
-        "output_modalities": [
-          "text"
-        ],
-        "reasoning": true,
-        "sources": [
-          "service:bailian-international",
-          "openrouter"
-        ],
-        "structured_outputs": true
-      }
-    },
-    {
-      "basis": "official",
-      "id": "qwen4-max",
-      "legacy": false,
-      "performance": {
-        "checked_at": "2026-12-06T11:48:35.632675379Z",
-        "first_answer_token_seconds": 60.06,
-        "first_token_seconds": 3.47,
-        "median_e2e_seconds": 31.15,
-        "methodology": "v3",
-        "output_tps": 93,
-        "source": "artificial-analysis"
-      },
-      "pricing": {
-        "currency": "CNY",
-        "input": "10",
-        "observed_at": "2026-12-06T11:48:22.996876538Z",
-        "output": "30",
-        "unit": "per_1m_tokens",
-        "usd": {
-          "input": "1.495685",
-          "output": "4.487055"
-        }
-      },
-      "publisher": "alibaba-qwen",
-      "source_id": "alibaba-qwen",
-      "specs": {
-        "context_window": 1000000,
-        "function_calling": true,
-        "image_input": true,
-        "input_modalities": [
-          "text",
-          "image",
-          "video"
-        ],
-        "max_output_tokens": 131072,
-        "output_modalities": [
-          "text"
-        ],
-        "reasoning": true,
-        "sources": [
-          "service:bailian-international",
-          "openrouter"
-        ],
-        "structured_outputs": true
-      }
-    },
-    {
-      "basis": "official",
       "id": "text-embedding-async-v1",
       "legacy": false,
       "pricing": {
         "currency": "CNY",
         "input": "0.7",
-        "observed_at": "2026-12-06T11:48:23.322582205Z",
+        "observed_at": "2026-12-06T14:02:26.633726699Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.104698"
@@ -2360,7 +2362,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.7",
-        "observed_at": "2026-12-06T11:48:23.322125792Z",
+        "observed_at": "2026-12-06T14:02:26.633526614Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.104698"
@@ -2376,7 +2378,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.15",
-        "observed_at": "2026-12-06T11:48:23.324276943Z",
+        "observed_at": "2026-12-06T14:02:26.744681914Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.022435"
@@ -2392,7 +2394,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.5",
-        "observed_at": "2026-12-06T11:48:23.323832272Z",
+        "observed_at": "2026-12-06T14:02:26.634612587Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.074784"
@@ -2408,7 +2410,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.4",
-        "observed_at": "2026-12-06T11:48:23.326865511Z",
+        "observed_at": "2026-12-06T14:02:26.796583447Z",
         "output": "1",
         "unit": "per_1m_tokens",
         "usd": {
@@ -2426,7 +2428,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.2",
-        "observed_at": "2026-12-06T11:48:23.276928467Z",
+        "observed_at": "2026-12-06T14:02:26.616335909Z",
         "output": "0.4",
         "unit": "per_1m_tokens",
         "usd": {
@@ -2444,7 +2446,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "1",
-        "observed_at": "2026-12-06T11:48:23.277415878Z",
+        "observed_at": "2026-12-06T14:02:26.616517826Z",
         "output": "2.7",
         "unit": "per_1m_tokens",
         "usd": {
@@ -2462,7 +2464,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "1.5",
-        "observed_at": "2026-12-06T11:48:23.317975525Z",
+        "observed_at": "2026-12-06T14:02:26.631649988Z",
         "output": "6",
         "unit": "per_1m_tokens",
         "usd": {
@@ -2629,10 +2631,10 @@
       "id": "qwen2.5-72b-instruct",
       "legacy": true,
       "performance": {
-        "checked_at": "2026-12-06T11:48:35.632675379Z",
+        "checked_at": "2026-12-06T14:02:43.222028585Z",
         "first_answer_token_seconds": 1.89,
         "first_token_seconds": 1.89,
-        "median_e2e_seconds": 18.22,
+        "median_e2e_seconds": 17.97,
         "methodology": "v3",
         "output_tps": 30,
         "source": "artificial-analysis"

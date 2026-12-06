@@ -6,17 +6,17 @@
     "rate": "6.6859",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-06T11:48:36Z",
+  "generated_at": "2026-12-06T14:02:44Z",
   "models": [
     {
       "basis": "official",
       "id": "grok-4.7",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-06T11:48:35.632675379Z",
+        "checked_at": "2026-12-06T14:02:43.222028585Z",
         "first_answer_token_seconds": 49.84,
         "first_token_seconds": 49.84,
-        "median_e2e_seconds": 83.55,
+        "median_e2e_seconds": 83.37,
         "methodology": "v3",
         "output_tps": 84,
         "source": "artificial-analysis"
@@ -25,7 +25,7 @@
         "cache_read": "0.5",
         "currency": "USD",
         "input": "2",
-        "observed_at": "2026-12-06T11:48:08.357724215Z",
+        "observed_at": "2026-12-06T14:02:14.283262297Z",
         "output": "6",
         "unit": "per_1m_tokens",
         "usd": {
@@ -35,7 +35,7 @@
         }
       },
       "publisher": "xai",
-      "released_at": "2026-09",
+      "released_at": "2026-09-21",
       "source_id": "xai",
       "specs": {
         "context_window": 500000,
@@ -74,10 +74,10 @@
       "id": "grok-4.6",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-06T11:48:35.632675379Z",
+        "checked_at": "2026-12-06T14:02:43.222028585Z",
         "first_answer_token_seconds": 20.77,
         "first_token_seconds": 20.77,
-        "median_e2e_seconds": 39.04,
+        "median_e2e_seconds": 38.67,
         "methodology": "v3",
         "output_tps": 75,
         "source": "artificial-analysis"
@@ -86,7 +86,7 @@
         "cache_read": "0.5",
         "currency": "USD",
         "input": "2",
-        "observed_at": "2026-12-06T11:48:08.35622654Z",
+        "observed_at": "2026-12-06T14:02:14.282968814Z",
         "output": "6",
         "unit": "per_1m_tokens",
         "usd": {
@@ -96,7 +96,7 @@
         }
       },
       "publisher": "xai",
-      "released_at": "2026-08",
+      "released_at": "2026-08-12",
       "source_id": "xai",
       "specs": {
         "context_window": 500000,
@@ -128,10 +128,10 @@
       "id": "grok-4.5",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-06T11:48:35.632675379Z",
+        "checked_at": "2026-12-06T14:02:43.222028585Z",
         "first_answer_token_seconds": 6.31,
         "first_token_seconds": 6.31,
-        "median_e2e_seconds": 14.49,
+        "median_e2e_seconds": 14.39,
         "methodology": "v3",
         "output_tps": 71,
         "source": "artificial-analysis"
@@ -140,7 +140,7 @@
         "cache_read": "0.3",
         "currency": "USD",
         "input": "2",
-        "observed_at": "2026-12-06T11:48:08.355127446Z",
+        "observed_at": "2026-12-06T14:02:14.282655712Z",
         "output": "6",
         "unit": "per_1m_tokens",
         "usd": {
@@ -150,7 +150,7 @@
         }
       },
       "publisher": "xai",
-      "released_at": "2026-07",
+      "released_at": "2026-07-08",
       "source_id": "xai",
       "specs": {
         "context_window": 500000,
@@ -224,10 +224,10 @@
       "id": "grok-4.3",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-06T11:48:35.632675379Z",
+        "checked_at": "2026-12-06T14:02:43.222028585Z",
         "first_answer_token_seconds": 16.28,
         "first_token_seconds": 16.28,
-        "median_e2e_seconds": 24.8,
+        "median_e2e_seconds": 25,
         "methodology": "v3",
         "output_tps": 75,
         "source": "artificial-analysis"
@@ -236,7 +236,7 @@
         "cache_read": "0.2",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-12-06T11:48:08.353903525Z",
+        "observed_at": "2026-12-06T14:02:14.282389611Z",
         "output": "2.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -274,13 +274,103 @@
     },
     {
       "basis": "official",
+      "id": "grok-4.20",
+      "legacy": false,
+      "performance": {
+        "checked_at": "2026-12-06T14:02:43.222028585Z",
+        "first_answer_token_seconds": 10.6,
+        "first_token_seconds": 10.6,
+        "median_e2e_seconds": 18.12,
+        "methodology": "v3",
+        "output_tps": 112,
+        "source": "artificial-analysis"
+      },
+      "pricing": {
+        "cache_read": "0.2",
+        "currency": "USD",
+        "input": "1.25",
+        "observed_at": "2026-12-06T14:02:14.28136818Z",
+        "output": "2.5",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.2",
+          "input": "1.25",
+          "output": "2.5"
+        }
+      },
+      "publisher": "xai",
+      "released_at": "2026-03-31",
+      "source_id": "xai",
+      "specs": {
+        "context_window": 2000000,
+        "function_calling": true,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image",
+          "file"
+        ],
+        "max_output_tokens": 1800000,
+        "output_modalities": [
+          "text"
+        ],
+        "pdf_input": true,
+        "reasoning": true,
+        "sources": [
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
+    },
+    {
+      "basis": "official",
+      "id": "grok-4.20-multi-agent",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.2",
+        "currency": "USD",
+        "input": "1.25",
+        "observed_at": "2026-12-06T14:02:14.28207718Z",
+        "output": "2.5",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.2",
+          "input": "1.25",
+          "output": "2.5"
+        }
+      },
+      "publisher": "xai",
+      "released_at": "2026-03-31",
+      "source_id": "xai",
+      "specs": {
+        "context_window": 2000000,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image",
+          "file"
+        ],
+        "max_output_tokens": 1800000,
+        "output_modalities": [
+          "text"
+        ],
+        "pdf_input": true,
+        "reasoning": true,
+        "sources": [
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
+    },
+    {
+      "basis": "official",
       "id": "grok-4.20-0309-non-reasoning",
       "legacy": false,
       "pricing": {
         "cache_read": "0.2",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-12-06T11:48:08.299768653Z",
+        "observed_at": "2026-12-06T14:02:14.28057892Z",
         "output": "2.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -321,7 +411,7 @@
         "cache_read": "0.2",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-12-06T11:48:08.301893296Z",
+        "observed_at": "2026-12-06T14:02:14.281083661Z",
         "output": "2.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -362,7 +452,7 @@
         "cache_read": "0.2",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-12-06T11:48:08.305842556Z",
+        "observed_at": "2026-12-06T14:02:14.281816296Z",
         "output": "2.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -400,10 +490,10 @@
       "id": "grok-4.20-non-reasoning",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-06T11:48:35.632675379Z",
+        "checked_at": "2026-12-06T14:02:43.222028585Z",
         "first_answer_token_seconds": 0.88,
         "first_token_seconds": 0.88,
-        "median_e2e_seconds": 3.81,
+        "median_e2e_seconds": 3.73,
         "methodology": "v3",
         "output_tps": 111,
         "source": "artificial-analysis"
@@ -412,7 +502,7 @@
         "cache_read": "0.2",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-12-06T11:48:08.300672785Z",
+        "observed_at": "2026-12-06T14:02:14.28081753Z",
         "output": "2.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -433,7 +523,7 @@
         "cache_read": "0.2",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-12-06T11:48:08.304454232Z",
+        "observed_at": "2026-12-06T14:02:14.281561061Z",
         "output": "2.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -445,96 +535,6 @@
       "publisher": "xai",
       "released_at": "2026-03-09",
       "source_id": "xai"
-    },
-    {
-      "basis": "official",
-      "id": "grok-4.20",
-      "legacy": false,
-      "performance": {
-        "checked_at": "2026-12-06T11:48:35.632675379Z",
-        "first_answer_token_seconds": 10.6,
-        "first_token_seconds": 10.6,
-        "median_e2e_seconds": 18.22,
-        "methodology": "v3",
-        "output_tps": 112,
-        "source": "artificial-analysis"
-      },
-      "pricing": {
-        "cache_read": "0.2",
-        "currency": "USD",
-        "input": "1.25",
-        "observed_at": "2026-12-06T11:48:08.303191432Z",
-        "output": "2.5",
-        "unit": "per_1m_tokens",
-        "usd": {
-          "cache_read": "0.2",
-          "input": "1.25",
-          "output": "2.5"
-        }
-      },
-      "publisher": "xai",
-      "released_at": "2026-03",
-      "source_id": "xai",
-      "specs": {
-        "context_window": 2000000,
-        "function_calling": true,
-        "image_input": true,
-        "input_modalities": [
-          "text",
-          "image",
-          "file"
-        ],
-        "max_output_tokens": 1800000,
-        "output_modalities": [
-          "text"
-        ],
-        "pdf_input": true,
-        "reasoning": true,
-        "sources": [
-          "openrouter"
-        ],
-        "structured_outputs": true
-      }
-    },
-    {
-      "basis": "official",
-      "id": "grok-4.20-multi-agent",
-      "legacy": false,
-      "pricing": {
-        "cache_read": "0.2",
-        "currency": "USD",
-        "input": "1.25",
-        "observed_at": "2026-12-06T11:48:08.307133208Z",
-        "output": "2.5",
-        "unit": "per_1m_tokens",
-        "usd": {
-          "cache_read": "0.2",
-          "input": "1.25",
-          "output": "2.5"
-        }
-      },
-      "publisher": "xai",
-      "released_at": "2026-03",
-      "source_id": "xai",
-      "specs": {
-        "context_window": 2000000,
-        "image_input": true,
-        "input_modalities": [
-          "text",
-          "image",
-          "file"
-        ],
-        "max_output_tokens": 1800000,
-        "output_modalities": [
-          "text"
-        ],
-        "pdf_input": true,
-        "reasoning": true,
-        "sources": [
-          "openrouter"
-        ],
-        "structured_outputs": true
-      }
     },
     {
       "basis": "official",

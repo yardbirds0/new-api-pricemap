@@ -1,0 +1,212 @@
+{
+  "active_count": 4,
+  "exchange_rate": {
+    "base": "USD",
+    "quote": "CNY",
+    "rate": "6.6859",
+    "source": "open.er-api.com"
+  },
+  "generated_at": "2026-12-06T14:02:44Z",
+  "models": [
+    {
+      "basis": "official",
+      "display_name": "Inkling 2 Mini",
+      "id": "Inkling-2-Mini",
+      "legacy": false,
+      "performance": {
+        "checked_at": "2026-12-06T14:02:43.222028585Z",
+        "first_answer_token_seconds": 23.42,
+        "first_token_seconds": 1.96,
+        "median_e2e_seconds": 15.71,
+        "methodology": "v3",
+        "output_tps": 173,
+        "source": "artificial-analysis"
+      },
+      "pricing": {
+        "cache_read": "0.015",
+        "currency": "USD",
+        "input": "0.15",
+        "observed_at": "2026-12-06T14:02:10.832650402Z",
+        "output": "0.5",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.015",
+          "input": "0.15",
+          "output": "0.5"
+        }
+      },
+      "publisher": "thinkingmachines",
+      "released_at": "2026-11-21",
+      "source_id": "thinkingmachines",
+      "specs": {
+        "context_window": 1048576,
+        "function_calling": true,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "max_output_tokens": 65536,
+        "output_modalities": [
+          "text"
+        ],
+        "reasoning": true,
+        "sources": [
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "Inkling 2 Small",
+      "id": "Inkling-2-Small",
+      "legacy": false,
+      "performance": {
+        "checked_at": "2026-12-06T14:02:43.222028585Z",
+        "first_answer_token_seconds": 36.42,
+        "first_token_seconds": 1.02,
+        "median_e2e_seconds": 25.45,
+        "methodology": "v3",
+        "output_tps": 112,
+        "source": "artificial-analysis"
+      },
+      "pricing": {
+        "cache_read": "0.03",
+        "currency": "USD",
+        "input": "0.3",
+        "observed_at": "2026-12-06T14:02:10.850592907Z",
+        "output": "1",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.03",
+          "input": "0.3",
+          "output": "1"
+        }
+      },
+      "publisher": "thinkingmachines",
+      "released_at": "2026-11-09",
+      "source_id": "thinkingmachines",
+      "specs": {
+        "context_window": 1048576,
+        "function_calling": true,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "max_output_tokens": 943718,
+        "output_modalities": [
+          "text"
+        ],
+        "reasoning": true,
+        "sources": [
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
+    },
+    {
+      "basis": "official",
+      "id": "Inkling-Small",
+      "legacy": false,
+      "performance": {
+        "checked_at": "2026-12-06T14:02:43.222028585Z",
+        "first_answer_token_seconds": 12.53,
+        "first_token_seconds": 1.32,
+        "median_e2e_seconds": 15.5,
+        "methodology": "v3",
+        "output_tps": 159,
+        "source": "artificial-analysis"
+      },
+      "pricing": {
+        "cache_read": "0.06",
+        "currency": "USD",
+        "input": "0.3",
+        "observed_at": "2026-12-06T14:02:10.666121263Z",
+        "output": "1.2",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.06",
+          "input": "0.3",
+          "output": "1.2"
+        }
+      },
+      "publisher": "thinkingmachines",
+      "released_at": "2026-07-30",
+      "source_id": "thinkingmachines",
+      "specs": {
+        "audio_input": true,
+        "context_window": 524288,
+        "function_calling": true,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image",
+          "audio"
+        ],
+        "max_output_tokens": 262144,
+        "output_modalities": [
+          "text"
+        ],
+        "reasoning": true,
+        "sources": [
+          "openrouter"
+        ]
+      }
+    },
+    {
+      "basis": "official",
+      "id": "Inkling",
+      "legacy": false,
+      "performance": {
+        "checked_at": "2026-12-06T14:02:43.222028585Z",
+        "first_answer_token_seconds": 17.25,
+        "first_token_seconds": 1.68,
+        "median_e2e_seconds": 19.76,
+        "methodology": "v3",
+        "output_tps": 91,
+        "source": "artificial-analysis"
+      },
+      "pricing": {
+        "cache_read": "0.17",
+        "currency": "USD",
+        "input": "1",
+        "observed_at": "2026-12-06T14:02:10.666687577Z",
+        "output": "4.05",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.17",
+          "input": "1",
+          "output": "4.05"
+        }
+      },
+      "publisher": "thinkingmachines",
+      "released_at": "2026-07-17",
+      "source_id": "thinkingmachines",
+      "specs": {
+        "audio_input": true,
+        "context_window": 1048576,
+        "function_calling": true,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image",
+          "audio"
+        ],
+        "max_output_tokens": 471859,
+        "output_modalities": [
+          "text"
+        ],
+        "reasoning": true,
+        "sources": [
+          "openrouter"
+        ]
+      }
+    }
+  ],
+  "schema_version": "1.0",
+  "total": 4,
+  "vendor": "thinkingmachines",
+  "vendor_name": "Thinking Machines Lab / Tinker"
+}

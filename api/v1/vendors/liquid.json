@@ -1,0 +1,259 @@
+{
+  "active_count": 7,
+  "exchange_rate": {
+    "base": "USD",
+    "quote": "CNY",
+    "rate": "6.6859",
+    "source": "open.er-api.com"
+  },
+  "generated_at": "2026-12-06T14:02:44Z",
+  "models": [
+    {
+      "basis": "official",
+      "display_name": "LFM3-1.7B",
+      "id": "lfm3-1.7b",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.02",
+        "currency": "USD",
+        "input": "0.08",
+        "observed_at": "2026-12-06T14:02:16.222626511Z",
+        "output": "0.2",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.02",
+          "input": "0.08",
+          "output": "0.2"
+        }
+      },
+      "publisher": "liquid",
+      "released_at": "2026-11-06",
+      "source_id": "liquid",
+      "specs": {
+        "context_window": 128000,
+        "function_calling": true,
+        "input_modalities": "Text",
+        "max_output_tokens": 8192,
+        "output_modalities": "Text",
+        "reasoning": true,
+        "sources": [
+          "official",
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "LFM2.5-24B-A2B",
+      "id": "lfm2.5-24b-a2b",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.025",
+        "currency": "USD",
+        "input": "0.05",
+        "observed_at": "2026-12-06T14:02:16.2223474Z",
+        "output": "0.7",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.025",
+          "input": "0.05",
+          "output": "0.7"
+        }
+      },
+      "publisher": "liquid",
+      "released_at": "2026-10-13",
+      "source_id": "liquid",
+      "specs": {
+        "context_window": 128000,
+        "function_calling": true,
+        "input_modalities": "Text",
+        "max_output_tokens": 8192,
+        "output_modalities": "Text",
+        "reasoning": true,
+        "sources": [
+          "official",
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
+    },
+    {
+      "basis": "official",
+      "id": "d1.2",
+      "legacy": false,
+      "pricing": {
+        "currency": "USD",
+        "input": "0.02",
+        "observed_at": "2026-12-06T14:02:16.1915017Z",
+        "output": "0",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "0.02",
+          "output": "0"
+        }
+      },
+      "publisher": "liquid",
+      "source_id": "liquid",
+      "specs": {
+        "context_window": 65536,
+        "input_modalities": "Text, images, audio",
+        "sources": [
+          "official"
+        ]
+      }
+    },
+    {
+      "basis": "official",
+      "id": "d1.2-ultra",
+      "legacy": false,
+      "pricing": {
+        "currency": "USD",
+        "input": "0.042",
+        "observed_at": "2026-12-06T14:02:16.192784645Z",
+        "output": "0",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "0.042",
+          "output": "0"
+        }
+      },
+      "publisher": "liquid",
+      "source_id": "liquid",
+      "specs": {
+        "context_window": 65536,
+        "input_modalities": "Text, images, audio",
+        "sources": [
+          "official"
+        ]
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "LFM3-Audio-2B",
+      "id": "lfm3-audio-2b",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.02",
+        "currency": "USD",
+        "input": "0.1",
+        "observed_at": "2026-12-06T14:02:16.222836167Z",
+        "output": "1",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.02",
+          "input": "0.1",
+          "output": "1"
+        }
+      },
+      "publisher": "liquid",
+      "source_id": "liquid",
+      "specs": {
+        "context_window": 128000,
+        "input_modalities": "Text, audio",
+        "output_modalities": "Text, speech",
+        "sources": [
+          "official"
+        ]
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "LFM3-Omni-2B",
+      "id": "lfm3-omni-2b",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.02",
+        "currency": "USD",
+        "input": "0.1",
+        "observed_at": "2026-12-06T14:02:16.223043961Z",
+        "output": "1",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.02",
+          "input": "0.1",
+          "output": "1"
+        }
+      },
+      "publisher": "liquid",
+      "source_id": "liquid",
+      "specs": {
+        "context_window": 128000,
+        "input_modalities": "Text, audio, images",
+        "output_modalities": "Text, speech",
+        "sources": [
+          "official"
+        ]
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "LFM3-VL-2B",
+      "id": "lfm3-vl-2b",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.02",
+        "currency": "USD",
+        "input": "0.1",
+        "observed_at": "2026-12-06T14:02:16.223243061Z",
+        "output": "0.5",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.02",
+          "input": "0.1",
+          "output": "0.5"
+        }
+      },
+      "publisher": "liquid",
+      "source_id": "liquid",
+      "specs": {
+        "context_window": 128000,
+        "input_modalities": "Text, images",
+        "output_modalities": "Text",
+        "sources": [
+          "official"
+        ]
+      }
+    },
+    {
+      "basis": "official",
+      "id": "d1-ultra",
+      "legacy": true,
+      "pricing": {
+        "currency": "USD",
+        "input": "0.042",
+        "observed_at": "2026-12-06T14:02:16.175325848Z",
+        "output": "0",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "0.042",
+          "output": "0"
+        }
+      },
+      "publisher": "liquid",
+      "source_id": "liquid"
+    },
+    {
+      "basis": "official",
+      "id": "d1.1",
+      "legacy": true,
+      "pricing": {
+        "currency": "USD",
+        "input": "0.02",
+        "observed_at": "2026-12-06T14:02:16.190064378Z",
+        "output": "0",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "0.02",
+          "output": "0"
+        }
+      },
+      "publisher": "liquid",
+      "source_id": "liquid"
+    }
+  ],
+  "schema_version": "1.0",
+  "total": 9,
+  "vendor": "liquid",
+  "vendor_name": "Liquid AI / LFM"
+}

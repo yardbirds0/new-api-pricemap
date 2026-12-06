@@ -6,8 +6,48 @@
     "rate": "6.6859",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-06T11:48:36Z",
+  "generated_at": "2026-12-06T14:02:44Z",
   "models": [
+    {
+      "basis": "official",
+      "display_name": "Solar Mini 4.5",
+      "id": "solar-mini-4.5",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.01",
+        "currency": "USD",
+        "input": "0.1",
+        "observed_at": "2026-12-06T14:02:25.277590675Z",
+        "output": "0.4",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.01",
+          "input": "0.1",
+          "output": "0.4"
+        }
+      },
+      "publisher": "upstage",
+      "released_at": "2026-11-24",
+      "source_id": "upstage",
+      "specs": {
+        "context_window": 512000,
+        "function_calling": true,
+        "input_modalities": [
+          "text"
+        ],
+        "knowledge_cutoff": "Aug, 2026",
+        "max_output_tokens": 131072,
+        "output_modalities": [
+          "text"
+        ],
+        "reasoning": true,
+        "sources": [
+          "official",
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
+    },
     {
       "basis": "official",
       "display_name": "Solar Mini 4",
@@ -17,7 +57,7 @@
         "cache_read": "0.01",
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-12-06T11:48:09.962167966Z",
+        "observed_at": "2026-12-06T14:02:25.277805589Z",
         "output": "0.4",
         "unit": "per_1m_tokens",
         "usd": {
@@ -46,7 +86,7 @@
         "cache_read": "0.06",
         "currency": "USD",
         "input": "0.3",
-        "observed_at": "2026-12-06T11:48:09.91012091Z",
+        "observed_at": "2026-12-06T14:02:25.277263211Z",
         "output": "1.2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -155,7 +195,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.02",
-        "observed_at": "2026-12-06T11:48:09.967324195Z",
+        "observed_at": "2026-12-06T14:02:25.278180214Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.02"
@@ -173,7 +213,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-12-06T11:48:09.965481411Z",
+        "observed_at": "2026-12-06T14:02:25.278000723Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.1"
@@ -182,45 +222,6 @@
       "publisher": "upstage",
       "released_at": "2024-05",
       "source_id": "upstage"
-    },
-    {
-      "basis": "official",
-      "display_name": "Solar Mini 4.5",
-      "id": "solar-mini-4.5",
-      "legacy": false,
-      "pricing": {
-        "cache_read": "0.01",
-        "currency": "USD",
-        "input": "0.1",
-        "observed_at": "2026-12-06T11:48:09.913312975Z",
-        "output": "0.4",
-        "unit": "per_1m_tokens",
-        "usd": {
-          "cache_read": "0.01",
-          "input": "0.1",
-          "output": "0.4"
-        }
-      },
-      "publisher": "upstage",
-      "source_id": "upstage",
-      "specs": {
-        "context_window": 512000,
-        "function_calling": true,
-        "input_modalities": [
-          "text"
-        ],
-        "knowledge_cutoff": "Aug, 2026",
-        "max_output_tokens": 131072,
-        "output_modalities": [
-          "text"
-        ],
-        "reasoning": true,
-        "sources": [
-          "official",
-          "openrouter"
-        ],
-        "structured_outputs": true
-      }
     },
     {
       "basis": "official",
