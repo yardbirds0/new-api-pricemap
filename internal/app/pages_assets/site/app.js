@@ -1090,14 +1090,18 @@
     return { text: null, sub: null, usdNum: null };
   }
 
-  function resolveOffpeakPrice(pricingObj, field, targetCurrency) {
-    if (!pricingObj || !pricingObj.offpeak) return null;
+  function resolveOffpeakPriceField(pricingObj, field, targetCurrency) {
+    if (!pricingObj || !pricingObj.offpeak) return { text: null, sub: null, usdNum: null };
     const op = pricingObj.offpeak;
     return resolvePriceField({
       currency: pricingObj.currency || "USD",
       [field]: op[field],
       usd: op.usd || null,
-    }, field, targetCurrency).text;
+    }, field, targetCurrency);
+  }
+
+  function resolveOffpeakPrice(pricingObj, field, targetCurrency) {
+    return resolveOffpeakPriceField(pricingObj, field, targetCurrency).text;
   }
 
   /* ---------- Normalization of Raw JSON Models ---------- */
@@ -1836,29 +1840,54 @@
     const pCR = resolvePriceField(m.pricing, "cache_read", state.currency);
     const pCW = resolvePriceField(m.pricing, "cache_write", state.currency);
 
-    const priceCard = (label, res) => `
-      <div class="detail-cell">
+    const opIn = m.flags.offpeak ? resolveOffpeakPriceField(m.pricing, "input", state.currency) : null;
+    const opOut = m.flags.offpeak ? resolveOffpeakPriceField(m.pricing, "output", state.currency) : null;
+    const opCR = m.flags.offpeak ? resolveOffpeakPriceField(m.pricing, "cache_read", state.currency) : null;
+    const opCW = m.flags.offpeak ? resolveOffpeakPriceField(m.pricing, "cache_write", state.currency) : null;
+    const opTag = isEn() ? "Off-peak" : "谷时";
+
+    const priceCard = (label, res, opRes) => {
+      const hasOp = Boolean(opRes && opRes.text);
+      const opRow = hasOp
+        ? `<div class="detail-offpeak mono"><span class="detail-op-tag">${opTag}</span><span class="detail-op-val">${escHtml(opRes.text)}</span>${opRes.sub ? `<small>${escHtml(opRes.sub)}</small>` : ""}</div>`
+        : "";
+      return `
+      <div class="detail-cell${hasOp ? " has-offpeak" : ""}">
         <div class="detail-k">${label}</div>
         <div class="detail-v mono">${res.text ? escHtml(res.text) : `${DASH_HTML}`}${res.sub ? `<small>${escHtml(res.sub)}</small>` : ""}</div>
+        ${opRow}
       </div>`;
+    };
 
-    let offpeakHtml = "";
+    let scheduleFootnoteHtml = "";
     if (m.flags.offpeak) {
-      const opIn = resolveOffpeakPrice(m.pricing, "input", state.currency);
-      const opOut = resolveOffpeakPrice(m.pricing, "output", state.currency);
-      const opCr = resolveOffpeakPrice(m.pricing, "cache_read", state.currency);
       const sched = m.pricing.schedule || {};
-      const parts = [];
-      if (opIn) parts.push(`${isEn() ? "Off-peak In" : "谷时输入"} ${opIn}`);
-      if (opOut) parts.push(`${isEn() ? "Off-peak Out" : "谷时输出"} ${opOut}`);
-      if (opCr) parts.push(`${isEn() ? "Off-peak Cache Read" : "谷时缓存读"} ${opCr}`);
-      offpeakHtml = `
-        <div class="schedule-box">
-          <strong>${isEn() ? "Off-Peak Pricing (per 1M tokens)" : "峰谷分时优惠（每 1M tokens）"}</strong>
-          <div class="mono" style="margin-bottom:4px;">${escHtml(parts.join(" · "))}</div>
-          ${sched.summary ? `<div>${escHtml(sched.summary)}</div>` : ""}
-          ${sched.timezone ? `<div style="margin-top:2px;font-size:12px;opacity:0.86;">${isEn() ? "Timezone: " : "时区："}${escHtml(sched.timezone)}${sched.exclude_holidays ? (isEn() ? " · Excludes public holidays" : " · 含法定节假日豁免") : ""}</div>` : ""}
-        </div>`;
+      let summaryText = "";
+      if (isEn() && Array.isArray(sched.peak_windows) && sched.peak_windows.length) {
+        const wins = sched.peak_windows.map((w) => `${w.start}–${w.end}`).join(", ");
+        const day = sched.peak_day_mode === "workdays" ? "Workdays " : (sched.peak_day_mode === "everyday" ? "Daily " : "");
+        const hol = sched.exclude_holidays ? " (excl. public holidays)" : "";
+        summaryText = `${day}${wins}${hol}`;
+      } else {
+        summaryText = sched.summary || "";
+      }
+      const bits = [];
+      if (summaryText) bits.push(summaryText);
+      if (sched.timezone) bits.push(sched.timezone);
+      if (sched.exclude_holidays && (!summaryText || !/节假日|holiday/i.test(summaryText))) {
+        bits.push(isEn() ? "Excludes public holidays" : "含法定节假日豁免");
+      }
+      if (bits.length) {
+        const prefix = isEn() ? "Peak hours: " : "峰时时段：";
+        scheduleFootnoteHtml = `
+          <div class="schedule-footnote">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+            <span>${escHtml(prefix + bits.join(" · "))}</span>
+          </div>`;
+      }
     }
 
     let calcHtml = "";
@@ -1940,17 +1969,20 @@
     }
 
     const curTag = state.currency === "native" ? t("currency.native") : state.currency;
+    const pricingTitle = m.flags.offpeak
+      ? (isEn() ? `Pricing (per 1M tokens · ${curTag} · Peak / Off-Peak)` : `定价（每 1M tokens · ${curTag} · 含峰谷分时）`)
+      : (isEn() ? `Standard Pricing (per 1M tokens · ${curTag})` : `标准定价（每 1M tokens · ${curTag}）`);
     els.drawerBody.innerHTML = `
       <div class="drawer-section">
-        <h3>${isEn() ? `Standard Pricing (per 1M tokens · ${curTag})` : `标准定价（每 1M tokens · ${curTag}）`}</h3>
+        <h3>${pricingTitle}</h3>
         <div class="detail-grid">
-          ${priceCard(isEn() ? "Input" : "输入价格", pIn)}
-          ${priceCard(isEn() ? "Output" : "输出价格", pOut)}
-          ${priceCard(isEn() ? "Cache Read" : "提示词缓存读取", pCR)}
-          ${priceCard(isEn() ? "Cache Write" : "提示词缓存写入", pCW)}
+          ${priceCard(isEn() ? "Input" : "输入价格", pIn, opIn)}
+          ${priceCard(isEn() ? "Output" : "输出价格", pOut, opOut)}
+          ${priceCard(isEn() ? "Cache Read" : "提示词缓存读取", pCR, opCR)}
+          ${priceCard(isEn() ? "Cache Write" : "提示词缓存写入", pCW, opCW)}
         </div>
+        ${scheduleFootnoteHtml}
       </div>
-      ${offpeakHtml}
       ${calcHtml}
       ${perfSection}
       <div class="drawer-section">

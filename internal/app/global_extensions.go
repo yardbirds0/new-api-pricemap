@@ -10,6 +10,7 @@ import (
 	"net/http"
 	"net/url"
 	"regexp"
+	"sort"
 	"strconv"
 	"strings"
 	"time"
@@ -222,8 +223,10 @@ func (a *App) syncArtificialAnalysisGlobal(ctx context.Context) (Object, error) 
 	}
 	byPubExact := map[pubSlugKey][]Resource{}
 	byPubNorm := map[pubSlugKey][]Resource{}
+	byPubDisplay := map[pubSlugKey][]Resource{}
 	byExact := map[string][]Resource{}
 	byNorm := map[string][]Resource{}
+	trackedOfficialPubs := map[string]bool{}
 	for _, m := range models {
 		srcID := str(m.Data, "source_id")
 		if isPureAggregatorSource(srcID) || str(m.Data, "identity_status") == "provider_id_only" {
@@ -238,15 +241,34 @@ func (a *App) syncArtificialAnalysisGlobal(ctx context.Context) (Object, error) 
 		byExact[oid] = append(byExact[oid], m)
 		byNorm[norm] = append(byNorm[norm], m)
 		if pub != "" {
+			if str(m.Data, "basis") != "channel" {
+				trackedOfficialPubs[pub] = true
+			}
 			byPubExact[pubSlugKey{pub, oid}] = append(byPubExact[pubSlugKey{pub, oid}], m)
 			for _, k := range canonicalAASlugKeys(pub, oid) {
 				byPubNorm[pubSlugKey{pub, k}] = append(byPubNorm[pubSlugKey{pub, k}], m)
+			}
+			// Index clean display_name and explicit aliases under the same publisher so official
+			// route aliases (e.g. deepseek-flash -> DeepSeek-V4.1-Flash-1017, mistral-small-2603 -> Mistral Small 4,
+			// ERNIE-5.5-Flash-Preview -> ERNIE-5.5-Flash) match their exact AA v3 benchmark row.
+			if dnSlug := canonicalAADisplaySlug(str(m.Data, "display_name")); dnSlug != "" && dnSlug != oid {
+				for _, k := range canonicalAASlugKeys(pub, dnSlug) {
+					byPubDisplay[pubSlugKey{pub, k}] = append(byPubDisplay[pubSlugKey{pub, k}], m)
+				}
+			}
+			for _, alias := range stringsFromField(m.Data, "aliases") {
+				if aSlug := canonicalAADisplaySlug(alias); aSlug != "" && aSlug != oid {
+					for _, k := range canonicalAASlugKeys(pub, aSlug) {
+						byPubDisplay[pubSlugKey{pub, k}] = append(byPubDisplay[pubSlugKey{pub, k}], m)
+					}
+				}
 			}
 		}
 	}
 
 	recordsMatched := 0
 	updatedModelSet := map[string]bool{}
+	unmatchedTrackedSet := map[string]bool{}
 	for _, entry := range allRows {
 		row := entry.row
 		slug := strings.ToLower(strings.TrimSpace(str(Object(row), "slug")))
@@ -277,6 +299,14 @@ func (a *App) syncArtificialAnalysisGlobal(ctx context.Context) (Object, error) 
 					}
 				}
 			}
+			if len(targets) == 0 {
+				for _, k := range canonicalAASlugKeys(creatorPub, slug) {
+					if list := byPubDisplay[pubSlugKey{creatorPub, k}]; len(list) > 0 {
+						targets = list
+						break
+					}
+				}
+			}
 		}
 		if len(targets) == 0 {
 			if list := byExact[slug]; len(list) > 0 {
@@ -289,6 +319,9 @@ func (a *App) syncArtificialAnalysisGlobal(ctx context.Context) (Object, error) 
 			}
 		}
 		if len(targets) == 0 {
+			if creatorPub != "" && trackedOfficialPubs[creatorPub] {
+				unmatchedTrackedSet[creatorPub+":"+slug] = true
+			}
 			continue
 		}
 
@@ -313,6 +346,16 @@ func (a *App) syncArtificialAnalysisGlobal(ctx context.Context) (Object, error) 
 		}
 	}
 
+	unmatchedTracked := make([]string, 0, len(unmatchedTrackedSet))
+	for k := range unmatchedTrackedSet {
+		unmatchedTracked = append(unmatchedTracked, k)
+	}
+	sort.Strings(unmatchedTracked)
+	unmatchedSample := unmatchedTracked
+	if len(unmatchedSample) > 25 {
+		unmatchedSample = unmatchedSample[:25]
+	}
+
 	modelsUpdated := len(updatedModelSet)
 	lastErr := ""
 	if len(pageErrors) > 0 {
@@ -320,13 +363,15 @@ func (a *App) syncArtificialAnalysisGlobal(ctx context.Context) (Object, error) 
 	}
 	a.recordArtificialAnalysisSyncMeta(firstEvID, recordsMatched, modelsUpdated, lastErr)
 	res := Object{
-		"status":          "normalized",
-		"checked_at":      checkedAt,
-		"evidence_id":     firstEvID,
-		"pages_fetched":   pagesFetched,
-		"total_records":   len(allRows),
-		"records_matched": recordsMatched,
-		"models_updated":  modelsUpdated,
+		"status":                  "normalized",
+		"checked_at":              checkedAt,
+		"evidence_id":             firstEvID,
+		"pages_fetched":           pagesFetched,
+		"total_records":           len(allRows),
+		"records_matched":         recordsMatched,
+		"models_updated":          modelsUpdated,
+		"unmatched_tracked_count": len(unmatchedTracked),
+		"unmatched_tracked_sample": unmatchedSample,
 	}
 	if len(pageErrors) > 0 {
 		res["page_errors"] = pageErrors
@@ -339,12 +384,28 @@ var (
 	reAAClaudeVerFam  = regexp.MustCompile(`^claude-(\d+(?:-\d+)?)-(sonnet|opus|haiku)$`)
 	reAABedrockVerSfx = regexp.MustCompile(`-v\d+:\d+$`)
 	reAANovaShortVer  = regexp.MustCompile(`^nova-(\d+)-(lite|pro|micro|omni|sonic)$`)
+	reAASpaceRun      = regexp.MustCompile(`\s+`)
 )
+
+// canonicalAADisplaySlug converts a clean single-model display_name or alias (such as
+// "DeepSeek-V4.1-Flash-1017", "Mistral Small 4", "Ministral 3 14B", "ERNIE-5.5-Flash")
+// into a normalized slug candidate while rejecting noisy descriptions or legacy alias labels.
+func canonicalAADisplaySlug(raw string) string {
+	s := strings.ToLower(strings.TrimSpace(raw))
+	if s == "" || len(s) > 64 {
+		return ""
+	}
+	if strings.ContainsAny(s, ",()/") || strings.Contains(s, "legacy") || strings.Contains(s, "alias") || strings.Contains(s, " and ") {
+		return ""
+	}
+	return normalizeAAVersionSlug(reAASpaceRun.ReplaceAllString(s, "-"))
+}
 
 // canonicalAASlugKeys returns deterministic, exact-same-model slug variants for a given
 // publisher + model ID (handling only known vendor packaging/word-order conventions such as
-// Anthropic claude-sonnet-4-5 <-> claude-4-5-sonnet, Amazon amazon.nova-2-lite-v1:0 <-> nova-2-0-lite,
-// Tencent tencent-hy4 <-> hy4, and NVIDIA/Perplexity vendor prefixes).
+// Anthropic claude-sonnet-4-5 <-> claude-4-5-sonnet, Amazon amazon.nova-2-lite-v1:0 <-> nova-2-0-lite
+// and amazon.ergo-1.0 <-> amazon-ergo, Upstage solar-pro-4 <-> solar-pro4, Meta muse-ember-1.0 <-> muse-ember,
+// Liquid lfm3-1.7b <-> lfm-3-1-7b, Sakana, ByteDance, Tencent tencent-hy4 <-> hy4, and NVIDIA/Perplexity).
 func canonicalAASlugKeys(pub, rawID string) []string {
 	seen := map[string]bool{}
 	out := []string{}
@@ -372,8 +433,49 @@ func canonicalAASlugKeys(pub, rawID string) []string {
 		s := strings.TrimPrefix(norm, "amazon.")
 		s = reAABedrockVerSfx.ReplaceAllString(s, "")
 		add(s)
+		if strings.HasPrefix(norm, "amazon.") {
+			dash := "amazon-" + s
+			add(dash)
+			if strings.HasSuffix(dash, "-1-0") {
+				add(strings.TrimSuffix(dash, "-1-0"))
+			}
+		}
+		if strings.HasSuffix(s, "-1-0") {
+			add(strings.TrimSuffix(s, "-1-0"))
+		}
 		if m := reAANovaShortVer.FindStringSubmatch(s); len(m) == 3 {
 			add("nova-" + m[1] + "-0-" + m[2])
+		}
+	case "bytedance-ark":
+		if strings.HasPrefix(norm, "doubao-seed-") {
+			add(strings.TrimPrefix(norm, "doubao-"))
+		} else if strings.HasPrefix(norm, "seed-") {
+			add("doubao-" + norm)
+		}
+	case "meta":
+		if strings.HasSuffix(norm, "-1-0") {
+			add(strings.TrimSuffix(norm, "-1-0"))
+		}
+	case "upstage":
+		if m := reORSolarHyphen.FindStringSubmatch(norm); len(m) == 3 {
+			add(m[1] + m[2])
+		}
+		if m := reORSolarCompact.FindStringSubmatch(norm); len(m) == 3 {
+			add(m[1] + "-" + m[2])
+		}
+	case "liquid":
+		if strings.HasPrefix(norm, "lfm-") {
+			add("lfm" + strings.TrimPrefix(norm, "lfm-"))
+		} else if strings.HasPrefix(norm, "lfm") && len(norm) > 3 && norm[3] != '-' {
+			add("lfm-" + norm[3:])
+		}
+	case "sakana":
+		add(strings.TrimSuffix(norm, "-v1-0"))
+		add(strings.TrimSuffix(norm, "-0"))
+		if strings.HasPrefix(norm, "sakana-") {
+			trimmed := strings.TrimPrefix(norm, "sakana-")
+			add(trimmed)
+			add(strings.TrimSuffix(trimmed, "-v1-0"))
 		}
 	case "tencent-hunyuan":
 		if strings.HasPrefix(norm, "tencent-") {
@@ -455,8 +557,10 @@ func normalizeAACreatorToPublisher(raw string) string {
 		return "meituan-longcat"
 	case "inclusionai", "ant", "ant group":
 		return "ant-ling"
-	case "thinking machines":
+	case "thinking machines", "thinking machines lab":
 		return "thinkingmachines"
+	case "sakana", "sakana ai":
+		return "sakana"
 	case "reflection":
 		return "reflection"
 	case "reka", "reka ai":
@@ -474,7 +578,7 @@ func normalizeAACreatorToPublisher(raw string) string {
 	case "arcee", "arcee ai":
 		return "arcee"
 	case "liquid", "liquid ai":
-		return "liquid-ai"
+		return "liquid"
 	case "nous research":
 		return "nous-research"
 	case "writer":

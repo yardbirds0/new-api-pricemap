@@ -88,11 +88,13 @@ func main() {
 					printJSON("artificial_analysis_error", aaErr.Error())
 				} else {
 					aaSummary := app.Object{
-						"status":          aaRes["status"],
-						"pages_fetched":   aaRes["pages_fetched"],
-						"total_records":   aaRes["total_records"],
-						"records_matched": aaRes["records_matched"],
-						"models_updated":  aaRes["models_updated"],
+						"status":                   aaRes["status"],
+						"pages_fetched":            aaRes["pages_fetched"],
+						"total_records":            aaRes["total_records"],
+						"records_matched":          aaRes["records_matched"],
+						"models_updated":           aaRes["models_updated"],
+						"unmatched_tracked_count":  aaRes["unmatched_tracked_count"],
+						"unmatched_tracked_sample": aaRes["unmatched_tracked_sample"],
 					}
 					syncReport["artificial_analysis"] = aaSummary
 					printJSON("artificial_analysis", aaSummary)
