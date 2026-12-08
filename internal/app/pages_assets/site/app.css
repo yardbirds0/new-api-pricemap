@@ -232,7 +232,7 @@ svg { display: block; }
   gap: 10px;
 }
 
-/* Language Switcher (Flag Emblem Trigger + Animated Popover) */
+/* Language Switcher (Borderless 中 / EN Emblem Trigger + Animated Popover) */
 .lang-select {
   flex: none;
 }
@@ -242,7 +242,7 @@ svg { display: block; }
   justify-content: center;
   gap: 5px;
   height: 34px;
-  padding: 0 8px 0 9px;
+  padding: 0 7px 0 7px;
   border-radius: var(--radius-control);
   border: 1px solid var(--border);
   background: rgba(255, 255, 255, 0.72);
@@ -270,36 +270,26 @@ svg { display: block; }
   line-height: 0;
 }
 .lang-flag-wrap.pop {
-  animation: langFlagPop 240ms var(--spring);
+  animation: langEmblemPop 240ms var(--spring);
 }
-@keyframes langFlagPop {
+@keyframes langEmblemPop {
   0% { transform: scale(0.76); opacity: 0.45; }
   65% { transform: scale(1.08); opacity: 1; }
   100% { transform: scale(1); opacity: 1; }
 }
-.lang-flag {
+.lang-emblem {
   width: 20px;
-  height: 15px;
-  border-radius: 3px;
-  overflow: hidden;
+  height: 20px;
   display: block;
   flex: none;
 }
 .lang-select .cselect-menu {
-  min-width: 148px;
+  min-width: 138px;
 }
 .lang-opt-left {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-}
-.lang-opt-code {
-  font-size: 11px;
-  color: var(--faint);
-  margin-left: 2px;
-}
-.cselect-opt[aria-selected="true"] .lang-opt-code {
-  color: var(--accent);
 }
 
 .fx-stamp {
