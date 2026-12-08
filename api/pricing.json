@@ -7618,16 +7618,33 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.1 + c * 0.5 + cr * 0.004)",
+      "billing_expr": "tier(\"standard\", p * 0.07 + c * 0.35 + cr * 0.002)",
       "billing_mode": "tiered_expr",
-      "cache_ratio": 0.04,
+      "cache_ratio": 0.028571,
       "completion_ratio": 5,
       "enable_groups": [
         "default"
       ],
       "model_name": "muse-ember-1.0",
       "model_price": 0,
-      "model_ratio": 0.05,
+      "model_ratio": 0.035,
+      "owner_by": "meta",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 0.07 + c * 0.35 + cr * 0.002)",
+      "billing_mode": "tiered_expr",
+      "cache_ratio": 0.028571,
+      "completion_ratio": 5,
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "muse-ember-1.1",
+      "model_price": 0,
+      "model_ratio": 0.035,
       "owner_by": "meta",
       "quota_type": 0,
       "supported_endpoint_types": [

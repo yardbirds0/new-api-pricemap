@@ -232,6 +232,35 @@ svg { display: block; }
   gap: 10px;
 }
 
+/* GitHub Repository Link Button */
+.github-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--text-2);
+  cursor: pointer;
+  transition: background-color var(--t-fast) ease, border-color var(--t-fast) ease, color var(--t-fast) ease, transform var(--t-fast) var(--ease);
+}
+.github-link:hover {
+  background: var(--surface);
+  border-color: var(--control);
+  color: var(--text);
+}
+.github-link:active {
+  transform: scale(0.94);
+}
+.github-link svg {
+  width: 17px;
+  height: 17px;
+  display: block;
+}
+
 /* Language Switcher (Borderless 中 / EN Emblem Trigger + Animated Popover) */
 .lang-select {
   flex: none;
@@ -1796,6 +1825,8 @@ table.cmp-table td.best { color: var(--accent-ink); font-weight: 600; background
   .topbar-right { gap: 6px; }
   .brand { padding: 4px 4px 4px 2px; gap: 7px; }
   .brand-name { font-size: 14.5px; }
+  .github-link { width: 32px; height: 32px; }
+  .github-link svg { width: 16px; height: 16px; }
   .lang-trigger { height: 32px; padding: 0 6px 0 7px; gap: 3px; }
   #btn-view-switch { height: 32px; padding: 0 10px; gap: 5px; font-size: 12px; }
   #btn-view-switch svg { width: 13px; height: 13px; }
@@ -1872,6 +1903,21 @@ table.cmp-table td.best { color: var(--accent-ink); font-weight: 600; background
   table.catalog-table tbody td[data-col-cell="cache"],
   table.catalog-table tbody td[data-col-cell="release"] { display: none !important; }
   .quick-copy { display: none; }
+}
+
+@media (max-width: 460px) {
+  .topbar-left { gap: 2px; }
+  .topbar-left .icon-btn { width: 32px; height: 32px; }
+  .brand { padding: 4px 2px; gap: 5px; }
+  .brand svg { width: 22px; height: 22px; }
+  .brand-name { font-size: 14px; }
+  .topbar-right { gap: 5px; }
+  .github-link { width: 30px; height: 30px; }
+  .github-link svg { width: 15px; height: 15px; }
+  .lang-trigger { height: 30px; padding: 0 5px; gap: 2px; }
+  .lang-emblem { width: 18px; height: 18px; }
+  #btn-view-switch { height: 30px; padding: 0 8px; font-size: 11.5px; }
+  #btn-view-switch svg { display: none; }
 }
 
 .mobile-search-wrap { display: none; }
