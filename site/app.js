@@ -8,13 +8,13 @@
 
   const LANG_STORAGE_KEY = "pricemap_lang";
 
-  const FLAG_ZH_SVG = `<svg class="lang-flag" viewBox="0 0 24 18" width="20" height="15" aria-hidden="true"><rect width="24" height="18" fill="#DE2910"/><polygon fill="#FFDE00" points="4.8,2.6 5.42,4.52 7.44,4.52 5.81,5.7 6.43,7.62 4.8,6.44 3.17,7.62 3.79,5.7 2.16,4.52 4.18,4.52"/><polygon fill="#FFDE00" points="9.5,1.55 9.72,2.19 10.4,2.21 9.86,2.62 10.06,3.27 9.5,2.88 8.94,3.27 9.14,2.62 8.6,2.21 9.28,2.19"/><polygon fill="#FFDE00" points="11.1,3.35 11.32,3.99 12.0,4.01 11.46,4.42 11.66,5.07 11.1,4.68 10.54,5.07 10.74,4.42 10.2,4.01 10.88,3.99"/><polygon fill="#FFDE00" points="11.1,5.85 11.32,6.49 12.0,6.51 11.46,6.92 11.66,7.57 11.1,7.18 10.54,7.57 10.74,6.92 10.2,6.51 10.88,6.49"/><polygon fill="#FFDE00" points="9.5,7.65 9.72,8.29 10.4,8.31 9.86,8.72 10.06,9.37 9.5,8.98 8.94,9.37 9.14,8.72 8.6,8.31 9.28,8.29"/><rect x="0.5" y="0.5" width="23" height="17" rx="2" fill="none" stroke="rgba(15,23,42,0.14)" stroke-width="1"/></svg>`;
+  const EMBLEM_ZH_SVG = `<svg class="lang-emblem" viewBox="0 0 22 22" width="20" height="20" aria-hidden="true"><rect x="1" y="1" width="20" height="20" rx="5.5" fill="#141923"/><rect x="6.1" y="7.7" width="9.8" height="5.4" rx="1.1" fill="none" stroke="#FFFFFF" stroke-width="1.65" stroke-linejoin="round"/><path d="M11 4.7V17.3" fill="none" stroke="#FFFFFF" stroke-width="1.65" stroke-linecap="round"/></svg>`;
 
-  const FLAG_EN_SVG = `<svg class="lang-flag" viewBox="0 0 24 18" width="20" height="15" aria-hidden="true"><rect width="24" height="18" fill="#012169"/><path d="M0,0 L24,18 M24,0 L0,18" stroke="#FFFFFF" stroke-width="3.6"/><path d="M0,0 L24,18 M24,0 L0,18" stroke="#C8102E" stroke-width="1.5"/><path d="M12,0 V18 M0,9 H24" stroke="#FFFFFF" stroke-width="5.2"/><path d="M12,0 V18 M0,9 H24" stroke="#C8102E" stroke-width="3"/><rect x="0.5" y="0.5" width="23" height="17" rx="2" fill="none" stroke="rgba(15,23,42,0.14)" stroke-width="1"/></svg>`;
+  const EMBLEM_EN_SVG = `<svg class="lang-emblem" viewBox="0 0 22 22" width="20" height="20" aria-hidden="true"><rect x="1" y="1" width="20" height="20" rx="5.5" fill="#1d5fbf"/><path d="M9.6 7.2H5.2V14.8H9.6M5.2 11H8.9M12.1 14.8V7.2L16.7 14.8V7.2" fill="none" stroke="#FFFFFF" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
   const LANG_META = {
-    zh: { code: "ZH", label: "简体中文", htmlLang: "zh-CN", svg: FLAG_ZH_SVG },
-    en: { code: "EN", label: "English", htmlLang: "en", svg: FLAG_EN_SVG },
+    zh: { label: "简体中文", htmlLang: "zh-CN", svg: EMBLEM_ZH_SVG },
+    en: { label: "English", htmlLang: "en", svg: EMBLEM_EN_SVG },
   };
 
   const CHANNEL_NAMES = {
@@ -727,7 +727,6 @@
             <span class="lang-opt-left">
               ${m.svg}
               <span>${escHtml(m.label)}</span>
-              <span class="lang-opt-code mono">${m.code}</span>
             </span>
             ${CHECK_SVG}
           </button>
