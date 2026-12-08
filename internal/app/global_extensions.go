@@ -290,21 +290,22 @@ func (a *App) syncArtificialAnalysisGlobal(ctx context.Context) (Object, error) 
 		var targets []Resource
 		if creatorPub != "" {
 			if list := byPubExact[pubSlugKey{creatorPub, slug}]; len(list) > 0 {
-				targets = list
+				targets = append(targets, list...)
 			} else {
 				for _, k := range canonicalAASlugKeys(creatorPub, slug) {
 					if list := byPubNorm[pubSlugKey{creatorPub, k}]; len(list) > 0 {
-						targets = list
+						targets = append(targets, list...)
 						break
 					}
 				}
 			}
-			if len(targets) == 0 {
-				for _, k := range canonicalAASlugKeys(creatorPub, slug) {
-					if list := byPubDisplay[pubSlugKey{creatorPub, k}]; len(list) > 0 {
-						targets = list
-						break
-					}
+			// Always also include official models matched by clean display_name / alias under
+			// the same creatorPub so a third-party hosted copy (e.g. Mistral hosting deepseek-v4-1-flash-1017)
+			// never shadows the vendor's own official route alias (e.g. DeepSeek deepseek-flash).
+			for _, k := range canonicalAASlugKeys(creatorPub, slug) {
+				if list := byPubDisplay[pubSlugKey{creatorPub, k}]; len(list) > 0 {
+					targets = append(targets, list...)
+					break
 				}
 			}
 		}
@@ -351,9 +352,22 @@ func (a *App) syncArtificialAnalysisGlobal(ctx context.Context) (Object, error) 
 		unmatchedTracked = append(unmatchedTracked, k)
 	}
 	sort.Strings(unmatchedTracked)
-	unmatchedSample := unmatchedTracked
-	if len(unmatchedSample) > 25 {
-		unmatchedSample = unmatchedSample[:25]
+	// Balance sample across publishers (up to 3 per creator, max 30 total) so one vendor never hides others.
+	unmatchedSample := make([]string, 0, 30)
+	perPubCount := map[string]int{}
+	for _, entry := range unmatchedTracked {
+		pub := entry
+		if idx := strings.IndexByte(entry, ':'); idx > 0 {
+			pub = entry[:idx]
+		}
+		if perPubCount[pub] >= 3 {
+			continue
+		}
+		perPubCount[pub]++
+		unmatchedSample = append(unmatchedSample, entry)
+		if len(unmatchedSample) >= 30 {
+			break
+		}
 	}
 
 	modelsUpdated := len(updatedModelSet)
@@ -457,11 +471,18 @@ func canonicalAASlugKeys(pub, rawID string) []string {
 			add(strings.TrimSuffix(norm, "-1-0"))
 		}
 	case "upstage":
-		if m := reORSolarHyphen.FindStringSubmatch(norm); len(m) == 3 {
-			add(m[1] + m[2])
+		base := strings.TrimPrefix(norm, "upstage-")
+		add(base)
+		add("upstage-" + base)
+		if m := reORSolarHyphen.FindStringSubmatch(base); len(m) == 3 {
+			compact := m[1] + m[2]
+			add(compact)
+			add("upstage-" + compact)
 		}
-		if m := reORSolarCompact.FindStringSubmatch(norm); len(m) == 3 {
-			add(m[1] + "-" + m[2])
+		if m := reORSolarCompact.FindStringSubmatch(base); len(m) == 3 {
+			hyph := m[1] + "-" + m[2]
+			add(hyph)
+			add("upstage-" + hyph)
 		}
 	case "liquid":
 		if strings.HasPrefix(norm, "lfm-") {
@@ -567,7 +588,7 @@ func normalizeAACreatorToPublisher(raw string) string {
 		return "reka"
 	case "ai21", "ai21 labs":
 		return "ai21"
-	case "upstage":
+	case "upstage", "upstage ai":
 		return "upstage"
 	case "ibm":
 		return "ibm"
@@ -749,11 +770,18 @@ func canonicalOpenRouterSpecKeys(pub, rawID string) []string {
 			add("doubao-" + norm)
 		}
 	case "upstage":
-		if m := reORSolarHyphen.FindStringSubmatch(norm); len(m) == 3 {
-			add(m[1] + m[2])
+		base := strings.TrimPrefix(norm, "upstage-")
+		add(base)
+		add("upstage-" + base)
+		if m := reORSolarHyphen.FindStringSubmatch(base); len(m) == 3 {
+			compact := m[1] + m[2]
+			add(compact)
+			add("upstage-" + compact)
 		}
-		if m := reORSolarCompact.FindStringSubmatch(norm); len(m) == 3 {
-			add(m[1] + "-" + m[2])
+		if m := reORSolarCompact.FindStringSubmatch(base); len(m) == 3 {
+			hyph := m[1] + "-" + m[2]
+			add(hyph)
+			add("upstage-" + hyph)
 		}
 	case "sakana":
 		add(strings.TrimSuffix(low, ".0"))

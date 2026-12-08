@@ -35,6 +35,20 @@ func TestArtificialAnalysisMatchingDisplayNamesAndVendorSlugs(t *testing.T) {
 	}
 
 	dsFlashID := seedModel("deepseek", "deepseek", "deepseek-flash", "DeepSeek-V4.1-Flash-1017")
+	// Simulate a non-aggregator third-party platform (Mistral) hosting DeepSeek-V4.1-Flash-1017
+	// under its canonical official_id — this must NOT shadow DeepSeek's own official deepseek-flash!
+	mistralHostedDSID := hash(Object{"publisher": "mistral", "official_id": "deepseek-v4-1-flash-1017"})
+	if _, err := a.store.Put("models", mistralHostedDSID, Object{
+		"official_id":     "deepseek-v4-1-flash-1017",
+		"publisher_id":    "deepseek",
+		"source_id":       "mistral",
+		"basis":           "channel",
+		"identity_status": "verified",
+		"origin":          "collector",
+		"status":          "active",
+	}, 0); err != nil {
+		t.Fatal(err)
+	}
 	dsLegacyChatID := seedModel("deepseek", "deepseek", "deepseek-chat", "DeepSeek-Chat (Legacy Alias)")
 	ergoID := seedModel("amazon-nova", "amazon-nova", "amazon.ergo-1.0", "Amazon Ergo 1.0")
 	emberID := seedModel("meta", "meta", "muse-ember-1.0", "")
@@ -54,7 +68,7 @@ func TestArtificialAnalysisMatchingDisplayNamesAndVendorSlugs(t *testing.T) {
 				{"slug": "deepseek-v4-1-flash-1017", "model_creator": {"name": "DeepSeek"}, "performance_v3": {"mean_output_tokens_per_second": 205.8, "mean_time_to_first_token_seconds": 0.88}},
 				{"slug": "amazon-ergo", "model_creator": {"name": "Amazon"}, "performance_v3": {"mean_output_tokens_per_second": 338.2, "mean_time_to_first_token_seconds": 16.36}},
 				{"slug": "muse-ember", "model_creator": {"name": "Meta"}, "performance_v3": {"mean_output_tokens_per_second": 345.7, "mean_time_to_first_token_seconds": 7.79}},
-				{"slug": "solar-pro4", "model_creator": {"name": "Upstage"}, "performance_v3": {"mean_output_tokens_per_second": 142.1, "mean_time_to_first_token_seconds": 2.45}},
+				{"slug": "upstage-solar-pro-4", "model_creator": {"name": "Upstage"}, "performance_v3": {"mean_output_tokens_per_second": 142.1, "mean_time_to_first_token_seconds": 2.45}},
 				{"slug": "solar-mini4", "model_creator": {"name": "Upstage"}, "performance_v3": {"mean_output_tokens_per_second": 210.5, "mean_time_to_first_token_seconds": 1.12}},
 				{"slug": "lfm3-1-7b", "model_creator": {"name": "Liquid AI"}, "performance_v3": {"mean_output_tokens_per_second": 321.3, "mean_time_to_first_token_seconds": 0.55}},
 				{"slug": "ernie-5-5-flash", "model_creator": {"name": "Baidu"}, "performance_v3": {"mean_output_tokens_per_second": 178.8, "mean_time_to_first_token_seconds": 5.58}},
@@ -93,6 +107,7 @@ func TestArtificialAnalysisMatchingDisplayNamesAndVendorSlugs(t *testing.T) {
 	}
 
 	assertTPS(dsFlashID, "deepseek-flash", 205.8)
+	assertTPS(mistralHostedDSID, "mistral/deepseek-v4-1-flash-1017", 205.8)
 	assertTPS(ergoID, "amazon.ergo-1.0", 338.2)
 	assertTPS(emberID, "muse-ember-1.0", 345.7)
 	assertTPS(solarPro4ID, "solar-pro-4", 142.1)
