@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" /> <!-- taste-skill-ignore: IBM Plex Mono for literal model IDs and API URLs -->
-  <link rel="stylesheet" href="./site/app.css?v=4" />
+  <link rel="stylesheet" href="./site/app.css?v=5" />
 </head>
 <body>
   <div class="shell">
@@ -16,7 +16,7 @@
     <header class="topbar">
       <div class="topbar-inner">
         <div class="topbar-left">
-          <button id="btn-sidebar-toggle" class="icon-btn" type="button" aria-label="展开或收起筛选侧边栏" title="收起 / 展开侧边栏 ( [ )">
+          <button id="btn-sidebar-toggle" class="icon-btn" type="button" aria-label="展开或收起筛选侧边栏" title="收起 / 展开侧边栏 ( [ )" data-i18n-aria="aria.toggleSidebar" data-i18n-title="title.toggleSidebar">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="3" y="4" width="18" height="16" rx="2" />
               <path d="M9 4v16" />
@@ -30,7 +30,7 @@
               <rect x="15" y="6" width="3" height="12" rx="1" fill="#0d746b" />
             </svg>
             <span class="brand-name">PriceMap</span>
-            <span class="brand-sub">公开模型价格与规格库</span>
+            <span class="brand-sub" data-i18n="brand.sub">公开模型价格与规格库</span>
           </a>
         </div>
 
@@ -40,16 +40,33 @@
               <circle cx="11" cy="11" r="7" />
               <path d="m20 20-3.5-3.5" />
             </svg>
-            <input id="global-search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索模型 ID、原厂厂商、渠道或能力…" aria-label="搜索模型" />
+            <input id="global-search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索模型 ID、原厂厂商、渠道或能力…" aria-label="搜索模型" data-i18n-placeholder="search.placeholder" data-i18n-aria="search.aria" />
             <span id="search-kbd" class="search-kbd mono">/</span>
-            <button id="search-clear" class="search-clear" type="button" aria-label="清空搜索" hidden>×</button>
+            <button id="search-clear" class="search-clear" type="button" aria-label="清空搜索" data-i18n-aria="search.clear" hidden>×</button>
           </div>
         </div>
 
         <div class="topbar-right">
-          <span id="fx-stamp" class="fx-stamp num" title="数据每日自动同步；点击币种切换可按此汇率实时折算">
+          <div id="lang-cselect" class="cselect lang-select">
+            <button id="lang-trigger" class="lang-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="切换语言（当前：简体中文）" title="切换语言 / Switch Language">
+              <span id="lang-flag-wrap" class="lang-flag-wrap" aria-hidden="true">
+                <svg class="lang-flag" viewBox="0 0 24 18" width="20" height="15">
+                  <rect width="24" height="18" fill="#DE2910" />
+                  <polygon fill="#FFDE00" points="4.8,2.6 5.42,4.52 7.44,4.52 5.81,5.7 6.43,7.62 4.8,6.44 3.17,7.62 3.79,5.7 2.16,4.52 4.18,4.52" />
+                  <polygon fill="#FFDE00" points="9.5,1.55 9.72,2.19 10.4,2.21 9.86,2.62 10.06,3.27 9.5,2.88 8.94,3.27 9.14,2.62 8.6,2.21 9.28,2.19" />
+                  <polygon fill="#FFDE00" points="11.1,3.35 11.32,3.99 12.0,4.01 11.46,4.42 11.66,5.07 11.1,4.68 10.54,5.07 10.74,4.42 10.2,4.01 10.88,3.99" />
+                  <polygon fill="#FFDE00" points="11.1,5.85 11.32,6.49 12.0,6.51 11.46,6.92 11.66,7.57 11.1,7.18 10.54,7.57 10.74,6.92 10.2,6.51 10.88,6.49" />
+                  <polygon fill="#FFDE00" points="9.5,7.65 9.72,8.29 10.4,8.31 9.86,8.72 10.06,9.37 9.5,8.98 8.94,9.37 9.14,8.72 8.6,8.31 9.28,8.29" />
+                  <rect x="0.5" y="0.5" width="23" height="17" rx="2" fill="none" stroke="rgba(15,23,42,0.14)" stroke-width="1" />
+                </svg>
+              </span>
+              <svg class="cselect-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+            <div id="lang-menu" class="cselect-menu" role="listbox" aria-label="选择语言"></div>
+          </div>
+          <span id="fx-stamp" class="fx-stamp num" title="数据每日自动同步；点击币种切换可按此汇率实时折算" data-i18n-title="fx.title">
             <span class="fx-dot" aria-hidden="true"></span>
-            <span id="fx-stamp-text">1 USD = 6.674 CNY</span>
+            <span id="fx-stamp-text">1 USD = 6.6797 CNY</span>
           </span>
           <button id="btn-view-switch" class="btn primary" type="button" data-target="api">
             <svg id="icon-switch-api" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -69,10 +86,10 @@
 
     <!-- Workspace: Centered Ultrawide Frame + Collapsible Sidebar + White Sheet -->
     <div id="workspace" class="workspace">
-      <aside id="sidebar" class="sidebar" aria-label="视图与筛选侧边栏">
+      <aside id="sidebar" class="sidebar" aria-label="视图与筛选侧边栏" data-i18n-aria="aria.sidebar">
         <div class="sb-mobile-head">
-          <span>导航与条件筛选</span>
-          <button id="btn-mobile-close" class="icon-btn" type="button" aria-label="关闭侧边栏">
+          <span data-i18n="sb.mobileHead">导航与条件筛选</span>
+          <button id="btn-mobile-close" class="icon-btn" type="button" aria-label="关闭侧边栏" data-i18n-aria="aria.closeSidebar">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
           </button>
         </div>
@@ -80,18 +97,18 @@
         <!-- View Switcher -->
         <div class="sb-section">
           <div class="sb-head">
-            <span class="sb-title">工作视图</span>
+            <span class="sb-title" data-i18n="sb.views">工作视图</span>
           </div>
-          <nav class="nav-list" aria-label="主导航">
+          <nav class="nav-list" aria-label="主导航" data-i18n-aria="aria.mainNav">
             <button id="nav-catalog" class="nav-btn" type="button" data-view="catalog" aria-current="page">
               <span class="nav-btn-left">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="3" y="4" width="18" height="16" rx="2" />
                   <path d="M3 10h18M9 10v10" />
                 </svg>
-                <span>模型价格与规格库</span>
+                <span data-i18n="nav.catalog">模型价格与规格库</span>
               </span>
-              <span id="nav-catalog-count" class="nav-count num">435</span>
+              <span id="nav-catalog-count" class="nav-count num">436</span>
             </button>
             <button id="nav-api" class="nav-btn" type="button" data-view="api">
               <span class="nav-btn-left">
@@ -100,7 +117,7 @@
                   <path d="m16 9 4 3-4 3" />
                   <path d="m13.5 6-3 12" />
                 </svg>
-                <span>开放接口 &amp; New API</span>
+                <span data-i18n="nav.api">开放接口 &amp; New API</span>
               </span>
               <span class="nav-count num">12</span>
             </button>
@@ -111,17 +128,17 @@
         <div id="sidebar-filters">
           <div class="sb-section">
             <div class="sb-head">
-              <span class="sb-title">定价口径</span>
-              <button id="btn-reset-filters" class="sb-reset" type="button" hidden>重置全部</button>
+              <span class="sb-title" data-i18n="sb.basis">定价口径</span>
+              <button id="btn-reset-filters" class="sb-reset" type="button" data-i18n="sb.resetAll" hidden>重置全部</button>
             </div>
-            <div id="seg-basis" class="seg seg-block" role="group" aria-label="定价口径">
+            <div id="seg-basis" class="seg seg-block" role="group" aria-label="定价口径" data-i18n-aria="sb.basis">
               <span class="seg-thumb" aria-hidden="true"></span>
-              <button type="button" data-basis="official" aria-pressed="true">原厂官方</button>
-              <button type="button" data-basis="channel" aria-pressed="false">第三方渠道</button>
+              <button type="button" data-basis="official" aria-pressed="true" data-i18n="basis.official">原厂官方</button>
+              <button type="button" data-basis="channel" aria-pressed="false" data-i18n="basis.channel">第三方渠道</button>
             </div>
             <label id="legacy-toggle-row" class="switch-row" style="margin-top:8px;">
               <span class="switch-meta">
-                <span>含已下架旧模型</span>
+                <span data-i18n="sb.includeLegacy">含已下架旧模型</span>
                 <span id="cnt-legacy" class="switch-cnt num">&mdash;</span>
               </span>
               <span class="switch">
@@ -133,25 +150,25 @@
 
           <div class="sb-section">
             <div class="sb-head">
-              <span class="sb-title">能力与特征</span>
+              <span class="sb-title" data-i18n="sb.capabilities">能力与特征</span>
             </div>
-            <div id="cap-chips" class="chip-grid" role="group" aria-label="能力筛选">
-              <button class="filter-chip" type="button" data-cap="reasoning" aria-pressed="false">深度推理 <span class="chip-n num" data-cap-cnt="reasoning"></span></button>
-              <button class="filter-chip" type="button" data-cap="vision" aria-pressed="false">视觉图像 <span class="chip-n num" data-cap-cnt="vision"></span></button>
-              <button class="filter-chip" type="button" data-cap="tools" aria-pressed="false">工具调用 <span class="chip-n num" data-cap-cnt="tools"></span></button>
-              <button class="filter-chip" type="button" data-cap="structured" aria-pressed="false">结构化输出 <span class="chip-n num" data-cap-cnt="structured"></span></button>
-              <button class="filter-chip" type="button" data-cap="cache" aria-pressed="false">提示词缓存 <span class="chip-n num" data-cap-cnt="cache"></span></button>
-              <button class="filter-chip" type="button" data-cap="offpeak" aria-pressed="false">峰谷分时 <span class="chip-n num" data-cap-cnt="offpeak"></span></button>
-              <button class="filter-chip" type="button" data-cap="perf" aria-pressed="false">AA v3 实测 <span class="chip-n num" data-cap-cnt="perf"></span></button>
+            <div id="cap-chips" class="chip-grid" role="group" aria-label="能力筛选" data-i18n-aria="sb.capabilities">
+              <button class="filter-chip" type="button" data-cap="reasoning" aria-pressed="false"><span data-i18n="cap.reasoning">深度推理</span> <span class="chip-n num" data-cap-cnt="reasoning"></span></button>
+              <button class="filter-chip" type="button" data-cap="vision" aria-pressed="false"><span data-i18n="cap.vision">视觉图像</span> <span class="chip-n num" data-cap-cnt="vision"></span></button>
+              <button class="filter-chip" type="button" data-cap="tools" aria-pressed="false"><span data-i18n="cap.tools">工具调用</span> <span class="chip-n num" data-cap-cnt="tools"></span></button>
+              <button class="filter-chip" type="button" data-cap="structured" aria-pressed="false"><span data-i18n="cap.structured">结构化输出</span> <span class="chip-n num" data-cap-cnt="structured"></span></button>
+              <button class="filter-chip" type="button" data-cap="cache" aria-pressed="false"><span data-i18n="cap.cache">提示词缓存</span> <span class="chip-n num" data-cap-cnt="cache"></span></button>
+              <button class="filter-chip" type="button" data-cap="offpeak" aria-pressed="false"><span data-i18n="cap.offpeak">峰谷分时</span> <span class="chip-n num" data-cap-cnt="offpeak"></span></button>
+              <button class="filter-chip" type="button" data-cap="perf" aria-pressed="false"><span data-i18n="cap.perf">AA v3 实测</span> <span class="chip-n num" data-cap-cnt="perf"></span></button>
             </div>
           </div>
 
           <div class="sb-section">
             <div class="sb-head">
-              <span class="sb-title">最小上下文窗口</span>
+              <span class="sb-title" data-i18n="sb.minContext">最小上下文窗口</span>
             </div>
-            <div id="ctx-pills" class="ctx-pills" role="group" aria-label="最小上下文窗口">
-              <button class="ctx-pill" type="button" data-ctx="0" aria-pressed="true">不限</button>
+            <div id="ctx-pills" class="ctx-pills" role="group" aria-label="最小上下文窗口" data-i18n-aria="sb.minContext">
+              <button class="ctx-pill" type="button" data-ctx="0" aria-pressed="true" data-i18n="ctx.any">不限</button>
               <button class="ctx-pill num" type="button" data-ctx="128000" aria-pressed="false">128K+</button>
               <button class="ctx-pill num" type="button" data-ctx="256000" aria-pressed="false">256K+</button>
               <button class="ctx-pill num" type="button" data-ctx="1000000" aria-pressed="false">1M+</button>
@@ -160,27 +177,27 @@
 
           <div class="sb-section">
             <div class="sb-head">
-              <span class="sb-title">自定义展示列</span>
+              <span class="sb-title" data-i18n="sb.columns">自定义展示列</span>
             </div>
             <div id="col-toggles">
               <label class="switch-row">
-                <span class="switch-meta">缓存读 / 写价</span>
+                <span class="switch-meta" data-i18n="col.cache">缓存读 / 写价</span>
                 <span class="switch"><input type="checkbox" data-col="cache" checked /><span class="switch-track"><span class="switch-knob"></span></span></span>
               </label>
               <label class="switch-row">
-                <span class="switch-meta">上下文 / 最大输出</span>
+                <span class="switch-meta" data-i18n="col.context">上下文 / 最大输出</span>
                 <span class="switch"><input type="checkbox" data-col="context" checked /><span class="switch-track"><span class="switch-knob"></span></span></span>
               </label>
               <label class="switch-row">
-                <span class="switch-meta">核心能力标签</span>
+                <span class="switch-meta" data-i18n="col.caps">核心能力标签</span>
                 <span class="switch"><input type="checkbox" data-col="caps" checked /><span class="switch-track"><span class="switch-knob"></span></span></span>
               </label>
               <label class="switch-row">
-                <span class="switch-meta">AA v3 吞吐速度</span>
+                <span class="switch-meta" data-i18n="col.perf">AA v3 吞吐速度</span>
                 <span class="switch"><input type="checkbox" data-col="perf" checked /><span class="switch-track"><span class="switch-knob"></span></span></span>
               </label>
               <label class="switch-row">
-                <span class="switch-meta">独立发布日期列</span>
+                <span class="switch-meta" data-i18n="col.release">独立发布日期列</span>
                 <span class="switch"><input type="checkbox" data-col="release" /><span class="switch-track"><span class="switch-knob"></span></span></span>
               </label>
             </div>
@@ -190,11 +207,11 @@
             <div class="sb-head">
               <span id="vendor-section-title" class="sb-title">原厂厂商</span>
               <span class="sb-actions">
-                <button id="btn-vendors-clear" class="sb-reset" type="button" hidden>清空已选</button>
+                <button id="btn-vendors-clear" class="sb-reset" type="button" data-i18n="sb.clearSelected" hidden>清空已选</button>
               </span>
             </div>
-            <input id="vendor-search" class="vendor-filter-input" type="search" placeholder="筛选厂商或渠道…" aria-label="筛选厂商或渠道" />
-            <div id="vendor-list" class="vendor-list" role="group" aria-label="厂商或渠道筛选"></div>
+            <input id="vendor-search" class="vendor-filter-input" type="search" placeholder="筛选厂商或渠道…" aria-label="筛选厂商或渠道" data-i18n-placeholder="sb.vendorSearchPlaceholder" data-i18n-aria="sb.vendorSearchPlaceholder" />
+            <div id="vendor-list" class="vendor-list" role="group" aria-label="厂商或渠道筛选" data-i18n-aria="aria.vendorList"></div>
           </div>
         </div>
       </aside>
@@ -214,10 +231,10 @@
             <div>
               <h1 id="sheet-title">公开模型价格与规格库</h1>
               <p id="catalog-sub" class="sheet-sub num">
-                在售 435 / 共 635 个原厂官方模型 · 32 家原厂 · 另含 904 条渠道参考报价 · 最近同步 2026-12-07T01:21:41Z
+                在售 436 / 共 636 个原厂官方模型 · 32 家原厂 · 另含 908 条渠道参考报价 · 最近同步 2026-12-08T02:16:47Z
               </p>
               <p id="api-sub" class="sheet-sub num" hidden>
-                每日自动从原厂定价页与公开元数据同步构建 · 基准汇率 1 USD = 6.674 CNY · 最近构建 2026-12-07T01:21:41Z
+                每日自动从原厂定价页与公开元数据同步构建 · 基准汇率 1 USD = 6.6797 CNY · 最近构建 2026-12-08T02:16:47Z
               </p>
             </div>
             <div id="catalog-head-actions" class="sheet-actions">
@@ -225,13 +242,13 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M3 6h18M7 12h10M10 18h4" />
                 </svg>
-                <span>筛选</span>
+                <span data-i18n="action.filters">筛选</span>
                 <span id="reopen-filter-badge" class="filter-badge num" hidden>0</span>
               </button>
 
-              <div id="seg-currency" class="seg" role="group" aria-label="计价币种">
+              <div id="seg-currency" class="seg" role="group" aria-label="计价币种" data-i18n-aria="aria.currency">
                 <span class="seg-thumb" aria-hidden="true"></span>
-                <button type="button" data-currency="native" aria-pressed="true">原币种</button>
+                <button type="button" data-currency="native" aria-pressed="true" data-i18n="currency.native">原币种</button>
                 <button type="button" data-currency="USD" aria-pressed="false">USD</button>
                 <button type="button" data-currency="CNY" aria-pressed="false">CNY</button>
               </div>
@@ -242,78 +259,78 @@
                   <span id="sort-trigger-text" class="cselect-trigger-text">发布时间：最新优先</span>
                   <svg class="cselect-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
                 </button>
-                <div id="sort-menu" class="cselect-menu" role="listbox" aria-label="排序方式"></div>
+                <div id="sort-menu" class="cselect-menu" role="listbox" aria-label="排序方式" data-i18n-aria="aria.sort"></div>
               </div>
 
-              <button id="btn-export-csv" class="btn" type="button" title="将当前筛选结果导出为 UTF-8 CSV 表格">
+              <button id="btn-export-csv" class="btn" type="button" title="将当前筛选结果导出为 UTF-8 CSV 表格" data-i18n-title="action.exportCsvTitle">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
                 </svg>
-                <span>导出 CSV</span>
+                <span data-i18n="action.exportCsv">导出 CSV</span>
               </button>
             </div>
             <div id="api-head-actions" class="sheet-actions" hidden>
-              <button id="btn-back-catalog" class="btn" type="button">← 返回模型价格与规格库</button>
+              <button id="btn-back-catalog" class="btn" type="button" data-i18n="action.backCatalog">← 返回模型价格与规格库</button>
             </div>
           </div>
 
           <!-- VIEW 1: Interactive Model Pricing & Specs Catalog -->
-          <section id="view-catalog" class="view-panel" aria-label="模型价格与规格列表">
+          <section id="view-catalog" class="view-panel" aria-label="模型价格与规格列表" data-i18n-aria="aria.catalogSection">
             <div class="mobile-search-wrap">
               <div class="search-shell">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <circle cx="11" cy="11" r="7" />
                   <path d="m20 20-3.5-3.5" />
                 </svg>
-                <input id="mobile-search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索模型 ID、厂商、渠道或能力…" aria-label="搜索模型" />
+                <input id="mobile-search" type="search" autocomplete="off" spellcheck="false" placeholder="搜索模型 ID、厂商、渠道或能力…" aria-label="搜索模型" data-i18n-placeholder="search.placeholder" data-i18n-aria="search.aria" />
               </div>
             </div>
 
             <!-- Gliding Underline Scope Tabs -->
-            <div id="scope-tabs" class="underline-tabs" role="tablist" aria-label="数据范围快捷视图">
+            <div id="scope-tabs" class="underline-tabs" role="tablist" aria-label="数据范围快捷视图" data-i18n-aria="aria.scopeTabs">
               <span id="utabs-ink" class="utabs-ink" aria-hidden="true"></span>
               <button class="utab" type="button" role="tab" data-preset="active_official" aria-selected="true">
-                <span>在售官方模型</span>
-                <span class="utab-n num" data-preset-cnt="active_official">435</span>
+                <span data-i18n="tab.activeOfficial">在售官方模型</span>
+                <span class="utab-n num" data-preset-cnt="active_official">436</span>
               </button>
               <button class="utab" type="button" role="tab" data-preset="all_official" aria-selected="false">
-                <span>全部官方含归档</span>
-                <span class="utab-n num" data-preset-cnt="all_official">635</span>
+                <span data-i18n="tab.allOfficial">全部官方含归档</span>
+                <span class="utab-n num" data-preset-cnt="all_official">636</span>
               </button>
               <button class="utab" type="button" role="tab" data-preset="channel" aria-selected="false">
-                <span>第三方渠道参考价</span>
-                <span class="utab-n num" data-preset-cnt="channel">904</span>
+                <span data-i18n="tab.channel">第三方渠道参考价</span>
+                <span class="utab-n num" data-preset-cnt="channel">908</span>
               </button>
               <button class="utab" type="button" role="tab" data-preset="offpeak" aria-selected="false">
-                <span>峰谷分时优惠</span>
+                <span data-i18n="tab.offpeak">峰谷分时优惠</span>
                 <span class="utab-n num" data-preset-cnt="offpeak">6</span>
               </button>
               <button class="utab" type="button" role="tab" data-preset="perf" aria-selected="false">
-                <span>含 AA v3 实测</span>
+                <span data-i18n="tab.perf">含 AA v3 实测</span>
                 <span class="utab-n num" data-preset-cnt="perf">133</span>
               </button>
             </div>
 
             <div class="list-toolbar">
-              <div id="result-summary" class="result-summary num">正在加载公开定价数据…</div>
-              <div class="result-summary">按发布时间最新优先 · 点击任意行查看详情与费用试算 · 勾选最多 4 项横向对比</div>
+              <div id="result-summary" class="result-summary num" data-i18n="status.loading">正在加载公开定价数据…</div>
+              <div class="result-summary" data-i18n="catalog.hint">按发布时间最新优先 · 点击任意行查看详情与费用试算 · 勾选最多 4 项横向对比</div>
             </div>
 
             <div id="active-chips" class="active-chips" hidden></div>
 
             <div class="table-wrap">
-              <table class="catalog-table" aria-label="模型定价与规格明细表">
+              <table class="catalog-table" aria-label="模型定价与规格明细表" data-i18n-aria="aria.catalogTable">
                 <thead>
                   <tr>
-                    <th class="col-cmp" aria-label="勾选对比"></th>
-                    <th class="sortable" data-sort="id_asc">模型与来源 <span class="sort-arrow" data-arrow="id"></span></th>
-                    <th class="r sortable" data-sort="input_asc">输入 / 1M <span class="sort-arrow" data-arrow="input"></span></th>
-                    <th class="r sortable" data-sort="output_asc">输出 / 1M <span class="sort-arrow" data-arrow="output"></span></th>
-                    <th class="r" data-col-cell="cache">缓存读 / 写</th>
-                    <th class="r sortable" data-col-cell="context" data-sort="ctx_desc">上下文 / 输出 <span class="sort-arrow" data-arrow="ctx"></span></th>
-                    <th data-col-cell="caps">核心能力</th>
-                    <th class="r sortable" data-col-cell="perf" data-sort="tps_desc">AA v3 速度 <span class="sort-arrow" data-arrow="tps"></span></th>
-                    <th class="r sortable" data-col-cell="release" data-sort="release_desc" hidden>发布日期 <span class="sort-arrow" data-arrow="release"></span></th>
+                    <th class="col-cmp" aria-label="勾选对比" data-i18n-aria="aria.selectCompare"></th>
+                    <th class="sortable" data-sort="id_asc"><span data-i18n="th.model">模型与来源</span> <span class="sort-arrow" data-arrow="id"></span></th>
+                    <th class="r sortable" data-sort="input_asc"><span data-i18n="th.input">输入 / 1M</span> <span class="sort-arrow" data-arrow="input"></span></th>
+                    <th class="r sortable" data-sort="output_asc"><span data-i18n="th.output">输出 / 1M</span> <span class="sort-arrow" data-arrow="output"></span></th>
+                    <th class="r" data-col-cell="cache" data-i18n="th.cache">缓存读 / 写</th>
+                    <th class="r sortable" data-col-cell="context" data-sort="ctx_desc"><span data-i18n="th.context">上下文 / 输出</span> <span class="sort-arrow" data-arrow="ctx"></span></th>
+                    <th data-col-cell="caps" data-i18n="th.caps">核心能力</th>
+                    <th class="r sortable" data-col-cell="perf" data-sort="tps_desc"><span data-i18n="th.perf">AA v3 速度</span> <span class="sort-arrow" data-arrow="tps"></span></th>
+                    <th class="r sortable" data-col-cell="release" data-sort="release_desc" hidden><span data-i18n="th.release">发布日期</span> <span class="sort-arrow" data-arrow="release"></span></th>
                   </tr>
                 </thead>
                 <tbody id="catalog-tbody">
@@ -326,43 +343,43 @@
 
             <div id="empty-state" class="empty-state" hidden>
               <p id="empty-msg">当前筛选条件下暂无匹配模型。</p>
-              <button id="btn-empty-reset" class="btn" type="button">重置所有筛选条件</button>
+              <button id="btn-empty-reset" class="btn" type="button" data-i18n="empty.resetBtn">重置所有筛选条件</button>
             </div>
 
             <div id="list-footer" class="list-footer" hidden>
               <span id="footer-count" class="num"></span>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 <button id="btn-load-more" class="btn" type="button">再加载 60 条</button>
-                <button id="btn-show-all" class="btn subtle" type="button">显示全部</button>
+                <button id="btn-show-all" class="btn subtle" type="button" data-i18n="footer.showAll">显示全部</button>
               </div>
             </div>
           </section>
 
           <!-- VIEW 2: Focused, Compact Open Data & New API Hub (max-width 980px) -->
-          <section id="view-api" class="view-panel" aria-label="开放数据接口与 New API 接入" hidden>
+          <section id="view-api" class="view-panel" aria-label="开放数据接口与 New API 接入" data-i18n-aria="aria.apiSection" hidden>
             <div class="kpi-strip num">
               <div class="kpi-cell">
-                <div class="kpi-k">在售 / 全部官方</div>
-                <div class="kpi-v">435 / 635</div>
+                <div class="kpi-k" data-i18n="kpi.official">在售 / 全部官方</div>
+                <div class="kpi-v">436 / 636</div>
               </div>
               <div class="kpi-cell">
-                <div class="kpi-k">覆盖原厂厂商</div>
+                <div class="kpi-k" data-i18n="kpi.vendors">覆盖原厂厂商</div>
                 <div class="kpi-v">32</div>
               </div>
               <div class="kpi-cell">
-                <div class="kpi-k">含规格与能力</div>
-                <div class="kpi-v">330</div>
+                <div class="kpi-k" data-i18n="kpi.specs">含规格与能力</div>
+                <div class="kpi-v">332</div>
               </div>
               <div class="kpi-cell">
-                <div class="kpi-k">AA v3 实测性能</div>
+                <div class="kpi-k" data-i18n="kpi.perf">AA v3 实测性能</div>
                 <div class="kpi-v">133</div>
               </div>
               <div class="kpi-cell">
-                <div class="kpi-k">渠道参考模型</div>
-                <div class="kpi-v">904</div>
+                <div class="kpi-k" data-i18n="kpi.channels">渠道参考模型</div>
+                <div class="kpi-v">908</div>
               </div>
               <div class="kpi-cell">
-                <div class="kpi-k">峰谷分时模型</div>
+                <div class="kpi-k" data-i18n="kpi.offpeak">峰谷分时模型</div>
                 <div class="kpi-v">6</div>
               </div>
             </div>
@@ -370,9 +387,9 @@
             <!-- Section 1: Open Data (2-Column Compact Grid) -->
             <div class="api-section">
               <div class="api-section-head">
-                <h2>一、通用开放数据接口（Open Data）</h2>
+                <h2 data-i18n="api.sec1Title">一、通用开放数据接口（Open Data）</h2>
               </div>
-              <p class="api-section-desc">
+              <p class="api-section-desc" data-i18n="api.sec1Desc">
                 金额均为每 1M tokens 十进制字符串，同时含原币种与 USD 折算价；未知字段严格省略不填 0；原厂官方价与第三方渠道价分文件隔离。
               </p>
 
@@ -380,64 +397,64 @@
                 <div class="ep-item">
                   <div>
                     <div class="ep-top">
-                      <span class="ep-title-group"><span class="ep-tag accent">INDEX</span><span class="ep-name">元数据与 SHA256 校验索引</span></span>
+                      <span class="ep-title-group"><span class="ep-tag accent">INDEX</span><span class="ep-name" data-i18n="ep.meta.name">元数据与 SHA256 校验索引</span></span>
                     </div>
-                    <p class="ep-desc" style="margin-top:6px;">构建时间、汇率、29 家厂商分片目录及各文件 SHA256 校验和。</p>
+                    <p class="ep-desc" style="margin-top:6px;" data-i18n-tpl="ep.meta.desc" data-count="32">构建时间、汇率、32 家厂商分片目录及各文件 SHA256 校验和。</p>
                   </div>
                   <div class="url-join">
                     <code class="mono" data-rel="api/v1/meta.json">/api/v1/meta.json</code>
-                    <a class="url-open" data-rel-href="api/v1/meta.json" href="./api/v1/meta.json" target="_blank" rel="noopener">打开</a>
-                    <button type="button" data-copy-url>复制</button>
+                    <a class="url-open" data-rel-href="api/v1/meta.json" href="./api/v1/meta.json" target="_blank" rel="noopener" data-i18n="btn.open">打开</a>
+                    <button type="button" data-copy-url data-i18n="btn.copy">复制</button>
                   </div>
                 </div>
 
                 <div class="ep-item ep-featured">
                   <div>
                     <div class="ep-top">
-                      <span class="ep-title-group"><span class="ep-tag accent">推荐</span><span class="ep-name">仅在售官方模型（models-active.json）</span></span>
+                      <span class="ep-title-group"><span class="ep-tag accent" data-i18n="tag.recommended">推荐</span><span class="ep-name" data-i18n="ep.active.name">仅在售官方模型（models-active.json）</span></span>
                     </div>
-                    <p class="ep-desc num" style="margin-top:6px;">共 435 个在售原厂模型，排除已下架历史旧模型，适合生产拉取。</p>
+                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.active.desc" data-count="436">共 436 个在售原厂模型，排除已下架历史旧模型，适合生产拉取。</p>
                   </div>
                   <div class="url-join">
                     <code class="mono" data-rel="api/v1/models-active.json">/api/v1/models-active.json</code>
-                    <a class="url-open" data-rel-href="api/v1/models-active.json" href="./api/v1/models-active.json" target="_blank" rel="noopener">打开</a>
-                    <button type="button" data-copy-url>复制</button>
+                    <a class="url-open" data-rel-href="api/v1/models-active.json" href="./api/v1/models-active.json" target="_blank" rel="noopener" data-i18n="btn.open">打开</a>
+                    <button type="button" data-copy-url data-i18n="btn.copy">复制</button>
                   </div>
                 </div>
 
                 <div class="ep-item">
                   <div>
                     <div class="ep-top">
-                      <span class="ep-title-group"><span class="ep-tag">FULL</span><span class="ep-name">全部官方模型总表（models.json）</span></span>
+                      <span class="ep-title-group"><span class="ep-tag">FULL</span><span class="ep-name" data-i18n="ep.full.name">全部官方模型总表（models.json）</span></span>
                     </div>
-                    <p class="ep-desc num" style="margin-top:6px;">共 635 个原厂官方模型，含历史归档、分时规则与 AA v3 实测。</p>
+                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.full.desc" data-count="636">共 636 个原厂官方模型，含历史归档、分时规则与 AA v3 实测。</p>
                   </div>
                   <div class="url-join">
                     <code class="mono" data-rel="api/v1/models.json">/api/v1/models.json</code>
-                    <a class="url-open" data-rel-href="api/v1/models.json" href="./api/v1/models.json" target="_blank" rel="noopener">打开</a>
-                    <button type="button" data-copy-url>复制</button>
+                    <a class="url-open" data-rel-href="api/v1/models.json" href="./api/v1/models.json" target="_blank" rel="noopener" data-i18n="btn.open">打开</a>
+                    <button type="button" data-copy-url data-i18n="btn.copy">复制</button>
                   </div>
                 </div>
 
                 <div class="ep-item">
                   <div>
                     <div class="ep-top">
-                      <span class="ep-title-group"><span class="ep-tag">CHANNEL</span><span class="ep-name">第三方渠道参考价（channels.json）</span></span>
+                      <span class="ep-title-group"><span class="ep-tag">CHANNEL</span><span class="ep-name" data-i18n="ep.channels.name">第三方渠道参考价（channels.json）</span></span>
                     </div>
-                    <p class="ep-desc num" style="margin-top:6px;">共 904 条聚合商/渠道报价（OpenRouter、DeepInfra、SiliconFlow 等）。</p>
+                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.channels.desc" data-count="908">共 908 条聚合商/渠道报价（OpenRouter、DeepInfra、SiliconFlow 等）。</p>
                   </div>
                   <div class="url-join">
                     <code class="mono" data-rel="api/v1/channels.json">/api/v1/channels.json</code>
-                    <a class="url-open" data-rel-href="api/v1/channels.json" href="./api/v1/channels.json" target="_blank" rel="noopener">打开</a>
-                    <button type="button" data-copy-url>复制</button>
+                    <a class="url-open" data-rel-href="api/v1/channels.json" href="./api/v1/channels.json" target="_blank" rel="noopener" data-i18n="btn.open">打开</a>
+                    <button type="button" data-copy-url data-i18n="btn.copy">复制</button>
                   </div>
                 </div>
 
                 <div class="ep-item ep-wide">
                   <div class="ep-top">
                     <div>
-                      <span class="ep-title-group"><span class="ep-tag teal">SHARD</span><span class="ep-name">按原厂分片（vendors/{vendor}.json）</span></span>
-                      <p class="ep-desc" style="margin-top:4px;">按需仅拉取单个原厂的轻量 JSON 分片（全部 29 家厂商可选）。</p>
+                      <span class="ep-title-group"><span class="ep-tag teal">SHARD</span><span class="ep-name" data-i18n="ep.shard.name">按原厂分片（vendors/{vendor}.json）</span></span>
+                      <p class="ep-desc" style="margin-top:4px;" data-i18n-tpl="ep.shard.desc" data-count="32">按需仅拉取单个原厂的轻量 JSON 分片（全部 32 家厂商可选）。</p>
                     </div>
                     <!-- Custom Popover Vendor Shard Selector -->
                     <div id="vendor-cselect" class="cselect">
@@ -445,47 +462,47 @@
                         <span id="vendor-trigger-text" class="cselect-trigger-text">OpenAI</span>
                         <svg class="cselect-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
                       </button>
-                      <div id="vendor-menu" class="cselect-menu" role="listbox" aria-label="选择原厂分片"></div>
+                      <div id="vendor-menu" class="cselect-menu" role="listbox" aria-label="选择原厂分片" data-i18n-aria="aria.vendorShard"></div>
                     </div>
                   </div>
                   <div class="url-join">
                     <code id="api-vendor-url" class="mono" data-rel="api/v1/vendors/openai.json">/api/v1/vendors/openai.json</code>
-                    <a id="api-vendor-open" class="url-open" href="./api/v1/vendors/openai.json" target="_blank" rel="noopener">打开</a>
-                    <button type="button" data-copy-url>复制</button>
+                    <a id="api-vendor-open" class="url-open" href="./api/v1/vendors/openai.json" target="_blank" rel="noopener" data-i18n="btn.open">打开</a>
+                    <button type="button" data-copy-url data-i18n="btn.copy">复制</button>
                   </div>
                 </div>
 
                 <div class="ep-item">
                   <div>
                     <div class="ep-top">
-                      <span class="ep-title-group"><span class="ep-tag">CALENDAR</span><span class="ep-name">法定节假日日历（calendars.json）</span></span>
+                      <span class="ep-title-group"><span class="ep-tag">CALENDAR</span><span class="ep-name" data-i18n="ep.cal.name">法定节假日日历（calendars.json）</span></span>
                     </div>
-                    <p class="ep-desc" style="margin-top:6px;">用于解析分时定价中的 exclude_holidays 节假日豁免规则。</p>
+                    <p class="ep-desc" style="margin-top:6px;" data-i18n="ep.cal.desc">用于解析分时定价中的 exclude_holidays 节假日豁免规则。</p>
                   </div>
                   <div class="url-join">
                     <code class="mono" data-rel="api/v1/calendars.json">/api/v1/calendars.json</code>
-                    <a class="url-open" data-rel-href="api/v1/calendars.json" href="./api/v1/calendars.json" target="_blank" rel="noopener">打开</a>
-                    <button type="button" data-copy-url>复制</button>
+                    <a class="url-open" data-rel-href="api/v1/calendars.json" href="./api/v1/calendars.json" target="_blank" rel="noopener" data-i18n="btn.open">打开</a>
+                    <button type="button" data-copy-url data-i18n="btn.copy">复制</button>
                   </div>
                 </div>
 
                 <div class="ep-item">
                   <div>
                     <div class="ep-top">
-                      <span class="ep-title-group"><span class="ep-tag">EXPORT</span><span class="ep-name">表格与可读文档（CSV / Markdown）</span></span>
+                      <span class="ep-title-group"><span class="ep-tag">EXPORT</span><span class="ep-name" data-i18n="ep.export.name">表格与可读文档（CSV / Markdown）</span></span>
                     </div>
-                    <p class="ep-desc" style="margin-top:6px;">适合 Excel 直接分析，或直接投喂 AI Agent / RAG 知识库。</p>
+                    <p class="ep-desc" style="margin-top:6px;" data-i18n="ep.export.desc">适合 Excel 直接分析，或直接投喂 AI Agent / RAG 知识库。</p>
                   </div>
                   <div style="display:grid;gap:6px;">
                     <div class="url-join">
                       <code class="mono" data-rel="api/v1/pricing.csv">/api/v1/pricing.csv</code>
-                      <a class="url-open" data-rel-href="api/v1/pricing.csv" href="./api/v1/pricing.csv" target="_blank" rel="noopener">下载</a>
-                      <button type="button" data-copy-url>复制</button>
+                      <a class="url-open" data-rel-href="api/v1/pricing.csv" href="./api/v1/pricing.csv" target="_blank" rel="noopener" data-i18n="btn.download">下载</a>
+                      <button type="button" data-copy-url data-i18n="btn.copy">复制</button>
                     </div>
                     <div class="url-join">
                       <code class="mono" data-rel="PRICING.md">/PRICING.md</code>
-                      <a class="url-open" data-rel-href="PRICING.md" href="./PRICING.md" target="_blank" rel="noopener">打开</a>
-                      <button type="button" data-copy-url>复制</button>
+                      <a class="url-open" data-rel-href="PRICING.md" href="./PRICING.md" target="_blank" rel="noopener" data-i18n="btn.open">打开</a>
+                      <button type="button" data-copy-url data-i18n="btn.copy">复制</button>
                     </div>
                   </div>
                 </div>
@@ -494,13 +511,13 @@
               <!-- Integrated Dark Code Frame -->
               <div class="code-frame">
                 <div class="code-bar">
-                  <div id="code-tabs" class="code-tabs" role="tablist" aria-label="拉取示例语言">
+                  <div id="code-tabs" class="code-tabs" role="tablist" aria-label="拉取示例语言" data-i18n-aria="aria.codeLang">
                     <button class="code-tab" type="button" data-lang="curl" aria-pressed="true">curl</button>
                     <button class="code-tab" type="button" data-lang="python" aria-pressed="false">Python</button>
                     <button class="code-tab" type="button" data-lang="node" aria-pressed="false">Node.js</button>
                     <button class="code-tab" type="button" data-lang="cdn" aria-pressed="false">jsDelivr CDN</button>
                   </div>
-                  <button id="btn-copy-snippet" class="code-copy-btn" type="button">复制代码</button>
+                  <button id="btn-copy-snippet" class="code-copy-btn" type="button" data-i18n="btn.copyCode">复制代码</button>
                 </div>
                 <pre id="code-snippet" class="code-pre"></pre>
               </div>
@@ -509,20 +526,20 @@
             <!-- Section 2: New API Integration -->
             <div class="api-section">
               <div class="api-section-head">
-                <h2>二、New API「获取上游价格 → 选择价格来源」专用接口</h2>
+                <h2 data-i18n="api.sec2Title">二、New API「获取上游价格 → 选择价格来源」专用接口</h2>
               </div>
               <div class="guide-card">
                 <div class="guide-row">
                   <span class="step-num num">1</span>
-                  <span>打开 New API 管理后台的<strong>「获取上游价格 → 选择价格来源」</strong>弹窗。</span>
+                  <span id="guide-step-1">打开 New API 管理后台的<strong>「获取上游价格 → 选择价格来源」</strong>弹窗。</span>
                 </div>
                 <div class="guide-row">
                   <span class="step-num num">2</span>
-                  <span><strong>方式 A（custom 预设，推荐）：</strong>同步端点选 <code class="inline-code mono">custom</code>，直接粘贴下方完整 URL（或左侧填 <code class="inline-code mono" id="base-origin">当前站点根地址</code>，右侧填 <code class="inline-code mono">/api/newapi/ratio_config-v1-base.json</code>）。</span>
+                  <span id="guide-step-2"><strong>方式 A（custom 预设，推荐）：</strong>同步端点选 <code class="inline-code mono">custom</code>，直接粘贴下方完整 URL（或左侧填 <code class="inline-code mono" id="base-origin">当前站点根地址</code>，右侧填 <code class="inline-code mono">/api/newapi/ratio_config-v1-base.json</code>）。</span>
                 </div>
                 <div class="guide-row">
                   <span class="step-num num">3</span>
-                  <span><strong>方式 B（标准端点）：</strong>左侧填 <code class="inline-code mono" id="base-origin-2">当前站点根地址</code>，同步端点选 <code class="inline-code mono">ratio_config</code> 或 <code class="inline-code mono">pricing</code>。</span>
+                  <span id="guide-step-3"><strong>方式 B（标准端点）：</strong>左侧填 <code class="inline-code mono" id="base-origin-2">当前站点根地址</code>，同步端点选 <code class="inline-code mono">ratio_config</code> 或 <code class="inline-code mono">pricing</code>。</span>
                 </div>
               </div>
 
@@ -530,68 +547,68 @@
                 <div class="ep-item ep-featured">
                   <div>
                     <div class="ep-top">
-                      <span class="ep-title-group"><span class="ep-tag accent">推荐 V1</span><span class="ep-name">纯原厂 v1 计费表达式预设</span></span>
+                      <span class="ep-title-group"><span class="ep-tag accent" data-i18n="tag.recV1">推荐 V1</span><span class="ep-name" data-i18n="ep.v1base.name">纯原厂 v1 计费表达式预设</span></span>
                     </div>
-                    <p class="ep-desc num" style="margin-top:6px;">共 644 个原厂模型，完整支持峰谷分时与节假日规则。</p>
+                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.v1base.desc" data-count="645">共 645 个原厂模型，完整支持峰谷分时与节假日规则。</p>
                   </div>
                   <div class="url-join">
                     <code class="mono" data-rel="api/newapi/ratio_config-v1-base.json">/api/newapi/ratio_config-v1-base.json</code>
-                    <a class="url-open" data-rel-href="api/newapi/ratio_config-v1-base.json" href="./api/newapi/ratio_config-v1-base.json" target="_blank" rel="noopener">打开</a>
-                    <button type="button" data-copy-url>复制</button>
+                    <a class="url-open" data-rel-href="api/newapi/ratio_config-v1-base.json" href="./api/newapi/ratio_config-v1-base.json" target="_blank" rel="noopener" data-i18n="btn.open">打开</a>
+                    <button type="button" data-copy-url data-i18n="btn.copy">复制</button>
                   </div>
                 </div>
 
                 <div class="ep-item">
                   <div>
                     <div class="ep-top">
-                      <span class="ep-title-group"><span class="ep-tag teal">ACTIVE</span><span class="ep-name">仅现行在售原厂模型 v1 预设</span></span>
+                      <span class="ep-title-group"><span class="ep-tag teal">ACTIVE</span><span class="ep-name" data-i18n="ep.v1active.name">仅现行在售原厂模型 v1 预设</span></span>
                     </div>
-                    <p class="ep-desc num" style="margin-top:6px;">共 444 个在售原厂模型，不含已下架历史条目。</p>
+                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.v1active.desc" data-count="445">共 445 个在售原厂模型，不含已下架历史条目。</p>
                   </div>
                   <div class="url-join">
                     <code class="mono" data-rel="api/newapi/ratio_config-v1-active.json">/api/newapi/ratio_config-v1-active.json</code>
-                    <a class="url-open" data-rel-href="api/newapi/ratio_config-v1-active.json" href="./api/newapi/ratio_config-v1-active.json" target="_blank" rel="noopener">打开</a>
-                    <button type="button" data-copy-url>复制</button>
+                    <a class="url-open" data-rel-href="api/newapi/ratio_config-v1-active.json" href="./api/newapi/ratio_config-v1-active.json" target="_blank" rel="noopener" data-i18n="btn.open">打开</a>
+                    <button type="button" data-copy-url data-i18n="btn.copy">复制</button>
                   </div>
                 </div>
 
                 <div class="ep-item">
                   <div>
                     <div class="ep-top">
-                      <span class="ep-title-group"><span class="ep-tag">HYBRID</span><span class="ep-name">混合兼容预设</span></span>
+                      <span class="ep-title-group"><span class="ep-tag">HYBRID</span><span class="ep-name" data-i18n="ep.hybrid.name">混合兼容预设</span></span>
                     </div>
-                    <p class="ep-desc num" style="margin-top:6px;">共 644 个模型（常规数字倍率 + 分时表达式混合）。</p>
+                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.hybrid.desc" data-count="645">共 645 个模型（常规数字倍率 + 分时表达式混合）。</p>
                   </div>
                   <div class="url-join">
                     <code class="mono" data-rel="api/newapi/ratio_config-hybrid.json">/api/newapi/ratio_config-hybrid.json</code>
-                    <a class="url-open" data-rel-href="api/newapi/ratio_config-hybrid.json" href="./api/newapi/ratio_config-hybrid.json" target="_blank" rel="noopener">打开</a>
-                    <button type="button" data-copy-url>复制</button>
+                    <a class="url-open" data-rel-href="api/newapi/ratio_config-hybrid.json" href="./api/newapi/ratio_config-hybrid.json" target="_blank" rel="noopener" data-i18n="btn.open">打开</a>
+                    <button type="button" data-copy-url data-i18n="btn.copy">复制</button>
                   </div>
                 </div>
 
                 <div class="ep-item">
                   <div>
                     <div class="ep-top">
-                      <span class="ep-title-group"><span class="ep-tag">CLASSIC</span><span class="ep-name">经典数字倍率预设</span></span>
+                      <span class="ep-title-group"><span class="ep-tag">CLASSIC</span><span class="ep-name" data-i18n="ep.classic.name">经典数字倍率预设</span></span>
                     </div>
-                    <p class="ep-desc num" style="margin-top:6px;">共 644 个模型（model_ratio / completion_ratio / cache_ratio）。</p>
+                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.classic.desc" data-count="645">共 645 个模型（model_ratio / completion_ratio / cache_ratio）。</p>
                   </div>
                   <div class="url-join">
                     <code class="mono" data-rel="api/newapi/ratio_config-ratio.json">/api/newapi/ratio_config-ratio.json</code>
-                    <a class="url-open" data-rel-href="api/newapi/ratio_config-ratio.json" href="./api/newapi/ratio_config-ratio.json" target="_blank" rel="noopener">打开</a>
-                    <button type="button" data-copy-url>复制</button>
+                    <a class="url-open" data-rel-href="api/newapi/ratio_config-ratio.json" href="./api/newapi/ratio_config-ratio.json" target="_blank" rel="noopener" data-i18n="btn.open">打开</a>
+                    <button type="button" data-copy-url data-i18n="btn.copy">复制</button>
                   </div>
                 </div>
 
                 <div class="ep-item ep-wide">
                   <div class="ep-top">
-                    <span class="ep-title-group"><span class="ep-tag">STANDARD</span><span class="ep-name">标准 /api/pricing 端点</span></span>
-                    <span class="ep-desc num">共 644 个模型（适配 New API 标准 pricing 同步）</span>
+                    <span class="ep-title-group"><span class="ep-tag">STANDARD</span><span class="ep-name" data-i18n="ep.std.name">标准 /api/pricing 端点</span></span>
+                    <span class="ep-desc num" data-i18n-tpl="ep.std.desc" data-count="645">共 645 个模型（适配 New API 标准 pricing 同步）</span>
                   </div>
                   <div class="url-join">
                     <code class="mono" data-rel="api/pricing">/api/pricing</code>
-                    <a class="url-open" data-rel-href="api/pricing" href="./api/pricing" target="_blank" rel="noopener">打开</a>
-                    <button type="button" data-copy-url>复制</button>
+                    <a class="url-open" data-rel-href="api/pricing" href="./api/pricing" target="_blank" rel="noopener" data-i18n="btn.open">打开</a>
+                    <button type="button" data-copy-url data-i18n="btn.copy">复制</button>
                   </div>
                 </div>
               </div>
@@ -616,13 +633,13 @@
         </div>
       </div>
       <div class="drawer-nav">
-        <button id="drawer-prev" class="icon-btn" type="button" title="上一个模型 (↑)" aria-label="上一个模型">
+        <button id="drawer-prev" class="icon-btn" type="button" title="上一个模型 (↑)" aria-label="上一个模型" data-i18n-title="drawer.prevTitle" data-i18n-aria="drawer.prevAria">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6" /></svg>
         </button>
-        <button id="drawer-next" class="icon-btn" type="button" title="下一个模型 (↓)" aria-label="下一个模型">
+        <button id="drawer-next" class="icon-btn" type="button" title="下一个模型 (↓)" aria-label="下一个模型" data-i18n-title="drawer.nextTitle" data-i18n-aria="drawer.nextAria">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
         </button>
-        <button id="drawer-close" class="icon-btn" type="button" title="关闭 (Esc)" aria-label="关闭详情">
+        <button id="drawer-close" class="icon-btn" type="button" title="关闭 (Esc)" aria-label="关闭详情" data-i18n-title="drawer.closeTitle" data-i18n-aria="drawer.closeAria">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
         </button>
       </div>
@@ -630,19 +647,19 @@
     <div id="drawer-body" class="drawer-body"></div>
     <div class="drawer-foot">
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button id="drawer-copy-id" class="btn primary sm" type="button">复制模型 ID</button>
-        <button id="drawer-compare-toggle" class="btn sm" type="button">加入对比</button>
+        <button id="drawer-copy-id" class="btn primary sm" type="button" data-i18n="drawer.copyId">复制模型 ID</button>
+        <button id="drawer-compare-toggle" class="btn sm" type="button" data-i18n="drawer.addCompare">加入对比</button>
       </div>
-      <a id="drawer-json-link" class="btn subtle sm" href="./api/v1/models.json" target="_blank" rel="noopener">查看原始 JSON →</a>
+      <a id="drawer-json-link" class="btn subtle sm" href="./api/v1/models.json" target="_blank" rel="noopener" data-i18n="drawer.viewJson">查看原始 JSON →</a>
     </div>
   </aside>
 
   <!-- Floating Compare Tray -->
-  <div id="compare-tray" class="compare-tray" role="region" aria-label="模型对比栏">
+  <div id="compare-tray" class="compare-tray" role="region" aria-label="模型对比栏" data-i18n-aria="aria.compareTray">
     <span id="compare-tray-info" class="compare-tray-info num">已选 0 / 4 个模型</span>
     <div style="display:flex;align-items:center;gap:6px;">
-      <button id="btn-open-compare" class="btn-tray" type="button">横向对比</button>
-      <button id="btn-clear-compare" class="btn-tray-ghost" type="button">清空</button>
+      <button id="btn-open-compare" class="btn-tray" type="button" data-i18n="compare.open">横向对比</button>
+      <button id="btn-clear-compare" class="btn-tray-ghost" type="button" data-i18n="compare.clear">清空</button>
     </div>
   </div>
 
@@ -651,10 +668,10 @@
     <div class="modal-card">
       <div class="drawer-head">
         <div>
-          <div id="compare-modal-title" class="drawer-title">模型横向对比</div>
-          <div class="drawer-sub">高亮项代表当前对比组中更低价格、更大上下文或更快实测吞吐</div>
+          <div id="compare-modal-title" class="drawer-title" data-i18n="compare.title">模型横向对比</div>
+          <div class="drawer-sub" data-i18n="compare.sub">高亮项代表当前对比组中更低价格、更大上下文或更快实测吞吐</div>
         </div>
-        <button id="compare-modal-close" class="icon-btn" type="button" aria-label="关闭对比弹窗">
+        <button id="compare-modal-close" class="icon-btn" type="button" aria-label="关闭对比弹窗" data-i18n-aria="aria.closeCompare">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
         </button>
       </div>
@@ -665,6 +682,6 @@
   <!-- Floating Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="./site/app.js?v=4"></script>
+  <script src="./site/app.js?v=5"></script>
 </body>
 </html>

@@ -6,6 +6,17 @@
   const DASH = "\u2014";
   const DASH_HTML = `<span class="dash">${DASH}</span>`;
 
+  const LANG_STORAGE_KEY = "pricemap_lang";
+
+  const FLAG_ZH_SVG = `<svg class="lang-flag" viewBox="0 0 24 18" width="20" height="15" aria-hidden="true"><rect width="24" height="18" fill="#DE2910"/><polygon fill="#FFDE00" points="4.8,2.6 5.42,4.52 7.44,4.52 5.81,5.7 6.43,7.62 4.8,6.44 3.17,7.62 3.79,5.7 2.16,4.52 4.18,4.52"/><polygon fill="#FFDE00" points="9.5,1.55 9.72,2.19 10.4,2.21 9.86,2.62 10.06,3.27 9.5,2.88 8.94,3.27 9.14,2.62 8.6,2.21 9.28,2.19"/><polygon fill="#FFDE00" points="11.1,3.35 11.32,3.99 12.0,4.01 11.46,4.42 11.66,5.07 11.1,4.68 10.54,5.07 10.74,4.42 10.2,4.01 10.88,3.99"/><polygon fill="#FFDE00" points="11.1,5.85 11.32,6.49 12.0,6.51 11.46,6.92 11.66,7.57 11.1,7.18 10.54,7.57 10.74,6.92 10.2,6.51 10.88,6.49"/><polygon fill="#FFDE00" points="9.5,7.65 9.72,8.29 10.4,8.31 9.86,8.72 10.06,9.37 9.5,8.98 8.94,9.37 9.14,8.72 8.6,8.31 9.28,8.29"/><rect x="0.5" y="0.5" width="23" height="17" rx="2" fill="none" stroke="rgba(15,23,42,0.14)" stroke-width="1"/></svg>`;
+
+  const FLAG_EN_SVG = `<svg class="lang-flag" viewBox="0 0 24 18" width="20" height="15" aria-hidden="true"><rect width="24" height="18" fill="#012169"/><path d="M0,0 L24,18 M24,0 L0,18" stroke="#FFFFFF" stroke-width="3.6"/><path d="M0,0 L24,18 M24,0 L0,18" stroke="#C8102E" stroke-width="1.5"/><path d="M12,0 V18 M0,9 H24" stroke="#FFFFFF" stroke-width="5.2"/><path d="M12,0 V18 M0,9 H24" stroke="#C8102E" stroke-width="3"/><rect x="0.5" y="0.5" width="23" height="17" rx="2" fill="none" stroke="rgba(15,23,42,0.14)" stroke-width="1"/></svg>`;
+
+  const LANG_META = {
+    zh: { code: "ZH", label: "简体中文", htmlLang: "zh-CN", svg: FLAG_ZH_SVG },
+    en: { code: "EN", label: "English", htmlLang: "en", svg: FLAG_EN_SVG },
+  };
+
   const CHANNEL_NAMES = {
     "openrouter": "OpenRouter",
     "deepinfra": "DeepInfra",
@@ -22,6 +33,370 @@
     "sambanova": "SambaNova",
     "arcee": "Arcee AI",
     "mistral": "Mistral (渠道)",
+  };
+
+  const CHANNEL_NAMES_EN = {
+    "openrouter": "OpenRouter",
+    "deepinfra": "DeepInfra",
+    "novita": "Novita AI",
+    "siliconflow": "SiliconFlow",
+    "alibaba-qwen": "Alibaba Cloud (Channel)",
+    "iflytek-spark": "iFlytek Spark",
+    "together-ai": "Together AI",
+    "nebius-token-factory": "Nebius",
+    "baidu-qianfan": "Baidu Qianfan",
+    "fireworks-ai": "Fireworks AI",
+    "tencent-hunyuan": "Tencent Hunyuan",
+    "bytedance-ark": "ByteDance Ark",
+    "sambanova": "SambaNova",
+    "arcee": "Arcee AI",
+    "mistral": "Mistral (Channel)",
+  };
+
+  const VENDOR_NAMES_EN = {
+    "alibaba-qwen": "Alibaba Cloud / Qwen",
+    "zhipu": "Zhipu AI / GLM",
+    "minimax-cn": "MiniMax (CN)",
+    "bytedance-ark": "ByteDance Ark / Doubao Seed",
+    "tencent-hunyuan": "Tencent Hunyuan",
+    "stepfun": "StepFun",
+    "baidu-qianfan": "Baidu Qianfan / ERNIE",
+    "iflytek-spark": "iFlytek Spark",
+    "baichuan": "Baichuan",
+    "ant-ling": "Ant Group / inclusionAI Ling",
+    "xiaomi-mimo": "Xiaomi / MiMo",
+    "meituan-longcat": "Meituan / LongCat",
+    "siliconflow": "SiliconFlow",
+  };
+
+  const I18N = {
+    zh: {
+      "doc.title": "PriceMap · 公开模型价格与规格库 · Open Data & New API 上游源",
+      "doc.desc": "每日自动同步全球主流 AI 原厂官方定价、上下文规格、能力标签、峰谷分时优惠与 Artificial Analysis v3 实测吞吐，同时提供开放 JSON/CSV 与 New API 上游价格源。",
+      "aria.toggleSidebar": "展开或收起筛选侧边栏",
+      "title.toggleSidebar": "收起 / 展开侧边栏 ( [ )",
+      "brand.sub": "公开模型价格与规格库",
+      "search.placeholder": "搜索模型 ID、原厂厂商、渠道或能力…",
+      "search.aria": "搜索模型",
+      "search.clear": "清空搜索",
+      "fx.title": "数据每日自动同步；点击币种切换可按此汇率实时折算",
+      "lang.aria": "切换语言（当前：简体中文）",
+      "lang.title": "切换语言：简体中文 / English",
+      "lang.menuAria": "选择语言",
+      "aria.sidebar": "视图与筛选侧边栏",
+      "sb.mobileHead": "导航与条件筛选",
+      "aria.closeSidebar": "关闭侧边栏",
+      "sb.views": "工作视图",
+      "aria.mainNav": "主导航",
+      "nav.catalog": "模型价格与规格库",
+      "nav.api": "开放接口 & New API",
+      "sb.basis": "定价口径",
+      "sb.resetAll": "重置全部",
+      "basis.official": "原厂官方",
+      "basis.channel": "第三方渠道",
+      "sb.includeLegacy": "含已下架旧模型",
+      "sb.capabilities": "能力与特征",
+      "cap.reasoning": "深度推理",
+      "cap.vision": "视觉图像",
+      "cap.tools": "工具调用",
+      "cap.structured": "结构化输出",
+      "cap.cache": "提示词缓存",
+      "cap.offpeak": "峰谷分时",
+      "cap.perf": "AA v3 实测",
+      "sb.minContext": "最小上下文窗口",
+      "ctx.any": "不限",
+      "sb.columns": "自定义展示列",
+      "col.cache": "缓存读 / 写价",
+      "col.context": "上下文 / 最大输出",
+      "col.caps": "核心能力标签",
+      "col.perf": "AA v3 吞吐速度",
+      "col.release": "独立发布日期列",
+      "sb.vendorsOfficial": "原厂厂商",
+      "sb.vendorsChannel": "第三方渠道来源",
+      "sb.clearSelected": "清空已选",
+      "sb.vendorSearchPlaceholder": "筛选厂商或渠道…",
+      "aria.vendorList": "厂商或渠道筛选",
+      "sb.noVendorMatch": "无匹配来源",
+      "sheet.catalogTitle": "公开模型价格与规格库",
+      "sheet.apiTitle": "开放数据接口 & New API 上游价格源",
+      "btn.switchToApi": "API 与 New API 接入",
+      "btn.switchToCatalog": "浏览模型价格库",
+      "action.filters": "筛选",
+      "aria.currency": "计价币种",
+      "currency.native": "原币种",
+      "aria.sort": "排序方式",
+      "action.exportCsv": "导出 CSV",
+      "action.exportCsvTitle": "将当前筛选结果导出为 UTF-8 CSV 表格",
+      "action.backCatalog": "← 返回模型价格与规格库",
+      "aria.catalogSection": "模型价格与规格列表",
+      "aria.scopeTabs": "数据范围快捷视图",
+      "tab.activeOfficial": "在售官方模型",
+      "tab.allOfficial": "全部官方含归档",
+      "tab.channel": "第三方渠道参考价",
+      "tab.offpeak": "峰谷分时优惠",
+      "tab.perf": "含 AA v3 实测",
+      "status.loading": "正在加载公开定价数据…",
+      "status.loadingChannels": "正在加载第三方渠道参考报价（channels.json）…",
+      "catalog.hint": "按发布时间最新优先 · 点击任意行查看详情与费用试算 · 勾选最多 4 项横向对比",
+      "aria.catalogTable": "模型定价与规格明细表",
+      "aria.selectCompare": "勾选对比",
+      "th.model": "模型与来源",
+      "th.input": "输入 / 1M",
+      "th.output": "输出 / 1M",
+      "th.cache": "缓存读 / 写",
+      "th.context": "上下文 / 输出",
+      "th.caps": "核心能力",
+      "th.perf": "AA v3 速度",
+      "th.release": "发布日期",
+      "empty.default": "当前筛选条件下暂无匹配模型，可放宽条件或切换至第三方渠道视图。",
+      "empty.resetBtn": "重置所有筛选条件",
+      "footer.showAll": "显示全部",
+      "aria.apiSection": "开放数据接口与 New API 接入",
+      "kpi.official": "在售 / 全部官方",
+      "kpi.vendors": "覆盖原厂厂商",
+      "kpi.specs": "含规格与能力",
+      "kpi.perf": "AA v3 实测性能",
+      "kpi.channels": "渠道参考模型",
+      "kpi.offpeak": "峰谷分时模型",
+      "api.sec1Title": "一、通用开放数据接口（Open Data）",
+      "api.sec1Desc": "金额均为每 1M tokens 十进制字符串，同时含原币种与 USD 折算价；未知字段严格省略不填 0；原厂官方价与第三方渠道价分文件隔离。",
+      "ep.meta.name": "元数据与 SHA256 校验索引",
+      "ep.meta.desc": "构建时间、汇率、{n} 家厂商分片目录及各文件 SHA256 校验和。",
+      "tag.recommended": "推荐",
+      "ep.active.name": "仅在售官方模型（models-active.json）",
+      "ep.active.desc": "共 {n} 个在售原厂模型，排除已下架历史旧模型，适合生产拉取。",
+      "ep.full.name": "全部官方模型总表（models.json）",
+      "ep.full.desc": "共 {n} 个原厂官方模型，含历史归档、分时规则与 AA v3 实测。",
+      "ep.channels.name": "第三方渠道参考价（channels.json）",
+      "ep.channels.desc": "共 {n} 条聚合商/渠道报价（OpenRouter、DeepInfra、SiliconFlow 等）。",
+      "ep.shard.name": "按原厂分片（vendors/{vendor}.json）",
+      "ep.shard.desc": "按需仅拉取单个原厂的轻量 JSON 分片（全部 {n} 家厂商可选）。",
+      "aria.vendorShard": "选择原厂分片",
+      "ep.cal.name": "法定节假日日历（calendars.json）",
+      "ep.cal.desc": "用于解析分时定价中的 exclude_holidays 节假日豁免规则。",
+      "ep.export.name": "表格与可读文档（CSV / Markdown）",
+      "ep.export.desc": "适合 Excel 直接分析，或直接投喂 AI Agent / RAG 知识库。",
+      "btn.open": "打开",
+      "btn.download": "下载",
+      "btn.copy": "复制",
+      "btn.copied": "已复制",
+      "aria.codeLang": "拉取示例语言",
+      "btn.copyCode": "复制代码",
+      "api.sec2Title": "二、New API「获取上游价格 → 选择价格来源」专用接口",
+      "tag.recV1": "推荐 V1",
+      "ep.v1base.name": "纯原厂 v1 计费表达式预设",
+      "ep.v1base.desc": "共 {n} 个原厂模型，完整支持峰谷分时与节假日规则。",
+      "ep.v1active.name": "仅现行在售原厂模型 v1 预设",
+      "ep.v1active.desc": "共 {n} 个在售原厂模型，不含已下架历史条目。",
+      "ep.hybrid.name": "混合兼容预设",
+      "ep.hybrid.desc": "共 {n} 个模型（常规数字倍率 + 分时表达式混合）。",
+      "ep.classic.name": "经典数字倍率预设",
+      "ep.classic.desc": "共 {n} 个模型（model_ratio / completion_ratio / cache_ratio）。",
+      "ep.std.name": "标准 /api/pricing 端点",
+      "ep.std.desc": "共 {n} 个模型（适配 New API 标准 pricing 同步）",
+      "drawer.prevTitle": "上一个模型 (↑)",
+      "drawer.prevAria": "上一个模型",
+      "drawer.nextTitle": "下一个模型 (↓)",
+      "drawer.nextAria": "下一个模型",
+      "drawer.closeTitle": "关闭 (Esc)",
+      "drawer.closeAria": "关闭详情",
+      "drawer.copyId": "复制模型 ID",
+      "drawer.addCompare": "加入对比",
+      "drawer.removeCompare": "移出对比",
+      "drawer.viewJson": "查看原始 JSON →",
+      "aria.compareTray": "模型对比栏",
+      "compare.open": "横向对比",
+      "compare.clear": "清空",
+      "compare.title": "模型横向对比",
+      "compare.sub": "高亮项代表当前对比组中更低价格、更大上下文或更快实测吞吐",
+      "aria.closeCompare": "关闭对比弹窗",
+      "toast.copyFail": "复制失败，请手动选中复制",
+      "toast.copiedUrl": "已复制完整接口 URL",
+      "toast.copiedSnippet": "已复制示例代码",
+      "toast.emptyCsv": "当前列表为空，无可导出数据",
+      "toast.need2Compare": "请至少勾选 2 个模型后再对比",
+    },
+    en: {
+      "doc.title": "PriceMap · Public AI Model Pricing & Specs · Open Data & New API",
+      "doc.desc": "Daily auto-synced official AI model pricing, context windows, capabilities, off-peak schedules, and Artificial Analysis v3 benchmarks — with Open Data JSON/CSV and New API upstream feeds.",
+      "aria.toggleSidebar": "Toggle filter sidebar",
+      "title.toggleSidebar": "Collapse / expand sidebar ( [ )",
+      "brand.sub": "Public Model Pricing & Specs",
+      "search.placeholder": "Search model ID, vendor, channel, or capability…",
+      "search.aria": "Search models",
+      "search.clear": "Clear search",
+      "fx.title": "Synced daily; switch currency below to convert using this FX rate",
+      "lang.aria": "Switch language (Current: English)",
+      "lang.title": "Switch Language: English / 简体中文",
+      "lang.menuAria": "Select language",
+      "aria.sidebar": "Navigation and filter sidebar",
+      "sb.mobileHead": "Navigation & Filters",
+      "aria.closeSidebar": "Close sidebar",
+      "sb.views": "Views",
+      "aria.mainNav": "Primary navigation",
+      "nav.catalog": "Model Pricing & Specs",
+      "nav.api": "Open Data & New API",
+      "sb.basis": "Pricing Basis",
+      "sb.resetAll": "Reset all",
+      "basis.official": "Official",
+      "basis.channel": "Channels",
+      "sb.includeLegacy": "Include legacy models",
+      "sb.capabilities": "Capabilities",
+      "cap.reasoning": "Reasoning",
+      "cap.vision": "Vision",
+      "cap.tools": "Tool Use",
+      "cap.structured": "Structured",
+      "cap.cache": "Prompt Cache",
+      "cap.offpeak": "Off-Peak",
+      "cap.perf": "AA v3 Bench",
+      "sb.minContext": "Min Context Window",
+      "ctx.any": "Any",
+      "sb.columns": "Visible Columns",
+      "col.cache": "Cache Read / Write",
+      "col.context": "Context / Max Out",
+      "col.caps": "Capabilities",
+      "col.perf": "AA v3 Speed",
+      "col.release": "Release Date Column",
+      "sb.vendorsOfficial": "Official Vendors",
+      "sb.vendorsChannel": "Channel Providers",
+      "sb.clearSelected": "Clear",
+      "sb.vendorSearchPlaceholder": "Filter vendors or channels…",
+      "aria.vendorList": "Filter by vendor or channel",
+      "sb.noVendorMatch": "No matching sources",
+      "sheet.catalogTitle": "Public Model Pricing & Specs",
+      "sheet.apiTitle": "Open Data Feeds & New API Upstream",
+      "btn.switchToApi": "API & New API",
+      "btn.switchToCatalog": "Model Catalog",
+      "action.filters": "Filters",
+      "aria.currency": "Display currency",
+      "currency.native": "Native",
+      "aria.sort": "Sort order",
+      "action.exportCsv": "Export CSV",
+      "action.exportCsvTitle": "Export current filtered list as UTF-8 CSV",
+      "action.backCatalog": "← Back to Model Catalog",
+      "aria.catalogSection": "Model pricing and specs list",
+      "aria.scopeTabs": "Quick dataset scope tabs",
+      "tab.activeOfficial": "Active Official",
+      "tab.allOfficial": "All Official",
+      "tab.channel": "Channel Quotes",
+      "tab.offpeak": "Off-Peak Pricing",
+      "tab.perf": "AA v3 Bench",
+      "status.loading": "Loading public pricing catalog…",
+      "status.loadingChannels": "Loading third-party channel quotes (channels.json)…",
+      "catalog.hint": "Newest first · Click any row for details & cost calculator · Check up to 4 to compare",
+      "aria.catalogTable": "Model pricing and specifications table",
+      "aria.selectCompare": "Select to compare",
+      "th.model": "Model & Source",
+      "th.input": "Input / 1M",
+      "th.output": "Output / 1M",
+      "th.cache": "Cache R / W",
+      "th.context": "Context / Out",
+      "th.caps": "Capabilities",
+      "th.perf": "AA v3 Speed",
+      "th.release": "Released",
+      "empty.default": "No matching models found. Try broadening filters or switching to Channel Quotes.",
+      "empty.resetBtn": "Reset all filters",
+      "footer.showAll": "Show all",
+      "aria.apiSection": "Open Data APIs and New API integration",
+      "kpi.official": "Active / Official",
+      "kpi.vendors": "Official Vendors",
+      "kpi.specs": "With Specs",
+      "kpi.perf": "AA v3 Bench",
+      "kpi.channels": "Channel Quotes",
+      "kpi.offpeak": "Off-Peak Models",
+      "api.sec1Title": "1. Open Data Endpoints",
+      "api.sec1Desc": "All prices are decimal strings per 1M tokens in both native currency and USD; unknown fields are omitted (never zero); official and third-party channel prices are strictly isolated.",
+      "ep.meta.name": "Metadata & SHA256 Index",
+      "ep.meta.desc": "Build timestamp, FX rate, {n} vendor shards directory, and SHA256 checksums.",
+      "tag.recommended": "POPULAR",
+      "ep.active.name": "Active Official Models (models-active.json)",
+      "ep.active.desc": "{n} active official models, excluding retired legacy entries — ideal for production sync.",
+      "ep.full.name": "Full Official Catalog (models.json)",
+      "ep.full.desc": "{n} official models including legacy archives, off-peak rules, and AA v3 benchmarks.",
+      "ep.channels.name": "Channel Reference Quotes (channels.json)",
+      "ep.channels.desc": "{n} aggregator/channel quotes (OpenRouter, DeepInfra, SiliconFlow, etc.).",
+      "ep.shard.name": "Per-Vendor Shards (vendors/{vendor}.json)",
+      "ep.shard.desc": "Lightweight JSON shard for any single vendor ({n} official vendors available).",
+      "aria.vendorShard": "Select vendor shard",
+      "ep.cal.name": "Holiday Calendars (calendars.json)",
+      "ep.cal.desc": "Public holiday dates used to evaluate exclude_holidays off-peak pricing rules.",
+      "ep.export.name": "Spreadsheets & Docs (CSV / Markdown)",
+      "ep.export.desc": "Ready for Excel analysis or direct ingestion by AI Agents and RAG pipelines.",
+      "btn.open": "Open",
+      "btn.download": "Download",
+      "btn.copy": "Copy",
+      "btn.copied": "Copied",
+      "aria.codeLang": "Code snippet language",
+      "btn.copyCode": "Copy Code",
+      "api.sec2Title": "2. New API Upstream Pricing Endpoints",
+      "tag.recV1": "RECOMMENDED",
+      "ep.v1base.name": "Official v1 Billing Expressions",
+      "ep.v1base.desc": "{n} official models with full off-peak schedule and holiday rule expressions.",
+      "ep.v1active.name": "Active-Only Official v1 Preset",
+      "ep.v1active.desc": "{n} active official models, excluding retired legacy entries.",
+      "ep.hybrid.name": "Hybrid Compatibility Preset",
+      "ep.hybrid.desc": "{n} models combining classic numeric ratios with off-peak expressions.",
+      "ep.classic.name": "Classic Numeric Ratios Preset",
+      "ep.classic.desc": "{n} models (model_ratio / completion_ratio / cache_ratio).",
+      "ep.std.name": "Standard /api/pricing Endpoint",
+      "ep.std.desc": "{n} models (compatible with standard New API pricing sync)",
+      "drawer.prevTitle": "Previous model (↑)",
+      "drawer.prevAria": "Previous model",
+      "drawer.nextTitle": "Next model (↓)",
+      "drawer.nextAria": "Next model",
+      "drawer.closeTitle": "Close (Esc)",
+      "drawer.closeAria": "Close details",
+      "drawer.copyId": "Copy Model ID",
+      "drawer.addCompare": "Compare",
+      "drawer.removeCompare": "Remove",
+      "drawer.viewJson": "View Raw JSON →",
+      "aria.compareTray": "Model comparison tray",
+      "compare.open": "Compare",
+      "compare.clear": "Clear",
+      "compare.title": "Model Comparison",
+      "compare.sub": "Highlighted cells mark the lowest price, largest context, or fastest measured speed",
+      "aria.closeCompare": "Close comparison dialog",
+      "toast.copyFail": "Copy failed — please select and copy manually",
+      "toast.copiedUrl": "Copied full endpoint URL",
+      "toast.copiedSnippet": "Copied code snippet",
+      "toast.emptyCsv": "No rows to export with current filters",
+      "toast.need2Compare": "Select at least 2 models to compare",
+    },
+  };
+
+  const SORT_OPTIONS_BY_LANG = {
+    zh: [
+      { value: "release_desc", label: "发布时间：最新优先" },
+      { value: "input_asc", label: "输入价格：从低到高" },
+      { value: "input_desc", label: "输入价格：从高到低" },
+      { value: "output_asc", label: "输出价格：从低到高" },
+      { value: "output_desc", label: "输出价格：从高到低" },
+      { value: "ctx_desc", label: "上下文窗口：从大到小" },
+      { value: "tps_desc", label: "AA v3 速度：最快优先" },
+      { value: "id_asc", label: "模型 ID：A → Z" },
+    ],
+    en: [
+      { value: "release_desc", label: "Release Date: Newest" },
+      { value: "input_asc", label: "Input Price: Low → High" },
+      { value: "input_desc", label: "Input Price: High → Low" },
+      { value: "output_asc", label: "Output Price: Low → High" },
+      { value: "output_desc", label: "Output Price: High → Low" },
+      { value: "ctx_desc", label: "Context: Largest First" },
+      { value: "tps_desc", label: "AA v3 Speed: Fastest" },
+      { value: "id_asc", label: "Model ID: A → Z" },
+    ],
+  };
+
+  const CAP_KEYS = ["reasoning", "vision", "tools", "structured", "cache", "offpeak", "perf"];
+
+  const ROW_CAP_LABELS = {
+    zh: { reasoning: "推理", vision: "视觉", audio: "音频", tools: "工具", structured: "结构化", doc: "文档" },
+    en: { reasoning: "Reason", vision: "Vision", audio: "Audio", tools: "Tools", structured: "JSON", doc: "Docs" },
+  };
+
+  const MODALITY_LABELS = {
+    zh: { text: "文本", image: "图像", audio: "音频", video: "视频", doc: "文档" },
+    en: { text: "Text", image: "Image", audio: "Audio", video: "Video", doc: "Doc" },
   };
 
   // Self-hosted official MIT vendor brand SVG icons in ./site/icons/{slug}.svg
@@ -121,28 +496,8 @@
     "liquid": ["LQ", 1],
   };
 
-  const SORT_OPTIONS = [
-    { value: "release_desc", label: "发布时间：最新优先" },
-    { value: "input_asc", label: "输入价格：从低到高" },
-    { value: "input_desc", label: "输入价格：从高到低" },
-    { value: "output_asc", label: "输出价格：从低到高" },
-    { value: "output_desc", label: "输出价格：从高到低" },
-    { value: "ctx_desc", label: "上下文窗口：从大到小" },
-    { value: "tps_desc", label: "AA v3 速度：最快优先" },
-    { value: "id_asc", label: "模型 ID：A → Z" },
-  ];
-
-  const CAP_LABELS = {
-    reasoning: "深度推理",
-    vision: "视觉图像",
-    tools: "工具调用",
-    structured: "结构化输出",
-    cache: "提示词缓存",
-    offpeak: "峰谷分时",
-    perf: "AA v3 实测",
-  };
-
   const state = {
+    lang: "zh",
     view: "catalog",
     meta: null,
     fxRate: 7.0,
@@ -206,11 +561,18 @@
     iconSwitchCatalog: $("#icon-switch-catalog"),
     btnBackCatalog: $("#btn-back-catalog"),
     brandHome: $("#brand-home"),
+    langCselect: $("#lang-cselect"),
+    langTrigger: $("#lang-trigger"),
+    langFlagWrap: $("#lang-flag-wrap"),
+    langMenu: $("#lang-menu"),
     fxStampText: $("#fx-stamp-text"),
     sheetTitle: $("#sheet-title"),
     catalogHeadActions: $("#catalog-head-actions"),
     apiHeadActions: $("#api-head-actions"),
     apiSub: $("#api-sub"),
+    guideStep1: $("#guide-step-1"),
+    guideStep2: $("#guide-step-2"),
+    guideStep3: $("#guide-step-3"),
 
     navCatalog: $("#nav-catalog"),
     navApi: $("#nav-api"),
@@ -294,6 +656,159 @@
 
   let toastTimer = null;
 
+  /* ---------- i18n Helpers ---------- */
+
+  function isEn() {
+    return state.lang === "en";
+  }
+
+  function t(key) {
+    const dict = I18N[state.lang] || I18N.zh;
+    return dict[key] !== undefined ? dict[key] : (I18N.zh[key] || key);
+  }
+
+  function getSortOptions() {
+    return SORT_OPTIONS_BY_LANG[state.lang] || SORT_OPTIONS_BY_LANG.zh;
+  }
+
+  function getSourceDisplayName(sourceKey, basis) {
+    if (basis === "channel") {
+      return isEn()
+        ? (CHANNEL_NAMES_EN[sourceKey] || CHANNEL_NAMES[sourceKey] || sourceKey)
+        : (CHANNEL_NAMES[sourceKey] || sourceKey);
+    }
+    if (isEn() && VENDOR_NAMES_EN[sourceKey]) return VENDOR_NAMES_EN[sourceKey];
+    return (state.vendorMap[sourceKey] && state.vendorMap[sourceKey].name) || sourceKey;
+  }
+
+  function formatModalityList(keys) {
+    const map = MODALITY_LABELS[state.lang] || MODALITY_LABELS.zh;
+    return keys.map((k) => map[k] || k);
+  }
+
+  function formatRowCap(key) {
+    const map = ROW_CAP_LABELS[state.lang] || ROW_CAP_LABELS.zh;
+    return map[key] || key;
+  }
+
+  function resolveInitialLang() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const q = (params.get("lang") || "").toLowerCase();
+      if (q === "en" || q === "zh") return q;
+    } catch { /* ignore */ }
+    try {
+      const saved = localStorage.getItem(LANG_STORAGE_KEY);
+      if (saved === "en" || saved === "zh") return saved;
+    } catch { /* ignore */ }
+    return "zh";
+  }
+
+  function renderLangSwitcher(animate = false) {
+    const meta = LANG_META[state.lang] || LANG_META.zh;
+    if (els.langFlagWrap) {
+      els.langFlagWrap.innerHTML = meta.svg;
+      if (animate) {
+        els.langFlagWrap.classList.remove("pop");
+        void els.langFlagWrap.offsetWidth;
+        els.langFlagWrap.classList.add("pop");
+      }
+    }
+    if (els.langTrigger) {
+      els.langTrigger.setAttribute("aria-label", t("lang.aria"));
+      els.langTrigger.setAttribute("title", t("lang.title"));
+    }
+    if (els.langMenu) {
+      els.langMenu.setAttribute("aria-label", t("lang.menuAria"));
+      els.langMenu.innerHTML = ["zh", "en"].map((code) => {
+        const m = LANG_META[code];
+        return `
+          <button class="cselect-opt" type="button" role="option" data-val="${code}" aria-selected="${code === state.lang ? "true" : "false"}">
+            <span class="lang-opt-left">
+              ${m.svg}
+              <span>${escHtml(m.label)}</span>
+              <span class="lang-opt-code mono">${m.code}</span>
+            </span>
+            ${CHECK_SVG}
+          </button>
+        `;
+      }).join("");
+    }
+  }
+
+  function applyStaticI18n() {
+    const meta = LANG_META[state.lang] || LANG_META.zh;
+    document.documentElement.lang = meta.htmlLang;
+    document.title = t("doc.title");
+    const descMeta = $('meta[name="description"]');
+    if (descMeta) descMeta.setAttribute("content", t("doc.desc"));
+
+    $$("[data-i18n]").forEach((el) => {
+      el.textContent = t(el.getAttribute("data-i18n"));
+    });
+    $$("[data-i18n-placeholder]").forEach((el) => {
+      el.setAttribute("placeholder", t(el.getAttribute("data-i18n-placeholder")));
+    });
+    $$("[data-i18n-title]").forEach((el) => {
+      el.setAttribute("title", t(el.getAttribute("data-i18n-title")));
+    });
+    $$("[data-i18n-aria]").forEach((el) => {
+      el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria")));
+    });
+    $$("[data-i18n-tpl]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-tpl");
+      const n = el.getAttribute("data-count") || "";
+      el.textContent = t(key).replace("{n}", n);
+    });
+
+    const base = getBaseUrl();
+    if (els.guideStep1) {
+      els.guideStep1.innerHTML = isEn()
+        ? `Open <strong>Fetch Upstream Pricing → Select Price Source</strong> in the New API Admin Panel.`
+        : `打开 New API 管理后台的<strong>「获取上游价格 → 选择价格来源」</strong>弹窗。`;
+    }
+    if (els.guideStep2) {
+      els.guideStep2.innerHTML = isEn()
+        ? `<strong>Option A (custom preset, recommended):</strong> Choose <code class="inline-code mono">custom</code> and paste any full URL below (or set host to <code class="inline-code mono" id="base-origin">${escHtml(base)}</code> and path to <code class="inline-code mono">/api/newapi/ratio_config-v1-base.json</code>).`
+        : `<strong>方式 A（custom 预设，推荐）：</strong>同步端点选 <code class="inline-code mono">custom</code>，直接粘贴下方完整 URL（或左侧填 <code class="inline-code mono" id="base-origin">${escHtml(base)}</code>，右侧填 <code class="inline-code mono">/api/newapi/ratio_config-v1-base.json</code>）。`;
+      els.baseOrigin = $("#base-origin");
+    }
+    if (els.guideStep3) {
+      els.guideStep3.innerHTML = isEn()
+        ? `<strong>Option B (standard endpoint):</strong> Set host to <code class="inline-code mono" id="base-origin-2">${escHtml(base)}</code> and choose <code class="inline-code mono">ratio_config</code> or <code class="inline-code mono">pricing</code>.`
+        : `<strong>方式 B（标准端点）：</strong>左侧填 <code class="inline-code mono" id="base-origin-2">${escHtml(base)}</code>，同步端点选 <code class="inline-code mono">ratio_config</code> 或 <code class="inline-code mono">pricing</code>。`;
+      els.baseOrigin2 = $("#base-origin-2");
+    }
+  }
+
+  function setLang(nextLang, animate = true) {
+    const normalized = nextLang === "en" ? "en" : "zh";
+    const changed = normalized !== state.lang;
+    state.lang = normalized;
+    try {
+      localStorage.setItem(LANG_STORAGE_KEY, normalized);
+    } catch { /* ignore */ }
+
+    renderLangSwitcher(animate && changed);
+    applyStaticI18n();
+    if (state.meta && Array.isArray(state.meta.vendors)) {
+      populateApiVendorPicker(state.meta.vendors, true);
+    }
+    if (state.meta || state.officialModels.length) {
+      updateStaticCountsFromData();
+    }
+    renderCodeSnippet();
+    if (state.officialModels.length || state.channelModels !== null) {
+      applyAndRender();
+    } else {
+      syncControlsUI();
+      syncAnimatedIndicators();
+    }
+    syncCompareTray();
+    if (state.activeDrawerKey) openDetailDrawer(state.activeDrawerKey);
+    if (state.compareModalOpen) openCompareModal();
+  }
+
   /* ---------- Utilities ---------- */
 
   function escHtml(s) {
@@ -332,7 +847,7 @@
       if (successMsg) showToast(successMsg);
       return true;
     } catch {
-      showToast("复制失败，请手动选中复制");
+      showToast(t("toast.copyFail"));
       return false;
     }
   }
@@ -427,20 +942,20 @@
     if (!Array.isArray(arr) || !arr.length) return [];
     const seen = new Set();
     const out = [];
-    const add = (label) => {
-      if (!seen.has(label)) {
-        seen.add(label);
-        out.push(label);
+    const add = (key) => {
+      if (!seen.has(key)) {
+        seen.add(key);
+        out.push(key);
       }
     };
     for (const raw of arr) {
-      const t = String(raw || "").toLowerCase();
-      if (!t) continue;
-      if (t.includes("text")) add("文本");
-      if (t.includes("image") || t.includes("vision") || t.includes("photo")) add("图像");
-      if (t.includes("audio") || t.includes("speech") || t.includes("voice")) add("音频");
-      if (t.includes("video")) add("视频");
-      if (t.includes("pdf") || t.includes("doc") || t.includes("file") || t.includes("office")) add("文档");
+      const tStr = String(raw || "").toLowerCase();
+      if (!tStr) continue;
+      if (tStr.includes("text")) add("text");
+      if (tStr.includes("image") || tStr.includes("vision") || tStr.includes("photo")) add("image");
+      if (tStr.includes("audio") || tStr.includes("speech") || tStr.includes("voice")) add("audio");
+      if (tStr.includes("video")) add("video");
+      if (tStr.includes("pdf") || tStr.includes("doc") || tStr.includes("file") || tStr.includes("office")) add("doc");
     }
     return out;
   }
@@ -549,14 +1064,15 @@
     }
 
     if (targetCurrency === "USD") {
+      const nativePrefix = isEn() ? "Native" : "原价";
       if (hasPrice(usdRaw)) {
-        const sub = nativeCur !== "USD" && hasPrice(nativeRaw) ? `原价 ${currencySymbol(nativeCur)}${trimDecimal(nativeRaw)}` : null;
+        const sub = nativeCur !== "USD" && hasPrice(nativeRaw) ? `${nativePrefix} ${currencySymbol(nativeCur)}${trimDecimal(nativeRaw)}` : null;
         return { text: `$${trimDecimal(usdRaw)}`, sub, usdNum };
       }
       if (usdNum !== null) {
         return {
           text: `$${formatFloat(usdNum)}`,
-          sub: nativeCur !== "USD" && hasPrice(nativeRaw) ? `原价 ${currencySymbol(nativeCur)}${trimDecimal(nativeRaw)}` : null,
+          sub: nativeCur !== "USD" && hasPrice(nativeRaw) ? `${nativePrefix} ${currencySymbol(nativeCur)}${trimDecimal(nativeRaw)}` : null,
           usdNum,
         };
       }
@@ -568,7 +1084,8 @@
     }
     if (usdNum !== null) {
       const cnyVal = usdNum * state.fxRate;
-      const sub = hasPrice(nativeRaw) ? `原价 ${currencySymbol(nativeCur)}${trimDecimal(nativeRaw)}` : null;
+      const nativePrefix = isEn() ? "Native" : "原价";
+      const sub = hasPrice(nativeRaw) ? `${nativePrefix} ${currencySymbol(nativeCur)}${trimDecimal(nativeRaw)}` : null;
       return { text: `¥${formatFloat(cnyVal)}`, sub, usdNum };
     }
     return { text: null, sub: null, usdNum: null };
@@ -592,9 +1109,12 @@
       ? (raw.channel_source || raw.source_id || "unknown")
       : (raw.source_id || "unknown");
 
-    const sourceName = basis === "channel"
+    const sourceNameZh = basis === "channel"
       ? (CHANNEL_NAMES[sourceKey] || sourceKey)
       : ((state.vendorMap[sourceKey] && state.vendorMap[sourceKey].name) || sourceKey);
+    const sourceNameEn = basis === "channel"
+      ? (CHANNEL_NAMES_EN[sourceKey] || sourceNameZh)
+      : (VENDOR_NAMES_EN[sourceKey] || sourceNameZh);
 
     const pricing = raw.pricing || {};
     const specs = raw.specs || {};
@@ -603,7 +1123,7 @@
     const inputMods = normalizeModalities(specs.input_modalities);
     const outputMods = normalizeModalities(specs.output_modalities);
 
-    const hasVision = inputMods.includes("图像") || inputMods.includes("视频");
+    const hasVision = inputMods.includes("image") || inputMods.includes("video");
     const hasReasoning = Boolean(specs.reasoning);
     const hasTools = Boolean(specs.function_calling);
     const hasStructured = Boolean(specs.structured_outputs);
@@ -618,12 +1138,12 @@
 
     const key = `${basis}:${sourceKey}:${modelId}`;
     const capsList = [];
-    if (hasReasoning) capsList.push("推理");
-    if (hasVision) capsList.push("视觉");
-    if (inputMods.includes("音频")) capsList.push("音频");
-    if (hasTools) capsList.push("工具");
-    if (hasStructured) capsList.push("结构化");
-    if (inputMods.includes("文档")) capsList.push("文档");
+    if (hasReasoning) capsList.push("reasoning");
+    if (hasVision) capsList.push("vision");
+    if (inputMods.includes("audio")) capsList.push("audio");
+    if (hasTools) capsList.push("tools");
+    if (hasStructured) capsList.push("structured");
+    if (inputMods.includes("doc")) capsList.push("doc");
 
     const releaseDate = raw.released_at || specs.release_date || "";
 
@@ -632,14 +1152,15 @@
       raw.display_name,
       ...(Array.isArray(raw.aliases) ? raw.aliases : []),
       sourceKey,
-      sourceName,
+      sourceNameZh,
+      sourceNameEn,
       raw.publisher,
-      ...inputMods,
-      ...capsList,
+      ...inputMods.map((k) => `${MODALITY_LABELS.zh[k] || ""} ${MODALITY_LABELS.en[k] || ""}`),
+      ...capsList.map((k) => `${ROW_CAP_LABELS.zh[k] || ""} ${ROW_CAP_LABELS.en[k] || ""}`),
       specs.open_weights ? "开源 open weights" : "",
-      hasOffpeak ? "峰谷 分时 offpeak" : "",
+      hasOffpeak ? "峰谷 分时 offpeak off-peak" : "",
       hasCache ? "缓存 cache" : "",
-      hasPerf ? "aa 实测 吞吐" : "",
+      hasPerf ? "aa 实测 吞吐 speed bench" : "",
     ].filter(Boolean).join(" ").toLowerCase();
 
     return {
@@ -649,7 +1170,7 @@
       modelId,
       displayName: raw.display_name || "",
       sourceKey,
-      sourceName,
+      sourceName: sourceNameZh,
       publisher: raw.publisher || "",
       isLegacy: Boolean(raw.legacy ?? raw.is_legacy),
       isStale: Boolean(raw.stale ?? raw.is_stale),
@@ -712,10 +1233,14 @@
       updateStaticCountsFromData();
       applyAndRender();
     } catch (err) {
-      state.officialError = err.message || "网络异常";
-      els.resultSummary.textContent = `公开数据加载失败：${state.officialError}`;
+      state.officialError = err.message || (isEn() ? "Network error" : "网络异常");
+      els.resultSummary.textContent = isEn()
+        ? `Failed to load public catalog: ${state.officialError}`
+        : `公开数据加载失败：${state.officialError}`;
       els.catalogTbody.innerHTML = "";
-      els.emptyMsg.textContent = `无法加载 ./api/v1/models.json（${state.officialError}），请刷新重试。`;
+      els.emptyMsg.textContent = isEn()
+        ? `Unable to load ./api/v1/models.json (${state.officialError}). Please refresh to retry.`
+        : `无法加载 ./api/v1/models.json（${state.officialError}），请刷新重试。`;
       els.emptyState.hidden = false;
     }
   }
@@ -724,7 +1249,7 @@
     if (state.channelModels !== null || state.channelLoading) return;
     state.channelLoading = true;
     state.channelError = null;
-    els.resultSummary.textContent = "正在加载第三方渠道参考报价（channels.json）…";
+    els.resultSummary.textContent = t("status.loadingChannels");
     renderSkeletonRows();
     try {
       const res = await fetch("./api/v1/channels.json");
@@ -735,8 +1260,8 @@
       const tabChannelCnt = $(`[data-preset-cnt="channel"]`);
       if (tabChannelCnt) tabChannelCnt.textContent = String(state.channelModels.length);
     } catch (err) {
-      state.channelError = err.message || "网络异常";
-      showToast(`渠道数据加载失败：${state.channelError}`);
+      state.channelError = err.message || (isEn() ? "Network error" : "网络异常");
+      showToast(isEn() ? `Failed to load channels: ${state.channelError}` : `渠道数据加载失败：${state.channelError}`);
     } finally {
       state.channelLoading = false;
       applyAndRender();
@@ -765,15 +1290,28 @@
     setPresetCnt("perf", perfCount);
 
     const syncLabel = state.meta && state.meta.generated_at ? formatSyncStamp(state.meta.generated_at) : "";
-    els.catalogSub.textContent =
-      `在售 ${activeCount} / 共 ${state.officialModels.length} 个原厂官方模型 · ${vendorCount} 家原厂` +
-      (channelCount !== null ? ` · 另含 ${channelCount} 条渠道参考报价` : "") +
-      (syncLabel ? ` · 同步于 ${syncLabel}` : "");
-    if (els.apiSub && state.meta) {
-      const fxStr = (state.meta.exchange_rate && state.meta.exchange_rate.rate) || String(state.fxRate);
-      els.apiSub.textContent =
-        `每日自动从原厂定价页与公开元数据同步构建 · 基准汇率 1 USD = ${fxStr} CNY` +
-        (syncLabel ? ` · 最近构建 ${syncLabel}` : "");
+    if (isEn()) {
+      els.catalogSub.textContent =
+        `${activeCount} active / ${state.officialModels.length} official models · ${vendorCount} vendors` +
+        (channelCount !== null ? ` · ${channelCount} channel quotes` : "") +
+        (syncLabel ? ` · Synced ${syncLabel}` : "");
+      if (els.apiSub && state.meta) {
+        const fxStr = (state.meta.exchange_rate && state.meta.exchange_rate.rate) || String(state.fxRate);
+        els.apiSub.textContent =
+          `Auto-synced daily from official vendor pricing & metadata · Base FX 1 USD = ${fxStr} CNY` +
+          (syncLabel ? ` · Built ${syncLabel}` : "");
+      }
+    } else {
+      els.catalogSub.textContent =
+        `在售 ${activeCount} / 共 ${state.officialModels.length} 个原厂官方模型 · ${vendorCount} 家原厂` +
+        (channelCount !== null ? ` · 另含 ${channelCount} 条渠道参考报价` : "") +
+        (syncLabel ? ` · 同步于 ${syncLabel}` : "");
+      if (els.apiSub && state.meta) {
+        const fxStr = (state.meta.exchange_rate && state.meta.exchange_rate.rate) || String(state.fxRate);
+        els.apiSub.textContent =
+          `每日自动从原厂定价页与公开元数据同步构建 · 基准汇率 1 USD = ${fxStr} CNY` +
+          (syncLabel ? ` · 最近构建 ${syncLabel}` : "");
+      }
     }
   }
 
@@ -885,7 +1423,7 @@
       }
       return true;
     });
-    for (const cap of Object.keys(CAP_LABELS)) {
+    for (const cap of CAP_KEYS) {
       const cntEl = $(`[data-cap-cnt="${cap}"]`);
       if (cntEl) {
         let c = 0;
@@ -898,7 +1436,7 @@
     const vendorCounts = new Map();
     const vendorNames = new Map();
     for (const m of base) {
-      if (!vendorNames.has(m.sourceKey)) vendorNames.set(m.sourceKey, m.sourceName);
+      if (!vendorNames.has(m.sourceKey)) vendorNames.set(m.sourceKey, getSourceDisplayName(m.sourceKey, m.basis));
     }
     for (const m of nonVendorMatches) {
       vendorCounts.set(m.sourceKey, (vendorCounts.get(m.sourceKey) || 0) + 1);
@@ -924,7 +1462,7 @@
     els.viewApi.hidden = isCatalog;
     els.sidebarFilters.hidden = !isCatalog;
     els.sheetInner.classList.toggle("api-narrow", !isCatalog);
-    els.sheetTitle.textContent = isCatalog ? "公开模型价格与规格库" : "开放数据接口 & New API 上游价格源";
+    els.sheetTitle.textContent = isCatalog ? t("sheet.catalogTitle") : t("sheet.apiTitle");
     els.catalogSub.hidden = !isCatalog;
     els.apiSub.hidden = isCatalog;
     els.catalogHeadActions.hidden = !isCatalog;
@@ -932,7 +1470,7 @@
     els.navCatalog.setAttribute("aria-current", isCatalog ? "page" : "false");
     els.navApi.setAttribute("aria-current", isCatalog ? "false" : "page");
     els.btnViewSwitch.setAttribute("data-target", isCatalog ? "api" : "catalog");
-    els.btnViewSwitchLabel.textContent = isCatalog ? "API 与 New API 接入" : "浏览模型价格库";
+    els.btnViewSwitchLabel.textContent = isCatalog ? t("btn.switchToApi") : t("btn.switchToCatalog");
     if (els.iconSwitchApi) els.iconSwitchApi.toggleAttribute("hidden", !isCatalog);
     if (els.iconSwitchCatalog) els.iconSwitchCatalog.toggleAttribute("hidden", isCatalog);
 
@@ -942,7 +1480,7 @@
     });
     els.legacyToggleRow.hidden = state.basis === "channel";
     els.chkIncludeLegacy.checked = state.includeLegacy;
-    els.vendorSectionTitle.textContent = state.basis === "channel" ? "第三方渠道来源" : "原厂厂商";
+    els.vendorSectionTitle.textContent = state.basis === "channel" ? t("sb.vendorsChannel") : t("sb.vendorsOfficial");
 
     // Capability pills
     $$("#cap-chips .filter-chip").forEach((btn) => {
@@ -962,9 +1500,10 @@
     });
 
     // Custom sort dropdown menu & table header arrows
-    const sortMenuVal = SORT_OPTIONS.some((o) => o.value === state.sort) ? state.sort : "release_desc";
-    renderSelectMenu(els.sortMenu, els.sortTriggerText, SORT_OPTIONS, sortMenuVal);
-    if (state.sort === "id_desc") els.sortTriggerText.textContent = "模型 ID：Z → A";
+    const sortOptions = getSortOptions();
+    const sortMenuVal = sortOptions.some((o) => o.value === state.sort) ? state.sort : "release_desc";
+    renderSelectMenu(els.sortMenu, els.sortTriggerText, sortOptions, sortMenuVal);
+    if (state.sort === "id_desc") els.sortTriggerText.textContent = isEn() ? "Model ID: Z → A" : "模型 ID：Z → A";
 
     const arrowMap = {
       id_asc: ["id", "↑"],
@@ -1038,7 +1577,7 @@
       : items;
 
     if (!filtered.length) {
-      els.vendorList.innerHTML = `<div style="padding:8px 6px;font-size:12.5px;color:var(--faint);">无匹配来源</div>`;
+      els.vendorList.innerHTML = `<div style="padding:8px 6px;font-size:12.5px;color:var(--faint);">${escHtml(t("sb.noVendorMatch"))}</div>`;
       return;
     }
 
@@ -1062,16 +1601,15 @@
 
   function renderActiveChips() {
     const chips = [];
-    if (state.search.trim()) chips.push({ label: `搜索：${state.search.trim()}`, action: "clear_search" });
-    if (state.basis === "channel") chips.push({ label: "口径：第三方渠道价", action: "clear_basis" });
-    else if (state.includeLegacy) chips.push({ label: "含已下架旧模型", action: "clear_legacy" });
-    for (const cap of state.caps) chips.push({ label: `能力：${CAP_LABELS[cap] || cap}`, action: `cap:${cap}` });
-    if (state.minContext > 0) chips.push({ label: `上下文 ≥ ${formatContext(state.minContext)}`, action: "clear_ctx" });
+    if (state.search.trim()) chips.push({ label: isEn() ? `Search: ${state.search.trim()}` : `搜索：${state.search.trim()}`, action: "clear_search" });
+    if (state.basis === "channel") chips.push({ label: isEn() ? "Basis: Channel Quotes" : "口径：第三方渠道价", action: "clear_basis" });
+    else if (state.includeLegacy) chips.push({ label: t("sb.includeLegacy"), action: "clear_legacy" });
+    for (const cap of state.caps) chips.push({ label: isEn() ? `Cap: ${t("cap." + cap)}` : `能力：${t("cap." + cap)}`, action: `cap:${cap}` });
+    if (state.minContext > 0) chips.push({ label: isEn() ? `Context ≥ ${formatContext(state.minContext)}` : `上下文 ≥ ${formatContext(state.minContext)}`, action: "clear_ctx" });
     for (const vid of state.selectedVendors) {
-      const label = state.basis === "channel"
-        ? (CHANNEL_NAMES[vid] || vid)
-        : ((state.vendorMap[vid] && state.vendorMap[vid].name) || vid);
-      chips.push({ label: `${state.basis === "channel" ? "渠道" : "厂商"}：${label}`, action: `vendor:${vid}` });
+      const label = getSourceDisplayName(vid, state.basis);
+      const prefix = state.basis === "channel" ? (isEn() ? "Channel: " : "渠道：") : (isEn() ? "Vendor: " : "厂商：");
+      chips.push({ label: `${prefix}${label}`, action: `vendor:${vid}` });
     }
 
     if (!chips.length) {
@@ -1080,13 +1618,15 @@
       return;
     }
 
+    const rmPrefix = isEn() ? "Remove filter " : "移除筛选 ";
+    const clearAllTxt = isEn() ? "Clear all" : "清除全部";
     els.activeChips.hidden = false;
     els.activeChips.innerHTML = chips.map((c) => `
       <span class="active-chip">
         <span>${escHtml(c.label)}</span>
-        <button type="button" data-chip-rm="${escHtml(c.action)}" aria-label="移除筛选 ${escHtml(c.label)}">×</button>
+        <button type="button" data-chip-rm="${escHtml(c.action)}" aria-label="${escHtml(rmPrefix + c.label)}">×</button>
       </span>
-    `).join("") + `<button type="button" class="sb-reset" data-chip-rm="all" style="margin-left:4px;">清除全部</button>`;
+    `).join("") + `<button type="button" class="sb-reset" data-chip-rm="all" style="margin-left:4px;">${escHtml(clearAllTxt)}</button>`;
   }
 
   function renderSkeletonRows() {
@@ -1113,7 +1653,7 @@
     if (!resolved.text) return `${DASH_HTML}`;
     const offpeakText = resolveOffpeakPrice(m.pricing, field, state.currency);
     let subHtml = "";
-    if (offpeakText) subHtml = `<div class="price-sub offpeak mono">谷时 ${escHtml(offpeakText)}</div>`;
+    if (offpeakText) subHtml = `<div class="price-sub offpeak mono">${isEn() ? "Off-peak" : "谷时"} ${escHtml(offpeakText)}</div>`;
     else if (resolved.sub) subHtml = `<div class="price-sub mono">${escHtml(resolved.sub)}</div>`;
     return `<div class="price-main mono">${escHtml(resolved.text)}</div>${subHtml}`;
   }
@@ -1122,19 +1662,26 @@
     const cr = resolvePriceField(m.pricing, "cache_read", state.currency).text;
     const cw = resolvePriceField(m.pricing, "cache_write", state.currency).text;
     if (!cr && !cw) return `${DASH_HTML}`;
-    const readHtml = cr ? `<div class="cache-main mono">读 ${escHtml(cr)}</div>` : `<div class="cache-main dash">读 ${DASH}</div>`;
-    const writeHtml = cw ? `<div class="price-sub mono">写 ${escHtml(cw)}</div>` : "";
+    const rLbl = isEn() ? "R" : "读";
+    const wLbl = isEn() ? "W" : "写";
+    const readHtml = cr ? `<div class="cache-main mono">${rLbl} ${escHtml(cr)}</div>` : `<div class="cache-main dash">${rLbl} ${DASH}</div>`;
+    const writeHtml = cw ? `<div class="price-sub mono">${wLbl} ${escHtml(cw)}</div>` : "";
     return `${readHtml}${writeHtml}`;
   }
 
   function renderTable() {
     const total = state.filtered.length;
-    const basisName = state.basis === "channel" ? "第三方渠道模型" : (state.includeLegacy ? "官方模型（含已下架）" : "在售官方模型");
-    els.resultSummary.innerHTML = `共匹配 <strong>${total}</strong> 个${basisName}`;
+    if (isEn()) {
+      const basisName = state.basis === "channel" ? "channel models" : (state.includeLegacy ? "official models (incl. legacy)" : "active official models");
+      els.resultSummary.innerHTML = `<strong>${total}</strong> ${basisName} matched`;
+    } else {
+      const basisName = state.basis === "channel" ? "第三方渠道模型" : (state.includeLegacy ? "官方模型（含已下架）" : "在售官方模型");
+      els.resultSummary.innerHTML = `共匹配 <strong>${total}</strong> 个${basisName}`;
+    }
 
     if (total === 0) {
       els.catalogTbody.innerHTML = "";
-      els.emptyMsg.textContent = "当前筛选条件下暂无匹配模型，可放宽条件或切换至第三方渠道视图。";
+      els.emptyMsg.textContent = t("empty.default");
       els.emptyState.hidden = false;
       els.listFooter.hidden = true;
       return;
@@ -1143,33 +1690,39 @@
     els.emptyState.hidden = true;
     const visibleSlice = state.filtered.slice(0, state.limit);
     const cols = state.columns;
+    const copyTxt = t("btn.copy");
+    const copyTitle = t("drawer.copyId");
+    const outPrefix = isEn() ? "Out" : "输出";
+    const authorPrefix = isEn() ? "by " : "作者 ";
+    const cmpAriaPrefix = isEn() ? "Compare " : "加入对比 ";
 
     const rowsHtml = visibleSlice.map((m) => {
       const checked = state.compareMap.has(m.key);
       const selected = state.activeDrawerKey === m.key;
-      const badgeHtml = renderVendorBadgeHtml(m.sourceKey, m.sourceName, m.publisher, m.basis);
+      const displaySrcName = getSourceDisplayName(m.sourceKey, m.basis);
+      const badgeHtml = renderVendorBadgeHtml(m.sourceKey, displaySrcName, m.publisher, m.basis);
 
-      const metaBits = [`<span class="vendor-name-txt">${escHtml(m.sourceName)}</span>`];
+      const metaBits = [`<span class="vendor-name-txt">${escHtml(displaySrcName)}</span>`];
       if (m.basis === "channel" && m.publisher) {
-        metaBits.push(`<span class="meta-sep">·</span><span>作者 ${escHtml(m.publisher)}</span>`);
+        metaBits.push(`<span class="meta-sep">·</span><span>${escHtml(authorPrefix + m.publisher)}</span>`);
       } else if (m.displayName && m.displayName.toLowerCase() !== m.modelId.toLowerCase() && !m.displayName.toLowerCase().includes(m.modelId.toLowerCase())) {
         metaBits.push(`<span class="meta-sep">·</span><span title="${escHtml(m.displayName)}">${escHtml(m.displayName)}</span>`);
       }
       if (m.releaseDate) {
         metaBits.push(`<span class="meta-sep">·</span><span class="meta-date mono">${escHtml(formatDateShort(m.releaseDate))}</span>`);
       }
-      if (m.flags.offpeak) metaBits.push(`<span class="status-tag offpeak">分时优惠</span>`);
-      if (m.isLegacy) metaBits.push(`<span class="status-tag legacy">已下架</span>`);
-      else if (m.isStale) metaBits.push(`<span class="status-tag stale">待复核</span>`);
+      if (m.flags.offpeak) metaBits.push(`<span class="status-tag offpeak">${isEn() ? "Off-Peak" : "分时优惠"}</span>`);
+      if (m.isLegacy) metaBits.push(`<span class="status-tag legacy">${isEn() ? "Legacy" : "已下架"}</span>`);
+      else if (m.isStale) metaBits.push(`<span class="status-tag stale">${isEn() ? "Stale" : "待复核"}</span>`);
 
       const ctxMain = formatContext(m.contextWindow);
       const maxOut = formatContext(m.maxOutput);
       const ctxHtml = ctxMain
-        ? `<div class="ctx-main mono">${escHtml(ctxMain)}</div>${maxOut ? `<div class="ctx-sub mono">输出 ${escHtml(maxOut)}</div>` : ""}`
+        ? `<div class="ctx-main mono">${escHtml(ctxMain)}</div>${maxOut ? `<div class="ctx-sub mono">${outPrefix} ${escHtml(maxOut)}</div>` : ""}`
         : `${DASH_HTML}`;
 
       const capsHtml = m.capsList.length
-        ? `<div class="caps-wrap">${m.capsList.slice(0, 4).map((c) => `<span class="cap-tag${c === "推理" ? " hl" : ""}">${escHtml(c)}</span>`).join("")}</div>`
+        ? `<div class="caps-wrap">${m.capsList.slice(0, 4).map((c) => `<span class="cap-tag${c === "reasoning" ? " hl" : ""}">${escHtml(formatRowCap(c))}</span>`).join("")}</div>`
         : `${DASH_HTML}`;
 
       let perfHtml = `${DASH_HTML}`;
@@ -1191,7 +1744,7 @@
       return `
         <tr data-model-key="${escHtml(m.key)}" class="${selected ? "is-selected" : ""}">
           <td class="col-cmp">
-            <input class="chk cmp-box" type="checkbox" data-cmp-key="${escHtml(m.key)}" ${checked ? "checked" : ""} aria-label="加入对比 ${escHtml(m.modelId)}" />
+            <input class="chk cmp-box" type="checkbox" data-cmp-key="${escHtml(m.key)}" ${checked ? "checked" : ""} aria-label="${escHtml(cmpAriaPrefix + m.modelId)}" />
           </td>
           <td class="model-cell">
             <div class="model-flex">
@@ -1199,7 +1752,7 @@
               <div class="model-info">
                 <div class="model-id-row">
                   <span class="model-id mono" title="${escHtml(m.modelId)}">${escHtml(m.modelId)}</span>
-                  <button class="quick-copy" type="button" data-copy-id="${escHtml(m.modelId)}" title="复制模型 ID">复制</button>
+                  <button class="quick-copy" type="button" data-copy-id="${escHtml(m.modelId)}" title="${escHtml(copyTitle)}">${escHtml(copyTxt)}</button>
                 </div>
                 <div class="model-meta">${metaBits.join("")}</div>
               </div>
@@ -1219,14 +1772,15 @@
     els.catalogTbody.innerHTML = rowsHtml;
 
     if (total > visibleSlice.length) {
+      const nextChunk = Math.min(PAGE_SIZE, total - visibleSlice.length);
       els.listFooter.hidden = false;
-      els.footerCount.textContent = `当前显示 ${visibleSlice.length} / ${total} 个模型`;
-      els.btnLoadMore.textContent = `再加载 ${Math.min(PAGE_SIZE, total - visibleSlice.length)} 条`;
+      els.footerCount.textContent = isEn() ? `Showing ${visibleSlice.length} of ${total} models` : `当前显示 ${visibleSlice.length} / ${total} 个模型`;
+      els.btnLoadMore.textContent = isEn() ? `Load ${nextChunk} more` : `再加载 ${nextChunk} 条`;
       els.btnLoadMore.hidden = false;
       els.btnShowAll.hidden = false;
     } else if (total > PAGE_SIZE) {
       els.listFooter.hidden = false;
-      els.footerCount.textContent = `已全部显示 ${total} 个模型`;
+      els.footerCount.textContent = isEn() ? `Showing all ${total} models` : `已全部显示 ${total} 个模型`;
       els.btnLoadMore.hidden = true;
       els.btnShowAll.hidden = true;
     } else {
@@ -1267,14 +1821,15 @@
       }
     }
 
+    const displaySrcName = getSourceDisplayName(m.sourceKey, m.basis);
     const subBits = [
-      `<span class="cap-tag">${escHtml(m.sourceName)}</span>`,
-      `<span class="cap-tag${m.basis === "official" ? " hl" : ""}">${m.basis === "official" ? "原厂官方价" : "第三方渠道参考价"}</span>`,
+      `<span class="cap-tag">${escHtml(displaySrcName)}</span>`,
+      `<span class="cap-tag${m.basis === "official" ? " hl" : ""}">${m.basis === "official" ? (isEn() ? "Official" : "原厂官方价") : (isEn() ? "Channel Quote" : "第三方渠道参考价")}</span>`,
     ];
-    if (m.publisher && m.publisher !== m.sourceKey) subBits.push(`<span>模型作者：${escHtml(m.publisher)}</span>`);
-    if (m.releaseDate) subBits.push(`<span class="mono">发布 ${escHtml(formatDateShort(m.releaseDate))}</span>`);
-    if (m.isLegacy) subBits.push(`<span class="status-tag legacy">已下架</span>`);
-    if (m.isStale) subBits.push(`<span class="status-tag stale">待复核</span>`);
+    if (m.publisher && m.publisher !== m.sourceKey) subBits.push(`<span>${isEn() ? "Author: " : "模型作者："}${escHtml(m.publisher)}</span>`);
+    if (m.releaseDate) subBits.push(`<span class="mono">${isEn() ? "Released " : "发布 "}${escHtml(formatDateShort(m.releaseDate))}</span>`);
+    if (m.isLegacy) subBits.push(`<span class="status-tag legacy">${isEn() ? "Legacy" : "已下架"}</span>`);
+    if (m.isStale) subBits.push(`<span class="status-tag stale">${isEn() ? "Stale" : "待复核"}</span>`);
     els.drawerSub.innerHTML = subBits.join("");
 
     const pIn = resolvePriceField(m.pricing, "input", state.currency);
@@ -1295,15 +1850,15 @@
       const opCr = resolveOffpeakPrice(m.pricing, "cache_read", state.currency);
       const sched = m.pricing.schedule || {};
       const parts = [];
-      if (opIn) parts.push(`谷时输入 ${opIn}`);
-      if (opOut) parts.push(`谷时输出 ${opOut}`);
-      if (opCr) parts.push(`谷时缓存读 ${opCr}`);
+      if (opIn) parts.push(`${isEn() ? "Off-peak In" : "谷时输入"} ${opIn}`);
+      if (opOut) parts.push(`${isEn() ? "Off-peak Out" : "谷时输出"} ${opOut}`);
+      if (opCr) parts.push(`${isEn() ? "Off-peak Cache Read" : "谷时缓存读"} ${opCr}`);
       offpeakHtml = `
         <div class="schedule-box">
-          <strong>峰谷分时优惠（每 1M tokens）</strong>
+          <strong>${isEn() ? "Off-Peak Pricing (per 1M tokens)" : "峰谷分时优惠（每 1M tokens）"}</strong>
           <div class="mono" style="margin-bottom:4px;">${escHtml(parts.join(" · "))}</div>
           ${sched.summary ? `<div>${escHtml(sched.summary)}</div>` : ""}
-          ${sched.timezone ? `<div style="margin-top:2px;font-size:12px;opacity:0.86;">时区：${escHtml(sched.timezone)}${sched.exclude_holidays ? " · 含法定节假日豁免" : ""}</div>` : ""}
+          ${sched.timezone ? `<div style="margin-top:2px;font-size:12px;opacity:0.86;">${isEn() ? "Timezone: " : "时区："}${escHtml(sched.timezone)}${sched.exclude_holidays ? (isEn() ? " · Excludes public holidays" : " · 含法定节假日豁免") : ""}</div>` : ""}
         </div>`;
     }
 
@@ -1311,25 +1866,25 @@
     if (m.inputUsd !== null || m.outputUsd !== null) {
       calcHtml = `
         <div class="drawer-section">
-          <h3>单次调用费用试算</h3>
+          <h3>${isEn() ? "Per-Call Cost Estimator" : "单次调用费用试算"}</h3>
           <div class="calc-box">
             <div class="calc-inputs">
               <div class="calc-field">
-                <label for="calc-in-k">输入 Tokens（千 / K）</label>
+                <label for="calc-in-k">${isEn() ? "Input Tokens (K)" : "输入 Tokens（千 / K）"}</label>
                 <input id="calc-in-k" class="mono" type="number" min="0" step="1" value="10" />
               </div>
               <div class="calc-field">
-                <label for="calc-out-k">输出 Tokens（千 / K）</label>
+                <label for="calc-out-k">${isEn() ? "Output Tokens (K)" : "输出 Tokens（千 / K）"}</label>
                 <input id="calc-out-k" class="mono" type="number" min="0" step="0.5" value="2" />
               </div>
             </div>
             <div class="calc-summary">
               <div>
-                <div class="calc-note">预估单次费用</div>
+                <div class="calc-note">${isEn() ? "Estimated Cost / Call" : "预估单次费用"}</div>
                 <div id="calc-single" class="calc-total mono">${DASH}</div>
               </div>
               <div style="text-align:right;">
-                <div class="calc-note">每 1,000 次调用</div>
+                <div class="calc-note">${isEn() ? "Per 1,000 Calls" : "每 1,000 次调用"}</div>
                 <div id="calc-1k" class="mono" style="font-size:14px;font-weight:500;">${DASH}</div>
               </div>
             </div>
@@ -1337,65 +1892,70 @@
         </div>`;
     }
 
+    const inModStr = formatModalityList(m.inputMods).join(" / ");
+    const outModStr = formatModalityList(m.outputMods).join(" / ");
+    const capStr = m.capsList.map(formatRowCap).join(" · ");
+
     const kvRows = [];
-    if (m.displayName && m.displayName !== m.modelId) kvRows.push(["显示名称", m.displayName]);
-    if (Array.isArray(m.raw.aliases) && m.raw.aliases.length) kvRows.push(["模型别名", m.raw.aliases.join(", ")]);
-    kvRows.push(["上下文窗口", formatContext(m.contextWindow) ? `${formatContext(m.contextWindow)} (${m.contextWindow.toLocaleString()} tokens)` : DASH]);
-    kvRows.push(["最大输出", formatContext(m.maxOutput) ? `${formatContext(m.maxOutput)} (${m.maxOutput.toLocaleString()} tokens)` : DASH]);
-    kvRows.push(["输入模态", m.inputMods.length ? m.inputMods.join(" / ") : DASH]);
-    kvRows.push(["输出模态", m.outputMods.length ? m.outputMods.join(" / ") : DASH]);
-    kvRows.push(["核心能力", m.capsList.length ? m.capsList.join(" · ") : DASH]);
-    if (m.specs.open_weights) kvRows.push(["权重开放", "开源权重 (Open Weights)"]);
-    if (m.specs.reasoning_mode) kvRows.push(["思考模式", String(m.specs.reasoning_mode)]);
+    if (m.displayName && m.displayName !== m.modelId) kvRows.push([isEn() ? "Display Name" : "显示名称", m.displayName]);
+    if (Array.isArray(m.raw.aliases) && m.raw.aliases.length) kvRows.push([isEn() ? "Aliases" : "模型别名", m.raw.aliases.join(", ")]);
+    kvRows.push([isEn() ? "Context Window" : "上下文窗口", formatContext(m.contextWindow) ? `${formatContext(m.contextWindow)} (${m.contextWindow.toLocaleString()} tokens)` : DASH]);
+    kvRows.push([isEn() ? "Max Output" : "最大输出", formatContext(m.maxOutput) ? `${formatContext(m.maxOutput)} (${m.maxOutput.toLocaleString()} tokens)` : DASH]);
+    kvRows.push([isEn() ? "Input Modalities" : "输入模态", inModStr || DASH]);
+    kvRows.push([isEn() ? "Output Modalities" : "输出模态", outModStr || DASH]);
+    kvRows.push([isEn() ? "Capabilities" : "核心能力", capStr || DASH]);
+    if (m.specs.open_weights) kvRows.push([isEn() ? "Weights" : "权重开放", isEn() ? "Open Weights" : "开源权重 (Open Weights)"]);
+    if (m.specs.reasoning_mode) kvRows.push([isEn() ? "Reasoning Mode" : "思考模式", String(m.specs.reasoning_mode)]);
     if (Array.isArray(m.specs.reasoning_effort) && m.specs.reasoning_effort.length) {
-      kvRows.push(["推理强度档位", m.specs.reasoning_effort.join(" / ")]);
+      kvRows.push([isEn() ? "Reasoning Effort" : "推理强度档位", m.specs.reasoning_effort.join(" / ")]);
     }
-    kvRows.push(["原币种", m.pricing.currency || DASH]);
-    if (m.releaseDate) kvRows.push(["发布日期", formatDateShort(m.releaseDate)]);
-    if (m.specs.knowledge_cutoff) kvRows.push(["知识截止", String(m.specs.knowledge_cutoff)]);
-    if (m.pricing.observed_at) kvRows.push(["价格核验时间", formatSyncStamp(m.pricing.observed_at)]);
-    if (Array.isArray(m.specs.sources) && m.specs.sources.length) kvRows.push(["规格数据来源", m.specs.sources.join(" / ")]);
+    kvRows.push([isEn() ? "Native Currency" : "原币种", m.pricing.currency || DASH]);
+    if (m.releaseDate) kvRows.push([isEn() ? "Release Date" : "发布日期", formatDateShort(m.releaseDate)]);
+    if (m.specs.knowledge_cutoff) kvRows.push([isEn() ? "Knowledge Cutoff" : "知识截止", String(m.specs.knowledge_cutoff)]);
+    if (m.pricing.observed_at) kvRows.push([isEn() ? "Price Observed" : "价格核验时间", formatSyncStamp(m.pricing.observed_at)]);
+    if (Array.isArray(m.specs.sources) && m.specs.sources.length) kvRows.push([isEn() ? "Spec Sources" : "规格数据来源", m.specs.sources.join(" / ")]);
 
     let perfSection = "";
     if (m.perf) {
       const pCards = [];
       if (typeof m.perf.output_tps === "number") {
-        pCards.push(`<div class="detail-cell"><div class="detail-k">输出吞吐速度</div><div class="detail-v mono">${trimDecimal(m.perf.output_tps.toFixed(1))}<small>tok/s</small></div></div>`);
+        pCards.push(`<div class="detail-cell"><div class="detail-k">${isEn() ? "Output Speed" : "输出吞吐速度"}</div><div class="detail-v mono">${trimDecimal(m.perf.output_tps.toFixed(1))}<small>tok/s</small></div></div>`);
       }
       if (typeof m.perf.first_token_seconds === "number") {
-        pCards.push(`<div class="detail-cell"><div class="detail-k">首 Token 延迟 (TTFT)</div><div class="detail-v mono">${trimDecimal(m.perf.first_token_seconds.toFixed(2))}<small>s</small></div></div>`);
+        pCards.push(`<div class="detail-cell"><div class="detail-k">${isEn() ? "Time to First Token (TTFT)" : "首 Token 延迟 (TTFT)"}</div><div class="detail-v mono">${trimDecimal(m.perf.first_token_seconds.toFixed(2))}<small>s</small></div></div>`);
       }
       if (typeof m.perf.first_answer_token_seconds === "number") {
-        pCards.push(`<div class="detail-cell"><div class="detail-k">首答案 Token 延迟</div><div class="detail-v mono">${trimDecimal(m.perf.first_answer_token_seconds.toFixed(2))}<small>s</small></div></div>`);
+        pCards.push(`<div class="detail-cell"><div class="detail-k">${isEn() ? "First Answer Token" : "首答案 Token 延迟"}</div><div class="detail-v mono">${trimDecimal(m.perf.first_answer_token_seconds.toFixed(2))}<small>s</small></div></div>`);
       }
       if (typeof m.perf.median_e2e_seconds === "number") {
-        pCards.push(`<div class="detail-cell"><div class="detail-k">中位端到端耗时</div><div class="detail-v mono">${trimDecimal(m.perf.median_e2e_seconds.toFixed(2))}<small>s</small></div></div>`);
+        pCards.push(`<div class="detail-cell"><div class="detail-k">${isEn() ? "Median E2E Latency" : "中位端到端耗时"}</div><div class="detail-v mono">${trimDecimal(m.perf.median_e2e_seconds.toFixed(2))}<small>s</small></div></div>`);
       }
       if (pCards.length) {
         perfSection = `
           <div class="drawer-section">
-            <h3>Artificial Analysis v3 实测性能</h3>
+            <h3>${isEn() ? "Artificial Analysis v3 Benchmarks" : "Artificial Analysis v3 实测性能"}</h3>
             <div class="detail-grid">${pCards.join("")}</div>
-            ${m.perf.checked_at ? `<div style="margin-top:6px;font-size:12px;color:var(--faint);">来源：${escHtml(m.perf.source || "artificial-analysis")} · 采样于 ${escHtml(formatSyncStamp(m.perf.checked_at))}</div>` : ""}
+            ${m.perf.checked_at ? `<div style="margin-top:6px;font-size:12px;color:var(--faint);">${isEn() ? "Source: " : "来源："}${escHtml(m.perf.source || "artificial-analysis")} · ${isEn() ? "Sampled " : "采样于 "}${escHtml(formatSyncStamp(m.perf.checked_at))}</div>` : ""}
           </div>`;
       }
     }
 
+    const curTag = state.currency === "native" ? t("currency.native") : state.currency;
     els.drawerBody.innerHTML = `
       <div class="drawer-section">
-        <h3>标准定价（每 1M tokens · ${state.currency === "native" ? "原币种" : state.currency}）</h3>
+        <h3>${isEn() ? `Standard Pricing (per 1M tokens · ${curTag})` : `标准定价（每 1M tokens · ${curTag}）`}</h3>
         <div class="detail-grid">
-          ${priceCard("输入价格", pIn)}
-          ${priceCard("输出价格", pOut)}
-          ${priceCard("提示词缓存读取", pCR)}
-          ${priceCard("提示词缓存写入", pCW)}
+          ${priceCard(isEn() ? "Input" : "输入价格", pIn)}
+          ${priceCard(isEn() ? "Output" : "输出价格", pOut)}
+          ${priceCard(isEn() ? "Cache Read" : "提示词缓存读取", pCR)}
+          ${priceCard(isEn() ? "Cache Write" : "提示词缓存写入", pCW)}
         </div>
       </div>
       ${offpeakHtml}
       ${calcHtml}
       ${perfSection}
       <div class="drawer-section">
-        <h3>规格与溯源信息</h3>
+        <h3>${isEn() ? "Specs & Provenance" : "规格与溯源信息"}</h3>
         <div class="kv-list">
           ${kvRows.map(([k, v]) => `<div class="kv-item"><span>${escHtml(k)}</span><span class="num">${escHtml(v)}</span></div>`).join("")}
         </div>
@@ -1422,7 +1982,7 @@
       updateCalc();
     }
 
-    els.drawerCopyId.onclick = () => copyText(m.modelId, `已复制模型 ID：${m.modelId}`);
+    els.drawerCopyId.onclick = () => copyText(m.modelId, isEn() ? `Copied Model ID: ${m.modelId}` : `已复制模型 ID：${m.modelId}`);
     syncDrawerCompareButton(m);
     els.drawerCompareToggle.onclick = () => {
       toggleCompare(m.key);
@@ -1432,10 +1992,10 @@
     if (m.basis === "official" && state.vendorMap[m.sourceKey] && state.vendorMap[m.sourceKey].path) {
       const relPath = state.vendorMap[m.sourceKey].path.replace(/^\/+/, "");
       els.drawerJsonLink.href = `./${relPath}`;
-      els.drawerJsonLink.textContent = `${m.sourceKey}.json 原始数据 →`;
+      els.drawerJsonLink.textContent = isEn() ? `${m.sourceKey}.json Raw →` : `${m.sourceKey}.json 原始数据 →`;
     } else {
       els.drawerJsonLink.href = m.basis === "channel" ? "./api/v1/channels.json" : "./api/v1/models.json";
-      els.drawerJsonLink.textContent = "查看原始 JSON →";
+      els.drawerJsonLink.textContent = t("drawer.viewJson");
     }
 
     const idx = state.filtered.findIndex((x) => x.key === key);
@@ -1448,7 +2008,7 @@
   }
 
   function syncDrawerCompareButton(m) {
-    els.drawerCompareToggle.textContent = state.compareMap.has(m.key) ? "移出对比" : "加入对比";
+    els.drawerCompareToggle.textContent = state.compareMap.has(m.key) ? t("drawer.removeCompare") : t("drawer.addCompare");
   }
 
   function closeDetailDrawer() {
@@ -1474,7 +2034,7 @@
       state.compareMap.delete(key);
     } else {
       if (state.compareMap.size >= MAX_COMPARE) {
-        showToast(`最多同时横向对比 ${MAX_COMPARE} 个模型`);
+        showToast(isEn() ? `Compare up to ${MAX_COMPARE} models at once` : `最多同时横向对比 ${MAX_COMPARE} 个模型`);
         syncCompareCheckboxes();
         return;
       }
@@ -1493,7 +2053,7 @@
 
   function syncCompareTray() {
     const n = state.compareMap.size;
-    els.compareTrayInfo.textContent = `已选 ${n} / ${MAX_COMPARE} 个模型`;
+    els.compareTrayInfo.textContent = isEn() ? `${n} / ${MAX_COMPARE} selected` : `已选 ${n} / ${MAX_COMPARE} 个模型`;
     els.btnOpenCompare.disabled = n < 2;
     els.btnOpenCompare.style.opacity = n < 2 ? "0.55" : "1";
     els.compareTray.classList.toggle("open", n > 0 && state.view === "catalog");
@@ -1502,7 +2062,7 @@
   function openCompareModal() {
     const models = Array.from(state.compareMap.values());
     if (models.length < 2) {
-      showToast("请至少勾选 2 个模型后再对比");
+      showToast(t("toast.need2Compare"));
       return;
     }
 
@@ -1537,8 +2097,8 @@
           <span class="mono" style="font-weight:600;word-break:break-all;">${escHtml(m.modelId)}</span>
         </div>
         <div style="margin-top:5px;display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
-          <span class="cap-tag">${escHtml(m.sourceName)}</span>
-          <span class="cap-tag${m.basis === "official" ? " hl" : ""}">${m.basis === "official" ? "官方" : "渠道"}</span>
+          <span class="cap-tag">${escHtml(getSourceDisplayName(m.sourceKey, m.basis))}</span>
+          <span class="cap-tag${m.basis === "official" ? " hl" : ""}">${m.basis === "official" ? (isEn() ? "Official" : "官方") : (isEn() ? "Channel" : "渠道")}</span>
         </div>
       </td>
     `;
@@ -1559,24 +2119,26 @@
 
     els.compareModalBody.innerHTML = `
       <table class="cmp-table">
-        <thead><tr><th>对比维度</th>${colHead}</tr></thead>
+        <thead><tr><th>${isEn() ? "Metric" : "对比维度"}</th>${colHead}</tr></thead>
         <tbody>
-          ${makeRow(`输入价格 (${cur} / 1M)`, (m) => fmtP(m, "input"), (m) => minIn !== null && m.inputUsd === minIn)}
-          ${makeRow(`输出价格 (${cur} / 1M)`, (m) => fmtP(m, "output"), (m) => minOut !== null && m.outputUsd === minOut)}
-          ${makeRow(`缓存读取 (${cur} / 1M)`, (m) => fmtP(m, "cache_read"), (m) => minCr !== null && m.cacheReadUsd === minCr)}
-          ${makeRow("峰谷分时优惠", (m) => {
+          ${makeRow(isEn() ? `Input (${cur} / 1M)` : `输入价格 (${cur} / 1M)`, (m) => fmtP(m, "input"), (m) => minIn !== null && m.inputUsd === minIn)}
+          ${makeRow(isEn() ? `Output (${cur} / 1M)` : `输出价格 (${cur} / 1M)`, (m) => fmtP(m, "output"), (m) => minOut !== null && m.outputUsd === minOut)}
+          ${makeRow(isEn() ? `Cache Read (${cur} / 1M)` : `缓存读取 (${cur} / 1M)`, (m) => fmtP(m, "cache_read"), (m) => minCr !== null && m.cacheReadUsd === minCr)}
+          ${makeRow(isEn() ? "Off-Peak Pricing" : "峰谷分时优惠", (m) => {
             if (!m.flags.offpeak) return `${DASH_HTML}`;
             const oi = resolveOffpeakPrice(m.pricing, "input", cur);
             const oo = resolveOffpeakPrice(m.pricing, "output", cur);
-            return `<span class="mono" style="color:var(--teal);">${escHtml([oi ? `入 ${oi}` : "", oo ? `出 ${oo}` : ""].filter(Boolean).join(" / "))}</span>`;
+            const inLbl = isEn() ? "In" : "入";
+            const outLbl = isEn() ? "Out" : "出";
+            return `<span class="mono" style="color:var(--teal);">${escHtml([oi ? `${inLbl} ${oi}` : "", oo ? `${outLbl} ${oo}` : ""].filter(Boolean).join(" / "))}</span>`;
           })}
-          ${makeRow("上下文窗口", (m) => formatContext(m.contextWindow) ? `<span class="mono">${escHtml(formatContext(m.contextWindow))}</span>` : `${DASH_HTML}`, (m) => maxCtx !== null && m.contextWindow === maxCtx)}
-          ${makeRow("最大输出", (m) => formatContext(m.maxOutput) ? `<span class="mono">${escHtml(formatContext(m.maxOutput))}</span>` : `${DASH_HTML}`, (m) => maxOutTok !== null && m.maxOutput === maxOutTok)}
-          ${makeRow("AA v3 吞吐", (m) => m.tps ? `<span class="mono">${trimDecimal(m.tps.toFixed(1))} tok/s</span>` : `${DASH_HTML}`, (m) => maxTps !== null && m.tps === maxTps)}
-          ${makeRow("首 Token 延迟", (m) => m.ttft !== null ? `<span class="mono">${trimDecimal(m.ttft.toFixed(2))} s</span>` : `${DASH_HTML}`, (m) => minTtft !== null && m.ttft === minTtft)}
-          ${makeRow("输入模态", (m) => m.inputMods.length ? escHtml(m.inputMods.join(" / ")) : `${DASH_HTML}`)}
-          ${makeRow("核心能力", (m) => m.capsList.length ? escHtml(m.capsList.join(" · ")) : `${DASH_HTML}`)}
-          ${makeRow("发布日期", (m) => m.releaseDate ? `<span class="mono">${escHtml(formatDateShort(m.releaseDate))}</span>` : `${DASH_HTML}`)}
+          ${makeRow(isEn() ? "Context Window" : "上下文窗口", (m) => formatContext(m.contextWindow) ? `<span class="mono">${escHtml(formatContext(m.contextWindow))}</span>` : `${DASH_HTML}`, (m) => maxCtx !== null && m.contextWindow === maxCtx)}
+          ${makeRow(isEn() ? "Max Output" : "最大输出", (m) => formatContext(m.maxOutput) ? `<span class="mono">${escHtml(formatContext(m.maxOutput))}</span>` : `${DASH_HTML}`, (m) => maxOutTok !== null && m.maxOutput === maxOutTok)}
+          ${makeRow(isEn() ? "AA v3 Speed" : "AA v3 吞吐", (m) => m.tps ? `<span class="mono">${trimDecimal(m.tps.toFixed(1))} tok/s</span>` : `${DASH_HTML}`, (m) => maxTps !== null && m.tps === maxTps)}
+          ${makeRow(isEn() ? "TTFT" : "首 Token 延迟", (m) => m.ttft !== null ? `<span class="mono">${trimDecimal(m.ttft.toFixed(2))} s</span>` : `${DASH_HTML}`, (m) => minTtft !== null && m.ttft === minTtft)}
+          ${makeRow(isEn() ? "Input Modalities" : "输入模态", (m) => m.inputMods.length ? escHtml(formatModalityList(m.inputMods).join(" / ")) : `${DASH_HTML}`)}
+          ${makeRow(isEn() ? "Capabilities" : "核心能力", (m) => m.capsList.length ? escHtml(m.capsList.map(formatRowCap).join(" · ")) : `${DASH_HTML}`)}
+          ${makeRow(isEn() ? "Release Date" : "发布日期", (m) => m.releaseDate ? `<span class="mono">${escHtml(formatDateShort(m.releaseDate))}</span>` : `${DASH_HTML}`)}
         </tbody>
       </table>
     `;
@@ -1598,7 +2160,7 @@
 
   function exportFilteredCSV() {
     if (!state.filtered.length) {
-      showToast("当前列表为空，无可导出数据");
+      showToast(t("toast.emptyCsv"));
       return;
     }
     const headers = [
@@ -1620,7 +2182,7 @@
         p.input || "", p.output || "", p.cache_read || "", p.cache_write || "",
         usd.input || (p.currency === "USD" ? (p.input || "") : ""),
         usd.output || (p.currency === "USD" ? (p.output || "") : ""),
-        m.contextWindow || "", m.maxOutput || "", m.capsList.join("|"),
+        m.contextWindow || "", m.maxOutput || "", m.capsList.map(formatRowCap).join("|"),
         m.tps !== null ? m.tps : "", m.ttft !== null ? m.ttft : "",
         m.releaseDate, m.isLegacy ? "true" : "false",
       ].map(csvCell).join(","));
@@ -1635,7 +2197,7 @@
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-    showToast(`已导出 ${state.filtered.length} 条模型定价 CSV`);
+    showToast(isEn() ? `Exported ${state.filtered.length} models to CSV` : `已导出 ${state.filtered.length} 条模型定价 CSV`);
   }
 
   /* ---------- View 2: API Directory ---------- */
@@ -1653,15 +2215,18 @@
     renderCodeSnippet();
   }
 
-  function populateApiVendorPicker(vendors) {
+  function populateApiVendorPicker(vendors, preserveSelected = false) {
     if (!Array.isArray(vendors) || !vendors.length) return;
     const sorted = vendors.slice().sort((a, b) => (b.total || b.active_count || 0) - (a.total || a.active_count || 0));
     state.vendorShardOptions = sorted.map((v) => {
       const rel = String(v.path || `/api/v1/vendors/${v.id}.json`).replace(/^\/+/, "");
       const cnt = v.total != null ? ` (${v.active_count ?? v.total}/${v.total})` : "";
-      return { value: rel, label: `${v.name || v.id}${cnt}` };
+      const displayName = (isEn() && VENDOR_NAMES_EN[v.id]) ? VENDOR_NAMES_EN[v.id] : (v.name || v.id);
+      return { value: rel, label: `${displayName}${cnt}` };
     });
-    state.selectedVendorShard = state.vendorShardOptions[0].value;
+    if (!preserveSelected || !state.vendorShardOptions.some((o) => o.value === state.selectedVendorShard)) {
+      state.selectedVendorShard = state.vendorShardOptions[0].value;
+    }
     updateSelectedVendorShard();
   }
 
@@ -1679,8 +2244,14 @@
 
   function renderCodeSnippet() {
     const base = getBaseUrl();
+    const curlComment = isEn()
+      ? "# Fetch active official model pricing, specs & AA v3 benchmarks"
+      : "# 拉取在售原厂模型价格、规格与 AA v3 实测吞吐";
+    const cdnComment = isEn()
+      ? "# Fetch globally via jsDelivr CDN (auto-synced daily from data branch)"
+      : "# 通过 jsDelivr CDN 全球边缘拉取（与主站同源 data 分支每日自动同步）";
     const snippets = {
-      curl: `# 拉取在售原厂模型价格、规格与 AA v3 实测吞吐
+      curl: `${curlComment}
 curl -s "${base}/api/v1/models-active.json" | jq '.models[0]'`,
       python: `import urllib.request, json
 
@@ -1693,7 +2264,7 @@ for m in data["models"][:5]:
 const { models, exchange_rate } = await res.json();
 console.log("FX:", exchange_rate.rate, "Models:", models.length);
 console.log(models[0]);`,
-      cdn: `# 通过 jsDelivr CDN 全球边缘拉取（与主站同源 data 分支每日自动同步）
+      cdn: `${cdnComment}
 curl -s "https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/models-active.json" | jq '.models[0]'`,
     };
     if (els.codeSnippet) els.codeSnippet.textContent = snippets[state.codeLang] || snippets.curl;
@@ -1908,6 +2479,9 @@ curl -s "https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/mod
       });
     });
 
+    bindCustomSelect(els.langCselect, els.langTrigger, els.langMenu, (val) => {
+      setLang(val, true);
+    });
     bindCustomSelect(els.sortCselect, els.sortTrigger, els.sortMenu, (val) => {
       state.sort = val;
       applyAndRender();
@@ -1959,10 +2533,9 @@ curl -s "https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/mod
       if (copyBtn) {
         e.stopPropagation();
         const id = copyBtn.getAttribute("data-copy-id");
-        copyText(id, `已复制模型 ID：${id}`);
-        const orig = copyBtn.textContent;
-        copyBtn.textContent = "已复制";
-        setTimeout(() => { copyBtn.textContent = orig; }, 1200);
+        copyText(id, isEn() ? `Copied Model ID: ${id}` : `已复制模型 ID：${id}`);
+        copyBtn.textContent = t("btn.copied");
+        setTimeout(() => { copyBtn.textContent = t("btn.copy"); }, 1200);
         return;
       }
       const cmpBox = e.target.closest("input[data-cmp-key]");
@@ -2011,10 +2584,9 @@ curl -s "https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/mod
       if (!btn) return;
       const code = btn.closest(".url-join")?.querySelector("code");
       if (!code) return;
-      copyText(code.textContent, "已复制完整接口 URL");
-      const orig = btn.textContent;
-      btn.textContent = "已复制";
-      setTimeout(() => { btn.textContent = orig; }, 1400);
+      copyText(code.textContent, t("toast.copiedUrl"));
+      btn.textContent = t("btn.copied");
+      setTimeout(() => { btn.textContent = t("btn.copy"); }, 1400);
     });
     els.codeTabs.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-lang]");
@@ -2023,10 +2595,9 @@ curl -s "https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/mod
       renderCodeSnippet();
     });
     els.btnCopySnippet.addEventListener("click", () => {
-      copyText(els.codeSnippet.textContent, "已复制示例代码");
-      const orig = els.btnCopySnippet.textContent;
-      els.btnCopySnippet.textContent = "已复制";
-      setTimeout(() => { els.btnCopySnippet.textContent = orig; }, 1400);
+      copyText(els.codeSnippet.textContent, t("toast.copiedSnippet"));
+      els.btnCopySnippet.textContent = t("btn.copied");
+      setTimeout(() => { els.btnCopySnippet.textContent = t("btn.copyCode"); }, 1400);
     });
 
     document.addEventListener("keydown", (e) => {
@@ -2073,8 +2644,11 @@ curl -s "https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/mod
   /* ---------- Bootstrap ---------- */
 
   function init() {
+    state.lang = resolveInitialLang();
+    renderLangSwitcher(false);
+    applyStaticI18n();
     initApiDirectoryUrls();
-    renderSelectMenu(els.sortMenu, els.sortTriggerText, SORT_OPTIONS, state.sort);
+    renderSelectMenu(els.sortMenu, els.sortTriggerText, getSortOptions(), state.sort);
     renderSelectMenu(els.vendorMenu, els.vendorTriggerText, state.vendorShardOptions, state.selectedVendorShard);
     bindEvents();
     const initialHash = window.location.hash === "#api" ? "api" : "catalog";
