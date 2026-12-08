@@ -231,6 +231,77 @@ svg { display: block; }
   align-items: center;
   gap: 10px;
 }
+
+/* Language Switcher (Flag Emblem Trigger + Animated Popover) */
+.lang-select {
+  flex: none;
+}
+.lang-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 8px 0 9px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--muted);
+  cursor: pointer;
+  transition: background-color var(--t-fast) ease, border-color var(--t-fast) ease, color var(--t-fast) ease, transform var(--t-fast) var(--ease);
+}
+.lang-trigger:hover {
+  background: var(--surface);
+  border-color: var(--control);
+  color: var(--text);
+}
+.lang-trigger:active {
+  transform: scale(0.95);
+}
+.lang-select.open .lang-trigger {
+  background: var(--surface);
+  border-color: var(--accent);
+  color: var(--text);
+}
+.lang-flag-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+.lang-flag-wrap.pop {
+  animation: langFlagPop 240ms var(--spring);
+}
+@keyframes langFlagPop {
+  0% { transform: scale(0.76); opacity: 0.45; }
+  65% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.lang-flag {
+  width: 20px;
+  height: 15px;
+  border-radius: 3px;
+  overflow: hidden;
+  display: block;
+  flex: none;
+}
+.lang-select .cselect-menu {
+  min-width: 148px;
+}
+.lang-opt-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.lang-opt-code {
+  font-size: 11px;
+  color: var(--faint);
+  margin-left: 2px;
+}
+.cselect-opt[aria-selected="true"] .lang-opt-code {
+  color: var(--accent);
+}
+
 .fx-stamp {
   display: inline-flex;
   align-items: center;
@@ -1696,7 +1767,19 @@ table.cmp-table td.best { color: var(--accent-ink); font-weight: 600; background
 }
 
 @media (max-width: 720px) {
-  .topbar-inner { padding: 0 16px; gap: 8px; }
+  .topbar-inner {
+    padding: 0 16px;
+    gap: 8px;
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+  }
+  .topbar-left { gap: 4px; }
+  .topbar-right { gap: 6px; }
+  .brand { padding: 4px 4px 4px 2px; gap: 7px; }
+  .brand-name { font-size: 14.5px; }
+  .lang-trigger { height: 32px; padding: 0 6px 0 7px; gap: 3px; }
+  #btn-view-switch { height: 32px; padding: 0 10px; gap: 5px; font-size: 12px; }
+  #btn-view-switch svg { width: 13px; height: 13px; }
   .topbar-search { display: none; }
   .mobile-search-wrap { display: block !important; margin-bottom: 12px; }
   .sheet, .workspace.sidebar-collapsed .sheet {
@@ -1741,6 +1824,7 @@ table.cmp-table td.best { color: var(--accent-ink); font-weight: 600; background
     flex-wrap: wrap;
   }
   table.catalog-table tbody td[data-col-cell="input"]::before { content: "入"; font-size: 12px; color: var(--faint); }
+  html[lang="en"] table.catalog-table tbody td[data-col-cell="input"]::before { content: "In"; }
   table.catalog-table tbody td[data-col-cell="output"] {
     grid-column: 3;
     grid-row: 2;
@@ -1751,6 +1835,7 @@ table.cmp-table td.best { color: var(--accent-ink); font-weight: 600; background
     text-align: right !important;
   }
   table.catalog-table tbody td[data-col-cell="output"]::before { content: "出"; font-size: 12px; color: var(--faint); }
+  html[lang="en"] table.catalog-table tbody td[data-col-cell="output"]::before { content: "Out"; }
   table.catalog-table tbody td[data-col-cell="context"] {
     grid-column: 2;
     grid-row: 3;
@@ -1759,6 +1844,7 @@ table.cmp-table td.best { color: var(--accent-ink); font-weight: 600; background
     gap: 6px;
   }
   table.catalog-table tbody td[data-col-cell="context"]::before { content: "上下文"; font-size: 12px; color: var(--faint); }
+  html[lang="en"] table.catalog-table tbody td[data-col-cell="context"]::before { content: "Context"; }
   table.catalog-table tbody td[data-col-cell="perf"] { grid-column: 3; grid-row: 3; text-align: right !important; }
   table.catalog-table tbody td[data-col-cell="perf"] .perf-bar-track,
   table.catalog-table tbody td[data-col-cell="perf"] .price-sub { display: none; }
