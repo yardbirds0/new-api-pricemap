@@ -1298,6 +1298,46 @@ table.catalog-table tbody tr:hover .quick-copy,
 .detail-k { font-size: 12px; color: var(--muted); }
 .detail-v { margin-top: 4px; font-size: 15.5px; font-weight: 600; color: var(--text); }
 .detail-v small { font-size: 12px; font-weight: 400; color: var(--muted); margin-left: 4px; }
+.detail-offpeak {
+  margin-top: 7px;
+  padding-top: 6px;
+  border-top: 1px dashed #cfe5e0;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: 12.5px;
+  color: var(--teal);
+}
+.detail-op-tag {
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 0 5px;
+  line-height: 17px;
+  border-radius: 4px;
+  background: var(--teal-soft);
+  color: var(--teal-ink);
+}
+.detail-op-val { font-weight: 600; color: var(--teal-ink); }
+.detail-offpeak small { font-size: 11.5px; font-weight: 400; color: var(--teal); opacity: 0.85; }
+
+.schedule-footnote {
+  margin-top: 9px;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--teal-ink);
+}
+.schedule-footnote svg {
+  width: 13px;
+  height: 13px;
+  margin-top: 2px;
+  flex: none;
+  color: var(--teal);
+}
 
 .kv-list { display: grid; border-top: 1px solid var(--rule); }
 .kv-item {
@@ -1311,17 +1351,6 @@ table.catalog-table tbody tr:hover .quick-copy,
 }
 .kv-item span:first-child { color: var(--muted); flex: none; }
 .kv-item span:last-child { color: var(--text); text-align: right; word-break: break-word; }
-
-.schedule-box {
-  padding: 13px 15px;
-  border-radius: var(--radius-card);
-  background: var(--teal-soft);
-  border: 1px solid #c2e8e2;
-  color: var(--teal-ink);
-  font-size: 13px;
-  line-height: 1.55;
-}
-.schedule-box strong { display: block; margin-bottom: 4px; font-weight: 600; }
 
 .calc-box {
   padding: 13px 15px;
