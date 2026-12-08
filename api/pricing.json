@@ -554,7 +554,7 @@
       ]
     },
     {
-      "billing_expr": "hour(\"Asia/Shanghai\") \u003e= 8 \u0026\u0026 hour(\"Asia/Shanghai\") \u003c 22 ? tier(\"peak\", p * 0.149707 + c * 0.598829 + cr * 0.014971) : tier(\"off_peak\", p * 0.074854 + c * 0.299415 + cr * 0.00748537)",
+      "billing_expr": "hour(\"Asia/Shanghai\") \u003e= 8 \u0026\u0026 hour(\"Asia/Shanghai\") \u003c 22 ? tier(\"peak\", p * 0.299415 + c * 1.197659 + cr * 0.029941) : tier(\"off_peak\", p * 0.149707 + c * 0.598829 + cr * 0.014971)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.1,
       "completion_ratio": 4,
@@ -564,7 +564,7 @@
       ],
       "model_name": "ERNIE-5.5-Flash-Preview",
       "model_price": 0,
-      "model_ratio": 0.074854,
+      "model_ratio": 0.149707,
       "owner_by": "baidu-qianfan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1812,6 +1812,22 @@
       "model_price": 0,
       "model_ratio": 0.074854,
       "owner_by": "iflytek-spark",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 0.299415 + c * 1.197659)",
+      "billing_mode": "tiered_expr",
+      "completion_ratio": 4,
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "Unlimited-SVG",
+      "model_price": 0,
+      "model_ratio": 0.149707,
+      "owner_by": "baidu-qianfan",
       "quota_type": 0,
       "supported_endpoint_types": [
         "openai"

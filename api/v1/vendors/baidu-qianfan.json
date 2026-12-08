@@ -1,12 +1,12 @@
 {
-  "active_count": 7,
+  "active_count": 8,
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
     "rate": "6.6797",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-08T03:43:25Z",
+  "generated_at": "2026-12-08T03:48:42Z",
   "models": [
     {
       "basis": "official",
@@ -14,7 +14,7 @@
       "id": "ERNIE-5.5-Flash-Preview",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-08T03:43:24.142637609Z",
+        "checked_at": "2026-12-08T03:48:40.964175975Z",
         "first_answer_token_seconds": 11.78,
         "first_token_seconds": 5.56,
         "median_e2e_seconds": 13.89,
@@ -23,21 +23,21 @@
         "source": "artificial-analysis"
       },
       "pricing": {
-        "cache_read": "0.1",
+        "cache_read": "0.2",
         "currency": "CNY",
-        "input": "1",
-        "observed_at": "2026-12-08T03:43:07.012788448Z",
+        "input": "2",
+        "observed_at": "2026-12-08T03:48:24.211923909Z",
         "offpeak": {
-          "cache_read": "0.05",
-          "input": "0.5",
-          "output": "2",
+          "cache_read": "0.1",
+          "input": "1",
+          "output": "4",
           "usd": {
-            "cache_read": "0.00748537",
-            "input": "0.074854",
-            "output": "0.299415"
+            "cache_read": "0.014971",
+            "input": "0.149707",
+            "output": "0.598829"
           }
         },
-        "output": "4",
+        "output": "8",
         "schedule": {
           "peak_day_mode": "everyday",
           "peak_windows": [
@@ -51,9 +51,9 @@
         },
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.014971",
-          "input": "0.149707",
-          "output": "0.598829"
+          "cache_read": "0.029941",
+          "input": "0.299415",
+          "output": "1.197659"
         }
       },
       "publisher": "baidu-qianfan",
@@ -84,7 +84,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "4",
-        "observed_at": "2026-12-08T03:43:07.057999721Z",
+        "observed_at": "2026-12-08T03:48:24.212590008Z",
         "output": "18",
         "unit": "per_1m_tokens",
         "usd": {
@@ -103,7 +103,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.5",
-        "observed_at": "2026-12-08T03:43:07.069632534Z",
+        "observed_at": "2026-12-08T03:48:24.218440603Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.074854"
@@ -119,7 +119,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.5",
-        "observed_at": "2026-12-08T03:43:07.06664267Z",
+        "observed_at": "2026-12-08T03:48:24.217438025Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.074854"
@@ -137,7 +137,7 @@
         "cache_read": "0.8",
         "currency": "CNY",
         "input": "8",
-        "observed_at": "2026-12-08T03:43:07.057614767Z",
+        "observed_at": "2026-12-08T03:48:24.212326766Z",
         "output": "28",
         "unit": "per_1m_tokens",
         "usd": {
@@ -156,7 +156,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.45",
-        "observed_at": "2026-12-08T03:43:07.066212952Z",
+        "observed_at": "2026-12-08T03:48:24.217295726Z",
         "output": "1.8",
         "unit": "per_1m_tokens",
         "usd": {
@@ -174,10 +174,28 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.5",
-        "observed_at": "2026-12-08T03:43:07.067852816Z",
+        "observed_at": "2026-12-08T03:48:24.217881008Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.074854"
+        }
+      },
+      "publisher": "baidu-qianfan",
+      "source_id": "baidu-qianfan"
+    },
+    {
+      "basis": "official",
+      "id": "Unlimited-SVG",
+      "legacy": false,
+      "pricing": {
+        "currency": "CNY",
+        "input": "2",
+        "observed_at": "2026-12-08T03:48:24.214751868Z",
+        "output": "8",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "0.299415",
+          "output": "1.197659"
         }
       },
       "publisher": "baidu-qianfan",
@@ -365,7 +383,7 @@
     }
   ],
   "schema_version": "1.0",
-  "total": 17,
+  "total": 18,
   "vendor": "baidu-qianfan",
   "vendor_name": "百度 / ERNIE 文心 / 千帆"
 }

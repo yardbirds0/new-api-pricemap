@@ -1,8 +1,8 @@
 # PriceMap Open LLM Pricing & Specs
 
-- **Generated At (UTC)**: `2026-12-08T03:43:25Z`
+- **Generated At (UTC)**: `2026-12-08T03:48:42Z`
 - **Exchange Rate**: `1 USD = 6.6797 CNY`
-- **Active Official Models**: `436` across `32` vendors
+- **Active Official Models**: `437` across `32` vendors
 - **Machine-Readable JSON**: [`/api/v1/models.json`](./api/v1/models.json) · [`/api/v1/meta.json`](./api/v1/meta.json) · [`/api/v1/pricing.csv`](./api/v1/pricing.csv)
 
 > All prices are per 1M tokens in decimal strings. Missing fields indicate unknown/unreported (never zero).
@@ -127,7 +127,7 @@
 
 | Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `deepseek-flash` | 2026-09-10 | ¥2 (off-peak ¥1) | ¥8 | ¥0.04 | — | 393.2K | — |
+| `deepseek-flash` | 2026-09-10 | ¥2 (off-peak ¥1) | ¥8 | ¥0.04 | — | 393.2K | 206 tok/s |
 | `deepseek-v4-pro` | 2026-04-24 | ¥9 (off-peak ¥4.5) | ¥27 | ¥0.3 | — | 393.2K | 94 tok/s |
 
 ## xai (13)
@@ -401,17 +401,18 @@
 | `step-1o-audio` | 2025-02 | ¥25 | ¥60 | ¥5 | — | — | — |
 | `step-1o-turbo-vision` | 2025-01 | ¥2.5 | ¥8 | ¥0.5 | — | — | — |
 
-## baidu-qianfan (7)
+## baidu-qianfan (8)
 
 | Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `ERNIE-5.5-Flash-Preview` | 2026-11-10 | ¥1 (off-peak ¥0.5) | ¥4 | ¥0.1 | — | 921.6K | 177 tok/s |
+| `ERNIE-5.5-Flash-Preview` | 2026-11-10 | ¥2 (off-peak ¥1) | ¥8 | ¥0.2 | — | 921.6K | 177 tok/s |
 | `ERNIE-5.1` | 2026-05 | ¥4 | ¥18 | — | — | — | — |
 | `bce-reranker-base` | — | ¥0.5 | — | — | — | — | — |
 | `Embedding-V1` | — | ¥0.5 | — | — | — | — | — |
 | `ERNIE-Light-DT-1.0` | — | ¥8 | ¥28 | ¥0.8 | — | — | — |
 | `Qianfan-OCR` | — | ¥0.45 | ¥1.8 | — | — | — | — |
 | `tao-8k` | — | ¥0.5 | — | — | — | — | — |
+| `Unlimited-SVG` | — | ¥2 | ¥8 | — | — | — | — |
 
 ## cohere (5)
 
