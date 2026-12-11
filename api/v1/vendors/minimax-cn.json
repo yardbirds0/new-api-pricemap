@@ -1,37 +1,63 @@
 {
-  "active_count": 4,
+  "active_count": 5,
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.6856",
+    "rate": "6.6882",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-10T08:26:49Z",
+  "generated_at": "2026-12-11T09:49:44Z",
   "models": [
+    {
+      "basis": "official",
+      "id": "MiniMax-Internal-Model",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.3",
+        "currency": "CNY",
+        "input": "5",
+        "observed_at": "2026-12-11T09:49:11.63324127Z",
+        "output": "20",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.044855",
+          "input": "0.747585",
+          "output": "2.990341"
+        }
+      },
+      "publisher": "minimax-cn",
+      "released_at": "2026-12-11",
+      "source_id": "minimax-cn",
+      "specs": {
+        "context_window": 1000000,
+        "sources": [
+          "official"
+        ]
+      }
+    },
     {
       "basis": "official",
       "id": "MiniMax-M4",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-10T08:26:48.194345549Z",
-        "first_answer_token_seconds": 89.52,
-        "first_token_seconds": 1.55,
-        "median_e2e_seconds": 34.5,
+        "checked_at": "2026-12-11T09:49:43.316605795Z",
+        "first_answer_token_seconds": 101.16,
+        "first_token_seconds": 1.63,
         "methodology": "v3",
-        "output_tps": 100,
+        "output_tps": 84,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.3",
         "currency": "CNY",
         "input": "5",
-        "observed_at": "2026-12-10T08:26:29.655383105Z",
+        "observed_at": "2026-12-11T09:49:11.632941463Z",
         "output": "20",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.044873",
-          "input": "0.747876",
-          "output": "2.991504"
+          "cache_read": "0.044855",
+          "input": "0.747585",
+          "output": "2.990341"
         }
       },
       "publisher": "minimax-cn",
@@ -62,25 +88,24 @@
       "id": "MiniMax-M3.1-Flash",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-10T08:26:48.194345549Z",
-        "first_answer_token_seconds": 45.58,
-        "first_token_seconds": 1.58,
-        "median_e2e_seconds": 24.17,
+        "checked_at": "2026-12-11T09:49:43.316605795Z",
+        "first_answer_token_seconds": 49.18,
+        "first_token_seconds": 1.61,
         "methodology": "v3",
-        "output_tps": 130,
+        "output_tps": 122,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.1",
         "currency": "CNY",
         "input": "1",
-        "observed_at": "2026-12-10T08:26:29.655689871Z",
+        "observed_at": "2026-12-11T09:49:11.633686658Z",
         "output": "4",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.014958",
-          "input": "0.149575",
-          "output": "0.598301"
+          "cache_read": "0.014952",
+          "input": "0.149517",
+          "output": "0.598068"
         }
       },
       "publisher": "minimax-cn",
@@ -123,12 +148,12 @@
       "pricing": {
         "currency": "CNY",
         "input": "5.8",
-        "observed_at": "2026-12-10T08:26:29.655844876Z",
+        "observed_at": "2026-12-11T09:49:11.634000536Z",
         "output": "23",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.867536",
-          "output": "3.44023"
+          "input": "0.867199",
+          "output": "3.438892"
         }
       },
       "publisher": "minimax-cn",
@@ -140,12 +165,11 @@
       "id": "MiniMax-M3",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-10T08:26:48.194345549Z",
-        "first_answer_token_seconds": 119.06,
-        "first_token_seconds": 1.76,
-        "median_e2e_seconds": 26.85,
+        "checked_at": "2026-12-11T09:49:43.316605795Z",
+        "first_answer_token_seconds": 120.5,
+        "first_token_seconds": 2.2,
         "methodology": "v3",
-        "output_tps": 100,
+        "output_tps": 97,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -157,9 +181,9 @@
         "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.062822",
-          "input": "0.314108",
-          "output": "1.256432"
+          "cache_read": "0.062797",
+          "input": "0.313986",
+          "output": "1.255943"
         }
       },
       "publisher": "minimax-cn",
@@ -193,15 +217,6 @@
       "basis": "official",
       "id": "MiniMax-M2.7",
       "legacy": true,
-      "performance": {
-        "checked_at": "2026-12-10T08:26:48.194345549Z",
-        "first_answer_token_seconds": 18.07,
-        "first_token_seconds": 4.44,
-        "median_e2e_seconds": 54.56,
-        "methodology": "v3",
-        "output_tps": 49,
-        "source": "artificial-analysis"
-      },
       "pricing": {
         "cache_read": "0.42",
         "currency": "CNY",
@@ -209,9 +224,9 @@
         "output": "8.4",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.062822",
-          "input": "0.314108",
-          "output": "1.256432"
+          "cache_read": "0.062797",
+          "input": "0.313986",
+          "output": "1.255943"
         }
       },
       "publisher": "minimax-cn",
@@ -240,12 +255,11 @@
       "id": "MiniMax-M2.5",
       "legacy": true,
       "performance": {
-        "checked_at": "2026-12-10T08:26:48.194345549Z",
-        "first_answer_token_seconds": 17.09,
-        "first_token_seconds": 3.96,
-        "median_e2e_seconds": 42.49,
+        "checked_at": "2026-12-11T09:49:43.316605795Z",
+        "first_answer_token_seconds": 26.1,
+        "first_token_seconds": 3.09,
         "methodology": "v3",
-        "output_tps": 51,
+        "output_tps": 53,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -255,9 +269,9 @@
         "output": "8.4",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.062822",
-          "input": "0.314108",
-          "output": "1.256432"
+          "cache_read": "0.062797",
+          "input": "0.313986",
+          "output": "1.255943"
         }
       },
       "publisher": "minimax-cn",
@@ -292,8 +306,8 @@
         "output": "8.4",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.314108",
-          "output": "1.256432"
+          "input": "0.313986",
+          "output": "1.255943"
         }
       },
       "publisher": "minimax-cn",
@@ -321,12 +335,11 @@
       "id": "MiniMax-M2",
       "legacy": true,
       "performance": {
-        "checked_at": "2026-12-10T08:26:48.194345549Z",
-        "first_answer_token_seconds": 6.59,
+        "checked_at": "2026-12-11T09:49:43.316605795Z",
+        "first_answer_token_seconds": 6.26,
         "first_token_seconds": 1.3,
-        "median_e2e_seconds": 20.44,
         "methodology": "v3",
-        "output_tps": 103,
+        "output_tps": 105,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -335,8 +348,8 @@
         "output": "8.4",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.314108",
-          "output": "1.256432"
+          "input": "0.313986",
+          "output": "1.255943"
         }
       },
       "publisher": "minimax-cn",
@@ -369,8 +382,8 @@
         "output": "8",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.149575",
-          "output": "1.196602"
+          "input": "0.149517",
+          "output": "1.196136"
         }
       },
       "publisher": "minimax-cn",
@@ -387,8 +400,8 @@
         "output": "8",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.149575",
-          "output": "1.196602"
+          "input": "0.149517",
+          "output": "1.196136"
         }
       },
       "publisher": "minimax-cn",
@@ -405,8 +418,8 @@
         "output": "30",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "4.487256",
-          "output": "4.487256"
+          "input": "4.485512",
+          "output": "4.485512"
         }
       },
       "publisher": "minimax-cn",
@@ -423,8 +436,8 @@
         "output": "10",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "1.495752",
-          "output": "1.495752"
+          "input": "1.495171",
+          "output": "1.495171"
         }
       },
       "publisher": "minimax-cn",
@@ -441,8 +454,8 @@
         "output": "15",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "2.243628",
-          "output": "2.243628"
+          "input": "2.242756",
+          "output": "2.242756"
         }
       },
       "publisher": "minimax-cn",
@@ -459,8 +472,8 @@
         "output": "5",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.747876",
-          "output": "0.747876"
+          "input": "0.747585",
+          "output": "0.747585"
         }
       },
       "publisher": "minimax-cn",
@@ -469,7 +482,7 @@
     }
   ],
   "schema_version": "1.0",
-  "total": 14,
+  "total": 15,
   "vendor": "minimax-cn",
   "vendor_name": "MiniMax（国内入口）"
 }
