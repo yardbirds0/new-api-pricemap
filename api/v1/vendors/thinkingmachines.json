@@ -1,12 +1,12 @@
 {
-  "active_count": 4,
+  "active_count": 5,
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.6882",
+    "rate": "6.692",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-11T09:49:44Z",
+  "generated_at": "2026-12-12T10:13:26Z",
   "models": [
     {
       "basis": "official",
@@ -14,18 +14,18 @@
       "id": "Inkling-2-Mini",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-11T09:49:43.316605795Z",
-        "first_answer_token_seconds": 37.44,
-        "first_token_seconds": 1.89,
+        "checked_at": "2026-12-12T10:13:24.634421094Z",
+        "first_answer_token_seconds": 26.43,
+        "first_token_seconds": 1.9,
         "methodology": "v3",
-        "output_tps": 148,
+        "output_tps": 145,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.015",
         "currency": "USD",
         "input": "0.15",
-        "observed_at": "2026-12-11T09:48:55.994044825Z",
+        "observed_at": "2026-12-12T10:13:04.446140021Z",
         "output": "0.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -62,18 +62,18 @@
       "id": "Inkling-2-Small",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-11T09:49:43.316605795Z",
-        "first_answer_token_seconds": 36.86,
-        "first_token_seconds": 1.19,
+        "checked_at": "2026-12-12T10:13:24.634421094Z",
+        "first_answer_token_seconds": 31.75,
+        "first_token_seconds": 1.28,
         "methodology": "v3",
-        "output_tps": 121,
+        "output_tps": 125,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.03",
         "currency": "USD",
         "input": "0.3",
-        "observed_at": "2026-12-11T09:48:55.993678955Z",
+        "observed_at": "2026-12-12T10:13:04.445892656Z",
         "output": "1",
         "unit": "per_1m_tokens",
         "usd": {
@@ -109,9 +109,9 @@
       "id": "Inkling-Small",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-11T09:49:43.316605795Z",
-        "first_answer_token_seconds": 15.19,
-        "first_token_seconds": 1.32,
+        "checked_at": "2026-12-12T10:13:24.634421094Z",
+        "first_answer_token_seconds": 13.06,
+        "first_token_seconds": 1.31,
         "methodology": "v3",
         "output_tps": 141,
         "source": "artificial-analysis"
@@ -120,7 +120,7 @@
         "cache_read": "0.116",
         "currency": "USD",
         "input": "0.58",
-        "observed_at": "2026-12-11T09:48:56.8219328Z",
+        "observed_at": "2026-12-12T10:13:04.536998125Z",
         "output": "1.44",
         "unit": "per_1m_tokens",
         "usd": {
@@ -157,18 +157,18 @@
       "id": "Inkling",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-11T09:49:43.316605795Z",
-        "first_answer_token_seconds": 19.07,
-        "first_token_seconds": 2.13,
+        "checked_at": "2026-12-12T10:13:24.634421094Z",
+        "first_answer_token_seconds": 19.34,
+        "first_token_seconds": 2.22,
         "methodology": "v3",
-        "output_tps": 71,
+        "output_tps": 69,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.374",
         "currency": "USD",
         "input": "1.87",
-        "observed_at": "2026-12-11T09:48:56.768519041Z",
+        "observed_at": "2026-12-12T10:13:04.536725892Z",
         "output": "4.68",
         "unit": "per_1m_tokens",
         "usd": {
@@ -190,7 +190,7 @@
           "image",
           "audio"
         ],
-        "max_output_tokens": 471859,
+        "max_output_tokens": 262144,
         "output_modalities": [
           "text"
         ],
@@ -199,10 +199,31 @@
           "openrouter"
         ]
       }
+    },
+    {
+      "basis": "official",
+      "display_name": "Inkling 2 Mini Base",
+      "id": "Inkling-2-Mini-Base",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.015",
+        "currency": "USD",
+        "input": "0.15",
+        "observed_at": "2026-12-12T10:13:04.505669402Z",
+        "output": "0.5",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.015",
+          "input": "0.15",
+          "output": "0.5"
+        }
+      },
+      "publisher": "thinkingmachines",
+      "source_id": "thinkingmachines"
     }
   ],
   "schema_version": "1.0",
-  "total": 4,
+  "total": 5,
   "vendor": "thinkingmachines",
   "vendor_name": "Thinking Machines Lab / Tinker"
 }
