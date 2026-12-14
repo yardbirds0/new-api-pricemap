@@ -1,6 +1,6 @@
 # PriceMap Open LLM Pricing & Specs
 
-- **Generated At (UTC)**: `2026-12-14T16:19:08Z`
+- **Generated At (UTC)**: `2026-12-14T16:47:07Z`
 - **Exchange Rate**: `1 USD = 6.688 CNY`
 - **Active Official Models**: `445` across `32` vendors
 - **Machine-Readable JSON**: [`/api/v1/models.json`](./api/v1/models.json) · [`/api/v1/meta.json`](./api/v1/meta.json) · [`/api/v1/pricing.csv`](./api/v1/pricing.csv)
@@ -131,7 +131,7 @@
 
 | Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `deepseek-flash` | 2026-09-10 | ¥2 (off-peak ¥1) | ¥8 | ¥0.04 | — | 393.2K | — |
+| `deepseek-flash` | 2026-12-14 | ¥2 (off-peak ¥1) | ¥8 | ¥0.04 | — | 393.2K | — |
 | `deepseek-v4-pro` | 2026-04-24 | ¥9 (off-peak ¥4.5) | ¥27 | ¥0.3 | — | 393.2K | 92 tok/s |
 
 ## xai (13)
@@ -161,7 +161,7 @@
 | `qwen3.8-omni-flash` | 2026-09-18 | ¥0.8 | ¥2.7 | ¥0.1 | — | 131.1K | — |
 | `qwen3.8-max-0902` | 2026-09-02 | ¥12 | ¥36 | — | — | 131.1K | — |
 | `qwen3.8-flash` | 2026-08-26 | ¥0.8 | ¥2.7 | — | — | 128K | — |
-| `qwen3.8-27b` | 2026-08-14 | ¥3 | ¥12 | — | — | 900K | 74 tok/s |
+| `qwen3.8-27b` | 2026-08-14 | ¥3 | ¥12 | — | — | 131.1K | 74 tok/s |
 | `qwen3.8-2.4t-a95b` | 2026-08-12 | ¥12 | ¥36 | — | — | 900K | 41 tok/s |
 | `qwen3.8-max` | 2026-08-03 | ¥12 | ¥36 | — | — | 128K | 65 tok/s |
 | `qwen3.7-flash` | 2026-07-27 | ¥0.2 | ¥0.8 | — | — | 65.5K | — |
@@ -412,7 +412,7 @@
 
 | Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `ERNIE-5.5-Flash-Preview` | 2026-11-10 | ¥2 (off-peak ¥1) | ¥8 | ¥0.2 | — | 921.6K | 183 tok/s |
+| `ERNIE-5.5-Flash-Preview` | 2026-11-11 | ¥2 (off-peak ¥1) | ¥8 | ¥0.2 | — | 921.6K | 183 tok/s |
 | `ERNIE-5.1` | 2026-05 | ¥4 | ¥18 | — | — | — | — |
 | `bce-reranker-base` | — | ¥0.5 | — | — | — | — | — |
 | `Embedding-V1` | — | ¥0.5 | — | — | — | — | — |
