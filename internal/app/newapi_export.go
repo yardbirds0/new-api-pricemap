@@ -1153,6 +1153,114 @@ func (a *App) LoadMaintainerCatalog(catalogPath string) error {
 	return nil
 }
 
+// LoadPreviousCatalogSnapshot carries forward previously auto-archived rolling-alias checkpoints
+// and fresher active official display_name/price state from an earlier published catalog snapshot
+// (e.g. yesterday's data branch) so multi-generation in-place upgrades automatically retain every
+// superseded checkpoint without requiring manual commits to main.
+func (a *App) LoadPreviousCatalogSnapshot(prevCatalogPath string) error {
+	raw, err := os.ReadFile(prevCatalogPath)
+	if err != nil {
+		return err
+	}
+	var doc struct {
+		Resources []Resource `json:"resources"`
+	}
+	dec := json.NewDecoder(strings.NewReader(string(raw)))
+	dec.UseNumber()
+	if err := dec.Decode(&doc); err != nil {
+		return err
+	}
+
+	pricesByModel := map[string][]Resource{}
+	for _, r := range doc.Resources {
+		if r.Kind == "prices" && r.ID != "" {
+			if mid := str(r.Data, "model_id"); mid != "" {
+				pricesByModel[mid] = append(pricesByModel[mid], r)
+			}
+		}
+	}
+
+	for _, r := range doc.Resources {
+		if r.Kind != "models" || r.ID == "" {
+			continue
+		}
+		if err := a.validate("models", r.ID, r.Data); err != nil {
+			continue
+		}
+		// 1. Preserve any previously auto-archived rolling-alias checkpoints & their historical prices.
+		if boolean(r.Data, "legacy") && str(r.Data, "archived_from_alias") != "" {
+			if _, getErr := a.store.Get("models", r.ID); getErr == ErrNotFound {
+				data := clone(r.Data)
+				if profs := object(data, "capability_profiles"); len(profs) > 0 {
+					for pk := range profs {
+						if strings.HasPrefix(pk, "performance:") {
+							delete(profs, pk)
+						}
+					}
+					if len(profs) == 0 {
+						delete(data, "capability_profiles")
+					}
+				}
+				_, _ = a.store.Put("models", r.ID, data, 0)
+			}
+			for _, pr := range pricesByModel[r.ID] {
+				if err := a.validate("prices", pr.ID, pr.Data); err != nil {
+					continue
+				}
+				if _, getErr := a.store.Get("prices", pr.ID); getErr == ErrNotFound {
+					_, _ = a.store.Put("prices", pr.ID, clone(pr.Data), 0)
+				}
+			}
+			continue
+		}
+
+		// 2. Carry forward fresher active rolling-alias checkpoints (and auto-archive the older
+		// baseline checkpoint if main's catalog.json was behind yesterday's data branch).
+		if str(r.Data, "basis") == "channel" || boolean(r.Data, "legacy") {
+			continue
+		}
+		prevDN := strings.TrimSpace(str(r.Data, "display_name"))
+		if prevDN == "" {
+			continue
+		}
+		existing, getErr := a.store.Get("models", r.ID)
+		if getErr != nil || boolean(existing.Data, "locked") || str(existing.Data, "origin") == "local" || boolean(existing.Data, "legacy") {
+			continue
+		}
+		oid := strings.TrimSpace(str(existing.Data, "official_id"))
+		curDN := strings.TrimSpace(str(existing.Data, "display_name"))
+		prevSeen := strings.TrimSpace(str(r.Data, "last_seen_at"))
+		curSeen := strings.TrimSpace(str(existing.Data, "last_seen_at"))
+		if prevSeen != "" && curSeen != "" && prevSeen <= curSeen {
+			continue
+		}
+		if isRollingCheckpointUpgrade(oid, curDN, prevDN) {
+			a.archiveSupersededCheckpoint(existing, prevDN)
+			next := clone(existing.Data)
+			next["display_name"] = prevDN
+			if prevRel := kit.NormalizeReleaseDate(str(r.Data, "released_at")); prevRel != "" {
+				next["released_at"] = prevRel
+			}
+			if prevSeen != "" {
+				next["last_seen_at"] = prevSeen
+			}
+			_, _ = a.store.Put("models", existing.ID, next, existing.Version)
+			for _, pr := range pricesByModel[r.ID] {
+				if str(pr.Data, "basis") == "channel" || boolean(pr.Data, "legacy") {
+					continue
+				}
+				if err := a.validate("prices", pr.ID, pr.Data); err != nil {
+					continue
+				}
+				if oldP, gErr := a.store.Get("prices", pr.ID); gErr == nil && !boolean(oldP.Data, "locked") && str(oldP.Data, "origin") != "local" {
+					_, _ = a.store.Put("prices", pr.ID, clone(pr.Data), oldP.Version)
+				}
+			}
+		}
+	}
+	return nil
+}
+
 func isObsoletePerformanceTarget(tObj map[string]any) bool {
 	role := str(Object(tObj), "role")
 	u := strings.ToLower(strings.TrimSpace(str(Object(tObj), "url")))

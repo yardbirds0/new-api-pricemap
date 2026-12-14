@@ -57,6 +57,7 @@ jobs:
           INPUT_REFRESH: ${{ inputs.refresh_sources }}
           INPUT_SYNC_AA: ${{ inputs.sync_aa }}
           ARTIFICIAL_ANALYSIS_API_KEY: ${{ secrets.ARTIFICIAL_ANALYSIS_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           REFRESH_FLAG="true"
           SYNC_AA_FLAG="true"
@@ -68,8 +69,18 @@ jobs:
               SYNC_AA_FLAG="false"
             fi
           fi
+          PREV_CATALOG_ARG=""
+          AUTH_REMOTE="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          PREV_DIR="$(mktemp -d)"
+          trap 'rm -rf "$PREV_DIR"' EXIT
+          if git ls-remote --exit-code --heads "$AUTH_REMOTE" data >/dev/null 2>&1; then
+            if git clone --depth 1 --branch data "$AUTH_REMOTE" "$PREV_DIR" >/dev/null 2>&1 && [ -f "$PREV_DIR/api/catalog/catalog.json" ]; then
+              PREV_CATALOG_ARG="-prev-catalog=$PREV_DIR/api/catalog/catalog.json"
+            fi
+          fi
           go run ./cmd/ghpages \
             -catalog data/catalog/catalog.json \
+            ${PREV_CATALOG_ARG:+"$PREV_CATALOG_ARG"} \
             -sources data/source-recipes.json \
             -out gh-pages-dist \
             -refresh-sources="$REFRESH_FLAG" \

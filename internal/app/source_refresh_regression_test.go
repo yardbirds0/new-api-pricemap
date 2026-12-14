@@ -461,6 +461,158 @@ func TestRollingAliasActiveCheckpointReleaseDateAndOpenRouterGuard(t *testing.T)
 	}
 }
 
+func TestRollingAliasAutoArchiveAcrossMultipleGenerations(t *testing.T) {
+	// Verify non-rolling display_name changes never trigger false archiving.
+	if isRollingCheckpointUpgrade("claude-sonnet-5-5", "Claude Sonnet 5.5", "Claude 5.5 Sonnet") {
+		t.Fatal("human-readable names with spaces must not trigger rolling archive")
+	}
+	if isRollingCheckpointUpgrade("ERNIE-5.5-Flash-Preview", "ERNIE-5.5-Flash", "ERNIE-5.5-Flash-2026") {
+		t.Fatal("prefix truncation of official_id must not trigger rolling archive")
+	}
+	if !isRollingCheckpointUpgrade("deepseek-flash", "DeepSeek-V4.1-Flash-1017", "DeepSeek-V4.1-Flash-1214") {
+		t.Fatal("concrete versioned checkpoint change must trigger rolling archive")
+	}
+
+	// Build a clean test app without bundled historical-prices.json so we test pure auto-archiving.
+	a, err := New(Config{DataDir: t.TempDir()})
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(a.Close)
+
+	seedBaseline1017 := func(target *App) {
+		mid := hash(Object{"publisher": "deepseek", "official_id": "deepseek-flash"})
+		put(t, target, "models", mid, Object{
+			"official_id":     "deepseek-flash",
+			"publisher_id":    "deepseek",
+			"source_id":       "deepseek",
+			"basis":           "official",
+			"display_name":    "DeepSeek-V4.1-Flash-1017",
+			"released_at":     "2026-09-10",
+			"last_seen_at":    "2026-12-06T00:00:00Z",
+			"identity_status": "verified",
+			"origin":          "collector",
+			"status":          "active",
+		})
+		pid := hash(Object{"source": "deepseek", "model": mid, "basis": "official", "currency": "CNY"})
+		put(t, target, "prices", pid, Object{
+			"model_id":    mid,
+			"provider_id": "deepseek",
+			"source_id":   "deepseek",
+			"currency":    "CNY",
+			"basis":       "official",
+			"status":      "verified_structured",
+			"origin":      "collector",
+			"components": []Object{
+				{"dimension": "input", "amount": "2", "unit_size": "1000000", "unit": "token"},
+				{"dimension": "output", "amount": "8", "unit_size": "1000000", "unit": "token"},
+			},
+		})
+	}
+	seedBaseline1017(a)
+
+	currentVer := "DeepSeek-V4.1-Flash-1214"
+	currentPriceIn := "2元"
+	currentUpdates := `<html><body>
+<h2>Date: 2026-12-14</h2><p>Upgraded deepseek-flash to DeepSeek-V4.1-Flash-1214.</p>
+<h2>Date: 2026-10-17</h2><p>Upgraded deepseek-flash to DeepSeek-V4.1-Flash-1017.</p>
+<h2>Date: 2026-09-10</h2><p>Launched deepseek-flash.</p>
+</body></html>`
+
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/updates" {
+			w.Header().Set("Content-Type", "text/html; charset=utf-8")
+			_, _ = w.Write([]byte(currentUpdates))
+			return
+		}
+		w.Header().Set("Content-Type", "text/markdown; charset=utf-8")
+		md := "# 模型 & 价格\n\n| 模型 | 模型 | 模型 | deepseek-flash(1) |\n| --- | --- | --- | --- |\n| 模型版本 | 模型版本 | 模型版本 | " + currentVer + " |\n| 价格(2) | 百万tokens输入 / （缓存未命中） | 高峰时段 | " + currentPriceIn + " |\n| 价格(2) | 百万tokens输出 | 高峰时段 | 8元 |\n"
+		_, _ = w.Write([]byte(md))
+	}))
+	defer srv.Close()
+
+	seedSource := func(target *App) {
+		put(t, target, "sources", "deepseek", Object{
+			"name":          "DeepSeek",
+			"publisher_id":  "deepseek",
+			"enabled":       true,
+			"pricing":       Object{"urls": []string{srv.URL + "/pricing.md"}},
+			"release_dates": Object{"urls": []string{srv.URL + "/updates"}},
+			"allowed_hosts": []string{strings.TrimPrefix(srv.URL, "http://")},
+		})
+	}
+	seedSource(a)
+
+	// Generation 1 upgrade: 1017 -> 1214 must auto-archive deepseek-v4.1-flash-1017 with its price and 2026-10-17 date.
+	if _, err := a.refreshSource(context.Background(), "gen1", "deepseek"); err != nil {
+		t.Fatalf("gen1 refresh failed: %v", err)
+	}
+	id1017 := hash(Object{"publisher": "deepseek", "official_id": "deepseek-v4.1-flash-1017"})
+	m1017, err := a.store.Get("models", id1017)
+	if err != nil {
+		t.Fatalf("expected deepseek-v4.1-flash-1017 to be auto-archived, got err: %v", err)
+	}
+	if !boolean(m1017.Data, "legacy") || str(m1017.Data, "archived_from_alias") != "deepseek-flash" {
+		t.Fatalf("unexpected archived 1017 metadata: %+v", m1017.Data)
+	}
+	if rel := str(m1017.Data, "released_at"); rel != "2026-10-17" {
+		t.Fatalf("expected archived 1017 released_at=2026-10-17 from changelog, got %q", rel)
+	}
+	p1017ID := hash(Object{"source": "deepseek", "model": id1017, "basis": "official", "currency": "CNY"})
+	if p1017, pErr := a.store.Get("prices", p1017ID); pErr != nil || !boolean(p1017.Data, "legacy") {
+		t.Fatalf("expected archived 1017 legacy price, err=%v data=%+v", pErr, p1017.Data)
+	}
+
+	// Export Day-1 snapshot (simulating published data branch catalog.json).
+	day1Catalog := t.TempDir() + "/day1-catalog.json"
+	if _, err := a.ExportMaintainerCatalog(day1Catalog); err != nil {
+		t.Fatalf("export day1 catalog failed: %v", err)
+	}
+
+	// Generation 2 (fresh ephemeral CI runner starting from old main catalog.json still at 1017,
+	// chaining Day-1 data branch snapshot, while live vendor upgrades 1214 -> 0201 with new price 3元).
+	b, err := New(Config{DataDir: t.TempDir()})
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(b.Close)
+	seedBaseline1017(b)
+	seedSource(b)
+	if err := b.LoadPreviousCatalogSnapshot(day1Catalog); err != nil {
+		t.Fatalf("LoadPreviousCatalogSnapshot failed: %v", err)
+	}
+
+	currentVer = "DeepSeek-V4.2-Flash-0201"
+	currentPriceIn = "3元"
+	currentUpdates = `<html><body>
+<h2>Date: 2027-02-01</h2><p>Upgraded deepseek-flash to DeepSeek-V4.2-Flash-0201.</p>
+<h2>Date: 2026-12-14</h2><p>Upgraded deepseek-flash to DeepSeek-V4.1-Flash-1214.</p>
+<h2>Date: 2026-10-17</h2><p>Upgraded deepseek-flash to DeepSeek-V4.1-Flash-1017.</p>
+</body></html>`
+
+	if _, err := b.refreshSource(context.Background(), "gen2", "deepseek"); err != nil {
+		t.Fatalf("gen2 refresh failed: %v", err)
+	}
+
+	// Verify BOTH 1017 and 1214 remain archived as legacy models, while deepseek-flash is now 0201 (2027-02-01).
+	if _, err := b.store.Get("models", id1017); err != nil {
+		t.Fatalf("expected 1017 preserved via prev-catalog, got %v", err)
+	}
+	id1214 := hash(Object{"publisher": "deepseek", "official_id": "deepseek-v4.1-flash-1214"})
+	m1214, err := b.store.Get("models", id1214)
+	if err != nil {
+		t.Fatalf("expected 1214 auto-archived on gen2 upgrade, got %v", err)
+	}
+	if !boolean(m1214.Data, "legacy") || str(m1214.Data, "released_at") != "2026-12-14" {
+		t.Fatalf("expected 1214 legacy with released_at=2026-12-14, got %+v", m1214.Data)
+	}
+	flashID := hash(Object{"publisher": "deepseek", "official_id": "deepseek-flash"})
+	mFlash, _ := b.store.Get("models", flashID)
+	if str(mFlash.Data, "display_name") != "DeepSeek-V4.2-Flash-0201" || str(mFlash.Data, "released_at") != "2027-02-01" {
+		t.Fatalf("expected active deepseek-flash upgraded to 0201 / 2027-02-01, got %+v", mFlash.Data)
+	}
+}
+
 func TestRefreshSourceDualURLsAndReleaseDatePreservation(t *testing.T) {
 	a := testApp(t)
 	pricingMarkdown := "| Model | Input | Output |\n| --- | --- | --- |\n| gpt-6-cyber | $2.50 | $10.00 |\n| gpt-4o-mini | $0.15 | $0.60 |\n"

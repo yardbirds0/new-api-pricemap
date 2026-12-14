@@ -12,8 +12,9 @@ import (
 
 func main() {
 	var (
-		catalogPath    = flag.String("catalog", "data/catalog/catalog.json", "maintainer public catalog JSON path")
-		sourcesPath    = flag.String("sources", "data/source-recipes.json", "bundled source recipes JSON path")
+		catalogPath     = flag.String("catalog", "data/catalog/catalog.json", "maintainer public catalog JSON path")
+		prevCatalogPath = flag.String("prev-catalog", "", "optional previous published catalog.json (e.g. from data branch) to carry forward rolling-alias archives")
+		sourcesPath     = flag.String("sources", "data/source-recipes.json", "bundled source recipes JSON path")
 		outDir         = flag.String("out", "gh-pages-dist", "output directory for GitHub Pages static site")
 		snapshotFrom   = flag.String("snapshot-from", "", "optional local data dir (e.g. var) to export sanitized catalog.json from")
 		refreshSources = flag.Bool("refresh-sources", false, "fetch latest live official prices & FX rate over HTTP before building")
@@ -61,6 +62,13 @@ func main() {
 	if _, statErr := os.Stat(*catalogPath); statErr == nil {
 		if err := builder.LoadMaintainerCatalog(*catalogPath); err != nil {
 			fatalf("load maintainer catalog %s: %v", *catalogPath, err)
+		}
+	}
+	if *prevCatalogPath != "" {
+		if _, statErr := os.Stat(*prevCatalogPath); statErr == nil {
+			if err := builder.LoadPreviousCatalogSnapshot(*prevCatalogPath); err != nil {
+				fmt.Fprintf(os.Stderr, "warning: load previous catalog snapshot %s: %v\n", *prevCatalogPath, err)
+			}
 		}
 	}
 

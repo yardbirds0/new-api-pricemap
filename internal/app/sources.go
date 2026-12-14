@@ -738,6 +738,8 @@ func (a *App) applyCollectedReleaseDates(sourceID string, releaseDates map[strin
 		// carries a concrete checkpoint ID in display_name with a verified release date in the
 		// official changelog, adopt the active checkpoint's release date so in-place upgrades
 		// surface under their actual release date rather than staying pinned to the alias's first launch.
+		// Likewise, when a checkpoint was auto-archived from a rolling alias (archived_from_alias != ""),
+		// prefer its own exact changelog release date over an inherited alias launch date.
 		var merged string
 		if !boolean(m.Data, "legacy") {
 			dn := strings.TrimSpace(str(m.Data, "display_name"))
@@ -753,6 +755,18 @@ func (a *App) applyCollectedReleaseDates(sourceID string, releaseDates map[strin
 				if dnCand != "" {
 					merged = dnCand
 				}
+			}
+		} else if str(m.Data, "archived_from_alias") != "" {
+			archCand := releaseDates[oid]
+			if archCand == "" {
+				archCand = releaseDates[strings.ToLower(oid)]
+			}
+			if archCand == "" {
+				archCand = kit.ExtractDateFromModelID(oid)
+			}
+			archCand = kit.NormalizeReleaseDate(archCand)
+			if archCand != "" {
+				merged = archCand
 			}
 		}
 		if merged == "" {
@@ -804,11 +818,146 @@ func (a *App) applyCollectedReleaseDates(sourceID string, releaseDates map[strin
 	return updated, nil
 }
 
+func hasASCIIDigit(s string) bool {
+	for i := 0; i < len(s); i++ {
+		if s[i] >= '0' && s[i] <= '9' {
+			return true
+		}
+	}
+	return false
+}
+
+// isRollingCheckpointUpgrade reports whether a collector refresh replaced one concrete
+// versioned checkpoint display_name with another under the same rolling official_id
+// (e.g. deepseek-flash: DeepSeek-V4.1-Flash-1017 -> DeepSeek-V4.1-Flash-1214).
+func isRollingCheckpointUpgrade(oid, oldDN, newDN string) bool {
+	oid = strings.TrimSpace(oid)
+	oldDN = strings.TrimSpace(oldDN)
+	newDN = strings.TrimSpace(newDN)
+	if oid == "" || oldDN == "" || newDN == "" {
+		return false
+	}
+	if strings.ContainsAny(oldDN, " \t\r\n,()/") || strings.ContainsAny(newDN, " \t\r\n,()/") {
+		return false
+	}
+	if !kit.IsValidModelID(oldDN) || !kit.IsValidModelID(newDN) {
+		return false
+	}
+	if strings.EqualFold(oldDN, newDN) || strings.EqualFold(oldDN, oid) || strings.EqualFold(newDN, oid) {
+		return false
+	}
+	// Reject truncated prefixes of the official_id (e.g. ERNIE-5.5-Flash-Preview -> ERNIE-5.5-Flash).
+	if strings.HasPrefix(strings.ToLower(oid), strings.ToLower(oldDN)) {
+		return false
+	}
+	return hasASCIIDigit(oldDN) && hasASCIIDigit(newDN)
+}
+
+func (a *App) archiveSupersededCheckpoint(old Resource, newDN string) {
+	oid := strings.TrimSpace(str(old.Data, "official_id"))
+	oldDN := strings.TrimSpace(str(old.Data, "display_name"))
+	sourceID := strings.TrimSpace(str(old.Data, "source_id"))
+	if oid == "" || oldDN == "" || sourceID == "" {
+		return
+	}
+	pubID := strings.TrimSpace(str(old.Data, "publisher_id"))
+	if pubID == "" {
+		pubID = sourceID
+	}
+	archiveOID := strings.ToLower(oldDN)
+	archiveMid := hash(Object{"publisher": sourceID, "official_id": archiveOID})
+	if archiveMid == old.ID {
+		return
+	}
+	if existing, err := a.store.Get("models", archiveMid); err == nil {
+		// Never overwrite an active model, local override, or an already archived checkpoint.
+		_ = existing
+		return
+	} else if err != ErrNotFound {
+		return
+	}
+
+	note := fmt.Sprintf("原厂滚动别名 %s 此前对应的版本快照（已原地升级为 %s，按当时原厂价自动归档）", oid, strings.TrimSpace(newDN))
+	archivedModel := Object{
+		"official_id":         archiveOID,
+		"display_name":        oldDN,
+		"publisher_id":        pubID,
+		"source_id":           sourceID,
+		"basis":               "official",
+		"identity_status":     "verified",
+		"origin":              "collector",
+		"status":              "legacy",
+		"legacy":              true,
+		"legacy_note":         note,
+		"superseded_by":       oid,
+		"archived_from_alias": oid,
+		"archived_at":         now(),
+	}
+	if evIDs := array(old.Data, "evidence_ids"); len(evIDs) > 0 {
+		archivedModel["evidence_ids"] = clone(Object{"v": evIDs})["v"]
+	}
+	if rel := kit.ExtractDateFromModelID(oldDN); rel != "" {
+		archivedModel["released_at"] = rel
+	} else if oldRel := kit.NormalizeReleaseDate(str(old.Data, "released_at")); oldRel != "" {
+		archivedModel["released_at"] = oldRel
+	}
+	if oldProfiles := object(old.Data, "capability_profiles"); len(oldProfiles) > 0 {
+		copiedProfiles := Object{}
+		for pk, pv := range oldProfiles {
+			if strings.HasPrefix(pk, "performance:") {
+				continue
+			}
+			copiedProfiles[pk] = clone(asCapabilityObject(pv))
+		}
+		if len(copiedProfiles) > 0 {
+			archivedModel["capability_profiles"] = copiedProfiles
+		}
+	}
+	if _, err := a.store.Put("models", archiveMid, archivedModel, 0); err != nil {
+		return
+	}
+
+	allPrices, err := a.store.List("prices")
+	if err != nil {
+		return
+	}
+	for _, p := range allPrices {
+		if str(p.Data, "model_id") != old.ID || str(p.Data, "basis") == "channel" {
+			continue
+		}
+		pSource := str(p.Data, "source_id")
+		if pSource == "" {
+			pSource = sourceID
+		}
+		currency := str(p.Data, "currency")
+		if currency == "" {
+			currency = "USD"
+		}
+		pid := hash(Object{"source": pSource, "model": archiveMid, "basis": "official", "currency": currency})
+		if _, gErr := a.store.Get("prices", pid); gErr == nil {
+			continue
+		}
+		pNext := clone(p.Data)
+		pNext["model_id"] = archiveMid
+		pNext["basis"] = "official"
+		pNext["status"] = "historical_reference"
+		pNext["legacy"] = true
+		pNext["legacy_note"] = note
+		pNext["origin"] = "collector"
+		pNext["archived_from_alias"] = oid
+		delete(pNext, "stale")
+		delete(pNext, "stale_since")
+		_, _ = a.store.Put("prices", pid, pNext, 0)
+	}
+}
+
 func (a *App) upsertCollected(kind, id string, d Object) error {
 	for attempt := 0; attempt < 4; attempt++ {
 		next := clone(d)
 		old, e := a.store.Get(kind, id)
 		version := int64(0)
+		var supersededOld *Resource
+		var supersededNewDN string
 		if e == nil {
 			version = old.Version
 			if boolean(old.Data, "locked") || str(old.Data, "origin") == "local" {
@@ -819,6 +968,10 @@ func (a *App) upsertCollected(kind, id string, d Object) error {
 				oid := strings.TrimSpace(str(next, "official_id"))
 				if newDN == "" || (oid != "" && strings.EqualFold(newDN, oid)) {
 					next["display_name"] = oldDN
+				} else if kind == "models" && str(old.Data, "basis") != "channel" && !boolean(old.Data, "legacy") && isRollingCheckpointUpgrade(oid, oldDN, newDN) {
+					oldCopy := old
+					supersededOld = &oldCopy
+					supersededNewDN = newDN
 				}
 			}
 			if v, ok := old.Data["notes"]; ok {
@@ -836,6 +989,9 @@ func (a *App) upsertCollected(kind, id string, d Object) error {
 			}
 		} else if e != ErrNotFound {
 			return e
+		}
+		if supersededOld != nil {
+			a.archiveSupersededCheckpoint(*supersededOld, supersededNewDN)
 		}
 		if _, e = a.store.Put(kind, id, next, version); e == ErrConflict {
 			continue
