@@ -6,14 +6,15 @@
     "rate": "6.688",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-14T15:42:47Z",
+  "generated_at": "2026-12-14T16:19:08Z",
   "models": [
     {
       "basis": "official",
       "id": "kimi-k3.1-pro",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-14T15:42:46.053193778Z",
+        "aa_slug": "kimi-k3-1-pro",
+        "checked_at": "2026-12-14T16:19:07.217158425Z",
         "first_answer_token_seconds": 189.89,
         "first_token_seconds": 4.23,
         "methodology": "v3",
@@ -25,7 +26,7 @@
         "cache_write": "13",
         "currency": "CNY",
         "input": "13",
-        "observed_at": "2026-12-14T15:42:19.437192716Z",
+        "observed_at": "2026-12-14T16:18:21.999077594Z",
         "output": "68",
         "unit": "per_1m_tokens",
         "usd": {
@@ -75,7 +76,7 @@
         "cache_write": "26",
         "currency": "CNY",
         "input": "26",
-        "observed_at": "2026-12-14T15:42:19.59802337Z",
+        "observed_at": "2026-12-14T16:18:21.999651034Z",
         "output": "136",
         "unit": "per_1m_tokens",
         "usd": {
@@ -118,8 +119,29 @@
       "id": "kimi-k3",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-14T15:42:46.053193778Z",
-        "first_answer_token_seconds": 55.26,
+        "aa_slug": "kimi-k3-low",
+        "checked_at": "2026-12-14T16:19:07.217158425Z",
+        "effort": "low",
+        "effort_label": "Low",
+        "efforts": [
+          {
+            "effort": "low",
+            "first_answer_token_seconds": 12.04,
+            "first_token_seconds": 6.44,
+            "label": "Low",
+            "output_tps": 45,
+            "slug": "kimi-k3-low"
+          },
+          {
+            "effort": "max",
+            "first_answer_token_seconds": 55.26,
+            "first_token_seconds": 6.44,
+            "label": "Max",
+            "output_tps": 45,
+            "slug": "kimi-k3"
+          }
+        ],
+        "first_answer_token_seconds": 12.04,
         "first_token_seconds": 6.44,
         "methodology": "v3",
         "output_tps": 45,
@@ -130,7 +152,7 @@
         "cache_write": "20",
         "currency": "CNY",
         "input": "20",
-        "observed_at": "2026-12-14T15:42:19.736108899Z",
+        "observed_at": "2026-12-14T16:18:22.000198342Z",
         "output": "100",
         "unit": "per_1m_tokens",
         "usd": {
@@ -176,7 +198,8 @@
       "id": "kimi-k2.7-code",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-14T15:42:46.053193778Z",
+        "aa_slug": "kimi-k2-7-code",
+        "checked_at": "2026-12-14T16:19:07.217158425Z",
         "first_answer_token_seconds": 22.18,
         "first_token_seconds": 6.25,
         "methodology": "v3",
@@ -187,7 +210,7 @@
         "cache_read": "1.3",
         "currency": "CNY",
         "input": "6.5",
-        "observed_at": "2026-12-14T15:42:19.737858345Z",
+        "observed_at": "2026-12-14T16:18:22.00045024Z",
         "output": "27",
         "unit": "per_1m_tokens",
         "usd": {
@@ -229,7 +252,7 @@
         "cache_read": "2.6",
         "currency": "CNY",
         "input": "13",
-        "observed_at": "2026-12-14T15:42:19.865403641Z",
+        "observed_at": "2026-12-14T16:18:22.000659206Z",
         "output": "54",
         "unit": "per_1m_tokens",
         "usd": {
@@ -267,18 +290,39 @@
       "id": "kimi-k2.6",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-14T15:42:46.053193778Z",
-        "first_answer_token_seconds": 72.6,
-        "first_token_seconds": 7.68,
+        "aa_slug": "kimi-k2-6-non-reasoning",
+        "checked_at": "2026-12-14T16:19:07.217158425Z",
+        "effort": "non_reasoning",
+        "effort_label": "Non-reasoning",
+        "efforts": [
+          {
+            "effort": "non_reasoning",
+            "first_answer_token_seconds": 6.16,
+            "first_token_seconds": 6.16,
+            "label": "Non-reasoning",
+            "output_tps": 49,
+            "slug": "kimi-k2-6-non-reasoning"
+          },
+          {
+            "effort": "reasoning",
+            "first_answer_token_seconds": 72.6,
+            "first_token_seconds": 7.68,
+            "label": "Reasoning",
+            "output_tps": 52,
+            "slug": "kimi-k2-6"
+          }
+        ],
+        "first_answer_token_seconds": 6.16,
+        "first_token_seconds": 6.16,
         "methodology": "v3",
-        "output_tps": 52,
+        "output_tps": 49,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "1.1",
         "currency": "CNY",
         "input": "6.5",
-        "observed_at": "2026-12-14T15:42:20.000609712Z",
+        "observed_at": "2026-12-14T16:18:22.000914831Z",
         "output": "27",
         "unit": "per_1m_tokens",
         "usd": {
@@ -318,7 +362,8 @@
       "id": "kimi-k2-thinking",
       "legacy": true,
       "performance": {
-        "checked_at": "2026-12-14T15:42:46.053193778Z",
+        "aa_slug": "kimi-k2-thinking",
+        "checked_at": "2026-12-14T16:19:07.217158425Z",
         "first_answer_token_seconds": 18.95,
         "first_token_seconds": 2.92,
         "methodology": "v3",
@@ -347,7 +392,28 @@
       "id": "kimi-k2.5",
       "legacy": true,
       "performance": {
-        "checked_at": "2026-12-14T15:42:46.053193778Z",
+        "aa_slug": "kimi-k2-5",
+        "checked_at": "2026-12-14T16:19:07.217158425Z",
+        "effort": "reasoning",
+        "effort_label": "Reasoning",
+        "efforts": [
+          {
+            "effort": "non_reasoning",
+            "first_answer_token_seconds": 2.97,
+            "first_token_seconds": 2.97,
+            "label": "Non-reasoning",
+            "output_tps": 137,
+            "slug": "kimi-k2-5-non-reasoning"
+          },
+          {
+            "effort": "reasoning",
+            "first_answer_token_seconds": 77.09,
+            "first_token_seconds": 2.94,
+            "label": "Reasoning",
+            "output_tps": 51,
+            "slug": "kimi-k2-5"
+          }
+        ],
         "first_answer_token_seconds": 77.09,
         "first_token_seconds": 2.94,
         "methodology": "v3",
