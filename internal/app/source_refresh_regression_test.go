@@ -382,6 +382,85 @@ func TestUpsertCollectedUpdatesCollectorDisplayNameAndProtectsLocal(t *testing.T
 	}
 }
 
+func TestRollingAliasActiveCheckpointReleaseDateAndOpenRouterGuard(t *testing.T) {
+	a := testApp(t)
+
+	// Seed deepseek-flash with older alias checkpoint (1017) and initial alias launch date (2026-09-10).
+	mid := hash(Object{"publisher": "deepseek", "official_id": "deepseek-flash"})
+	put(t, a, "models", mid, Object{
+		"official_id":     "deepseek-flash",
+		"publisher_id":    "deepseek",
+		"source_id":       "deepseek",
+		"basis":           "official",
+		"display_name":    "DeepSeek-V4.1-Flash-1017",
+		"released_at":     "2026-09-10",
+		"identity_status": "verified",
+		"origin":          "collector",
+		"status":          "active",
+	})
+
+	pricingMD := `# 模型 & 价格
+
+| 模型 | 模型 | 模型 | deepseek-flash(1) |
+| --- | --- | --- | --- |
+| 模型版本 | 模型版本 | 模型版本 | DeepSeek-V4.1-Flash-1214 |
+| 价格(2) | 百万tokens输入 / （缓存命中） | 高峰时段 | 0.04元 |
+| 价格(2) | 百万tokens输入 / （缓存未命中） | 高峰时段 | 2元 |
+| 价格(2) | 百万tokens输出 | 高峰时段 | 8元 |
+`
+	updatesHTML := `<html><body>
+<h2>Date: 2026-12-14</h2>
+<p>DeepSeek-V4.1-Flash-1214 is now live via deepseek-flash, replacing DeepSeek-V4.1-Flash-1017.</p>
+<h2>Date: 2026-09-10</h2>
+<p>Introduced deepseek-flash route.</p>
+</body></html>`
+
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/updates" {
+			w.Header().Set("Content-Type", "text/html; charset=utf-8")
+			_, _ = w.Write([]byte(updatesHTML))
+			return
+		}
+		w.Header().Set("Content-Type", "text/markdown; charset=utf-8")
+		_, _ = w.Write([]byte(pricingMD))
+	}))
+	defer srv.Close()
+
+	put(t, a, "sources", "deepseek", Object{
+		"name":          "DeepSeek",
+		"publisher_id":  "deepseek",
+		"enabled":       true,
+		"pricing":       Object{"urls": []string{srv.URL + "/pricing.md"}},
+		"release_dates": Object{"urls": []string{srv.URL + "/updates"}},
+		"allowed_hosts": []string{strings.TrimPrefix(srv.URL, "http://")},
+	})
+
+	if _, err := a.refreshSource(context.Background(), "ds-1214-check", "deepseek"); err != nil {
+		t.Fatalf("refreshSource deepseek failed: %v", err)
+	}
+
+	got, err := a.store.Get("models", mid)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if dn := str(got.Data, "display_name"); dn != "DeepSeek-V4.1-Flash-1214" {
+		t.Fatalf("expected display_name DeepSeek-V4.1-Flash-1214, got %q", dn)
+	}
+	if rel := str(got.Data, "released_at"); rel != "2026-12-14" {
+		t.Fatalf("expected active checkpoint released_at 2026-12-14, got %q", rel)
+	}
+
+	// Verify OpenRouter backfill with an older created timestamp does NOT regress an exact official YYYY-MM-DD date.
+	orBody := `{"data":[{"id":"deepseek/deepseek-flash","created":1789021285,"context_length":1048576}]}`
+	if _, err := a.enrichCapabilitiesFromOpenRouterBody(orBody, "https://openrouter.ai/api/v1/models", "ev-or"); err != nil {
+		t.Fatalf("enrichCapabilitiesFromOpenRouterBody failed: %v", err)
+	}
+	gotAfterOR, _ := a.store.Get("models", mid)
+	if rel := str(gotAfterOR.Data, "released_at"); rel != "2026-12-14" {
+		t.Fatalf("expected OpenRouter backfill not to regress exact official date 2026-12-14, got %q", rel)
+	}
+}
+
 func TestRefreshSourceDualURLsAndReleaseDatePreservation(t *testing.T) {
 	a := testApp(t)
 	pricingMarkdown := "| Model | Input | Output |\n| --- | --- | --- |\n| gpt-6-cyber | $2.50 | $10.00 |\n| gpt-4o-mini | $0.15 | $0.60 |\n"

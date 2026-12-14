@@ -1378,14 +1378,17 @@ func (a *App) enrichCapabilitiesFromOpenRouterBody(body, rawURL, evID string) (i
 				}
 			}
 			// Backfill missing or coarser release dates on non-locked, non-local models from OpenRouter's created timestamp.
+			// Never regress an already-exact YYYY-MM-DD official release date (e.g. an active rolling-alias checkpoint date).
 			if orReleaseDate != "" && !boolean(curData, "locked") && str(curData, "origin") != "local" {
 				existingDate := kit.NormalizeReleaseDate(str(curData, "released_at"))
-				mergedDate := kit.MergeReleaseDate(existingDate, orReleaseDate)
-				if mergedDate != "" && mergedDate != existingDate {
-					nextData := clone(curData)
-					nextData["released_at"] = mergedDate
-					if _, pErr := a.store.Put("models", targetModel.ID, nextData, curVer); pErr == nil {
-						updatedIDs[targetModel.ID] = true
+				if existingDate == "" || len(existingDate) < 10 {
+					mergedDate := kit.MergeReleaseDate(existingDate, orReleaseDate)
+					if mergedDate != "" && mergedDate != existingDate {
+						nextData := clone(curData)
+						nextData["released_at"] = mergedDate
+						if _, pErr := a.store.Put("models", targetModel.ID, nextData, curVer); pErr == nil {
+							updatedIDs[targetModel.ID] = true
+						}
 					}
 				}
 			}

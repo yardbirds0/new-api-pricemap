@@ -733,22 +733,45 @@ func (a *App) applyCollectedReleaseDates(sourceID string, releaseDates map[strin
 		if oid == "" {
 			continue
 		}
-		cand := releaseDates[oid]
-		if cand == "" {
-			cand = releaseDates[strings.ToLower(oid)]
-		}
-		if cand == "" {
-			cand = kit.ExtractDateFromModelID(oid)
-		}
-		if cand == "" {
-			cand = kit.LookupKnownReleaseDate(sourceID, oid)
-		}
-		cand = kit.NormalizeReleaseDate(cand)
-		if cand == "" {
-			continue
-		}
 		existing := kit.NormalizeReleaseDate(str(m.Data, "released_at"))
-		merged := kit.MergeReleaseDate(existing, cand)
+		// When an active rolling-alias model (e.g. deepseek-flash -> DeepSeek-V4.1-Flash-1214)
+		// carries a concrete checkpoint ID in display_name with a verified release date in the
+		// official changelog, adopt the active checkpoint's release date so in-place upgrades
+		// surface under their actual release date rather than staying pinned to the alias's first launch.
+		var merged string
+		if !boolean(m.Data, "legacy") {
+			dn := strings.TrimSpace(str(m.Data, "display_name"))
+			if dn != "" && !strings.EqualFold(dn, oid) && kit.IsValidModelID(dn) {
+				dnCand := releaseDates[dn]
+				if dnCand == "" {
+					dnCand = releaseDates[strings.ToLower(dn)]
+				}
+				if dnCand == "" {
+					dnCand = kit.ExtractDateFromModelID(dn)
+				}
+				dnCand = kit.NormalizeReleaseDate(dnCand)
+				if dnCand != "" {
+					merged = dnCand
+				}
+			}
+		}
+		if merged == "" {
+			cand := releaseDates[oid]
+			if cand == "" {
+				cand = releaseDates[strings.ToLower(oid)]
+			}
+			if cand == "" {
+				cand = kit.ExtractDateFromModelID(oid)
+			}
+			if cand == "" {
+				cand = kit.LookupKnownReleaseDate(sourceID, oid)
+			}
+			cand = kit.NormalizeReleaseDate(cand)
+			if cand == "" {
+				continue
+			}
+			merged = kit.MergeReleaseDate(existing, cand)
+		}
 		if merged == "" || merged == existing {
 			continue
 		}
