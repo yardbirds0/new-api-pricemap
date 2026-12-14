@@ -1,6 +1,6 @@
 # PriceMap Open LLM Pricing & Specs
 
-- **Generated At (UTC)**: `2026-12-14T16:47:07Z`
+- **Generated At (UTC)**: `2026-12-14T16:58:41Z`
 - **Exchange Rate**: `1 USD = 6.688 CNY`
 - **Active Official Models**: `445` across `32` vendors
 - **Machine-Readable JSON**: [`/api/v1/models.json`](./api/v1/models.json) · [`/api/v1/meta.json`](./api/v1/meta.json) · [`/api/v1/pricing.csv`](./api/v1/pricing.csv)

@@ -3592,6 +3592,24 @@
       ]
     },
     {
+      "billing_expr": "tier(\"standard\", p * 0.299043 + c * 1.196172 + cr * 0.00598086)",
+      "billing_mode": "tiered_expr",
+      "cache_ratio": 0.02,
+      "completion_ratio": 4,
+      "description": "DeepSeek-V4-Flash-0731",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "deepseek-v4-flash-0731",
+      "model_price": 0,
+      "model_ratio": 0.149522,
+      "owner_by": "deepseek",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
       "billing_expr": "weekday(\"Asia/Shanghai\") \u003e= 1 \u0026\u0026 weekday(\"Asia/Shanghai\") \u003c= 5 \u0026\u0026 ((hour(\"Asia/Shanghai\") \u003e= 9 \u0026\u0026 hour(\"Asia/Shanghai\") \u003c 12) || (hour(\"Asia/Shanghai\") \u003e= 14 \u0026\u0026 hour(\"Asia/Shanghai\") \u003c 18)) \u0026\u0026 !((month(\"Asia/Shanghai\") == 1 \u0026\u0026 (day(\"Asia/Shanghai\") == 1 || day(\"Asia/Shanghai\") == 2)) || (month(\"Asia/Shanghai\") == 2 \u0026\u0026 ((day(\"Asia/Shanghai\") \u003e= 16 \u0026\u0026 day(\"Asia/Shanghai\") \u003c= 20) || day(\"Asia/Shanghai\") == 23)) || (month(\"Asia/Shanghai\") == 4 \u0026\u0026 day(\"Asia/Shanghai\") == 6) || (month(\"Asia/Shanghai\") == 5 \u0026\u0026 (day(\"Asia/Shanghai\") == 1 || day(\"Asia/Shanghai\") == 4 || day(\"Asia/Shanghai\") == 5)) || (month(\"Asia/Shanghai\") == 6 \u0026\u0026 day(\"Asia/Shanghai\") == 19) || (month(\"Asia/Shanghai\") == 9 \u0026\u0026 day(\"Asia/Shanghai\") == 25) || (month(\"Asia/Shanghai\") == 10 \u0026\u0026 (day(\"Asia/Shanghai\") == 1 || day(\"Asia/Shanghai\") == 2 || (day(\"Asia/Shanghai\") \u003e= 5 \u0026\u0026 day(\"Asia/Shanghai\") \u003c= 7)))) ? tier(\"peak\", p * 0.299043 + c * 1.196172 + cr * 0.00598086) : tier(\"off_peak\", p * 0.149522 + c * 0.598086 + cr * 0.00299043)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.02,
@@ -3621,6 +3639,42 @@
       "model_name": "deepseek-v4-pro",
       "model_price": 0,
       "model_ratio": 0.672847,
+      "owner_by": "deepseek",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 0.299043 + c * 1.196172 + cr * 0.00598086)",
+      "billing_mode": "tiered_expr",
+      "cache_ratio": 0.02,
+      "completion_ratio": 4,
+      "description": "DeepSeek-V4.1-Flash",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "deepseek-v4.1-flash",
+      "model_price": 0,
+      "model_ratio": 0.149522,
+      "owner_by": "deepseek",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 0.299043 + c * 1.196172 + cr * 0.00598086)",
+      "billing_mode": "tiered_expr",
+      "cache_ratio": 0.02,
+      "completion_ratio": 4,
+      "description": "DeepSeek-V4.1-Flash-1017",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "deepseek-v4.1-flash-1017",
+      "model_price": 0,
+      "model_ratio": 0.149522,
       "owner_by": "deepseek",
       "quota_type": 0,
       "supported_endpoint_types": [

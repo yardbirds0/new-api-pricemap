@@ -6,7 +6,7 @@
     "rate": "6.688",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-14T16:47:07Z",
+  "generated_at": "2026-12-14T16:58:41Z",
   "models": [
     {
       "basis": "official",
@@ -17,7 +17,7 @@
         "cache_read": "0.04",
         "currency": "CNY",
         "input": "2",
-        "observed_at": "2026-12-14T16:46:41.852482251Z",
+        "observed_at": "2026-12-14T16:58:11.68417295Z",
         "offpeak": {
           "cache_read": "0.02",
           "input": "1",
@@ -92,7 +92,7 @@
       "legacy": false,
       "performance": {
         "aa_slug": "deepseek-v4-pro-non-reasoning",
-        "checked_at": "2026-12-14T16:47:05.498940431Z",
+        "checked_at": "2026-12-14T16:58:40.060369086Z",
         "effort": "non_reasoning",
         "effort_label": "Non-reasoning",
         "efforts": [
@@ -131,7 +131,7 @@
         "cache_read": "0.3",
         "currency": "CNY",
         "input": "9",
-        "observed_at": "2026-12-14T16:46:41.898397377Z",
+        "observed_at": "2026-12-14T16:58:11.709802993Z",
         "offpeak": {
           "cache_read": "0.15",
           "input": "4.5",
@@ -200,6 +200,150 @@
     },
     {
       "basis": "official",
+      "display_name": "DeepSeek-V4.1-Flash-1017",
+      "id": "deepseek-v4.1-flash-1017",
+      "legacy": true,
+      "performance": {
+        "aa_slug": "deepseek-v4-1-flash-1017-non-reasoning",
+        "checked_at": "2026-12-14T16:58:40.060369086Z",
+        "effort": "non_reasoning",
+        "effort_label": "Non-reasoning",
+        "efforts": [
+          {
+            "effort": "non_reasoning",
+            "first_answer_token_seconds": 0.87,
+            "first_token_seconds": 0.87,
+            "label": "Non-reasoning",
+            "output_tps": 205,
+            "slug": "deepseek-v4-1-flash-1017-non-reasoning"
+          },
+          {
+            "effort": "high",
+            "first_answer_token_seconds": 19.1,
+            "first_token_seconds": 0.9,
+            "label": "High",
+            "output_tps": 224,
+            "slug": "deepseek-v4-1-flash-1017-high"
+          },
+          {
+            "effort": "max",
+            "first_answer_token_seconds": 37.2,
+            "first_token_seconds": 1.03,
+            "label": "Max",
+            "output_tps": 214,
+            "slug": "deepseek-v4-1-flash-1017"
+          }
+        ],
+        "first_answer_token_seconds": 0.87,
+        "first_token_seconds": 0.87,
+        "methodology": "v3",
+        "output_tps": 205,
+        "source": "artificial-analysis"
+      },
+      "pricing": {
+        "cache_read": "0.04",
+        "currency": "CNY",
+        "input": "2",
+        "output": "8",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.00598086",
+          "input": "0.299043",
+          "output": "1.196172"
+        }
+      },
+      "publisher": "deepseek",
+      "released_at": "2026-10-17",
+      "source_id": "deepseek",
+      "specs": {
+        "context_window": 1048576,
+        "function_calling": true,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "max_output_tokens": 384000,
+        "output_modalities": [
+          "text"
+        ],
+        "reasoning": true,
+        "sources": [
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "DeepSeek-V4.1-Flash",
+      "id": "deepseek-v4.1-flash",
+      "legacy": true,
+      "performance": {
+        "aa_slug": "deepseek-v4-1-flash-non-reasoning",
+        "checked_at": "2026-12-14T16:58:40.060369086Z",
+        "effort": "non_reasoning",
+        "effort_label": "Non-reasoning",
+        "efforts": [
+          {
+            "effort": "non_reasoning",
+            "first_answer_token_seconds": 0.73,
+            "first_token_seconds": 0.73,
+            "label": "Non-reasoning",
+            "output_tps": 241,
+            "slug": "deepseek-v4-1-flash-non-reasoning"
+          },
+          {
+            "effort": "max",
+            "first_answer_token_seconds": 33.79,
+            "first_token_seconds": 0.83,
+            "label": "Max",
+            "output_tps": 225,
+            "slug": "deepseek-v4-1-flash"
+          }
+        ],
+        "first_answer_token_seconds": 0.73,
+        "first_token_seconds": 0.73,
+        "methodology": "v3",
+        "output_tps": 241,
+        "source": "artificial-analysis"
+      },
+      "pricing": {
+        "cache_read": "0.04",
+        "currency": "CNY",
+        "input": "2",
+        "output": "8",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.00598086",
+          "input": "0.299043",
+          "output": "1.196172"
+        }
+      },
+      "publisher": "deepseek",
+      "released_at": "2026-09-10",
+      "source_id": "deepseek",
+      "specs": {
+        "context_window": 1048576,
+        "function_calling": true,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "max_output_tokens": 943718,
+        "output_modalities": [
+          "text"
+        ],
+        "reasoning": true,
+        "sources": [
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
+    },
+    {
+      "basis": "official",
       "display_name": "DeepSeek-V4-Flash-Vision-Exp",
       "id": "deepseek-v4-flash-vision-exp",
       "legacy": true,
@@ -207,7 +351,7 @@
         "cache_read": "0.04",
         "currency": "CNY",
         "input": "2",
-        "observed_at": "2026-12-14T16:46:41.900934318Z",
+        "observed_at": "2026-12-14T16:58:11.781642857Z",
         "offpeak": {
           "cache_read": "0.02",
           "input": "1",
@@ -269,12 +413,49 @@
     },
     {
       "basis": "official",
+      "display_name": "DeepSeek-V4-Flash-0731",
+      "id": "deepseek-v4-flash-0731",
+      "legacy": true,
+      "pricing": {
+        "cache_read": "0.04",
+        "currency": "CNY",
+        "input": "2",
+        "output": "8",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.00598086",
+          "input": "0.299043",
+          "output": "1.196172"
+        }
+      },
+      "publisher": "deepseek",
+      "released_at": "2026-07-31",
+      "source_id": "deepseek",
+      "specs": {
+        "context_window": 1048576,
+        "function_calling": true,
+        "input_modalities": [
+          "text"
+        ],
+        "max_output_tokens": 384000,
+        "output_modalities": [
+          "text"
+        ],
+        "reasoning": true,
+        "sources": [
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
+    },
+    {
+      "basis": "official",
       "display_name": "DeepSeek-V4-Flash",
       "id": "deepseek-v4-flash",
       "legacy": true,
       "performance": {
         "aa_slug": "deepseek-v4-flash",
-        "checked_at": "2026-12-14T16:47:05.498940431Z",
+        "checked_at": "2026-12-14T16:58:40.060369086Z",
         "effort": "max",
         "effort_label": "Max",
         "first_answer_token_seconds": 23,
@@ -287,7 +468,7 @@
         "cache_read": "0.04",
         "currency": "CNY",
         "input": "2",
-        "observed_at": "2026-12-14T16:46:41.89969119Z",
+        "observed_at": "2026-12-14T16:58:11.781048825Z",
         "offpeak": {
           "cache_read": "0.02",
           "input": "1",
@@ -352,7 +533,7 @@
       "legacy": true,
       "performance": {
         "aa_slug": "deepseek-v3-2-reasoning",
-        "checked_at": "2026-12-14T16:47:05.498940431Z",
+        "checked_at": "2026-12-14T16:58:40.060369086Z",
         "effort": "reasoning",
         "effort_label": "Reasoning",
         "efforts": [
@@ -492,7 +673,7 @@
       "legacy": true,
       "performance": {
         "aa_slug": "deepseek-v3-1-reasoning",
-        "checked_at": "2026-12-14T16:47:05.498940431Z",
+        "checked_at": "2026-12-14T16:58:40.060369086Z",
         "effort": "reasoning",
         "effort_label": "Reasoning",
         "efforts": [
@@ -600,7 +781,7 @@
       "legacy": true,
       "performance": {
         "aa_slug": "deepseek-r1",
-        "checked_at": "2026-12-14T16:47:05.498940431Z",
+        "checked_at": "2026-12-14T16:58:40.060369086Z",
         "first_answer_token_seconds": 52.75,
         "first_token_seconds": 2.86,
         "methodology": "v3",
@@ -651,7 +832,7 @@
       "legacy": true,
       "performance": {
         "aa_slug": "deepseek-v3",
-        "checked_at": "2026-12-14T16:47:05.498940431Z",
+        "checked_at": "2026-12-14T16:58:40.060369086Z",
         "first_answer_token_seconds": 5.04,
         "first_token_seconds": 5.04,
         "methodology": "v3",
@@ -775,7 +956,7 @@
     }
   ],
   "schema_version": "1.0",
-  "total": 17,
+  "total": 20,
   "vendor": "deepseek",
   "vendor_name": "DeepSeek"
 }
