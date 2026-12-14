@@ -370,7 +370,10 @@ func extractPublicModelPerformance(modelData Object) Object {
 	}
 	out := Object{}
 	var checkedAt string
-	for _, key := range []string{"output_tps", "first_token_seconds", "first_answer_token_seconds", "median_e2e_seconds"} {
+	for _, key := range []string{
+		"output_tps", "first_token_seconds", "first_answer_token_seconds", "median_e2e_seconds",
+		"effort", "effort_label", "aa_slug", "efforts",
+	} {
 		fact := asCapabilityObject(fields[key])
 		if val, ok := fact["value"]; ok && val != nil {
 			out[key] = val
@@ -538,7 +541,7 @@ func renderPublicPricingCSV(models []Object) ([]byte, error) {
 		"currency", "input_per_1m", "output_per_1m", "cache_read_per_1m", "cache_write_per_1m",
 		"usd_input_per_1m", "usd_output_per_1m", "has_offpeak",
 		"context_window", "max_output_tokens", "reasoning", "function_calling",
-		"output_tps", "first_token_seconds",
+		"output_tps", "first_token_seconds", "aa_effort",
 	}
 	if err := w.Write(header); err != nil {
 		return nil, err
@@ -579,6 +582,7 @@ func renderPublicPricingCSV(models []Object) ([]byte, error) {
 			optStr(specs["function_calling"]),
 			optStr(perf["output_tps"]),
 			optStr(perf["first_token_seconds"]),
+			optStr(perf["effort"]),
 		}
 		if err := w.Write(row); err != nil {
 			return nil, err

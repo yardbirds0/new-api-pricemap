@@ -266,9 +266,49 @@ func (a *App) syncArtificialAnalysisGlobal(ctx context.Context) (Object, error) 
 		}
 	}
 
+	resolveTargets := func(creatorPub, rawSlug string) []Resource {
+		normSlug := normalizeAAVersionSlug(rawSlug)
+		var targets []Resource
+		if creatorPub != "" {
+			if list := byPubExact[pubSlugKey{creatorPub, rawSlug}]; len(list) > 0 {
+				targets = append(targets, list...)
+			} else {
+				for _, k := range canonicalAASlugKeys(creatorPub, rawSlug) {
+					if list := byPubNorm[pubSlugKey{creatorPub, k}]; len(list) > 0 {
+						targets = append(targets, list...)
+						break
+					}
+				}
+			}
+			// Always also include official models matched by clean display_name / alias under
+			// the same creatorPub so a third-party hosted copy (e.g. Mistral hosting deepseek-v4-1-flash-1017)
+			// never shadows the vendor's own official route alias (e.g. DeepSeek deepseek-flash).
+			for _, k := range canonicalAASlugKeys(creatorPub, rawSlug) {
+				if list := byPubDisplay[pubSlugKey{creatorPub, k}]; len(list) > 0 {
+					targets = append(targets, list...)
+					break
+				}
+			}
+		}
+		if len(targets) == 0 {
+			if list := byExact[rawSlug]; len(list) > 0 {
+				targets = filterTargetsByCreator(list, creatorPub)
+			} else if list := byNorm[normSlug]; len(list) > 0 {
+				cand := filterTargetsByCreator(list, creatorPub)
+				if sameOfficialID(cand) {
+					targets = cand
+				}
+			}
+		}
+		return targets
+	}
+
 	recordsMatched := 0
 	updatedModelSet := map[string]bool{}
 	unmatchedTrackedSet := map[string]bool{}
+	targetModelsByID := map[string]Resource{}
+	variantsByModelID := map[string][]aaVariantRecord{}
+
 	for _, entry := range allRows {
 		row := entry.row
 		slug := strings.ToLower(strings.TrimSpace(str(Object(row), "slug")))
@@ -279,46 +319,49 @@ func (a *App) syncArtificialAnalysisGlobal(ctx context.Context) (Object, error) 
 			continue
 		}
 
-		fields := extractArtificialAnalysisPerfFields(row, entry.rawURL, entry.evID, checkedAt)
-		if len(fields) == 0 {
+		variant, hasPerf := extractArtificialAnalysisVariant(row, slug, entry.rawURL, entry.evID)
+		if !hasPerf {
 			continue
 		}
 
 		creatorPub := normalizeAACreatorToPublisher(str(object(Object(row), "model_creator"), "name"))
-		normSlug := normalizeAAVersionSlug(slug)
+		nameEffortKey, nameEffortLabel := parseAAEffortFromRowName(row)
+		rowName := strings.TrimSpace(str(Object(row), "name"))
+		if rowName == "" {
+			rowName = strings.TrimSpace(str(Object(row), "short_name"))
+		}
 
-		var targets []Resource
-		if creatorPub != "" {
-			if list := byPubExact[pubSlugKey{creatorPub, slug}]; len(list) > 0 {
-				targets = append(targets, list...)
-			} else {
-				for _, k := range canonicalAASlugKeys(creatorPub, slug) {
-					if list := byPubNorm[pubSlugKey{creatorPub, k}]; len(list) > 0 {
-						targets = append(targets, list...)
-						break
+		targets := resolveTargets(creatorPub, slug)
+		if len(targets) > 0 {
+			variant.DirectMatch = true
+			variant.Effort = nameEffortKey
+			variant.Label = nameEffortLabel
+		} else if baseSlug, sufKey, sufLabel, sufStrict, ok := stripAAEffortSlugSuffix(slug); ok {
+			// Guard against falsely collapsing distinct models (e.g. qwen4-max into qwen4):
+			// when AA supplies a model name, require parenthetical effort confirmation unless
+			// the slug suffix itself is an unambiguous reasoning/effort modifier.
+			allowed := false
+			if nameEffortKey != "" {
+				allowed = true
+			} else if !sufStrict && rowName == "" {
+				allowed = true
+			} else if !sufStrict && isUnambiguousAAEffortSuffix(slug) {
+				allowed = true
+			}
+			if allowed {
+				targets = resolveTargets(creatorPub, baseSlug)
+				if len(targets) > 0 {
+					if nameEffortKey != "" {
+						variant.Effort = nameEffortKey
+						variant.Label = nameEffortLabel
+					} else {
+						variant.Effort = sufKey
+						variant.Label = sufLabel
 					}
 				}
 			}
-			// Always also include official models matched by clean display_name / alias under
-			// the same creatorPub so a third-party hosted copy (e.g. Mistral hosting deepseek-v4-1-flash-1017)
-			// never shadows the vendor's own official route alias (e.g. DeepSeek deepseek-flash).
-			for _, k := range canonicalAASlugKeys(creatorPub, slug) {
-				if list := byPubDisplay[pubSlugKey{creatorPub, k}]; len(list) > 0 {
-					targets = append(targets, list...)
-					break
-				}
-			}
 		}
-		if len(targets) == 0 {
-			if list := byExact[slug]; len(list) > 0 {
-				targets = filterTargetsByCreator(list, creatorPub)
-			} else if list := byNorm[normSlug]; len(list) > 0 {
-				cand := filterTargetsByCreator(list, creatorPub)
-				if sameOfficialID(cand) {
-					targets = cand
-				}
-			}
-		}
+
 		if len(targets) == 0 {
 			if creatorPub != "" && trackedOfficialPubs[creatorPub] {
 				unmatchedTrackedSet[creatorPub+":"+slug] = true
@@ -327,6 +370,33 @@ func (a *App) syncArtificialAnalysisGlobal(ctx context.Context) (Object, error) 
 		}
 
 		recordsMatched++
+		seenTargetIDs := map[string]bool{}
+		for _, targetModel := range targets {
+			if seenTargetIDs[targetModel.ID] {
+				continue
+			}
+			seenTargetIDs[targetModel.ID] = true
+			targetModelsByID[targetModel.ID] = targetModel
+			variantsByModelID[targetModel.ID] = append(variantsByModelID[targetModel.ID], variant)
+		}
+	}
+
+	modelIDs := make([]string, 0, len(variantsByModelID))
+	for mid := range variantsByModelID {
+		modelIDs = append(modelIDs, mid)
+	}
+	sort.Strings(modelIDs)
+	for _, mid := range modelIDs {
+		targetModel := targetModelsByID[mid]
+		variants := finalizeAAVariants(variantsByModelID[mid])
+		if len(variants) == 0 {
+			continue
+		}
+		headline := pickHeadlineAAVariant(variants)
+		fields := buildAAFieldsFromVariants(headline, variants, checkedAt)
+		if len(fields) == 0 {
+			continue
+		}
 		profiles := Object{
 			"performance:artificial-analysis": Object{
 				"provider_id": "artificial-analysis",
@@ -335,15 +405,8 @@ func (a *App) syncArtificialAnalysisGlobal(ctx context.Context) (Object, error) 
 				"fields":      fields,
 			},
 		}
-		seenTargetIDs := map[string]bool{}
-		for _, targetModel := range targets {
-			if seenTargetIDs[targetModel.ID] {
-				continue
-			}
-			seenTargetIDs[targetModel.ID] = true
-			if _, changed, mErr := a.mergeModelCapabilities(targetModel.ID, targetModel.Data, profiles, false); mErr == nil && changed {
-				updatedModelSet[targetModel.ID] = true
-			}
+		if _, changed, mErr := a.mergeModelCapabilities(targetModel.ID, targetModel.Data, profiles, false); mErr == nil && changed {
+			updatedModelSet[targetModel.ID] = true
 		}
 	}
 
@@ -635,19 +698,346 @@ func sameOfficialID(list []Resource) bool {
 	return first != ""
 }
 
-func extractArtificialAnalysisPerfFields(row map[string]any, rawURL, evID, checkedAt string) Object {
+type aaVariantRecord struct {
+	Effort                  string
+	Label                   string
+	Slug                    string
+	Name                    string
+	OutputTPS               float64
+	FirstTokenSeconds       float64
+	FirstAnswerTokenSeconds float64
+	MedianE2ESeconds        float64
+	RawURL                  string
+	EvID                    string
+	DirectMatch             bool
+}
+
+type aaEffortSuffixRule struct {
+	suffix               string
+	key                  string
+	label                string
+	ambiguousWithoutName bool
+}
+
+var (
+	reAAParenGroup      = regexp.MustCompile(`\(([^()]+)\)`)
+	aaEffortSuffixRules = []aaEffortSuffixRule{
+		{"-non-reasoning", "non_reasoning", "Non-reasoning", false},
+		{"-reasoning-minimal", "minimal", "Minimal", false},
+		{"-reasoning-low", "low", "Low", false},
+		{"-reasoning-medium", "medium", "Medium", false},
+		{"-reasoning-high", "high", "High", false},
+		{"-reasoning-xhigh", "xhigh", "Xhigh", false},
+		{"-reasoning-max", "max", "Max", false},
+		{"-reasoning-none", "non_reasoning", "Non-reasoning", false},
+		{"-reasoning-off", "non_reasoning", "Non-reasoning", false},
+		{"-reasoning", "reasoning", "Reasoning", false},
+		{"-thinking", "reasoning", "Reasoning", false},
+		{"-persistent", "persistent", "Persistent", false},
+		{"-adaptive", "adaptive", "Adaptive", false},
+		{"-minimal", "minimal", "Minimal", false},
+		{"-xhigh", "xhigh", "Xhigh", false},
+		{"-medium", "medium", "Medium", false},
+		{"-high", "high", "High", false},
+		{"-low", "low", "Low", false},
+		{"-max", "max", "Max", true},
+		{"-none", "non_reasoning", "Non-reasoning", true},
+		{"-off", "non_reasoning", "Non-reasoning", true},
+	}
+)
+
+func parseAAEffortToken(raw string) (key, label string, ok bool) {
+	s := strings.ToLower(strings.TrimSpace(raw))
+	s = strings.ReplaceAll(s, "_", "-")
+	s = reAASpaceRun.ReplaceAllString(s, " ")
+	switch s {
+	case "non-reasoning", "non reasoning", "no reasoning", "no-reasoning", "reasoning off", "reasoning-off", "off", "none":
+		return "non_reasoning", "Non-reasoning", true
+	case "minimal", "reasoning-minimal", "reasoning minimal":
+		return "minimal", "Minimal", true
+	case "low", "reasoning-low", "reasoning low":
+		return "low", "Low", true
+	case "medium", "med", "reasoning-medium", "reasoning medium":
+		return "medium", "Medium", true
+	case "adaptive":
+		return "adaptive", "Adaptive", true
+	case "reasoning", "thinking":
+		return "reasoning", "Reasoning", true
+	case "high", "reasoning-high", "reasoning high":
+		return "high", "High", true
+	case "xhigh", "x-high", "extra high", "extra-high", "reasoning-xhigh", "reasoning xhigh":
+		return "xhigh", "Xhigh", true
+	case "max", "reasoning-max", "reasoning max":
+		return "max", "Max", true
+	case "persistent":
+		return "persistent", "Persistent", true
+	case "default", "standard":
+		return "default", "Default", true
+	default:
+		return "", "", false
+	}
+}
+
+func aaEffortSpecificity(key string) int {
+	switch key {
+	case "non_reasoning", "minimal", "low", "medium", "adaptive", "high", "xhigh", "max", "persistent":
+		return 3
+	case "reasoning":
+		return 2
+	case "default":
+		return 1
+	default:
+		return 0
+	}
+}
+
+func aaEffortRank(key string) int {
+	switch key {
+	case "default":
+		return 5
+	case "non_reasoning":
+		return 10
+	case "minimal":
+		return 20
+	case "low":
+		return 30
+	case "medium":
+		return 40
+	case "adaptive":
+		return 45
+	case "reasoning":
+		return 50
+	case "high":
+		return 60
+	case "xhigh":
+		return 70
+	case "max":
+		return 80
+	case "persistent":
+		return 90
+	default:
+		return 100
+	}
+}
+
+func parseAAEffortFromSegment(seg string) (bestKey, bestLabel string) {
+	bestSpec := 0
+	parts := strings.FieldsFunc(seg, func(r rune) bool {
+		return r == ',' || r == '/' || r == ';' || r == '|'
+	})
+	for _, part := range parts {
+		if k, lbl, ok := parseAAEffortToken(part); ok {
+			spec := aaEffortSpecificity(k)
+			if spec > bestSpec {
+				bestSpec = spec
+				bestKey = k
+				bestLabel = lbl
+			}
+		}
+	}
+	return bestKey, bestLabel
+}
+
+func parseAAEffortFromRowName(row map[string]any) (string, string) {
+	if suf := strings.TrimSpace(str(Object(row), "suffix")); suf != "" {
+		if k, lbl := parseAAEffortFromSegment(suf); k != "" {
+			return k, lbl
+		}
+	}
+	for _, field := range []string{"name", "short_name"} {
+		raw := strings.TrimSpace(str(Object(row), field))
+		if raw == "" {
+			continue
+		}
+		matches := reAAParenGroup.FindAllStringSubmatch(raw, -1)
+		for i := len(matches) - 1; i >= 0; i-- {
+			if k, lbl := parseAAEffortFromSegment(matches[i][1]); k != "" {
+				return k, lbl
+			}
+		}
+	}
+	return "", ""
+}
+
+func stripAAEffortSlugSuffix(slug string) (baseSlug, key, label string, ambiguousWithoutName, ok bool) {
+	low := strings.ToLower(strings.TrimSpace(slug))
+	for _, rule := range aaEffortSuffixRules {
+		if strings.HasSuffix(low, rule.suffix) {
+			base := strings.TrimSuffix(low, rule.suffix)
+			if len(base) >= 2 {
+				return base, rule.key, rule.label, rule.ambiguousWithoutName, true
+			}
+		}
+	}
+	return "", "", "", false, false
+}
+
+func isUnambiguousAAEffortSuffix(slug string) bool {
+	low := strings.ToLower(strings.TrimSpace(slug))
+	for _, suf := range []string{
+		"-non-reasoning", "-reasoning-minimal", "-reasoning-low", "-reasoning-medium",
+		"-reasoning-high", "-reasoning-xhigh", "-reasoning-max", "-reasoning-none",
+		"-reasoning-off", "-reasoning", "-thinking", "-persistent", "-adaptive", "-xhigh",
+	} {
+		if strings.HasSuffix(low, suf) {
+			return true
+		}
+	}
+	return false
+}
+
+func floatOrZero(v any) float64 {
+	switch n := v.(type) {
+	case float64:
+		if n > 0 {
+			return n
+		}
+	case int:
+		if n > 0 {
+			return float64(n)
+		}
+	case int64:
+		if n > 0 {
+			return float64(n)
+		}
+	}
+	return 0
+}
+
+func extractArtificialAnalysisVariant(row map[string]any, slug, rawURL, evID string) (aaVariantRecord, bool) {
 	perf := object(Object(row), "performance")
 	perfV3 := object(Object(row), "performance_v3")
-	pick := func(candidates ...any) any {
+	pickFloat := func(candidates ...any) float64 {
 		for _, c := range candidates {
-			if v := numberOrNil(c); v != nil {
+			if v := floatOrZero(c); v > 0 {
 				return v
 			}
 		}
+		return 0
+	}
+	// Prefer Artificial Analysis Methodology v3.0 (performance_v3 mean across multi-turn/long-context
+	// workloads, matching the current website leaderboard), falling back to legacy performance (v2 median).
+	v := aaVariantRecord{
+		Slug: slug,
+		Name: strings.TrimSpace(str(Object(row), "name")),
+		OutputTPS: pickFloat(
+			perfV3["mean_output_tokens_per_second"],
+			perf["median_output_tokens_per_second"],
+			row["median_output_tokens_per_second"],
+		),
+		FirstTokenSeconds: pickFloat(
+			perfV3["mean_time_to_first_token_seconds"],
+			perf["median_time_to_first_token_seconds"],
+			row["median_time_to_first_token_seconds"],
+		),
+		FirstAnswerTokenSeconds: pickFloat(
+			perfV3["mean_time_to_first_answer_token_seconds"],
+			perf["median_time_to_first_answer_token_seconds"],
+			perf["median_time_to_first_answer_token"],
+			row["median_time_to_first_answer_token_seconds"],
+			row["median_time_to_first_answer_token"],
+		),
+		MedianE2ESeconds: pickFloat(
+			perf["median_end_to_end_response_time_seconds"],
+			row["median_end_to_end_response_time_seconds"],
+		),
+		RawURL: rawURL,
+		EvID:   evID,
+	}
+	hasAny := v.OutputTPS > 0 || v.FirstTokenSeconds > 0 || v.FirstAnswerTokenSeconds > 0 || v.MedianE2ESeconds > 0
+	return v, hasAny
+}
+
+func finalizeAAVariants(raw []aaVariantRecord) []aaVariantRecord {
+	if len(raw) == 0 {
 		return nil
 	}
+	byKey := map[string]aaVariantRecord{}
+	for _, v := range raw {
+		k := v.Effort
+		if k == "" {
+			k = "slug:" + v.Slug
+		}
+		if prev, ok := byKey[k]; ok {
+			// Prefer direct match or richer/lower-TTFT record if duplicated.
+			prevHasTTFT := prev.FirstTokenSeconds > 0
+			curHasTTFT := v.FirstTokenSeconds > 0
+			replace := false
+			if curHasTTFT && !prevHasTTFT {
+				replace = true
+			} else if curHasTTFT == prevHasTTFT {
+				if v.DirectMatch && !prev.DirectMatch {
+					replace = true
+				} else if v.DirectMatch == prev.DirectMatch && v.OutputTPS > prev.OutputTPS {
+					replace = true
+				}
+			}
+			if replace {
+				byKey[k] = v
+			}
+		} else {
+			byKey[k] = v
+		}
+	}
+	out := make([]aaVariantRecord, 0, len(byKey))
+	for _, v := range byKey {
+		out = append(out, v)
+	}
+	if len(out) > 1 {
+		for i := range out {
+			if out[i].Effort == "" {
+				out[i].Effort = "default"
+				out[i].Label = "Default"
+			}
+		}
+	}
+	sort.Slice(out, func(i, j int) bool {
+		ri, rj := aaEffortRank(out[i].Effort), aaEffortRank(out[j].Effort)
+		if ri != rj {
+			return ri < rj
+		}
+		if out[i].FirstTokenSeconds != out[j].FirstTokenSeconds {
+			if out[i].FirstTokenSeconds == 0 {
+				return false
+			}
+			if out[j].FirstTokenSeconds == 0 {
+				return true
+			}
+			return out[i].FirstTokenSeconds < out[j].FirstTokenSeconds
+		}
+		return out[i].Slug < out[j].Slug
+	})
+	return out
+}
+
+// pickHeadlineAAVariant chooses the representative row for the main catalog table:
+// lowest positive TTFT wins (so multi-effort models like GPT-6.3 Astra display their
+// responsive Low/Medium/Non-reasoning TTFT instead of Max/Persistent thinking time).
+func pickHeadlineAAVariant(variants []aaVariantRecord) aaVariantRecord {
+	best := variants[0]
+	for _, v := range variants[1:] {
+		bestTTFT := best.FirstTokenSeconds
+		curTTFT := v.FirstTokenSeconds
+		if curTTFT > 0 && (bestTTFT <= 0 || curTTFT < bestTTFT) {
+			best = v
+			continue
+		}
+		if curTTFT == bestTTFT {
+			if v.OutputTPS > best.OutputTPS {
+				best = v
+				continue
+			}
+			if v.OutputTPS == best.OutputTPS && aaEffortRank(v.Effort) < aaEffortRank(best.Effort) {
+				best = v
+			}
+		}
+	}
+	return best
+}
+
+func buildAAFieldsFromVariants(headline aaVariantRecord, variants []aaVariantRecord, checkedAt string) Object {
 	fields := Object{}
-	add := func(key string, val any) {
+	addFact := func(key string, val any, rawURL, evID string) {
 		if val == nil {
 			return
 		}
@@ -659,29 +1049,51 @@ func extractArtificialAnalysisPerfFields(row map[string]any, rawURL, evID, check
 			"checked_at":  checkedAt,
 		}
 	}
-	// Prefer Artificial Analysis Methodology v3.0 (performance_v3 mean across multi-turn/long-context
-	// workloads, matching the current website leaderboard), falling back to legacy performance (v2 median).
-	add("output_tps", pick(
-		perfV3["mean_output_tokens_per_second"],
-		perf["median_output_tokens_per_second"],
-		row["median_output_tokens_per_second"],
-	))
-	add("first_token_seconds", pick(
-		perfV3["mean_time_to_first_token_seconds"],
-		perf["median_time_to_first_token_seconds"],
-		row["median_time_to_first_token_seconds"],
-	))
-	add("first_answer_token_seconds", pick(
-		perfV3["mean_time_to_first_answer_token_seconds"],
-		perf["median_time_to_first_answer_token_seconds"],
-		perf["median_time_to_first_answer_token"],
-		row["median_time_to_first_answer_token_seconds"],
-		row["median_time_to_first_answer_token"],
-	))
-	add("median_e2e_seconds", pick(
-		perf["median_end_to_end_response_time_seconds"],
-		row["median_end_to_end_response_time_seconds"],
-	))
+	if headline.OutputTPS > 0 {
+		addFact("output_tps", headline.OutputTPS, headline.RawURL, headline.EvID)
+	}
+	if headline.FirstTokenSeconds > 0 {
+		addFact("first_token_seconds", headline.FirstTokenSeconds, headline.RawURL, headline.EvID)
+	}
+	if headline.FirstAnswerTokenSeconds > 0 {
+		addFact("first_answer_token_seconds", headline.FirstAnswerTokenSeconds, headline.RawURL, headline.EvID)
+	}
+	if headline.MedianE2ESeconds > 0 {
+		addFact("median_e2e_seconds", headline.MedianE2ESeconds, headline.RawURL, headline.EvID)
+	}
+	if headline.Effort != "" {
+		addFact("effort", headline.Effort, headline.RawURL, headline.EvID)
+		if headline.Label != "" {
+			addFact("effort_label", headline.Label, headline.RawURL, headline.EvID)
+		}
+	}
+	if headline.Slug != "" {
+		addFact("aa_slug", headline.Slug, headline.RawURL, headline.EvID)
+	}
+	if len(variants) >= 2 {
+		effortList := make([]Object, 0, len(variants))
+		for _, v := range variants {
+			item := Object{
+				"effort": v.Effort,
+				"label":  v.Label,
+				"slug":   v.Slug,
+			}
+			if v.OutputTPS > 0 {
+				item["output_tps"] = v.OutputTPS
+			}
+			if v.FirstTokenSeconds > 0 {
+				item["first_token_seconds"] = v.FirstTokenSeconds
+			}
+			if v.FirstAnswerTokenSeconds > 0 {
+				item["first_answer_token_seconds"] = v.FirstAnswerTokenSeconds
+			}
+			if v.MedianE2ESeconds > 0 {
+				item["median_e2e_seconds"] = v.MedianE2ESeconds
+			}
+			effortList = append(effortList, item)
+		}
+		addFact("efforts", effortList, headline.RawURL, headline.EvID)
+	}
 	return fields
 }
 

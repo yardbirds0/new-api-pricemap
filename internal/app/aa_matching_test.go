@@ -132,3 +132,135 @@ func TestArtificialAnalysisMatchingDisplayNamesAndVendorSlugs(t *testing.T) {
 		t.Fatalf("expected unmatched_tracked_count=1, got %d (%+v)", got, res["unmatched_tracked_sample"])
 	}
 }
+
+func TestArtificialAnalysisMultiEffortMatchingLowestTTFTAndExport(t *testing.T) {
+	a, err := New(Config{DataDir: t.TempDir()})
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(a.Close)
+
+	seedModel := func(sourceID, publisherID, officialID, displayName string) string {
+		mid := hash(Object{"publisher": publisherID, "official_id": officialID})
+		doc := Object{
+			"official_id":     officialID,
+			"publisher_id":    publisherID,
+			"source_id":       sourceID,
+			"basis":           "official",
+			"identity_status": "verified",
+			"origin":          "collector",
+			"status":          "active",
+		}
+		if displayName != "" {
+			doc["display_name"] = displayName
+		}
+		if _, err := a.store.Put("models", mid, doc, 0); err != nil {
+			t.Fatalf("seed model %s failed: %v", officialID, err)
+		}
+		return mid
+	}
+
+	astraID := seedModel("openai", "openai", "gpt-6.3-astra", "GPT-6.3 Astra")
+	gpt41ID := seedModel("openai", "openai", "gpt-4.1", "GPT-4.1")
+	opusID := seedModel("anthropic", "anthropic", "claude-opus-5-5", "Claude Opus 5.5")
+	novaID := seedModel("amazon-nova", "amazon-nova", "amazon.nova-2-lite-v1:0", "Amazon Nova 2.0 Lite")
+	qwen5ID := seedModel("alibaba-qwen", "alibaba-qwen", "qwen5", "Qwen5")
+
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{
+			"pagination": {"page": 1, "page_size": 50, "total_pages": 1, "has_more": false},
+			"data": [
+				{"slug": "gpt-6-3-astra", "name": "GPT-6.3 Astra (Max)", "model_creator": {"name": "OpenAI"}, "performance_v3": {"mean_output_tokens_per_second": 60.9, "mean_time_to_first_token_seconds": 133.06, "mean_time_to_first_answer_token_seconds": 133.06}},
+				{"slug": "gpt-6-3-astra-persistent", "name": "GPT-6.3 Astra (Persistent)", "model_creator": {"name": "OpenAI"}, "performance_v3": {"mean_output_tokens_per_second": 62.1, "mean_time_to_first_token_seconds": 258.66, "mean_time_to_first_answer_token_seconds": 258.66}},
+				{"slug": "gpt-6-3-astra-xhigh", "name": "GPT-6.3 Astra (Xhigh)", "model_creator": {"name": "OpenAI"}, "performance_v3": {"mean_output_tokens_per_second": 60.5, "mean_time_to_first_token_seconds": 36.56, "mean_time_to_first_answer_token_seconds": 36.56}},
+				{"slug": "gpt-6-3-astra-high", "name": "GPT-6.3 Astra (High)", "model_creator": {"name": "OpenAI"}, "performance_v3": {"mean_output_tokens_per_second": 60.2, "mean_time_to_first_token_seconds": 12.20, "mean_time_to_first_answer_token_seconds": 12.20}},
+				{"slug": "gpt-6-3-astra-medium", "name": "GPT-6.3 Astra (Medium)", "model_creator": {"name": "OpenAI"}, "performance_v3": {"mean_output_tokens_per_second": 60.1, "mean_time_to_first_token_seconds": 3.08, "mean_time_to_first_answer_token_seconds": 3.08}},
+				{"slug": "gpt-6-3-astra-low", "name": "GPT-6.3 Astra (Low)", "model_creator": {"name": "OpenAI"}, "performance_v3": {"mean_output_tokens_per_second": 56.6, "mean_time_to_first_token_seconds": 2.40, "mean_time_to_first_answer_token_seconds": 2.40}},
+				{"slug": "gpt-4-1", "name": "GPT-4.1", "model_creator": {"name": "OpenAI"}, "performance_v3": {"mean_output_tokens_per_second": 124.0, "mean_time_to_first_token_seconds": 1.95, "mean_time_to_first_answer_token_seconds": 1.95}},
+				{"slug": "claude-opus-5-5", "name": "Claude Opus 5.5 (Max, Default Fallback)", "model_creator": {"name": "Anthropic"}, "performance_v3": {"mean_output_tokens_per_second": 115.0, "mean_time_to_first_token_seconds": 372.93, "mean_time_to_first_answer_token_seconds": 372.93}},
+				{"slug": "claude-opus-5-5-low", "name": "Claude Opus 5.5 (Low, Default Fallback)", "model_creator": {"name": "Anthropic"}, "performance_v3": {"mean_output_tokens_per_second": 130.0, "mean_time_to_first_token_seconds": 4.20, "mean_time_to_first_answer_token_seconds": 4.20}},
+				{"slug": "nova-2-0-lite", "name": "Nova 2.0 Lite (Non-reasoning)", "model_creator": {"name": "Amazon"}, "performance_v3": {"mean_output_tokens_per_second": 140.0, "mean_time_to_first_token_seconds": 0.65, "mean_time_to_first_answer_token_seconds": 0.65}},
+				{"slug": "nova-2-0-lite-reasoning", "name": "Nova 2.0 Lite (High)", "model_creator": {"name": "Amazon"}, "performance_v3": {"mean_output_tokens_per_second": 118.0, "mean_time_to_first_token_seconds": 0.85, "mean_time_to_first_answer_token_seconds": 24.50}},
+				{"slug": "nova-2-0-lite-reasoning-low", "name": "Nova 2.0 Lite (Low)", "model_creator": {"name": "Amazon"}, "performance_v3": {"mean_output_tokens_per_second": 125.0, "mean_time_to_first_token_seconds": 0.72, "mean_time_to_first_answer_token_seconds": 6.10}},
+				{"slug": "qwen5-max", "name": "Qwen5 Max", "model_creator": {"name": "Alibaba"}, "performance_v3": {"mean_output_tokens_per_second": 110.0, "mean_time_to_first_token_seconds": 1.50}}
+			]
+		}`))
+	}))
+	defer srv.Close()
+
+	if _, err := a.saveArtificialAnalysisConfig(Object{"url": srv.URL, "api_key": "test-aa-key"}); err != nil {
+		t.Fatal(err)
+	}
+	res, err := a.SyncArtificialAnalysisGlobal(context.Background())
+	if err != nil {
+		t.Fatalf("SyncArtificialAnalysisGlobal failed: %v", err)
+	}
+	if got := integer(res, "records_matched"); got != 12 {
+		t.Fatalf("expected records_matched=12, got %d", got)
+	}
+
+	// Verify GPT-6.3 Astra selected lowest TTFT (Low: 2.40s) and preserved all 6 tiers in canonical order.
+	astra, err := a.store.Get("models", astraID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	astraPerf := extractPublicModelPerformance(astra.Data)
+	if got := floatOrZero(astraPerf["first_token_seconds"]); got != 2.40 {
+		t.Fatalf("gpt-6.3-astra expected lowest TTFT 2.40, got %v", got)
+	}
+	if got := floatOrZero(astraPerf["output_tps"]); got != 56.6 {
+		t.Fatalf("gpt-6.3-astra expected headline output_tps 56.6, got %v", got)
+	}
+	if got := str(astraPerf, "effort"); got != "low" {
+		t.Fatalf("gpt-6.3-astra expected headline effort=low, got %q", got)
+	}
+	if got := str(astraPerf, "effort_label"); got != "Low" {
+		t.Fatalf("gpt-6.3-astra expected headline effort_label=Low, got %q", got)
+	}
+	rawEfforts, ok := astraPerf["efforts"].([]any)
+	if !ok || len(rawEfforts) != 6 {
+		t.Fatalf("gpt-6.3-astra expected 6 effort tiers, got %#v", astraPerf["efforts"])
+	}
+	wantOrder := []string{"low", "medium", "high", "xhigh", "max", "persistent"}
+	for i, want := range wantOrder {
+		tier := asCapabilityObject(rawEfforts[i])
+		if got := str(tier, "effort"); got != want {
+			t.Fatalf("gpt-6.3-astra tier[%d] expected %q, got %q", i, want, got)
+		}
+	}
+
+	// Verify Claude Opus 5.5 parsed "(Low, Default Fallback)" and picked Low over Max.
+	opus, _ := a.store.Get("models", opusID)
+	opusPerf := extractPublicModelPerformance(opus.Data)
+	if got := str(opusPerf, "effort"); got != "low" {
+		t.Fatalf("claude-opus-5-5 expected headline effort=low, got %q", got)
+	}
+	if got := floatOrZero(opusPerf["first_token_seconds"]); got != 4.20 {
+		t.Fatalf("claude-opus-5-5 expected headline ttft=4.20, got %v", got)
+	}
+
+	// Verify Nova 2.0 Lite merged Non-reasoning + Low + High (from "(High)" in name, overriding generic "-reasoning" suffix).
+	nova, _ := a.store.Get("models", novaID)
+	novaPerf := extractPublicModelPerformance(nova.Data)
+	if got := str(novaPerf, "effort"); got != "non_reasoning" {
+		t.Fatalf("nova-2-lite expected headline effort=non_reasoning, got %q", got)
+	}
+	novaTiers, _ := novaPerf["efforts"].([]any)
+	if len(novaTiers) != 3 || str(asCapabilityObject(novaTiers[2]), "effort") != "high" {
+		t.Fatalf("nova-2-lite expected [non_reasoning, low, high], got %#v", novaTiers)
+	}
+
+	// Verify single-mode GPT-4.1 has no effort tag or efforts list.
+	gpt41, _ := a.store.Get("models", gpt41ID)
+	gpt41Perf := extractPublicModelPerformance(gpt41.Data)
+	if str(gpt41Perf, "effort") != "" || gpt41Perf["efforts"] != nil {
+		t.Fatalf("gpt-4.1 should not have effort metadata, got %+v", gpt41Perf)
+	}
+
+	// Verify qwen5-max ("Qwen5 Max" without parenthetical effort) did NOT falsely attach to qwen5.
+	qwen5, _ := a.store.Get("models", qwen5ID)
+	if perf := extractPublicModelPerformance(qwen5.Data); len(perf) > 0 {
+		t.Fatalf("qwen5 must not absorb separate model qwen5-max, got %+v", perf)
+	}
+}

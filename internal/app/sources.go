@@ -791,9 +791,16 @@ func (a *App) upsertCollected(kind, id string, d Object) error {
 			if boolean(old.Data, "locked") || str(old.Data, "origin") == "local" {
 				return nil
 			}
-			for _, k := range []string{"display_name", "notes"} {
-				if v, ok := old.Data[k]; ok {
-					next[k] = v
+			if oldDN := strings.TrimSpace(str(old.Data, "display_name")); oldDN != "" {
+				newDN := strings.TrimSpace(str(next, "display_name"))
+				oid := strings.TrimSpace(str(next, "official_id"))
+				if newDN == "" || (oid != "" && strings.EqualFold(newDN, oid)) {
+					next["display_name"] = oldDN
+				}
+			}
+			if v, ok := old.Data["notes"]; ok {
+				if _, hasNew := next["notes"]; !hasNew {
+					next["notes"] = v
 				}
 			}
 			if kind == "models" {

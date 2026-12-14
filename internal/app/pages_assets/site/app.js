@@ -403,6 +403,127 @@
     en: { text: "Text", image: "Image", audio: "Audio", video: "Video", doc: "Doc" },
   };
 
+  const EFFORT_RAW_NAMES = {
+    default: "default",
+    non_reasoning: "non-reasoning",
+    minimal: "minimal",
+    low: "low",
+    medium: "medium",
+    adaptive: "adaptive",
+    reasoning: "reasoning",
+    high: "high",
+    xhigh: "xhigh",
+    max: "max",
+    persistent: "persistent",
+  };
+
+  function formatEffortLabel(key, fallback) {
+    const k = String(key || "").trim().toLowerCase();
+    if (k && EFFORT_RAW_NAMES[k]) return EFFORT_RAW_NAMES[k];
+    const fb = String(fallback || k || "").trim().toLowerCase();
+    return fb.replace(/_/g, "-");
+  }
+
+  function effortToneClass(key) {
+    switch (String(key || "").trim().toLowerCase()) {
+      case "non_reasoning":
+      case "minimal":
+      case "low":
+        return "is-light";
+      case "medium":
+      case "adaptive":
+      case "default":
+        return "is-mid";
+      case "high":
+      case "xhigh":
+      case "max":
+      case "persistent":
+      case "reasoning":
+        return "is-heavy";
+      default:
+        return "is-mid";
+    }
+  }
+
+  function pickLowestTtftPerf(perf) {
+    if (!perf || typeof perf !== "object") {
+      return {
+        tps: null,
+        ttft: null,
+        ttfat: null,
+        e2e: null,
+        effort: "",
+        effortLabel: "",
+        aaSlug: "",
+        efforts: [],
+        headlineIndex: -1,
+      };
+    }
+    const rawEfforts = Array.isArray(perf.efforts) ? perf.efforts : [];
+    const efforts = rawEfforts
+      .filter((e) => e && typeof e === "object" && (
+        (typeof e.output_tps === "number" && e.output_tps > 0) ||
+        (typeof e.first_token_seconds === "number" && e.first_token_seconds > 0)
+      ))
+      .map((e) => ({
+        effort: String(e.effort || "").trim().toLowerCase(),
+        label: String(e.label || "").trim(),
+        slug: String(e.slug || "").trim(),
+        output_tps: typeof e.output_tps === "number" && e.output_tps > 0 ? e.output_tps : null,
+        first_token_seconds: typeof e.first_token_seconds === "number" && e.first_token_seconds > 0 ? e.first_token_seconds : null,
+        first_answer_token_seconds: typeof e.first_answer_token_seconds === "number" && e.first_answer_token_seconds > 0 ? e.first_answer_token_seconds : null,
+        median_e2e_seconds: typeof e.median_e2e_seconds === "number" && e.median_e2e_seconds > 0 ? e.median_e2e_seconds : null,
+      }));
+
+    if (efforts.length >= 2) {
+      let bestIdx = 0;
+      for (let i = 1; i < efforts.length; i++) {
+        const cur = efforts[i];
+        const best = efforts[bestIdx];
+        const curT = cur.first_token_seconds;
+        const bestT = best.first_token_seconds;
+        if (curT !== null && (bestT === null || curT < bestT)) {
+          bestIdx = i;
+        } else if (curT === bestT && (cur.output_tps || 0) > (best.output_tps || 0)) {
+          bestIdx = i;
+        }
+      }
+      const best = efforts[bestIdx];
+      return {
+        tps: best.output_tps,
+        ttft: best.first_token_seconds,
+        ttfat: best.first_answer_token_seconds,
+        e2e: best.median_e2e_seconds,
+        effort: best.effort,
+        effortLabel: best.label,
+        aaSlug: best.slug,
+        efforts,
+        headlineIndex: bestIdx,
+      };
+    }
+
+    const tps = typeof perf.output_tps === "number" && perf.output_tps > 0 ? perf.output_tps : null;
+    const ttft = typeof perf.first_token_seconds === "number" && perf.first_token_seconds > 0 ? perf.first_token_seconds : null;
+    const ttfat = typeof perf.first_answer_token_seconds === "number" && perf.first_answer_token_seconds > 0 ? perf.first_answer_token_seconds : null;
+    const e2e = typeof perf.median_e2e_seconds === "number" && perf.median_e2e_seconds > 0 ? perf.median_e2e_seconds : null;
+    return {
+      tps,
+      ttft,
+      ttfat,
+      e2e,
+      effort: String(perf.effort || "").trim().toLowerCase(),
+      effortLabel: String(perf.effort_label || "").trim(),
+      aaSlug: String(perf.aa_slug || "").trim(),
+      efforts,
+      headlineIndex: -1,
+    };
+  }
+
+  function formatSecondsCompact(sec) {
+    if (sec === null || !Number.isFinite(sec)) return "";
+    return `${trimDecimal(sec.toFixed(2))}s`;
+  }
+
   // Self-hosted official MIT vendor brand SVG icons in ./site/icons/{slug}.svg
   const VENDOR_ICON_MAP = {
     "openai": "openai",
@@ -1126,6 +1247,7 @@
     const pricing = raw.pricing || {};
     const specs = raw.specs || {};
     const perf = raw.performance || null;
+    const perfPicked = pickLowestTtftPerf(perf);
 
     const inputMods = normalizeModalities(specs.input_modalities);
     const outputMods = normalizeModalities(specs.output_modalities);
@@ -1137,7 +1259,7 @@
     const hasCache = hasPrice(pricing.cache_read) || hasPrice(pricing.cache_write)
       || Boolean(pricing.usd && (hasPrice(pricing.usd.cache_read) || hasPrice(pricing.usd.cache_write)));
     const hasOffpeak = Boolean(pricing.offpeak && (hasPrice(pricing.offpeak.input) || hasPrice(pricing.offpeak.output)));
-    const hasPerf = Boolean(perf && typeof perf.output_tps === "number" && perf.output_tps > 0);
+    const hasPerf = perfPicked.tps !== null || perfPicked.ttft !== null;
 
     const inputUsd = resolvePriceField(pricing, "input", "USD").usdNum;
     const outputUsd = resolvePriceField(pricing, "output", "USD").usdNum;
@@ -1201,8 +1323,13 @@
       cacheReadUsd,
       contextWindow: Number(specs.context_window) || 0,
       maxOutput: Number(specs.max_output_tokens) || 0,
-      tps: hasPerf ? perf.output_tps : null,
-      ttft: perf && typeof perf.first_token_seconds === "number" ? perf.first_token_seconds : null,
+      tps: perfPicked.tps,
+      ttft: perfPicked.ttft,
+      ttfat: perfPicked.ttfat,
+      perfEffort: perfPicked.effort,
+      perfEffortLabel: perfPicked.effortLabel,
+      perfEfforts: perfPicked.efforts,
+      perfHeadlineIdx: perfPicked.headlineIndex,
       releaseDate,
       searchBlob,
     };
@@ -1733,14 +1860,25 @@
         : `${DASH_HTML}`;
 
       let perfHtml = `${DASH_HTML}`;
-      if (m.tps) {
-        const pct = Math.max(12, Math.min(100, Math.round((Math.sqrt(m.tps) / Math.sqrt(400)) * 100)));
-        const ttftStr = m.ttft !== null ? `<div class="price-sub mono">TTFT ${trimDecimal(m.ttft.toFixed(2))}s</div>` : "";
+      if (m.tps !== null || m.ttft !== null) {
+        const pct = m.tps !== null ? Math.max(12, Math.min(100, Math.round((Math.sqrt(m.tps) / Math.sqrt(400)) * 100))) : 0;
+        const effLbl = m.perfEffort ? formatEffortLabel(m.perfEffort, m.perfEffortLabel) : "";
+        const tierCount = m.perfEfforts.length;
+        const effTitle = effLbl
+          ? (isEn()
+            ? `${tierCount > 1 ? `Lowest TTFT effort: ${effLbl} (${tierCount} tiers — click for chart)` : `Measured effort: ${effLbl}`}`
+            : `${tierCount > 1 ? `最低 TTFT 档位：${effLbl} · 共 ${tierCount} 个档位，点击查看图表` : `AA 实测档位：${effLbl}`}`)
+          : "";
+        const effPill = effLbl
+          ? `<span class="effort-pill mono ${effortToneClass(m.perfEffort)}" title="${escHtml(effTitle)}">${escHtml(effLbl)}</span>`
+          : "";
+        const ttftRow = m.ttft !== null
+          ? `<div class="perf-ttft-row"><span class="price-sub mono">TTFT ${formatSecondsCompact(m.ttft)}</span>${effPill}</div>`
+          : (effPill ? `<div class="perf-ttft-row">${effPill}</div>` : "");
         perfHtml = `
           <div class="perf-wrap">
-            <div class="price-main mono">${trimDecimal(m.tps.toFixed(1))} tok/s</div>
-            <div class="perf-bar-track"><div class="perf-bar-fill" style="width:${pct}%"></div></div>
-            ${ttftStr}
+            ${m.tps !== null ? `<div class="price-main mono">${trimDecimal(m.tps.toFixed(1))} tok/s</div><div class="perf-bar-track"><div class="perf-bar-fill" style="width:${pct}%"></div></div>` : ""}
+            ${ttftRow}
           </div>`;
       }
 
@@ -1947,27 +2085,424 @@
     if (m.pricing.observed_at) kvRows.push([isEn() ? "Price Observed" : "价格核验时间", formatSyncStamp(m.pricing.observed_at)]);
     if (Array.isArray(m.specs.sources) && m.specs.sources.length) kvRows.push([isEn() ? "Spec Sources" : "规格数据来源", m.specs.sources.join(" / ")]);
 
-    let perfSection = "";
-    if (m.perf) {
+    const buildPerfKpiCardsHtml = (tier) => {
       const pCards = [];
-      if (typeof m.perf.output_tps === "number") {
-        pCards.push(`<div class="detail-cell"><div class="detail-k">${isEn() ? "Output Speed" : "输出吞吐速度"}</div><div class="detail-v mono">${trimDecimal(m.perf.output_tps.toFixed(1))}<small>tok/s</small></div></div>`);
+      const effText = tier.effort ? formatEffortLabel(tier.effort, tier.label) : "";
+      const effTagHtml = effText
+        ? `<span class="effort-pill mono ${effortToneClass(tier.effort)}">${escHtml(effText)}</span>`
+        : "";
+      if (typeof tier.output_tps === "number" && tier.output_tps > 0) {
+        pCards.push(`<div class="detail-cell"><div class="detail-k">${isEn() ? "Output Speed" : "输出吞吐速度"}</div><div class="detail-v mono">${trimDecimal(tier.output_tps.toFixed(1))}<small>tok/s</small></div></div>`);
       }
-      if (typeof m.perf.first_token_seconds === "number") {
-        pCards.push(`<div class="detail-cell"><div class="detail-k">${isEn() ? "Time to First Token (TTFT)" : "首 Token 延迟 (TTFT)"}</div><div class="detail-v mono">${trimDecimal(m.perf.first_token_seconds.toFixed(2))}<small>s</small></div></div>`);
+      if (typeof tier.first_token_seconds === "number" && tier.first_token_seconds > 0) {
+        pCards.push(`<div class="detail-cell"><div class="detail-k detail-k-row"><span>${isEn() ? "Time to First Token (TTFT)" : "首 Token 延迟 (TTFT)"}</span>${effTagHtml}</div><div class="detail-v mono">${trimDecimal(tier.first_token_seconds.toFixed(2))}<small>s</small></div></div>`);
       }
-      if (typeof m.perf.first_answer_token_seconds === "number") {
-        pCards.push(`<div class="detail-cell"><div class="detail-k">${isEn() ? "First Answer Token" : "首答案 Token 延迟"}</div><div class="detail-v mono">${trimDecimal(m.perf.first_answer_token_seconds.toFixed(2))}<small>s</small></div></div>`);
+      const hasDistinctAnswer = typeof tier.first_answer_token_seconds === "number" && tier.first_answer_token_seconds > 0 && (
+        typeof tier.first_token_seconds !== "number" || Math.abs(tier.first_answer_token_seconds - tier.first_token_seconds) >= 0.05
+      );
+      if (hasDistinctAnswer) {
+        pCards.push(`<div class="detail-cell"><div class="detail-k">${isEn() ? "First Answer Token" : "首答案 Token 延迟"}</div><div class="detail-v mono">${trimDecimal(tier.first_answer_token_seconds.toFixed(2))}<small>s</small></div></div>`);
       }
-      if (typeof m.perf.median_e2e_seconds === "number") {
-        pCards.push(`<div class="detail-cell"><div class="detail-k">${isEn() ? "Median E2E Latency" : "中位端到端耗时"}</div><div class="detail-v mono">${trimDecimal(m.perf.median_e2e_seconds.toFixed(2))}<small>s</small></div></div>`);
+      if (typeof tier.median_e2e_seconds === "number" && tier.median_e2e_seconds > 0) {
+        pCards.push(`<div class="detail-cell"><div class="detail-k">${isEn() ? "Median E2E Latency" : "中位端到端耗时"}</div><div class="detail-v mono">${trimDecimal(tier.median_e2e_seconds.toFixed(2))}<small>s</small></div></div>`);
       }
-      if (pCards.length) {
+      return pCards.join("");
+    };
+
+    const hasHiddenCoTSignature = (tier) => {
+      if (!m.flags.reasoning) return false;
+      if (typeof tier.first_token_seconds !== "number" || typeof tier.first_answer_token_seconds !== "number") return false;
+      if (tier.effort === "non_reasoning") return false;
+      return Math.abs(tier.first_token_seconds - tier.first_answer_token_seconds) < 0.05 && tier.first_token_seconds >= 2;
+    };
+
+    const niceLinearScale = (maxVal, targetTicks = 4) => {
+      if (!Number.isFinite(maxVal) || maxVal <= 0) return { max: 10, ticks: [0, 5, 10] };
+      const rawStep = maxVal / targetTicks;
+      const mag = Math.pow(10, Math.floor(Math.log10(rawStep)));
+      const step = ([1, 2, 2.5, 5, 10].find((s) => s * mag >= rawStep) || 10) * mag;
+      const top = Math.max(step, Math.ceil((maxVal * 1.12) / step) * step);
+      const ticks = [];
+      for (let v = 0; v <= top + step * 0.01; v += step) ticks.push(+v.toFixed(6));
+      return { max: top, ticks };
+    };
+
+    const niceLogLatencyScale = (maxVal) => {
+      const anchors = [0, 1, 3, 10, 30, 100, 300, 1000, 3000];
+      const top = anchors.find((a) => a >= maxVal * 1.08) || Math.ceil(maxVal * 1.1);
+      const ticks = anchors.filter((a) => a <= top);
+      if (ticks[ticks.length - 1] < top) ticks.push(top);
+      // Keep 4–6 clean non-crowded ticks
+      const compact = ticks.length > 6 ? ticks.filter((v, i) => i === 0 || i === ticks.length - 1 || i % 2 === 1) : ticks;
+      return { max: top, ticks: compact };
+    };
+
+    const buildMonotonePath = (pts) => {
+      if (!pts.length) return "";
+      if (pts.length === 1) return `M${pts[0].x.toFixed(1)},${pts[0].y.toFixed(1)}`;
+      if (pts.length === 2) return `M${pts[0].x.toFixed(1)},${pts[0].y.toFixed(1)} L${pts[1].x.toFixed(1)},${pts[1].y.toFixed(1)}`;
+      const n = pts.length;
+      const dx = [];
+      const dy = [];
+      const slope = [];
+      for (let i = 0; i < n - 1; i++) {
+        dx.push(pts[i + 1].x - pts[i].x);
+        dy.push(pts[i + 1].y - pts[i].y);
+        slope.push(dy[i] / (dx[i] || 1));
+      }
+      const mTan = new Array(n);
+      mTan[0] = slope[0];
+      mTan[n - 1] = slope[n - 2];
+      for (let i = 1; i < n - 1; i++) {
+        if (slope[i - 1] * slope[i] <= 0) mTan[i] = 0;
+        else mTan[i] = (slope[i - 1] + slope[i]) / 2;
+      }
+      for (let i = 0; i < n - 1; i++) {
+        if (Math.abs(slope[i]) < 1e-6) {
+          mTan[i] = 0;
+          mTan[i + 1] = 0;
+        } else {
+          const a = mTan[i] / slope[i];
+          const b = mTan[i + 1] / slope[i];
+          const h = Math.hypot(a, b);
+          if (h > 3) {
+            const t = 3 / h;
+            mTan[i] = t * a * slope[i];
+            mTan[i + 1] = t * b * slope[i];
+          }
+        }
+      }
+      let d = `M${pts[0].x.toFixed(1)},${pts[0].y.toFixed(1)}`;
+      for (let i = 0; i < n - 1; i++) {
+        const c1x = pts[i].x + dx[i] / 3;
+        const c1y = pts[i].y + (mTan[i] * dx[i]) / 3;
+        const c2x = pts[i + 1].x - dx[i] / 3;
+        const c2y = pts[i + 1].y - (mTan[i + 1] * dx[i]) / 3;
+        d += ` C${c1x.toFixed(1)},${c1y.toFixed(1)} ${c2x.toFixed(1)},${c2y.toFixed(1)} ${pts[i + 1].x.toFixed(1)},${pts[i + 1].y.toFixed(1)}`;
+      }
+      return d;
+    };
+
+    const buildEffortChartHtml = (efforts, activeIdx, mode) => {
+      const n = efforts.length;
+      const tpsVals = efforts.map((e) => e.output_tps).filter((v) => v !== null && v > 0);
+      const ttftVals = efforts.map((e) => e.first_token_seconds).filter((v) => v !== null && v > 0);
+      const ttfatVals = efforts.map((e) => e.first_answer_token_seconds).filter((v) => v !== null && v > 0);
+      const maxTps = tpsVals.length ? Math.max(...tpsVals) : 1;
+      const avgTps = tpsVals.length ? tpsVals.reduce((a, b) => a + b, 0) / tpsVals.length : 0;
+      const maxTtft = ttftVals.length ? Math.max(...ttftVals) : 1;
+      const minTtft = ttftVals.length ? Math.min(...ttftVals) : 1;
+      const hasAnyDistinctAnswer = efforts.some((e) => e.first_answer_token_seconds !== null && e.first_token_seconds !== null && e.first_answer_token_seconds > e.first_token_seconds * 1.15);
+      const maxLatRaw = hasAnyDistinctAnswer && ttfatVals.length ? Math.max(maxTtft, ...ttfatVals) : maxTtft;
+      const useLog = maxLatRaw / Math.max(minTtft, 0.1) >= 8;
+
+      const tpsScale = niceLinearScale(maxTps, 3);
+      const latScale = useLog ? niceLogLatencyScale(maxLatRaw) : niceLinearScale(maxLatRaw, 3);
+
+      const W = 436;
+      const H = 228;
+      const padT = 34;
+      const padB = 46;
+      const padL = mode === "ttft" ? 44 : 40;
+      const padR = mode === "tps" ? 14 : 46;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const baseY = padT + plotH;
+      const slotW = plotW / Math.max(n, 1);
+      const barW = Math.max(18, Math.min(38, slotW * 0.44));
+
+      const xCenter = (i) => padL + slotW * (i + 0.5);
+      const yTps = (v) => baseY - Math.max(0, Math.min(1, v / tpsScale.max)) * plotH;
+      const yLat = (v) => {
+        if (v === null || v <= 0) return baseY;
+        const frac = useLog
+          ? Math.log1p(v) / Math.log1p(latScale.max)
+          : v / latScale.max;
+        return baseY - Math.max(0, Math.min(1, frac)) * plotH;
+      };
+      const fmtAxisSec = (v) => (v === 0 ? "0s" : (v >= 10 ? `${Math.round(v)}s` : `${trimDecimal(v.toFixed(1))}s`));
+      const uid = `ec-${Math.random().toString(36).slice(2, 7)}`;
+
+      const defs = `
+        <defs>
+          <linearGradient id="${uid}-tps" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0d746b" stop-opacity="0.34" />
+            <stop offset="100%" stop-color="#0d746b" stop-opacity="0.06" />
+          </linearGradient>
+          <linearGradient id="${uid}-tps-hi" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0d746b" stop-opacity="0.56" />
+            <stop offset="100%" stop-color="#0d746b" stop-opacity="0.14" />
+          </linearGradient>
+          <linearGradient id="${uid}-tps-solo" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0d746b" stop-opacity="0.92" />
+            <stop offset="100%" stop-color="#14968b" stop-opacity="0.62" />
+          </linearGradient>
+          <linearGradient id="${uid}-lat-area" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1d5fbf" stop-opacity="0.16" />
+            <stop offset="100%" stop-color="#1d5fbf" stop-opacity="0.01" />
+          </linearGradient>
+          <linearGradient id="${uid}-lat-bar" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1d5fbf" stop-opacity="0.92" />
+            <stop offset="100%" stop-color="#4e89e0" stop-opacity="0.62" />
+          </linearGradient>
+          <linearGradient id="${uid}-lat-heavy" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#d97706" stop-opacity="0.92" />
+            <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.58" />
+          </linearGradient>
+          <linearGradient id="${uid}-ans-area" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#d97706" stop-opacity="0.14" />
+            <stop offset="100%" stop-color="#d97706" stop-opacity="0.01" />
+          </linearGradient>
+        </defs>`;
+
+      // Gridlines & Y-axes
+      let gridSvg = "";
+      if (mode === "ttft") {
+        gridSvg += `<text x="${padL - 6}" y="${padT - 12}" text-anchor="end" class="svg-ax-cap">${useLog ? (isEn() ? "TTFT (log)" : "延迟(对数)") : "TTFT"}</text>`;
+        for (const tv of latScale.ticks) {
+          const yy = yLat(tv);
+          gridSvg += `<line x1="${padL}" x2="${W - padR}" y1="${yy.toFixed(1)}" y2="${yy.toFixed(1)}" class="svg-grid${tv === 0 ? " is-base" : ""}" />`;
+          gridSvg += `<text x="${padL - 7}" y="${(yy + 3.5).toFixed(1)}" text-anchor="end" class="svg-ax-tick">${fmtAxisSec(tv)}</text>`;
+        }
+      } else {
+        gridSvg += `<text x="${padL - 6}" y="${padT - 12}" text-anchor="end" class="svg-ax-cap svg-cap-tps">tok/s</text>`;
+        for (const tv of tpsScale.ticks) {
+          const yy = yTps(tv);
+          gridSvg += `<line x1="${padL}" x2="${W - padR}" y1="${yy.toFixed(1)}" y2="${yy.toFixed(1)}" class="svg-grid${tv === 0 ? " is-base" : ""}" />`;
+          gridSvg += `<text x="${padL - 7}" y="${(yy + 3.5).toFixed(1)}" text-anchor="end" class="svg-ax-tick">${Math.round(tv)}</text>`;
+        }
+        if (mode === "both") {
+          gridSvg += `<text x="${W - 2}" y="${padT - 14}" text-anchor="end" class="svg-ax-cap svg-cap-lat">${useLog ? (isEn() ? "TTFT (log)" : "TTFT(对数)") : "TTFT"}</text>`;
+          for (const tv of latScale.ticks) {
+            const yy = yLat(tv);
+            gridSvg += `<text x="${W - padR + 7}" y="${(yy + 3.5).toFixed(1)}" text-anchor="start" class="svg-ax-tick svg-tick-lat">${fmtAxisSec(tv)}</text>`;
+          }
+        }
+      }
+
+      // Active column spotlight band
+      const activeBandSvg = activeIdx >= 0 && activeIdx < n
+        ? `<rect x="${(padL + slotW * activeIdx + 2).toFixed(1)}" y="${padT - 4}" width="${Math.max(8, slotW - 4).toFixed(1)}" height="${(plotH + 4).toFixed(1)}" rx="7" class="svg-active-band" />`
+        : "";
+
+      let seriesSvg = "";
+
+      if (mode === "both") {
+        // 1. Background TPS columns
+        for (let i = 0; i < n; i++) {
+          const e = efforts[i];
+          if (e.output_tps === null) continue;
+          const cx = xCenter(i);
+          const yTop = yTps(e.output_tps);
+          const bh = Math.max(3, baseY - yTop);
+          const isAct = i === activeIdx;
+          seriesSvg += `<rect x="${(cx - barW / 2).toFixed(1)}" y="${yTop.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="5" fill="url(#${uid}-${isAct ? "tps-hi" : "tps"})" stroke="${isAct ? "#0d746b" : "rgba(13,116,107,0.32)"}" stroke-width="${isAct ? 1.5 : 1}" />`;
+        }
+
+        // 2. Optional First Answer Token amber dashed curve (visible-CoT models)
+        if (hasAnyDistinctAnswer) {
+          const ansPts = [];
+          for (let i = 0; i < n; i++) {
+            const v = efforts[i].first_answer_token_seconds;
+            if (v !== null && v > 0) ansPts.push({ i, x: xCenter(i), y: yLat(v), v });
+          }
+          if (ansPts.length >= 2) {
+            const dAns = buildMonotonePath(ansPts);
+            const dAnsArea = `${dAns} L${ansPts[ansPts.length - 1].x.toFixed(1)},${baseY.toFixed(1)} L${ansPts[0].x.toFixed(1)},${baseY.toFixed(1)} Z`;
+            seriesSvg += `<path d="${dAnsArea}" fill="url(#${uid}-ans-area)" />`;
+            seriesSvg += `<path d="${dAns}" fill="none" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4 3" stroke-linecap="round" />`;
+          }
+          for (const p of ansPts) {
+            const isAct = p.i === activeIdx;
+            const yLbl = Math.max(padT + 10, p.y - 8);
+            seriesSvg += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isAct ? 4.5 : 3.5}" fill="#fff" stroke="#d97706" stroke-width="2" />`;
+            seriesSvg += `<text x="${p.x.toFixed(1)}" y="${yLbl.toFixed(1)}" text-anchor="middle" class="svg-val-ans${isAct ? " is-act" : ""}">${formatSecondsCompact(p.v)}</text>`;
+          }
+        }
+
+        // 3. Foreground TTFT smooth curve + area + nodes + halo value labels
+        const latPts = [];
+        for (let i = 0; i < n; i++) {
+          const v = efforts[i].first_token_seconds;
+          if (v !== null && v > 0) latPts.push({ i, x: xCenter(i), y: yLat(v), v });
+        }
+        if (latPts.length >= 2) {
+          const dLat = buildMonotonePath(latPts);
+          const dArea = `${dLat} L${latPts[latPts.length - 1].x.toFixed(1)},${baseY.toFixed(1)} L${latPts[0].x.toFixed(1)},${baseY.toFixed(1)} Z`;
+          seriesSvg += `<path d="${dArea}" fill="url(#${uid}-lat-area)" />`;
+          seriesSvg += `<path d="${dLat}" fill="none" stroke="#1d5fbf" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />`;
+        }
+        let labelsSvg = "";
+        for (const p of latPts) {
+          const isAct = p.i === activeIdx;
+          const isFast = p.i === m.perfHeadlineIdx;
+          const heavy = p.v >= 30 && !isFast;
+          const dotColor = isFast ? "#0d746b" : (heavy ? "#d97706" : "#1d5fbf");
+          if (isAct) {
+            seriesSvg += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="9.5" fill="${dotColor}" opacity="0.16" />`;
+          }
+          seriesSvg += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isAct ? 5.2 : 4.2}" fill="${dotColor}" stroke="#ffffff" stroke-width="2" />`;
+          // Place TTFT label cleanly above the dot (or below if a distinct answer node sits immediately above)
+          const ansV = efforts[p.i].first_answer_token_seconds;
+          const ansAbove = hasAnyDistinctAnswer && ansV !== null && ansV > p.v * 1.15 && (p.y - yLat(ansV)) < 24;
+          const lblY = ansAbove ? Math.min(baseY - 4, p.y + 16) : (p.y - 11);
+          labelsSvg += `<text x="${p.x.toFixed(1)}" y="${lblY.toFixed(1)}" text-anchor="middle" class="svg-val-lat${isAct ? " is-act" : ""}${heavy ? " is-heavy" : ""}">${formatSecondsCompact(p.v)}</text>`;
+        }
+        seriesSvg += labelsSvg;
+      } else if (mode === "ttft") {
+        // Dedicated Latency column chart (with translucent First Answer Token cap if distinct)
+        const latPts = [];
+        for (let i = 0; i < n; i++) {
+          const e = efforts[i];
+          const cx = xCenter(i);
+          const isAct = i === activeIdx;
+          const isFast = i === m.perfHeadlineIdx;
+          if (hasAnyDistinctAnswer && e.first_answer_token_seconds !== null && e.first_token_seconds !== null && e.first_answer_token_seconds > e.first_token_seconds * 1.15) {
+            const yAns = yLat(e.first_answer_token_seconds);
+            const hAns = Math.max(3, baseY - yAns);
+            seriesSvg += `<rect x="${(cx - barW / 2).toFixed(1)}" y="${yAns.toFixed(1)}" width="${barW.toFixed(1)}" height="${hAns.toFixed(1)}" rx="5" fill="rgba(217,119,6,0.22)" stroke="rgba(217,119,6,0.6)" stroke-width="1" stroke-dasharray="3 2" />`;
+            seriesSvg += `<text x="${cx.toFixed(1)}" y="${Math.max(padT + 9, yAns - 5).toFixed(1)}" text-anchor="middle" class="svg-val-ans${isAct ? " is-act" : ""}">${formatSecondsCompact(e.first_answer_token_seconds)}</text>`;
+          }
+          if (e.first_token_seconds !== null) {
+            const yTop = yLat(e.first_token_seconds);
+            const bh = Math.max(4, baseY - yTop);
+            const heavy = e.first_token_seconds >= 30 && !isFast;
+            const fillRef = heavy ? `url(#${uid}-lat-heavy)` : (isFast ? `url(#${uid}-tps-solo)` : `url(#${uid}-lat-bar)`);
+            seriesSvg += `<rect x="${(cx - barW / 2).toFixed(1)}" y="${yTop.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="5" fill="${fillRef}" opacity="${isAct ? 1 : 0.85}" />`;
+            if (!hasAnyDistinctAnswer || e.first_answer_token_seconds === null || e.first_answer_token_seconds <= e.first_token_seconds * 1.15) {
+              seriesSvg += `<text x="${cx.toFixed(1)}" y="${Math.max(padT + 9, yTop - 6).toFixed(1)}" text-anchor="middle" class="svg-val-lat${isAct ? " is-act" : ""}${heavy ? " is-heavy" : ""}">${formatSecondsCompact(e.first_token_seconds)}</text>`;
+            }
+            latPts.push({ x: cx, y: yTop });
+          }
+        }
+      } else {
+        // Dedicated Output Speed (tok/s) column chart + dashed mean line
+        if (avgTps > 0 && tpsVals.length >= 2) {
+          const yAvg = yTps(avgTps);
+          seriesSvg += `<line x1="${padL}" x2="${W - padR}" y1="${yAvg.toFixed(1)}" y2="${yAvg.toFixed(1)}" stroke="#0d746b" stroke-width="1" stroke-dasharray="4 3" opacity="0.55" />`;
+          seriesSvg += `<text x="${W - padR}" y="${(padT - 14).toFixed(1)}" text-anchor="end" class="svg-avg-lbl">${isEn() ? "mean" : "均值"} ${trimDecimal(avgTps.toFixed(1))} tok/s</text>`;
+        }
+        for (let i = 0; i < n; i++) {
+          const e = efforts[i];
+          if (e.output_tps === null) continue;
+          const cx = xCenter(i);
+          const yTop = yTps(e.output_tps);
+          const bh = Math.max(4, baseY - yTop);
+          const isAct = i === activeIdx;
+          seriesSvg += `<rect x="${(cx - barW / 2).toFixed(1)}" y="${yTop.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="5" fill="url(#${uid}-tps-solo)" opacity="${isAct ? 1 : 0.78}" />`;
+          seriesSvg += `<text x="${cx.toFixed(1)}" y="${Math.max(padT + 9, yTop - 6).toFixed(1)}" text-anchor="middle" class="svg-val-tps${isAct ? " is-act" : ""}">${trimDecimal(e.output_tps.toFixed(1))}</text>`;
+        }
+      }
+
+      // X-axis raw effort labels + secondary metric + interactive hit columns
+      let xAxisSvg = "";
+      let hitsSvg = "";
+      const maxNameLen = Math.max(...efforts.map((e) => formatEffortLabel(e.effort, e.label).length));
+      const xFontCls = n >= 6 || maxNameLen >= 11 ? "svg-x-lbl is-sm" : "svg-x-lbl";
+      for (let i = 0; i < n; i++) {
+        const e = efforts[i];
+        const cx = xCenter(i);
+        const isAct = i === activeIdx;
+        const isFast = i === m.perfHeadlineIdx;
+        const rawName = formatEffortLabel(e.effort, e.label);
+        xAxisSvg += `<text x="${cx.toFixed(1)}" y="${(baseY + 17).toFixed(1)}" text-anchor="middle" class="${xFontCls}${isAct ? " is-act" : ""}">${escHtml(rawName)}</text>`;
+        const subText = mode === "tps"
+          ? (e.first_token_seconds !== null ? formatSecondsCompact(e.first_token_seconds) : "")
+          : (e.output_tps !== null ? `${trimDecimal(e.output_tps.toFixed(1))}/s` : "");
+        if (subText) {
+          xAxisSvg += `<text x="${cx.toFixed(1)}" y="${(baseY + 31).toFixed(1)}" text-anchor="middle" class="svg-x-sub${isFast ? " is-fast" : ""}">${escHtml(subText)}</text>`;
+        }
+        hitsSvg += `<rect x="${(padL + slotW * i).toFixed(1)}" y="${padT - 8}" width="${slotW.toFixed(1)}" height="${(plotH + padB).toFixed(1)}" fill="transparent" class="svg-hit-col" data-effort-idx="${i}" tabindex="0" role="button" aria-label="${escHtml(rawName)}" />`;
+      }
+
+      // Interactive effort pill selector strip underneath
+      const pillsHtml = efforts.map((e, i) => {
+        const rawName = formatEffortLabel(e.effort, e.label);
+        const isAct = i === activeIdx;
+        const isFast = i === m.perfHeadlineIdx;
+        return `<button type="button" class="effort-chip mono${isAct ? " is-active" : ""}" data-effort-idx="${i}" aria-pressed="${isAct ? "true" : "false"}">${escHtml(rawName)}${isFast ? `<span class="effort-chip-dot" title="${isEn() ? "Lowest TTFT" : "最低 TTFT"}"></span>` : ""}</button>`;
+      }).join("");
+
+      const hasHeavyLat = ttftVals.some((v) => v >= 30);
+      const legendBits = [];
+      if (mode !== "ttft") legendBits.push(`<span class="effort-legend-item"><i class="lg-swatch sw-tps"></i>${isEn() ? "Output Speed (tok/s)" : "输出速度 tok/s"}</span>`);
+      if (mode !== "tps") {
+        legendBits.push(`<span class="effort-legend-item"><i class="lg-line ${hasHeavyLat ? "ln-lat-dual" : "ln-lat"}"></i>${isEn() ? "TTFT" : "首字延迟 TTFT"}</span>`);
+        if (hasAnyDistinctAnswer) {
+          legendBits.push(`<span class="effort-legend-item"><i class="lg-line ln-ans"></i>${isEn() ? "First Answer" : "首答案延迟"}</span>`);
+        }
+        if (useLog) legendBits.push(`<span class="effort-scale-note">${isEn() ? "Log scale" : "对数轴"}</span>`);
+      }
+
+      return `
+        <div class="effort-svg-stage">
+          <svg class="effort-svg" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${isEn() ? "Multi-effort benchmark chart" : "多思考档位实测速度图表"}">
+            ${defs}
+            ${activeBandSvg}
+            ${gridSvg}
+            ${seriesSvg}
+            ${xAxisSvg}
+            ${hitsSvg}
+          </svg>
+          <div class="effort-tooltip" id="effort-tooltip" hidden></div>
+        </div>
+        <div class="effort-chip-strip" role="group" aria-label="${isEn() ? "Select effort tier" : "选择思考档位"}">${pillsHtml}</div>
+        <div class="effort-chart-foot">
+          <div class="effort-legend">${legendBits.join("")}</div>
+          <span class="effort-hint">${isEn() ? "Hover or click tier" : "悬停或点击切换档位"}</span>
+        </div>`;
+    };
+
+    let perfSection = "";
+    if (m.perf && (m.tps !== null || m.ttft !== null || m.perfEfforts.length > 0)) {
+      const initialTier = m.perfEfforts.length >= 2 && m.perfHeadlineIdx >= 0
+        ? m.perfEfforts[m.perfHeadlineIdx]
+        : {
+          effort: m.perfEffort,
+          label: m.perfEffortLabel,
+          output_tps: m.tps,
+          first_token_seconds: m.ttft,
+          first_answer_token_seconds: m.ttfat,
+          median_e2e_seconds: typeof m.perf.median_e2e_seconds === "number" ? m.perf.median_e2e_seconds : null,
+        };
+      const kpiHtml = buildPerfKpiCardsHtml(initialTier);
+      const secBadge = m.perfEfforts.length >= 2
+        ? `<span class="perf-tier-badge">${isEn() ? `${m.perfEfforts.length} effort tiers` : `共 ${m.perfEfforts.length} 个档位`}</span>`
+        : (m.perfEffort ? `<span class="effort-pill mono ${effortToneClass(m.perfEffort)}">${escHtml(formatEffortLabel(m.perfEffort, m.perfEffortLabel))}</span>` : "");
+
+      const cotNoteHtml = `
+        <div id="perf-cot-note" class="perf-cot-note"${hasHiddenCoTSignature(initialTier) ? "" : " hidden"}>
+          ${isEn()
+            ? "Hidden chain-of-thought: TTFT equals First Answer Token (includes internal reasoning time)."
+            : "隐藏思维链模型：首字延迟即首答案延迟（含完整内部思考耗时）。"}
+        </div>`;
+
+      const chartCardHtml = m.perfEfforts.length >= 2
+        ? `
+          <div class="effort-chart-card" id="effort-chart-card">
+            <div class="effort-chart-head">
+              <span class="effort-chart-title">${isEn() ? "Performance by Effort" : "各档位实测对比"}</span>
+              <div class="effort-mode-tabs" role="tablist" aria-label="${isEn() ? "Chart metric" : "图表指标"}">
+                <button type="button" class="effort-mode-btn is-active" data-effort-mode="both" role="tab" aria-selected="true">${isEn() ? "Combo" : "综合"}</button>
+                <button type="button" class="effort-mode-btn" data-effort-mode="ttft" role="tab" aria-selected="false">TTFT</button>
+                <button type="button" class="effort-mode-btn" data-effort-mode="tps" role="tab" aria-selected="false">${isEn() ? "Speed" : "吞吐"}</button>
+              </div>
+            </div>
+            <div id="effort-chart-body">${buildEffortChartHtml(m.perfEfforts, m.perfHeadlineIdx, "both")}</div>
+          </div>`
+        : "";
+
+      if (kpiHtml || chartCardHtml) {
         perfSection = `
           <div class="drawer-section">
-            <h3>${isEn() ? "Artificial Analysis v3 Benchmarks" : "Artificial Analysis v3 实测性能"}</h3>
-            <div class="detail-grid">${pCards.join("")}</div>
-            ${m.perf.checked_at ? `<div style="margin-top:6px;font-size:12px;color:var(--faint);">${isEn() ? "Source: " : "来源："}${escHtml(m.perf.source || "artificial-analysis")} · ${isEn() ? "Sampled " : "采样于 "}${escHtml(formatSyncStamp(m.perf.checked_at))}</div>` : ""}
+            <div class="perf-sec-head">
+              <h3>${isEn() ? "Artificial Analysis v3 Benchmarks" : "Artificial Analysis v3 实测性能"}</h3>
+              ${secBadge}
+            </div>
+            <div class="detail-grid perf-kpi-grid" id="perf-kpi-grid">${kpiHtml}</div>
+            ${cotNoteHtml}
+            ${chartCardHtml}
+            ${m.perf.checked_at ? `<div style="margin-top:8px;font-size:12px;color:var(--faint);">${isEn() ? "Source: " : "来源："}${escHtml(m.perf.source || "artificial-analysis")} · ${isEn() ? "Sampled " : "采样于 "}${escHtml(formatSyncStamp(m.perf.checked_at))}</div>` : ""}
           </div>`;
       }
     }
@@ -2015,6 +2550,97 @@
       inEl.addEventListener("input", updateCalc);
       outEl.addEventListener("input", updateCalc);
       updateCalc();
+    }
+
+    if (m.perfEfforts.length >= 2) {
+      const chartCard = $("#effort-chart-card", els.drawerBody);
+      const chartBody = $("#effort-chart-body", els.drawerBody);
+      const kpiGrid = $("#perf-kpi-grid", els.drawerBody);
+      const cotNote = $("#perf-cot-note", els.drawerBody);
+      if (chartCard && chartBody && kpiGrid) {
+        let activeIdx = m.perfHeadlineIdx >= 0 ? m.perfHeadlineIdx : 0;
+        let activeMode = "both";
+        const baselineTtft = m.perfHeadlineIdx >= 0 ? m.perfEfforts[m.perfHeadlineIdx].first_token_seconds : null;
+
+        const showTooltip = (idx, ev) => {
+          const tip = $("#effort-tooltip", chartBody);
+          const stage = $(".effort-svg-stage", chartBody);
+          const tier = m.perfEfforts[idx];
+          if (!tip || !stage || !tier) return;
+          const rawName = formatEffortLabel(tier.effort, tier.label);
+          const isFast = idx === m.perfHeadlineIdx;
+          const distinctAns = tier.first_answer_token_seconds !== null && tier.first_token_seconds !== null && tier.first_answer_token_seconds > tier.first_token_seconds * 1.15;
+          const ratioStr = !isFast && baselineTtft && tier.first_token_seconds && tier.first_token_seconds > baselineTtft * 1.2
+            ? `${trimDecimal((tier.first_token_seconds / baselineTtft).toFixed(1))}×`
+            : "";
+          tip.innerHTML = `
+            <div class="et-head">
+              <span class="mono et-name">${escHtml(rawName)}</span>
+              ${isFast ? `<span class="et-badge">${isEn() ? "lowest TTFT" : "最低 TTFT"}</span>` : (ratioStr ? `<span class="et-ratio mono">${escHtml(ratioStr)}</span>` : "")}
+            </div>
+            <div class="et-rows">
+              ${tier.output_tps !== null ? `<div class="et-row"><span>${isEn() ? "Speed" : "吞吐"}</span><strong class="mono et-tps">${trimDecimal(tier.output_tps.toFixed(1))} tok/s</strong></div>` : ""}
+              ${tier.first_token_seconds !== null ? `<div class="et-row"><span>TTFT</span><strong class="mono">${formatSecondsCompact(tier.first_token_seconds)}</strong></div>` : ""}
+              ${distinctAns ? `<div class="et-row"><span>${isEn() ? "First Answer" : "首答案"}</span><strong class="mono et-ans">${formatSecondsCompact(tier.first_answer_token_seconds)}</strong></div>` : ""}
+            </div>`;
+          tip.hidden = false;
+          const rect = stage.getBoundingClientRect();
+          const tipW = tip.offsetWidth || 150;
+          const relX = ev ? (ev.clientX - rect.left) : (rect.width * ((idx + 0.5) / m.perfEfforts.length));
+          const left = Math.max(6, Math.min(rect.width - tipW - 6, relX - tipW / 2));
+          tip.style.left = `${left}px`;
+          tip.style.top = "6px";
+        };
+        const hideTooltip = () => {
+          const tip = $("#effort-tooltip", chartBody);
+          if (tip) tip.hidden = true;
+        };
+
+        const rerenderChart = () => {
+          chartBody.innerHTML = buildEffortChartHtml(m.perfEfforts, activeIdx, activeMode);
+          const tier = m.perfEfforts[activeIdx];
+          if (tier) {
+            kpiGrid.innerHTML = buildPerfKpiCardsHtml(tier);
+            if (cotNote) cotNote.hidden = !hasHiddenCoTSignature(tier);
+          }
+        };
+        chartCard.addEventListener("mousemove", (ev) => {
+          const hit = ev.target.closest(".svg-hit-col");
+          if (!hit) {
+            hideTooltip();
+            return;
+          }
+          const idx = Number(hit.getAttribute("data-effort-idx"));
+          if (Number.isInteger(idx) && idx >= 0 && idx < m.perfEfforts.length) {
+            showTooltip(idx, ev);
+          }
+        });
+        chartCard.addEventListener("mouseleave", hideTooltip);
+        chartCard.addEventListener("click", (ev) => {
+          const modeBtn = ev.target.closest(".effort-mode-btn");
+          if (modeBtn) {
+            const nextMode = modeBtn.getAttribute("data-effort-mode");
+            if (nextMode && nextMode !== activeMode) {
+              activeMode = nextMode;
+              $$(".effort-mode-btn", chartCard).forEach((b) => {
+                const on = b.getAttribute("data-effort-mode") === activeMode;
+                b.classList.toggle("is-active", on);
+                b.setAttribute("aria-selected", on ? "true" : "false");
+              });
+              rerenderChart();
+            }
+            return;
+          }
+          const target = ev.target.closest("[data-effort-idx]");
+          if (target) {
+            const idx = Number(target.getAttribute("data-effort-idx"));
+            if (Number.isInteger(idx) && idx >= 0 && idx < m.perfEfforts.length && idx !== activeIdx) {
+              activeIdx = idx;
+              rerenderChart();
+            }
+          }
+        });
+      }
     }
 
     els.drawerCopyId.onclick = () => copyText(m.modelId, isEn() ? `Copied Model ID: ${m.modelId}` : `已复制模型 ID：${m.modelId}`);
@@ -2169,8 +2795,12 @@
           })}
           ${makeRow(isEn() ? "Context Window" : "上下文窗口", (m) => formatContext(m.contextWindow) ? `<span class="mono">${escHtml(formatContext(m.contextWindow))}</span>` : `${DASH_HTML}`, (m) => maxCtx !== null && m.contextWindow === maxCtx)}
           ${makeRow(isEn() ? "Max Output" : "最大输出", (m) => formatContext(m.maxOutput) ? `<span class="mono">${escHtml(formatContext(m.maxOutput))}</span>` : `${DASH_HTML}`, (m) => maxOutTok !== null && m.maxOutput === maxOutTok)}
-          ${makeRow(isEn() ? "AA v3 Speed" : "AA v3 吞吐", (m) => m.tps ? `<span class="mono">${trimDecimal(m.tps.toFixed(1))} tok/s</span>` : `${DASH_HTML}`, (m) => maxTps !== null && m.tps === maxTps)}
-          ${makeRow(isEn() ? "TTFT" : "首 Token 延迟", (m) => m.ttft !== null ? `<span class="mono">${trimDecimal(m.ttft.toFixed(2))} s</span>` : `${DASH_HTML}`, (m) => minTtft !== null && m.ttft === minTtft)}
+          ${makeRow(isEn() ? "AA v3 Speed" : "AA v3 吞吐", (m) => m.tps !== null ? `<span class="mono">${trimDecimal(m.tps.toFixed(1))} tok/s</span>` : `${DASH_HTML}`, (m) => maxTps !== null && m.tps === maxTps)}
+          ${makeRow(isEn() ? "TTFT" : "首 Token 延迟", (m) => {
+            if (m.ttft === null) return `${DASH_HTML}`;
+            const effPill = m.perfEffort ? ` <span class="effort-pill mono ${effortToneClass(m.perfEffort)}">${escHtml(formatEffortLabel(m.perfEffort, m.perfEffortLabel))}</span>` : "";
+            return `<span class="mono">${formatSecondsCompact(m.ttft)}</span>${effPill}`;
+          }, (m) => minTtft !== null && m.ttft === minTtft)}
           ${makeRow(isEn() ? "Input Modalities" : "输入模态", (m) => m.inputMods.length ? escHtml(formatModalityList(m.inputMods).join(" / ")) : `${DASH_HTML}`)}
           ${makeRow(isEn() ? "Capabilities" : "核心能力", (m) => m.capsList.length ? escHtml(m.capsList.map(formatRowCap).join(" · ")) : `${DASH_HTML}`)}
           ${makeRow(isEn() ? "Release Date" : "发布日期", (m) => m.releaseDate ? `<span class="mono">${escHtml(formatDateShort(m.releaseDate))}</span>` : `${DASH_HTML}`)}
@@ -2202,7 +2832,7 @@
       "model_id", "basis", "source", "publisher", "currency",
       "input_per_1m", "output_per_1m", "cache_read_per_1m", "cache_write_per_1m",
       "input_usd_per_1m", "output_usd_per_1m", "context_window", "max_output_tokens",
-      "capabilities", "aa_output_tps", "aa_ttft_seconds", "release_date", "is_legacy",
+      "capabilities", "aa_output_tps", "aa_ttft_seconds", "aa_effort", "release_date", "is_legacy",
     ];
     const csvCell = (val) => {
       const s = val == null ? "" : String(val);
@@ -2218,7 +2848,7 @@
         usd.input || (p.currency === "USD" ? (p.input || "") : ""),
         usd.output || (p.currency === "USD" ? (p.output || "") : ""),
         m.contextWindow || "", m.maxOutput || "", m.capsList.map(formatRowCap).join("|"),
-        m.tps !== null ? m.tps : "", m.ttft !== null ? m.ttft : "",
+        m.tps !== null ? m.tps : "", m.ttft !== null ? m.ttft : "", m.perfEffort || "",
         m.releaseDate, m.isLegacy ? "true" : "false",
       ].map(csvCell).join(","));
     }

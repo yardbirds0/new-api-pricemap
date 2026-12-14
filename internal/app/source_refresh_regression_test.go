@@ -306,6 +306,82 @@ func TestDeepSeekFootnoteLegacyModelsAndAgentCatalogInclusion(t *testing.T) {
 	}
 }
 
+func TestUpsertCollectedUpdatesCollectorDisplayNameAndProtectsLocal(t *testing.T) {
+	a := testApp(t)
+	mid := hash(Object{"publisher": "deepseek", "official_id": "deepseek-flash"})
+
+	// Seed initial baseline display_name (simulating older bundled catalog.json).
+	if err := a.upsertCollected("models", mid, Object{
+		"official_id":     "deepseek-flash",
+		"publisher_id":    "deepseek",
+		"source_id":       "deepseek",
+		"display_name":    "DeepSeek-V4.1-Flash-1017",
+		"identity_status": "verified",
+		"origin":          "collector",
+	}); err != nil {
+		t.Fatal(err)
+	}
+
+	// Live collector observes upgraded rolling checkpoint -> must update display_name.
+	if err := a.upsertCollected("models", mid, Object{
+		"official_id":     "deepseek-flash",
+		"publisher_id":    "deepseek",
+		"source_id":       "deepseek",
+		"display_name":    "DeepSeek-V4.1-Flash-1214",
+		"identity_status": "verified",
+		"origin":          "collector",
+	}); err != nil {
+		t.Fatal(err)
+	}
+	got, err := a.store.Get("models", mid)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if dn := str(got.Data, "display_name"); dn != "DeepSeek-V4.1-Flash-1214" {
+		t.Fatalf("expected upgraded display_name DeepSeek-V4.1-Flash-1214, got %q", dn)
+	}
+
+	// Subsequent refresh omitting display_name must preserve existing display_name.
+	if err := a.upsertCollected("models", mid, Object{
+		"official_id":     "deepseek-flash",
+		"publisher_id":    "deepseek",
+		"source_id":       "deepseek",
+		"identity_status": "verified",
+		"origin":          "collector",
+	}); err != nil {
+		t.Fatal(err)
+	}
+	got, _ = a.store.Get("models", mid)
+	if dn := str(got.Data, "display_name"); dn != "DeepSeek-V4.1-Flash-1214" {
+		t.Fatalf("expected existing display_name preserved when omitted, got %q", dn)
+	}
+
+	// Local override must never be touched by collector refresh.
+	localID := hash(Object{"publisher": "deepseek", "official_id": "deepseek-custom"})
+	put(t, a, "models", localID, Object{
+		"official_id":     "deepseek-custom",
+		"publisher_id":    "deepseek",
+		"source_id":       "deepseek",
+		"display_name":    "My Local Name",
+		"identity_status": "verified",
+		"origin":          "local",
+	})
+	if err := a.upsertCollected("models", localID, Object{
+		"official_id":     "deepseek-custom",
+		"publisher_id":    "deepseek",
+		"source_id":       "deepseek",
+		"display_name":    "Upstream Name",
+		"identity_status": "verified",
+		"origin":          "collector",
+	}); err != nil {
+		t.Fatal(err)
+	}
+	gotLocal, _ := a.store.Get("models", localID)
+	if dn := str(gotLocal.Data, "display_name"); dn != "My Local Name" {
+		t.Fatalf("local display_name must remain protected, got %q", dn)
+	}
+}
+
 func TestRefreshSourceDualURLsAndReleaseDatePreservation(t *testing.T) {
 	a := testApp(t)
 	pricingMarkdown := "| Model | Input | Output |\n| --- | --- | --- |\n| gpt-6-cyber | $2.50 | $10.00 |\n| gpt-4o-mini | $0.15 | $0.60 |\n"
