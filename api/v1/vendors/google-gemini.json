@@ -3,10 +3,10 @@
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.688",
+    "rate": "6.7017",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-14T16:58:41Z",
+  "generated_at": "2026-12-15T14:45:26Z",
   "models": [
     {
       "basis": "official",
@@ -16,8 +16,9 @@
       "pricing": {
         "currency": "USD",
         "input": "0.75",
-        "observed_at": "2026-12-14T16:58:07.02218742Z",
+        "observed_at": "2026-12-06T13:55:54.3428043Z",
         "output": "4.5",
+        "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.75",
@@ -46,64 +47,65 @@
         "sources": [
           "official"
         ]
-      }
+      },
+      "stale": true
     },
     {
       "basis": "official",
-      "display_name": "Gemini 4 Neon",
       "id": "gemini-4-neon",
       "legacy": false,
       "performance": {
         "aa_slug": "gemini-4-neon-low",
-        "checked_at": "2026-12-14T16:58:40.060369086Z",
+        "checked_at": "2026-12-15T14:45:24.258185417Z",
         "effort": "low",
         "effort_label": "Low",
         "efforts": [
           {
             "effort": "low",
-            "first_answer_token_seconds": 13.2,
-            "first_token_seconds": 13.2,
+            "first_answer_token_seconds": 12.8,
+            "first_token_seconds": 12.8,
             "label": "Low",
-            "output_tps": 125,
+            "output_tps": 127,
             "slug": "gemini-4-neon-low"
           },
           {
             "effort": "medium",
-            "first_answer_token_seconds": 19.77,
-            "first_token_seconds": 19.77,
+            "first_answer_token_seconds": 19.91,
+            "first_token_seconds": 19.91,
             "label": "Medium",
-            "output_tps": 131,
+            "output_tps": 133,
             "slug": "gemini-4-neon-medium"
           },
           {
             "effort": "high",
-            "first_answer_token_seconds": 24.96,
-            "first_token_seconds": 24.96,
+            "first_answer_token_seconds": 25.19,
+            "first_token_seconds": 25.19,
             "label": "High",
-            "output_tps": 130,
+            "output_tps": 131,
             "slug": "gemini-4-neon-high"
           },
           {
             "effort": "xhigh",
-            "first_answer_token_seconds": 55.49,
-            "first_token_seconds": 55.49,
+            "first_answer_token_seconds": 43.34,
+            "first_token_seconds": 43.34,
             "label": "Xhigh",
-            "output_tps": 112,
+            "output_tps": 109,
             "slug": "gemini-4-neon"
           }
         ],
-        "first_answer_token_seconds": 13.2,
-        "first_token_seconds": 13.2,
+        "first_answer_token_seconds": 12.8,
+        "first_token_seconds": 12.8,
         "methodology": "v3",
-        "output_tps": 125,
+        "output_tps": 127,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.15",
         "currency": "USD",
         "input": "3",
-        "observed_at": "2026-12-14T16:58:06.971709313Z",
+        "observed_at": "2026-12-06T13:55:54.3417388Z",
         "output": "15",
+        "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
           "cache_read": "0.15",
@@ -145,7 +147,8 @@
           "openrouter"
         ],
         "structured_outputs": true
-      }
+      },
+      "stale": true
     },
     {
       "basis": "official",
@@ -154,45 +157,45 @@
       "legacy": false,
       "performance": {
         "aa_slug": "gemini-4-hydrogen-low",
-        "checked_at": "2026-12-14T16:58:40.060369086Z",
+        "checked_at": "2026-12-15T14:45:24.258185417Z",
         "effort": "low",
         "effort_label": "Low",
         "efforts": [
           {
             "effort": "low",
-            "first_answer_token_seconds": 6.3,
-            "first_token_seconds": 6.3,
+            "first_answer_token_seconds": 6.25,
+            "first_token_seconds": 6.25,
             "label": "Low",
             "output_tps": 178,
             "slug": "gemini-4-hydrogen-low"
           },
           {
             "effort": "medium",
-            "first_answer_token_seconds": 11.01,
-            "first_token_seconds": 11.01,
+            "first_answer_token_seconds": 11.13,
+            "first_token_seconds": 11.13,
             "label": "Medium",
-            "output_tps": 193,
+            "output_tps": 191,
             "slug": "gemini-4-hydrogen-medium"
           },
           {
             "effort": "high",
-            "first_answer_token_seconds": 13.73,
-            "first_token_seconds": 13.73,
+            "first_answer_token_seconds": 13.46,
+            "first_token_seconds": 13.46,
             "label": "High",
-            "output_tps": 202,
+            "output_tps": 197,
             "slug": "gemini-4-hydrogen-high"
           },
           {
             "effort": "xhigh",
-            "first_answer_token_seconds": 41.59,
-            "first_token_seconds": 41.59,
+            "first_answer_token_seconds": 42.93,
+            "first_token_seconds": 42.93,
             "label": "Xhigh",
-            "output_tps": 196,
+            "output_tps": 203,
             "slug": "gemini-4-hydrogen"
           }
         ],
-        "first_answer_token_seconds": 6.3,
-        "first_token_seconds": 6.3,
+        "first_answer_token_seconds": 6.25,
+        "first_token_seconds": 6.25,
         "methodology": "v3",
         "output_tps": 178,
         "source": "artificial-analysis"
@@ -201,8 +204,9 @@
         "cache_read": "0.075",
         "currency": "USD",
         "input": "1.5",
-        "observed_at": "2026-12-14T16:58:07.02134566Z",
+        "observed_at": "2026-12-06T13:55:54.3428043Z",
         "output": "7.5",
+        "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
           "cache_read": "0.075",
@@ -247,17 +251,19 @@
           "reference:models-dev"
         ],
         "structured_outputs": true
-      }
+      },
+      "stale": true
     },
     {
       "basis": "official",
-      "display_name": "Gemini Decision 1",
+      "display_name": "Gemini Decision",
       "id": "gemini-decision-1",
       "legacy": false,
       "pricing": {
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-12-14T16:58:07.028374669Z",
+        "observed_at": "2026-12-06T13:55:54.3518931Z",
+        "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.1"
@@ -289,7 +295,8 @@
         "sources": [
           "official"
         ]
-      }
+      },
+      "stale": true
     },
     {
       "basis": "official",
@@ -298,47 +305,48 @@
       "legacy": false,
       "performance": {
         "aa_slug": "gemini-4-carbon-low",
-        "checked_at": "2026-12-14T16:58:40.060369086Z",
+        "checked_at": "2026-12-15T14:45:24.258185417Z",
         "effort": "low",
         "effort_label": "Low",
         "efforts": [
           {
             "effort": "low",
-            "first_answer_token_seconds": 7.78,
-            "first_token_seconds": 7.78,
+            "first_answer_token_seconds": 6.93,
+            "first_token_seconds": 6.93,
             "label": "Low",
-            "output_tps": 80,
+            "output_tps": 79,
             "slug": "gemini-4-carbon-low"
           },
           {
             "effort": "medium",
-            "first_answer_token_seconds": 25.04,
-            "first_token_seconds": 25.04,
+            "first_answer_token_seconds": 26.52,
+            "first_token_seconds": 26.52,
             "label": "Medium",
-            "output_tps": 87,
+            "output_tps": 83,
             "slug": "gemini-4-carbon-medium"
           },
           {
             "effort": "high",
-            "first_answer_token_seconds": 64.97,
-            "first_token_seconds": 64.97,
+            "first_answer_token_seconds": 65.43,
+            "first_token_seconds": 65.43,
             "label": "High",
-            "output_tps": 79,
+            "output_tps": 78,
             "slug": "gemini-4-carbon"
           }
         ],
-        "first_answer_token_seconds": 7.78,
-        "first_token_seconds": 7.78,
+        "first_answer_token_seconds": 6.93,
+        "first_token_seconds": 6.93,
         "methodology": "v3",
-        "output_tps": 80,
+        "output_tps": 79,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.2",
         "currency": "USD",
         "input": "4",
-        "observed_at": "2026-12-14T16:58:06.949033856Z",
+        "observed_at": "2026-12-06T13:55:54.3412165Z",
         "output": "20",
+        "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
           "cache_read": "0.2",
@@ -383,7 +391,8 @@
           "reference:models-dev"
         ],
         "structured_outputs": true
-      }
+      },
+      "stale": true
     },
     {
       "basis": "official",
@@ -393,8 +402,9 @@
       "pricing": {
         "currency": "USD",
         "input": "1.5",
-        "observed_at": "2026-12-14T16:58:07.02567112Z",
+        "observed_at": "2026-12-06T13:55:54.3464641Z",
         "output": "9",
+        "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
           "input": "1.5",
@@ -421,7 +431,8 @@
         "sources": [
           "openrouter"
         ]
-      }
+      },
+      "stale": true
     },
     {
       "basis": "official",
@@ -430,39 +441,40 @@
       "legacy": false,
       "performance": {
         "aa_slug": "gemini-4-argon-medium",
-        "checked_at": "2026-12-14T16:58:40.060369086Z",
+        "checked_at": "2026-12-15T14:45:24.258185417Z",
         "effort": "medium",
         "effort_label": "Medium",
         "efforts": [
           {
             "effort": "medium",
-            "first_answer_token_seconds": 10,
-            "first_token_seconds": 10,
+            "first_answer_token_seconds": 9.78,
+            "first_token_seconds": 9.78,
             "label": "Medium",
-            "output_tps": 63,
+            "output_tps": 64,
             "slug": "gemini-4-argon-medium"
           },
           {
             "effort": "high",
-            "first_answer_token_seconds": 38.66,
-            "first_token_seconds": 38.66,
+            "first_answer_token_seconds": 37.78,
+            "first_token_seconds": 37.78,
             "label": "High",
-            "output_tps": 65,
+            "output_tps": 67,
             "slug": "gemini-4-argon"
           }
         ],
-        "first_answer_token_seconds": 10,
-        "first_token_seconds": 10,
+        "first_answer_token_seconds": 9.78,
+        "first_token_seconds": 9.78,
         "methodology": "v3",
-        "output_tps": 63,
+        "output_tps": 64,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.2",
         "currency": "USD",
         "input": "4",
-        "observed_at": "2026-12-14T16:58:07.022988101Z",
+        "observed_at": "2026-12-06T13:55:54.3438415Z",
         "output": "20",
+        "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
           "cache_read": "0.2",
@@ -507,7 +519,8 @@
           "reference:models-dev"
         ],
         "structured_outputs": true
-      }
+      },
+      "stale": true
     },
     {
       "basis": "official",
@@ -517,8 +530,9 @@
       "pricing": {
         "currency": "USD",
         "input": "0.75",
-        "observed_at": "2026-12-14T16:58:07.025932984Z",
+        "observed_at": "2026-12-06T13:55:54.3474998Z",
         "output": "4.5",
+        "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.75",
@@ -547,7 +561,8 @@
         "sources": [
           "official"
         ]
-      }
+      },
+      "stale": true
     },
     {
       "basis": "official",
@@ -556,47 +571,48 @@
       "legacy": false,
       "performance": {
         "aa_slug": "gemini-3-8-flash-low",
-        "checked_at": "2026-12-14T16:58:40.060369086Z",
+        "checked_at": "2026-12-15T14:45:24.258185417Z",
         "effort": "low",
         "effort_label": "Low",
         "efforts": [
           {
             "effort": "low",
-            "first_answer_token_seconds": 5.8,
-            "first_token_seconds": 5.8,
+            "first_answer_token_seconds": 4.01,
+            "first_token_seconds": 4.01,
             "label": "Low",
-            "output_tps": 111,
+            "output_tps": 110,
             "slug": "gemini-3-8-flash-low"
           },
           {
             "effort": "medium",
-            "first_answer_token_seconds": 14.2,
-            "first_token_seconds": 14.2,
+            "first_answer_token_seconds": 13.15,
+            "first_token_seconds": 13.15,
             "label": "Medium",
-            "output_tps": 118,
+            "output_tps": 119,
             "slug": "gemini-3-8-flash-medium"
           },
           {
             "effort": "high",
-            "first_answer_token_seconds": 22.87,
-            "first_token_seconds": 22.87,
+            "first_answer_token_seconds": 21.56,
+            "first_token_seconds": 21.56,
             "label": "High",
-            "output_tps": 119,
+            "output_tps": 126,
             "slug": "gemini-3-8-flash"
           }
         ],
-        "first_answer_token_seconds": 5.8,
-        "first_token_seconds": 5.8,
+        "first_answer_token_seconds": 4.01,
+        "first_token_seconds": 4.01,
         "methodology": "v3",
-        "output_tps": 111,
+        "output_tps": 110,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.075",
         "currency": "USD",
         "input": "0.75",
-        "observed_at": "2026-12-14T16:58:07.02354782Z",
+        "observed_at": "2026-12-06T13:55:54.344355Z",
         "output": "3.75",
+        "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
           "cache_read": "0.075",
@@ -638,7 +654,8 @@
           "reference:models-dev"
         ],
         "structured_outputs": true
-      }
+      },
+      "stale": true
     },
     {
       "basis": "official",
@@ -689,8 +706,9 @@
         "cache_read": "0.1",
         "currency": "USD",
         "input": "1",
-        "observed_at": "2026-12-14T16:58:07.029218337Z",
+        "observed_at": "2026-12-06T13:55:54.3534423Z",
         "output": "5",
+        "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
           "cache_read": "0.1",
@@ -700,7 +718,8 @@
       },
       "publisher": "google-gemini",
       "released_at": "2026-07-30",
-      "source_id": "google-gemini"
+      "source_id": "google-gemini",
+      "stale": true
     },
     {
       "basis": "official",
@@ -710,8 +729,9 @@
       "pricing": {
         "currency": "USD",
         "input": "1",
-        "observed_at": "2026-12-14T16:58:07.029523627Z",
+        "observed_at": "2026-12-06T13:55:54.3539648Z",
         "output": "5",
+        "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
           "input": "1",
@@ -720,7 +740,8 @@
       },
       "publisher": "google-gemini",
       "released_at": "2026-07-30",
-      "source_id": "google-gemini"
+      "source_id": "google-gemini",
+      "stale": true
     },
     {
       "basis": "official",
@@ -729,19 +750,20 @@
       "legacy": false,
       "performance": {
         "aa_slug": "gemini-3-5-flash-lite",
-        "checked_at": "2026-12-14T16:58:40.060369086Z",
-        "first_answer_token_seconds": 4.28,
-        "first_token_seconds": 4.28,
+        "checked_at": "2026-12-15T14:45:24.258185417Z",
+        "first_answer_token_seconds": 4.27,
+        "first_token_seconds": 4.27,
         "methodology": "v3",
-        "output_tps": 328,
+        "output_tps": 332,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.03",
         "currency": "USD",
         "input": "0.3",
-        "observed_at": "2026-12-14T16:58:07.02532652Z",
+        "observed_at": "2026-12-06T13:55:54.3459421Z",
         "output": "2.5",
+        "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
           "cache_read": "0.03",
@@ -779,7 +801,8 @@
           "reference:models-dev"
         ],
         "structured_outputs": true
-      }
+      },
+      "stale": true
     },
     {
       "basis": "official",
@@ -788,21 +811,22 @@
       "legacy": false,
       "performance": {
         "aa_slug": "gemini-3-6-flash",
-        "checked_at": "2026-12-14T16:58:40.060369086Z",
+        "checked_at": "2026-12-15T14:45:24.258185417Z",
         "effort": "high",
         "effort_label": "High",
-        "first_answer_token_seconds": 13.08,
-        "first_token_seconds": 13.08,
+        "first_answer_token_seconds": 13.04,
+        "first_token_seconds": 13.04,
         "methodology": "v3",
-        "output_tps": 186,
+        "output_tps": 176,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.075",
         "currency": "USD",
         "input": "0.75",
-        "observed_at": "2026-12-14T16:58:07.024463048Z",
+        "observed_at": "2026-12-06T13:55:54.3454167Z",
         "output": "3.75",
+        "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
           "cache_read": "0.075",
@@ -843,7 +867,8 @@
           "reference:models-dev"
         ],
         "structured_outputs": true
-      }
+      },
+      "stale": true
     },
     {
       "basis": "official",
@@ -854,8 +879,9 @@
         "cache_read": "0.025",
         "currency": "USD",
         "input": "0.25",
-        "observed_at": "2026-12-14T16:58:07.026410106Z",
+        "observed_at": "2026-12-06T13:55:54.3480391Z",
         "output": "1.5",
+        "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
           "cache_read": "0.025",
@@ -893,7 +919,8 @@
           "reference:models-dev"
         ],
         "structured_outputs": true
-      }
+      },
+      "stale": true
     },
     {
       "basis": "official",
@@ -903,7 +930,8 @@
       "pricing": {
         "currency": "USD",
         "input": "0.2",
-        "observed_at": "2026-12-14T16:58:07.028679328Z",
+        "observed_at": "2026-12-06T13:55:54.3524115Z",
+        "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.2"
@@ -932,7 +960,8 @@
         "sources": [
           "reference:models-dev"
         ]
-      }
+      },
+      "stale": true
     },
     {
       "basis": "official",
@@ -941,19 +970,20 @@
       "legacy": false,
       "performance": {
         "aa_slug": "gemini-3-1-pro-preview",
-        "checked_at": "2026-12-14T16:58:40.060369086Z",
-        "first_answer_token_seconds": 15.74,
-        "first_token_seconds": 15.74,
+        "checked_at": "2026-12-15T14:45:24.258185417Z",
+        "first_answer_token_seconds": 16.09,
+        "first_token_seconds": 16.09,
         "methodology": "v3",
-        "output_tps": 130,
+        "output_tps": 125,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.2",
         "currency": "USD",
         "input": "2",
-        "observed_at": "2026-12-14T16:58:07.026823224Z",
+        "observed_at": "2026-12-06T13:55:54.3491345Z",
         "output": "12",
+        "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
           "cache_read": "0.2",
@@ -991,7 +1021,8 @@
           "reference:models-dev"
         ],
         "structured_outputs": true
-      }
+      },
+      "stale": true
     },
     {
       "basis": "official",
@@ -1002,8 +1033,9 @@
         "cache_read": "0.05",
         "currency": "USD",
         "input": "0.5",
-        "observed_at": "2026-12-14T16:58:07.027301123Z",
+        "observed_at": "2026-12-06T13:55:54.3496664Z",
         "output": "3",
+        "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
           "cache_read": "0.05",
@@ -1041,7 +1073,8 @@
           "reference:models-dev"
         ],
         "structured_outputs": true
-      }
+      },
+      "stale": true
     },
     {
       "basis": "official",
@@ -1051,8 +1084,9 @@
       "pricing": {
         "currency": "USD",
         "input": "0.5",
-        "observed_at": "2026-12-14T16:58:07.028071891Z",
+        "observed_at": "2026-12-06T13:55:54.3518931Z",
         "output": "2",
+        "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.5",
@@ -1077,7 +1111,8 @@
         "sources": [
           "official"
         ]
-      }
+      },
+      "stale": true
     },
     {
       "basis": "official",
@@ -1086,39 +1121,40 @@
       "legacy": false,
       "performance": {
         "aa_slug": "gemini-2-5-flash-lite",
-        "checked_at": "2026-12-14T16:58:40.060369086Z",
+        "checked_at": "2026-12-15T14:45:24.258185417Z",
         "effort": "non_reasoning",
         "effort_label": "Non-reasoning",
         "efforts": [
           {
             "effort": "non_reasoning",
-            "first_answer_token_seconds": 0.44,
-            "first_token_seconds": 0.44,
+            "first_answer_token_seconds": 0.52,
+            "first_token_seconds": 0.52,
             "label": "Non-reasoning",
-            "output_tps": 282,
+            "output_tps": 315,
             "slug": "gemini-2-5-flash-lite"
           },
           {
             "effort": "reasoning",
-            "first_answer_token_seconds": 12,
-            "first_token_seconds": 12,
+            "first_answer_token_seconds": 14.4,
+            "first_token_seconds": 14.4,
             "label": "Reasoning",
-            "output_tps": 343,
+            "output_tps": 322,
             "slug": "gemini-2-5-flash-lite-reasoning"
           }
         ],
-        "first_answer_token_seconds": 0.44,
-        "first_token_seconds": 0.44,
+        "first_answer_token_seconds": 0.52,
+        "first_token_seconds": 0.52,
         "methodology": "v3",
-        "output_tps": 282,
+        "output_tps": 315,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.01",
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-12-14T16:58:07.02775424Z",
+        "observed_at": "2026-12-06T13:55:54.3507136Z",
         "output": "0.4",
+        "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
           "cache_read": "0.01",
@@ -1156,7 +1192,8 @@
           "reference:models-dev"
         ],
         "structured_outputs": true
-      }
+      },
+      "stale": true
     },
     {
       "basis": "official",
@@ -1166,7 +1203,8 @@
       "pricing": {
         "currency": "USD",
         "input": "0.15",
-        "observed_at": "2026-12-14T16:58:07.028986024Z",
+        "observed_at": "2026-12-06T13:55:54.3529214Z",
+        "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.15"
@@ -1191,7 +1229,8 @@
         "sources": [
           "reference:models-dev"
         ]
-      }
+      },
+      "stale": true
     },
     {
       "basis": "official",
@@ -1200,31 +1239,31 @@
       "legacy": false,
       "performance": {
         "aa_slug": "gemini-2-5-flash",
-        "checked_at": "2026-12-14T16:58:40.060369086Z",
+        "checked_at": "2026-12-15T14:45:24.258185417Z",
         "effort": "non_reasoning",
         "effort_label": "Non-reasoning",
         "efforts": [
           {
             "effort": "non_reasoning",
-            "first_answer_token_seconds": 0.66,
-            "first_token_seconds": 0.66,
+            "first_answer_token_seconds": 0.65,
+            "first_token_seconds": 0.65,
             "label": "Non-reasoning",
-            "output_tps": 282,
+            "output_tps": 285,
             "slug": "gemini-2-5-flash"
           },
           {
             "effort": "reasoning",
-            "first_answer_token_seconds": 4.89,
-            "first_token_seconds": 4.89,
+            "first_answer_token_seconds": 4.78,
+            "first_token_seconds": 4.78,
             "label": "Reasoning",
-            "output_tps": 350,
+            "output_tps": 372,
             "slug": "gemini-2-5-flash-reasoning"
           }
         ],
-        "first_answer_token_seconds": 0.66,
-        "first_token_seconds": 0.66,
+        "first_answer_token_seconds": 0.65,
+        "first_token_seconds": 0.65,
         "methodology": "v3",
-        "output_tps": 282,
+        "output_tps": 285,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -1276,11 +1315,11 @@
       "legacy": false,
       "performance": {
         "aa_slug": "gemini-2-5-pro",
-        "checked_at": "2026-12-14T16:58:40.060369086Z",
-        "first_answer_token_seconds": 26.94,
-        "first_token_seconds": 26.94,
+        "checked_at": "2026-12-15T14:45:24.258185417Z",
+        "first_answer_token_seconds": 23.37,
+        "first_token_seconds": 23.37,
         "methodology": "v3",
-        "output_tps": 129,
+        "output_tps": 134,
         "source": "artificial-analysis"
       },
       "pricing": {

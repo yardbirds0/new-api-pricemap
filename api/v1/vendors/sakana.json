@@ -1,13 +1,55 @@
 {
-  "active_count": 4,
+  "active_count": 5,
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.688",
+    "rate": "6.7017",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-14T16:58:41Z",
+  "generated_at": "2026-12-15T14:45:26Z",
   "models": [
+    {
+      "basis": "official",
+      "display_name": "Fugu Max",
+      "id": "fugu-max",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.1",
+        "currency": "USD",
+        "input": "1",
+        "observed_at": "2026-12-15T14:45:03.73738562Z",
+        "output": "4.5",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.1",
+          "input": "1",
+          "output": "4.5"
+        }
+      },
+      "publisher": "sakana",
+      "released_at": "2026-09-11",
+      "source_id": "sakana",
+      "specs": {
+        "context_window": 1000000,
+        "function_calling": true,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image",
+          "file"
+        ],
+        "max_output_tokens": 128000,
+        "output_modalities": [
+          "text"
+        ],
+        "pdf_input": true,
+        "reasoning": true,
+        "sources": [
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
+    },
     {
       "basis": "official",
       "display_name": "Fugu Max",
@@ -17,8 +59,9 @@
         "cache_read": "0.25",
         "currency": "USD",
         "input": "2",
-        "observed_at": "2026-12-14T16:57:59.376135896Z",
+        "observed_at": "2026-12-06T13:56:07.2905666Z",
         "output": "6",
+        "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
           "cache_read": "0.25",
@@ -48,7 +91,8 @@
           "openrouter"
         ],
         "structured_outputs": true
-      }
+      },
+      "stale": true
     },
     {
       "basis": "official",
@@ -59,7 +103,7 @@
         "cache_read": "0.5",
         "currency": "USD",
         "input": "5",
-        "observed_at": "2026-12-14T16:57:59.37569211Z",
+        "observed_at": "2026-12-15T14:45:03.736927821Z",
         "output": "30",
         "unit": "per_1m_tokens",
         "usd": {
@@ -100,7 +144,7 @@
         "cache_read": "0.3",
         "currency": "USD",
         "input": "1.9",
-        "observed_at": "2026-12-14T16:57:59.376558303Z",
+        "observed_at": "2026-12-15T14:45:03.737986508Z",
         "output": "6",
         "unit": "per_1m_tokens",
         "usd": {
@@ -142,7 +186,7 @@
         "cache_read": "0.25",
         "currency": "USD",
         "input": "5",
-        "observed_at": "2026-12-14T16:57:59.375163661Z",
+        "observed_at": "2026-12-15T14:45:03.736360687Z",
         "output": "25",
         "unit": "per_1m_tokens",
         "usd": {
@@ -156,7 +200,7 @@
     }
   ],
   "schema_version": "1.0",
-  "total": 4,
+  "total": 5,
   "vendor": "sakana",
   "vendor_name": "Sakana AI / Fugu \u0026 Namazu"
 }
