@@ -3,10 +3,10 @@
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.7017",
+    "rate": "6.7073",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-15T14:45:26Z",
+  "generated_at": "2026-12-16T08:58:31Z",
   "models": [
     {
       "basis": "official",
@@ -15,11 +15,11 @@
       "legacy": false,
       "performance": {
         "aa_slug": "amazon-ergo",
-        "checked_at": "2026-12-15T14:45:24.258185417Z",
-        "first_answer_token_seconds": 17.83,
-        "first_token_seconds": 17.83,
+        "checked_at": "2026-12-16T08:58:28.143483249Z",
+        "first_answer_token_seconds": 17,
+        "first_token_seconds": 17,
         "methodology": "v3",
-        "output_tps": 334,
+        "output_tps": 335,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -27,7 +27,7 @@
         "cache_write": "1.25",
         "currency": "USD",
         "input": "1",
-        "observed_at": "2026-12-15T14:44:55.779029884Z",
+        "observed_at": "2026-12-16T08:57:59.196282504Z",
         "output": "3",
         "unit": "per_1m_tokens",
         "usd": {
@@ -65,7 +65,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.33",
-        "observed_at": "2026-12-15T14:44:55.781758873Z",
+        "observed_at": "2026-12-16T08:57:59.198891939Z",
         "output": "2.75",
         "unit": "per_1m_tokens",
         "usd": {
@@ -84,54 +84,54 @@
       "legacy": false,
       "performance": {
         "aa_slug": "nova-2-0-lite",
-        "checked_at": "2026-12-15T14:45:24.258185417Z",
+        "checked_at": "2026-12-16T08:58:28.143483249Z",
         "effort": "non_reasoning",
         "effort_label": "Non-reasoning",
         "efforts": [
           {
             "effort": "non_reasoning",
-            "first_answer_token_seconds": 1.66,
-            "first_token_seconds": 1.66,
+            "first_answer_token_seconds": 1.75,
+            "first_token_seconds": 1.75,
             "label": "Non-reasoning",
-            "output_tps": 125,
+            "output_tps": 130,
             "slug": "nova-2-0-lite"
           },
           {
             "effort": "low",
-            "first_answer_token_seconds": 10.25,
-            "first_token_seconds": 10.25,
+            "first_answer_token_seconds": 10.78,
+            "first_token_seconds": 10.78,
             "label": "Low",
-            "output_tps": 154,
+            "output_tps": 147,
             "slug": "nova-2-0-lite-reasoning-low"
           },
           {
             "effort": "medium",
-            "first_answer_token_seconds": 19.38,
-            "first_token_seconds": 19.38,
+            "first_answer_token_seconds": 17.51,
+            "first_token_seconds": 17.51,
             "label": "Medium",
-            "output_tps": 150,
+            "output_tps": 148,
             "slug": "nova-2-0-lite-reasoning-medium"
           },
           {
             "effort": "high",
-            "first_answer_token_seconds": 20,
-            "first_token_seconds": 20,
+            "first_answer_token_seconds": 19.45,
+            "first_token_seconds": 19.45,
             "label": "High",
-            "output_tps": 159,
+            "output_tps": 152,
             "slug": "nova-2-0-lite-reasoning"
           }
         ],
-        "first_answer_token_seconds": 1.66,
-        "first_token_seconds": 1.66,
+        "first_answer_token_seconds": 1.75,
+        "first_token_seconds": 1.75,
         "methodology": "v3",
-        "output_tps": 125,
+        "output_tps": 130,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.0825",
         "currency": "USD",
         "input": "0.33",
-        "observed_at": "2026-12-15T14:44:55.779828843Z",
+        "observed_at": "2026-12-16T08:57:59.197051133Z",
         "output": "2.75",
         "unit": "per_1m_tokens",
         "usd": {
@@ -186,7 +186,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.3",
-        "observed_at": "2026-12-15T14:44:55.780262366Z",
+        "observed_at": "2026-12-16T08:57:59.197502488Z",
         "output": "2.8",
         "unit": "per_1m_tokens",
         "usd": {
@@ -205,45 +205,45 @@
       "legacy": false,
       "performance": {
         "aa_slug": "nova-2-0-pro",
-        "checked_at": "2026-12-15T14:45:24.258185417Z",
+        "checked_at": "2026-12-16T08:58:28.143483249Z",
         "effort": "non_reasoning",
         "effort_label": "Non-reasoning",
         "efforts": [
           {
             "effort": "non_reasoning",
-            "first_answer_token_seconds": 1.66,
-            "first_token_seconds": 1.66,
+            "first_answer_token_seconds": 1.73,
+            "first_token_seconds": 1.73,
             "label": "Non-reasoning",
-            "output_tps": 112,
+            "output_tps": 114,
             "slug": "nova-2-0-pro"
           },
           {
             "effort": "low",
-            "first_answer_token_seconds": 6.58,
-            "first_token_seconds": 6.58,
+            "first_answer_token_seconds": 6.79,
+            "first_token_seconds": 6.79,
             "label": "Low",
-            "output_tps": 95,
+            "output_tps": 94,
             "slug": "nova-2-0-pro-reasoning-low"
           },
           {
             "effort": "medium",
-            "first_answer_token_seconds": 16.22,
-            "first_token_seconds": 16.22,
+            "first_answer_token_seconds": 13.25,
+            "first_token_seconds": 13.25,
             "label": "Medium",
-            "output_tps": 101,
+            "output_tps": 102,
             "slug": "nova-2-0-pro-reasoning-medium"
           }
         ],
-        "first_answer_token_seconds": 1.66,
-        "first_token_seconds": 1.66,
+        "first_answer_token_seconds": 1.73,
+        "first_token_seconds": 1.73,
         "methodology": "v3",
-        "output_tps": 112,
+        "output_tps": 114,
         "source": "artificial-analysis"
       },
       "pricing": {
         "currency": "USD",
         "input": "1.375",
-        "observed_at": "2026-12-15T14:44:55.780763175Z",
+        "observed_at": "2026-12-16T08:57:59.197960466Z",
         "output": "11",
         "unit": "per_1m_tokens",
         "usd": {
@@ -263,7 +263,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.33",
-        "observed_at": "2026-12-15T14:44:55.781263985Z",
+        "observed_at": "2026-12-16T08:57:59.198353351Z",
         "output": "2.75",
         "unit": "per_1m_tokens",
         "usd": {
@@ -283,7 +283,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.135",
-        "observed_at": "2026-12-15T14:44:55.783457509Z",
+        "observed_at": "2026-12-16T08:57:59.200398951Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.135"
@@ -302,7 +302,7 @@
         "cache_read": "0.625",
         "currency": "USD",
         "input": "2.5",
-        "observed_at": "2026-12-15T14:44:55.784009635Z",
+        "observed_at": "2026-12-16T08:57:59.200972886Z",
         "output": "12.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -339,7 +339,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.06",
-        "observed_at": "2026-12-15T14:44:55.785060406Z",
+        "observed_at": "2026-12-16T08:57:59.201900713Z",
         "output": "0.24",
         "unit": "per_1m_tokens",
         "usd": {
@@ -358,18 +358,18 @@
       "legacy": false,
       "performance": {
         "aa_slug": "nova-lite",
-        "checked_at": "2026-12-15T14:45:24.258185417Z",
+        "checked_at": "2026-12-16T08:58:28.143483249Z",
         "first_answer_token_seconds": 1.63,
         "first_token_seconds": 1.63,
         "methodology": "v3",
-        "output_tps": 135,
+        "output_tps": 146,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.015",
         "currency": "USD",
         "input": "0.06",
-        "observed_at": "2026-12-15T14:44:55.782380509Z",
+        "observed_at": "2026-12-16T08:57:59.199418245Z",
         "output": "0.24",
         "unit": "per_1m_tokens",
         "usd": {
@@ -405,18 +405,18 @@
       "legacy": false,
       "performance": {
         "aa_slug": "nova-micro",
-        "checked_at": "2026-12-15T14:45:24.258185417Z",
-        "first_answer_token_seconds": 1.25,
-        "first_token_seconds": 1.25,
+        "checked_at": "2026-12-16T08:58:28.143483249Z",
+        "first_answer_token_seconds": 1.29,
+        "first_token_seconds": 1.29,
         "methodology": "v3",
-        "output_tps": 228,
+        "output_tps": 225,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.00875",
         "currency": "USD",
         "input": "0.035",
-        "observed_at": "2026-12-15T14:44:55.78295659Z",
+        "observed_at": "2026-12-16T08:57:59.199958476Z",
         "output": "0.14",
         "unit": "per_1m_tokens",
         "usd": {
@@ -450,18 +450,18 @@
       "legacy": false,
       "performance": {
         "aa_slug": "nova-pro",
-        "checked_at": "2026-12-15T14:45:24.258185417Z",
-        "first_answer_token_seconds": 2.67,
-        "first_token_seconds": 2.67,
+        "checked_at": "2026-12-16T08:58:28.143483249Z",
+        "first_answer_token_seconds": 2.68,
+        "first_token_seconds": 2.68,
         "methodology": "v3",
-        "output_tps": 104,
+        "output_tps": 109,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.2",
         "currency": "USD",
         "input": "0.8",
-        "observed_at": "2026-12-15T14:44:55.78461463Z",
+        "observed_at": "2026-12-16T08:57:59.201448606Z",
         "output": "3.2",
         "unit": "per_1m_tokens",
         "usd": {

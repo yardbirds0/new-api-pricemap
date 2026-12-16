@@ -3,10 +3,10 @@
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.7017",
+    "rate": "6.7073",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-15T14:45:26Z",
+  "generated_at": "2026-12-16T08:58:31Z",
   "models": [
     {
       "basis": "official",
@@ -17,15 +17,15 @@
         "cache_read": "0.04",
         "currency": "CNY",
         "input": "2",
-        "observed_at": "2026-12-15T14:44:51.832844761Z",
+        "observed_at": "2026-12-16T08:57:44.661237342Z",
         "offpeak": {
           "cache_read": "0.02",
           "input": "1",
           "output": "4",
           "usd": {
-            "cache_read": "0.00298432",
-            "input": "0.149216",
-            "output": "0.596863"
+            "cache_read": "0.00298183",
+            "input": "0.149091",
+            "output": "0.596365"
           }
         },
         "output": "8",
@@ -47,9 +47,9 @@
         },
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.00596863",
-          "input": "0.298432",
-          "output": "1.193727"
+          "cache_read": "0.00596365",
+          "input": "0.298183",
+          "output": "1.19273"
         }
       },
       "publisher": "deepseek",
@@ -92,54 +92,54 @@
       "legacy": false,
       "performance": {
         "aa_slug": "deepseek-v4-pro-non-reasoning",
-        "checked_at": "2026-12-15T14:45:24.258185417Z",
+        "checked_at": "2026-12-16T08:58:28.143483249Z",
         "effort": "non_reasoning",
         "effort_label": "Non-reasoning",
         "efforts": [
           {
             "effort": "non_reasoning",
-            "first_answer_token_seconds": 2.11,
-            "first_token_seconds": 2.11,
+            "first_answer_token_seconds": 1.91,
+            "first_token_seconds": 1.91,
             "label": "Non-reasoning",
-            "output_tps": 93,
+            "output_tps": 98,
             "slug": "deepseek-v4-pro-non-reasoning"
           },
           {
             "effort": "high",
-            "first_answer_token_seconds": 50.02,
-            "first_token_seconds": 3.11,
+            "first_answer_token_seconds": 50.92,
+            "first_token_seconds": 3.15,
             "label": "High",
-            "output_tps": 93,
+            "output_tps": 91,
             "slug": "deepseek-v4-pro-high"
           },
           {
             "effort": "max",
-            "first_answer_token_seconds": 60.02,
-            "first_token_seconds": 2.29,
+            "first_answer_token_seconds": 60.57,
+            "first_token_seconds": 2.45,
             "label": "Max",
-            "output_tps": 96,
+            "output_tps": 95,
             "slug": "deepseek-v4-pro"
           }
         ],
-        "first_answer_token_seconds": 2.11,
-        "first_token_seconds": 2.11,
+        "first_answer_token_seconds": 1.91,
+        "first_token_seconds": 1.91,
         "methodology": "v3",
-        "output_tps": 93,
+        "output_tps": 98,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.3",
         "currency": "CNY",
         "input": "9",
-        "observed_at": "2026-12-15T14:44:51.833641125Z",
+        "observed_at": "2026-12-16T08:57:44.662647662Z",
         "offpeak": {
           "cache_read": "0.15",
           "input": "4.5",
           "output": "13.5",
           "usd": {
-            "cache_read": "0.022382",
-            "input": "0.671471",
-            "output": "2.014414"
+            "cache_read": "0.022364",
+            "input": "0.670911",
+            "output": "2.012732"
           }
         },
         "output": "27",
@@ -161,9 +161,9 @@
         },
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.044765",
-          "input": "1.342943",
-          "output": "4.028829"
+          "cache_read": "0.044727",
+          "input": "1.341822",
+          "output": "4.025465"
         }
       },
       "publisher": "deepseek",
@@ -205,39 +205,39 @@
       "legacy": true,
       "performance": {
         "aa_slug": "deepseek-v4-1-flash-1017-non-reasoning",
-        "checked_at": "2026-12-15T14:45:24.258185417Z",
+        "checked_at": "2026-12-16T08:58:28.143483249Z",
         "effort": "non_reasoning",
         "effort_label": "Non-reasoning",
         "efforts": [
           {
             "effort": "non_reasoning",
-            "first_answer_token_seconds": 0.85,
-            "first_token_seconds": 0.85,
+            "first_answer_token_seconds": 0.83,
+            "first_token_seconds": 0.83,
             "label": "Non-reasoning",
-            "output_tps": 217,
+            "output_tps": 218,
             "slug": "deepseek-v4-1-flash-1017-non-reasoning"
           },
           {
             "effort": "high",
-            "first_answer_token_seconds": 19.42,
-            "first_token_seconds": 0.89,
+            "first_answer_token_seconds": 18.04,
+            "first_token_seconds": 0.86,
             "label": "High",
-            "output_tps": 229,
+            "output_tps": 236,
             "slug": "deepseek-v4-1-flash-1017-high"
           },
           {
             "effort": "max",
-            "first_answer_token_seconds": 36.08,
-            "first_token_seconds": 0.94,
+            "first_answer_token_seconds": 36.24,
+            "first_token_seconds": 0.87,
             "label": "Max",
-            "output_tps": 223,
+            "output_tps": 224,
             "slug": "deepseek-v4-1-flash-1017"
           }
         ],
-        "first_answer_token_seconds": 0.85,
-        "first_token_seconds": 0.85,
+        "first_answer_token_seconds": 0.83,
+        "first_token_seconds": 0.83,
         "methodology": "v3",
-        "output_tps": 217,
+        "output_tps": 218,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -247,9 +247,9 @@
         "output": "8",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.00596863",
-          "input": "0.298432",
-          "output": "1.193727"
+          "cache_read": "0.00596365",
+          "input": "0.298183",
+          "output": "1.19273"
         }
       },
       "publisher": "deepseek",
@@ -281,7 +281,7 @@
       "legacy": true,
       "performance": {
         "aa_slug": "deepseek-v4-1-flash-non-reasoning",
-        "checked_at": "2026-12-15T14:45:24.258185417Z",
+        "checked_at": "2026-12-16T08:58:28.143483249Z",
         "effort": "non_reasoning",
         "effort_label": "Non-reasoning",
         "efforts": [
@@ -290,22 +290,22 @@
             "first_answer_token_seconds": 0.74,
             "first_token_seconds": 0.74,
             "label": "Non-reasoning",
-            "output_tps": 264,
+            "output_tps": 258,
             "slug": "deepseek-v4-1-flash-non-reasoning"
           },
           {
             "effort": "max",
-            "first_answer_token_seconds": 33.19,
-            "first_token_seconds": 0.87,
+            "first_answer_token_seconds": 27.58,
+            "first_token_seconds": 0.83,
             "label": "Max",
-            "output_tps": 253,
+            "output_tps": 232,
             "slug": "deepseek-v4-1-flash"
           }
         ],
         "first_answer_token_seconds": 0.74,
         "first_token_seconds": 0.74,
         "methodology": "v3",
-        "output_tps": 264,
+        "output_tps": 258,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -315,9 +315,9 @@
         "output": "8",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.00596863",
-          "input": "0.298432",
-          "output": "1.193727"
+          "cache_read": "0.00596365",
+          "input": "0.298183",
+          "output": "1.19273"
         }
       },
       "publisher": "deepseek",
@@ -351,15 +351,15 @@
         "cache_read": "0.04",
         "currency": "CNY",
         "input": "2",
-        "observed_at": "2026-12-15T14:44:51.835058444Z",
+        "observed_at": "2026-12-16T08:57:44.665274751Z",
         "offpeak": {
           "cache_read": "0.02",
           "input": "1",
           "output": "4",
           "usd": {
-            "cache_read": "0.00298432",
-            "input": "0.149216",
-            "output": "0.596863"
+            "cache_read": "0.00298183",
+            "input": "0.149091",
+            "output": "0.596365"
           }
         },
         "output": "8",
@@ -381,9 +381,9 @@
         },
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.00596863",
-          "input": "0.298432",
-          "output": "1.193727"
+          "cache_read": "0.00596365",
+          "input": "0.298183",
+          "output": "1.19273"
         }
       },
       "publisher": "deepseek",
@@ -423,9 +423,9 @@
         "output": "8",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.00596863",
-          "input": "0.298432",
-          "output": "1.193727"
+          "cache_read": "0.00596365",
+          "input": "0.298183",
+          "output": "1.19273"
         }
       },
       "publisher": "deepseek",
@@ -455,28 +455,28 @@
       "legacy": true,
       "performance": {
         "aa_slug": "deepseek-v4-flash",
-        "checked_at": "2026-12-15T14:45:24.258185417Z",
+        "checked_at": "2026-12-16T08:58:28.143483249Z",
         "effort": "max",
         "effort_label": "Max",
-        "first_answer_token_seconds": 21.59,
-        "first_token_seconds": 1.32,
+        "first_answer_token_seconds": 19.33,
+        "first_token_seconds": 1.3,
         "methodology": "v3",
-        "output_tps": 165,
+        "output_tps": 173,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.04",
         "currency": "CNY",
         "input": "2",
-        "observed_at": "2026-12-15T14:44:51.834313937Z",
+        "observed_at": "2026-12-16T08:57:44.664014511Z",
         "offpeak": {
           "cache_read": "0.02",
           "input": "1",
           "output": "4",
           "usd": {
-            "cache_read": "0.00298432",
-            "input": "0.149216",
-            "output": "0.596863"
+            "cache_read": "0.00298183",
+            "input": "0.149091",
+            "output": "0.596365"
           }
         },
         "output": "8",
@@ -498,9 +498,9 @@
         },
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.00596863",
-          "input": "0.298432",
-          "output": "1.193727"
+          "cache_read": "0.00596365",
+          "input": "0.298183",
+          "output": "1.19273"
         }
       },
       "publisher": "deepseek",
@@ -533,31 +533,31 @@
       "legacy": true,
       "performance": {
         "aa_slug": "deepseek-v3-2-reasoning",
-        "checked_at": "2026-12-15T14:45:24.258185417Z",
+        "checked_at": "2026-12-16T08:58:28.143483249Z",
         "effort": "reasoning",
         "effort_label": "Reasoning",
         "efforts": [
           {
             "effort": "non_reasoning",
-            "first_answer_token_seconds": 4.36,
-            "first_token_seconds": 4.36,
+            "first_answer_token_seconds": 3.72,
+            "first_token_seconds": 3.72,
             "label": "Non-reasoning",
-            "output_tps": 36,
+            "output_tps": 37,
             "slug": "deepseek-v3-2"
           },
           {
             "effort": "reasoning",
-            "first_answer_token_seconds": 21.85,
-            "first_token_seconds": 3.4,
+            "first_answer_token_seconds": 22.96,
+            "first_token_seconds": 3.3,
             "label": "Reasoning",
-            "output_tps": 34,
+            "output_tps": 32,
             "slug": "deepseek-v3-2-reasoning"
           }
         ],
-        "first_answer_token_seconds": 21.85,
-        "first_token_seconds": 3.4,
+        "first_answer_token_seconds": 22.96,
+        "first_token_seconds": 3.3,
         "methodology": "v3",
-        "output_tps": 34,
+        "output_tps": 32,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -567,9 +567,9 @@
         "output": "3",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.029843",
-          "input": "0.298432",
-          "output": "0.447648"
+          "cache_read": "0.029818",
+          "input": "0.298183",
+          "output": "0.447274"
         }
       },
       "publisher": "deepseek",
@@ -604,9 +604,9 @@
         "output": "3",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.029843",
-          "input": "0.298432",
-          "output": "0.447648"
+          "cache_read": "0.029818",
+          "input": "0.298183",
+          "output": "0.447274"
         }
       },
       "publisher": "deepseek",
@@ -641,9 +641,9 @@
         "output": "12",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.074608",
-          "input": "0.596863",
-          "output": "1.79059"
+          "cache_read": "0.074546",
+          "input": "0.596365",
+          "output": "1.789095"
         }
       },
       "publisher": "deepseek",
@@ -672,32 +672,32 @@
       "id": "deepseek-v3.1",
       "legacy": true,
       "performance": {
-        "aa_slug": "deepseek-v3-1-reasoning",
-        "checked_at": "2026-12-15T14:45:24.258185417Z",
-        "effort": "reasoning",
-        "effort_label": "Reasoning",
+        "aa_slug": "deepseek-v3-1",
+        "checked_at": "2026-12-16T08:58:28.143483249Z",
+        "effort": "non_reasoning",
+        "effort_label": "Non-reasoning",
         "efforts": [
           {
             "effort": "non_reasoning",
-            "first_answer_token_seconds": 2.67,
-            "first_token_seconds": 2.67,
+            "first_answer_token_seconds": 2.6,
+            "first_token_seconds": 2.6,
             "label": "Non-reasoning",
-            "output_tps": 85,
+            "output_tps": 91,
             "slug": "deepseek-v3-1"
           },
           {
             "effort": "reasoning",
-            "first_answer_token_seconds": 10.66,
-            "first_token_seconds": 2.67,
+            "first_answer_token_seconds": 11.37,
+            "first_token_seconds": 2.63,
             "label": "Reasoning",
-            "output_tps": 94,
+            "output_tps": 91,
             "slug": "deepseek-v3-1-reasoning"
           }
         ],
-        "first_answer_token_seconds": 10.66,
-        "first_token_seconds": 2.67,
+        "first_answer_token_seconds": 2.6,
+        "first_token_seconds": 2.6,
         "methodology": "v3",
-        "output_tps": 94,
+        "output_tps": 91,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -707,9 +707,9 @@
         "output": "12",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.074608",
-          "input": "0.596863",
-          "output": "1.79059"
+          "cache_read": "0.074546",
+          "input": "0.596365",
+          "output": "1.789095"
         }
       },
       "publisher": "deepseek",
@@ -728,9 +728,9 @@
         "output": "16",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.149216",
-          "input": "0.596863",
-          "output": "2.387454"
+          "cache_read": "0.149091",
+          "input": "0.596365",
+          "output": "2.385461"
         }
       },
       "publisher": "deepseek",
@@ -765,9 +765,9 @@
         "output": "8",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.074608",
-          "input": "0.298432",
-          "output": "1.193727"
+          "cache_read": "0.074546",
+          "input": "0.298183",
+          "output": "1.19273"
         }
       },
       "publisher": "deepseek",
@@ -781,11 +781,11 @@
       "legacy": true,
       "performance": {
         "aa_slug": "deepseek-r1",
-        "checked_at": "2026-12-15T14:45:24.258185417Z",
-        "first_answer_token_seconds": 58.55,
-        "first_token_seconds": 2.86,
+        "checked_at": "2026-12-16T08:58:28.143483249Z",
+        "first_answer_token_seconds": 53.64,
+        "first_token_seconds": 2.77,
         "methodology": "v3",
-        "output_tps": 43,
+        "output_tps": 46,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -795,9 +795,9 @@
         "output": "16",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.149216",
-          "input": "0.596863",
-          "output": "2.387454"
+          "cache_read": "0.149091",
+          "input": "0.596365",
+          "output": "2.385461"
         }
       },
       "publisher": "deepseek",
@@ -816,9 +816,9 @@
         "output": "16",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.149216",
-          "input": "0.596863",
-          "output": "2.387454"
+          "cache_read": "0.149091",
+          "input": "0.596365",
+          "output": "2.385461"
         }
       },
       "publisher": "deepseek",
@@ -832,11 +832,11 @@
       "legacy": true,
       "performance": {
         "aa_slug": "deepseek-v3",
-        "checked_at": "2026-12-15T14:45:24.258185417Z",
-        "first_answer_token_seconds": 7.98,
-        "first_token_seconds": 7.98,
+        "checked_at": "2026-12-16T08:58:28.143483249Z",
+        "first_answer_token_seconds": 5.33,
+        "first_token_seconds": 5.33,
         "methodology": "v3",
-        "output_tps": 31,
+        "output_tps": 34,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -846,9 +846,9 @@
         "output": "8",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.074608",
-          "input": "0.298432",
-          "output": "1.193727"
+          "cache_read": "0.074546",
+          "input": "0.298183",
+          "output": "1.19273"
         }
       },
       "publisher": "deepseek",
@@ -867,9 +867,9 @@
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.014922",
-          "input": "0.149216",
-          "output": "0.298432"
+          "cache_read": "0.014909",
+          "input": "0.149091",
+          "output": "0.298183"
         }
       },
       "publisher": "deepseek",
@@ -888,9 +888,9 @@
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.014922",
-          "input": "0.149216",
-          "output": "0.298432"
+          "cache_read": "0.014909",
+          "input": "0.149091",
+          "output": "0.298183"
         }
       },
       "publisher": "deepseek",
@@ -909,9 +909,9 @@
         "output": "8",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.074608",
-          "input": "0.298432",
-          "output": "1.193727"
+          "cache_read": "0.074546",
+          "input": "0.298183",
+          "output": "1.19273"
         }
       },
       "publisher": "deepseek",
@@ -923,7 +923,7 @@
         "input_modalities": [
           "text"
         ],
-        "max_output_tokens": 16384,
+        "max_output_tokens": 16000,
         "output_modalities": [
           "text"
         ],
@@ -945,9 +945,9 @@
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.014922",
-          "input": "0.149216",
-          "output": "0.298432"
+          "cache_read": "0.014909",
+          "input": "0.149091",
+          "output": "0.298183"
         }
       },
       "publisher": "deepseek",

@@ -3,49 +3,104 @@
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.7017",
+    "rate": "6.7073",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-15T14:45:26Z",
+  "generated_at": "2026-12-16T08:58:31Z",
   "models": [
     {
       "basis": "official",
-      "id": "muse-ember-1.0",
+      "id": "muse-ember-1.1",
       "legacy": false,
       "performance": {
-        "aa_slug": "muse-ember-xhigh",
-        "checked_at": "2026-12-15T14:45:24.258185417Z",
-        "effort": "xhigh",
-        "effort_label": "Xhigh",
-        "efforts": [
-          {
-            "effort": "xhigh",
-            "first_answer_token_seconds": 5.8,
-            "first_token_seconds": 5.8,
-            "label": "Xhigh",
-            "output_tps": 321,
-            "slug": "muse-ember-xhigh"
-          },
-          {
-            "effort": "max",
-            "first_answer_token_seconds": 11.23,
-            "first_token_seconds": 11.23,
-            "label": "Max",
-            "output_tps": 307,
-            "slug": "muse-ember"
-          }
-        ],
-        "first_answer_token_seconds": 5.8,
-        "first_token_seconds": 5.8,
+        "aa_slug": "muse-ember-1-1",
+        "checked_at": "2026-12-16T08:58:28.143483249Z",
+        "effort": "max",
+        "effort_label": "Max",
+        "first_answer_token_seconds": 22.65,
+        "first_token_seconds": 22.65,
         "methodology": "v3",
-        "output_tps": 321,
+        "output_tps": 159,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.002",
         "currency": "USD",
         "input": "0.07",
-        "observed_at": "2026-12-15T14:44:47.444016165Z",
+        "observed_at": "2026-12-16T08:57:59.14093339Z",
+        "output": "0.35",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.002",
+          "input": "0.07",
+          "output": "0.35"
+        }
+      },
+      "publisher": "meta",
+      "released_at": "2026-12-08",
+      "source_id": "meta",
+      "specs": {
+        "audio_input": true,
+        "context_window": 1048576,
+        "function_calling": true,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image",
+          "video",
+          "file",
+          "audio"
+        ],
+        "max_output_tokens": 943718,
+        "output_modalities": [
+          "text"
+        ],
+        "pdf_input": true,
+        "reasoning": true,
+        "sources": [
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
+    },
+    {
+      "basis": "official",
+      "id": "muse-ember-1.0",
+      "legacy": false,
+      "performance": {
+        "aa_slug": "muse-ember-xhigh",
+        "checked_at": "2026-12-16T08:58:28.143483249Z",
+        "effort": "xhigh",
+        "effort_label": "Xhigh",
+        "efforts": [
+          {
+            "effort": "xhigh",
+            "first_answer_token_seconds": 6.02,
+            "first_token_seconds": 6.02,
+            "label": "Xhigh",
+            "output_tps": 328,
+            "slug": "muse-ember-xhigh"
+          },
+          {
+            "effort": "max",
+            "first_answer_token_seconds": 13.82,
+            "first_token_seconds": 13.82,
+            "label": "Max",
+            "output_tps": 288,
+            "slug": "muse-ember"
+          }
+        ],
+        "first_answer_token_seconds": 6.02,
+        "first_token_seconds": 6.02,
+        "methodology": "v3",
+        "output_tps": 328,
+        "source": "artificial-analysis"
+      },
+      "pricing": {
+        "cache_read": "0.002",
+        "currency": "USD",
+        "input": "0.07",
+        "observed_at": "2026-12-16T08:57:59.141607582Z",
         "output": "0.35",
         "unit": "per_1m_tokens",
         "usd": {
@@ -69,7 +124,7 @@
           "audio",
           "pdf"
         ],
-        "max_output_tokens": 943718,
+        "max_output_tokens": 524288,
         "open_weights": false,
         "output_modalities": [
           "text"
@@ -100,38 +155,38 @@
       "legacy": false,
       "performance": {
         "aa_slug": "muse-wonder-high",
-        "checked_at": "2026-12-15T14:45:24.258185417Z",
+        "checked_at": "2026-12-16T08:58:28.143483249Z",
         "effort": "high",
         "effort_label": "High",
         "efforts": [
           {
             "effort": "high",
-            "first_answer_token_seconds": 12.56,
-            "first_token_seconds": 12.56,
+            "first_answer_token_seconds": 10.59,
+            "first_token_seconds": 10.59,
             "label": "High",
-            "output_tps": 124,
+            "output_tps": 125,
             "slug": "muse-wonder-high"
           },
           {
             "effort": "max",
-            "first_answer_token_seconds": 23.56,
-            "first_token_seconds": 23.56,
+            "first_answer_token_seconds": 21.35,
+            "first_token_seconds": 21.35,
             "label": "Max",
-            "output_tps": 127,
+            "output_tps": 130,
             "slug": "muse-wonder"
           }
         ],
-        "first_answer_token_seconds": 12.56,
-        "first_token_seconds": 12.56,
+        "first_answer_token_seconds": 10.59,
+        "first_token_seconds": 10.59,
         "methodology": "v3",
-        "output_tps": 124,
+        "output_tps": 125,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.2",
         "currency": "USD",
         "input": "4",
-        "observed_at": "2026-12-15T14:44:45.975731275Z",
+        "observed_at": "2026-12-16T08:57:59.017680536Z",
         "output": "20",
         "unit": "per_1m_tokens",
         "usd": {
@@ -186,38 +241,38 @@
       "legacy": false,
       "performance": {
         "aa_slug": "muse-spark-1-3-xhigh",
-        "checked_at": "2026-12-15T14:45:24.258185417Z",
+        "checked_at": "2026-12-16T08:58:28.143483249Z",
         "effort": "xhigh",
         "effort_label": "Xhigh",
         "efforts": [
           {
             "effort": "xhigh",
-            "first_answer_token_seconds": 12.22,
-            "first_token_seconds": 12.22,
+            "first_answer_token_seconds": 14.56,
+            "first_token_seconds": 14.56,
             "label": "Xhigh",
-            "output_tps": 233,
+            "output_tps": 239,
             "slug": "muse-spark-1-3-xhigh"
           },
           {
             "effort": "max",
-            "first_answer_token_seconds": 21.06,
-            "first_token_seconds": 21.06,
+            "first_answer_token_seconds": 20.83,
+            "first_token_seconds": 20.83,
             "label": "Max",
-            "output_tps": 131,
+            "output_tps": 135,
             "slug": "muse-spark-1-3"
           }
         ],
-        "first_answer_token_seconds": 12.22,
-        "first_token_seconds": 12.22,
+        "first_answer_token_seconds": 14.56,
+        "first_token_seconds": 14.56,
         "methodology": "v3",
-        "output_tps": 233,
+        "output_tps": 239,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.15",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-12-15T14:44:46.422126921Z",
+        "observed_at": "2026-12-16T08:57:59.020331759Z",
         "output": "4.25",
         "unit": "per_1m_tokens",
         "usd": {
@@ -274,7 +329,7 @@
         "cache_read": "0.002",
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-12-15T14:44:46.831266774Z",
+        "observed_at": "2026-12-16T08:57:59.139743442Z",
         "output": "0.2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -330,7 +385,7 @@
         "cache_read": "0.002",
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-12-15T14:44:46.925354952Z",
+        "observed_at": "2026-12-16T08:57:59.140478378Z",
         "output": "0.2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -384,20 +439,20 @@
       "legacy": false,
       "performance": {
         "aa_slug": "muse-spark-1-2",
-        "checked_at": "2026-12-15T14:45:24.258185417Z",
+        "checked_at": "2026-12-16T08:58:28.143483249Z",
         "effort": "xhigh",
         "effort_label": "Xhigh",
-        "first_answer_token_seconds": 6.96,
-        "first_token_seconds": 6.96,
+        "first_answer_token_seconds": 7.69,
+        "first_token_seconds": 7.69,
         "methodology": "v3",
-        "output_tps": 258,
+        "output_tps": 273,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.15",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-12-15T14:44:46.55881942Z",
+        "observed_at": "2026-12-16T08:57:59.070884805Z",
         "output": "4.25",
         "unit": "per_1m_tokens",
         "usd": {
@@ -451,20 +506,20 @@
       "legacy": false,
       "performance": {
         "aa_slug": "muse-spark-1-1",
-        "checked_at": "2026-12-15T14:45:24.258185417Z",
+        "checked_at": "2026-12-16T08:58:28.143483249Z",
         "effort": "xhigh",
         "effort_label": "Xhigh",
-        "first_answer_token_seconds": 10.46,
-        "first_token_seconds": 10.46,
+        "first_answer_token_seconds": 9.84,
+        "first_token_seconds": 9.84,
         "methodology": "v3",
-        "output_tps": 284,
+        "output_tps": 299,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.15",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-12-15T14:44:46.690018336Z",
+        "observed_at": "2026-12-16T08:57:59.138536091Z",
         "output": "4.25",
         "unit": "per_1m_tokens",
         "usd": {
@@ -511,37 +566,6 @@
         "structured_outputs": true,
         "web_search": true
       }
-    },
-    {
-      "basis": "official",
-      "id": "muse-ember-1.1",
-      "legacy": false,
-      "performance": {
-        "aa_slug": "muse-ember-1-1",
-        "checked_at": "2026-12-15T14:45:24.258185417Z",
-        "effort": "max",
-        "effort_label": "Max",
-        "first_answer_token_seconds": 23.78,
-        "first_token_seconds": 23.78,
-        "methodology": "v3",
-        "output_tps": 160,
-        "source": "artificial-analysis"
-      },
-      "pricing": {
-        "cache_read": "0.002",
-        "currency": "USD",
-        "input": "0.07",
-        "observed_at": "2026-12-15T14:44:47.102455456Z",
-        "output": "0.35",
-        "unit": "per_1m_tokens",
-        "usd": {
-          "cache_read": "0.002",
-          "input": "0.07",
-          "output": "0.35"
-        }
-      },
-      "publisher": "meta",
-      "source_id": "meta"
     }
   ],
   "schema_version": "1.0",
