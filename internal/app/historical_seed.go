@@ -17,18 +17,19 @@ type historicalPriceBundle struct {
 }
 
 type historicalPriceEntry struct {
-	SourceID    string `json:"source_id"`
-	OfficialID  string `json:"official_id"`
-	DisplayName string `json:"display_name,omitempty"`
-	PublisherID string `json:"publisher_id,omitempty"`
-	Currency    string `json:"currency"`
-	Basis       string `json:"basis,omitempty"`
-	Input       string `json:"input,omitempty"`
-	Output      string `json:"output,omitempty"`
-	CacheRead   string `json:"cache_read,omitempty"`
-	CacheWrite  string `json:"cache_write,omitempty"`
-	LegacyNote  string `json:"legacy_note,omitempty"`
-	ReleasedAt  string `json:"released_at,omitempty"`
+	SourceID    string   `json:"source_id"`
+	OfficialID  string   `json:"official_id"`
+	DisplayName string   `json:"display_name,omitempty"`
+	Aliases     []string `json:"aliases,omitempty"`
+	PublisherID string   `json:"publisher_id,omitempty"`
+	Currency    string   `json:"currency"`
+	Basis       string   `json:"basis,omitempty"`
+	Input       string   `json:"input,omitempty"`
+	Output      string   `json:"output,omitempty"`
+	CacheRead   string   `json:"cache_read,omitempty"`
+	CacheWrite  string   `json:"cache_write,omitempty"`
+	LegacyNote  string   `json:"legacy_note,omitempty"`
+	ReleasedAt  string   `json:"released_at,omitempty"`
 }
 
 func (a *App) seedHistoricalPrices(sources []Object) ([]Resource, string, map[string]int, error) {
@@ -130,6 +131,22 @@ func (a *App) seedHistoricalPrices(sources []Object) ([]Resource, string, map[st
 		if displayName != "" && displayName != officialID {
 			modelObj["display_name"] = displayName
 		}
+		var cleanAliases []string
+		if len(entry.Aliases) > 0 {
+			seenAlias := map[string]bool{}
+			for _, rawAlias := range entry.Aliases {
+				al := strings.TrimSpace(rawAlias)
+				low := strings.ToLower(al)
+				if al == "" || seenAlias[low] || strings.EqualFold(al, officialID) {
+					continue
+				}
+				seenAlias[low] = true
+				cleanAliases = append(cleanAliases, al)
+			}
+			if len(cleanAliases) > 0 {
+				modelObj["aliases"] = cleanAliases
+			}
+		}
 		releasedAt := kit.NormalizeReleaseDate(entry.ReleasedAt)
 		if releasedAt == "" {
 			releasedAt = kit.ExtractDateFromModelID(officialID)
@@ -149,15 +166,28 @@ func (a *App) seedHistoricalPrices(sources []Object) ([]Resource, string, map[st
 		if err := a.seedBundledResource("models", mid, modelObj); err != nil {
 			return nil, "", nil, err
 		}
-		if releasedAt != "" {
+		if releasedAt != "" || len(cleanAliases) > 0 {
 			if existing, getErr := a.store.Get("models", mid); getErr == nil &&
 				!boolean(existing.Data, "locked") &&
 				str(existing.Data, "origin") != "local" {
-				curDate := kit.NormalizeReleaseDate(str(existing.Data, "released_at"))
-				merged := kit.MergeReleaseDate(curDate, releasedAt)
-				if merged != "" && merged != curDate {
-					nextModel := clone(existing.Data)
-					nextModel["released_at"] = merged
+				nextModel := clone(existing.Data)
+				changed := false
+				if releasedAt != "" {
+					curDate := kit.NormalizeReleaseDate(str(existing.Data, "released_at"))
+					merged := kit.MergeReleaseDate(curDate, releasedAt)
+					if merged != "" && merged != curDate {
+						nextModel["released_at"] = merged
+						changed = true
+					}
+				}
+				if len(cleanAliases) > 0 {
+					mergedAliases, aliasChanged := mergeUniqueStringList(stringsFromField(existing.Data, "aliases"), cleanAliases)
+					if aliasChanged {
+						nextModel["aliases"] = mergedAliases
+						changed = true
+					}
+				}
+				if changed {
 					if _, putErr := a.store.Put("models", mid, nextModel, existing.Version); putErr != nil && putErr != ErrConflict {
 						return nil, "", nil, putErr
 					}
@@ -308,6 +338,32 @@ func (a *App) ensureSeededSourceFetchHistory(sources []Object, bundledUpdatedAt 
 		}
 	}
 	return nil
+}
+
+func mergeUniqueStringList(existing, additions []string) ([]string, bool) {
+	seen := make(map[string]bool, len(existing)+len(additions))
+	out := make([]string, 0, len(existing)+len(additions))
+	for _, s := range existing {
+		s = strings.TrimSpace(s)
+		low := strings.ToLower(s)
+		if s == "" || seen[low] {
+			continue
+		}
+		seen[low] = true
+		out = append(out, s)
+	}
+	changed := false
+	for _, s := range additions {
+		s = strings.TrimSpace(s)
+		low := strings.ToLower(s)
+		if s == "" || seen[low] {
+			continue
+		}
+		seen[low] = true
+		out = append(out, s)
+		changed = true
+	}
+	return out, changed
 }
 
 func (a *App) seedBundledResource(kind, id string, next Object) error {

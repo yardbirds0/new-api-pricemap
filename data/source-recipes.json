@@ -287,22 +287,22 @@
             "link_pattern": "^/docs/models/[a-zA-Z0-9.\\-]+(?:\\.md)?$",
             "detail": {
               "type": "document",
-              "id_pattern": "(?ms)Model code\\s*\\{% /section %\\}\\s*\\* *`([A-Za-z0-9._-]+)`",
+              "id_pattern": "(?ms)Model code\\s*(?:</t[hd]>|&lt;/t[hd]&gt;|\\{% /section %\\})\\s*(?:<t[hd][^>]*>|&lt;t[hd][^&]*&gt;|\\* *)?\\s*`([A-Za-z0-9._-]+)`",
               "fields": {
-                "max_input_tokens": "(?mi)\\*\\*Input token limit\\*\\* *([0-9][0-9,.]*\\s*[KkMm]?)",
-                "max_output_tokens": "(?mi)\\*\\*Output token limit\\*\\* *([0-9][0-9,.]*\\s*[KkMm]?)"
+                "max_input_tokens": "(?mi)\\*\\*(?:Input token limit|Context window[^*]*)\\*\\*[ \\t]*\\r?\\n?[ \\t]*([0-9][0-9,.]*[ \\t]*[KkMm]?)",
+                "max_output_tokens": "(?mi)\\*\\*(?:Output token limit|Max output)\\*\\*[ \\t]*\\r?\\n?[ \\t]*([0-9][0-9,.]*[ \\t]*[KkMm]?)"
               },
               "lists": {
-                "input_modalities": "(?mi)\\*\\*Inputs?\\*\\* *([^\\n]+)",
-                "output_modalities": "(?mi)\\*\\*Outputs?\\*\\* *([^\\n]+)",
-                "reasoning_effort": "(?mi)label=Supported \\(([a-z, ]+)\\)"
+                "input_modalities": "(?mi)\\*\\*Inputs?\\*\\*[ \\t]*\\r?\\n?[ \\t]*([^\\r\\n]+)",
+                "output_modalities": "(?mi)\\*\\*Outputs?\\*\\*[ \\t]*\\r?\\n?[ \\t]*([^\\r\\n]+)",
+                "reasoning_effort": "(?mi)\\[\\*\\*Thinking\\*\\*\\]\\([^\\r\\n]+\\)\\s*(?:\\{% badge[^\\n]*label=)?Supported \\(([a-z, ]+)\\)"
               },
               "support": {
-                "function_calling": "(?i)\\[\\*\\*Function calling\\*\\*\\]\\([^\\n]+\\)\\s*\\{% badge[^\\n]*type=\"(supported|not-supported)\"",
-                "structured_outputs": "(?i)\\[\\*\\*Structured outputs\\*\\*\\]\\([^\\n]+\\)\\s*\\{% badge[^\\n]*type=\"(supported|not-supported)\"",
-                "prompt_caching": "(?i)\\[\\*\\*Context caching\\*\\*\\]\\([^\\n]+\\)\\s*\\{% badge[^\\n]*type=\"(supported|not-supported)\"",
-                "realtime": "(?i)\\[\\*\\*Live API\\*\\*\\]\\([^\\n]+\\)\\s*\\{% badge[^\\n]*type=\"(supported|not-supported)\"",
-                "file_search": "(?i)\\[\\*\\*File search\\*\\*\\]\\([^\\n]+\\)\\s*\\{% badge[^\\n]*type=\"(supported|not-supported)\""
+                "function_calling": "(?i)\\[\\*\\*Function calling\\*\\*\\]\\([^\\r\\n]+\\)\\s*(?:\\{% badge[^\\n]*type=\")?(supported|not-supported)",
+                "structured_outputs": "(?i)\\[\\*\\*Structured outputs\\*\\*\\]\\([^\\r\\n]+\\)\\s*(?:\\{% badge[^\\n]*type=\")?(supported|not-supported)",
+                "prompt_caching": "(?i)\\[\\*\\*Context caching\\*\\*\\]\\([^\\r\\n]+\\)\\s*(?:\\{% badge[^\\n]*type=\")?(supported|not-supported)",
+                "realtime": "(?i)\\[\\*\\*Live API\\*\\*\\]\\([^\\r\\n]+\\)\\s*(?:\\{% badge[^\\n]*type=\")?(supported|not-supported)",
+                "file_search": "(?i)\\[\\*\\*File search\\*\\*\\]\\([^\\r\\n]+\\)\\s*(?:\\{% badge[^\\n]*type=\")?(supported|not-supported)"
               }
             }
           }

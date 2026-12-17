@@ -264,6 +264,29 @@ func (a *App) seed() error {
 					next["targets"] = curTargets
 				}
 			}
+			// Migrate Google Gemini model-specs parser from legacy Markdoc {% /section %} syntax to HTML table + Markdoc format.
+			if id == "google-gemini" {
+				if curTargets := array(next, "targets"); len(curTargets) > 0 {
+					var bundledSpec Object
+					for _, rawBT := range array(d, "targets") {
+						if bt, ok := rawBT.(map[string]any); ok && str(Object(bt), "id") == "model-specs" {
+							bundledSpec = Object(bt)
+							break
+						}
+					}
+					if len(bundledSpec) > 0 {
+						for i, rawT := range curTargets {
+							if tObj, ok := rawT.(map[string]any); ok && str(Object(tObj), "id") == "model-specs" {
+								idPat := str(object(object(Object(tObj), "parser"), "detail"), "id_pattern")
+								if strings.Contains(idPat, "{% /section %}") && !strings.Contains(idPat, "</t[hd]>") {
+									curTargets[i] = clone(bundledSpec)
+								}
+							}
+						}
+						next["targets"] = curTargets
+					}
+				}
+			}
 			if encoded(next) != encoded(oldSource.Data) {
 				if _, e = a.store.Put("sources", id, next, oldSource.Version); e != nil && e != ErrConflict {
 					return e

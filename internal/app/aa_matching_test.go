@@ -264,3 +264,238 @@ func TestArtificialAnalysisMultiEffortMatchingLowestTTFTAndExport(t *testing.T) 
 		t.Fatalf("qwen5 must not absorb separate model qwen5-max, got %+v", perf)
 	}
 }
+
+func TestArtificialAnalysisReusedUnversionedSlugPrefersVersionedName(t *testing.T) {
+	a, err := New(Config{DataDir: t.TempDir()})
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(a.Close)
+
+	seedModel := func(officialID, displayName string, legacy bool, aliases []string) string {
+		mid := hash(Object{"publisher": "deepseek", "official_id": officialID})
+		doc := Object{
+			"official_id":     officialID,
+			"publisher_id":    "deepseek",
+			"source_id":       "deepseek",
+			"basis":           "official",
+			"identity_status": "verified",
+			"origin":          "collector",
+			"status":          "active",
+			"display_name":    displayName,
+		}
+		if legacy {
+			doc["legacy"] = true
+			doc["status"] = "legacy"
+		}
+		if len(aliases) > 0 {
+			doc["aliases"] = aliases
+		}
+		if _, err := a.store.Put("models", mid, doc, 0); err != nil {
+			t.Fatalf("seed %s failed: %v", officialID, err)
+		}
+		return mid
+	}
+
+	active1214ID := seedModel("deepseek-flash", "DeepSeek-V4.1-Flash-1214", false, nil)
+	legacy1017ID := seedModel("deepseek-v4.1-flash-1017", "DeepSeek-V4.1-Flash-1017", true, nil)
+	legacy0910ID := seedModel("deepseek-v4.1-flash", "DeepSeek-V4.1-Flash", true, []string{"deepseek-v4.1-flash-0910"})
+
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{
+			"pagination": {"page": 1, "page_size": 50, "total_pages": 1, "has_more": false},
+			"data": [
+				{"slug": "deepseek-v4-1-flash", "name": "DeepSeek V4.1 Flash 1214 (Max)", "model_creator": {"name": "DeepSeek"}, "performance_v3": {"mean_output_tokens_per_second": 231.0, "mean_time_to_first_token_seconds": 0.80, "mean_time_to_first_answer_token_seconds": 26.47}},
+				{"slug": "deepseek-v4-1-flash-high", "name": "DeepSeek V4.1 Flash 1214 (High)", "model_creator": {"name": "DeepSeek"}, "performance_v3": {"mean_output_tokens_per_second": 240.0, "mean_time_to_first_token_seconds": 0.85, "mean_time_to_first_answer_token_seconds": 18.20}},
+				{"slug": "deepseek-v4-1-flash-0910", "name": "DeepSeek V4.1 Flash (Max)", "model_creator": {"name": "DeepSeek"}, "performance_v3": {"mean_output_tokens_per_second": 230.0, "mean_time_to_first_token_seconds": 0.90, "mean_time_to_first_answer_token_seconds": 38.00}},
+				{"slug": "deepseek-v4-1-flash-non-reasoning", "name": "DeepSeek V4.1 Flash (Non-reasoning)", "model_creator": {"name": "DeepSeek"}, "performance_v3": {"mean_output_tokens_per_second": 274.0, "mean_time_to_first_token_seconds": 0.77, "mean_time_to_first_answer_token_seconds": 0.77}},
+				{"slug": "deepseek-v4-1-flash-1017", "name": "DeepSeek V4.1 Flash 1017 (Max)", "model_creator": {"name": "DeepSeek"}, "performance_v3": {"mean_output_tokens_per_second": 245.0, "mean_time_to_first_token_seconds": 0.80, "mean_time_to_first_answer_token_seconds": 33.50}}
+			]
+		}`))
+	}))
+	defer srv.Close()
+
+	if _, err := a.saveArtificialAnalysisConfig(Object{"url": srv.URL, "api_key": "test-aa-key"}); err != nil {
+		t.Fatal(err)
+	}
+	res, err := a.SyncArtificialAnalysisGlobal(context.Background())
+	if err != nil {
+		t.Fatalf("SyncArtificialAnalysisGlobal failed: %v", err)
+	}
+	if got := integer(res, "unmatched_tracked_count"); got != 0 {
+		t.Fatalf("expected 0 unmatched records, got %d (%+v)", got, res["unmatched_tracked_sample"])
+	}
+
+	// Active deepseek-flash (DeepSeek-V4.1-Flash-1214) must receive the 1214 rows, not legacy 0910.
+	m1214, _ := a.store.Get("models", active1214ID)
+	p1214 := extractPublicModelPerformance(m1214.Data)
+	if got := floatOrZero(p1214["output_tps"]); got != 231.0 {
+		t.Fatalf("deepseek-flash (1214) expected output_tps=231, got %v (%+v)", got, p1214)
+	}
+	if got := str(p1214, "aa_slug"); got != "deepseek-v4-1-flash" {
+		t.Fatalf("deepseek-flash (1214) expected aa_slug=deepseek-v4-1-flash, got %q", got)
+	}
+	efforts1214, _ := p1214["efforts"].([]any)
+	if len(efforts1214) != 2 {
+		t.Fatalf("deepseek-flash (1214) expected 2 efforts (high, max), got %+v", efforts1214)
+	}
+
+	// Legacy 0910 (deepseek-v4.1-flash) must receive only 0910 non-reasoning + 0910 max via alias,
+	// with zero contamination from 1214's reused slug.
+	m0910, _ := a.store.Get("models", legacy0910ID)
+	p0910 := extractPublicModelPerformance(m0910.Data)
+	if got := floatOrZero(p0910["output_tps"]); got != 274.0 {
+		t.Fatalf("deepseek-v4.1-flash (0910) expected headline output_tps=274, got %v (%+v)", got, p0910)
+	}
+	efforts0910, _ := p0910["efforts"].([]any)
+	if len(efforts0910) != 2 {
+		t.Fatalf("deepseek-v4.1-flash (0910) expected 2 efforts (non_reasoning, max), got %+v", efforts0910)
+	}
+	if gotSlug := str(asCapabilityObject(efforts0910[1]), "slug"); gotSlug != "deepseek-v4-1-flash-0910" {
+		t.Fatalf("deepseek-v4.1-flash (0910) max tier expected slug=deepseek-v4-1-flash-0910, got %q", gotSlug)
+	}
+
+	// Legacy 1017 must remain intact.
+	m1017, _ := a.store.Get("models", legacy1017ID)
+	p1017 := extractPublicModelPerformance(m1017.Data)
+	if got := floatOrZero(p1017["output_tps"]); got != 245.0 {
+		t.Fatalf("deepseek-v4.1-flash-1017 expected output_tps=245, got %v", got)
+	}
+}
+
+func TestGoogleGeminiModelSpecsDocumentParserHTMLAndEscapedHTML(t *testing.T) {
+	a, err := New(Config{DataDir: t.TempDir(), Sources: "../../data/source-recipes.json"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(a.Close)
+
+	src, err := a.store.Get("sources", "google-gemini")
+	if err != nil {
+		t.Fatalf("get google-gemini source: %v", err)
+	}
+	var detailParser Object
+	for _, rawT := range array(src.Data, "targets") {
+		if tObj, ok := rawT.(map[string]any); ok && str(Object(tObj), "id") == "model-specs" {
+			detailParser = object(object(Object(tObj), "parser"), "detail")
+			break
+		}
+	}
+	if len(detailParser) == 0 {
+		t.Fatal("missing google-gemini model-specs detail parser")
+	}
+
+	// Simulate the HTML-escaped page served by https://aistudio.google.com/docs/models/gemini-4-carbon (without .md).
+	escapedHTML := `Model code
+
+&lt;/th&gt;
+&lt;th&gt;
+
+` + "`gemini-4-carbon`" + `
+
+&lt;/th&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;
+
+Supported data types
+
+&lt;/td&gt;
+&lt;td&gt;
+
+**Inputs**
+Text, Image, Video, Audio, and PDF
+
+**Output**
+Text
+
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;
+
+Token limits
+
+&lt;/td&gt;
+&lt;td&gt;
+
+**Context window (unified input and output token limit)**
+1,048,576
+
+**Max output**
+65,536 (default synchronous) / up to 1,048,576
+
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;
+
+Capabilities
+
+&lt;/td&gt;
+&lt;td&gt;
+
+[**Agentic video understanding**](/docs/video-understanding)
+
+Supported (defaults to static)
+
+[**Context caching**](/docs/caching)
+
+Supported (Implicit only)
+
+[**File search**](/docs/file-search)
+
+supported
+
+[**Function calling**](/docs/function-calling)
+
+supported
+
+[**Live API**](/docs/live-api)
+
+not-supported
+
+[**Structured outputs**](/docs/structured-output)
+
+supported
+
+[**Thinking**](/docs/thinking)
+
+Supported (low, medium, high)
+
+&lt;/td&gt;`
+
+	rows := parseCapabilityDocument(escapedHTML, detailParser)
+	if len(rows) != 1 || rows[0].ID != "gemini-4-carbon" {
+		t.Fatalf("expected gemini-4-carbon row from escaped HTML, got %+v", rows)
+	}
+	f := rows[0].Fields
+	if got := integer(f, "max_input_tokens"); got != 1048576 {
+		t.Fatalf("expected max_input_tokens=1048576, got %d", got)
+	}
+	if got := integer(f, "max_output_tokens"); got != 65536 {
+		t.Fatalf("expected max_output_tokens=65536, got %d", got)
+	}
+	if !boolean(f, "function_calling") || !boolean(f, "structured_outputs") || !boolean(f, "prompt_caching") || !boolean(f, "file_search") || boolean(f, "realtime") {
+		t.Fatalf("unexpected support flags: %+v", f)
+	}
+	efforts := stringsFromField(f, "reasoning_effort")
+	if len(efforts) != 3 || efforts[0] != "low" || efforts[1] != "medium" || efforts[2] != "high" {
+		t.Fatalf("expected reasoning_effort=[low medium high] (not defaults/to/static), got %+v", efforts)
+	}
+
+	// Verify bundled DeepSeek 0910 alias survived seeding and catalog reload.
+	ds0910ID := hash(Object{"publisher": "deepseek", "official_id": "deepseek-v4.1-flash"})
+	if err := a.LoadMaintainerCatalog("../../data/catalog/catalog.json"); err != nil {
+		t.Fatalf("LoadMaintainerCatalog failed: %v", err)
+	}
+	ds0910, err := a.store.Get("models", ds0910ID)
+	if err != nil {
+		t.Fatalf("get deepseek-v4.1-flash failed: %v", err)
+	}
+	aliases := stringsFromField(ds0910.Data, "aliases")
+	if len(aliases) != 1 || aliases[0] != "deepseek-v4.1-flash-0910" {
+		t.Fatalf("expected deepseek-v4.1-flash to retain alias deepseek-v4.1-flash-0910 after catalog load, got %+v", aliases)
+	}
+}

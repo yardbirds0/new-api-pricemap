@@ -1132,6 +1132,12 @@ func (a *App) LoadMaintainerCatalog(catalogPath string) error {
 				if str(data, "released_at") == "" && str(existing.Data, "released_at") != "" {
 					data["released_at"] = str(existing.Data, "released_at")
 				}
+				if existingAliases := stringsFromField(existing.Data, "aliases"); len(existingAliases) > 0 {
+					mergedAliases, _ := mergeUniqueStringList(stringsFromField(data, "aliases"), existingAliases)
+					if len(mergedAliases) > 0 {
+						data["aliases"] = mergedAliases
+					}
+				}
 				if existingProfiles := object(existing.Data, "capability_profiles"); len(existingProfiles) > 0 {
 					mergeProfiles(data, existingProfiles, true)
 				}

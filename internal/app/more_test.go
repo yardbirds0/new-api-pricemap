@@ -276,6 +276,74 @@ func TestLiveOfficialCollectors(t *testing.T) {
 	}
 }
 
+func TestLiveGoogleGeminiPricingAndModelSpecs(t *testing.T) {
+	if os.Getenv("TEST_LIVE_SOURCES") != "1" {
+		t.Skip("set TEST_LIVE_SOURCES=1 to verify live Google Gemini pricing and model-specs")
+	}
+	root, e := filepath.Abs(filepath.Join("..", ".."))
+	if e != nil {
+		t.Fatal(e)
+	}
+	a, e := New(Config{DataDir: t.TempDir(), Sources: filepath.Join(root, "data", "source-recipes.json")})
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer a.Close()
+
+	res, err := a.refreshSource(context.Background(), "live-gemini", "google-gemini")
+	if err != nil {
+		t.Fatalf("refreshSource(google-gemini) failed: %v", err)
+	}
+	d := res.(Object)
+	if got := integer(d, "normalized_models"); got < 15 {
+		t.Fatalf("expected >=15 live Google Gemini models, got %d (%s)", got, encoded(d))
+	}
+	t.Logf("pricing normalized_models=%d status=%s errors=%s", integer(d, "normalized_models"), str(d, "status"), encoded(d["errors"]))
+
+	src, err := a.store.Get("sources", "google-gemini")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var specTarget Object
+	for _, rawT := range array(src.Data, "targets") {
+		if tObj, ok := rawT.(map[string]any); ok && str(Object(tObj), "id") == "model-specs" {
+			specTarget = Object(tObj)
+			break
+		}
+	}
+	if len(specTarget) == 0 {
+		t.Fatal("missing google-gemini model-specs target")
+	}
+	specRes, err := a.runSourceTarget(context.Background(), "live-gemini-specs", src, specTarget)
+	if err != nil {
+		t.Fatalf("runSourceTarget(model-specs) failed: %v", err)
+	}
+	if status := str(specRes, "status"); status != "normalized" && status != "partial_failure" {
+		t.Fatalf("unexpected model-specs status=%q (%s)", status, encoded(specRes))
+	}
+	if matched := integer(specRes, "records_matched"); matched < 10 {
+		t.Fatalf("expected >=10 matched model-specs records, got %d (%s)", matched, encoded(specRes))
+	}
+	t.Logf("model-specs status=%s records_matched=%d models_updated=%d errors=%s",
+		str(specRes, "status"), integer(specRes, "records_matched"), integer(specRes, "models_updated"), encoded(specRes["errors"]))
+
+	// Verify Gemini 4 Carbon specs & pricing were extracted accurately.
+	carbonID := hash(Object{"publisher": "google-gemini", "official_id": "gemini-4-carbon"})
+	carbon, err := a.store.Get("models", carbonID)
+	if err != nil {
+		t.Fatalf("get gemini-4-carbon failed: %v", err)
+	}
+	specs := mergePublicModelSpecs(carbon.Data)
+	t.Logf("gemini-4-carbon released_at=%s specs=%s", str(carbon.Data, "released_at"), encoded(specs))
+	if integer(specs, "max_input_tokens") != 1048576 {
+		t.Fatalf("expected gemini-4-carbon max_input_tokens=1048576, got %v", specs["max_input_tokens"])
+	}
+	efforts := stringsFromField(specs, "reasoning_effort")
+	if len(efforts) < 2 || efforts[0] == "defaults" {
+		t.Fatalf("unexpected gemini-4-carbon reasoning_effort=%v", efforts)
+	}
+}
+
 func TestExchangeRateSyncAndManualOverride(t *testing.T) {
 	a := testApp(t)
 	h := a.Handler()

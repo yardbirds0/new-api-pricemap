@@ -330,33 +330,55 @@ func (a *App) syncArtificialAnalysisGlobal(ctx context.Context) (Object, error) 
 		if rowName == "" {
 			rowName = strings.TrimSpace(str(Object(row), "short_name"))
 		}
+		normSlug := normalizeAAVersionSlug(slug)
+		nameSlug := canonicalAARowNameSlug(row)
 
-		targets := resolveTargets(creatorPub, slug)
-		if len(targets) > 0 {
-			variant.DirectMatch = true
-			variant.Effort = nameEffortKey
-			variant.Label = nameEffortLabel
-		} else if baseSlug, sufKey, sufLabel, sufStrict, ok := stripAAEffortSlugSuffix(slug); ok {
-			// Guard against falsely collapsing distinct models (e.g. qwen4-max into qwen4):
-			// when AA supplies a model name, require parenthetical effort confirmation unless
-			// the slug suffix itself is an unambiguous reasoning/effort modifier.
-			allowed := false
-			if nameEffortKey != "" {
-				allowed = true
-			} else if !sufStrict && rowName == "" {
-				allowed = true
-			} else if !sufStrict && isUnambiguousAAEffortSuffix(slug) {
-				allowed = true
+		var targets []Resource
+		// When AA reuses an unversioned slug for a newer dated checkpoint (e.g. slug="deepseek-v4-1-flash"
+		// with name="DeepSeek V4.1 Flash 1214 (Max)"), prefer the more specific checkpoint name so the
+		// benchmark binds to the active checkpoint instead of an archived unversioned legacy snapshot.
+		if nameSlug != "" && strings.HasPrefix(nameSlug, normSlug+"-") {
+			if nameTargets := resolveTargets(creatorPub, nameSlug); len(nameTargets) > 0 {
+				targets = nameTargets
+				variant.DirectMatch = true
+				variant.Effort = nameEffortKey
+				variant.Label = nameEffortLabel
 			}
-			if allowed {
-				targets = resolveTargets(creatorPub, baseSlug)
-				if len(targets) > 0 {
-					if nameEffortKey != "" {
-						variant.Effort = nameEffortKey
-						variant.Label = nameEffortLabel
-					} else {
-						variant.Effort = sufKey
-						variant.Label = sufLabel
+		}
+		if len(targets) == 0 {
+			targets = resolveTargets(creatorPub, slug)
+			if len(targets) > 0 {
+				variant.DirectMatch = true
+				variant.Effort = nameEffortKey
+				variant.Label = nameEffortLabel
+			} else if baseSlug, sufKey, sufLabel, sufStrict, ok := stripAAEffortSlugSuffix(slug); ok {
+				// Guard against falsely collapsing distinct models (e.g. qwen4-max into qwen4):
+				// when AA supplies a model name, require parenthetical effort confirmation unless
+				// the slug suffix itself is an unambiguous reasoning/effort modifier.
+				allowed := false
+				if nameEffortKey != "" {
+					allowed = true
+				} else if !sufStrict && rowName == "" {
+					allowed = true
+				} else if !sufStrict && isUnambiguousAAEffortSuffix(slug) {
+					allowed = true
+				}
+				if allowed {
+					normBase := normalizeAAVersionSlug(baseSlug)
+					if nameSlug != "" && strings.HasPrefix(nameSlug, normBase+"-") {
+						targets = resolveTargets(creatorPub, nameSlug)
+					}
+					if len(targets) == 0 {
+						targets = resolveTargets(creatorPub, baseSlug)
+					}
+					if len(targets) > 0 {
+						if nameEffortKey != "" {
+							variant.Effort = nameEffortKey
+							variant.Label = nameEffortLabel
+						} else {
+							variant.Effort = sufKey
+							variant.Label = sufLabel
+						}
 					}
 				}
 			}
@@ -476,6 +498,30 @@ func canonicalAADisplaySlug(raw string) string {
 		return ""
 	}
 	return normalizeAAVersionSlug(reAASpaceRun.ReplaceAllString(s, "-"))
+}
+
+// canonicalAARowNameSlug derives a normalized model slug from an AA row's display name after
+// removing parenthetical effort annotations (e.g. "DeepSeek V4.1 Flash 1214 (Max)" ->
+// "deepseek-v4-1-flash-1214"). Non-effort parenthetical notes stay intact and are rejected by
+// canonicalAADisplaySlug so unrelated labels are never guessed.
+func canonicalAARowNameSlug(row map[string]any) string {
+	for _, field := range []string{"name", "short_name"} {
+		raw := strings.TrimSpace(str(Object(row), field))
+		if raw == "" {
+			continue
+		}
+		cleaned := reAAParenGroup.ReplaceAllStringFunc(raw, func(m string) string {
+			inner := strings.TrimSpace(strings.TrimSuffix(strings.TrimPrefix(m, "("), ")"))
+			if k, _ := parseAAEffortFromSegment(inner); k != "" {
+				return ""
+			}
+			return m
+		})
+		if s := canonicalAADisplaySlug(cleaned); s != "" {
+			return s
+		}
+	}
+	return ""
 }
 
 // canonicalAASlugKeys returns deterministic, exact-same-model slug variants for a given

@@ -4,6 +4,8 @@ import (
 	"regexp"
 	"strings"
 
+	"golang.org/x/net/html"
+
 	"new-api-pricemap/internal/collectors"
 	"new-api-pricemap/internal/collectors/kit"
 )
@@ -32,13 +34,17 @@ func (p *GoogleGeminiProvider) AllowedHosts() []string {
 }
 
 var (
-	reGeminiHeader   = regexp.MustCompile(`(?m)^##\s+([^\n{]+)\s*\{%\s*id="([^"]+)"\s*%\}`)
-	reGeminiCodeLink = regexp.MustCompile(`\*\[` + "`" + `([a-z0-9][a-z0-9._-]+)` + "`" + `\]`)
+	reGeminiHeader   = regexp.MustCompile(`(?m)^##\s+([^\n{]+?)\s*\{(?:#([a-zA-Z0-9._-]+)|%\s*id="([^"]+)"\s*%)\}`)
+	reGeminiCodeLink = regexp.MustCompile(`\[` + "`" + `([a-z0-9][a-z0-9._-]+)` + "`" + `\]\(/docs/models/`)
+	reGeminiOldCode  = regexp.MustCompile(`\*\[` + "`" + `([a-z0-9][a-z0-9._-]+)` + "`" + `\]`)
 	reGeminiPrice    = regexp.MustCompile(`\$([0-9]+(?:\.[0-9]+)?)`)
+	reGeminiTabCut   = regexp.MustCompile(`(?m)^(?:Batch|Flex|Priority)\s*$`)
+	reGeminiMDLink   = regexp.MustCompile(`^\[([^\]]+)\]\([^)]+\)$`)
 )
 
 func (p *GoogleGeminiProvider) Parse(body, url string) ([]collectors.ExtractedModel, error) {
-	// 1. Try DevSite custom Markdown block parsing using non-consuming header indices
+	// 1. Try DevSite Markdown section parsing using non-consuming header indices
+	// (supports both current {#id} + HTML <table> format and legacy {% id="..." %} + Markdoc format).
 	headerIdx := reGeminiHeader.FindAllStringSubmatchIndex(body, -1)
 	if len(headerIdx) > 0 {
 		seen := map[string]bool{}
@@ -46,7 +52,15 @@ func (p *GoogleGeminiProvider) Parse(body, url string) ([]collectors.ExtractedMo
 
 		for sIdx, loc := range headerIdx {
 			displayName := strings.TrimSpace(body[loc[2]:loc[3]])
-			id := strings.TrimSpace(body[loc[4]:loc[5]])
+			if m := reGeminiMDLink.FindStringSubmatch(displayName); len(m) == 2 {
+				displayName = strings.TrimSpace(m[1])
+			}
+			id := ""
+			if loc[4] >= 0 && loc[5] >= 0 {
+				id = strings.TrimSpace(body[loc[4]:loc[5]])
+			} else if loc[6] >= 0 && loc[7] >= 0 {
+				id = strings.TrimSpace(body[loc[6]:loc[7]])
+			}
 			secEnd := len(body)
 			if sIdx+1 < len(headerIdx) {
 				secEnd = headerIdx[sIdx+1][0]
@@ -68,21 +82,28 @@ func (p *GoogleGeminiProvider) Parse(body, url string) ([]collectors.ExtractedMo
 				continue
 			}
 
-			// Extract explicit backtick model IDs in header intro before {% tabs %} / {% table %}
+			// Extract explicit backtick model IDs in header intro before <table> / {% tabs %} / {% table %}
 			intro := content
-			for _, cut := range []string{`{% tabs`, `{% table`} {
+			for _, cut := range []string{"<table", `{% tabs`, `{% table`, `{% hr`} {
 				if idx := strings.Index(intro, cut); idx >= 0 {
 					intro = intro[:idx]
 				}
 			}
-			if idx := strings.Index(intro, "{% hr"); idx >= 0 {
-				intro = intro[:idx]
-			}
 			var targetIDs []string
-			for _, cm := range reGeminiCodeLink.FindAllStringSubmatch(intro, -1) {
-				cid := strings.TrimSpace(cm[1])
-				if strings.HasPrefix(cid, "gemini-") || strings.HasPrefix(cid, "gemma-") {
+			seenTarget := map[string]bool{}
+			addTarget := func(cid string) {
+				cid = strings.TrimSpace(cid)
+				if (strings.HasPrefix(cid, "gemini-") || strings.HasPrefix(cid, "gemma-")) && !seenTarget[cid] {
+					seenTarget[cid] = true
 					targetIDs = append(targetIDs, cid)
+				}
+			}
+			for _, cm := range reGeminiCodeLink.FindAllStringSubmatch(intro, -1) {
+				addTarget(cm[1])
+			}
+			if len(targetIDs) == 0 {
+				for _, cm := range reGeminiOldCode.FindAllStringSubmatch(intro, -1) {
+					addTarget(cm[1])
 				}
 			}
 			if len(targetIDs) == 0 {
@@ -95,64 +116,79 @@ func (p *GoogleGeminiProvider) Parse(body, url string) ([]collectors.ExtractedMo
 					content = content[:idx]
 				}
 			}
+			if tabLoc := reGeminiTabCut.FindStringIndex(content); tabLoc != nil {
+				content = content[:tabLoc[0]]
+			}
 
 			isAudioModel := strings.Contains(id, "audio") || strings.Contains(id, "live")
 			var comps []collectors.ExtractedComponent
 			seenDim := map[string]bool{}
-			lines := strings.Split(content, "\n")
-			for i := 0; i < len(lines); i++ {
-				line := strings.TrimSpace(lines[i])
-				if !strings.HasPrefix(line, "* ") {
-					continue
-				}
-				lower := strings.ToLower(line)
-
-				var dim string
-				switch {
-				case strings.Contains(lower, "context caching") || strings.Contains(lower, "cache read"):
-					if !strings.Contains(lower, "storage") {
-						dim = "cache_read"
-					}
-				case strings.Contains(lower, "input price") || strings.Contains(lower, "input tokens"):
-					dim = "input"
-				case strings.Contains(lower, "output price") || strings.Contains(lower, "output tokens"):
-					dim = "output"
-				}
-
-				if dim == "" || seenDim[dim] {
-					continue
-				}
-
-				// Look at the Paid Tier lines inside this row block (before next ---)
-				for j := i + 1; j < len(lines) && j <= i+8; j++ {
-					l2 := strings.TrimSpace(lines[j])
-					lower2 := strings.ToLower(l2)
-					if strings.HasPrefix(l2, "---") || strings.HasPrefix(l2, "{% /table") {
+			if tbl := extractFirstGeminiHTMLTable(content); len(tbl) >= 2 {
+				header := tbl[0]
+				paidCol := len(header) - 1
+				paidHeader := ""
+				for ci, h := range header {
+					hl := strings.ToLower(strings.TrimSpace(h))
+					if strings.Contains(hl, "paid") {
+						paidCol = ci
+						paidHeader = hl
 						break
 					}
-					if strings.Contains(lower2, "per image") || strings.Contains(lower2, "/image") ||
-						strings.Contains(lower2, "per second") || strings.Contains(lower2, "storage") ||
-						strings.Contains(lower2, "per hour") || strings.Contains(lower2, "1,000 requests") ||
-						strings.Contains(lower2, "grounded prompts") {
+				}
+				if strings.Contains(paidHeader, "per request") || strings.Contains(paidHeader, "per image") || strings.Contains(paidHeader, "per second") {
+					continue
+				}
+				for _, row := range tbl[1:] {
+					if len(row) <= paidCol || len(row) < 2 {
 						continue
 					}
-					if strings.Contains(lower2, "audio)") && !strings.Contains(lower2, "text") && !isAudioModel {
+					dim := geminiFeatureDimension(row[0])
+					if dim == "" || seenDim[dim] {
 						continue
 					}
-					if m := reGeminiPrice.FindStringSubmatch(l2); m != nil {
+					if amt, ok := extractGeminiPaidTierAmount(row[paidCol], isAudioModel); ok {
 						seenDim[dim] = true
 						comps = append(comps, collectors.ExtractedComponent{
 							Dimension: dim,
-							Amount:    m[1],
+							Amount:    amt,
 							UnitSize:  "1000000",
 							Unit:      "token",
 						})
-						break
+					}
+				}
+			} else {
+				lines := strings.Split(content, "\n")
+				for i := 0; i < len(lines); i++ {
+					line := strings.TrimSpace(lines[i])
+					if !strings.HasPrefix(line, "* ") {
+						continue
+					}
+					dim := geminiFeatureDimension(line)
+					if dim == "" || seenDim[dim] {
+						continue
+					}
+
+					// Look at the Paid Tier lines inside this row block (before next ---)
+					for j := i + 1; j < len(lines) && j <= i+8; j++ {
+						l2 := strings.TrimSpace(lines[j])
+						if strings.HasPrefix(l2, "---") || strings.HasPrefix(l2, "{% /table") {
+							break
+						}
+						if amt, ok := extractGeminiPaidTierAmount(l2, isAudioModel); ok {
+							seenDim[dim] = true
+							comps = append(comps, collectors.ExtractedComponent{
+								Dimension: dim,
+								Amount:    amt,
+								UnitSize:  "1000000",
+								Unit:      "token",
+							})
+							break
+						}
 					}
 				}
 			}
 
-			if len(comps) > 0 {
+			if len(comps) > 0 && (seenDim["input"] || seenDim["output"]) {
 				cleanDisp := displayName
 				if len(targetIDs) > 1 {
 					cleanDisp = ""
@@ -261,6 +297,128 @@ func (p *GoogleGeminiProvider) Parse(body, url string) ([]collectors.ExtractedMo
 	return nil, collectors.FormatError(p.ID(), "no Gemini models extracted from page")
 }
 
+func geminiFeatureDimension(feature string) string {
+	lower := strings.ToLower(strings.TrimSpace(feature))
+	switch {
+	case strings.Contains(lower, "context caching") || strings.Contains(lower, "cache read"):
+		if !strings.Contains(lower, "storage") {
+			return "cache_read"
+		}
+	case strings.Contains(lower, "input price") || strings.Contains(lower, "input tokens"):
+		return "input"
+	case strings.Contains(lower, "output price") || strings.Contains(lower, "output tokens"):
+		return "output"
+	}
+	return ""
+}
+
+func extractGeminiPaidTierAmount(cell string, isAudioModel bool) (string, bool) {
+	normalized := strings.ReplaceAll(cell, `\\`, "\n")
+	for _, rawLine := range strings.Split(normalized, "\n") {
+		line := strings.TrimSpace(rawLine)
+		if line == "" {
+			continue
+		}
+		lower := strings.ToLower(line)
+		if strings.Contains(lower, "per image") || strings.Contains(lower, "/image") ||
+			strings.Contains(lower, "per second") || strings.Contains(lower, "per minute") ||
+			strings.Contains(lower, "storage") || strings.Contains(lower, "per hour") ||
+			strings.Contains(lower, "1,000 requests") || strings.Contains(lower, "grounded prompts") {
+			continue
+		}
+		if strings.Contains(lower, "audio)") && !strings.Contains(lower, "text") && !isAudioModel {
+			continue
+		}
+		if m := reGeminiPrice.FindStringSubmatch(line); m != nil {
+			return m[1], true
+		}
+	}
+	return "", false
+}
+
+// extractFirstGeminiHTMLTable parses the first HTML <table> in a section while preserving
+// newlines inside cells so multi-line Paid Tier entries (e.g. price + storage rate) can be
+// filtered line by line.
+func extractFirstGeminiHTMLTable(section string) [][]string {
+	idx := strings.Index(strings.ToLower(section), "<table")
+	if idx < 0 {
+		return nil
+	}
+	doc, err := html.Parse(strings.NewReader(section[idx:]))
+	if err != nil {
+		return nil
+	}
+	var tableNode *html.Node
+	var findTable func(*html.Node)
+	findTable = func(n *html.Node) {
+		if tableNode != nil {
+			return
+		}
+		if n.Type == html.ElementNode && n.Data == "table" {
+			tableNode = n
+			return
+		}
+		for c := n.FirstChild; c != nil; c = c.NextSibling {
+			findTable(c)
+		}
+	}
+	findTable(doc)
+	if tableNode == nil {
+		return nil
+	}
+	var rows [][]string
+	var walkRows func(*html.Node)
+	walkRows = func(n *html.Node) {
+		if n.Type == html.ElementNode && n.Data == "tr" {
+			var cells []string
+			for c := n.FirstChild; c != nil; c = c.NextSibling {
+				if c.Type == html.ElementNode && (c.Data == "th" || c.Data == "td") {
+					cells = append(cells, extractHTMLCellLines(c))
+				}
+			}
+			if len(cells) > 0 {
+				rows = append(rows, cells)
+			}
+			return
+		}
+		for c := n.FirstChild; c != nil; c = c.NextSibling {
+			if c.Type == html.ElementNode && c.Data == "table" {
+				continue
+			}
+			walkRows(c)
+		}
+	}
+	walkRows(tableNode)
+	return rows
+}
+
+func extractHTMLCellLines(n *html.Node) string {
+	var b strings.Builder
+	var walk func(*html.Node)
+	walk = func(node *html.Node) {
+		if node.Type == html.ElementNode {
+			if node.Data == "script" || node.Data == "style" {
+				return
+			}
+			if node.Data == "br" {
+				b.WriteByte('\n')
+				return
+			}
+		}
+		if node.Type == html.TextNode {
+			b.WriteString(node.Data)
+		}
+		for c := node.FirstChild; c != nil; c = c.NextSibling {
+			walk(c)
+		}
+		if node.Type == html.ElementNode && (node.Data == "p" || node.Data == "div" || node.Data == "li") {
+			b.WriteByte('\n')
+		}
+	}
+	walk(n)
+	return strings.TrimSpace(b.String())
+}
+
 var (
 	reGeminiModelURL   = regexp.MustCompile(`/(?:docs/)?models/(gemini-[a-z0-9._-]+)`)
 	reGeminiInlineID   = regexp.MustCompile(`\(` + "`?" + `(gemini-[a-z0-9._-]+)` + "`?" + `\)`)
@@ -306,6 +464,7 @@ func (p *GoogleGeminiProvider) ParseReleaseDates(body, url string) (map[string]s
 		line := strings.TrimSpace(rawLine)
 		if strings.HasPrefix(line, "## ") {
 			heading := strings.Split(strings.TrimPrefix(line, "## "), "{%")[0]
+			heading = strings.Split(heading, "{#")[0]
 			if norm := kit.NormalizeReleaseDate(heading); len(norm) >= 7 {
 				flush()
 				activeDate = norm
