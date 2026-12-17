@@ -3,10 +3,10 @@
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.7073",
+    "rate": "6.7119",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-16T08:58:31Z",
+  "generated_at": "2026-12-17T00:59:20Z",
   "models": [
     {
       "basis": "official",
@@ -15,38 +15,38 @@
       "legacy": false,
       "performance": {
         "aa_slug": "mistral-large-4",
-        "checked_at": "2026-12-16T08:58:28.143483249Z",
+        "checked_at": "2026-12-17T00:59:19.049470799Z",
         "effort": "high",
         "effort_label": "High",
         "efforts": [
           {
             "effort": "medium",
-            "first_answer_token_seconds": 20.35,
-            "first_token_seconds": 2.56,
+            "first_answer_token_seconds": 22.37,
+            "first_token_seconds": 2.24,
             "label": "Medium",
-            "output_tps": 99,
+            "output_tps": 103,
             "slug": "mistral-large-4-medium"
           },
           {
             "effort": "high",
-            "first_answer_token_seconds": 42.17,
-            "first_token_seconds": 2.42,
+            "first_answer_token_seconds": 36.41,
+            "first_token_seconds": 2.09,
             "label": "High",
-            "output_tps": 94,
+            "output_tps": 98,
             "slug": "mistral-large-4"
           }
         ],
-        "first_answer_token_seconds": 42.17,
-        "first_token_seconds": 2.42,
+        "first_answer_token_seconds": 36.41,
+        "first_token_seconds": 2.09,
         "methodology": "v3",
-        "output_tps": 94,
+        "output_tps": 98,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.07",
         "currency": "USD",
         "input": "0.7",
-        "observed_at": "2026-12-16T08:57:53.289882755Z",
+        "observed_at": "2026-12-17T00:58:46.58234014Z",
         "output": "2.1",
         "unit": "per_1m_tokens",
         "usd": {
@@ -90,37 +90,37 @@
       "legacy": false,
       "performance": {
         "aa_slug": "mistral-small-4",
-        "checked_at": "2026-12-16T08:58:28.143483249Z",
+        "checked_at": "2026-12-17T00:59:19.049470799Z",
         "effort": "reasoning",
         "effort_label": "Reasoning",
         "efforts": [
           {
             "effort": "non_reasoning",
-            "first_answer_token_seconds": 1.58,
-            "first_token_seconds": 1.58,
+            "first_answer_token_seconds": 1.55,
+            "first_token_seconds": 1.55,
             "label": "Non-reasoning",
-            "output_tps": 134,
+            "output_tps": 136,
             "slug": "mistral-small-4-non-reasoning"
           },
           {
             "effort": "reasoning",
-            "first_answer_token_seconds": 11.43,
-            "first_token_seconds": 1.39,
+            "first_answer_token_seconds": 9.8,
+            "first_token_seconds": 1.35,
             "label": "Reasoning",
-            "output_tps": 148,
+            "output_tps": 147,
             "slug": "mistral-small-4"
           }
         ],
-        "first_answer_token_seconds": 11.43,
-        "first_token_seconds": 1.39,
+        "first_answer_token_seconds": 9.8,
+        "first_token_seconds": 1.35,
         "methodology": "v3",
-        "output_tps": 148,
+        "output_tps": 147,
         "source": "artificial-analysis"
       },
       "pricing": {
         "currency": "USD",
         "input": "0.15",
-        "observed_at": "2026-12-16T08:57:53.291109432Z",
+        "observed_at": "2026-12-17T00:58:46.582779166Z",
         "output": "0.6",
         "unit": "per_1m_tokens",
         "usd": {
@@ -166,7 +166,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0",
-        "observed_at": "2026-12-16T08:57:53.295003713Z",
+        "observed_at": "2026-12-17T00:58:46.584248855Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0"
@@ -198,7 +198,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.2",
-        "observed_at": "2026-12-16T08:57:53.291645375Z",
+        "observed_at": "2026-12-17T00:58:46.583039591Z",
         "output": "0.2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -242,7 +242,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-12-16T08:57:53.29283912Z",
+        "observed_at": "2026-12-17T00:58:46.583504216Z",
         "output": "0.1",
         "unit": "per_1m_tokens",
         "usd": {
@@ -286,7 +286,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.15",
-        "observed_at": "2026-12-16T08:57:53.292253845Z",
+        "observed_at": "2026-12-17T00:58:46.583272164Z",
         "output": "0.15",
         "unit": "per_1m_tokens",
         "usd": {
@@ -330,7 +330,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-12-16T08:57:53.293331272Z",
+        "observed_at": "2026-12-17T00:58:46.583703788Z",
         "output": "0.3",
         "unit": "per_1m_tokens",
         "usd": {
@@ -417,7 +417,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.15",
-        "observed_at": "2026-12-16T08:57:53.293886281Z",
+        "observed_at": "2026-12-17T00:58:46.583882399Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.15"
@@ -449,7 +449,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-12-16T08:57:53.294416243Z",
+        "observed_at": "2026-12-17T00:58:46.584074631Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.1"
