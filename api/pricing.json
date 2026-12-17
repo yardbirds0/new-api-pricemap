@@ -4546,6 +4546,23 @@
       ]
     },
     {
+      "billing_expr": "tier(\"standard\", p * 0.75 + c * 4.5)",
+      "billing_mode": "tiered_expr",
+      "completion_ratio": 6,
+      "description": "gemini-3.1-flash-live-preview",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "gemini-3.1-flash-live-preview",
+      "model_price": 0,
+      "model_ratio": 0.375,
+      "owner_by": "google-gemini",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
       "billing_expr": "tier(\"standard\", p * 2 + c * 12 + cr * 0.2)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.1,
@@ -4555,6 +4572,23 @@
         "default"
       ],
       "model_name": "gemini-3.1-pro-preview",
+      "model_price": 0,
+      "model_ratio": 1,
+      "owner_by": "google-gemini",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 2 + c * 12 + cr * 0.2)",
+      "billing_mode": "tiered_expr",
+      "cache_ratio": 0.1,
+      "completion_ratio": 6,
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "gemini-3.1-pro-preview-customtools",
       "model_price": 0,
       "model_ratio": 1,
       "owner_by": "google-gemini",
@@ -4626,6 +4660,23 @@
         "default"
       ],
       "model_name": "gemini-3.8-live",
+      "model_price": 0,
+      "model_ratio": 0.375,
+      "owner_by": "google-gemini",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 0.75 + c * 4.5)",
+      "billing_mode": "tiered_expr",
+      "completion_ratio": 6,
+      "description": "gemini-3.8-live-extended-thinking",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "gemini-3.8-live-extended-thinking",
       "model_price": 0,
       "model_ratio": 0.375,
       "owner_by": "google-gemini",
@@ -4710,7 +4761,7 @@
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.05,
       "completion_ratio": 5,
-      "description": "gemini-4-neon",
+      "description": "Gemini 4 Neon",
       "enable_groups": [
         "default"
       ],
@@ -4727,11 +4778,28 @@
       "billing_expr": "tier(\"standard\", p * 0.1 + c * 0)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 0,
-      "description": "Gemini Decision",
+      "description": "Gemini Decision 1",
       "enable_groups": [
         "default"
       ],
       "model_name": "gemini-decision-1",
+      "model_price": 0,
+      "model_ratio": 0.05,
+      "owner_by": "google-gemini",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 0.1 + c * 0)",
+      "billing_mode": "tiered_expr",
+      "completion_ratio": 0,
+      "description": "Gemini Decision 2",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "gemini-decision-2",
       "model_price": 0,
       "model_ratio": 0.05,
       "owner_by": "google-gemini",
@@ -4768,6 +4836,24 @@
       "model_name": "gemini-embedding-2",
       "model_price": 0,
       "model_ratio": 0.1,
+      "owner_by": "google-gemini",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 0.75 + c * 4.5 + cr * 0.0375)",
+      "billing_mode": "tiered_expr",
+      "cache_ratio": 0.05,
+      "completion_ratio": 6,
+      "description": "Gemini Live 1",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "gemini-live-1",
+      "model_price": 0,
+      "model_ratio": 0.375,
       "owner_by": "google-gemini",
       "quota_type": 0,
       "supported_endpoint_types": [

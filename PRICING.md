@@ -1,8 +1,8 @@
 # PriceMap Open LLM Pricing & Specs
 
-- **Generated At (UTC)**: `2026-12-17T00:59:20Z`
+- **Generated At (UTC)**: `2026-12-17T05:26:42Z`
 - **Exchange Rate**: `1 USD = 6.7119 CNY`
-- **Active Official Models**: `450` across `32` vendors
+- **Active Official Models**: `455` across `32` vendors
 - **Machine-Readable JSON**: [`/api/v1/models.json`](./api/v1/models.json) · [`/api/v1/meta.json`](./api/v1/meta.json) · [`/api/v1/pricing.csv`](./api/v1/pricing.csv)
 
 > All prices are per 1M tokens in decimal strings. Missing fields indicate unknown/unreported (never zero).
@@ -24,7 +24,7 @@
 | `gpt-6.2-sol` | 2026-11-17 | $2 | $10 | $0.1 | — | 128K | 61 tok/s |
 | `gpt-6-cyber` | 2026-11-05 | $20 | $100 | $2 | — | 128K | — |
 | `gpt-6-rosalind` | 2026-10-30 | $10 | $50 | $1 | — | — | — |
-| `gpt-6.1-terra` | 2026-10-26 | $1 | $5 | $0.05 | — | 128K | 60 tok/s |
+| `gpt-6.1-terra` | 2026-10-26 | $1 | $5 | $0.05 | — | 128K | 59 tok/s |
 | `gpt-5-search-api` | 2026-10 | $1.25 | $10 | $0.125 | — | — | — |
 | `gpt-6.1-sol` | 2026-09-29 | $2 | $10 | $0.1 | — | 128K | 47 tok/s |
 | `gpt-6-luna` | 2026-09-22 | $0.1 | $0.5 | $0.01 | — | 128K | 116 tok/s |
@@ -77,9 +77,9 @@
 
 | Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `claude-fable-5-2` | 2026-11-09 | $8 | $40 | $0.2 | — | 128K | 110 tok/s |
+| `claude-fable-5-2` | 2026-11-09 | $8 | $40 | $0.2 | — | 128K | 111 tok/s |
 | `claude-mythos-5-2` | 2026-11-09 | $8 | $40 | $0.2 | — | 128K | — |
-| `claude-haiku-5-5` | 2026-10-07 | $0.1 | $0.5 | $0.01 | — | 128K | 228 tok/s |
+| `claude-haiku-5-5` | 2026-10-07 | $0.1 | $0.5 | $0.01 | — | 128K | 227 tok/s |
 | `claude-sonnet-5-5` | 2026-09-28 | $2 | $10 | $0.1 | — | 128K | 139 tok/s |
 | `claude-opus-5-5` | 2026-09-22 | $4 | $20 | $0.2 | — | 128K | 110 tok/s |
 | `claude-fable-5-1` | 2026-09-01 | $10 | $50 | $0.25 | — | 128K | 89 tok/s |
@@ -99,46 +99,51 @@
 | `claude-opus-4` | 2025-05-22 | $15 | $75 | $1.5 | — | — | — |
 | `claude-sonnet-4` | 2025-05-22 | $3 | $15 | $0.3 | — | — | — |
 
-## google-gemini (23)
+## google-gemini (28)
 
 | Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| `gemini-live-1` | 2026-12-16 | $0.75 | $4.5 | $0.0375 | — | 65.5K | — |
+| `gemini-decision-2` | 2026-12-15 | $0.1 | — | — | — | — | — |
 | `gemini-4-live` | 2026-12-02 | $0.75 | $4.5 | — | — | 65.5K | — |
-| `gemini-4-neon` | 2026-11-18 | $3 | $15 | $0.15 | — | 943.7K | 130 tok/s |
-| `gemini-4-hydrogen` | 2026-11-12 | $1.5 | $7.5 | $0.075 | — | 943.7K | 179 tok/s |
+| `gemini-4-neon` | 2026-11-18 | $3 | $15 | $0.15 | — | 65.5K | 130 tok/s |
+| `gemini-4-hydrogen` | 2026-11-12 | $1.5 | $7.5 | $0.075 | — | 65.5K | 179 tok/s |
 | `gemini-decision-1` | 2026-11-11 | $0.1 | — | — | — | — | — |
-| `gemini-4-carbon` | 2026-11-10 | $4 | $20 | $0.2 | — | 943.7K | 78 tok/s |
+| `gemini-4-carbon` | 2026-11-10 | $4 | $20 | $0.2 | — | 65.5K | 78 tok/s |
 | `gemini-omni-1.2-flash` | 2026-11-05 | $1.5 | $9 | — | 131.1K | 65.5K | — |
-| `gemini-4-argon` | 2026-10-13 | $4 | $20 | $0.2 | — | 943.7K | 79 tok/s |
+| `gemini-4-argon` | 2026-10-13 | $4 | $20 | $0.2 | — | 943.7K | 80 tok/s |
 | `gemini-3.8-live` | 2026-09-15 | $0.75 | $4.5 | — | — | 65.5K | — |
 | `gemini-3.8-flash` | 2026-09-02 | $0.75 | $3.75 | $0.075 | — | 65.5K | 111 tok/s |
 | `gemini-omni-1.1-flash` | 2026-08-27 | $1.5 | $9 | — | 131.1K | 65.5K | — |
 | `gemini-robotics-er-2-preview` | 2026-07-30 | $1 | $5 | $0.1 | — | — | — |
 | `gemini-robotics-er-2-streaming-preview` | 2026-07-30 | $1 | $5 | — | — | — | — |
-| `gemini-3.5-flash-lite` | 2026-07-21 | $0.3 | $2.5 | $0.03 | — | 65.5K | 327 tok/s |
+| `gemini-3.5-flash-lite` | 2026-07-21 | $0.3 | $2.5 | $0.03 | — | 65.5K | 329 tok/s |
 | `gemini-3.6-flash` | 2026-07-21 | $0.75 | $3.75 | $0.075 | — | 65.5K | 165 tok/s |
 | `gemini-3.1-flash-lite` | 2026-05-07 | $0.25 | $1.5 | $0.025 | — | 65.5K | — |
 | `gemini-embedding-2` | 2026-04-22 | $0.2 | — | — | 8.2K | 1 | — |
-| `gemini-3.1-pro-preview` | 2026-02-19 | $2 | $12 | $0.2 | — | 65.5K | 124 tok/s |
-| `gemini-3-flash-preview` | 2025-12-17 | $0.5 | $3 | $0.05 | — | 65.5K | — |
+| `gemini-3.1-flash-live-preview` | 2026-03-26 | $0.75 | $4.5 | — | — | 65.5K | — |
+| `gemini-3.1-pro-preview` | 2026-02-19 | $2 | $12 | $0.2 | — | 65.5K | 125 tok/s |
+| `gemini-3.1-pro-preview-customtools` | 2026-02-19 | $2 | $12 | $0.2 | — | 65.5K | — |
+| `gemini-3-flash-preview` | 2025-12-17 | $0.5 | $3 | $0.05 | — | 65.5K | 214 tok/s |
 | `gemini-2.5-flash-native-audio-preview-12-2025` | 2025-12-12 | $0.5 | $2 | — | — | 8.2K | — |
 | `gemini-2.5-flash-lite` | 2025-07-22 | $0.1 | $0.4 | $0.01 | — | 65.5K | 333 tok/s |
 | `gemini-embedding-001` | 2025-07-14 | $0.15 | — | — | 2K | 1 | — |
 | `gemini-2.5-flash` | 2025-06-17 | $0.3 | $2.5 | $0.03 | — | 65.5K | 292 tok/s |
 | `gemini-2.5-pro` | 2025-06-05 | $1.25 | $10 | $0.125 | — | 65.5K | 146 tok/s |
+| `gemini-3.8-live-extended-thinking` | — | $0.75 | $4.5 | — | — | 65.5K | — |
 
 ## deepseek (2)
 
 | Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `deepseek-flash` | 2026-12-14 | ¥2 (off-peak ¥1) | ¥8 | ¥0.04 | — | 393.2K | — |
+| `deepseek-flash` | 2026-12-14 | ¥2 (off-peak ¥1) | ¥8 | ¥0.04 | — | 393.2K | 233 tok/s |
 | `deepseek-v4-pro` | 2026-04-24 | ¥9 (off-peak ¥4.5) | ¥27 | ¥0.3 | — | 393.2K | 96 tok/s |
 
 ## xai (13)
 
 | Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `grok-4.7` | 2026-09-21 | $2 | $6 | $0.5 | 500K | 450K | 100 tok/s |
+| `grok-4.7` | 2026-09-21 | $2 | $6 | $0.5 | 500K | 450K | 102 tok/s |
 | `grok-4.6` | 2026-08-12 | $2 | $6 | $0.5 | 500K | 450K | 96 tok/s |
 | `grok-4.5` | 2026-07-08 | $2 | $6 | $0.3 | 500K | 450K | 123 tok/s |
 | `grok-build-0.1` | 2026-05 | $1 | $2 | $0.2 | 256K | 256K | — |
@@ -156,8 +161,8 @@
 
 | Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `qwen4-35b-a3b` | 2026-12-04 | ¥0.4 | ¥2.4 | — | — | 65.5K | 95 tok/s |
-| `qwen4-max` | 2026-11-16 | ¥10 | ¥30 | — | — | 131.1K | 88 tok/s |
+| `qwen4-35b-a3b` | 2026-12-04 | ¥0.4 | ¥2.4 | — | — | 65.5K | 94 tok/s |
+| `qwen4-max` | 2026-11-16 | ¥10 | ¥30 | — | — | 131.1K | 89 tok/s |
 | `qwen3.8-omni-flash` | 2026-09-18 | ¥0.8 | ¥2.7 | ¥0.1 | — | 131.1K | — |
 | `qwen3.8-max-0902` | 2026-09-02 | ¥12 | ¥36 | — | — | 131.1K | — |
 | `qwen3.8-flash` | 2026-08-26 | ¥0.8 | ¥2.7 | — | — | 128K | — |
@@ -236,7 +241,7 @@
 | `qwen3-vl-rerank` | — | ¥0.5 | — | — | — | — | — |
 | `qwen3.5-ocr` | — | ¥0.5 | ¥2 | — | — | — | — |
 | `qwen3.5-omni-flash` | — | ¥2.2 | ¥13.3 | — | — | — | 24 tok/s |
-| `qwen3.5-omni-plus` | — | ¥7 | ¥40 | — | — | — | 96 tok/s |
+| `qwen3.5-omni-plus` | — | ¥7 | ¥40 | — | — | — | 97 tok/s |
 | `qwen3.7-text-embedding` | — | ¥0.5 | — | — | — | — | — |
 | `qwen3.7-text-embedding-flash` | — | ¥0.125 | — | — | — | — | — |
 | `qwen3.7-text-rerank` | — | ¥0.5 | — | — | — | — | — |
@@ -296,7 +301,7 @@
 
 | Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `kimi-k3.1-pro` | 2026-10-23 | ¥13 | ¥68 | ¥1.3 | — | 693K | 32 tok/s |
+| `kimi-k3.1-pro` | 2026-10-23 | ¥13 | ¥68 | ¥1.3 | — | 693K | 33 tok/s |
 | `kimi-k3.1-pro-highspeed` | 2026-10-23 | ¥26 | ¥136 | ¥1.3 | — | — | — |
 | `kimi-k3` | 2026-07-16 | ¥20 | ¥100 | ¥2 | — | 943.7K | 54 tok/s |
 | `kimi-k2.7-code` | 2026-06-12 | ¥6.5 | ¥27 | ¥1.3 | 262.1K | 235.9K | 85 tok/s |
@@ -308,7 +313,7 @@
 | Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `MiniMax-Internal-Model` | 2026-12-11 | ¥5 | ¥20 | ¥0.3 | — | — | — |
-| `MiniMax-M4` | 2026-12-03 | ¥5 | ¥20 | ¥0.3 | — | 524.3K | 82 tok/s |
+| `MiniMax-M4` | 2026-12-03 | ¥5 | ¥20 | ¥0.3 | — | 524.3K | 81 tok/s |
 | `MiniMax-M3.1-Flash` | 2026-10-19 | ¥1 | ¥4 | ¥0.1 | — | 524.3K | 131 tok/s |
 | `MiniMax-H3-Context-IR` | 2026-07-31 | ¥5.8 | ¥23 | — | — | — | — |
 | `MiniMax-M3` | 2026-05-31 | ¥2.1 | ¥8.4 | ¥0.42 | — | 512K | 153 tok/s |
@@ -351,7 +356,7 @@
 
 | Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `muse-ember-1.1` | 2026-12-08 | $0.07 | $0.35 | $0.002 | — | 943.7K | 174 tok/s |
+| `muse-ember-1.1` | 2026-12-08 | $0.07 | $0.35 | $0.002 | — | 943.7K | 182 tok/s |
 | `muse-ember-1.0` | 2026-11-09 | $0.07 | $0.35 | $0.002 | — | 524.3K | 320 tok/s |
 | `muse-wonder-1.0` | 2026-10-12 | $4 | $20 | $0.2 | — | 943.7K | 125 tok/s |
 | `muse-spark-1.3` | 2026-09-02 | $1.25 | $4.25 | $0.15 | — | 943.7K | 231 tok/s |
@@ -364,9 +369,9 @@
 
 | Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `amazon.ergo-1.0` | 2026-12-01 | $1 | $3 | $0.03 | — | 131.1K | 340 tok/s |
+| `amazon.ergo-1.0` | 2026-12-01 | $1 | $3 | $0.03 | — | 131.1K | 343 tok/s |
 | `amazon.nova-2.5-sonic-v1:0` | 2026-10-05 | $0.33 | $2.75 | — | — | — | — |
-| `amazon.nova-2-lite-v1:0` | 2025-12-02 | $0.33 | $2.75 | $0.0825 | — | 64K | 128 tok/s |
+| `amazon.nova-2-lite-v1:0` | 2025-12-02 | $0.33 | $2.75 | $0.0825 | — | 64K | 126 tok/s |
 | `amazon.nova-2-omni-v1:0` | 2025-12-02 | $0.3 | $2.8 | — | — | — | — |
 | `amazon.nova-2-pro-v1:0` | 2025-12-02 | $1.375 | $11 | — | — | — | 114 tok/s |
 | `amazon.nova-2-sonic-v1:0` | 2025-12-02 | $0.33 | $2.75 | — | — | — | — |
@@ -381,8 +386,8 @@
 
 | Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `hy4-flash` | 2026-11-16 | ¥0.5 | ¥2 | ¥0.02 | — | 64K | 125 tok/s |
-| `hy4` | 2026-11-04 | ¥6 | ¥18 | ¥0.3 | — | 64K | 94 tok/s |
+| `hy4-flash` | 2026-11-16 | ¥0.5 | ¥2 | ¥0.02 | — | 64K | 124 tok/s |
+| `hy4` | 2026-11-04 | ¥6 | ¥18 | ¥0.3 | — | 64K | 93 tok/s |
 | `hy4-preview` | 2026-08-28 | ¥6 | ¥18 | ¥0.3 | — | 64K | — |
 | `hy3` | 2026-07-06 | ¥1 | ¥4 | ¥0.25 | 256K | 128K | 82 tok/s |
 | `hy-mt2-lite` | 2026-05-21 | ¥0.3 | ¥1.2 | — | 8K | 4K | — |
@@ -398,14 +403,14 @@
 
 | Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `step-5` | 2026-11-30 | ¥7 | ¥20 | ¥0.7 | — | 64K | 123 tok/s |
+| `step-5` | 2026-11-30 | ¥7 | ¥20 | ¥0.7 | — | 64K | 126 tok/s |
 | `step-5-preview` | 2026-10-08 | ¥7 | ¥20 | ¥0.7 | — | 64K | 92 tok/s |
 | `step-3.7-flash` | 2026-05-28 | ¥1.35 | ¥8.1 | ¥0.27 | 256K | 230.4K | 157 tok/s |
 | `step-audio-r1.5` | 2026-04-28 | ¥10 | ¥105 | ¥2 | — | — | — |
 | `stepaudio-2.5-chat` | 2026-04 | ¥13 | ¥32 | ¥3 | — | — | — |
 | `stepaudio-2.5-realtime` | 2026-04 | ¥13 | ¥90 | ¥3 | — | — | — |
-| `step-3.5-flash-2603` | 2026-03 | ¥0.7 | ¥2.1 | ¥0.14 | 256K | 256K | — |
-| `step-3.5-flash` | 2026-01-29 | ¥0.7 | ¥2.1 | ¥0.14 | 256K | 256K | 111 tok/s |
+| `step-3.5-flash-2603` | 2026-03 | ¥0.7 | ¥2.1 | ¥0.14 | 256K | 256K | 111 tok/s |
+| `step-3.5-flash` | 2026-01-29 | ¥0.7 | ¥2.1 | ¥0.14 | 256K | 256K | — |
 | `step-audio-2` | 2025-07 | ¥10 | ¥70 | ¥2 | — | — | — |
 | `step-1o-audio` | 2025-02 | ¥25 | ¥60 | ¥5 | — | — | — |
 | `step-1o-turbo-vision` | 2025-01 | ¥2.5 | ¥8 | ¥0.5 | — | — | — |
@@ -455,7 +460,7 @@
 | `mercury-voice` | 2026-10-29 | $0.2 | $0.75 | $0.02 | — | — | — |
 | `mercury-3` | 2026-10-19 | $0.1 | $0.35 | $0.01 | — | 131.1K | — |
 | `mercury-decide` | 2026-09-30 | $0.02 | $0 | $0 | — | — | — |
-| `mercury-2.5` | 2026-09-08 | $0.2 | $0.75 | $0.02 | 260K | 65.5K | 350 tok/s |
+| `mercury-2.5` | 2026-09-08 | $0.2 | $0.75 | $0.02 | 260K | 65.5K | 352 tok/s |
 | `mercury-edit-2` | 2026-03-30 | $0.25 | $0.75 | $0.025 | — | — | — |
 | `mercury-2` | 2026-02-24 | $0.25 | $0.75 | $0.025 | 128K | 50K | 355 tok/s |
 
@@ -463,7 +468,7 @@
 
 | Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `solar-mini-4.5` | 2026-11-24 | $0.1 | $0.4 | $0.01 | 512K | 131.1K | 238 tok/s |
+| `solar-mini-4.5` | 2026-11-24 | $0.1 | $0.4 | $0.01 | 512K | 131.1K | 239 tok/s |
 | `solar-mini-4` | 2026-09-22 | $0.1 | $0.4 | $0.01 | 512K | — | — |
 | `solar-pro-4` | 2026-08-06 | $0.3 | $1.2 | $0.06 | 512K | 131.1K | — |
 | `solar-pro-3` | 2026-01-26 | $0.15 | $0.6 | $0.015 | — | — | — |
@@ -582,7 +587,7 @@
 
 | Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `lfm3-1.7b` | 2026-11-06 | $0.08 | $0.2 | $0.02 | 128K | 8.2K | 289 tok/s |
+| `lfm3-1.7b` | 2026-11-06 | $0.08 | $0.2 | $0.02 | 128K | 8.2K | 287 tok/s |
 | `lfm2.5-24b-a2b` | 2026-10-13 | $0.05 | $0.7 | $0.025 | 128K | 8.2K | — |
 | `d1.2` | — | $0.02 | $0 | — | 65.5K | — | — |
 | `d1.2-ultra` | — | $0.042 | $0 | — | 65.5K | — | — |
@@ -590,7 +595,7 @@
 | `d1.3-ultra` | — | $0.042 | $0 | — | 65.5K | — | — |
 | `lfm3-audio-2b` | — | $0.1 | $1 | $0.02 | 128K | — | — |
 | `lfm3-omni-2b` | — | $0.1 | $1 | $0.02 | 128K | — | — |
-| `lfm3-vl-2b` | — | $0.1 | $0.5 | $0.02 | 128K | — | 319 tok/s |
+| `lfm3-vl-2b` | — | $0.1 | $0.5 | $0.02 | 128K | — | 318 tok/s |
 
 ## sakana (5)
 
@@ -606,7 +611,7 @@
 
 | Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `Inkling-2-Mini` | 2026-11-21 | $0.15 | $0.5 | $0.015 | — | 943.7K | 107 tok/s |
+| `Inkling-2-Mini` | 2026-11-21 | $0.15 | $0.5 | $0.015 | — | 943.7K | 103 tok/s |
 | `Inkling-2-Small` | 2026-11-09 | $0.3 | $1 | $0.03 | — | 943.7K | 135 tok/s |
 | `Inkling-Small` | 2026-07-30 | $0.58 | $1.44 | $0.116 | 524.3K | 262.1K | 139 tok/s |
 | `Inkling` | 2026-07-17 | $1 | $4.05 | $0.17 | — | 262.1K | 56 tok/s |
