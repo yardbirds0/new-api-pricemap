@@ -1,52 +1,138 @@
 {
-  "active_count": 10,
+  "active_count": 12,
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
     "rate": "6.7119",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-17T05:26:42Z",
+  "generated_at": "2026-12-17T22:57:45Z",
   "models": [
+    {
+      "basis": "official",
+      "display_name": "Mistral 5 Flash",
+      "id": "mistral-5-flash",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.025",
+        "currency": "USD",
+        "input": "0.21",
+        "observed_at": "2026-12-17T22:56:10.971437043Z",
+        "output": "0.6",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.025",
+          "input": "0.21",
+          "output": "0.6"
+        }
+      },
+      "publisher": "mistral",
+      "released_at": "2026-12-17",
+      "source_id": "mistral",
+      "specs": {
+        "batch": true,
+        "context_window": 1000000,
+        "function_calling": true,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "lifecycle": "publicPreview",
+        "max_output_tokens": 256000,
+        "output_modalities": [
+          "text",
+          "reasoning"
+        ],
+        "reasoning": true,
+        "sources": [
+          "service:mistral"
+        ],
+        "structured_outputs": true
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "Mistral 5 Nano",
+      "id": "mistral-5-nano",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.0125",
+        "currency": "USD",
+        "input": "0.105",
+        "observed_at": "2026-12-17T22:56:10.971254698Z",
+        "output": "0.3",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.0125",
+          "input": "0.105",
+          "output": "0.3"
+        }
+      },
+      "publisher": "mistral",
+      "released_at": "2026-12-17",
+      "source_id": "mistral",
+      "specs": {
+        "batch": true,
+        "context_window": 1000000,
+        "function_calling": true,
+        "image_input": true,
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "lifecycle": "publicPreview",
+        "max_output_tokens": 256000,
+        "output_modalities": [
+          "text",
+          "reasoning"
+        ],
+        "reasoning": true,
+        "sources": [
+          "service:mistral"
+        ],
+        "structured_outputs": true
+      }
+    },
     {
       "basis": "official",
       "display_name": "Mistral Large 4",
       "id": "mistral-large-4",
       "legacy": false,
       "performance": {
-        "aa_slug": "mistral-large-4",
-        "checked_at": "2026-12-17T05:26:40.878544464Z",
-        "effort": "high",
-        "effort_label": "High",
+        "aa_slug": "mistral-large-4-medium",
+        "checked_at": "2026-12-17T22:57:44.205315281Z",
+        "effort": "medium",
+        "effort_label": "Medium",
         "efforts": [
           {
             "effort": "medium",
-            "first_answer_token_seconds": 22.24,
-            "first_token_seconds": 2.23,
+            "first_answer_token_seconds": 22.35,
+            "first_token_seconds": 2.14,
             "label": "Medium",
-            "output_tps": 103,
+            "output_tps": 104,
             "slug": "mistral-large-4-medium"
           },
           {
             "effort": "high",
-            "first_answer_token_seconds": 36.25,
-            "first_token_seconds": 2.09,
+            "first_answer_token_seconds": 35.57,
+            "first_token_seconds": 2.15,
             "label": "High",
-            "output_tps": 98,
+            "output_tps": 100,
             "slug": "mistral-large-4"
           }
         ],
-        "first_answer_token_seconds": 36.25,
-        "first_token_seconds": 2.09,
+        "first_answer_token_seconds": 22.35,
+        "first_token_seconds": 2.14,
         "methodology": "v3",
-        "output_tps": 98,
+        "output_tps": 104,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.07",
         "currency": "USD",
         "input": "0.7",
-        "observed_at": "2026-12-17T05:26:13.09434846Z",
+        "observed_at": "2026-12-17T22:56:10.972165729Z",
         "output": "2.1",
         "unit": "per_1m_tokens",
         "usd": {
@@ -90,7 +176,7 @@
       "legacy": false,
       "performance": {
         "aa_slug": "mistral-small-4",
-        "checked_at": "2026-12-17T05:26:40.878544464Z",
+        "checked_at": "2026-12-17T22:57:44.205315281Z",
         "effort": "reasoning",
         "effort_label": "Reasoning",
         "efforts": [
@@ -99,20 +185,20 @@
             "first_answer_token_seconds": 1.55,
             "first_token_seconds": 1.55,
             "label": "Non-reasoning",
-            "output_tps": 136,
+            "output_tps": 134,
             "slug": "mistral-small-4-non-reasoning"
           },
           {
             "effort": "reasoning",
-            "first_answer_token_seconds": 9.68,
-            "first_token_seconds": 1.35,
+            "first_answer_token_seconds": 9.69,
+            "first_token_seconds": 1.37,
             "label": "Reasoning",
             "output_tps": 147,
             "slug": "mistral-small-4"
           }
         ],
-        "first_answer_token_seconds": 9.68,
-        "first_token_seconds": 1.35,
+        "first_answer_token_seconds": 9.69,
+        "first_token_seconds": 1.37,
         "methodology": "v3",
         "output_tps": 147,
         "source": "artificial-analysis"
@@ -120,7 +206,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.15",
-        "observed_at": "2026-12-17T05:26:13.09553326Z",
+        "observed_at": "2026-12-17T22:56:10.972607019Z",
         "output": "0.6",
         "unit": "per_1m_tokens",
         "usd": {
@@ -166,7 +252,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0",
-        "observed_at": "2026-12-17T05:26:13.099318041Z",
+        "observed_at": "2026-12-17T22:56:10.974197456Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0"
@@ -198,7 +284,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.2",
-        "observed_at": "2026-12-17T05:26:13.096098449Z",
+        "observed_at": "2026-12-17T22:56:10.972852019Z",
         "output": "0.2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -242,7 +328,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-12-17T05:26:13.097243905Z",
+        "observed_at": "2026-12-17T22:56:10.973308677Z",
         "output": "0.1",
         "unit": "per_1m_tokens",
         "usd": {
@@ -286,7 +372,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.15",
-        "observed_at": "2026-12-17T05:26:13.096677063Z",
+        "observed_at": "2026-12-17T22:56:10.973077108Z",
         "output": "0.15",
         "unit": "per_1m_tokens",
         "usd": {
@@ -330,7 +416,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-12-17T05:26:13.097731849Z",
+        "observed_at": "2026-12-17T22:56:10.973505913Z",
         "output": "0.3",
         "unit": "per_1m_tokens",
         "usd": {
@@ -417,7 +503,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.15",
-        "observed_at": "2026-12-17T05:26:13.098251262Z",
+        "observed_at": "2026-12-17T22:56:10.973704515Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.15"
@@ -449,7 +535,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-12-17T05:26:13.098783389Z",
+        "observed_at": "2026-12-17T22:56:10.973866954Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.1"
@@ -907,7 +993,7 @@
     }
   ],
   "schema_version": "1.0",
-  "total": 26,
+  "total": 28,
   "vendor": "mistral",
   "vendor_name": "Mistral AI"
 }

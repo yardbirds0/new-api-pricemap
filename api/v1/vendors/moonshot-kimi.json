@@ -6,7 +6,7 @@
     "rate": "6.7119",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-17T05:26:42Z",
+  "generated_at": "2026-12-17T22:57:45Z",
   "models": [
     {
       "basis": "official",
@@ -14,11 +14,11 @@
       "legacy": false,
       "performance": {
         "aa_slug": "kimi-k3-1-pro",
-        "checked_at": "2026-12-17T05:26:40.878544464Z",
-        "first_answer_token_seconds": 180.1,
-        "first_token_seconds": 4.38,
+        "checked_at": "2026-12-17T22:57:44.205315281Z",
+        "first_answer_token_seconds": 168.76,
+        "first_token_seconds": 4.18,
         "methodology": "v3",
-        "output_tps": 33,
+        "output_tps": 34,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -26,8 +26,9 @@
         "cache_write": "13",
         "currency": "CNY",
         "input": "13",
-        "observed_at": "2026-12-17T05:26:13.847484824Z",
+        "observed_at": "2026-12-06T13:55:50.2574715Z",
         "output": "68",
+        "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
           "cache_read": "0.193686",
@@ -65,7 +66,8 @@
           "reference:models-dev"
         ],
         "structured_outputs": true
-      }
+      },
+      "stale": true
     },
     {
       "basis": "official",
@@ -76,8 +78,9 @@
         "cache_write": "26",
         "currency": "CNY",
         "input": "26",
-        "observed_at": "2026-12-17T05:26:13.891650283Z",
+        "observed_at": "2026-12-06T13:55:50.2574715Z",
         "output": "136",
+        "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
           "cache_read": "0.193686",
@@ -112,7 +115,8 @@
           "reference:models-dev"
         ],
         "structured_outputs": true
-      }
+      },
+      "stale": true
     },
     {
       "basis": "official",
@@ -120,31 +124,31 @@
       "legacy": false,
       "performance": {
         "aa_slug": "kimi-k3",
-        "checked_at": "2026-12-17T05:26:40.878544464Z",
+        "checked_at": "2026-12-17T22:57:44.205315281Z",
         "effort": "max",
         "effort_label": "Max",
         "efforts": [
           {
             "effort": "low",
-            "first_answer_token_seconds": 14.84,
-            "first_token_seconds": 7.39,
+            "first_answer_token_seconds": 14.16,
+            "first_token_seconds": 8.86,
             "label": "Low",
-            "output_tps": 45,
+            "output_tps": 43,
             "slug": "kimi-k3-low"
           },
           {
             "effort": "max",
-            "first_answer_token_seconds": 56.37,
-            "first_token_seconds": 3.77,
+            "first_answer_token_seconds": 46.1,
+            "first_token_seconds": 3.76,
             "label": "Max",
-            "output_tps": 54,
+            "output_tps": 53,
             "slug": "kimi-k3"
           }
         ],
-        "first_answer_token_seconds": 56.37,
-        "first_token_seconds": 3.77,
+        "first_answer_token_seconds": 46.1,
+        "first_token_seconds": 3.76,
         "methodology": "v3",
-        "output_tps": 54,
+        "output_tps": 53,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -152,8 +156,9 @@
         "cache_write": "20",
         "currency": "CNY",
         "input": "20",
-        "observed_at": "2026-12-17T05:26:13.937350996Z",
+        "observed_at": "2026-12-06T13:55:50.2582019Z",
         "output": "100",
+        "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
           "cache_read": "0.297978",
@@ -191,7 +196,8 @@
           "reference:models-dev"
         ],
         "structured_outputs": true
-      }
+      },
+      "stale": true
     },
     {
       "basis": "official",
@@ -199,19 +205,20 @@
       "legacy": false,
       "performance": {
         "aa_slug": "kimi-k2-7-code",
-        "checked_at": "2026-12-17T05:26:40.878544464Z",
-        "first_answer_token_seconds": 21.84,
-        "first_token_seconds": 6.27,
+        "checked_at": "2026-12-17T22:57:44.205315281Z",
+        "first_answer_token_seconds": 22.03,
+        "first_token_seconds": 6.23,
         "methodology": "v3",
-        "output_tps": 85,
+        "output_tps": 86,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "1.3",
         "currency": "CNY",
         "input": "6.5",
-        "observed_at": "2026-12-17T05:26:14.09798137Z",
+        "observed_at": "2026-12-06T13:55:50.2582019Z",
         "output": "27",
+        "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
           "cache_read": "0.193686",
@@ -242,7 +249,8 @@
           "reference:models-dev"
         ],
         "structured_outputs": true
-      }
+      },
+      "stale": true
     },
     {
       "basis": "official",
@@ -252,8 +260,9 @@
         "cache_read": "2.6",
         "currency": "CNY",
         "input": "13",
-        "observed_at": "2026-12-17T05:26:14.257273937Z",
+        "observed_at": "2026-12-06T13:55:50.2587317Z",
         "output": "54",
+        "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
           "cache_read": "0.387372",
@@ -283,7 +292,8 @@
           "reference:models-dev"
         ],
         "structured_outputs": true
-      }
+      },
+      "stale": true
     },
     {
       "basis": "official",
@@ -291,39 +301,40 @@
       "legacy": false,
       "performance": {
         "aa_slug": "kimi-k2-6-non-reasoning",
-        "checked_at": "2026-12-17T05:26:40.878544464Z",
+        "checked_at": "2026-12-17T22:57:44.205315281Z",
         "effort": "non_reasoning",
         "effort_label": "Non-reasoning",
         "efforts": [
           {
             "effort": "non_reasoning",
-            "first_answer_token_seconds": 6.39,
-            "first_token_seconds": 6.39,
+            "first_answer_token_seconds": 6.4,
+            "first_token_seconds": 6.4,
             "label": "Non-reasoning",
-            "output_tps": 48,
+            "output_tps": 51,
             "slug": "kimi-k2-6-non-reasoning"
           },
           {
             "effort": "reasoning",
-            "first_answer_token_seconds": 65.87,
-            "first_token_seconds": 8.68,
+            "first_answer_token_seconds": 57.28,
+            "first_token_seconds": 7.39,
             "label": "Reasoning",
-            "output_tps": 57,
+            "output_tps": 62,
             "slug": "kimi-k2-6"
           }
         ],
-        "first_answer_token_seconds": 6.39,
-        "first_token_seconds": 6.39,
+        "first_answer_token_seconds": 6.4,
+        "first_token_seconds": 6.4,
         "methodology": "v3",
-        "output_tps": 48,
+        "output_tps": 51,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "1.1",
         "currency": "CNY",
         "input": "6.5",
-        "observed_at": "2026-12-17T05:26:14.391341858Z",
+        "observed_at": "2026-12-06T13:55:50.2587317Z",
         "output": "27",
+        "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
           "cache_read": "0.163888",
@@ -354,7 +365,8 @@
           "reference:models-dev"
         ],
         "structured_outputs": true
-      }
+      },
+      "stale": true
     },
     {
       "basis": "official",
@@ -363,9 +375,9 @@
       "legacy": true,
       "performance": {
         "aa_slug": "kimi-k2-thinking",
-        "checked_at": "2026-12-17T05:26:40.878544464Z",
-        "first_answer_token_seconds": 13.46,
-        "first_token_seconds": 2.55,
+        "checked_at": "2026-12-17T22:57:44.205315281Z",
+        "first_answer_token_seconds": 16,
+        "first_token_seconds": 2.58,
         "methodology": "v3",
         "output_tps": 133,
         "source": "artificial-analysis"
@@ -393,31 +405,31 @@
       "legacy": true,
       "performance": {
         "aa_slug": "kimi-k2-5",
-        "checked_at": "2026-12-17T05:26:40.878544464Z",
+        "checked_at": "2026-12-17T22:57:44.205315281Z",
         "effort": "reasoning",
         "effort_label": "Reasoning",
         "efforts": [
           {
             "effort": "non_reasoning",
-            "first_answer_token_seconds": 2.77,
-            "first_token_seconds": 2.77,
+            "first_answer_token_seconds": 2.72,
+            "first_token_seconds": 2.72,
             "label": "Non-reasoning",
-            "output_tps": 160,
+            "output_tps": 158,
             "slug": "kimi-k2-5-non-reasoning"
           },
           {
             "effort": "reasoning",
-            "first_answer_token_seconds": 83.75,
-            "first_token_seconds": 2.51,
+            "first_answer_token_seconds": 71.86,
+            "first_token_seconds": 2.49,
             "label": "Reasoning",
-            "output_tps": 52,
+            "output_tps": 54,
             "slug": "kimi-k2-5"
           }
         ],
-        "first_answer_token_seconds": 83.75,
-        "first_token_seconds": 2.51,
+        "first_answer_token_seconds": 71.86,
+        "first_token_seconds": 2.49,
         "methodology": "v3",
-        "output_tps": 52,
+        "output_tps": 54,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -493,7 +505,7 @@
         }
       },
       "publisher": "moonshot-kimi",
-      "released_at": "2025-08",
+      "released_at": "2025-07-11",
       "source_id": "moonshot-kimi"
     },
     {

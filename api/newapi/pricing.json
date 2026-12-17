@@ -257,23 +257,6 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.446967 + c * 2.234837 + cr * 0.022348)",
-      "billing_mode": "tiered_expr",
-      "cache_ratio": 0.05,
-      "completion_ratio": 5,
-      "enable_groups": [
-        "default"
-      ],
-      "model_name": "Coze-2.2-turbo",
-      "model_price": 0,
-      "model_ratio": 0.223484,
-      "owner_by": "bytedance-ark",
-      "quota_type": 0,
-      "supported_endpoint_types": [
-        "openai"
-      ]
-    },
-    {
       "billing_expr": "tier(\"standard\", p * 0.104292 + c * 0)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 0,
@@ -392,23 +375,6 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.446967 + c * 2.234837 + cr * 0.022348)",
-      "billing_mode": "tiered_expr",
-      "cache_ratio": 0.05,
-      "completion_ratio": 5,
-      "enable_groups": [
-        "default"
-      ],
-      "model_name": "Doubao-Seed-2.2-turbo",
-      "model_price": 0,
-      "model_ratio": 0.223484,
-      "owner_by": "bytedance-ark",
-      "quota_type": 0,
-      "supported_endpoint_types": [
-        "openai"
-      ]
-    },
-    {
       "billing_expr": "tier(\"standard\", p * 0.119191 + c * 0.297978 + cr * 0.023838)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.2,
@@ -426,16 +392,16 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.446967 + c * 2.234837 + cr * 0.022348)",
+      "billing_expr": "tier(\"standard\", p * 0.893935 + c * 4.469673 + cr * 0.178787)",
       "billing_mode": "tiered_expr",
-      "cache_ratio": 0.05,
+      "cache_ratio": 0.2,
       "completion_ratio": 5,
       "enable_groups": [
         "default"
       ],
       "model_name": "Doubao-Seed-Evolving",
       "model_price": 0,
-      "model_ratio": 0.223484,
+      "model_ratio": 0.446967,
       "owner_by": "bytedance-ark",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -7721,6 +7687,42 @@
       "model_name": "ministral-8b-2512",
       "model_price": 0,
       "model_ratio": 0.075,
+      "owner_by": "mistral",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 0.21 + c * 0.6 + cr * 0.025)",
+      "billing_mode": "tiered_expr",
+      "cache_ratio": 0.119048,
+      "completion_ratio": 2.857143,
+      "description": "Mistral 5 Flash",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "mistral-5-flash",
+      "model_price": 0,
+      "model_ratio": 0.105,
+      "owner_by": "mistral",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 0.105 + c * 0.3 + cr * 0.0125)",
+      "billing_mode": "tiered_expr",
+      "cache_ratio": 0.119048,
+      "completion_ratio": 2.857143,
+      "description": "Mistral 5 Nano",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "mistral-5-nano",
+      "model_price": 0,
+      "model_ratio": 0.0525,
       "owner_by": "mistral",
       "quota_type": 0,
       "supported_endpoint_types": [
