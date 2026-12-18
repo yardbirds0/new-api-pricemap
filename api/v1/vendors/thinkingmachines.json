@@ -3,10 +3,10 @@
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.7119",
+    "rate": "6.713",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-17T22:57:45Z",
+  "generated_at": "2026-12-18T22:56:47Z",
   "models": [
     {
       "basis": "official",
@@ -15,18 +15,18 @@
       "legacy": false,
       "performance": {
         "aa_slug": "inkling-2-mini",
-        "checked_at": "2026-12-17T22:57:44.205315281Z",
-        "first_answer_token_seconds": 67.7,
-        "first_token_seconds": 2.09,
+        "checked_at": "2026-12-18T22:56:46.391278737Z",
+        "first_answer_token_seconds": 68.68,
+        "first_token_seconds": 2.19,
         "methodology": "v3",
-        "output_tps": 96,
+        "output_tps": 91,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.015",
         "currency": "USD",
         "input": "0.15",
-        "observed_at": "2026-12-17T22:56:18.519125195Z",
+        "observed_at": "2026-12-18T22:56:19.109950877Z",
         "output": "0.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -46,7 +46,7 @@
           "text",
           "image"
         ],
-        "max_output_tokens": 943718,
+        "max_output_tokens": 65536,
         "output_modalities": [
           "text"
         ],
@@ -64,18 +64,18 @@
       "legacy": false,
       "performance": {
         "aa_slug": "inkling-2-small",
-        "checked_at": "2026-12-17T22:57:44.205315281Z",
-        "first_answer_token_seconds": 32.28,
-        "first_token_seconds": 0.88,
+        "checked_at": "2026-12-18T22:56:46.391278737Z",
+        "first_answer_token_seconds": 34.92,
+        "first_token_seconds": 0.85,
         "methodology": "v3",
-        "output_tps": 134,
+        "output_tps": 138,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.03",
         "currency": "USD",
         "input": "0.3",
-        "observed_at": "2026-12-17T22:56:18.51884768Z",
+        "observed_at": "2026-12-18T22:56:19.094284522Z",
         "output": "1",
         "unit": "per_1m_tokens",
         "usd": {
@@ -111,39 +111,39 @@
       "id": "Inkling-Small",
       "legacy": false,
       "performance": {
-        "aa_slug": "inkling-small-high",
-        "checked_at": "2026-12-17T22:57:44.205315281Z",
-        "effort": "high",
-        "effort_label": "High",
+        "aa_slug": "inkling-small",
+        "checked_at": "2026-12-18T22:56:46.391278737Z",
+        "effort": "default",
+        "effort_label": "Default",
         "efforts": [
           {
             "effort": "default",
-            "first_answer_token_seconds": 13.05,
-            "first_token_seconds": 1.4,
+            "first_answer_token_seconds": 10.88,
+            "first_token_seconds": 1.28,
             "label": "Default",
-            "output_tps": 156,
+            "output_tps": 152,
             "slug": "inkling-small"
           },
           {
             "effort": "high",
-            "first_answer_token_seconds": 9.63,
-            "first_token_seconds": 1.37,
+            "first_answer_token_seconds": 8.84,
+            "first_token_seconds": 1.34,
             "label": "High",
-            "output_tps": 137,
+            "output_tps": 132,
             "slug": "inkling-small-high"
           }
         ],
-        "first_answer_token_seconds": 9.63,
-        "first_token_seconds": 1.37,
+        "first_answer_token_seconds": 10.88,
+        "first_token_seconds": 1.28,
         "methodology": "v3",
-        "output_tps": 137,
+        "output_tps": 152,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.116",
         "currency": "USD",
         "input": "0.58",
-        "observed_at": "2026-12-17T22:56:18.570628525Z",
+        "observed_at": "2026-12-18T22:56:19.224092211Z",
         "output": "1.44",
         "unit": "per_1m_tokens",
         "usd": {
@@ -180,32 +180,14 @@
       "id": "Inkling",
       "legacy": false,
       "performance": {
-        "aa_slug": "inkling-high",
-        "checked_at": "2026-12-17T22:57:44.205315281Z",
-        "effort": "high",
-        "effort_label": "High",
-        "efforts": [
-          {
-            "effort": "high",
-            "first_answer_token_seconds": 16.13,
-            "first_token_seconds": 3.26,
-            "label": "High",
-            "output_tps": 56,
-            "slug": "inkling-high"
-          },
-          {
-            "effort": "xhigh",
-            "first_answer_token_seconds": 24.29,
-            "first_token_seconds": 3.75,
-            "label": "Xhigh",
-            "output_tps": 61,
-            "slug": "inkling"
-          }
-        ],
-        "first_answer_token_seconds": 16.13,
-        "first_token_seconds": 3.26,
+        "aa_slug": "inkling",
+        "checked_at": "2026-12-18T22:56:46.391278737Z",
+        "effort": "xhigh",
+        "effort_label": "Xhigh",
+        "first_answer_token_seconds": 14.43,
+        "first_token_seconds": 1.02,
         "methodology": "v3",
-        "output_tps": 56,
+        "output_tps": 140,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -255,7 +237,7 @@
         "cache_read": "0.015",
         "currency": "USD",
         "input": "0.15",
-        "observed_at": "2026-12-17T22:56:18.570389742Z",
+        "observed_at": "2026-12-18T22:56:19.207936752Z",
         "output": "0.5",
         "unit": "per_1m_tokens",
         "usd": {
