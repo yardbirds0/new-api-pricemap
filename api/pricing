@@ -1,7 +1,7 @@
 {
   "data": [
     {
-      "billing_expr": "tier(\"standard\", p * 0.297929 + c * 2.979294)",
+      "billing_expr": "tier(\"standard\", p * 0.298049 + c * 2.980493)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 10,
       "enable_groups": [
@@ -9,7 +9,7 @@
       ],
       "model_name": "Baichuan-M2",
       "model_price": 0,
-      "model_ratio": 0.148965,
+      "model_ratio": 0.149025,
       "owner_by": "baichuan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -17,7 +17,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 1.489647 + c * 4.468941)",
+      "billing_expr": "tier(\"standard\", p * 1.490246 + c * 4.470739)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 3,
       "enable_groups": [
@@ -25,7 +25,7 @@
       ],
       "model_name": "Baichuan-M2-Plus",
       "model_price": 0,
-      "model_ratio": 0.744823,
+      "model_ratio": 0.745123,
       "owner_by": "baichuan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -33,7 +33,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 1.489647 + c * 4.468941)",
+      "billing_expr": "tier(\"standard\", p * 1.490246 + c * 4.470739)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 3,
       "enable_groups": [
@@ -41,7 +41,7 @@
       ],
       "model_name": "Baichuan-M3",
       "model_price": 0,
-      "model_ratio": 0.744823,
+      "model_ratio": 0.745123,
       "owner_by": "baichuan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -49,7 +49,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.744823 + c * 1.340682)",
+      "billing_expr": "tier(\"standard\", p * 0.745123 + c * 1.341222)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 1.8,
       "enable_groups": [
@@ -57,7 +57,7 @@
       ],
       "model_name": "Baichuan-M3-Plus",
       "model_price": 0,
-      "model_ratio": 0.372412,
+      "model_ratio": 0.372562,
       "owner_by": "baichuan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -65,7 +65,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 1.47475 + c * 1.47475)",
+      "billing_expr": "tier(\"standard\", p * 1.475344 + c * 1.475344)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 1,
       "enable_groups": [
@@ -73,7 +73,7 @@
       ],
       "model_name": "Baichuan-NPC-Lite",
       "model_price": 0,
-      "model_ratio": 0.737375,
+      "model_ratio": 0.737672,
       "owner_by": "baichuan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -81,7 +81,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 2.23447 + c * 2.23447)",
+      "billing_expr": "tier(\"standard\", p * 2.23537 + c * 2.23537)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 1,
       "enable_groups": [
@@ -89,7 +89,7 @@
       ],
       "model_name": "Baichuan-NPC-Turbo",
       "model_price": 0,
-      "model_ratio": 1.117235,
+      "model_ratio": 1.117685,
       "owner_by": "baichuan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -97,7 +97,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.074482 + c * 0)",
+      "billing_expr": "tier(\"standard\", p * 0.074512 + c * 0)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 0,
       "enable_groups": [
@@ -105,7 +105,7 @@
       ],
       "model_name": "Baichuan-Text-Embedding",
       "model_price": 0,
-      "model_ratio": 0.037241,
+      "model_ratio": 0.037256,
       "owner_by": "baichuan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -113,7 +113,7 @@
       ]
     },
     {
-      "billing_expr": "hour(\"Asia/Shanghai\") \u003e= 8 ? tier(\"peak\", p * 2.979294 + c * 2.979294) : tier(\"off_peak\", p * 1.489647 + c * 1.489647)",
+      "billing_expr": "hour(\"Asia/Shanghai\") \u003e= 8 ? tier(\"peak\", p * 2.980493 + c * 2.980493) : tier(\"off_peak\", p * 1.490246 + c * 1.490246)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 1,
       "enable_groups": [
@@ -121,7 +121,7 @@
       ],
       "model_name": "Baichuan2-53B",
       "model_price": 0,
-      "model_ratio": 1.489647,
+      "model_ratio": 1.490246,
       "owner_by": "baichuan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -129,7 +129,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 1.191718 + c * 1.191718)",
+      "billing_expr": "tier(\"standard\", p * 1.192197 + c * 1.192197)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 1,
       "enable_groups": [
@@ -137,7 +137,7 @@
       ],
       "model_name": "Baichuan2-Turbo",
       "model_price": 0,
-      "model_ratio": 0.595859,
+      "model_ratio": 0.596099,
       "owner_by": "baichuan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -145,7 +145,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 2.383435 + c * 2.383435)",
+      "billing_expr": "tier(\"standard\", p * 2.384394 + c * 2.384394)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 1,
       "enable_groups": [
@@ -153,7 +153,7 @@
       ],
       "model_name": "Baichuan2-Turbo-192k",
       "model_price": 0,
-      "model_ratio": 1.191718,
+      "model_ratio": 1.192197,
       "owner_by": "baichuan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -161,7 +161,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 1.787576 + c * 1.787576)",
+      "billing_expr": "tier(\"standard\", p * 1.788296 + c * 1.788296)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 1,
       "enable_groups": [
@@ -169,7 +169,7 @@
       ],
       "model_name": "Baichuan3-Turbo",
       "model_price": 0,
-      "model_ratio": 0.893788,
+      "model_ratio": 0.894148,
       "owner_by": "baichuan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -177,7 +177,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 3.575153 + c * 3.575153)",
+      "billing_expr": "tier(\"standard\", p * 3.576591 + c * 3.576591)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 1,
       "enable_groups": [
@@ -185,7 +185,7 @@
       ],
       "model_name": "Baichuan3-Turbo-128k",
       "model_price": 0,
-      "model_ratio": 1.787576,
+      "model_ratio": 1.788296,
       "owner_by": "baichuan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -193,7 +193,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 14.89647 + c * 14.89647)",
+      "billing_expr": "tier(\"standard\", p * 14.902463 + c * 14.902463)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 1,
       "enable_groups": [
@@ -201,7 +201,7 @@
       ],
       "model_name": "Baichuan4",
       "model_price": 0,
-      "model_ratio": 7.448235,
+      "model_ratio": 7.451232,
       "owner_by": "baichuan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -209,7 +209,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.145985 + c * 0.145985)",
+      "billing_expr": "tier(\"standard\", p * 0.146044 + c * 0.146044)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 1,
       "enable_groups": [
@@ -217,7 +217,7 @@
       ],
       "model_name": "Baichuan4-Air",
       "model_price": 0,
-      "model_ratio": 0.072993,
+      "model_ratio": 0.073022,
       "owner_by": "baichuan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -225,7 +225,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 2.23447 + c * 2.23447)",
+      "billing_expr": "tier(\"standard\", p * 2.23537 + c * 2.23537)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 1,
       "enable_groups": [
@@ -233,7 +233,7 @@
       ],
       "model_name": "Baichuan4-Turbo",
       "model_price": 0,
-      "model_ratio": 1.117235,
+      "model_ratio": 1.117685,
       "owner_by": "baichuan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -241,7 +241,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.014896 + c * 0.014896)",
+      "billing_expr": "tier(\"standard\", p * 0.014902 + c * 0.014902)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 1,
       "enable_groups": [
@@ -249,7 +249,7 @@
       ],
       "model_name": "CodeGeeX-4",
       "model_price": 0,
-      "model_ratio": 0.00744823,
+      "model_ratio": 0.00745123,
       "owner_by": "zhipu",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -257,24 +257,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.446894 + c * 2.23447 + cr * 0.022345)",
-      "billing_mode": "tiered_expr",
-      "cache_ratio": 0.05,
-      "completion_ratio": 5,
-      "enable_groups": [
-        "default"
-      ],
-      "model_name": "Coze-2.2-turbo",
-      "model_price": 0,
-      "model_ratio": 0.223447,
-      "owner_by": "bytedance-ark",
-      "quota_type": 0,
-      "supported_endpoint_types": [
-        "openai"
-      ]
-    },
-    {
-      "billing_expr": "tier(\"standard\", p * 0.104275 + c * 0)",
+      "billing_expr": "tier(\"standard\", p * 0.104317 + c * 0)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 0,
       "enable_groups": [
@@ -282,7 +265,7 @@
       ],
       "model_name": "Doubao-Embedding-Vision",
       "model_price": 0,
-      "model_ratio": 0.052138,
+      "model_ratio": 0.052159,
       "owner_by": "bytedance-ark",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -290,7 +273,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.089379 + c * 0.536273 + cr * 0.017876)",
+      "billing_expr": "tier(\"standard\", p * 0.089415 + c * 0.536489 + cr * 0.017883)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.2,
       "completion_ratio": 6,
@@ -299,7 +282,7 @@
       ],
       "model_name": "Doubao-Seed-2.0-lite",
       "model_price": 0,
-      "model_ratio": 0.044689,
+      "model_ratio": 0.044707,
       "owner_by": "bytedance-ark",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -307,7 +290,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.029793 + c * 0.297929 + cr * 0.00595859)",
+      "billing_expr": "tier(\"standard\", p * 0.029805 + c * 0.298049 + cr * 0.00596099)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.2,
       "completion_ratio": 10,
@@ -316,7 +299,7 @@
       ],
       "model_name": "Doubao-Seed-2.0-mini",
       "model_price": 0,
-      "model_ratio": 0.014896,
+      "model_ratio": 0.014902,
       "owner_by": "bytedance-ark",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -324,7 +307,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.476687 + c * 2.383435 + cr * 0.095337)",
+      "billing_expr": "tier(\"standard\", p * 0.476879 + c * 2.384394 + cr * 0.095376)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.2,
       "completion_ratio": 5,
@@ -333,7 +316,7 @@
       ],
       "model_name": "Doubao-Seed-2.0-pro",
       "model_price": 0,
-      "model_ratio": 0.238344,
+      "model_ratio": 0.238439,
       "owner_by": "bytedance-ark",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -341,7 +324,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.119172 + c * 0.402205 + cr * 0.023834)",
+      "billing_expr": "tier(\"standard\", p * 0.11922 + c * 0.402367 + cr * 0.023844)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.2,
       "completion_ratio": 3.375,
@@ -350,7 +333,7 @@
       ],
       "model_name": "Doubao-Seed-2.1-lite",
       "model_price": 0,
-      "model_ratio": 0.059586,
+      "model_ratio": 0.05961,
       "owner_by": "bytedance-ark",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -358,7 +341,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.893788 + c * 4.468941 + cr * 0.178758)",
+      "billing_expr": "tier(\"standard\", p * 0.894148 + c * 4.470739 + cr * 0.17883)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.2,
       "completion_ratio": 5,
@@ -367,7 +350,7 @@
       ],
       "model_name": "Doubao-Seed-2.1-pro",
       "model_price": 0,
-      "model_ratio": 0.446894,
+      "model_ratio": 0.447074,
       "owner_by": "bytedance-ark",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -375,7 +358,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.446894 + c * 2.23447 + cr * 0.089379)",
+      "billing_expr": "tier(\"standard\", p * 0.447074 + c * 2.23537 + cr * 0.089415)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.2,
       "completion_ratio": 5,
@@ -384,7 +367,7 @@
       ],
       "model_name": "Doubao-Seed-2.1-turbo",
       "model_price": 0,
-      "model_ratio": 0.223447,
+      "model_ratio": 0.223537,
       "owner_by": "bytedance-ark",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -392,24 +375,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.446894 + c * 2.23447 + cr * 0.022345)",
-      "billing_mode": "tiered_expr",
-      "cache_ratio": 0.05,
-      "completion_ratio": 5,
-      "enable_groups": [
-        "default"
-      ],
-      "model_name": "Doubao-Seed-2.2-turbo",
-      "model_price": 0,
-      "model_ratio": 0.223447,
-      "owner_by": "bytedance-ark",
-      "quota_type": 0,
-      "supported_endpoint_types": [
-        "openai"
-      ]
-    },
-    {
-      "billing_expr": "tier(\"standard\", p * 0.119172 + c * 0.297929 + cr * 0.023834)",
+      "billing_expr": "tier(\"standard\", p * 0.11922 + c * 0.298049 + cr * 0.023844)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.2,
       "completion_ratio": 2.5,
@@ -418,7 +384,7 @@
       ],
       "model_name": "Doubao-Seed-Character",
       "model_price": 0,
-      "model_ratio": 0.059586,
+      "model_ratio": 0.05961,
       "owner_by": "bytedance-ark",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -426,16 +392,16 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.446894 + c * 2.23447 + cr * 0.022345)",
+      "billing_expr": "tier(\"standard\", p * 0.894148 + c * 4.470739 + cr * 0.17883)",
       "billing_mode": "tiered_expr",
-      "cache_ratio": 0.05,
+      "cache_ratio": 0.2,
       "completion_ratio": 5,
       "enable_groups": [
         "default"
       ],
       "model_name": "Doubao-Seed-Evolving",
       "model_price": 0,
-      "model_ratio": 0.223447,
+      "model_ratio": 0.447074,
       "owner_by": "bytedance-ark",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -443,7 +409,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.178758 + c * 0.536273)",
+      "billing_expr": "tier(\"standard\", p * 0.17883 + c * 0.536489)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 3,
       "enable_groups": [
@@ -451,7 +417,7 @@
       ],
       "model_name": "Doubao-Seed-Translation",
       "model_price": 0,
-      "model_ratio": 0.089379,
+      "model_ratio": 0.089415,
       "owner_by": "bytedance-ark",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -459,7 +425,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.119172 + c * 0.297929)",
+      "billing_expr": "tier(\"standard\", p * 0.11922 + c * 0.298049)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 2.5,
       "enable_groups": [
@@ -467,7 +433,7 @@
       ],
       "model_name": "ERNIE-3.5-128K",
       "model_price": 0,
-      "model_ratio": 0.059586,
+      "model_ratio": 0.05961,
       "owner_by": "baidu-qianfan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -475,7 +441,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.119172 + c * 0.297929)",
+      "billing_expr": "tier(\"standard\", p * 0.11922 + c * 0.298049)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 2.5,
       "enable_groups": [
@@ -483,7 +449,7 @@
       ],
       "model_name": "ERNIE-3.5-8K",
       "model_price": 0,
-      "model_ratio": 0.059586,
+      "model_ratio": 0.05961,
       "owner_by": "baidu-qianfan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -491,7 +457,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.595859 + c * 2.383435)",
+      "billing_expr": "tier(\"standard\", p * 0.596099 + c * 2.384394)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 4,
       "enable_groups": [
@@ -499,7 +465,7 @@
       ],
       "model_name": "ERNIE-4.0-8K",
       "model_price": 0,
-      "model_ratio": 0.297929,
+      "model_ratio": 0.298049,
       "owner_by": "baidu-qianfan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -507,7 +473,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.446894 + c * 1.340682)",
+      "billing_expr": "tier(\"standard\", p * 0.447074 + c * 1.341222)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 3,
       "enable_groups": [
@@ -515,7 +481,7 @@
       ],
       "model_name": "ERNIE-4.0-Turbo-128K",
       "model_price": 0,
-      "model_ratio": 0.223447,
+      "model_ratio": 0.223537,
       "owner_by": "baidu-qianfan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -523,7 +489,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.446894 + c * 1.340682)",
+      "billing_expr": "tier(\"standard\", p * 0.447074 + c * 1.341222)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 3,
       "enable_groups": [
@@ -531,7 +497,7 @@
       ],
       "model_name": "ERNIE-4.0-Turbo-8K",
       "model_price": 0,
-      "model_ratio": 0.223447,
+      "model_ratio": 0.223537,
       "owner_by": "baidu-qianfan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -539,7 +505,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.119172 + c * 0.476687)",
+      "billing_expr": "tier(\"standard\", p * 0.11922 + c * 0.476879)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 4,
       "enable_groups": [
@@ -547,7 +513,7 @@
       ],
       "model_name": "ERNIE-4.5-Turbo-128K",
       "model_price": 0,
-      "model_ratio": 0.059586,
+      "model_ratio": 0.05961,
       "owner_by": "baidu-qianfan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -555,7 +521,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.119172 + c * 0.476687)",
+      "billing_expr": "tier(\"standard\", p * 0.11922 + c * 0.476879)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 4,
       "enable_groups": [
@@ -563,7 +529,7 @@
       ],
       "model_name": "ERNIE-4.5-Turbo-32K",
       "model_price": 0,
-      "model_ratio": 0.059586,
+      "model_ratio": 0.05961,
       "owner_by": "baidu-qianfan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -571,7 +537,7 @@
       ]
     },
     {
-      "billing_expr": "hour(\"Asia/Shanghai\") \u003e= 8 \u0026\u0026 hour(\"Asia/Shanghai\") \u003c 22 ? tier(\"peak\", p * 0.297929 + c * 1.191718 + cr * 0.029793) : tier(\"off_peak\", p * 0.148965 + c * 0.595859 + cr * 0.014896)",
+      "billing_expr": "hour(\"Asia/Shanghai\") \u003e= 8 \u0026\u0026 hour(\"Asia/Shanghai\") \u003c 22 ? tier(\"peak\", p * 0.298049 + c * 1.192197 + cr * 0.029805) : tier(\"off_peak\", p * 0.149025 + c * 0.596099 + cr * 0.014902)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.1,
       "completion_ratio": 4,
@@ -581,7 +547,7 @@
       ],
       "model_name": "ERNIE-5.5-Flash-Preview",
       "model_price": 0,
-      "model_ratio": 0.148965,
+      "model_ratio": 0.149025,
       "owner_by": "baidu-qianfan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -589,7 +555,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 1.191718 + c * 4.171011 + cr * 0.119172)",
+      "billing_expr": "tier(\"standard\", p * 1.192197 + c * 4.17269 + cr * 0.11922)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.1,
       "completion_ratio": 3.5,
@@ -599,7 +565,7 @@
       ],
       "model_name": "ERNIE-Light-DT-1.0",
       "model_price": 0,
-      "model_ratio": 0.595859,
+      "model_ratio": 0.596099,
       "owner_by": "baidu-qianfan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -639,7 +605,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.148965 + c * 0.595859)",
+      "billing_expr": "tier(\"standard\", p * 0.149025 + c * 0.596099)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 4,
       "enable_groups": [
@@ -647,7 +613,7 @@
       ],
       "model_name": "ERNIE-X1-Turbo-32K",
       "model_price": 0,
-      "model_ratio": 0.074482,
+      "model_ratio": 0.074512,
       "owner_by": "baidu-qianfan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -655,7 +621,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.074482 + c * 0)",
+      "billing_expr": "tier(\"standard\", p * 0.074512 + c * 0)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 0,
       "enable_groups": [
@@ -663,7 +629,7 @@
       ],
       "model_name": "Embedding-2",
       "model_price": 0,
-      "model_ratio": 0.037241,
+      "model_ratio": 0.037256,
       "owner_by": "zhipu",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -671,7 +637,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.074482 + c * 0)",
+      "billing_expr": "tier(\"standard\", p * 0.074512 + c * 0)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 0,
       "enable_groups": [
@@ -679,7 +645,7 @@
       ],
       "model_name": "Embedding-3",
       "model_price": 0,
-      "model_ratio": 0.037241,
+      "model_ratio": 0.037256,
       "owner_by": "zhipu",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -687,7 +653,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.074482 + c * 0)",
+      "billing_expr": "tier(\"standard\", p * 0.074512 + c * 0)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 0,
       "enable_groups": [
@@ -695,7 +661,7 @@
       ],
       "model_name": "Embedding-V1",
       "model_price": 0,
-      "model_ratio": 0.037241,
+      "model_ratio": 0.037256,
       "owner_by": "baidu-qianfan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -703,7 +669,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.148965 + c * 0.148965)",
+      "billing_expr": "tier(\"standard\", p * 0.149025 + c * 0.149025)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 1,
       "enable_groups": [
@@ -711,7 +677,7 @@
       ],
       "model_name": "GLM-3-Turbo",
       "model_price": 0,
-      "model_ratio": 0.074482,
+      "model_ratio": 0.074512,
       "owner_by": "zhipu",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -719,7 +685,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 14.89647 + c * 14.89647)",
+      "billing_expr": "tier(\"standard\", p * 14.902463 + c * 14.902463)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 1,
       "description": "GLM-4 (Classic)",
@@ -728,7 +694,7 @@
       ],
       "model_name": "GLM-4",
       "model_price": 0,
-      "model_ratio": 7.448235,
+      "model_ratio": 7.451232,
       "owner_by": "zhipu",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -736,7 +702,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 14.89647 + c * 14.89647)",
+      "billing_expr": "tier(\"standard\", p * 14.902463 + c * 14.902463)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 1,
       "enable_groups": [
@@ -744,7 +710,7 @@
       ],
       "model_name": "GLM-4-0520",
       "model_price": 0,
-      "model_ratio": 7.448235,
+      "model_ratio": 7.451232,
       "owner_by": "zhipu",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -752,7 +718,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.074482 + c * 0.074482)",
+      "billing_expr": "tier(\"standard\", p * 0.074512 + c * 0.074512)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 1,
       "enable_groups": [
@@ -760,7 +726,7 @@
       ],
       "model_name": "GLM-4-Air",
       "model_price": 0,
-      "model_ratio": 0.037241,
+      "model_ratio": 0.037256,
       "owner_by": "zhipu",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -768,7 +734,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.074482 + c * 0.074482 + cr * 0.037241)",
+      "billing_expr": "tier(\"standard\", p * 0.074512 + c * 0.074512 + cr * 0.037256)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.5,
       "completion_ratio": 1,
@@ -777,7 +743,7 @@
       ],
       "model_name": "GLM-4-Air-250414",
       "model_price": 0,
-      "model_ratio": 0.037241,
+      "model_ratio": 0.037256,
       "owner_by": "zhipu",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -785,7 +751,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 1.489647 + c * 1.489647)",
+      "billing_expr": "tier(\"standard\", p * 1.490246 + c * 1.490246)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 1,
       "enable_groups": [
@@ -793,7 +759,7 @@
       ],
       "model_name": "GLM-4-AirX",
       "model_price": 0,
-      "model_ratio": 0.744823,
+      "model_ratio": 0.745123,
       "owner_by": "zhipu",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -801,7 +767,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.744823 + c * 0.744823)",
+      "billing_expr": "tier(\"standard\", p * 0.745123 + c * 0.745123)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 1,
       "enable_groups": [
@@ -809,7 +775,7 @@
       ],
       "model_name": "GLM-4-Assistant",
       "model_price": 0,
-      "model_ratio": 0.372412,
+      "model_ratio": 0.372562,
       "owner_by": "zhipu",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -849,7 +815,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.014896 + c * 0.014896 + cr * 0.00744823)",
+      "billing_expr": "tier(\"standard\", p * 0.014902 + c * 0.014902 + cr * 0.00745123)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.5,
       "completion_ratio": 1,
@@ -858,7 +824,7 @@
       ],
       "model_name": "GLM-4-FlashX-250414",
       "model_price": 0,
-      "model_ratio": 0.00744823,
+      "model_ratio": 0.00745123,
       "owner_by": "zhipu",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -866,7 +832,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.148965 + c * 0.148965 + cr * 0.074482)",
+      "billing_expr": "tier(\"standard\", p * 0.149025 + c * 0.149025 + cr * 0.074512)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.5,
       "completion_ratio": 1,
@@ -875,7 +841,7 @@
       ],
       "model_name": "GLM-4-Long",
       "model_price": 0,
-      "model_ratio": 0.074482,
+      "model_ratio": 0.074512,
       "owner_by": "zhipu",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -883,7 +849,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.744823 + c * 0.744823 + cr * 0.372412)",
+      "billing_expr": "tier(\"standard\", p * 0.745123 + c * 0.745123 + cr * 0.372562)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.5,
       "completion_ratio": 1,
@@ -892,7 +858,7 @@
       ],
       "model_name": "GLM-4-Plus",
       "model_price": 0,
-      "model_ratio": 0.372412,
+      "model_ratio": 0.372562,
       "owner_by": "zhipu",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -916,7 +882,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.297929 + c * 0.297929)",
+      "billing_expr": "tier(\"standard\", p * 0.298049 + c * 0.298049)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 1,
       "enable_groups": [
@@ -924,7 +890,7 @@
       ],
       "model_name": "GLM-4.1V-Thinking-FlashX",
       "model_price": 0,
-      "model_ratio": 0.148965,
+      "model_ratio": 0.149025,
       "owner_by": "zhipu",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -932,7 +898,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.297929 + c * 1.191718 + cr * 0.059586)",
+      "billing_expr": "tier(\"standard\", p * 0.298049 + c * 1.192197 + cr * 0.05961)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.2,
       "completion_ratio": 4,
@@ -941,7 +907,7 @@
       ],
       "model_name": "GLM-4.5",
       "model_price": 0,
-      "model_ratio": 0.148965,
+      "model_ratio": 0.149025,
       "owner_by": "zhipu",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -949,7 +915,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.119172 + c * 0.297929 + cr * 0.023834)",
+      "billing_expr": "tier(\"standard\", p * 0.11922 + c * 0.298049 + cr * 0.023844)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.2,
       "completion_ratio": 2.5,
@@ -958,7 +924,7 @@
       ],
       "model_name": "GLM-4.5-Air",
       "model_price": 0,
-      "model_ratio": 0.059586,
+      "model_ratio": 0.05961,
       "owner_by": "zhipu",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -966,7 +932,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.297929 + c * 0.893788 + cr * 0.059586)",
+      "billing_expr": "tier(\"standard\", p * 0.298049 + c * 0.894148 + cr * 0.05961)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.2,
       "completion_ratio": 3,
@@ -975,7 +941,7 @@
       ],
       "model_name": "GLM-4.5V",
       "model_price": 0,
-      "model_ratio": 0.148965,
+      "model_ratio": 0.149025,
       "owner_by": "zhipu",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -983,7 +949,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.297929 + c * 1.191718 + cr * 0.059586)",
+      "billing_expr": "tier(\"standard\", p * 0.298049 + c * 1.192197 + cr * 0.05961)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.2,
       "completion_ratio": 4,
@@ -992,7 +958,7 @@
       ],
       "model_name": "GLM-4.6",
       "model_price": 0,
-      "model_ratio": 0.148965,
+      "model_ratio": 0.149025,
       "owner_by": "zhipu",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1000,7 +966,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.148965 + c * 0.446894 + cr * 0.029793)",
+      "billing_expr": "tier(\"standard\", p * 0.149025 + c * 0.447074 + cr * 0.029805)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.2,
       "completion_ratio": 3,
@@ -1009,7 +975,7 @@
       ],
       "model_name": "GLM-4.6V",
       "model_price": 0,
-      "model_ratio": 0.074482,
+      "model_ratio": 0.074512,
       "owner_by": "zhipu",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1033,7 +999,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.022345 + c * 0.223447 + cr * 0.00446894)",
+      "billing_expr": "tier(\"standard\", p * 0.022354 + c * 0.223537 + cr * 0.00447074)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.2,
       "completion_ratio": 10,
@@ -1042,7 +1008,7 @@
       ],
       "model_name": "GLM-4.6V-FlashX",
       "model_price": 0,
-      "model_ratio": 0.011172,
+      "model_ratio": 0.011177,
       "owner_by": "zhipu",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1050,7 +1016,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.297929 + c * 1.191718 + cr * 0.059586)",
+      "billing_expr": "tier(\"standard\", p * 0.298049 + c * 1.192197 + cr * 0.05961)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.2,
       "completion_ratio": 4,
@@ -1059,7 +1025,7 @@
       ],
       "model_name": "GLM-4.7",
       "model_price": 0,
-      "model_ratio": 0.148965,
+      "model_ratio": 0.149025,
       "owner_by": "zhipu",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1083,7 +1049,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.074482 + c * 0.446894 + cr * 0.014896)",
+      "billing_expr": "tier(\"standard\", p * 0.074512 + c * 0.447074 + cr * 0.014902)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.2,
       "completion_ratio": 6,
@@ -1092,7 +1058,7 @@
       ],
       "model_name": "GLM-4.7-FlashX",
       "model_price": 0,
-      "model_ratio": 0.037241,
+      "model_ratio": 0.037256,
       "owner_by": "zhipu",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1100,7 +1066,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 7.448235 + c * 7.448235)",
+      "billing_expr": "tier(\"standard\", p * 7.451232 + c * 7.451232)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 1,
       "enable_groups": [
@@ -1108,7 +1074,7 @@
       ],
       "model_name": "GLM-4V",
       "model_price": 0,
-      "model_ratio": 3.724117,
+      "model_ratio": 3.725616,
       "owner_by": "zhipu",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1132,7 +1098,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.595859 + c * 0.595859 + cr * 0.297929)",
+      "billing_expr": "tier(\"standard\", p * 0.596099 + c * 0.596099 + cr * 0.298049)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.5,
       "completion_ratio": 1,
@@ -1141,7 +1107,7 @@
       ],
       "model_name": "GLM-4V-Plus-0111",
       "model_price": 0,
-      "model_ratio": 0.297929,
+      "model_ratio": 0.298049,
       "owner_by": "zhipu",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1149,7 +1115,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.595859 + c * 2.681365 + cr * 0.148965)",
+      "billing_expr": "tier(\"standard\", p * 0.596099 + c * 2.682443 + cr * 0.149025)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.25,
       "completion_ratio": 4.5,
@@ -1158,7 +1124,7 @@
       ],
       "model_name": "GLM-5",
       "model_price": 0,
-      "model_ratio": 0.297929,
+      "model_ratio": 0.298049,
       "owner_by": "zhipu",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1166,7 +1132,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.744823 + c * 3.277223 + cr * 0.178758)",
+      "billing_expr": "tier(\"standard\", p * 0.745123 + c * 3.278542 + cr * 0.17883)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.24,
       "completion_ratio": 4.4,
@@ -1175,7 +1141,7 @@
       ],
       "model_name": "GLM-5-Turbo",
       "model_price": 0,
-      "model_ratio": 0.372412,
+      "model_ratio": 0.372562,
       "owner_by": "zhipu",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1183,7 +1149,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.893788 + c * 3.575153 + cr * 0.193654)",
+      "billing_expr": "tier(\"standard\", p * 0.894148 + c * 3.576591 + cr * 0.193732)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.216667,
       "completion_ratio": 4,
@@ -1192,7 +1158,7 @@
       ],
       "model_name": "GLM-5.1",
       "model_price": 0,
-      "model_ratio": 0.446894,
+      "model_ratio": 0.447074,
       "owner_by": "zhipu",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1200,7 +1166,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 1.191718 + c * 4.171011 + cr * 0.297929)",
+      "billing_expr": "tier(\"standard\", p * 1.192197 + c * 4.17269 + cr * 0.298049)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.25,
       "completion_ratio": 3.5,
@@ -1209,7 +1175,7 @@
       ],
       "model_name": "GLM-5.2",
       "model_price": 0,
-      "model_ratio": 0.595859,
+      "model_ratio": 0.596099,
       "owner_by": "zhipu",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1217,7 +1183,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 1.191718 + c * 4.171011 + cr * 0.297929)",
+      "billing_expr": "tier(\"standard\", p * 1.192197 + c * 4.17269 + cr * 0.298049)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.25,
       "completion_ratio": 3.5,
@@ -1226,7 +1192,7 @@
       ],
       "model_name": "GLM-5.3",
       "model_price": 0,
-      "model_ratio": 0.595859,
+      "model_ratio": 0.596099,
       "owner_by": "zhipu",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1234,7 +1200,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.119172 + c * 0.417101 + cr * 0.034262)",
+      "billing_expr": "tier(\"standard\", p * 0.11922 + c * 0.417269 + cr * 0.034276)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.2875,
       "completion_ratio": 3.5,
@@ -1243,7 +1209,7 @@
       ],
       "model_name": "GLM-5.3-Flash",
       "model_price": 0,
-      "model_ratio": 0.059586,
+      "model_ratio": 0.05961,
       "owner_by": "zhipu",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1251,7 +1217,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.297929 + c * 1.042753 + cr * 0.08491)",
+      "billing_expr": "tier(\"standard\", p * 0.298049 + c * 1.043172 + cr * 0.084944)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.285,
       "completion_ratio": 3.5,
@@ -1260,7 +1226,7 @@
       ],
       "model_name": "GLM-5.3-FlashX",
       "model_price": 0,
-      "model_ratio": 0.148965,
+      "model_ratio": 0.149025,
       "owner_by": "zhipu",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1268,7 +1234,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.297929 + c * 1.042753 + cr * 0.08491)",
+      "billing_expr": "tier(\"standard\", p * 0.298049 + c * 1.043172 + cr * 0.084944)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.285,
       "completion_ratio": 3.5,
@@ -1277,7 +1243,7 @@
       ],
       "model_name": "GLM-5.3-FlashX-Legal",
       "model_price": 0,
-      "model_ratio": 0.148965,
+      "model_ratio": 0.149025,
       "owner_by": "zhipu",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1285,7 +1251,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 1.191718 + c * 4.171011 + cr * 0.297929)",
+      "billing_expr": "tier(\"standard\", p * 1.192197 + c * 4.17269 + cr * 0.298049)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.25,
       "completion_ratio": 3.5,
@@ -1294,7 +1260,7 @@
       ],
       "model_name": "GLM-5.4",
       "model_price": 0,
-      "model_ratio": 0.595859,
+      "model_ratio": 0.596099,
       "owner_by": "zhipu",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1302,7 +1268,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.744823 + c * 3.277223 + cr * 0.178758)",
+      "billing_expr": "tier(\"standard\", p * 0.745123 + c * 3.278542 + cr * 0.17883)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.24,
       "completion_ratio": 4.4,
@@ -1311,7 +1277,7 @@
       ],
       "model_name": "GLM-5V-Turbo",
       "model_price": 0,
-      "model_ratio": 0.372412,
+      "model_ratio": 0.372562,
       "owner_by": "zhipu",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1319,7 +1285,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.029793 + c * 0.029793)",
+      "billing_expr": "tier(\"standard\", p * 0.029805 + c * 0.029805)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 1,
       "enable_groups": [
@@ -1327,7 +1293,7 @@
       ],
       "model_name": "GLM-OCR",
       "model_price": 0,
-      "model_ratio": 0.014896,
+      "model_ratio": 0.014902,
       "owner_by": "zhipu",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1335,7 +1301,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.074482 + c * 0.074482)",
+      "billing_expr": "tier(\"standard\", p * 0.074512 + c * 0.074512)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 1,
       "enable_groups": [
@@ -1343,7 +1309,7 @@
       ],
       "model_name": "GLM-Z1-Air",
       "model_price": 0,
-      "model_ratio": 0.037241,
+      "model_ratio": 0.037256,
       "owner_by": "zhipu",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1351,7 +1317,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.744823 + c * 0.744823)",
+      "billing_expr": "tier(\"standard\", p * 0.745123 + c * 0.745123)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 1,
       "enable_groups": [
@@ -1359,7 +1325,7 @@
       ],
       "model_name": "GLM-Z1-AirX",
       "model_price": 0,
-      "model_ratio": 0.372412,
+      "model_ratio": 0.372562,
       "owner_by": "zhipu",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1383,7 +1349,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.014896 + c * 0.014896)",
+      "billing_expr": "tier(\"standard\", p * 0.014902 + c * 0.014902)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 1,
       "enable_groups": [
@@ -1391,7 +1357,7 @@
       ],
       "model_name": "GLM-Z1-FlashX",
       "model_price": 0,
-      "model_ratio": 0.00744823,
+      "model_ratio": 0.00745123,
       "owner_by": "zhipu",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1487,7 +1453,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.074482 + c * 0.223447 + cr * 0.014896)",
+      "billing_expr": "tier(\"standard\", p * 0.074512 + c * 0.223537 + cr * 0.014902)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.2,
       "completion_ratio": 3,
@@ -1496,7 +1462,7 @@
       ],
       "model_name": "Ling-3.0-flash",
       "model_price": 0,
-      "model_ratio": 0.037241,
+      "model_ratio": 0.037256,
       "owner_by": "ant-ling",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1504,7 +1470,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.074482 + c * 0.223447 + cr * 0.014896)",
+      "billing_expr": "tier(\"standard\", p * 0.074512 + c * 0.223537 + cr * 0.014902)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.2,
       "completion_ratio": 3,
@@ -1513,7 +1479,7 @@
       ],
       "model_name": "Ling-3.0-flash-VL",
       "model_price": 0,
-      "model_ratio": 0.037241,
+      "model_ratio": 0.037256,
       "owner_by": "ant-ling",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1521,7 +1487,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.297929 + c * 0.893788 + cr * 0.059586)",
+      "billing_expr": "tier(\"standard\", p * 0.298049 + c * 0.894148 + cr * 0.05961)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.2,
       "completion_ratio": 3,
@@ -1530,7 +1496,7 @@
       ],
       "model_name": "Ling-3.1-flash",
       "model_price": 0,
-      "model_ratio": 0.148965,
+      "model_ratio": 0.149025,
       "owner_by": "ant-ling",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1538,7 +1504,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.074482 + c * 0.223447 + cr * 0.014896)",
+      "billing_expr": "tier(\"standard\", p * 0.074512 + c * 0.223537 + cr * 0.014902)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.2,
       "completion_ratio": 3,
@@ -1547,7 +1513,7 @@
       ],
       "model_name": "Ling-3.2-air",
       "model_price": 0,
-      "model_ratio": 0.037241,
+      "model_ratio": 0.037256,
       "owner_by": "ant-ling",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1555,7 +1521,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.297929 + c * 0.893788 + cr * 0.059586)",
+      "billing_expr": "tier(\"standard\", p * 0.298049 + c * 0.894148 + cr * 0.05961)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.2,
       "completion_ratio": 3,
@@ -1565,7 +1531,7 @@
       ],
       "model_name": "Ling-3.2-flash",
       "model_price": 0,
-      "model_ratio": 0.148965,
+      "model_ratio": 0.149025,
       "owner_by": "ant-ling",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1573,7 +1539,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.148965 + c * 0.595859)",
+      "billing_expr": "tier(\"standard\", p * 0.149025 + c * 0.596099)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 4,
       "enable_groups": [
@@ -1581,7 +1547,7 @@
       ],
       "model_name": "Ling-flash-2.0",
       "model_price": 0,
-      "model_ratio": 0.074482,
+      "model_ratio": 0.074512,
       "owner_by": "ant-ling",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1589,7 +1555,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.074482 + c * 0.297929)",
+      "billing_expr": "tier(\"standard\", p * 0.074512 + c * 0.298049)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 4,
       "enable_groups": [
@@ -1597,7 +1563,7 @@
       ],
       "model_name": "Ling-mini-2.0",
       "model_price": 0,
-      "model_ratio": 0.037241,
+      "model_ratio": 0.037256,
       "owner_by": "ant-ling",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1605,7 +1571,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.744823 + c * 2.979294 + cr * 0.014896)",
+      "billing_expr": "tier(\"standard\", p * 0.745123 + c * 2.980493 + cr * 0.014902)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.02,
       "completion_ratio": 4,
@@ -1614,7 +1580,7 @@
       ],
       "model_name": "LongCat-2.0",
       "model_price": 0,
-      "model_ratio": 0.372412,
+      "model_ratio": 0.372562,
       "owner_by": "meituan-longcat",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1622,7 +1588,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.297929 + c * 1.191718 + cr * 0.00595859)",
+      "billing_expr": "tier(\"standard\", p * 0.298049 + c * 1.192197 + cr * 0.00596099)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.02,
       "completion_ratio": 4,
@@ -1632,7 +1598,7 @@
       ],
       "model_name": "LongCat-2.5",
       "model_price": 0,
-      "model_ratio": 0.148965,
+      "model_ratio": 0.149025,
       "owner_by": "meituan-longcat",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1640,7 +1606,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.863995 + c * 3.426188)",
+      "billing_expr": "tier(\"standard\", p * 0.864343 + c * 3.427567)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 3.965517,
       "enable_groups": [
@@ -1648,7 +1614,7 @@
       ],
       "model_name": "MiniMax-H3-Context-IR",
       "model_price": 0,
-      "model_ratio": 0.431998,
+      "model_ratio": 0.432171,
       "owner_by": "minimax-cn",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1656,7 +1622,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.744823 + c * 2.979294 + cr * 0.044689)",
+      "billing_expr": "tier(\"standard\", p * 0.745123 + c * 2.980493 + cr * 0.044707)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.06,
       "completion_ratio": 4,
@@ -1665,7 +1631,7 @@
       ],
       "model_name": "MiniMax-Internal-Model",
       "model_price": 0,
-      "model_ratio": 0.372412,
+      "model_ratio": 0.372562,
       "owner_by": "minimax-cn",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1673,7 +1639,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.312826 + c * 1.251303)",
+      "billing_expr": "tier(\"standard\", p * 0.312952 + c * 1.251807)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 4,
       "enable_groups": [
@@ -1681,7 +1647,7 @@
       ],
       "model_name": "MiniMax-M2",
       "model_price": 0,
-      "model_ratio": 0.156413,
+      "model_ratio": 0.156476,
       "owner_by": "minimax-cn",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1689,7 +1655,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.312826 + c * 1.251303)",
+      "billing_expr": "tier(\"standard\", p * 0.312952 + c * 1.251807)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 4,
       "enable_groups": [
@@ -1697,7 +1663,7 @@
       ],
       "model_name": "MiniMax-M2.1",
       "model_price": 0,
-      "model_ratio": 0.156413,
+      "model_ratio": 0.156476,
       "owner_by": "minimax-cn",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1705,7 +1671,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.312826 + c * 1.251303 + cr * 0.062565)",
+      "billing_expr": "tier(\"standard\", p * 0.312952 + c * 1.251807 + cr * 0.06259)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.2,
       "completion_ratio": 4,
@@ -1714,7 +1680,7 @@
       ],
       "model_name": "MiniMax-M2.5",
       "model_price": 0,
-      "model_ratio": 0.156413,
+      "model_ratio": 0.156476,
       "owner_by": "minimax-cn",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1722,7 +1688,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.312826 + c * 1.251303 + cr * 0.062565)",
+      "billing_expr": "tier(\"standard\", p * 0.312952 + c * 1.251807 + cr * 0.06259)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.2,
       "completion_ratio": 4,
@@ -1731,7 +1697,7 @@
       ],
       "model_name": "MiniMax-M2.7",
       "model_price": 0,
-      "model_ratio": 0.156413,
+      "model_ratio": 0.156476,
       "owner_by": "minimax-cn",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1739,7 +1705,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.312826 + c * 1.251303 + cr * 0.062565)",
+      "billing_expr": "tier(\"standard\", p * 0.312952 + c * 1.251807 + cr * 0.06259)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.2,
       "completion_ratio": 4,
@@ -1748,7 +1714,7 @@
       ],
       "model_name": "MiniMax-M3",
       "model_price": 0,
-      "model_ratio": 0.156413,
+      "model_ratio": 0.156476,
       "owner_by": "minimax-cn",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1756,7 +1722,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.148965 + c * 0.595859 + cr * 0.014896)",
+      "billing_expr": "tier(\"standard\", p * 0.149025 + c * 0.596099 + cr * 0.014902)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.1,
       "completion_ratio": 4,
@@ -1765,7 +1731,7 @@
       ],
       "model_name": "MiniMax-M3.1-Flash",
       "model_price": 0,
-      "model_ratio": 0.074482,
+      "model_ratio": 0.074512,
       "owner_by": "minimax-cn",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1773,7 +1739,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.744823 + c * 2.979294 + cr * 0.044689)",
+      "billing_expr": "tier(\"standard\", p * 0.745123 + c * 2.980493 + cr * 0.044707)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.06,
       "completion_ratio": 4,
@@ -1782,7 +1748,7 @@
       ],
       "model_name": "MiniMax-M4",
       "model_price": 0,
-      "model_ratio": 0.372412,
+      "model_ratio": 0.372562,
       "owner_by": "minimax-cn",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1790,7 +1756,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 1.489647 + c * 5.958588 + cr * 0.089379)",
+      "billing_expr": "tier(\"standard\", p * 1.490246 + c * 5.960985 + cr * 0.089415)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.06,
       "completion_ratio": 4,
@@ -1799,7 +1765,7 @@
       ],
       "model_name": "MiniMax-M4-Highspeed",
       "model_price": 0,
-      "model_ratio": 0.744823,
+      "model_ratio": 0.745123,
       "owner_by": "minimax-cn",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1807,7 +1773,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.148965 + c * 1.191718)",
+      "billing_expr": "tier(\"standard\", p * 0.149025 + c * 1.192197)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 8,
       "enable_groups": [
@@ -1815,7 +1781,7 @@
       ],
       "model_name": "MiniMax-Text-01",
       "model_price": 0,
-      "model_ratio": 0.074482,
+      "model_ratio": 0.074512,
       "owner_by": "minimax-cn",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1823,7 +1789,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.148965 + c * 1.191718)",
+      "billing_expr": "tier(\"standard\", p * 0.149025 + c * 1.192197)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 8,
       "enable_groups": [
@@ -1831,7 +1797,7 @@
       ],
       "model_name": "MiniMax-VL-01",
       "model_price": 0,
-      "model_ratio": 0.074482,
+      "model_ratio": 0.074512,
       "owner_by": "minimax-cn",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1839,7 +1805,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.067034 + c * 0.268136)",
+      "billing_expr": "tier(\"standard\", p * 0.067061 + c * 0.268244)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 4,
       "enable_groups": [
@@ -1847,7 +1813,7 @@
       ],
       "model_name": "Qianfan-OCR",
       "model_price": 0,
-      "model_ratio": 0.033517,
+      "model_ratio": 0.033531,
       "owner_by": "baidu-qianfan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1855,7 +1821,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.119172 + c * 0)",
+      "billing_expr": "tier(\"standard\", p * 0.11922 + c * 0)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 0,
       "enable_groups": [
@@ -1863,7 +1829,7 @@
       ],
       "model_name": "Rerank",
       "model_price": 0,
-      "model_ratio": 0.059586,
+      "model_ratio": 0.05961,
       "owner_by": "zhipu",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1871,7 +1837,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.148965 + c * 0.297929)",
+      "billing_expr": "tier(\"standard\", p * 0.149025 + c * 0.298049)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 2,
       "enable_groups": [
@@ -1879,7 +1845,7 @@
       ],
       "model_name": "Spark-X2-Flash",
       "model_price": 0,
-      "model_ratio": 0.074482,
+      "model_ratio": 0.074512,
       "owner_by": "iflytek-spark",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1887,7 +1853,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.297929 + c * 1.191718)",
+      "billing_expr": "tier(\"standard\", p * 0.298049 + c * 1.192197)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 4,
       "enable_groups": [
@@ -1895,7 +1861,7 @@
       ],
       "model_name": "Unlimited-SVG",
       "model_price": 0,
-      "model_ratio": 0.148965,
+      "model_ratio": 0.149025,
       "owner_by": "baidu-qianfan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1903,7 +1869,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.223447 + c * 0.893788)",
+      "billing_expr": "tier(\"standard\", p * 0.223537 + c * 0.894148)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 4,
       "enable_groups": [
@@ -1911,7 +1877,7 @@
       ],
       "model_name": "Xing/Xing4.1-Preview",
       "model_price": 0,
-      "model_ratio": 0.111724,
+      "model_ratio": 0.111768,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1919,7 +1885,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 2.23447 + c * 2.23447)",
+      "billing_expr": "tier(\"standard\", p * 2.23537 + c * 2.23537)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 1,
       "enable_groups": [
@@ -1927,7 +1893,7 @@
       ],
       "model_name": "abab5.5-chat",
       "model_price": 0,
-      "model_ratio": 1.117235,
+      "model_ratio": 1.117685,
       "owner_by": "minimax-cn",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1935,7 +1901,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.744823 + c * 0.744823)",
+      "billing_expr": "tier(\"standard\", p * 0.745123 + c * 0.745123)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 1,
       "enable_groups": [
@@ -1943,7 +1909,7 @@
       ],
       "model_name": "abab5.5s-chat",
       "model_price": 0,
-      "model_ratio": 0.372412,
+      "model_ratio": 0.372562,
       "owner_by": "minimax-cn",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1951,7 +1917,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 4.468941 + c * 4.468941)",
+      "billing_expr": "tier(\"standard\", p * 4.470739 + c * 4.470739)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 1,
       "enable_groups": [
@@ -1959,7 +1925,7 @@
       ],
       "model_name": "abab6.5-chat",
       "model_price": 0,
-      "model_ratio": 2.23447,
+      "model_ratio": 2.23537,
       "owner_by": "minimax-cn",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -1967,7 +1933,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 1.489647 + c * 1.489647)",
+      "billing_expr": "tier(\"standard\", p * 1.490246 + c * 1.490246)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 1,
       "enable_groups": [
@@ -1975,7 +1941,7 @@
       ],
       "model_name": "abab6.5s-chat",
       "model_price": 0,
-      "model_ratio": 0.744823,
+      "model_ratio": 0.745123,
       "owner_by": "minimax-cn",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -2296,7 +2262,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.074482 + c * 0)",
+      "billing_expr": "tier(\"standard\", p * 0.074512 + c * 0)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 0,
       "enable_groups": [
@@ -2304,7 +2270,7 @@
       ],
       "model_name": "bce-reranker-base",
       "model_price": 0,
-      "model_ratio": 0.037241,
+      "model_ratio": 0.037256,
       "owner_by": "baidu-qianfan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -3355,7 +3321,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.044689 + c * 0)",
+      "billing_expr": "tier(\"standard\", p * 0.044707 + c * 0)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 0,
       "enable_groups": [
@@ -3363,7 +3329,7 @@
       ],
       "model_name": "decision-model",
       "model_price": 0,
-      "model_ratio": 0.022345,
+      "model_ratio": 0.022354,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -3371,7 +3337,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.297929 + c * 1.191718 + cr * 0.074482)",
+      "billing_expr": "tier(\"standard\", p * 0.298049 + c * 1.192197 + cr * 0.074512)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.25,
       "completion_ratio": 4,
@@ -3381,7 +3347,7 @@
       ],
       "model_name": "deepseek-chat",
       "model_price": 0,
-      "model_ratio": 0.148965,
+      "model_ratio": 0.149025,
       "owner_by": "deepseek",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -3389,7 +3355,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.148965 + c * 0.297929 + cr * 0.014896)",
+      "billing_expr": "tier(\"standard\", p * 0.149025 + c * 0.298049 + cr * 0.014902)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.1,
       "completion_ratio": 2,
@@ -3399,7 +3365,7 @@
       ],
       "model_name": "deepseek-coder",
       "model_price": 0,
-      "model_ratio": 0.074482,
+      "model_ratio": 0.074512,
       "owner_by": "deepseek",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -3407,7 +3373,7 @@
       ]
     },
     {
-      "billing_expr": "weekday(\"Asia/Shanghai\") \u003e= 1 \u0026\u0026 weekday(\"Asia/Shanghai\") \u003c= 5 \u0026\u0026 ((hour(\"Asia/Shanghai\") \u003e= 9 \u0026\u0026 hour(\"Asia/Shanghai\") \u003c 12) || (hour(\"Asia/Shanghai\") \u003e= 14 \u0026\u0026 hour(\"Asia/Shanghai\") \u003c 18)) \u0026\u0026 !((month(\"Asia/Shanghai\") == 1 \u0026\u0026 (day(\"Asia/Shanghai\") == 1 || day(\"Asia/Shanghai\") == 2)) || (month(\"Asia/Shanghai\") == 2 \u0026\u0026 ((day(\"Asia/Shanghai\") \u003e= 16 \u0026\u0026 day(\"Asia/Shanghai\") \u003c= 20) || day(\"Asia/Shanghai\") == 23)) || (month(\"Asia/Shanghai\") == 4 \u0026\u0026 day(\"Asia/Shanghai\") == 6) || (month(\"Asia/Shanghai\") == 5 \u0026\u0026 (day(\"Asia/Shanghai\") == 1 || day(\"Asia/Shanghai\") == 4 || day(\"Asia/Shanghai\") == 5)) || (month(\"Asia/Shanghai\") == 6 \u0026\u0026 day(\"Asia/Shanghai\") == 19) || (month(\"Asia/Shanghai\") == 9 \u0026\u0026 day(\"Asia/Shanghai\") == 25) || (month(\"Asia/Shanghai\") == 10 \u0026\u0026 (day(\"Asia/Shanghai\") == 1 || day(\"Asia/Shanghai\") == 2 || (day(\"Asia/Shanghai\") \u003e= 5 \u0026\u0026 day(\"Asia/Shanghai\") \u003c= 7)))) ? tier(\"peak\", p * 0.297929 + c * 1.191718 + cr * 0.00595859) : tier(\"off_peak\", p * 0.148965 + c * 0.595859 + cr * 0.00297929)",
+      "billing_expr": "weekday(\"Asia/Shanghai\") \u003e= 1 \u0026\u0026 weekday(\"Asia/Shanghai\") \u003c= 5 \u0026\u0026 ((hour(\"Asia/Shanghai\") \u003e= 9 \u0026\u0026 hour(\"Asia/Shanghai\") \u003c 12) || (hour(\"Asia/Shanghai\") \u003e= 14 \u0026\u0026 hour(\"Asia/Shanghai\") \u003c 18)) \u0026\u0026 !((month(\"Asia/Shanghai\") == 1 \u0026\u0026 (day(\"Asia/Shanghai\") == 1 || day(\"Asia/Shanghai\") == 2)) || (month(\"Asia/Shanghai\") == 2 \u0026\u0026 ((day(\"Asia/Shanghai\") \u003e= 16 \u0026\u0026 day(\"Asia/Shanghai\") \u003c= 20) || day(\"Asia/Shanghai\") == 23)) || (month(\"Asia/Shanghai\") == 4 \u0026\u0026 day(\"Asia/Shanghai\") == 6) || (month(\"Asia/Shanghai\") == 5 \u0026\u0026 (day(\"Asia/Shanghai\") == 1 || day(\"Asia/Shanghai\") == 4 || day(\"Asia/Shanghai\") == 5)) || (month(\"Asia/Shanghai\") == 6 \u0026\u0026 day(\"Asia/Shanghai\") == 19) || (month(\"Asia/Shanghai\") == 9 \u0026\u0026 day(\"Asia/Shanghai\") == 25) || (month(\"Asia/Shanghai\") == 10 \u0026\u0026 (day(\"Asia/Shanghai\") == 1 || day(\"Asia/Shanghai\") == 2 || (day(\"Asia/Shanghai\") \u003e= 5 \u0026\u0026 day(\"Asia/Shanghai\") \u003c= 7)))) ? tier(\"peak\", p * 0.298049 + c * 1.192197 + cr * 0.00596099) : tier(\"off_peak\", p * 0.149025 + c * 0.596099 + cr * 0.00298049)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.02,
       "completion_ratio": 4,
@@ -3417,7 +3383,7 @@
       ],
       "model_name": "deepseek-flash",
       "model_price": 0,
-      "model_ratio": 0.148965,
+      "model_ratio": 0.149025,
       "owner_by": "deepseek",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -3425,7 +3391,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.595859 + c * 2.383435 + cr * 0.148965)",
+      "billing_expr": "tier(\"standard\", p * 0.596099 + c * 2.384394 + cr * 0.149025)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.25,
       "completion_ratio": 4,
@@ -3435,7 +3401,7 @@
       ],
       "model_name": "deepseek-r1",
       "model_price": 0,
-      "model_ratio": 0.297929,
+      "model_ratio": 0.298049,
       "owner_by": "deepseek",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -3443,7 +3409,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.595859 + c * 2.383435 + cr * 0.148965)",
+      "billing_expr": "tier(\"standard\", p * 0.596099 + c * 2.384394 + cr * 0.149025)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.25,
       "completion_ratio": 4,
@@ -3453,7 +3419,7 @@
       ],
       "model_name": "deepseek-r1-0528",
       "model_price": 0,
-      "model_ratio": 0.297929,
+      "model_ratio": 0.298049,
       "owner_by": "deepseek",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -3461,7 +3427,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.595859 + c * 2.383435 + cr * 0.148965)",
+      "billing_expr": "tier(\"standard\", p * 0.596099 + c * 2.384394 + cr * 0.149025)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.25,
       "completion_ratio": 4,
@@ -3471,7 +3437,7 @@
       ],
       "model_name": "deepseek-reasoner",
       "model_price": 0,
-      "model_ratio": 0.297929,
+      "model_ratio": 0.298049,
       "owner_by": "deepseek",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -3479,7 +3445,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.148965 + c * 0.297929 + cr * 0.014896)",
+      "billing_expr": "tier(\"standard\", p * 0.149025 + c * 0.298049 + cr * 0.014902)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.1,
       "completion_ratio": 2,
@@ -3489,7 +3455,7 @@
       ],
       "model_name": "deepseek-v2",
       "model_price": 0,
-      "model_ratio": 0.074482,
+      "model_ratio": 0.074512,
       "owner_by": "deepseek",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -3497,7 +3463,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.148965 + c * 0.297929 + cr * 0.014896)",
+      "billing_expr": "tier(\"standard\", p * 0.149025 + c * 0.298049 + cr * 0.014902)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.1,
       "completion_ratio": 2,
@@ -3507,7 +3473,7 @@
       ],
       "model_name": "deepseek-v2.5",
       "model_price": 0,
-      "model_ratio": 0.074482,
+      "model_ratio": 0.074512,
       "owner_by": "deepseek",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -3515,7 +3481,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.297929 + c * 1.191718 + cr * 0.074482)",
+      "billing_expr": "tier(\"standard\", p * 0.298049 + c * 1.192197 + cr * 0.074512)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.25,
       "completion_ratio": 4,
@@ -3525,7 +3491,7 @@
       ],
       "model_name": "deepseek-v3",
       "model_price": 0,
-      "model_ratio": 0.148965,
+      "model_ratio": 0.149025,
       "owner_by": "deepseek",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -3533,7 +3499,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.297929 + c * 1.191718 + cr * 0.074482)",
+      "billing_expr": "tier(\"standard\", p * 0.298049 + c * 1.192197 + cr * 0.074512)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.25,
       "completion_ratio": 4,
@@ -3543,7 +3509,7 @@
       ],
       "model_name": "deepseek-v3-0324",
       "model_price": 0,
-      "model_ratio": 0.148965,
+      "model_ratio": 0.149025,
       "owner_by": "deepseek",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -3551,7 +3517,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.595859 + c * 1.787576 + cr * 0.074482)",
+      "billing_expr": "tier(\"standard\", p * 0.596099 + c * 1.788296 + cr * 0.074512)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.125,
       "completion_ratio": 3,
@@ -3561,7 +3527,7 @@
       ],
       "model_name": "deepseek-v3.1",
       "model_price": 0,
-      "model_ratio": 0.297929,
+      "model_ratio": 0.298049,
       "owner_by": "deepseek",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -3569,7 +3535,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.595859 + c * 1.787576 + cr * 0.074482)",
+      "billing_expr": "tier(\"standard\", p * 0.596099 + c * 1.788296 + cr * 0.074512)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.125,
       "completion_ratio": 3,
@@ -3579,7 +3545,7 @@
       ],
       "model_name": "deepseek-v3.1-terminus",
       "model_price": 0,
-      "model_ratio": 0.297929,
+      "model_ratio": 0.298049,
       "owner_by": "deepseek",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -3587,7 +3553,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.297929 + c * 0.446894 + cr * 0.029793)",
+      "billing_expr": "tier(\"standard\", p * 0.298049 + c * 0.447074 + cr * 0.029805)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.1,
       "completion_ratio": 1.5,
@@ -3597,7 +3563,7 @@
       ],
       "model_name": "deepseek-v3.2",
       "model_price": 0,
-      "model_ratio": 0.148965,
+      "model_ratio": 0.149025,
       "owner_by": "deepseek",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -3605,7 +3571,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.297929 + c * 0.446894 + cr * 0.029793)",
+      "billing_expr": "tier(\"standard\", p * 0.298049 + c * 0.447074 + cr * 0.029805)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.1,
       "completion_ratio": 1.5,
@@ -3615,7 +3581,7 @@
       ],
       "model_name": "deepseek-v3.2-exp",
       "model_price": 0,
-      "model_ratio": 0.148965,
+      "model_ratio": 0.149025,
       "owner_by": "deepseek",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -3623,7 +3589,7 @@
       ]
     },
     {
-      "billing_expr": "weekday(\"Asia/Shanghai\") \u003e= 1 \u0026\u0026 weekday(\"Asia/Shanghai\") \u003c= 5 \u0026\u0026 ((hour(\"Asia/Shanghai\") \u003e= 9 \u0026\u0026 hour(\"Asia/Shanghai\") \u003c 12) || (hour(\"Asia/Shanghai\") \u003e= 14 \u0026\u0026 hour(\"Asia/Shanghai\") \u003c 18)) \u0026\u0026 !((month(\"Asia/Shanghai\") == 1 \u0026\u0026 (day(\"Asia/Shanghai\") == 1 || day(\"Asia/Shanghai\") == 2)) || (month(\"Asia/Shanghai\") == 2 \u0026\u0026 ((day(\"Asia/Shanghai\") \u003e= 16 \u0026\u0026 day(\"Asia/Shanghai\") \u003c= 20) || day(\"Asia/Shanghai\") == 23)) || (month(\"Asia/Shanghai\") == 4 \u0026\u0026 day(\"Asia/Shanghai\") == 6) || (month(\"Asia/Shanghai\") == 5 \u0026\u0026 (day(\"Asia/Shanghai\") == 1 || day(\"Asia/Shanghai\") == 4 || day(\"Asia/Shanghai\") == 5)) || (month(\"Asia/Shanghai\") == 6 \u0026\u0026 day(\"Asia/Shanghai\") == 19) || (month(\"Asia/Shanghai\") == 9 \u0026\u0026 day(\"Asia/Shanghai\") == 25) || (month(\"Asia/Shanghai\") == 10 \u0026\u0026 (day(\"Asia/Shanghai\") == 1 || day(\"Asia/Shanghai\") == 2 || (day(\"Asia/Shanghai\") \u003e= 5 \u0026\u0026 day(\"Asia/Shanghai\") \u003c= 7)))) ? tier(\"peak\", p * 0.297929 + c * 1.191718 + cr * 0.00595859) : tier(\"off_peak\", p * 0.148965 + c * 0.595859 + cr * 0.00297929)",
+      "billing_expr": "weekday(\"Asia/Shanghai\") \u003e= 1 \u0026\u0026 weekday(\"Asia/Shanghai\") \u003c= 5 \u0026\u0026 ((hour(\"Asia/Shanghai\") \u003e= 9 \u0026\u0026 hour(\"Asia/Shanghai\") \u003c 12) || (hour(\"Asia/Shanghai\") \u003e= 14 \u0026\u0026 hour(\"Asia/Shanghai\") \u003c 18)) \u0026\u0026 !((month(\"Asia/Shanghai\") == 1 \u0026\u0026 (day(\"Asia/Shanghai\") == 1 || day(\"Asia/Shanghai\") == 2)) || (month(\"Asia/Shanghai\") == 2 \u0026\u0026 ((day(\"Asia/Shanghai\") \u003e= 16 \u0026\u0026 day(\"Asia/Shanghai\") \u003c= 20) || day(\"Asia/Shanghai\") == 23)) || (month(\"Asia/Shanghai\") == 4 \u0026\u0026 day(\"Asia/Shanghai\") == 6) || (month(\"Asia/Shanghai\") == 5 \u0026\u0026 (day(\"Asia/Shanghai\") == 1 || day(\"Asia/Shanghai\") == 4 || day(\"Asia/Shanghai\") == 5)) || (month(\"Asia/Shanghai\") == 6 \u0026\u0026 day(\"Asia/Shanghai\") == 19) || (month(\"Asia/Shanghai\") == 9 \u0026\u0026 day(\"Asia/Shanghai\") == 25) || (month(\"Asia/Shanghai\") == 10 \u0026\u0026 (day(\"Asia/Shanghai\") == 1 || day(\"Asia/Shanghai\") == 2 || (day(\"Asia/Shanghai\") \u003e= 5 \u0026\u0026 day(\"Asia/Shanghai\") \u003c= 7)))) ? tier(\"peak\", p * 0.298049 + c * 1.192197 + cr * 0.00596099) : tier(\"off_peak\", p * 0.149025 + c * 0.596099 + cr * 0.00298049)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.02,
       "completion_ratio": 4,
@@ -3633,7 +3599,7 @@
       ],
       "model_name": "deepseek-v4-flash",
       "model_price": 0,
-      "model_ratio": 0.148965,
+      "model_ratio": 0.149025,
       "owner_by": "deepseek",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -3641,7 +3607,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.297929 + c * 1.191718 + cr * 0.00595859)",
+      "billing_expr": "tier(\"standard\", p * 0.298049 + c * 1.192197 + cr * 0.00596099)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.02,
       "completion_ratio": 4,
@@ -3651,7 +3617,7 @@
       ],
       "model_name": "deepseek-v4-flash-0731",
       "model_price": 0,
-      "model_ratio": 0.148965,
+      "model_ratio": 0.149025,
       "owner_by": "deepseek",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -3659,7 +3625,7 @@
       ]
     },
     {
-      "billing_expr": "weekday(\"Asia/Shanghai\") \u003e= 1 \u0026\u0026 weekday(\"Asia/Shanghai\") \u003c= 5 \u0026\u0026 ((hour(\"Asia/Shanghai\") \u003e= 9 \u0026\u0026 hour(\"Asia/Shanghai\") \u003c 12) || (hour(\"Asia/Shanghai\") \u003e= 14 \u0026\u0026 hour(\"Asia/Shanghai\") \u003c 18)) \u0026\u0026 !((month(\"Asia/Shanghai\") == 1 \u0026\u0026 (day(\"Asia/Shanghai\") == 1 || day(\"Asia/Shanghai\") == 2)) || (month(\"Asia/Shanghai\") == 2 \u0026\u0026 ((day(\"Asia/Shanghai\") \u003e= 16 \u0026\u0026 day(\"Asia/Shanghai\") \u003c= 20) || day(\"Asia/Shanghai\") == 23)) || (month(\"Asia/Shanghai\") == 4 \u0026\u0026 day(\"Asia/Shanghai\") == 6) || (month(\"Asia/Shanghai\") == 5 \u0026\u0026 (day(\"Asia/Shanghai\") == 1 || day(\"Asia/Shanghai\") == 4 || day(\"Asia/Shanghai\") == 5)) || (month(\"Asia/Shanghai\") == 6 \u0026\u0026 day(\"Asia/Shanghai\") == 19) || (month(\"Asia/Shanghai\") == 9 \u0026\u0026 day(\"Asia/Shanghai\") == 25) || (month(\"Asia/Shanghai\") == 10 \u0026\u0026 (day(\"Asia/Shanghai\") == 1 || day(\"Asia/Shanghai\") == 2 || (day(\"Asia/Shanghai\") \u003e= 5 \u0026\u0026 day(\"Asia/Shanghai\") \u003c= 7)))) ? tier(\"peak\", p * 0.297929 + c * 1.191718 + cr * 0.00595859) : tier(\"off_peak\", p * 0.148965 + c * 0.595859 + cr * 0.00297929)",
+      "billing_expr": "weekday(\"Asia/Shanghai\") \u003e= 1 \u0026\u0026 weekday(\"Asia/Shanghai\") \u003c= 5 \u0026\u0026 ((hour(\"Asia/Shanghai\") \u003e= 9 \u0026\u0026 hour(\"Asia/Shanghai\") \u003c 12) || (hour(\"Asia/Shanghai\") \u003e= 14 \u0026\u0026 hour(\"Asia/Shanghai\") \u003c 18)) \u0026\u0026 !((month(\"Asia/Shanghai\") == 1 \u0026\u0026 (day(\"Asia/Shanghai\") == 1 || day(\"Asia/Shanghai\") == 2)) || (month(\"Asia/Shanghai\") == 2 \u0026\u0026 ((day(\"Asia/Shanghai\") \u003e= 16 \u0026\u0026 day(\"Asia/Shanghai\") \u003c= 20) || day(\"Asia/Shanghai\") == 23)) || (month(\"Asia/Shanghai\") == 4 \u0026\u0026 day(\"Asia/Shanghai\") == 6) || (month(\"Asia/Shanghai\") == 5 \u0026\u0026 (day(\"Asia/Shanghai\") == 1 || day(\"Asia/Shanghai\") == 4 || day(\"Asia/Shanghai\") == 5)) || (month(\"Asia/Shanghai\") == 6 \u0026\u0026 day(\"Asia/Shanghai\") == 19) || (month(\"Asia/Shanghai\") == 9 \u0026\u0026 day(\"Asia/Shanghai\") == 25) || (month(\"Asia/Shanghai\") == 10 \u0026\u0026 (day(\"Asia/Shanghai\") == 1 || day(\"Asia/Shanghai\") == 2 || (day(\"Asia/Shanghai\") \u003e= 5 \u0026\u0026 day(\"Asia/Shanghai\") \u003c= 7)))) ? tier(\"peak\", p * 0.298049 + c * 1.192197 + cr * 0.00596099) : tier(\"off_peak\", p * 0.149025 + c * 0.596099 + cr * 0.00298049)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.02,
       "completion_ratio": 4,
@@ -3669,7 +3635,7 @@
       ],
       "model_name": "deepseek-v4-flash-vision-exp",
       "model_price": 0,
-      "model_ratio": 0.148965,
+      "model_ratio": 0.149025,
       "owner_by": "deepseek",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -3677,7 +3643,7 @@
       ]
     },
     {
-      "billing_expr": "weekday(\"Asia/Shanghai\") \u003e= 1 \u0026\u0026 weekday(\"Asia/Shanghai\") \u003c= 5 \u0026\u0026 ((hour(\"Asia/Shanghai\") \u003e= 9 \u0026\u0026 hour(\"Asia/Shanghai\") \u003c 12) || (hour(\"Asia/Shanghai\") \u003e= 14 \u0026\u0026 hour(\"Asia/Shanghai\") \u003c 18)) \u0026\u0026 !((month(\"Asia/Shanghai\") == 1 \u0026\u0026 (day(\"Asia/Shanghai\") == 1 || day(\"Asia/Shanghai\") == 2)) || (month(\"Asia/Shanghai\") == 2 \u0026\u0026 ((day(\"Asia/Shanghai\") \u003e= 16 \u0026\u0026 day(\"Asia/Shanghai\") \u003c= 20) || day(\"Asia/Shanghai\") == 23)) || (month(\"Asia/Shanghai\") == 4 \u0026\u0026 day(\"Asia/Shanghai\") == 6) || (month(\"Asia/Shanghai\") == 5 \u0026\u0026 (day(\"Asia/Shanghai\") == 1 || day(\"Asia/Shanghai\") == 4 || day(\"Asia/Shanghai\") == 5)) || (month(\"Asia/Shanghai\") == 6 \u0026\u0026 day(\"Asia/Shanghai\") == 19) || (month(\"Asia/Shanghai\") == 9 \u0026\u0026 day(\"Asia/Shanghai\") == 25) || (month(\"Asia/Shanghai\") == 10 \u0026\u0026 (day(\"Asia/Shanghai\") == 1 || day(\"Asia/Shanghai\") == 2 || (day(\"Asia/Shanghai\") \u003e= 5 \u0026\u0026 day(\"Asia/Shanghai\") \u003c= 7)))) ? tier(\"peak\", p * 1.340682 + c * 4.022047 + cr * 0.044689) : tier(\"off_peak\", p * 0.670341 + c * 2.011023 + cr * 0.022345)",
+      "billing_expr": "weekday(\"Asia/Shanghai\") \u003e= 1 \u0026\u0026 weekday(\"Asia/Shanghai\") \u003c= 5 \u0026\u0026 ((hour(\"Asia/Shanghai\") \u003e= 9 \u0026\u0026 hour(\"Asia/Shanghai\") \u003c 12) || (hour(\"Asia/Shanghai\") \u003e= 14 \u0026\u0026 hour(\"Asia/Shanghai\") \u003c 18)) \u0026\u0026 !((month(\"Asia/Shanghai\") == 1 \u0026\u0026 (day(\"Asia/Shanghai\") == 1 || day(\"Asia/Shanghai\") == 2)) || (month(\"Asia/Shanghai\") == 2 \u0026\u0026 ((day(\"Asia/Shanghai\") \u003e= 16 \u0026\u0026 day(\"Asia/Shanghai\") \u003c= 20) || day(\"Asia/Shanghai\") == 23)) || (month(\"Asia/Shanghai\") == 4 \u0026\u0026 day(\"Asia/Shanghai\") == 6) || (month(\"Asia/Shanghai\") == 5 \u0026\u0026 (day(\"Asia/Shanghai\") == 1 || day(\"Asia/Shanghai\") == 4 || day(\"Asia/Shanghai\") == 5)) || (month(\"Asia/Shanghai\") == 6 \u0026\u0026 day(\"Asia/Shanghai\") == 19) || (month(\"Asia/Shanghai\") == 9 \u0026\u0026 day(\"Asia/Shanghai\") == 25) || (month(\"Asia/Shanghai\") == 10 \u0026\u0026 (day(\"Asia/Shanghai\") == 1 || day(\"Asia/Shanghai\") == 2 || (day(\"Asia/Shanghai\") \u003e= 5 \u0026\u0026 day(\"Asia/Shanghai\") \u003c= 7)))) ? tier(\"peak\", p * 1.341222 + c * 4.023665 + cr * 0.044707) : tier(\"off_peak\", p * 0.670611 + c * 2.011833 + cr * 0.022354)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.033333,
       "completion_ratio": 3,
@@ -3687,7 +3653,7 @@
       ],
       "model_name": "deepseek-v4-pro",
       "model_price": 0,
-      "model_ratio": 0.670341,
+      "model_ratio": 0.670611,
       "owner_by": "deepseek",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -3695,7 +3661,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.297929 + c * 1.191718 + cr * 0.00595859)",
+      "billing_expr": "tier(\"standard\", p * 0.298049 + c * 1.192197 + cr * 0.00596099)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.02,
       "completion_ratio": 4,
@@ -3705,7 +3671,7 @@
       ],
       "model_name": "deepseek-v4.1-flash",
       "model_price": 0,
-      "model_ratio": 0.148965,
+      "model_ratio": 0.149025,
       "owner_by": "deepseek",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -3713,7 +3679,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.297929 + c * 1.191718 + cr * 0.00595859)",
+      "billing_expr": "tier(\"standard\", p * 0.298049 + c * 1.192197 + cr * 0.00596099)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.02,
       "completion_ratio": 4,
@@ -3723,7 +3689,7 @@
       ],
       "model_name": "deepseek-v4.1-flash-1017",
       "model_price": 0,
-      "model_ratio": 0.148965,
+      "model_ratio": 0.149025,
       "owner_by": "deepseek",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -3731,7 +3697,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.044689 + c * 0.089379)",
+      "billing_expr": "tier(\"standard\", p * 0.044707 + c * 0.089415)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 2,
       "description": "Doubao-1.5-Lite-32K",
@@ -3740,7 +3706,7 @@
       ],
       "model_name": "doubao-1.5-lite-32k",
       "model_price": 0,
-      "model_ratio": 0.022345,
+      "model_ratio": 0.022354,
       "owner_by": "bytedance-ark",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -3748,7 +3714,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.119172 + c * 0.297929 + cr * 0.023834)",
+      "billing_expr": "tier(\"standard\", p * 0.11922 + c * 0.298049 + cr * 0.023844)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.2,
       "completion_ratio": 2.5,
@@ -3758,7 +3724,7 @@
       ],
       "model_name": "doubao-1.5-pro-256k",
       "model_price": 0,
-      "model_ratio": 0.059586,
+      "model_ratio": 0.05961,
       "owner_by": "bytedance-ark",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -3766,7 +3732,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.119172 + c * 0.297929 + cr * 0.023834)",
+      "billing_expr": "tier(\"standard\", p * 0.11922 + c * 0.298049 + cr * 0.023844)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.2,
       "completion_ratio": 2.5,
@@ -3776,7 +3742,7 @@
       ],
       "model_name": "doubao-1.5-pro-32k",
       "model_price": 0,
-      "model_ratio": 0.059586,
+      "model_ratio": 0.05961,
       "owner_by": "bytedance-ark",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -3784,7 +3750,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.104275 + c * 0)",
+      "billing_expr": "tier(\"standard\", p * 0.104317 + c * 0)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 0,
       "enable_groups": [
@@ -3792,7 +3758,7 @@
       ],
       "model_name": "doubao-embedding-vision",
       "model_price": 0,
-      "model_ratio": 0.052138,
+      "model_ratio": 0.052159,
       "owner_by": "bytedance-ark",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -3800,7 +3766,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.044689 + c * 0.089379)",
+      "billing_expr": "tier(\"standard\", p * 0.044707 + c * 0.089415)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 2,
       "description": "Doubao-Lite-32K",
@@ -3809,7 +3775,7 @@
       ],
       "model_name": "doubao-lite-32k",
       "model_price": 0,
-      "model_ratio": 0.022345,
+      "model_ratio": 0.022354,
       "owner_by": "bytedance-ark",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -3817,7 +3783,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.044689 + c * 0.089379)",
+      "billing_expr": "tier(\"standard\", p * 0.044707 + c * 0.089415)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 2,
       "description": "Doubao-Lite-4K",
@@ -3826,7 +3792,7 @@
       ],
       "model_name": "doubao-lite-4k",
       "model_price": 0,
-      "model_ratio": 0.022345,
+      "model_ratio": 0.022354,
       "owner_by": "bytedance-ark",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -3834,7 +3800,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.119172 + c * 0.297929)",
+      "billing_expr": "tier(\"standard\", p * 0.11922 + c * 0.298049)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 2.5,
       "description": "Doubao-Pro-32K",
@@ -3843,7 +3809,7 @@
       ],
       "model_name": "doubao-pro-32k",
       "model_price": 0,
-      "model_ratio": 0.059586,
+      "model_ratio": 0.05961,
       "owner_by": "bytedance-ark",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -3851,7 +3817,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.119172 + c * 0.297929)",
+      "billing_expr": "tier(\"standard\", p * 0.11922 + c * 0.298049)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 2.5,
       "description": "Doubao-Pro-4K",
@@ -3860,7 +3826,7 @@
       ],
       "model_name": "doubao-pro-4k",
       "model_price": 0,
-      "model_ratio": 0.059586,
+      "model_ratio": 0.05961,
       "owner_by": "bytedance-ark",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -3868,7 +3834,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.119172 + c * 1.191718)",
+      "billing_expr": "tier(\"standard\", p * 0.11922 + c * 1.192197)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 10,
       "description": "Doubao-Seed-1.6",
@@ -3877,7 +3843,7 @@
       ],
       "model_name": "doubao-seed-1.6",
       "model_price": 0,
-      "model_ratio": 0.059586,
+      "model_ratio": 0.05961,
       "owner_by": "bytedance-ark",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -3885,7 +3851,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.022345 + c * 0.223447)",
+      "billing_expr": "tier(\"standard\", p * 0.022354 + c * 0.223537)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 10,
       "description": "Doubao-Seed-1.6-Flash",
@@ -3894,7 +3860,7 @@
       ],
       "model_name": "doubao-seed-1.6-flash",
       "model_price": 0,
-      "model_ratio": 0.011172,
+      "model_ratio": 0.011177,
       "owner_by": "bytedance-ark",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -3902,7 +3868,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.119172 + c * 1.191718)",
+      "billing_expr": "tier(\"standard\", p * 0.11922 + c * 1.192197)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 10,
       "description": "Doubao-Seed-1.6-Thinking",
@@ -3911,7 +3877,7 @@
       ],
       "model_name": "doubao-seed-1.6-thinking",
       "model_price": 0,
-      "model_ratio": 0.059586,
+      "model_ratio": 0.05961,
       "owner_by": "bytedance-ark",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -3919,7 +3885,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.476687 + c * 2.383435 + cr * 0.095337)",
+      "billing_expr": "tier(\"standard\", p * 0.476879 + c * 2.384394 + cr * 0.095376)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.2,
       "completion_ratio": 5,
@@ -3928,7 +3894,7 @@
       ],
       "model_name": "doubao-seed-2.0-code",
       "model_price": 0,
-      "model_ratio": 0.238344,
+      "model_ratio": 0.238439,
       "owner_by": "bytedance-ark",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -3936,7 +3902,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.089379 + c * 0.536273 + cr * 0.017876)",
+      "billing_expr": "tier(\"standard\", p * 0.089415 + c * 0.536489 + cr * 0.017883)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.2,
       "completion_ratio": 6,
@@ -3945,7 +3911,7 @@
       ],
       "model_name": "doubao-seed-2.0-lite",
       "model_price": 0,
-      "model_ratio": 0.044689,
+      "model_ratio": 0.044707,
       "owner_by": "bytedance-ark",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -3953,7 +3919,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.029793 + c * 0.297929 + cr * 0.00595859)",
+      "billing_expr": "tier(\"standard\", p * 0.029805 + c * 0.298049 + cr * 0.00596099)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.2,
       "completion_ratio": 10,
@@ -3962,7 +3928,7 @@
       ],
       "model_name": "doubao-seed-2.0-mini",
       "model_price": 0,
-      "model_ratio": 0.014896,
+      "model_ratio": 0.014902,
       "owner_by": "bytedance-ark",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -3970,7 +3936,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.476687 + c * 2.383435 + cr * 0.095337)",
+      "billing_expr": "tier(\"standard\", p * 0.476879 + c * 2.384394 + cr * 0.095376)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.2,
       "completion_ratio": 5,
@@ -3979,7 +3945,7 @@
       ],
       "model_name": "doubao-seed-2.0-pro",
       "model_price": 0,
-      "model_ratio": 0.238344,
+      "model_ratio": 0.238439,
       "owner_by": "bytedance-ark",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -3987,7 +3953,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.119172 + c * 0.402205 + cr * 0.023834)",
+      "billing_expr": "tier(\"standard\", p * 0.11922 + c * 0.402367 + cr * 0.023844)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.2,
       "completion_ratio": 3.375,
@@ -3996,7 +3962,7 @@
       ],
       "model_name": "doubao-seed-2.1-lite",
       "model_price": 0,
-      "model_ratio": 0.059586,
+      "model_ratio": 0.05961,
       "owner_by": "bytedance-ark",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -4004,7 +3970,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.893788 + c * 4.468941 + cr * 0.178758)",
+      "billing_expr": "tier(\"standard\", p * 0.894148 + c * 4.470739 + cr * 0.17883)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.2,
       "completion_ratio": 5,
@@ -4013,7 +3979,7 @@
       ],
       "model_name": "doubao-seed-2.1-pro",
       "model_price": 0,
-      "model_ratio": 0.446894,
+      "model_ratio": 0.447074,
       "owner_by": "bytedance-ark",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -4021,7 +3987,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.446894 + c * 2.23447 + cr * 0.089379)",
+      "billing_expr": "tier(\"standard\", p * 0.447074 + c * 2.23537 + cr * 0.089415)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.2,
       "completion_ratio": 5,
@@ -4030,7 +3996,7 @@
       ],
       "model_name": "doubao-seed-2.1-turbo",
       "model_price": 0,
-      "model_ratio": 0.223447,
+      "model_ratio": 0.223537,
       "owner_by": "bytedance-ark",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -4038,7 +4004,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.119172 + c * 0.297929 + cr * 0.023834)",
+      "billing_expr": "tier(\"standard\", p * 0.11922 + c * 0.298049 + cr * 0.023844)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.2,
       "completion_ratio": 2.5,
@@ -4047,7 +4013,7 @@
       ],
       "model_name": "doubao-seed-character",
       "model_price": 0,
-      "model_ratio": 0.059586,
+      "model_ratio": 0.05961,
       "owner_by": "bytedance-ark",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -4055,7 +4021,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.893788 + c * 4.468941 + cr * 0.178758)",
+      "billing_expr": "tier(\"standard\", p * 0.894148 + c * 4.470739 + cr * 0.17883)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.2,
       "completion_ratio": 5,
@@ -4064,7 +4030,7 @@
       ],
       "model_name": "doubao-seed-evolving",
       "model_price": 0,
-      "model_ratio": 0.446894,
+      "model_ratio": 0.447074,
       "owner_by": "bytedance-ark",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -4072,7 +4038,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.178758 + c * 0.536273)",
+      "billing_expr": "tier(\"standard\", p * 0.17883 + c * 0.536489)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 3,
       "enable_groups": [
@@ -4080,7 +4046,7 @@
       ],
       "model_name": "doubao-seed-translation",
       "model_price": 0,
-      "model_ratio": 0.089379,
+      "model_ratio": 0.089415,
       "owner_by": "bytedance-ark",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -4691,7 +4657,7 @@
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.05,
       "completion_ratio": 5,
-      "description": "Gemini 4 Carbon",
+      "description": "Gemini Carbon",
       "enable_groups": [
         "default"
       ],
@@ -4709,7 +4675,7 @@
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.05,
       "completion_ratio": 5,
-      "description": "Gemini 4 Hydrogen",
+      "description": "Gemini Hydrogen",
       "enable_groups": [
         "default"
       ],
@@ -4744,7 +4710,7 @@
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.05,
       "completion_ratio": 5,
-      "description": "Gemini 4 Neon",
+      "description": "Gemini Neon",
       "enable_groups": [
         "default"
       ],
@@ -4931,7 +4897,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 3.128259 + c * 3.128259)",
+      "billing_expr": "tier(\"standard\", p * 3.129517 + c * 3.129517)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 1,
       "description": "讯飞星火 Spark Max (v3.5)",
@@ -4940,7 +4906,7 @@
       ],
       "model_name": "generalv3.5",
       "model_price": 0,
-      "model_ratio": 1.564129,
+      "model_ratio": 1.564759,
       "owner_by": "iflytek-spark",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -6601,7 +6567,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.119172 + c * 0)",
+      "billing_expr": "tier(\"standard\", p * 0.11922 + c * 0)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 0,
       "enable_groups": [
@@ -6609,7 +6575,7 @@
       ],
       "model_name": "gte-rerank-v2",
       "model_price": 0,
-      "model_ratio": 0.059586,
+      "model_ratio": 0.05961,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -6617,7 +6583,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.223447 + c * 0.670341)",
+      "billing_expr": "tier(\"standard\", p * 0.223537 + c * 0.670611)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 3,
       "enable_groups": [
@@ -6625,7 +6591,7 @@
       ],
       "model_name": "gui-plus",
       "model_price": 0,
-      "model_ratio": 0.111724,
+      "model_ratio": 0.111768,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -6633,7 +6599,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.223447 + c * 0.670341)",
+      "billing_expr": "tier(\"standard\", p * 0.223537 + c * 0.670611)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 3,
       "enable_groups": [
@@ -6641,7 +6607,7 @@
       ],
       "model_name": "gui-plus-2026-02-26",
       "model_price": 0,
-      "model_ratio": 0.111724,
+      "model_ratio": 0.111768,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -6649,7 +6615,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.074482 + c * 0.297929)",
+      "billing_expr": "tier(\"standard\", p * 0.074512 + c * 0.298049)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 4,
       "description": "混元 A13B",
@@ -6658,7 +6624,7 @@
       ],
       "model_name": "hunyuan-a13b",
       "model_price": 0,
-      "model_ratio": 0.037241,
+      "model_ratio": 0.037256,
       "owner_by": "tencent-hunyuan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -6666,7 +6632,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.595859 + c * 1.787576)",
+      "billing_expr": "tier(\"standard\", p * 0.596099 + c * 1.788296)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 3,
       "description": "混元 Large",
@@ -6675,7 +6641,7 @@
       ],
       "model_name": "hunyuan-large",
       "model_price": 0,
-      "model_ratio": 0.297929,
+      "model_ratio": 0.298049,
       "owner_by": "tencent-hunyuan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -6700,7 +6666,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 4.468941 + c * 14.89647)",
+      "billing_expr": "tier(\"standard\", p * 4.470739 + c * 14.902463)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 3.333333,
       "description": "混元 Pro",
@@ -6709,7 +6675,7 @@
       ],
       "model_name": "hunyuan-pro",
       "model_price": 0,
-      "model_ratio": 2.23447,
+      "model_ratio": 2.23537,
       "owner_by": "tencent-hunyuan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -6717,7 +6683,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.357515 + c * 1.430061)",
+      "billing_expr": "tier(\"standard\", p * 0.357659 + c * 1.430636)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 4,
       "description": "Hy-Role-Latest",
@@ -6726,7 +6692,7 @@
       ],
       "model_name": "hunyuan-role-latest",
       "model_price": 0,
-      "model_ratio": 0.178758,
+      "model_ratio": 0.17883,
       "owner_by": "tencent-hunyuan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -6734,7 +6700,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.670341 + c * 0.744823)",
+      "billing_expr": "tier(\"standard\", p * 0.670611 + c * 0.745123)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 1.111111,
       "description": "混元 Standard",
@@ -6743,7 +6709,7 @@
       ],
       "model_name": "hunyuan-standard",
       "model_price": 0,
-      "model_ratio": 0.335171,
+      "model_ratio": 0.335305,
       "owner_by": "tencent-hunyuan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -6751,7 +6717,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 2.23447 + c * 8.937882)",
+      "billing_expr": "tier(\"standard\", p * 2.23537 + c * 8.941478)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 4,
       "description": "混元 Standard 256K",
@@ -6760,7 +6726,7 @@
       ],
       "model_name": "hunyuan-standard-256K",
       "model_price": 0,
-      "model_ratio": 1.117235,
+      "model_ratio": 1.117685,
       "owner_by": "tencent-hunyuan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -6768,7 +6734,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.148965 + c * 0.595859)",
+      "billing_expr": "tier(\"standard\", p * 0.149025 + c * 0.596099)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 4,
       "description": "混元 T1",
@@ -6777,7 +6743,7 @@
       ],
       "model_name": "hunyuan-t1-latest",
       "model_price": 0,
-      "model_ratio": 0.074482,
+      "model_ratio": 0.074512,
       "owner_by": "tencent-hunyuan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -6785,7 +6751,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.178758 + c * 0.536273)",
+      "billing_expr": "tier(\"standard\", p * 0.17883 + c * 0.536489)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 3,
       "description": "混元 Translation",
@@ -6794,7 +6760,7 @@
       ],
       "model_name": "hunyuan-translation",
       "model_price": 0,
-      "model_ratio": 0.089379,
+      "model_ratio": 0.089415,
       "owner_by": "tencent-hunyuan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -6802,7 +6768,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.148965 + c * 0.446894)",
+      "billing_expr": "tier(\"standard\", p * 0.149025 + c * 0.447074)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 3,
       "description": "混元 Translation Lite",
@@ -6811,7 +6777,7 @@
       ],
       "model_name": "hunyuan-translation-lite",
       "model_price": 0,
-      "model_ratio": 0.074482,
+      "model_ratio": 0.074512,
       "owner_by": "tencent-hunyuan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -6819,7 +6785,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 2.23447 + c * 7.448235)",
+      "billing_expr": "tier(\"standard\", p * 2.23537 + c * 7.451232)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 3.333333,
       "description": "混元 Turbo",
@@ -6828,7 +6794,7 @@
       ],
       "model_name": "hunyuan-turbo",
       "model_price": 0,
-      "model_ratio": 1.117235,
+      "model_ratio": 1.117685,
       "owner_by": "tencent-hunyuan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -6836,7 +6802,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.119172 + c * 0.297929)",
+      "billing_expr": "tier(\"standard\", p * 0.11922 + c * 0.298049)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 2.5,
       "description": "混元 TurboS",
@@ -6845,7 +6811,7 @@
       ],
       "model_name": "hunyuan-turbos-latest",
       "model_price": 0,
-      "model_ratio": 0.059586,
+      "model_ratio": 0.05961,
       "owner_by": "tencent-hunyuan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -6853,7 +6819,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.044689 + c * 0.178758)",
+      "billing_expr": "tier(\"standard\", p * 0.044707 + c * 0.17883)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 4,
       "description": "Hy-MT3-Lite",
@@ -6862,7 +6828,7 @@
       ],
       "model_name": "hy-mt2-lite",
       "model_price": 0,
-      "model_ratio": 0.022345,
+      "model_ratio": 0.022354,
       "owner_by": "tencent-hunyuan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -6870,7 +6836,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.074482 + c * 0.297929)",
+      "billing_expr": "tier(\"standard\", p * 0.074512 + c * 0.298049)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 4,
       "description": "Hy-MT3-Plus",
@@ -6879,7 +6845,7 @@
       ],
       "model_name": "hy-mt2-plus",
       "model_price": 0,
-      "model_ratio": 0.037241,
+      "model_ratio": 0.037256,
       "owner_by": "tencent-hunyuan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -6887,7 +6853,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.074482 + c * 0.297929)",
+      "billing_expr": "tier(\"standard\", p * 0.074512 + c * 0.298049)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 4,
       "description": "Hy-MT3-Pro",
@@ -6896,7 +6862,7 @@
       ],
       "model_name": "hy-mt2-pro",
       "model_price": 0,
-      "model_ratio": 0.037241,
+      "model_ratio": 0.037256,
       "owner_by": "tencent-hunyuan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -6904,7 +6870,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.044689 + c * 0.178758)",
+      "billing_expr": "tier(\"standard\", p * 0.044707 + c * 0.17883)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 4,
       "description": "Hy-MT3-Lite",
@@ -6913,7 +6879,7 @@
       ],
       "model_name": "hy-mt3-lite",
       "model_price": 0,
-      "model_ratio": 0.022345,
+      "model_ratio": 0.022354,
       "owner_by": "tencent-hunyuan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -6921,7 +6887,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.074482 + c * 0.297929)",
+      "billing_expr": "tier(\"standard\", p * 0.074512 + c * 0.298049)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 4,
       "description": "Hy-MT3-Plus",
@@ -6930,7 +6896,7 @@
       ],
       "model_name": "hy-mt3-plus",
       "model_price": 0,
-      "model_ratio": 0.037241,
+      "model_ratio": 0.037256,
       "owner_by": "tencent-hunyuan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -6938,7 +6904,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.074482 + c * 0.297929)",
+      "billing_expr": "tier(\"standard\", p * 0.074512 + c * 0.298049)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 4,
       "description": "Hy-MT3-Pro",
@@ -6947,7 +6913,7 @@
       ],
       "model_name": "hy-mt3-pro",
       "model_price": 0,
-      "model_ratio": 0.037241,
+      "model_ratio": 0.037256,
       "owner_by": "tencent-hunyuan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -6955,7 +6921,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.357515 + c * 1.430061)",
+      "billing_expr": "tier(\"standard\", p * 0.357659 + c * 1.430636)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 4,
       "description": "Hy-Role",
@@ -6964,7 +6930,7 @@
       ],
       "model_name": "hy-role",
       "model_price": 0,
-      "model_ratio": 0.178758,
+      "model_ratio": 0.17883,
       "owner_by": "tencent-hunyuan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -6972,7 +6938,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.148965 + c * 0.595859 + cr * 0.037241)",
+      "billing_expr": "tier(\"standard\", p * 0.149025 + c * 0.596099 + cr * 0.037256)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.25,
       "completion_ratio": 4,
@@ -6982,7 +6948,7 @@
       ],
       "model_name": "hy3",
       "model_price": 0,
-      "model_ratio": 0.074482,
+      "model_ratio": 0.074512,
       "owner_by": "tencent-hunyuan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -6990,7 +6956,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.893788 + c * 2.681365 + cr * 0.044689)",
+      "billing_expr": "tier(\"standard\", p * 0.894148 + c * 2.682443 + cr * 0.044707)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.05,
       "completion_ratio": 3,
@@ -7000,7 +6966,7 @@
       ],
       "model_name": "hy4",
       "model_price": 0,
-      "model_ratio": 0.446894,
+      "model_ratio": 0.447074,
       "owner_by": "tencent-hunyuan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -7008,7 +6974,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.074482 + c * 0.297929 + cr * 0.00297929)",
+      "billing_expr": "tier(\"standard\", p * 0.074512 + c * 0.298049 + cr * 0.00298049)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.04,
       "completion_ratio": 4,
@@ -7018,7 +6984,7 @@
       ],
       "model_name": "hy4-flash",
       "model_price": 0,
-      "model_ratio": 0.037241,
+      "model_ratio": 0.037256,
       "owner_by": "tencent-hunyuan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -7026,7 +6992,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.893788 + c * 2.681365 + cr * 0.044689)",
+      "billing_expr": "tier(\"standard\", p * 0.894148 + c * 2.682443 + cr * 0.044707)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.05,
       "completion_ratio": 3,
@@ -7036,7 +7002,7 @@
       ],
       "model_name": "hy4-preview",
       "model_price": 0,
-      "model_ratio": 0.446894,
+      "model_ratio": 0.447074,
       "owner_by": "tencent-hunyuan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -7163,7 +7129,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.595859 + c * 2.383435 + cr * 0.148965)",
+      "billing_expr": "tier(\"standard\", p * 0.596099 + c * 2.384394 + cr * 0.149025)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.25,
       "completion_ratio": 4,
@@ -7173,7 +7139,7 @@
       ],
       "model_name": "kimi-k2-0711-preview",
       "model_price": 0,
-      "model_ratio": 0.297929,
+      "model_ratio": 0.298049,
       "owner_by": "moonshot-kimi",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -7181,7 +7147,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.595859 + c * 2.383435 + cr * 0.148965)",
+      "billing_expr": "tier(\"standard\", p * 0.596099 + c * 2.384394 + cr * 0.149025)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.25,
       "completion_ratio": 4,
@@ -7191,7 +7157,7 @@
       ],
       "model_name": "kimi-k2-0905-preview",
       "model_price": 0,
-      "model_ratio": 0.297929,
+      "model_ratio": 0.298049,
       "owner_by": "moonshot-kimi",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -7199,7 +7165,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.595859 + c * 2.383435 + cr * 0.148965)",
+      "billing_expr": "tier(\"standard\", p * 0.596099 + c * 2.384394 + cr * 0.149025)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.25,
       "completion_ratio": 4,
@@ -7209,7 +7175,7 @@
       ],
       "model_name": "kimi-k2-thinking",
       "model_price": 0,
-      "model_ratio": 0.297929,
+      "model_ratio": 0.298049,
       "owner_by": "moonshot-kimi",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -7217,7 +7183,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 1.191718 + c * 8.639952 + cr * 0.148965)",
+      "billing_expr": "tier(\"standard\", p * 1.192197 + c * 8.643429 + cr * 0.149025)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.125,
       "completion_ratio": 7.25,
@@ -7227,7 +7193,7 @@
       ],
       "model_name": "kimi-k2-turbo-preview",
       "model_price": 0,
-      "model_ratio": 0.595859,
+      "model_ratio": 0.596099,
       "owner_by": "moonshot-kimi",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -7235,7 +7201,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.595859 + c * 3.128259 + cr * 0.104275)",
+      "billing_expr": "tier(\"standard\", p * 0.596099 + c * 3.129517 + cr * 0.104317)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.175,
       "completion_ratio": 5.25,
@@ -7245,7 +7211,7 @@
       ],
       "model_name": "kimi-k2.5",
       "model_price": 0,
-      "model_ratio": 0.297929,
+      "model_ratio": 0.298049,
       "owner_by": "moonshot-kimi",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -7253,7 +7219,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.968271 + c * 4.022047 + cr * 0.163861)",
+      "billing_expr": "tier(\"standard\", p * 0.96866 + c * 4.023665 + cr * 0.163927)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.169231,
       "completion_ratio": 4.153846,
@@ -7262,7 +7228,7 @@
       ],
       "model_name": "kimi-k2.6",
       "model_price": 0,
-      "model_ratio": 0.484135,
+      "model_ratio": 0.48433,
       "owner_by": "moonshot-kimi",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -7270,7 +7236,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.968271 + c * 4.022047 + cr * 0.193654)",
+      "billing_expr": "tier(\"standard\", p * 0.96866 + c * 4.023665 + cr * 0.193732)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.2,
       "completion_ratio": 4.153846,
@@ -7279,7 +7245,7 @@
       ],
       "model_name": "kimi-k2.7-code",
       "model_price": 0,
-      "model_ratio": 0.484135,
+      "model_ratio": 0.48433,
       "owner_by": "moonshot-kimi",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -7287,7 +7253,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 1.936541 + c * 8.044094 + cr * 0.387308)",
+      "billing_expr": "tier(\"standard\", p * 1.93732 + c * 8.04733 + cr * 0.387464)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.2,
       "completion_ratio": 4.153846,
@@ -7296,7 +7262,7 @@
       ],
       "model_name": "kimi-k2.7-code-highspeed",
       "model_price": 0,
-      "model_ratio": 0.968271,
+      "model_ratio": 0.96866,
       "owner_by": "moonshot-kimi",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -7304,7 +7270,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 2.979294 + c * 14.89647 + cr * 0.297929 + cc * 2.979294)",
+      "billing_expr": "tier(\"standard\", p * 2.980493 + c * 14.902463 + cr * 0.298049 + cc * 2.980493)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.1,
       "completion_ratio": 5,
@@ -7314,7 +7280,7 @@
       ],
       "model_name": "kimi-k3",
       "model_price": 0,
-      "model_ratio": 1.489647,
+      "model_ratio": 1.490246,
       "owner_by": "moonshot-kimi",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -7322,7 +7288,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 1.936541 + c * 10.129599 + cr * 0.193654 + cc * 1.936541)",
+      "billing_expr": "tier(\"standard\", p * 1.93732 + c * 10.133675 + cr * 0.193732 + cc * 1.93732)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.1,
       "completion_ratio": 5.230769,
@@ -7332,7 +7298,7 @@
       ],
       "model_name": "kimi-k3.1-pro",
       "model_price": 0,
-      "model_ratio": 0.968271,
+      "model_ratio": 0.96866,
       "owner_by": "moonshot-kimi",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -7340,7 +7306,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 3.873082 + c * 20.259199 + cr * 0.193654 + cc * 3.873082)",
+      "billing_expr": "tier(\"standard\", p * 3.87464 + c * 20.26735 + cr * 0.193732 + cc * 3.87464)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.05,
       "completion_ratio": 5.230769,
@@ -7350,7 +7316,7 @@
       ],
       "model_name": "kimi-k3.1-pro-highspeed",
       "model_price": 0,
-      "model_ratio": 1.936541,
+      "model_ratio": 1.93732,
       "owner_by": "moonshot-kimi",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -7556,7 +7522,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.148965 + c * 0.297929 + cr * 0.00297929)",
+      "billing_expr": "tier(\"standard\", p * 0.149025 + c * 0.298049 + cr * 0.00298049)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.02,
       "completion_ratio": 2,
@@ -7566,7 +7532,7 @@
       ],
       "model_name": "mimo-v2.5",
       "model_price": 0,
-      "model_ratio": 0.074482,
+      "model_ratio": 0.074512,
       "owner_by": "xiaomi-mimo",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -7574,7 +7540,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.446894 + c * 0.893788 + cr * 0.00372412)",
+      "billing_expr": "tier(\"standard\", p * 0.447074 + c * 0.894148 + cr * 0.00372562)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.00833333,
       "completion_ratio": 2,
@@ -7584,7 +7550,7 @@
       ],
       "model_name": "mimo-v2.5-pro",
       "model_price": 0,
-      "model_ratio": 0.223447,
+      "model_ratio": 0.223537,
       "owner_by": "xiaomi-mimo",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -7592,7 +7558,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.148965 + c * 0.297929 + cr * 0.00297929)",
+      "billing_expr": "tier(\"standard\", p * 0.149025 + c * 0.298049 + cr * 0.00298049)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.02,
       "completion_ratio": 2,
@@ -7601,7 +7567,7 @@
       ],
       "model_name": "mimo-v2.6-flash",
       "model_price": 0,
-      "model_ratio": 0.074482,
+      "model_ratio": 0.074512,
       "owner_by": "xiaomi-mimo",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -7609,7 +7575,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.446894 + c * 0.893788 + cr * 0.00372412)",
+      "billing_expr": "tier(\"standard\", p * 0.447074 + c * 0.894148 + cr * 0.00372562)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.00833333,
       "completion_ratio": 2,
@@ -7618,7 +7584,7 @@
       ],
       "model_name": "mimo-v2.6-pro",
       "model_price": 0,
-      "model_ratio": 0.223447,
+      "model_ratio": 0.223537,
       "owner_by": "xiaomi-mimo",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -7626,7 +7592,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 4.468941 + c * 8.937882 + cr * 0.037241)",
+      "billing_expr": "tier(\"standard\", p * 4.470739 + c * 8.941478 + cr * 0.037256)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.00833333,
       "completion_ratio": 2,
@@ -7635,7 +7601,7 @@
       ],
       "model_name": "mimo-v2.6-pro-ultraspeed",
       "model_price": 0,
-      "model_ratio": 2.23447,
+      "model_ratio": 2.23537,
       "owner_by": "xiaomi-mimo",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -7936,7 +7902,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 1.489647 + c * 4.468941)",
+      "billing_expr": "tier(\"standard\", p * 1.490246 + c * 4.470739)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 3,
       "description": "Moonshot v1 128K",
@@ -7945,7 +7911,7 @@
       ],
       "model_name": "moonshot-v1-128k",
       "model_price": 0,
-      "model_ratio": 0.744823,
+      "model_ratio": 0.745123,
       "owner_by": "moonshot-kimi",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -7953,7 +7919,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.744823 + c * 2.979294)",
+      "billing_expr": "tier(\"standard\", p * 0.745123 + c * 2.980493)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 4,
       "description": "Moonshot v1 32K",
@@ -7962,7 +7928,7 @@
       ],
       "model_name": "moonshot-v1-32k",
       "model_price": 0,
-      "model_ratio": 0.372412,
+      "model_ratio": 0.372562,
       "owner_by": "moonshot-kimi",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -7970,7 +7936,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.297929 + c * 1.489647)",
+      "billing_expr": "tier(\"standard\", p * 0.298049 + c * 1.490246)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 5,
       "description": "Moonshot v1 8K",
@@ -7979,7 +7945,7 @@
       ],
       "model_name": "moonshot-v1-8k",
       "model_price": 0,
-      "model_ratio": 0.148965,
+      "model_ratio": 0.149025,
       "owner_by": "moonshot-kimi",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -7987,7 +7953,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.104275 + c * 0)",
+      "billing_expr": "tier(\"standard\", p * 0.104317 + c * 0)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 0,
       "enable_groups": [
@@ -7995,7 +7961,7 @@
       ],
       "model_name": "multimodal-embedding-v1",
       "model_price": 0,
-      "model_ratio": 0.052138,
+      "model_ratio": 0.052159,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -8592,7 +8558,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.521376 + c * 1.042753)",
+      "billing_expr": "tier(\"standard\", p * 0.521586 + c * 1.043172)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 2,
       "description": "Qwen-Coder-Plus",
@@ -8601,7 +8567,7 @@
       ],
       "model_name": "qwen-coder-plus",
       "model_price": 0,
-      "model_ratio": 0.260688,
+      "model_ratio": 0.260793,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -8609,7 +8575,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.297929 + c * 0.893788)",
+      "billing_expr": "tier(\"standard\", p * 0.298049 + c * 0.894148)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 3,
       "description": "Qwen-Coder-Turbo",
@@ -8618,7 +8584,7 @@
       ],
       "model_name": "qwen-coder-turbo",
       "model_price": 0,
-      "model_ratio": 0.148965,
+      "model_ratio": 0.149025,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -8626,7 +8592,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 8.044094 + c * 24.281245)",
+      "billing_expr": "tier(\"standard\", p * 8.04733 + c * 24.291015)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 3.018519,
       "enable_groups": [
@@ -8634,7 +8600,7 @@
       ],
       "model_name": "qwen-deep-research",
       "model_price": 0,
-      "model_ratio": 4.022047,
+      "model_ratio": 4.023665,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -8642,7 +8608,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 11.768211 + c * 35.155668)",
+      "billing_expr": "tier(\"standard\", p * 11.772946 + c * 35.169814)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 2.987342,
       "enable_groups": [
@@ -8650,7 +8616,7 @@
       ],
       "model_name": "qwen-deep-research-2025-12-15",
       "model_price": 0,
-      "model_ratio": 5.884105,
+      "model_ratio": 5.886473,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -8658,7 +8624,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.089379 + c * 0.148965)",
+      "billing_expr": "tier(\"standard\", p * 0.089415 + c * 0.149025)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 1.666667,
       "enable_groups": [
@@ -8666,7 +8632,7 @@
       ],
       "model_name": "qwen-doc-turbo",
       "model_price": 0,
-      "model_ratio": 0.044689,
+      "model_ratio": 0.044707,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -8674,7 +8640,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.022345 + c * 0.223447)",
+      "billing_expr": "tier(\"standard\", p * 0.022354 + c * 0.223537)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 10,
       "enable_groups": [
@@ -8682,7 +8648,7 @@
       ],
       "model_name": "qwen-flash",
       "model_price": 0,
-      "model_ratio": 0.011172,
+      "model_ratio": 0.011177,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -8690,7 +8656,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.022345 + c * 0.223447)",
+      "billing_expr": "tier(\"standard\", p * 0.022354 + c * 0.223537)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 10,
       "enable_groups": [
@@ -8698,7 +8664,7 @@
       ],
       "model_name": "qwen-flash-2025-07-28",
       "model_price": 0,
-      "model_ratio": 0.011172,
+      "model_ratio": 0.011177,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -8706,7 +8672,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.037241 + c * 0.223447)",
+      "billing_expr": "tier(\"standard\", p * 0.037256 + c * 0.223537)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 6,
       "enable_groups": [
@@ -8714,7 +8680,7 @@
       ],
       "model_name": "qwen-flash-character",
       "model_price": 0,
-      "model_ratio": 0.018621,
+      "model_ratio": 0.018628,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -8722,7 +8688,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.026814 + c * 0.223447)",
+      "billing_expr": "tier(\"standard\", p * 0.026824 + c * 0.223537)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 8.333333,
       "enable_groups": [
@@ -8730,7 +8696,7 @@
       ],
       "model_name": "qwen-flash-character-2026-02-26",
       "model_price": 0,
-      "model_ratio": 0.013407,
+      "model_ratio": 0.013412,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -8738,7 +8704,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.074482 + c * 0.297929)",
+      "billing_expr": "tier(\"standard\", p * 0.074512 + c * 0.298049)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 4,
       "enable_groups": [
@@ -8746,7 +8712,7 @@
       ],
       "model_name": "qwen-long",
       "model_price": 0,
-      "model_ratio": 0.037241,
+      "model_ratio": 0.037256,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -8754,7 +8720,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.357515 + c * 1.430061)",
+      "billing_expr": "tier(\"standard\", p * 0.357659 + c * 1.430636)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 4,
       "enable_groups": [
@@ -8762,7 +8728,7 @@
       ],
       "model_name": "qwen-max",
       "model_price": 0,
-      "model_ratio": 0.178758,
+      "model_ratio": 0.17883,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -8770,7 +8736,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.104275 + c * 0.290481)",
+      "billing_expr": "tier(\"standard\", p * 0.104317 + c * 0.290598)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 2.785714,
       "enable_groups": [
@@ -8778,7 +8744,7 @@
       ],
       "model_name": "qwen-mt-flash",
       "model_price": 0,
-      "model_ratio": 0.052138,
+      "model_ratio": 0.052159,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -8786,7 +8752,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.089379 + c * 0.238344)",
+      "billing_expr": "tier(\"standard\", p * 0.089415 + c * 0.238439)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 2.666667,
       "enable_groups": [
@@ -8794,7 +8760,7 @@
       ],
       "model_name": "qwen-mt-lite",
       "model_price": 0,
-      "model_ratio": 0.044689,
+      "model_ratio": 0.044707,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -8802,7 +8768,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.268136 + c * 0.804409)",
+      "billing_expr": "tier(\"standard\", p * 0.268244 + c * 0.804733)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 3,
       "enable_groups": [
@@ -8810,7 +8776,7 @@
       ],
       "model_name": "qwen-mt-plus",
       "model_price": 0,
-      "model_ratio": 0.134068,
+      "model_ratio": 0.134122,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -8818,7 +8784,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.119172 + c * 0.297929)",
+      "billing_expr": "tier(\"standard\", p * 0.11922 + c * 0.298049)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 2.5,
       "enable_groups": [
@@ -8826,7 +8792,7 @@
       ],
       "model_name": "qwen-plus",
       "model_price": 0,
-      "model_ratio": 0.059586,
+      "model_ratio": 0.05961,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -8834,7 +8800,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.119172 + c * 0.297929)",
+      "billing_expr": "tier(\"standard\", p * 0.11922 + c * 0.298049)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 2.5,
       "enable_groups": [
@@ -8842,7 +8808,7 @@
       ],
       "model_name": "qwen-plus-2024-12-20",
       "model_price": 0,
-      "model_ratio": 0.059586,
+      "model_ratio": 0.05961,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -8850,7 +8816,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.119172 + c * 0.297929)",
+      "billing_expr": "tier(\"standard\", p * 0.11922 + c * 0.298049)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 2.5,
       "enable_groups": [
@@ -8858,7 +8824,7 @@
       ],
       "model_name": "qwen-plus-2025-01-12",
       "model_price": 0,
-      "model_ratio": 0.059586,
+      "model_ratio": 0.05961,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -8866,7 +8832,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.119172 + c * 0.297929)",
+      "billing_expr": "tier(\"standard\", p * 0.11922 + c * 0.298049)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 2.5,
       "enable_groups": [
@@ -8874,7 +8840,7 @@
       ],
       "model_name": "qwen-plus-2025-01-25",
       "model_price": 0,
-      "model_ratio": 0.059586,
+      "model_ratio": 0.05961,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -8882,7 +8848,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.119172 + c * 0.297929)",
+      "billing_expr": "tier(\"standard\", p * 0.11922 + c * 0.298049)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 2.5,
       "enable_groups": [
@@ -8890,7 +8856,7 @@
       ],
       "model_name": "qwen-plus-2025-04-28",
       "model_price": 0,
-      "model_ratio": 0.059586,
+      "model_ratio": 0.05961,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -8898,7 +8864,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.119172 + c * 0.297929)",
+      "billing_expr": "tier(\"standard\", p * 0.11922 + c * 0.298049)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 2.5,
       "enable_groups": [
@@ -8906,7 +8872,7 @@
       ],
       "model_name": "qwen-plus-2025-07-14",
       "model_price": 0,
-      "model_ratio": 0.059586,
+      "model_ratio": 0.05961,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -8914,7 +8880,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.119172 + c * 0.297929)",
+      "billing_expr": "tier(\"standard\", p * 0.11922 + c * 0.298049)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 2.5,
       "enable_groups": [
@@ -8922,7 +8888,7 @@
       ],
       "model_name": "qwen-plus-2025-12-01",
       "model_price": 0,
-      "model_ratio": 0.059586,
+      "model_ratio": 0.05961,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -8930,7 +8896,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.119172 + c * 0.297929)",
+      "billing_expr": "tier(\"standard\", p * 0.11922 + c * 0.298049)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 2.5,
       "enable_groups": [
@@ -8938,7 +8904,7 @@
       ],
       "model_name": "qwen-plus-character",
       "model_price": 0,
-      "model_ratio": 0.059586,
+      "model_ratio": 0.05961,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -8946,7 +8912,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.119172 + c * 0.297929)",
+      "billing_expr": "tier(\"standard\", p * 0.11922 + c * 0.298049)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 2.5,
       "enable_groups": [
@@ -8954,7 +8920,7 @@
       ],
       "model_name": "qwen-plus-latest",
       "model_price": 0,
-      "model_ratio": 0.059586,
+      "model_ratio": 0.05961,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -8962,7 +8928,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.044689 + c * 0.089379)",
+      "billing_expr": "tier(\"standard\", p * 0.044707 + c * 0.089415)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 2,
       "description": "通义千问-Turbo",
@@ -8971,7 +8937,7 @@
       ],
       "model_name": "qwen-turbo",
       "model_price": 0,
-      "model_ratio": 0.022345,
+      "model_ratio": 0.022354,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -8979,7 +8945,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.044689 + c * 0.089379)",
+      "billing_expr": "tier(\"standard\", p * 0.044707 + c * 0.089415)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 2,
       "description": "通义千问-Turbo (Latest)",
@@ -8988,7 +8954,7 @@
       ],
       "model_name": "qwen-turbo-latest",
       "model_price": 0,
-      "model_ratio": 0.022345,
+      "model_ratio": 0.022354,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -8996,7 +8962,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.238344 + c * 0.595859)",
+      "billing_expr": "tier(\"standard\", p * 0.238439 + c * 0.596099)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 2.5,
       "description": "通义千问-VL-Max",
@@ -9005,7 +8971,7 @@
       ],
       "model_name": "qwen-vl-max",
       "model_price": 0,
-      "model_ratio": 0.119172,
+      "model_ratio": 0.11922,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9013,7 +8979,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.044689 + c * 0.074482)",
+      "billing_expr": "tier(\"standard\", p * 0.044707 + c * 0.074512)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 1.666667,
       "enable_groups": [
@@ -9021,7 +8987,7 @@
       ],
       "model_name": "qwen-vl-ocr",
       "model_price": 0,
-      "model_ratio": 0.022345,
+      "model_ratio": 0.022354,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9029,7 +8995,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.744823 + c * 0.744823)",
+      "billing_expr": "tier(\"standard\", p * 0.745123 + c * 0.745123)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 1,
       "enable_groups": [
@@ -9037,7 +9003,7 @@
       ],
       "model_name": "qwen-vl-ocr-2024-10-28",
       "model_price": 0,
-      "model_ratio": 0.372412,
+      "model_ratio": 0.372562,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9045,7 +9011,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.044689 + c * 0.074482)",
+      "billing_expr": "tier(\"standard\", p * 0.044707 + c * 0.074512)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 1.666667,
       "enable_groups": [
@@ -9053,7 +9019,7 @@
       ],
       "model_name": "qwen-vl-ocr-2025-11-20",
       "model_price": 0,
-      "model_ratio": 0.022345,
+      "model_ratio": 0.022354,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9061,7 +9027,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.119172 + c * 0.297929)",
+      "billing_expr": "tier(\"standard\", p * 0.11922 + c * 0.298049)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 2.5,
       "description": "通义千问-VL-Plus",
@@ -9070,7 +9036,7 @@
       ],
       "model_name": "qwen-vl-plus",
       "model_price": 0,
-      "model_ratio": 0.059586,
+      "model_ratio": 0.05961,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9078,7 +9044,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.148965 + c * 0.446894)",
+      "billing_expr": "tier(\"standard\", p * 0.149025 + c * 0.447074)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 3,
       "description": "Qwen2.5-14B-Instruct",
@@ -9087,7 +9053,7 @@
       ],
       "model_name": "qwen2.5-14b-instruct",
       "model_price": 0,
-      "model_ratio": 0.074482,
+      "model_ratio": 0.074512,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9095,7 +9061,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.297929 + c * 0.893788)",
+      "billing_expr": "tier(\"standard\", p * 0.298049 + c * 0.894148)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 3,
       "description": "Qwen2.5-32B-Instruct",
@@ -9104,7 +9070,7 @@
       ],
       "model_name": "qwen2.5-32b-instruct",
       "model_price": 0,
-      "model_ratio": 0.148965,
+      "model_ratio": 0.149025,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9112,7 +9078,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.595859 + c * 1.787576)",
+      "billing_expr": "tier(\"standard\", p * 0.596099 + c * 1.788296)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 3,
       "description": "Qwen2.5-72B-Instruct",
@@ -9121,7 +9087,7 @@
       ],
       "model_name": "qwen2.5-72b-instruct",
       "model_price": 0,
-      "model_ratio": 0.297929,
+      "model_ratio": 0.298049,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9129,7 +9095,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.074482 + c * 0.148965)",
+      "billing_expr": "tier(\"standard\", p * 0.074512 + c * 0.149025)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 2,
       "description": "Qwen2.5-7B-Instruct",
@@ -9138,7 +9104,7 @@
       ],
       "model_name": "qwen2.5-7b-instruct",
       "model_price": 0,
-      "model_ratio": 0.037241,
+      "model_ratio": 0.037256,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9146,7 +9112,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.104275 + c * 0)",
+      "billing_expr": "tier(\"standard\", p * 0.104317 + c * 0)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 0,
       "enable_groups": [
@@ -9154,7 +9120,7 @@
       ],
       "model_name": "qwen2.5-vl-embedding",
       "model_price": 0,
-      "model_ratio": 0.052138,
+      "model_ratio": 0.052159,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9162,7 +9128,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.148965 + c * 0.595859)",
+      "billing_expr": "tier(\"standard\", p * 0.149025 + c * 0.596099)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 4,
       "enable_groups": [
@@ -9170,7 +9136,7 @@
       ],
       "model_name": "qwen3-coder-flash",
       "model_price": 0,
-      "model_ratio": 0.074482,
+      "model_ratio": 0.074512,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9178,7 +9144,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.148965 + c * 0.595859)",
+      "billing_expr": "tier(\"standard\", p * 0.149025 + c * 0.596099)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 4,
       "enable_groups": [
@@ -9186,7 +9152,7 @@
       ],
       "model_name": "qwen3-coder-flash-2025-07-28",
       "model_price": 0,
-      "model_ratio": 0.074482,
+      "model_ratio": 0.074512,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9194,7 +9160,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 1.489647 + c * 1.489647)",
+      "billing_expr": "tier(\"standard\", p * 1.490246 + c * 1.490246)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 1,
       "enable_groups": [
@@ -9202,7 +9168,7 @@
       ],
       "model_name": "qwen3-livetranslate-flash",
       "model_price": 0,
-      "model_ratio": 0.744823,
+      "model_ratio": 0.745123,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9210,7 +9176,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 1.489647 + c * 1.489647)",
+      "billing_expr": "tier(\"standard\", p * 1.490246 + c * 1.490246)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 1,
       "enable_groups": [
@@ -9218,7 +9184,7 @@
       ],
       "model_name": "qwen3-livetranslate-flash-2025-12-01",
       "model_price": 0,
-      "model_ratio": 0.744823,
+      "model_ratio": 0.745123,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9226,7 +9192,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.268136 + c * 1.027856)",
+      "billing_expr": "tier(\"standard\", p * 0.268244 + c * 1.02827)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 3.833333,
       "enable_groups": [
@@ -9234,7 +9200,7 @@
       ],
       "model_name": "qwen3-omni-flash",
       "model_price": 0,
-      "model_ratio": 0.134068,
+      "model_ratio": 0.134122,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9242,7 +9208,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.074482 + c * 0)",
+      "billing_expr": "tier(\"standard\", p * 0.074512 + c * 0)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 0,
       "enable_groups": [
@@ -9250,7 +9216,7 @@
       ],
       "model_name": "qwen3-rerank",
       "model_price": 0,
-      "model_ratio": 0.037241,
+      "model_ratio": 0.037256,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9258,7 +9224,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.104275 + c * 0)",
+      "billing_expr": "tier(\"standard\", p * 0.104317 + c * 0)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 0,
       "enable_groups": [
@@ -9266,7 +9232,7 @@
       ],
       "model_name": "qwen3-vl-embedding",
       "model_price": 0,
-      "model_ratio": 0.052138,
+      "model_ratio": 0.052159,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9274,7 +9240,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.148965 + c * 1.489647)",
+      "billing_expr": "tier(\"standard\", p * 0.149025 + c * 1.490246)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 10,
       "enable_groups": [
@@ -9282,7 +9248,7 @@
       ],
       "model_name": "qwen3-vl-plus",
       "model_price": 0,
-      "model_ratio": 0.074482,
+      "model_ratio": 0.074512,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9290,7 +9256,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.074482 + c * 0)",
+      "billing_expr": "tier(\"standard\", p * 0.074512 + c * 0)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 0,
       "enable_groups": [
@@ -9298,7 +9264,7 @@
       ],
       "model_name": "qwen3-vl-rerank",
       "model_price": 0,
-      "model_ratio": 0.037241,
+      "model_ratio": 0.037256,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9306,7 +9272,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.119172 + c * 0.953374)",
+      "billing_expr": "tier(\"standard\", p * 0.11922 + c * 0.953758)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 8,
       "enable_groups": [
@@ -9314,7 +9280,7 @@
       ],
       "model_name": "qwen3.5-122b-a10b",
       "model_price": 0,
-      "model_ratio": 0.059586,
+      "model_ratio": 0.05961,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9322,7 +9288,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.089379 + c * 0.715031)",
+      "billing_expr": "tier(\"standard\", p * 0.089415 + c * 0.715318)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 8,
       "enable_groups": [
@@ -9330,7 +9296,7 @@
       ],
       "model_name": "qwen3.5-27b",
       "model_price": 0,
-      "model_ratio": 0.044689,
+      "model_ratio": 0.044707,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9338,7 +9304,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.059586 + c * 0.476687)",
+      "billing_expr": "tier(\"standard\", p * 0.05961 + c * 0.476879)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 8,
       "enable_groups": [
@@ -9346,7 +9312,7 @@
       ],
       "model_name": "qwen3.5-35b-a3b",
       "model_price": 0,
-      "model_ratio": 0.029793,
+      "model_ratio": 0.029805,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9354,7 +9320,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.178758 + c * 1.072546)",
+      "billing_expr": "tier(\"standard\", p * 0.17883 + c * 1.072977)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 6,
       "enable_groups": [
@@ -9362,7 +9328,7 @@
       ],
       "model_name": "qwen3.5-397b-a17b",
       "model_price": 0,
-      "model_ratio": 0.089379,
+      "model_ratio": 0.089415,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9370,7 +9336,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.029793 + c * 0.297929)",
+      "billing_expr": "tier(\"standard\", p * 0.029805 + c * 0.298049)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 10,
       "enable_groups": [
@@ -9378,7 +9344,7 @@
       ],
       "model_name": "qwen3.5-flash",
       "model_price": 0,
-      "model_ratio": 0.014896,
+      "model_ratio": 0.014902,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9386,7 +9352,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.029793 + c * 0.297929)",
+      "billing_expr": "tier(\"standard\", p * 0.029805 + c * 0.298049)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 10,
       "enable_groups": [
@@ -9394,7 +9360,7 @@
       ],
       "model_name": "qwen3.5-flash-2026-02-23",
       "model_price": 0,
-      "model_ratio": 0.014896,
+      "model_ratio": 0.014902,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9402,7 +9368,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.074482 + c * 0.297929)",
+      "billing_expr": "tier(\"standard\", p * 0.074512 + c * 0.298049)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 4,
       "enable_groups": [
@@ -9410,7 +9376,7 @@
       ],
       "model_name": "qwen3.5-ocr",
       "model_price": 0,
-      "model_ratio": 0.037241,
+      "model_ratio": 0.037256,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9418,7 +9384,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.327722 + c * 1.98123)",
+      "billing_expr": "tier(\"standard\", p * 0.327854 + c * 1.982028)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 6.045455,
       "enable_groups": [
@@ -9426,7 +9392,7 @@
       ],
       "model_name": "qwen3.5-omni-flash",
       "model_price": 0,
-      "model_ratio": 0.163861,
+      "model_ratio": 0.163927,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9434,7 +9400,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.327722 + c * 1.98123)",
+      "billing_expr": "tier(\"standard\", p * 0.327854 + c * 1.982028)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 6.045455,
       "enable_groups": [
@@ -9442,7 +9408,7 @@
       ],
       "model_name": "qwen3.5-omni-flash-2026-03-15",
       "model_price": 0,
-      "model_ratio": 0.163861,
+      "model_ratio": 0.163927,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9450,7 +9416,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 1.042753 + c * 5.958588)",
+      "billing_expr": "tier(\"standard\", p * 1.043172 + c * 5.960985)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 5.714286,
       "enable_groups": [
@@ -9458,7 +9424,7 @@
       ],
       "model_name": "qwen3.5-omni-plus",
       "model_price": 0,
-      "model_ratio": 0.521376,
+      "model_ratio": 0.521586,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9466,7 +9432,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 1.042753 + c * 5.958588)",
+      "billing_expr": "tier(\"standard\", p * 1.043172 + c * 5.960985)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 5.714286,
       "enable_groups": [
@@ -9474,7 +9440,7 @@
       ],
       "model_name": "qwen3.5-omni-plus-2026-03-15",
       "model_price": 0,
-      "model_ratio": 0.521376,
+      "model_ratio": 0.521586,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9482,7 +9448,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.119172 + c * 0.715031)",
+      "billing_expr": "tier(\"standard\", p * 0.11922 + c * 0.715318)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 6,
       "enable_groups": [
@@ -9490,7 +9456,7 @@
       ],
       "model_name": "qwen3.5-plus",
       "model_price": 0,
-      "model_ratio": 0.059586,
+      "model_ratio": 0.05961,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9498,7 +9464,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.119172 + c * 0.715031)",
+      "billing_expr": "tier(\"standard\", p * 0.11922 + c * 0.715318)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 6,
       "enable_groups": [
@@ -9506,7 +9472,7 @@
       ],
       "model_name": "qwen3.5-plus-2026-02-15",
       "model_price": 0,
-      "model_ratio": 0.059586,
+      "model_ratio": 0.05961,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9514,7 +9480,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.119172 + c * 0.715031)",
+      "billing_expr": "tier(\"standard\", p * 0.11922 + c * 0.715318)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 6,
       "enable_groups": [
@@ -9522,7 +9488,7 @@
       ],
       "model_name": "qwen3.5-plus-2026-04-20",
       "model_price": 0,
-      "model_ratio": 0.059586,
+      "model_ratio": 0.05961,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9530,7 +9496,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.446894 + c * 2.681365)",
+      "billing_expr": "tier(\"standard\", p * 0.447074 + c * 2.682443)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 6,
       "enable_groups": [
@@ -9538,7 +9504,7 @@
       ],
       "model_name": "qwen3.6-27b",
       "model_price": 0,
-      "model_ratio": 0.223447,
+      "model_ratio": 0.223537,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9546,7 +9512,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.268136 + c * 1.608819)",
+      "billing_expr": "tier(\"standard\", p * 0.268244 + c * 1.609466)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 6,
       "enable_groups": [
@@ -9554,7 +9520,7 @@
       ],
       "model_name": "qwen3.6-35b-a3b",
       "model_price": 0,
-      "model_ratio": 0.134068,
+      "model_ratio": 0.134122,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9562,7 +9528,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.178758 + c * 1.072546)",
+      "billing_expr": "tier(\"standard\", p * 0.17883 + c * 1.072977)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 6,
       "enable_groups": [
@@ -9570,7 +9536,7 @@
       ],
       "model_name": "qwen3.6-flash",
       "model_price": 0,
-      "model_ratio": 0.089379,
+      "model_ratio": 0.089415,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9578,7 +9544,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.178758 + c * 1.072546)",
+      "billing_expr": "tier(\"standard\", p * 0.17883 + c * 1.072977)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 6,
       "enable_groups": [
@@ -9586,7 +9552,7 @@
       ],
       "model_name": "qwen3.6-flash-2026-04-16",
       "model_price": 0,
-      "model_ratio": 0.089379,
+      "model_ratio": 0.089415,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9594,7 +9560,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.297929 + c * 1.787576)",
+      "billing_expr": "tier(\"standard\", p * 0.298049 + c * 1.788296)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 6,
       "enable_groups": [
@@ -9602,7 +9568,7 @@
       ],
       "model_name": "qwen3.6-plus",
       "model_price": 0,
-      "model_ratio": 0.148965,
+      "model_ratio": 0.149025,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9610,7 +9576,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.297929 + c * 1.787576)",
+      "billing_expr": "tier(\"standard\", p * 0.298049 + c * 1.788296)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 6,
       "enable_groups": [
@@ -9618,7 +9584,7 @@
       ],
       "model_name": "qwen3.6-plus-2026-04-02",
       "model_price": 0,
-      "model_ratio": 0.148965,
+      "model_ratio": 0.149025,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9626,7 +9592,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.029793 + c * 0.119172)",
+      "billing_expr": "tier(\"standard\", p * 0.029805 + c * 0.11922)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 4,
       "enable_groups": [
@@ -9634,7 +9600,7 @@
       ],
       "model_name": "qwen3.7-flash",
       "model_price": 0,
-      "model_ratio": 0.014896,
+      "model_ratio": 0.014902,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9642,7 +9608,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.029793 + c * 0.119172)",
+      "billing_expr": "tier(\"standard\", p * 0.029805 + c * 0.11922)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 4,
       "enable_groups": [
@@ -9650,7 +9616,7 @@
       ],
       "model_name": "qwen3.7-flash-2026-07-15",
       "model_price": 0,
-      "model_ratio": 0.014896,
+      "model_ratio": 0.014902,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9658,7 +9624,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 1.787576 + c * 5.362729)",
+      "billing_expr": "tier(\"standard\", p * 1.788296 + c * 5.364887)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 3,
       "enable_groups": [
@@ -9666,7 +9632,7 @@
       ],
       "model_name": "qwen3.7-max",
       "model_price": 0,
-      "model_ratio": 0.893788,
+      "model_ratio": 0.894148,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9674,7 +9640,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 1.787576 + c * 5.362729)",
+      "billing_expr": "tier(\"standard\", p * 1.788296 + c * 5.364887)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 3,
       "enable_groups": [
@@ -9682,7 +9648,7 @@
       ],
       "model_name": "qwen3.7-max-2026-05-17",
       "model_price": 0,
-      "model_ratio": 0.893788,
+      "model_ratio": 0.894148,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9690,7 +9656,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 1.787576 + c * 5.362729)",
+      "billing_expr": "tier(\"standard\", p * 1.788296 + c * 5.364887)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 3,
       "enable_groups": [
@@ -9698,7 +9664,7 @@
       ],
       "model_name": "qwen3.7-max-2026-05-20",
       "model_price": 0,
-      "model_ratio": 0.893788,
+      "model_ratio": 0.894148,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9706,7 +9672,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 1.787576 + c * 5.362729)",
+      "billing_expr": "tier(\"standard\", p * 1.788296 + c * 5.364887)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 3,
       "enable_groups": [
@@ -9714,7 +9680,7 @@
       ],
       "model_name": "qwen3.7-max-2026-06-08",
       "model_price": 0,
-      "model_ratio": 0.893788,
+      "model_ratio": 0.894148,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9722,7 +9688,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 1.787576 + c * 5.362729)",
+      "billing_expr": "tier(\"standard\", p * 1.788296 + c * 5.364887)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 3,
       "enable_groups": [
@@ -9730,7 +9696,7 @@
       ],
       "model_name": "qwen3.7-max-preview",
       "model_price": 0,
-      "model_ratio": 0.893788,
+      "model_ratio": 0.894148,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9738,7 +9704,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.297929 + c * 1.191718)",
+      "billing_expr": "tier(\"standard\", p * 0.298049 + c * 1.192197)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 4,
       "enable_groups": [
@@ -9746,7 +9712,7 @@
       ],
       "model_name": "qwen3.7-plus",
       "model_price": 0,
-      "model_ratio": 0.148965,
+      "model_ratio": 0.149025,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9754,7 +9720,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.297929 + c * 1.191718)",
+      "billing_expr": "tier(\"standard\", p * 0.298049 + c * 1.192197)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 4,
       "enable_groups": [
@@ -9762,7 +9728,7 @@
       ],
       "model_name": "qwen3.7-plus-2026-05-26",
       "model_price": 0,
-      "model_ratio": 0.148965,
+      "model_ratio": 0.149025,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9770,7 +9736,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.074482 + c * 0)",
+      "billing_expr": "tier(\"standard\", p * 0.074512 + c * 0)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 0,
       "enable_groups": [
@@ -9778,7 +9744,7 @@
       ],
       "model_name": "qwen3.7-text-embedding",
       "model_price": 0,
-      "model_ratio": 0.037241,
+      "model_ratio": 0.037256,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9786,7 +9752,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.018621 + c * 0)",
+      "billing_expr": "tier(\"standard\", p * 0.018628 + c * 0)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 0,
       "enable_groups": [
@@ -9794,7 +9760,7 @@
       ],
       "model_name": "qwen3.7-text-embedding-flash",
       "model_price": 0,
-      "model_ratio": 0.00931029,
+      "model_ratio": 0.00931404,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9802,7 +9768,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.074482 + c * 0)",
+      "billing_expr": "tier(\"standard\", p * 0.074512 + c * 0)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 0,
       "enable_groups": [
@@ -9810,7 +9776,7 @@
       ],
       "model_name": "qwen3.7-text-rerank",
       "model_price": 0,
-      "model_ratio": 0.037241,
+      "model_ratio": 0.037256,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9818,7 +9784,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 1.787576 + c * 5.362729)",
+      "billing_expr": "tier(\"standard\", p * 1.788296 + c * 5.364887)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 3,
       "enable_groups": [
@@ -9826,7 +9792,7 @@
       ],
       "model_name": "qwen3.8-2.4t-a95b",
       "model_price": 0,
-      "model_ratio": 0.893788,
+      "model_ratio": 0.894148,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9834,7 +9800,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.446894 + c * 1.787576)",
+      "billing_expr": "tier(\"standard\", p * 0.447074 + c * 1.788296)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 4,
       "enable_groups": [
@@ -9842,7 +9808,7 @@
       ],
       "model_name": "qwen3.8-27b",
       "model_price": 0,
-      "model_ratio": 0.223447,
+      "model_ratio": 0.223537,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9850,7 +9816,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.119172 + c * 0.402205)",
+      "billing_expr": "tier(\"standard\", p * 0.11922 + c * 0.402367)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 3.375,
       "enable_groups": [
@@ -9858,7 +9824,7 @@
       ],
       "model_name": "qwen3.8-flash",
       "model_price": 0,
-      "model_ratio": 0.059586,
+      "model_ratio": 0.05961,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9866,7 +9832,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 1.787576 + c * 5.362729)",
+      "billing_expr": "tier(\"standard\", p * 1.788296 + c * 5.364887)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 3,
       "enable_groups": [
@@ -9874,7 +9840,7 @@
       ],
       "model_name": "qwen3.8-max",
       "model_price": 0,
-      "model_ratio": 0.893788,
+      "model_ratio": 0.894148,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9882,7 +9848,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 1.787576 + c * 5.362729)",
+      "billing_expr": "tier(\"standard\", p * 1.788296 + c * 5.364887)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 3,
       "enable_groups": [
@@ -9890,7 +9856,7 @@
       ],
       "model_name": "qwen3.8-max-0902",
       "model_price": 0,
-      "model_ratio": 0.893788,
+      "model_ratio": 0.894148,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9898,7 +9864,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.119172 + c * 0.402205 + cr * 0.014896)",
+      "billing_expr": "tier(\"standard\", p * 0.11922 + c * 0.402367 + cr * 0.014902)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.125,
       "completion_ratio": 3.375,
@@ -9907,7 +9873,7 @@
       ],
       "model_name": "qwen3.8-omni-flash",
       "model_price": 0,
-      "model_ratio": 0.059586,
+      "model_ratio": 0.05961,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9915,7 +9881,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.059586 + c * 0.357515)",
+      "billing_expr": "tier(\"standard\", p * 0.05961 + c * 0.357659)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 6,
       "enable_groups": [
@@ -9923,7 +9889,7 @@
       ],
       "model_name": "qwen4-35b-a3b",
       "model_price": 0,
-      "model_ratio": 0.029793,
+      "model_ratio": 0.029805,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9931,7 +9897,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 1.489647 + c * 4.468941)",
+      "billing_expr": "tier(\"standard\", p * 1.490246 + c * 4.470739)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 3,
       "description": "qwen4-max",
@@ -9940,7 +9906,7 @@
       ],
       "model_name": "qwen4-max",
       "model_price": 0,
-      "model_ratio": 0.744823,
+      "model_ratio": 0.745123,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9948,7 +9914,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.297929 + c * 0.893788)",
+      "billing_expr": "tier(\"standard\", p * 0.298049 + c * 0.894148)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 3,
       "description": "QwQ-32B",
@@ -9957,7 +9923,7 @@
       ],
       "model_name": "qwq-32b",
       "model_price": 0,
-      "model_ratio": 0.148965,
+      "model_ratio": 0.149025,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -9965,7 +9931,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.238344 + c * 0.595859)",
+      "billing_expr": "tier(\"standard\", p * 0.238439 + c * 0.596099)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 2.5,
       "description": "QwQ-Plus",
@@ -9974,7 +9940,7 @@
       ],
       "model_name": "qwq-plus",
       "model_price": 0,
-      "model_ratio": 0.119172,
+      "model_ratio": 0.11922,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -10285,7 +10251,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.143006 + c * 0.536273 + cr * 0.020855)",
+      "billing_expr": "tier(\"standard\", p * 0.143064 + c * 0.536489 + cr * 0.020863)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.145833,
       "completion_ratio": 3.75,
@@ -10295,7 +10261,7 @@
       ],
       "model_name": "spark-x2.5",
       "model_price": 0,
-      "model_ratio": 0.071503,
+      "model_ratio": 0.071532,
       "owner_by": "iflytek-spark",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -10303,7 +10269,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.134068 + c * 0.536273 + cr * 0.011917)",
+      "billing_expr": "tier(\"standard\", p * 0.134122 + c * 0.536489 + cr * 0.011922)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.088889,
       "completion_ratio": 4,
@@ -10313,7 +10279,7 @@
       ],
       "model_name": "spark-x2.6",
       "model_price": 0,
-      "model_ratio": 0.067034,
+      "model_ratio": 0.067061,
       "owner_by": "iflytek-spark",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -10321,7 +10287,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.297929 + c * 1.191718)",
+      "billing_expr": "tier(\"standard\", p * 0.298049 + c * 1.192197)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 4,
       "description": "Spark Mini Instruct",
@@ -10330,7 +10296,7 @@
       ],
       "model_name": "spark_2.6b_lingsi",
       "model_price": 0,
-      "model_ratio": 0.148965,
+      "model_ratio": 0.149025,
       "owner_by": "iflytek-spark",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -10338,7 +10304,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.297929 + c * 1.191718)",
+      "billing_expr": "tier(\"standard\", p * 0.298049 + c * 1.192197)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 4,
       "description": "Spark Mini",
@@ -10347,7 +10313,7 @@
       ],
       "model_name": "spark_mini",
       "model_price": 0,
-      "model_ratio": 0.148965,
+      "model_ratio": 0.149025,
       "owner_by": "iflytek-spark",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -10355,7 +10321,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.297929 + c * 1.191718)",
+      "billing_expr": "tier(\"standard\", p * 0.298049 + c * 1.192197)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 4,
       "description": "Spark Tiny",
@@ -10364,7 +10330,7 @@
       ],
       "model_name": "spark_tiny",
       "model_price": 0,
-      "model_ratio": 0.148965,
+      "model_ratio": 0.149025,
       "owner_by": "iflytek-spark",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -10372,7 +10338,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 5.958588 + c * 29.792939)",
+      "billing_expr": "tier(\"standard\", p * 5.960985 + c * 29.804927)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 5,
       "description": "Step-1-128K",
@@ -10381,7 +10347,7 @@
       ],
       "model_name": "step-1-128k",
       "model_price": 0,
-      "model_ratio": 2.979294,
+      "model_ratio": 2.980493,
       "owner_by": "stepfun",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -10389,7 +10355,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 14.151646 + c * 44.689409)",
+      "billing_expr": "tier(\"standard\", p * 14.15734 + c * 44.70739)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 3.157895,
       "description": "Step-1-256K",
@@ -10398,7 +10364,7 @@
       ],
       "model_name": "step-1-256k",
       "model_price": 0,
-      "model_ratio": 7.075823,
+      "model_ratio": 7.07867,
       "owner_by": "stepfun",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -10406,7 +10372,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 2.23447 + c * 10.427529)",
+      "billing_expr": "tier(\"standard\", p * 2.23537 + c * 10.431724)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 4.666667,
       "description": "Step-1-32K",
@@ -10415,7 +10381,7 @@
       ],
       "model_name": "step-1-32k",
       "model_price": 0,
-      "model_ratio": 1.117235,
+      "model_ratio": 1.117685,
       "owner_by": "stepfun",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -10423,7 +10389,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.744823 + c * 2.979294)",
+      "billing_expr": "tier(\"standard\", p * 0.745123 + c * 2.980493)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 4,
       "description": "Step-1-8K",
@@ -10432,7 +10398,7 @@
       ],
       "model_name": "step-1-8k",
       "model_price": 0,
-      "model_ratio": 0.372412,
+      "model_ratio": 0.372562,
       "owner_by": "stepfun",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -10440,7 +10406,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 3.724117 + c * 8.937882 + cr * 0.744823)",
+      "billing_expr": "tier(\"standard\", p * 3.725616 + c * 8.941478 + cr * 0.745123)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.2,
       "completion_ratio": 2.4,
@@ -10449,7 +10415,7 @@
       ],
       "model_name": "step-1o-audio",
       "model_price": 0,
-      "model_ratio": 1.862059,
+      "model_ratio": 1.862808,
       "owner_by": "stepfun",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -10457,7 +10423,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.372412 + c * 1.191718 + cr * 0.074482)",
+      "billing_expr": "tier(\"standard\", p * 0.372562 + c * 1.192197 + cr * 0.074512)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.2,
       "completion_ratio": 3.2,
@@ -10466,7 +10432,7 @@
       ],
       "model_name": "step-1o-turbo-vision",
       "model_price": 0,
-      "model_ratio": 0.186206,
+      "model_ratio": 0.186281,
       "owner_by": "stepfun",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -10474,7 +10440,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 5.660658 + c * 17.875763)",
+      "billing_expr": "tier(\"standard\", p * 5.662936 + c * 17.882956)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 3.157895,
       "description": "Step-2-16K",
@@ -10483,7 +10449,7 @@
       ],
       "model_name": "step-2-16k",
       "model_price": 0,
-      "model_ratio": 2.830329,
+      "model_ratio": 2.831468,
       "owner_by": "stepfun",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -10491,7 +10457,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.148965 + c * 0.297929)",
+      "billing_expr": "tier(\"standard\", p * 0.149025 + c * 0.298049)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 2,
       "description": "Step-2-Mini",
@@ -10500,7 +10466,7 @@
       ],
       "model_name": "step-2-mini",
       "model_price": 0,
-      "model_ratio": 0.074482,
+      "model_ratio": 0.074512,
       "owner_by": "stepfun",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -10508,7 +10474,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.104275 + c * 0.312826 + cr * 0.020855)",
+      "billing_expr": "tier(\"standard\", p * 0.104317 + c * 0.312952 + cr * 0.020863)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.2,
       "completion_ratio": 3,
@@ -10517,7 +10483,7 @@
       ],
       "model_name": "step-3.5-flash",
       "model_price": 0,
-      "model_ratio": 0.052138,
+      "model_ratio": 0.052159,
       "owner_by": "stepfun",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -10525,7 +10491,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.104275 + c * 0.312826 + cr * 0.020855)",
+      "billing_expr": "tier(\"standard\", p * 0.104317 + c * 0.312952 + cr * 0.020863)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.2,
       "completion_ratio": 3,
@@ -10534,7 +10500,7 @@
       ],
       "model_name": "step-3.5-flash-2603",
       "model_price": 0,
-      "model_ratio": 0.052138,
+      "model_ratio": 0.052159,
       "owner_by": "stepfun",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -10542,7 +10508,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.201102 + c * 1.206614 + cr * 0.04022)",
+      "billing_expr": "tier(\"standard\", p * 0.201183 + c * 1.2071 + cr * 0.040237)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.2,
       "completion_ratio": 6,
@@ -10551,7 +10517,7 @@
       ],
       "model_name": "step-3.7-flash",
       "model_price": 0,
-      "model_ratio": 0.100551,
+      "model_ratio": 0.100592,
       "owner_by": "stepfun",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -10559,7 +10525,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 1.042753 + c * 2.979294 + cr * 0.104275)",
+      "billing_expr": "tier(\"standard\", p * 1.043172 + c * 2.980493 + cr * 0.104317)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.1,
       "completion_ratio": 2.857143,
@@ -10568,7 +10534,7 @@
       ],
       "model_name": "step-5",
       "model_price": 0,
-      "model_ratio": 0.521376,
+      "model_ratio": 0.521586,
       "owner_by": "stepfun",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -10576,7 +10542,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 1.042753 + c * 2.979294 + cr * 0.104275)",
+      "billing_expr": "tier(\"standard\", p * 1.043172 + c * 2.980493 + cr * 0.104317)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.1,
       "completion_ratio": 2.857143,
@@ -10585,7 +10551,7 @@
       ],
       "model_name": "step-5-preview",
       "model_price": 0,
-      "model_ratio": 0.521376,
+      "model_ratio": 0.521586,
       "owner_by": "stepfun",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -10593,7 +10559,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 1.489647 + c * 10.427529 + cr * 0.297929)",
+      "billing_expr": "tier(\"standard\", p * 1.490246 + c * 10.431724 + cr * 0.298049)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.2,
       "completion_ratio": 7,
@@ -10602,7 +10568,7 @@
       ],
       "model_name": "step-audio-2",
       "model_price": 0,
-      "model_ratio": 0.744823,
+      "model_ratio": 0.745123,
       "owner_by": "stepfun",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -10610,7 +10576,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 1.489647 + c * 15.641293 + cr * 0.297929)",
+      "billing_expr": "tier(\"standard\", p * 1.490246 + c * 15.647587 + cr * 0.298049)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.2,
       "completion_ratio": 10.5,
@@ -10619,7 +10585,7 @@
       ],
       "model_name": "step-audio-r1.5",
       "model_price": 0,
-      "model_ratio": 0.744823,
+      "model_ratio": 0.745123,
       "owner_by": "stepfun",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -10627,7 +10593,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 1.936541 + c * 4.76687 + cr * 0.446894)",
+      "billing_expr": "tier(\"standard\", p * 1.93732 + c * 4.768788 + cr * 0.447074)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.230769,
       "completion_ratio": 2.461538,
@@ -10636,7 +10602,7 @@
       ],
       "model_name": "stepaudio-2.5-chat",
       "model_price": 0,
-      "model_ratio": 0.968271,
+      "model_ratio": 0.96866,
       "owner_by": "stepfun",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -10644,7 +10610,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 1.936541 + c * 13.406823 + cr * 0.446894)",
+      "billing_expr": "tier(\"standard\", p * 1.93732 + c * 13.412217 + cr * 0.447074)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.230769,
       "completion_ratio": 6.923077,
@@ -10653,7 +10619,7 @@
       ],
       "model_name": "stepaudio-2.5-realtime",
       "model_price": 0,
-      "model_ratio": 0.968271,
+      "model_ratio": 0.96866,
       "owner_by": "stepfun",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -10661,7 +10627,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.402205 + c * 3.277223 + cr * 0.104275)",
+      "billing_expr": "tier(\"standard\", p * 0.402367 + c * 3.278542 + cr * 0.104317)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.259259,
       "completion_ratio": 8.148148,
@@ -10670,7 +10636,7 @@
       ],
       "model_name": "stepaudio-3-chat",
       "model_price": 0,
-      "model_ratio": 0.201102,
+      "model_ratio": 0.201183,
       "owner_by": "stepfun",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -10678,7 +10644,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.074482 + c * 0)",
+      "billing_expr": "tier(\"standard\", p * 0.074512 + c * 0)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 0,
       "enable_groups": [
@@ -10686,7 +10652,7 @@
       ],
       "model_name": "tao-8k",
       "model_price": 0,
-      "model_ratio": 0.037241,
+      "model_ratio": 0.037256,
       "owner_by": "baidu-qianfan",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -10742,7 +10708,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.104275 + c * 0)",
+      "billing_expr": "tier(\"standard\", p * 0.104317 + c * 0)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 0,
       "enable_groups": [
@@ -10750,7 +10716,7 @@
       ],
       "model_name": "text-embedding-async-v1",
       "model_price": 0,
-      "model_ratio": 0.052138,
+      "model_ratio": 0.052159,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -10758,7 +10724,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.104275 + c * 0)",
+      "billing_expr": "tier(\"standard\", p * 0.104317 + c * 0)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 0,
       "enable_groups": [
@@ -10766,7 +10732,7 @@
       ],
       "model_name": "text-embedding-async-v2",
       "model_price": 0,
-      "model_ratio": 0.052138,
+      "model_ratio": 0.052159,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -10774,7 +10740,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.104275 + c * 0)",
+      "billing_expr": "tier(\"standard\", p * 0.104317 + c * 0)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 0,
       "enable_groups": [
@@ -10782,7 +10748,7 @@
       ],
       "model_name": "text-embedding-v1",
       "model_price": 0,
-      "model_ratio": 0.052138,
+      "model_ratio": 0.052159,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -10790,7 +10756,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.104275 + c * 0)",
+      "billing_expr": "tier(\"standard\", p * 0.104317 + c * 0)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 0,
       "enable_groups": [
@@ -10798,7 +10764,7 @@
       ],
       "model_name": "text-embedding-v2",
       "model_price": 0,
-      "model_ratio": 0.052138,
+      "model_ratio": 0.052159,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -10806,7 +10772,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.074482 + c * 0)",
+      "billing_expr": "tier(\"standard\", p * 0.074512 + c * 0)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 0,
       "enable_groups": [
@@ -10814,7 +10780,7 @@
       ],
       "model_name": "text-embedding-v3",
       "model_price": 0,
-      "model_ratio": 0.037241,
+      "model_ratio": 0.037256,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -10822,7 +10788,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.074482 + c * 0)",
+      "billing_expr": "tier(\"standard\", p * 0.074512 + c * 0)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 0,
       "enable_groups": [
@@ -10830,7 +10796,7 @@
       ],
       "model_name": "text-embedding-v4",
       "model_price": 0,
-      "model_ratio": 0.037241,
+      "model_ratio": 0.037256,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -10838,7 +10804,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.022345 + c * 0)",
+      "billing_expr": "tier(\"standard\", p * 0.022354 + c * 0)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 0,
       "enable_groups": [
@@ -10846,7 +10812,7 @@
       ],
       "model_name": "tongyi-embedding-vision-flash",
       "model_price": 0,
-      "model_ratio": 0.011172,
+      "model_ratio": 0.011177,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -10854,7 +10820,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.074482 + c * 0)",
+      "billing_expr": "tier(\"standard\", p * 0.074512 + c * 0)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 0,
       "enable_groups": [
@@ -10862,7 +10828,7 @@
       ],
       "model_name": "tongyi-embedding-vision-plus",
       "model_price": 0,
-      "model_ratio": 0.037241,
+      "model_ratio": 0.037256,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -10870,7 +10836,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.059586 + c * 0.148965)",
+      "billing_expr": "tier(\"standard\", p * 0.05961 + c * 0.149025)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 2.5,
       "enable_groups": [
@@ -10878,7 +10844,7 @@
       ],
       "model_name": "tongyi-intent-detect-v3",
       "model_price": 0,
-      "model_ratio": 0.029793,
+      "model_ratio": 0.029805,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -10886,7 +10852,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.029793 + c * 0.059586)",
+      "billing_expr": "tier(\"standard\", p * 0.029805 + c * 0.05961)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 2,
       "enable_groups": [
@@ -10894,7 +10860,7 @@
       ],
       "model_name": "tongyi-xiaomi-analysis-flash",
       "model_price": 0,
-      "model_ratio": 0.014896,
+      "model_ratio": 0.014902,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -10902,7 +10868,7 @@
       ]
     },
     {
-      "billing_expr": "tier(\"standard\", p * 0.148965 + c * 0.402205)",
+      "billing_expr": "tier(\"standard\", p * 0.149025 + c * 0.402367)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 2.7,
       "enable_groups": [
@@ -10910,7 +10876,7 @@
       ],
       "model_name": "tongyi-xiaomi-analysis-pro",
       "model_price": 0,
-      "model_ratio": 0.074482,
+      "model_ratio": 0.074512,
       "owner_by": "alibaba-qwen",
       "quota_type": 0,
       "supported_endpoint_types": [
