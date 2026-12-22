@@ -7449,6 +7449,24 @@
       ]
     },
     {
+      "billing_expr": "tier(\"standard\", p * 0.297969 + c * 1.191877 + cr * 0.00595939 + cc * 0.297969)",
+      "billing_mode": "tiered_expr",
+      "cache_ratio": 0.02,
+      "completion_ratio": 4,
+      "create_cache_ratio": 1,
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "kimi-k3.2-flash",
+      "model_price": 0,
+      "model_ratio": 0.148985,
+      "owner_by": "moonshot-kimi",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
       "billing_expr": "tier(\"standard\", p * 0.05 + c * 0.7 + cr * 0.025)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.5,

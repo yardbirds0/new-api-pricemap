@@ -6,54 +6,54 @@
     "rate": "6.7121",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-22T01:41:33Z",
+  "generated_at": "2026-12-22T23:55:39Z",
   "models": [
     {
       "basis": "official",
       "id": "GLM-5.4",
       "legacy": false,
       "performance": {
-        "aa_slug": "glm-5-4-high",
-        "checked_at": "2026-12-22T01:41:31.71728887Z",
-        "effort": "high",
-        "effort_label": "High",
+        "aa_slug": "glm-5-4-low",
+        "checked_at": "2026-12-22T23:55:37.721570588Z",
+        "effort": "low",
+        "effort_label": "Low",
         "efforts": [
           {
             "effort": "low",
-            "first_answer_token_seconds": 7.75,
-            "first_token_seconds": 2.5,
+            "first_answer_token_seconds": 7.5,
+            "first_token_seconds": 2.63,
             "label": "Low",
-            "output_tps": 87,
+            "output_tps": 86,
             "slug": "glm-5-4-low"
           },
           {
             "effort": "high",
-            "first_answer_token_seconds": 15.1,
-            "first_token_seconds": 2.47,
+            "first_answer_token_seconds": 14.22,
+            "first_token_seconds": 2.71,
             "label": "High",
-            "output_tps": 91,
+            "output_tps": 90,
             "slug": "glm-5-4-high"
           },
           {
             "effort": "max",
-            "first_answer_token_seconds": 37.4,
-            "first_token_seconds": 2.66,
+            "first_answer_token_seconds": 36.29,
+            "first_token_seconds": 2.77,
             "label": "Max",
-            "output_tps": 103,
+            "output_tps": 100,
             "slug": "glm-5-4"
           }
         ],
-        "first_answer_token_seconds": 15.1,
-        "first_token_seconds": 2.47,
+        "first_answer_token_seconds": 7.5,
+        "first_token_seconds": 2.63,
         "methodology": "v3",
-        "output_tps": 91,
+        "output_tps": 86,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "2",
         "currency": "CNY",
         "input": "8",
-        "observed_at": "2026-12-22T01:40:52.488451025Z",
+        "observed_at": "2026-12-22T23:54:28.13012063Z",
         "output": "28",
         "unit": "per_1m_tokens",
         "usd": {
@@ -94,7 +94,7 @@
         "cache_read": "0.57",
         "currency": "CNY",
         "input": "2",
-        "observed_at": "2026-12-22T01:40:52.540684828Z",
+        "observed_at": "2026-12-22T23:54:28.131549681Z",
         "output": "7",
         "unit": "per_1m_tokens",
         "usd": {
@@ -135,7 +135,7 @@
         "cache_read": "0.57",
         "currency": "CNY",
         "input": "2",
-        "observed_at": "2026-12-22T01:40:52.540474762Z",
+        "observed_at": "2026-12-22T23:54:28.131209837Z",
         "output": "7",
         "unit": "per_1m_tokens",
         "usd": {
@@ -174,20 +174,20 @@
       "legacy": false,
       "performance": {
         "aa_slug": "glm-5-3-flash",
-        "checked_at": "2026-12-22T01:41:31.71728887Z",
+        "checked_at": "2026-12-22T23:55:37.721570588Z",
         "effort": "max",
         "effort_label": "Max",
-        "first_answer_token_seconds": 83.58,
+        "first_answer_token_seconds": 83.66,
         "first_token_seconds": 1.97,
         "methodology": "v3",
-        "output_tps": 64,
+        "output_tps": 63,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.23",
         "currency": "CNY",
         "input": "0.8",
-        "observed_at": "2026-12-22T01:40:52.540245603Z",
+        "observed_at": "2026-12-22T23:54:28.130847629Z",
         "output": "2.8",
         "unit": "per_1m_tokens",
         "usd": {
@@ -226,38 +226,38 @@
       "legacy": false,
       "performance": {
         "aa_slug": "glm-5-3",
-        "checked_at": "2026-12-22T01:41:31.71728887Z",
+        "checked_at": "2026-12-22T23:55:37.721570588Z",
         "effort": "max",
         "effort_label": "Max",
         "efforts": [
           {
             "effort": "low",
-            "first_answer_token_seconds": 2.48,
-            "first_token_seconds": 1.4,
+            "first_answer_token_seconds": 2.92,
+            "first_token_seconds": 1.44,
             "label": "Low",
-            "output_tps": 79,
+            "output_tps": 81,
             "slug": "glm-5-3-low"
           },
           {
             "effort": "max",
-            "first_answer_token_seconds": 41,
-            "first_token_seconds": 1.34,
+            "first_answer_token_seconds": 42.63,
+            "first_token_seconds": 1.36,
             "label": "Max",
-            "output_tps": 94,
+            "output_tps": 96,
             "slug": "glm-5-3"
           }
         ],
-        "first_answer_token_seconds": 41,
-        "first_token_seconds": 1.34,
+        "first_answer_token_seconds": 42.63,
+        "first_token_seconds": 1.36,
         "methodology": "v3",
-        "output_tps": 94,
+        "output_tps": 96,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "2",
         "currency": "CNY",
         "input": "8",
-        "observed_at": "2026-12-22T01:40:52.53998078Z",
+        "observed_at": "2026-12-22T23:54:28.130501505Z",
         "output": "28",
         "unit": "per_1m_tokens",
         "usd": {
@@ -293,38 +293,38 @@
       "legacy": false,
       "performance": {
         "aa_slug": "glm-5-2-non-reasoning",
-        "checked_at": "2026-12-22T01:41:31.71728887Z",
+        "checked_at": "2026-12-22T23:55:37.721570588Z",
         "effort": "non_reasoning",
         "effort_label": "Non-reasoning",
         "efforts": [
           {
             "effort": "non_reasoning",
-            "first_answer_token_seconds": 1.94,
-            "first_token_seconds": 1.64,
+            "first_answer_token_seconds": 1.83,
+            "first_token_seconds": 1.66,
             "label": "Non-reasoning",
-            "output_tps": 164,
+            "output_tps": 172,
             "slug": "glm-5-2-non-reasoning"
           },
           {
             "effort": "max",
-            "first_answer_token_seconds": 15.46,
-            "first_token_seconds": 1.84,
+            "first_answer_token_seconds": 16.22,
+            "first_token_seconds": 1.69,
             "label": "Max",
-            "output_tps": 89,
+            "output_tps": 94,
             "slug": "glm-5-2"
           }
         ],
-        "first_answer_token_seconds": 1.94,
-        "first_token_seconds": 1.64,
+        "first_answer_token_seconds": 1.83,
+        "first_token_seconds": 1.66,
         "methodology": "v3",
-        "output_tps": 164,
+        "output_tps": 172,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "2",
         "currency": "CNY",
         "input": "8",
-        "observed_at": "2026-12-22T01:40:52.540895512Z",
+        "observed_at": "2026-12-22T23:54:28.131885971Z",
         "output": "28",
         "unit": "per_1m_tokens",
         "usd": {
@@ -360,38 +360,38 @@
       "legacy": false,
       "performance": {
         "aa_slug": "glm-5-1-non-reasoning",
-        "checked_at": "2026-12-22T01:41:31.71728887Z",
+        "checked_at": "2026-12-22T23:55:37.721570588Z",
         "effort": "non_reasoning",
         "effort_label": "Non-reasoning",
         "efforts": [
           {
             "effort": "non_reasoning",
-            "first_answer_token_seconds": 1.42,
-            "first_token_seconds": 1.42,
+            "first_answer_token_seconds": 1.43,
+            "first_token_seconds": 1.43,
             "label": "Non-reasoning",
-            "output_tps": 81,
+            "output_tps": 84,
             "slug": "glm-5-1-non-reasoning"
           },
           {
             "effort": "reasoning",
-            "first_answer_token_seconds": 18.12,
-            "first_token_seconds": 1.48,
+            "first_answer_token_seconds": 19.45,
+            "first_token_seconds": 1.53,
             "label": "Reasoning",
-            "output_tps": 104,
+            "output_tps": 102,
             "slug": "glm-5-1"
           }
         ],
-        "first_answer_token_seconds": 1.42,
-        "first_token_seconds": 1.42,
+        "first_answer_token_seconds": 1.43,
+        "first_token_seconds": 1.43,
         "methodology": "v3",
-        "output_tps": 81,
+        "output_tps": 84,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "1.3",
         "currency": "CNY",
         "input": "6",
-        "observed_at": "2026-12-22T01:40:52.541126197Z",
+        "observed_at": "2026-12-22T23:54:28.132235169Z",
         "output": "24",
         "unit": "per_1m_tokens",
         "usd": {
@@ -429,7 +429,7 @@
         "cache_read": "1.2",
         "currency": "CNY",
         "input": "5",
-        "observed_at": "2026-12-22T01:40:52.544693258Z",
+        "observed_at": "2026-12-22T23:54:28.138080628Z",
         "output": "22",
         "unit": "per_1m_tokens",
         "usd": {
@@ -469,7 +469,7 @@
         "cache_read": "1.2",
         "currency": "CNY",
         "input": "5",
-        "observed_at": "2026-12-22T01:40:52.541338452Z",
+        "observed_at": "2026-12-22T23:54:28.132577888Z",
         "output": "22",
         "unit": "per_1m_tokens",
         "usd": {
@@ -504,38 +504,38 @@
       "legacy": false,
       "performance": {
         "aa_slug": "glm-5",
-        "checked_at": "2026-12-22T01:41:31.71728887Z",
+        "checked_at": "2026-12-22T23:55:37.721570588Z",
         "effort": "reasoning",
         "effort_label": "Reasoning",
         "efforts": [
           {
             "effort": "non_reasoning",
-            "first_answer_token_seconds": 1.62,
-            "first_token_seconds": 1.62,
+            "first_answer_token_seconds": 1.78,
+            "first_token_seconds": 1.78,
             "label": "Non-reasoning",
-            "output_tps": 76,
+            "output_tps": 81,
             "slug": "glm-5-non-reasoning"
           },
           {
             "effort": "reasoning",
-            "first_answer_token_seconds": 12.2,
-            "first_token_seconds": 1.41,
+            "first_answer_token_seconds": 14.38,
+            "first_token_seconds": 1.4,
             "label": "Reasoning",
-            "output_tps": 102,
+            "output_tps": 106,
             "slug": "glm-5"
           }
         ],
-        "first_answer_token_seconds": 12.2,
-        "first_token_seconds": 1.41,
+        "first_answer_token_seconds": 14.38,
+        "first_token_seconds": 1.4,
         "methodology": "v3",
-        "output_tps": 102,
+        "output_tps": 106,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "1",
         "currency": "CNY",
         "input": "4",
-        "observed_at": "2026-12-22T01:40:52.541566324Z",
+        "observed_at": "2026-12-22T23:54:28.132911153Z",
         "output": "18",
         "unit": "per_1m_tokens",
         "usd": {
@@ -572,7 +572,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.2",
-        "observed_at": "2026-12-22T01:40:52.544488685Z",
+        "observed_at": "2026-12-22T23:54:28.137740083Z",
         "output": "0.2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -590,7 +590,7 @@
       "legacy": false,
       "performance": {
         "aa_slug": "glm-4-7-flash-non-reasoning",
-        "checked_at": "2026-12-22T01:41:31.71728887Z",
+        "checked_at": "2026-12-22T23:55:37.721570588Z",
         "effort": "non_reasoning",
         "effort_label": "Non-reasoning",
         "efforts": [
@@ -599,29 +599,29 @@
             "first_answer_token_seconds": 2.07,
             "first_token_seconds": 2.07,
             "label": "Non-reasoning",
-            "output_tps": 147,
+            "output_tps": 149,
             "slug": "glm-4-7-flash-non-reasoning"
           },
           {
             "effort": "reasoning",
-            "first_answer_token_seconds": 8.52,
-            "first_token_seconds": 2.53,
+            "first_answer_token_seconds": 7.38,
+            "first_token_seconds": 2.22,
             "label": "Reasoning",
-            "output_tps": 176,
+            "output_tps": 167,
             "slug": "glm-4-7-flash"
           }
         ],
         "first_answer_token_seconds": 2.07,
         "first_token_seconds": 2.07,
         "methodology": "v3",
-        "output_tps": 147,
+        "output_tps": 149,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0",
         "currency": "CNY",
         "input": "0",
-        "observed_at": "2026-12-22T01:40:52.542404322Z",
+        "observed_at": "2026-12-22T23:54:28.134233967Z",
         "output": "0",
         "unit": "per_1m_tokens",
         "usd": {
@@ -659,7 +659,7 @@
         "cache_read": "0.1",
         "currency": "CNY",
         "input": "0.5",
-        "observed_at": "2026-12-22T01:40:52.54219488Z",
+        "observed_at": "2026-12-22T23:54:28.133858109Z",
         "output": "3",
         "unit": "per_1m_tokens",
         "usd": {
@@ -685,38 +685,38 @@
       "legacy": false,
       "performance": {
         "aa_slug": "glm-4-7",
-        "checked_at": "2026-12-22T01:41:31.71728887Z",
+        "checked_at": "2026-12-22T23:55:37.721570588Z",
         "effort": "reasoning",
         "effort_label": "Reasoning",
         "efforts": [
           {
             "effort": "non_reasoning",
-            "first_answer_token_seconds": 2.68,
-            "first_token_seconds": 2.68,
+            "first_answer_token_seconds": 2.66,
+            "first_token_seconds": 2.66,
             "label": "Non-reasoning",
-            "output_tps": 79,
+            "output_tps": 80,
             "slug": "glm-4-7-non-reasoning"
           },
           {
             "effort": "reasoning",
-            "first_answer_token_seconds": 21.19,
+            "first_answer_token_seconds": 22.81,
             "first_token_seconds": 2.34,
             "label": "Reasoning",
-            "output_tps": 77,
+            "output_tps": 86,
             "slug": "glm-4-7"
           }
         ],
-        "first_answer_token_seconds": 21.19,
+        "first_answer_token_seconds": 22.81,
         "first_token_seconds": 2.34,
         "methodology": "v3",
-        "output_tps": 77,
+        "output_tps": 86,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.4",
         "currency": "CNY",
         "input": "2",
-        "observed_at": "2026-12-22T01:40:52.54178392Z",
+        "observed_at": "2026-12-22T23:54:28.133252119Z",
         "output": "8",
         "unit": "per_1m_tokens",
         "usd": {
@@ -754,7 +754,7 @@
         "cache_read": "0.2",
         "currency": "CNY",
         "input": "1",
-        "observed_at": "2026-12-22T01:40:52.544892665Z",
+        "observed_at": "2026-12-22T23:54:28.138413322Z",
         "output": "3",
         "unit": "per_1m_tokens",
         "usd": {
@@ -794,7 +794,7 @@
         "cache_read": "0",
         "currency": "CNY",
         "input": "0",
-        "observed_at": "2026-12-22T01:40:52.545254386Z",
+        "observed_at": "2026-12-22T23:54:28.13897052Z",
         "output": "0",
         "unit": "per_1m_tokens",
         "usd": {
@@ -822,7 +822,7 @@
         "cache_read": "0.03",
         "currency": "CNY",
         "input": "0.15",
-        "observed_at": "2026-12-22T01:40:52.545074818Z",
+        "observed_at": "2026-12-22T23:54:28.138668742Z",
         "output": "1.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -843,7 +843,7 @@
         "cache_read": "0.4",
         "currency": "CNY",
         "input": "2",
-        "observed_at": "2026-12-22T01:40:52.545445555Z",
+        "observed_at": "2026-12-22T23:54:28.139316173Z",
         "output": "6",
         "unit": "per_1m_tokens",
         "usd": {
@@ -879,18 +879,18 @@
       "legacy": false,
       "performance": {
         "aa_slug": "glm-4-5-air",
-        "checked_at": "2026-12-22T01:41:31.71728887Z",
-        "first_answer_token_seconds": 19.14,
-        "first_token_seconds": 0.97,
+        "checked_at": "2026-12-22T23:55:37.721570588Z",
+        "first_answer_token_seconds": 19.11,
+        "first_token_seconds": 0.99,
         "methodology": "v3",
-        "output_tps": 52,
+        "output_tps": 51,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.16",
         "currency": "CNY",
         "input": "0.8",
-        "observed_at": "2026-12-22T01:40:52.54201047Z",
+        "observed_at": "2026-12-22T23:54:28.13357583Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -926,7 +926,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0",
-        "observed_at": "2026-12-22T01:40:52.835083211Z",
+        "observed_at": "2026-12-22T23:54:28.140480442Z",
         "output": "0",
         "unit": "per_1m_tokens",
         "usd": {
@@ -952,7 +952,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "2",
-        "observed_at": "2026-12-22T01:40:52.644477335Z",
+        "observed_at": "2026-12-22T23:54:28.140177031Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -978,7 +978,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.5",
-        "observed_at": "2026-12-22T01:40:52.543453931Z",
+        "observed_at": "2026-12-22T23:54:28.135988923Z",
         "output": "0.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -997,7 +997,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "5",
-        "observed_at": "2026-12-22T01:40:52.543615557Z",
+        "observed_at": "2026-12-22T23:54:28.13624315Z",
         "output": "5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1016,7 +1016,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0",
-        "observed_at": "2026-12-22T01:40:52.544333412Z",
+        "observed_at": "2026-12-22T23:54:28.137472966Z",
         "output": "0",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1035,7 +1035,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.1",
-        "observed_at": "2026-12-22T01:40:52.543771373Z",
+        "observed_at": "2026-12-22T23:54:28.136486171Z",
         "output": "0.1",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1055,7 +1055,7 @@
         "cache_read": "0.25",
         "currency": "CNY",
         "input": "0.5",
-        "observed_at": "2026-12-22T01:40:52.542728218Z",
+        "observed_at": "2026-12-22T23:54:28.134792927Z",
         "output": "0.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1075,7 +1075,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0",
-        "observed_at": "2026-12-22T01:40:52.544181987Z",
+        "observed_at": "2026-12-22T23:54:28.137190397Z",
         "output": "0",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1102,7 +1102,7 @@
         "cache_read": "0.05",
         "currency": "CNY",
         "input": "0.1",
-        "observed_at": "2026-12-22T01:40:52.543936458Z",
+        "observed_at": "2026-12-22T23:54:28.136773217Z",
         "output": "0.1",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1130,7 +1130,7 @@
         "cache_read": "2",
         "currency": "CNY",
         "input": "4",
-        "observed_at": "2026-12-22T01:40:52.545645799Z",
+        "observed_at": "2026-12-22T23:54:28.139652022Z",
         "output": "4",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1150,7 +1150,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0",
-        "observed_at": "2026-12-22T01:40:52.580326741Z",
+        "observed_at": "2026-12-22T23:54:28.139933249Z",
         "output": "0",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1169,7 +1169,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.5",
-        "observed_at": "2026-12-22T01:40:52.963737559Z",
+        "observed_at": "2026-12-22T23:54:28.140758094Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.074492"
@@ -1187,7 +1187,7 @@
         "cache_read": "2.5",
         "currency": "CNY",
         "input": "5",
-        "observed_at": "2026-12-22T01:40:52.542573806Z",
+        "observed_at": "2026-12-22T23:54:28.1345123Z",
         "output": "5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1207,7 +1207,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.1",
-        "observed_at": "2026-12-22T01:40:53.201228637Z",
+        "observed_at": "2026-12-22T23:54:28.141331365Z",
         "output": "0.1",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1226,7 +1226,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "10",
-        "observed_at": "2026-12-22T01:40:52.542894709Z",
+        "observed_at": "2026-12-22T23:54:28.135103688Z",
         "output": "10",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1246,7 +1246,7 @@
         "cache_read": "0.5",
         "currency": "CNY",
         "input": "1",
-        "observed_at": "2026-12-22T01:40:52.543094419Z",
+        "observed_at": "2026-12-22T23:54:28.135428921Z",
         "output": "1",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1273,7 +1273,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.5",
-        "observed_at": "2026-12-22T01:40:53.062342717Z",
+        "observed_at": "2026-12-22T23:54:28.141059311Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.074492"
@@ -1290,7 +1290,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "5",
-        "observed_at": "2026-12-22T01:40:52.54324879Z",
+        "observed_at": "2026-12-22T23:54:28.135712572Z",
         "output": "5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1308,7 +1308,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.8",
-        "observed_at": "2026-12-22T01:40:53.345861668Z",
+        "observed_at": "2026-12-22T23:54:28.141592002Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.119188"
@@ -1323,31 +1323,31 @@
       "legacy": true,
       "performance": {
         "aa_slug": "glm-4-6",
-        "checked_at": "2026-12-22T01:41:31.71728887Z",
+        "checked_at": "2026-12-22T23:55:37.721570588Z",
         "effort": "non_reasoning",
         "effort_label": "Non-reasoning",
         "efforts": [
           {
             "effort": "non_reasoning",
-            "first_answer_token_seconds": 1.61,
-            "first_token_seconds": 1.61,
+            "first_answer_token_seconds": 1.55,
+            "first_token_seconds": 1.55,
             "label": "Non-reasoning",
-            "output_tps": 75,
+            "output_tps": 77,
             "slug": "glm-4-6"
           },
           {
             "effort": "reasoning",
-            "first_answer_token_seconds": 18.85,
-            "first_token_seconds": 2.05,
+            "first_answer_token_seconds": 21.77,
+            "first_token_seconds": 2.19,
             "label": "Reasoning",
-            "output_tps": 69,
+            "output_tps": 68,
             "slug": "glm-4-6-reasoning"
           }
         ],
-        "first_answer_token_seconds": 1.61,
-        "first_token_seconds": 1.61,
+        "first_answer_token_seconds": 1.55,
+        "first_token_seconds": 1.55,
         "methodology": "v3",
-        "output_tps": 75,
+        "output_tps": 77,
         "source": "artificial-analysis"
       },
       "pricing": {
