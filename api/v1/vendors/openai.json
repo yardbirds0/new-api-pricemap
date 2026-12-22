@@ -1,58 +1,53 @@
 {
-  "active_count": 61,
+  "active_count": 63,
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.7135",
+    "rate": "6.7121",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-20T22:37:50Z",
+  "generated_at": "2026-12-22T01:41:33Z",
   "models": [
     {
       "basis": "official",
-      "id": "gpt-6-luna-healthcare",
+      "id": "gpt-6.2-cyber",
       "legacy": false,
       "pricing": {
-        "cache_read": "0.01",
-        "cache_write": "0.125",
+        "cache_read": "2",
+        "cache_write": "50",
         "currency": "USD",
-        "input": "0.1",
-        "observed_at": "2026-12-20T22:37:20.727902324Z",
-        "output": "0.5",
+        "input": "40",
+        "observed_at": "2026-12-22T01:41:02.088366772Z",
+        "output": "200",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.01",
-          "cache_write": "0.125",
-          "input": "0.1",
-          "output": "0.5"
+          "cache_read": "2",
+          "cache_write": "50",
+          "input": "40",
+          "output": "200"
         }
       },
       "publisher": "openai",
-      "released_at": "2026-12-11",
-      "source_id": "openai"
-    },
-    {
-      "basis": "official",
-      "id": "gpt-6.1-terra-healthcare",
-      "legacy": false,
-      "pricing": {
-        "cache_read": "0.05",
-        "cache_write": "1.25",
-        "currency": "USD",
-        "input": "1",
-        "observed_at": "2026-12-20T22:37:20.727677357Z",
-        "output": "5",
-        "unit": "per_1m_tokens",
-        "usd": {
-          "cache_read": "0.05",
-          "cache_write": "1.25",
-          "input": "1",
-          "output": "5"
-        }
-      },
-      "publisher": "openai",
-      "released_at": "2026-12-11",
-      "source_id": "openai"
+      "released_at": "2026-12-21",
+      "source_id": "openai",
+      "specs": {
+        "context_window": 1050000,
+        "input_modalities": [
+          "text"
+        ],
+        "max_input_tokens": 922000,
+        "max_output_tokens": 128000,
+        "output_modalities": [
+          "text"
+        ],
+        "prompt_caching": true,
+        "reasoning": true,
+        "sources": [
+          "official",
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
     },
     {
       "basis": "official",
@@ -60,63 +55,63 @@
       "legacy": false,
       "performance": {
         "aa_slug": "gpt-6-3-astra-low",
-        "checked_at": "2026-12-20T22:37:48.78687052Z",
+        "checked_at": "2026-12-22T01:41:31.71728887Z",
         "effort": "low",
         "effort_label": "Low",
         "efforts": [
           {
             "effort": "low",
-            "first_answer_token_seconds": 2.17,
-            "first_token_seconds": 2.17,
+            "first_answer_token_seconds": 2.05,
+            "first_token_seconds": 2.05,
             "label": "Low",
-            "output_tps": 54,
+            "output_tps": 53,
             "slug": "gpt-6-3-astra-low"
           },
           {
             "effort": "medium",
-            "first_answer_token_seconds": 3.14,
-            "first_token_seconds": 3.14,
+            "first_answer_token_seconds": 3.09,
+            "first_token_seconds": 3.09,
             "label": "Medium",
-            "output_tps": 56,
+            "output_tps": 55,
             "slug": "gpt-6-3-astra-medium"
           },
           {
             "effort": "high",
-            "first_answer_token_seconds": 13.39,
-            "first_token_seconds": 13.39,
+            "first_answer_token_seconds": 13.03,
+            "first_token_seconds": 13.03,
             "label": "High",
-            "output_tps": 57,
+            "output_tps": 56,
             "slug": "gpt-6-3-astra-high"
           },
           {
             "effort": "xhigh",
-            "first_answer_token_seconds": 42.97,
-            "first_token_seconds": 42.97,
+            "first_answer_token_seconds": 42.74,
+            "first_token_seconds": 42.74,
             "label": "Xhigh",
-            "output_tps": 55,
+            "output_tps": 53,
             "slug": "gpt-6-3-astra-xhigh"
           },
           {
             "effort": "max",
-            "first_answer_token_seconds": 155.23,
-            "first_token_seconds": 155.23,
+            "first_answer_token_seconds": 150.19,
+            "first_token_seconds": 150.19,
             "label": "Max",
-            "output_tps": 56,
+            "output_tps": 54,
             "slug": "gpt-6-3-astra"
           },
           {
             "effort": "persistent",
-            "first_answer_token_seconds": 220.41,
-            "first_token_seconds": 220.41,
+            "first_answer_token_seconds": 200.97,
+            "first_token_seconds": 200.97,
             "label": "Persistent",
-            "output_tps": 57,
+            "output_tps": 56,
             "slug": "gpt-6-3-astra-persistent"
           }
         ],
-        "first_answer_token_seconds": 2.17,
-        "first_token_seconds": 2.17,
+        "first_answer_token_seconds": 2.05,
+        "first_token_seconds": 2.05,
         "methodology": "v3",
-        "output_tps": 54,
+        "output_tps": 53,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -124,7 +119,7 @@
         "cache_write": "10",
         "currency": "USD",
         "input": "8",
-        "observed_at": "2026-12-20T22:37:20.710462355Z",
+        "observed_at": "2026-12-22T01:41:02.073936114Z",
         "output": "40",
         "unit": "per_1m_tokens",
         "usd": {
@@ -168,36 +163,13 @@
     },
     {
       "basis": "official",
-      "id": "gpt-6.3-astra-healthcare",
-      "legacy": false,
-      "pricing": {
-        "cache_read": "0.4",
-        "cache_write": "10",
-        "currency": "USD",
-        "input": "8",
-        "observed_at": "2026-12-20T22:37:20.725970098Z",
-        "output": "40",
-        "unit": "per_1m_tokens",
-        "usd": {
-          "cache_read": "0.4",
-          "cache_write": "10",
-          "input": "8",
-          "output": "40"
-        }
-      },
-      "publisher": "openai",
-      "released_at": "2026-12-11",
-      "source_id": "openai"
-    },
-    {
-      "basis": "official",
       "id": "gpt-6-astra-healthcare",
       "legacy": false,
       "pricing": {
         "cache_read": "1",
         "currency": "USD",
         "input": "10",
-        "observed_at": "2026-12-20T22:37:20.72719183Z",
+        "observed_at": "2026-12-22T01:41:02.090809074Z",
         "output": "50",
         "unit": "per_1m_tokens",
         "usd": {
@@ -218,7 +190,7 @@
         "cache_read": "0.1",
         "currency": "USD",
         "input": "2",
-        "observed_at": "2026-12-20T22:37:20.727500543Z",
+        "observed_at": "2026-12-22T01:41:02.090985821Z",
         "output": "10",
         "unit": "per_1m_tokens",
         "usd": {
@@ -240,7 +212,7 @@
         "cache_write": "10",
         "currency": "USD",
         "input": "8",
-        "observed_at": "2026-12-20T22:37:20.726713013Z",
+        "observed_at": "2026-12-22T01:41:02.090464197Z",
         "output": "40",
         "unit": "per_1m_tokens",
         "usd": {
@@ -263,7 +235,7 @@
         "cache_write": "2.5",
         "currency": "USD",
         "input": "2",
-        "observed_at": "2026-12-20T22:37:20.727034281Z",
+        "observed_at": "2026-12-22T01:41:02.090635714Z",
         "output": "10",
         "unit": "per_1m_tokens",
         "usd": {
@@ -282,56 +254,56 @@
       "id": "gpt-6.2-astra",
       "legacy": false,
       "performance": {
-        "aa_slug": "gpt-6-2-astra-medium",
-        "checked_at": "2026-12-20T22:37:48.78687052Z",
-        "effort": "medium",
-        "effort_label": "Medium",
+        "aa_slug": "gpt-6-2-astra-low",
+        "checked_at": "2026-12-22T01:41:31.71728887Z",
+        "effort": "low",
+        "effort_label": "Low",
         "efforts": [
           {
             "effort": "low",
-            "first_answer_token_seconds": 2.82,
-            "first_token_seconds": 2.82,
+            "first_answer_token_seconds": 2.05,
+            "first_token_seconds": 2.05,
             "label": "Low",
-            "output_tps": 53,
+            "output_tps": 54,
             "slug": "gpt-6-2-astra-low"
           },
           {
             "effort": "medium",
-            "first_answer_token_seconds": 2.57,
-            "first_token_seconds": 2.57,
+            "first_answer_token_seconds": 2.49,
+            "first_token_seconds": 2.49,
             "label": "Medium",
-            "output_tps": 57,
+            "output_tps": 54,
             "slug": "gpt-6-2-astra-medium"
           },
           {
             "effort": "high",
-            "first_answer_token_seconds": 8.37,
-            "first_token_seconds": 8.37,
+            "first_answer_token_seconds": 7.51,
+            "first_token_seconds": 7.51,
             "label": "High",
-            "output_tps": 58,
+            "output_tps": 57,
             "slug": "gpt-6-2-astra-high"
           },
           {
             "effort": "xhigh",
-            "first_answer_token_seconds": 24.91,
-            "first_token_seconds": 24.91,
+            "first_answer_token_seconds": 24.56,
+            "first_token_seconds": 24.56,
             "label": "Xhigh",
-            "output_tps": 50,
+            "output_tps": 54,
             "slug": "gpt-6-2-astra-xhigh"
           },
           {
             "effort": "max",
-            "first_answer_token_seconds": 110.21,
-            "first_token_seconds": 110.21,
+            "first_answer_token_seconds": 118.47,
+            "first_token_seconds": 118.47,
             "label": "Max",
             "output_tps": 58,
             "slug": "gpt-6-2-astra"
           }
         ],
-        "first_answer_token_seconds": 2.57,
-        "first_token_seconds": 2.57,
+        "first_answer_token_seconds": 2.05,
+        "first_token_seconds": 2.05,
         "methodology": "v3",
-        "output_tps": 57,
+        "output_tps": 54,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -339,7 +311,7 @@
         "cache_write": "10",
         "currency": "USD",
         "input": "8",
-        "observed_at": "2026-12-20T22:37:20.711910089Z",
+        "observed_at": "2026-12-22T01:41:02.075442645Z",
         "output": "40",
         "unit": "per_1m_tokens",
         "usd": {
@@ -407,7 +379,7 @@
         "cache_write": "10",
         "currency": "USD",
         "input": "8",
-        "observed_at": "2026-12-20T22:37:20.725393417Z",
+        "observed_at": "2026-12-22T01:41:02.089940183Z",
         "output": "40",
         "unit": "per_1m_tokens",
         "usd": {
@@ -427,55 +399,55 @@
       "legacy": false,
       "performance": {
         "aa_slug": "gpt-6-2-sol-low",
-        "checked_at": "2026-12-20T22:37:48.78687052Z",
+        "checked_at": "2026-12-22T01:41:31.71728887Z",
         "effort": "low",
         "effort_label": "Low",
         "efforts": [
           {
             "effort": "low",
-            "first_answer_token_seconds": 1.76,
-            "first_token_seconds": 1.76,
+            "first_answer_token_seconds": 1.63,
+            "first_token_seconds": 1.63,
             "label": "Low",
-            "output_tps": 63,
+            "output_tps": 64,
             "slug": "gpt-6-2-sol-low"
           },
           {
             "effort": "medium",
-            "first_answer_token_seconds": 3.18,
-            "first_token_seconds": 3.18,
+            "first_answer_token_seconds": 2.88,
+            "first_token_seconds": 2.88,
             "label": "Medium",
             "output_tps": 68,
             "slug": "gpt-6-2-sol-medium"
           },
           {
             "effort": "high",
-            "first_answer_token_seconds": 13.11,
-            "first_token_seconds": 13.11,
+            "first_answer_token_seconds": 11.69,
+            "first_token_seconds": 11.69,
             "label": "High",
             "output_tps": 68,
             "slug": "gpt-6-2-sol-high"
           },
           {
             "effort": "xhigh",
-            "first_answer_token_seconds": 42.84,
-            "first_token_seconds": 42.84,
+            "first_answer_token_seconds": 39.37,
+            "first_token_seconds": 39.37,
             "label": "Xhigh",
-            "output_tps": 68,
+            "output_tps": 70,
             "slug": "gpt-6-2-sol-xhigh"
           },
           {
             "effort": "max",
-            "first_answer_token_seconds": 102.63,
-            "first_token_seconds": 102.63,
+            "first_answer_token_seconds": 91.18,
+            "first_token_seconds": 91.18,
             "label": "Max",
-            "output_tps": 68,
+            "output_tps": 67,
             "slug": "gpt-6-2-sol"
           }
         ],
-        "first_answer_token_seconds": 1.76,
-        "first_token_seconds": 1.76,
+        "first_answer_token_seconds": 1.63,
+        "first_token_seconds": 1.63,
         "methodology": "v3",
-        "output_tps": 63,
+        "output_tps": 64,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -483,7 +455,7 @@
         "cache_write": "2.5",
         "currency": "USD",
         "input": "2",
-        "observed_at": "2026-12-20T22:37:20.710879817Z",
+        "observed_at": "2026-12-22T01:41:02.07439403Z",
         "output": "10",
         "unit": "per_1m_tokens",
         "usd": {
@@ -551,7 +523,7 @@
         "cache_write": "25",
         "currency": "USD",
         "input": "20",
-        "observed_at": "2026-12-20T22:37:20.719100273Z",
+        "observed_at": "2026-12-22T01:41:02.088657411Z",
         "output": "100",
         "unit": "per_1m_tokens",
         "usd": {
@@ -609,7 +581,7 @@
         "cache_write": "12.5",
         "currency": "USD",
         "input": "10",
-        "observed_at": "2026-12-20T22:37:20.723993982Z",
+        "observed_at": "2026-12-22T01:41:02.089278936Z",
         "output": "50",
         "unit": "per_1m_tokens",
         "usd": {
@@ -635,63 +607,63 @@
       "legacy": false,
       "performance": {
         "aa_slug": "gpt-6-1-terra-non-reasoning",
-        "checked_at": "2026-12-20T22:37:48.78687052Z",
+        "checked_at": "2026-12-22T01:41:31.71728887Z",
         "effort": "non_reasoning",
         "effort_label": "Non-reasoning",
         "efforts": [
           {
             "effort": "non_reasoning",
-            "first_answer_token_seconds": 2.21,
-            "first_token_seconds": 2.21,
+            "first_answer_token_seconds": 2.43,
+            "first_token_seconds": 2.43,
             "label": "Non-reasoning",
-            "output_tps": 56,
+            "output_tps": 58,
             "slug": "gpt-6-1-terra-non-reasoning"
           },
           {
             "effort": "low",
-            "first_answer_token_seconds": 2.97,
-            "first_token_seconds": 2.97,
+            "first_answer_token_seconds": 2.67,
+            "first_token_seconds": 2.67,
             "label": "Low",
-            "output_tps": 56,
+            "output_tps": 59,
             "slug": "gpt-6-1-terra-low"
           },
           {
             "effort": "medium",
-            "first_answer_token_seconds": 6.14,
-            "first_token_seconds": 6.14,
+            "first_answer_token_seconds": 5.5,
+            "first_token_seconds": 5.5,
             "label": "Medium",
-            "output_tps": 54,
+            "output_tps": 56,
             "slug": "gpt-6-1-terra-medium"
           },
           {
             "effort": "high",
-            "first_answer_token_seconds": 13.8,
-            "first_token_seconds": 13.8,
+            "first_answer_token_seconds": 11.47,
+            "first_token_seconds": 11.47,
             "label": "High",
-            "output_tps": 56,
+            "output_tps": 59,
             "slug": "gpt-6-1-terra-high"
           },
           {
             "effort": "xhigh",
-            "first_answer_token_seconds": 41.95,
-            "first_token_seconds": 41.95,
+            "first_answer_token_seconds": 35.59,
+            "first_token_seconds": 35.59,
             "label": "Xhigh",
-            "output_tps": 55,
+            "output_tps": 59,
             "slug": "gpt-6-1-terra-xhigh"
           },
           {
             "effort": "max",
-            "first_answer_token_seconds": 236.04,
-            "first_token_seconds": 236.04,
+            "first_answer_token_seconds": 183.16,
+            "first_token_seconds": 183.16,
             "label": "Max",
-            "output_tps": 56,
+            "output_tps": 61,
             "slug": "gpt-6-1-terra"
           }
         ],
-        "first_answer_token_seconds": 2.21,
-        "first_token_seconds": 2.21,
+        "first_answer_token_seconds": 2.43,
+        "first_token_seconds": 2.43,
         "methodology": "v3",
-        "output_tps": 56,
+        "output_tps": 58,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -699,7 +671,7 @@
         "cache_write": "1.25",
         "currency": "USD",
         "input": "1",
-        "observed_at": "2026-12-20T22:37:20.711270008Z",
+        "observed_at": "2026-12-22T01:41:02.074792254Z",
         "output": "5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -767,7 +739,7 @@
         "cache_read": "0.125",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-12-20T22:37:20.728894485Z",
+        "observed_at": "2026-12-22T01:41:02.091943246Z",
         "output": "10",
         "unit": "per_1m_tokens",
         "usd": {
@@ -786,55 +758,55 @@
       "legacy": false,
       "performance": {
         "aa_slug": "gpt-6-1-sol-low",
-        "checked_at": "2026-12-20T22:37:48.78687052Z",
+        "checked_at": "2026-12-22T01:41:31.71728887Z",
         "effort": "low",
         "effort_label": "Low",
         "efforts": [
           {
             "effort": "low",
-            "first_answer_token_seconds": 2.77,
-            "first_token_seconds": 2.77,
+            "first_answer_token_seconds": 2.39,
+            "first_token_seconds": 2.39,
             "label": "Low",
-            "output_tps": 44,
+            "output_tps": 46,
             "slug": "gpt-6-1-sol-low"
           },
           {
             "effort": "medium",
-            "first_answer_token_seconds": 5.26,
-            "first_token_seconds": 5.26,
+            "first_answer_token_seconds": 3.92,
+            "first_token_seconds": 3.92,
             "label": "Medium",
             "output_tps": 48,
             "slug": "gpt-6-1-sol-medium"
           },
           {
             "effort": "high",
-            "first_answer_token_seconds": 22.55,
-            "first_token_seconds": 22.55,
+            "first_answer_token_seconds": 22.17,
+            "first_token_seconds": 22.17,
             "label": "High",
-            "output_tps": 47,
+            "output_tps": 49,
             "slug": "gpt-6-1-sol-high"
           },
           {
             "effort": "xhigh",
-            "first_answer_token_seconds": 60.79,
-            "first_token_seconds": 60.79,
+            "first_answer_token_seconds": 49.45,
+            "first_token_seconds": 49.45,
             "label": "Xhigh",
-            "output_tps": 46,
+            "output_tps": 48,
             "slug": "gpt-6-1-sol-xhigh"
           },
           {
             "effort": "max",
-            "first_answer_token_seconds": 141.23,
-            "first_token_seconds": 141.23,
+            "first_answer_token_seconds": 121.74,
+            "first_token_seconds": 121.74,
             "label": "Max",
-            "output_tps": 47,
+            "output_tps": 50,
             "slug": "gpt-6-1-sol"
           }
         ],
-        "first_answer_token_seconds": 2.77,
-        "first_token_seconds": 2.77,
+        "first_answer_token_seconds": 2.39,
+        "first_token_seconds": 2.39,
         "methodology": "v3",
-        "output_tps": 44,
+        "output_tps": 46,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -842,7 +814,7 @@
         "cache_write": "2.5",
         "currency": "USD",
         "input": "2",
-        "observed_at": "2026-12-20T22:37:20.71257476Z",
+        "observed_at": "2026-12-22T01:41:02.076088744Z",
         "output": "10",
         "unit": "per_1m_tokens",
         "usd": {
@@ -907,63 +879,63 @@
       "legacy": false,
       "performance": {
         "aa_slug": "gpt-6-luna-non-reasoning",
-        "checked_at": "2026-12-20T22:37:48.78687052Z",
+        "checked_at": "2026-12-22T01:41:31.71728887Z",
         "effort": "non_reasoning",
         "effort_label": "Non-reasoning",
         "efforts": [
           {
             "effort": "non_reasoning",
-            "first_answer_token_seconds": 1.56,
-            "first_token_seconds": 1.56,
+            "first_answer_token_seconds": 1.45,
+            "first_token_seconds": 1.45,
             "label": "Non-reasoning",
-            "output_tps": 111,
+            "output_tps": 118,
             "slug": "gpt-6-luna-non-reasoning"
           },
           {
             "effort": "low",
-            "first_answer_token_seconds": 1.94,
-            "first_token_seconds": 1.94,
+            "first_answer_token_seconds": 1.96,
+            "first_token_seconds": 1.96,
             "label": "Low",
-            "output_tps": 118,
+            "output_tps": 120,
             "slug": "gpt-6-luna-low"
           },
           {
             "effort": "medium",
-            "first_answer_token_seconds": 4.97,
-            "first_token_seconds": 4.97,
+            "first_answer_token_seconds": 4.55,
+            "first_token_seconds": 4.55,
             "label": "Medium",
-            "output_tps": 127,
+            "output_tps": 129,
             "slug": "gpt-6-luna-medium"
           },
           {
             "effort": "high",
-            "first_answer_token_seconds": 9.57,
-            "first_token_seconds": 9.57,
+            "first_answer_token_seconds": 9.1,
+            "first_token_seconds": 9.1,
             "label": "High",
-            "output_tps": 129,
+            "output_tps": 130,
             "slug": "gpt-6-luna-high"
           },
           {
             "effort": "xhigh",
-            "first_answer_token_seconds": 16.84,
-            "first_token_seconds": 16.84,
+            "first_answer_token_seconds": 14.81,
+            "first_token_seconds": 14.81,
             "label": "Xhigh",
             "output_tps": 128,
             "slug": "gpt-6-luna-xhigh"
           },
           {
             "effort": "max",
-            "first_answer_token_seconds": 65.42,
-            "first_token_seconds": 65.42,
+            "first_answer_token_seconds": 59.74,
+            "first_token_seconds": 59.74,
             "label": "Max",
-            "output_tps": 142,
+            "output_tps": 141,
             "slug": "gpt-6-luna"
           }
         ],
-        "first_answer_token_seconds": 1.56,
-        "first_token_seconds": 1.56,
+        "first_answer_token_seconds": 1.45,
+        "first_token_seconds": 1.45,
         "methodology": "v3",
-        "output_tps": 111,
+        "output_tps": 118,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -971,7 +943,7 @@
         "cache_write": "0.125",
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-12-20T22:37:20.711543359Z",
+        "observed_at": "2026-12-22T01:41:02.075105572Z",
         "output": "0.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1018,55 +990,55 @@
       "legacy": false,
       "performance": {
         "aa_slug": "gpt-6-sol-non-reasoning",
-        "checked_at": "2026-12-20T22:37:48.78687052Z",
+        "checked_at": "2026-12-22T01:41:31.71728887Z",
         "effort": "non_reasoning",
         "effort_label": "Non-reasoning",
         "efforts": [
           {
             "effort": "non_reasoning",
-            "first_answer_token_seconds": 1.38,
-            "first_token_seconds": 1.38,
+            "first_answer_token_seconds": 1.29,
+            "first_token_seconds": 1.29,
             "label": "Non-reasoning",
-            "output_tps": 113,
+            "output_tps": 114,
             "slug": "gpt-6-sol-non-reasoning"
           },
           {
             "effort": "low",
-            "first_answer_token_seconds": 1.82,
-            "first_token_seconds": 1.82,
+            "first_answer_token_seconds": 1.59,
+            "first_token_seconds": 1.59,
             "label": "Low",
-            "output_tps": 110,
+            "output_tps": 112,
             "slug": "gpt-6-sol-low"
           },
           {
             "effort": "high",
-            "first_answer_token_seconds": 4.64,
-            "first_token_seconds": 4.64,
+            "first_answer_token_seconds": 4.31,
+            "first_token_seconds": 4.31,
             "label": "High",
-            "output_tps": 115,
+            "output_tps": 123,
             "slug": "gpt-6-sol-high"
           },
           {
             "effort": "xhigh",
-            "first_answer_token_seconds": 14.29,
-            "first_token_seconds": 14.29,
+            "first_answer_token_seconds": 12.28,
+            "first_token_seconds": 12.28,
             "label": "Xhigh",
-            "output_tps": 119,
+            "output_tps": 123,
             "slug": "gpt-6-sol-xhigh"
           },
           {
             "effort": "max",
-            "first_answer_token_seconds": 29.07,
-            "first_token_seconds": 29.07,
+            "first_answer_token_seconds": 29.02,
+            "first_token_seconds": 29.02,
             "label": "Max",
-            "output_tps": 127,
+            "output_tps": 132,
             "slug": "gpt-6-sol"
           }
         ],
-        "first_answer_token_seconds": 1.38,
-        "first_token_seconds": 1.38,
+        "first_answer_token_seconds": 1.29,
+        "first_token_seconds": 1.29,
         "methodology": "v3",
-        "output_tps": 113,
+        "output_tps": 114,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -1074,7 +1046,7 @@
         "cache_write": "2.5",
         "currency": "USD",
         "input": "2",
-        "observed_at": "2026-12-20T22:37:20.712854065Z",
+        "observed_at": "2026-12-22T01:41:02.076357601Z",
         "output": "10",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1123,7 +1095,7 @@
         "cache_read": "0.5",
         "currency": "USD",
         "input": "5",
-        "observed_at": "2026-12-20T22:37:20.724548803Z",
+        "observed_at": "2026-12-22T01:41:02.089439189Z",
         "output": "25",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1142,55 +1114,55 @@
       "legacy": false,
       "performance": {
         "aa_slug": "gpt-6-astra-low",
-        "checked_at": "2026-12-20T22:37:48.78687052Z",
+        "checked_at": "2026-12-22T01:41:31.71728887Z",
         "effort": "low",
         "effort_label": "Low",
         "efforts": [
           {
             "effort": "low",
-            "first_answer_token_seconds": 2.51,
-            "first_token_seconds": 2.51,
+            "first_answer_token_seconds": 2.37,
+            "first_token_seconds": 2.37,
             "label": "Low",
-            "output_tps": 60,
+            "output_tps": 61,
             "slug": "gpt-6-astra-low"
           },
           {
             "effort": "medium",
-            "first_answer_token_seconds": 3.62,
-            "first_token_seconds": 3.62,
+            "first_answer_token_seconds": 3.42,
+            "first_token_seconds": 3.42,
             "label": "Medium",
-            "output_tps": 64,
+            "output_tps": 68,
             "slug": "gpt-6-astra-medium"
           },
           {
             "effort": "high",
-            "first_answer_token_seconds": 22.36,
-            "first_token_seconds": 22.36,
+            "first_answer_token_seconds": 21.74,
+            "first_token_seconds": 21.74,
             "label": "High",
-            "output_tps": 62,
+            "output_tps": 65,
             "slug": "gpt-6-astra-high"
           },
           {
             "effort": "xhigh",
-            "first_answer_token_seconds": 50.37,
-            "first_token_seconds": 50.37,
+            "first_answer_token_seconds": 46.03,
+            "first_token_seconds": 46.03,
             "label": "Xhigh",
-            "output_tps": 60,
+            "output_tps": 62,
             "slug": "gpt-6-astra-xhigh"
           },
           {
             "effort": "max",
-            "first_answer_token_seconds": 111.71,
-            "first_token_seconds": 111.71,
+            "first_answer_token_seconds": 97.22,
+            "first_token_seconds": 97.22,
             "label": "Max",
-            "output_tps": 60,
+            "output_tps": 65,
             "slug": "gpt-6-astra"
           }
         ],
-        "first_answer_token_seconds": 2.51,
-        "first_token_seconds": 2.51,
+        "first_answer_token_seconds": 2.37,
+        "first_token_seconds": 2.37,
         "methodology": "v3",
-        "output_tps": 60,
+        "output_tps": 61,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -1198,7 +1170,7 @@
         "cache_write": "12.5",
         "currency": "USD",
         "input": "10",
-        "observed_at": "2026-12-20T22:37:20.712176717Z",
+        "observed_at": "2026-12-22T01:41:02.075715483Z",
         "output": "50",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1247,7 +1219,7 @@
         "cache_read": "1",
         "currency": "USD",
         "input": "10",
-        "observed_at": "2026-12-20T22:37:20.725700511Z",
+        "observed_at": "2026-12-22T01:41:02.090138542Z",
         "output": "50",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1269,7 +1241,7 @@
         "cache_write": "15.625",
         "currency": "USD",
         "input": "12.5",
-        "observed_at": "2026-12-20T22:37:20.719376006Z",
+        "observed_at": "2026-12-22T01:41:02.088918677Z",
         "output": "75",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1313,63 +1285,63 @@
       "legacy": false,
       "performance": {
         "aa_slug": "gpt-5-6-luna-non-reasoning",
-        "checked_at": "2026-12-20T22:37:48.78687052Z",
+        "checked_at": "2026-12-22T01:41:31.71728887Z",
         "effort": "non_reasoning",
         "effort_label": "Non-reasoning",
         "efforts": [
           {
             "effort": "non_reasoning",
-            "first_answer_token_seconds": 1.06,
-            "first_token_seconds": 1.06,
+            "first_answer_token_seconds": 1.11,
+            "first_token_seconds": 1.11,
             "label": "Non-reasoning",
-            "output_tps": 95,
+            "output_tps": 100,
             "slug": "gpt-5-6-luna-non-reasoning"
           },
           {
             "effort": "low",
-            "first_answer_token_seconds": 1.71,
-            "first_token_seconds": 1.71,
+            "first_answer_token_seconds": 1.75,
+            "first_token_seconds": 1.75,
             "label": "Low",
-            "output_tps": 92,
+            "output_tps": 91,
             "slug": "gpt-5-6-luna-low"
           },
           {
             "effort": "medium",
-            "first_answer_token_seconds": 2.64,
-            "first_token_seconds": 2.64,
+            "first_answer_token_seconds": 2.18,
+            "first_token_seconds": 2.18,
             "label": "Medium",
-            "output_tps": 93,
+            "output_tps": 96,
             "slug": "gpt-5-6-luna-medium"
           },
           {
             "effort": "high",
-            "first_answer_token_seconds": 8.09,
-            "first_token_seconds": 8.09,
+            "first_answer_token_seconds": 7.75,
+            "first_token_seconds": 7.75,
             "label": "High",
-            "output_tps": 103,
+            "output_tps": 107,
             "slug": "gpt-5-6-luna-high"
           },
           {
             "effort": "xhigh",
-            "first_answer_token_seconds": 20.63,
-            "first_token_seconds": 20.63,
+            "first_answer_token_seconds": 19.47,
+            "first_token_seconds": 19.47,
             "label": "Xhigh",
-            "output_tps": 105,
+            "output_tps": 109,
             "slug": "gpt-5-6-luna-xhigh"
           },
           {
             "effort": "max",
-            "first_answer_token_seconds": 45.78,
-            "first_token_seconds": 45.78,
+            "first_answer_token_seconds": 42.15,
+            "first_token_seconds": 42.15,
             "label": "Max",
-            "output_tps": 106,
+            "output_tps": 111,
             "slug": "gpt-5-6-luna"
           }
         ],
-        "first_answer_token_seconds": 1.06,
-        "first_token_seconds": 1.06,
+        "first_answer_token_seconds": 1.11,
+        "first_token_seconds": 1.11,
         "methodology": "v3",
-        "output_tps": 95,
+        "output_tps": 100,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -1377,7 +1349,7 @@
         "cache_write": "0.25",
         "currency": "USD",
         "input": "0.2",
-        "observed_at": "2026-12-20T22:37:20.71366452Z",
+        "observed_at": "2026-12-22T01:41:02.077181668Z",
         "output": "1.2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1424,63 +1396,63 @@
       "legacy": false,
       "performance": {
         "aa_slug": "gpt-5-6-sol-non-reasoning",
-        "checked_at": "2026-12-20T22:37:48.78687052Z",
+        "checked_at": "2026-12-22T01:41:31.71728887Z",
         "effort": "non_reasoning",
         "effort_label": "Non-reasoning",
         "efforts": [
           {
             "effort": "non_reasoning",
-            "first_answer_token_seconds": 1.47,
-            "first_token_seconds": 1.47,
+            "first_answer_token_seconds": 1.38,
+            "first_token_seconds": 1.38,
             "label": "Non-reasoning",
-            "output_tps": 104,
+            "output_tps": 112,
             "slug": "gpt-5-6-sol-non-reasoning"
           },
           {
             "effort": "low",
-            "first_answer_token_seconds": 2.51,
-            "first_token_seconds": 2.51,
+            "first_answer_token_seconds": 1.97,
+            "first_token_seconds": 1.97,
             "label": "Low",
-            "output_tps": 108,
+            "output_tps": 118,
             "slug": "gpt-5-6-sol-low"
           },
           {
             "effort": "medium",
-            "first_answer_token_seconds": 3.45,
-            "first_token_seconds": 3.45,
+            "first_answer_token_seconds": 2.85,
+            "first_token_seconds": 2.85,
             "label": "Medium",
-            "output_tps": 113,
+            "output_tps": 119,
             "slug": "gpt-5-6-sol-medium"
           },
           {
             "effort": "high",
-            "first_answer_token_seconds": 5.91,
-            "first_token_seconds": 5.91,
+            "first_answer_token_seconds": 5.08,
+            "first_token_seconds": 5.08,
             "label": "High",
-            "output_tps": 112,
+            "output_tps": 115,
             "slug": "gpt-5-6-sol-high"
           },
           {
             "effort": "xhigh",
-            "first_answer_token_seconds": 15.42,
-            "first_token_seconds": 15.42,
+            "first_answer_token_seconds": 13.86,
+            "first_token_seconds": 13.86,
             "label": "Xhigh",
-            "output_tps": 111,
+            "output_tps": 119,
             "slug": "gpt-5-6-sol-xhigh"
           },
           {
             "effort": "max",
-            "first_answer_token_seconds": 33.02,
-            "first_token_seconds": 33.02,
+            "first_answer_token_seconds": 30.89,
+            "first_token_seconds": 30.89,
             "label": "Max",
-            "output_tps": 113,
+            "output_tps": 118,
             "slug": "gpt-5-6-sol"
           }
         ],
-        "first_answer_token_seconds": 1.47,
-        "first_token_seconds": 1.47,
+        "first_answer_token_seconds": 1.38,
+        "first_token_seconds": 1.38,
         "methodology": "v3",
-        "output_tps": 104,
+        "output_tps": 112,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -1488,7 +1460,7 @@
         "cache_write": "6.25",
         "currency": "USD",
         "input": "5",
-        "observed_at": "2026-12-20T22:37:20.713122021Z",
+        "observed_at": "2026-12-22T01:41:02.076629491Z",
         "output": "30",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1535,63 +1507,63 @@
       "legacy": false,
       "performance": {
         "aa_slug": "gpt-5-6-terra-non-reasoning",
-        "checked_at": "2026-12-20T22:37:48.78687052Z",
+        "checked_at": "2026-12-22T01:41:31.71728887Z",
         "effort": "non_reasoning",
         "effort_label": "Non-reasoning",
         "efforts": [
           {
             "effort": "non_reasoning",
-            "first_answer_token_seconds": 1.22,
-            "first_token_seconds": 1.22,
+            "first_answer_token_seconds": 1.25,
+            "first_token_seconds": 1.25,
             "label": "Non-reasoning",
-            "output_tps": 75,
+            "output_tps": 70,
             "slug": "gpt-5-6-terra-non-reasoning"
           },
           {
             "effort": "low",
-            "first_answer_token_seconds": 3.28,
-            "first_token_seconds": 3.28,
+            "first_answer_token_seconds": 2.53,
+            "first_token_seconds": 2.53,
             "label": "Low",
-            "output_tps": 74,
+            "output_tps": 71,
             "slug": "gpt-5-6-terra-low"
           },
           {
             "effort": "medium",
-            "first_answer_token_seconds": 3.06,
-            "first_token_seconds": 3.06,
+            "first_answer_token_seconds": 2.34,
+            "first_token_seconds": 2.34,
             "label": "Medium",
-            "output_tps": 71,
+            "output_tps": 72,
             "slug": "gpt-5-6-terra-medium"
           },
           {
             "effort": "high",
-            "first_answer_token_seconds": 6.3,
-            "first_token_seconds": 6.3,
+            "first_answer_token_seconds": 4.54,
+            "first_token_seconds": 4.54,
             "label": "High",
-            "output_tps": 74,
+            "output_tps": 70,
             "slug": "gpt-5-6-terra-high"
           },
           {
             "effort": "xhigh",
-            "first_answer_token_seconds": 19.05,
-            "first_token_seconds": 19.05,
+            "first_answer_token_seconds": 18.65,
+            "first_token_seconds": 18.65,
             "label": "Xhigh",
-            "output_tps": 75,
+            "output_tps": 73,
             "slug": "gpt-5-6-terra-xhigh"
           },
           {
             "effort": "max",
-            "first_answer_token_seconds": 95.14,
-            "first_token_seconds": 95.14,
+            "first_answer_token_seconds": 83.22,
+            "first_token_seconds": 83.22,
             "label": "Max",
-            "output_tps": 77,
+            "output_tps": 78,
             "slug": "gpt-5-6-terra"
           }
         ],
-        "first_answer_token_seconds": 1.22,
-        "first_token_seconds": 1.22,
+        "first_answer_token_seconds": 1.25,
+        "first_token_seconds": 1.25,
         "methodology": "v3",
-        "output_tps": 75,
+        "output_tps": 70,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -1599,7 +1571,7 @@
         "cache_write": "2.5",
         "currency": "USD",
         "input": "2",
-        "observed_at": "2026-12-20T22:37:20.71338391Z",
+        "observed_at": "2026-12-22T01:41:02.076887453Z",
         "output": "12",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1648,7 +1620,7 @@
         "cache_read": "0.4",
         "currency": "USD",
         "input": "4",
-        "observed_at": "2026-12-20T22:37:20.717271362Z",
+        "observed_at": "2026-12-22T01:41:02.086423361Z",
         "output": "24",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1693,7 +1665,7 @@
         "cache_read": "0.06",
         "currency": "USD",
         "input": "0.6",
-        "observed_at": "2026-12-20T22:37:20.717448272Z",
+        "observed_at": "2026-12-22T01:41:02.086625933Z",
         "output": "2.4",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1733,7 +1705,7 @@
         "cache_read": "1.25",
         "currency": "USD",
         "input": "12.5",
-        "observed_at": "2026-12-20T22:37:20.722775756Z",
+        "observed_at": "2026-12-22T01:41:02.089106709Z",
         "output": "75",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1754,7 +1726,7 @@
         "cache_read": "0.4",
         "currency": "USD",
         "input": "4",
-        "observed_at": "2026-12-20T22:37:20.717643454Z",
+        "observed_at": "2026-12-22T01:41:02.086828316Z",
         "output": "24",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1794,7 +1766,7 @@
         "cache_read": "0.5",
         "currency": "USD",
         "input": "5",
-        "observed_at": "2026-12-20T22:37:20.728246726Z",
+        "observed_at": "2026-12-22T01:41:02.091499557Z",
         "output": "30",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1833,7 +1805,7 @@
       "legacy": false,
       "performance": {
         "aa_slug": "gpt-5-5-non-reasoning",
-        "checked_at": "2026-12-20T22:37:48.78687052Z",
+        "checked_at": "2026-12-22T01:41:31.71728887Z",
         "effort": "non_reasoning",
         "effort_label": "Non-reasoning",
         "efforts": [
@@ -1842,53 +1814,53 @@
             "first_answer_token_seconds": 1.42,
             "first_token_seconds": 1.42,
             "label": "Non-reasoning",
-            "output_tps": 71,
+            "output_tps": 74,
             "slug": "gpt-5-5-non-reasoning"
           },
           {
             "effort": "low",
-            "first_answer_token_seconds": 1.91,
-            "first_token_seconds": 1.91,
+            "first_answer_token_seconds": 1.77,
+            "first_token_seconds": 1.77,
             "label": "Low",
-            "output_tps": 62,
+            "output_tps": 73,
             "slug": "gpt-5-5-low"
           },
           {
             "effort": "medium",
-            "first_answer_token_seconds": 4.44,
-            "first_token_seconds": 4.44,
+            "first_answer_token_seconds": 3.26,
+            "first_token_seconds": 3.26,
             "label": "Medium",
-            "output_tps": 78,
+            "output_tps": 81,
             "slug": "gpt-5-5-medium"
           },
           {
             "effort": "high",
-            "first_answer_token_seconds": 12.96,
-            "first_token_seconds": 12.96,
+            "first_answer_token_seconds": 12.35,
+            "first_token_seconds": 12.35,
             "label": "High",
             "output_tps": 84,
             "slug": "gpt-5-5-high"
           },
           {
             "effort": "xhigh",
-            "first_answer_token_seconds": 25.87,
-            "first_token_seconds": 25.87,
+            "first_answer_token_seconds": 21.25,
+            "first_token_seconds": 21.25,
             "label": "Xhigh",
-            "output_tps": 86,
+            "output_tps": 93,
             "slug": "gpt-5-5"
           }
         ],
         "first_answer_token_seconds": 1.42,
         "first_token_seconds": 1.42,
         "methodology": "v3",
-        "output_tps": 71,
+        "output_tps": 74,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.5",
         "currency": "USD",
         "input": "5",
-        "observed_at": "2026-12-20T22:37:20.713926505Z",
+        "observed_at": "2026-12-22T01:41:02.077457625Z",
         "output": "30",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1936,7 +1908,7 @@
       "pricing": {
         "currency": "USD",
         "input": "30",
-        "observed_at": "2026-12-20T22:37:20.714197889Z",
+        "observed_at": "2026-12-22T01:41:02.077756204Z",
         "output": "180",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1982,7 +1954,7 @@
         "cache_read": "0.5",
         "currency": "USD",
         "input": "5",
-        "observed_at": "2026-12-20T22:37:20.724814754Z",
+        "observed_at": "2026-12-22T01:41:02.089604039Z",
         "output": "25",
         "unit": "per_1m_tokens",
         "usd": {
@@ -2001,46 +1973,46 @@
       "legacy": false,
       "performance": {
         "aa_slug": "gpt-5-4-mini-non-reasoning",
-        "checked_at": "2026-12-20T22:37:48.78687052Z",
+        "checked_at": "2026-12-22T01:41:31.71728887Z",
         "effort": "non_reasoning",
         "effort_label": "Non-reasoning",
         "efforts": [
           {
             "effort": "non_reasoning",
-            "first_answer_token_seconds": 1.1,
-            "first_token_seconds": 1.1,
+            "first_answer_token_seconds": 1.06,
+            "first_token_seconds": 1.06,
             "label": "Non-reasoning",
-            "output_tps": 150,
+            "output_tps": 163,
             "slug": "gpt-5-4-mini-non-reasoning"
           },
           {
             "effort": "medium",
-            "first_answer_token_seconds": 3.68,
-            "first_token_seconds": 3.68,
+            "first_answer_token_seconds": 3.25,
+            "first_token_seconds": 3.25,
             "label": "Medium",
-            "output_tps": 165,
+            "output_tps": 179,
             "slug": "gpt-5-4-mini-medium"
           },
           {
             "effort": "xhigh",
-            "first_answer_token_seconds": 102.84,
-            "first_token_seconds": 102.84,
+            "first_answer_token_seconds": 81.04,
+            "first_token_seconds": 81.04,
             "label": "Xhigh",
-            "output_tps": 182,
+            "output_tps": 200,
             "slug": "gpt-5-4-mini"
           }
         ],
-        "first_answer_token_seconds": 1.1,
-        "first_token_seconds": 1.1,
+        "first_answer_token_seconds": 1.06,
+        "first_token_seconds": 1.06,
         "methodology": "v3",
-        "output_tps": 150,
+        "output_tps": 163,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.075",
         "currency": "USD",
         "input": "0.75",
-        "observed_at": "2026-12-20T22:37:20.714988283Z",
+        "observed_at": "2026-12-22T01:41:02.078622043Z",
         "output": "4.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -2087,46 +2059,46 @@
       "legacy": false,
       "performance": {
         "aa_slug": "gpt-5-4-nano-non-reasoning",
-        "checked_at": "2026-12-20T22:37:48.78687052Z",
+        "checked_at": "2026-12-22T01:41:31.71728887Z",
         "effort": "non_reasoning",
         "effort_label": "Non-reasoning",
         "efforts": [
           {
             "effort": "non_reasoning",
-            "first_answer_token_seconds": 1.08,
-            "first_token_seconds": 1.08,
+            "first_answer_token_seconds": 1.11,
+            "first_token_seconds": 1.11,
             "label": "Non-reasoning",
-            "output_tps": 118,
+            "output_tps": 116,
             "slug": "gpt-5-4-nano-non-reasoning"
           },
           {
             "effort": "medium",
-            "first_answer_token_seconds": 4.7,
-            "first_token_seconds": 4.7,
+            "first_answer_token_seconds": 3.71,
+            "first_token_seconds": 3.71,
             "label": "Medium",
-            "output_tps": 131,
+            "output_tps": 129,
             "slug": "gpt-5-4-nano-medium"
           },
           {
             "effort": "xhigh",
-            "first_answer_token_seconds": 37.58,
-            "first_token_seconds": 37.58,
+            "first_answer_token_seconds": 36.04,
+            "first_token_seconds": 36.04,
             "label": "Xhigh",
-            "output_tps": 154,
+            "output_tps": 158,
             "slug": "gpt-5-4-nano"
           }
         ],
-        "first_answer_token_seconds": 1.08,
-        "first_token_seconds": 1.08,
+        "first_answer_token_seconds": 1.11,
+        "first_token_seconds": 1.11,
         "methodology": "v3",
-        "output_tps": 118,
+        "output_tps": 116,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.02",
         "currency": "USD",
         "input": "0.2",
-        "observed_at": "2026-12-20T22:37:20.715242824Z",
+        "observed_at": "2026-12-22T01:41:02.078886881Z",
         "output": "1.25",
         "unit": "per_1m_tokens",
         "usd": {
@@ -2173,46 +2145,46 @@
       "legacy": false,
       "performance": {
         "aa_slug": "gpt-5-4-non-reasoning",
-        "checked_at": "2026-12-20T22:37:48.78687052Z",
+        "checked_at": "2026-12-22T01:41:31.71728887Z",
         "effort": "non_reasoning",
         "effort_label": "Non-reasoning",
         "efforts": [
           {
             "effort": "non_reasoning",
-            "first_answer_token_seconds": 1.41,
-            "first_token_seconds": 1.41,
+            "first_answer_token_seconds": 1.33,
+            "first_token_seconds": 1.33,
             "label": "Non-reasoning",
-            "output_tps": 69,
+            "output_tps": 75,
             "slug": "gpt-5-4-non-reasoning"
           },
           {
             "effort": "low",
-            "first_answer_token_seconds": 4.85,
-            "first_token_seconds": 4.85,
+            "first_answer_token_seconds": 2.49,
+            "first_token_seconds": 2.49,
             "label": "Low",
-            "output_tps": 69,
+            "output_tps": 73,
             "slug": "gpt-5-4-low"
           },
           {
             "effort": "xhigh",
-            "first_answer_token_seconds": 85.77,
-            "first_token_seconds": 85.77,
+            "first_answer_token_seconds": 75.22,
+            "first_token_seconds": 75.22,
             "label": "Xhigh",
-            "output_tps": 81,
+            "output_tps": 82,
             "slug": "gpt-5-4"
           }
         ],
-        "first_answer_token_seconds": 1.41,
-        "first_token_seconds": 1.41,
+        "first_answer_token_seconds": 1.33,
+        "first_token_seconds": 1.33,
         "methodology": "v3",
-        "output_tps": 69,
+        "output_tps": 75,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.25",
         "currency": "USD",
         "input": "2.5",
-        "observed_at": "2026-12-20T22:37:20.714454856Z",
+        "observed_at": "2026-12-22T01:41:02.078040715Z",
         "output": "15",
         "unit": "per_1m_tokens",
         "usd": {
@@ -2260,7 +2232,7 @@
       "pricing": {
         "currency": "USD",
         "input": "30",
-        "observed_at": "2026-12-20T22:37:20.714731394Z",
+        "observed_at": "2026-12-22T01:41:02.078359369Z",
         "output": "180",
         "unit": "per_1m_tokens",
         "usd": {
@@ -2305,20 +2277,20 @@
       "legacy": false,
       "performance": {
         "aa_slug": "gpt-5-3-codex",
-        "checked_at": "2026-12-20T22:37:48.78687052Z",
+        "checked_at": "2026-12-22T01:41:31.71728887Z",
         "effort": "xhigh",
         "effort_label": "Xhigh",
-        "first_answer_token_seconds": 36.54,
-        "first_token_seconds": 36.54,
+        "first_answer_token_seconds": 35.32,
+        "first_token_seconds": 35.32,
         "methodology": "v3",
-        "output_tps": 94,
+        "output_tps": 99,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.175",
         "currency": "USD",
         "input": "1.75",
-        "observed_at": "2026-12-20T22:37:20.728723078Z",
+        "observed_at": "2026-12-22T01:41:02.091783933Z",
         "output": "14",
         "unit": "per_1m_tokens",
         "usd": {
@@ -2365,7 +2337,7 @@
       "pricing": {
         "currency": "USD",
         "input": "2.5",
-        "observed_at": "2026-12-20T22:37:20.718426505Z",
+        "observed_at": "2026-12-22T01:41:02.087753977Z",
         "output": "10",
         "unit": "per_1m_tokens",
         "usd": {
@@ -2403,7 +2375,7 @@
         "cache_read": "0.4",
         "currency": "USD",
         "input": "4",
-        "observed_at": "2026-12-20T22:37:20.717824028Z",
+        "observed_at": "2026-12-22T01:41:02.087072925Z",
         "output": "16",
         "unit": "per_1m_tokens",
         "usd": {
@@ -2441,37 +2413,37 @@
       "legacy": false,
       "performance": {
         "aa_slug": "gpt-5-2-non-reasoning",
-        "checked_at": "2026-12-20T22:37:48.78687052Z",
+        "checked_at": "2026-12-22T01:41:31.71728887Z",
         "effort": "non_reasoning",
         "effort_label": "Non-reasoning",
         "efforts": [
           {
             "effort": "non_reasoning",
-            "first_answer_token_seconds": 1.13,
-            "first_token_seconds": 1.13,
+            "first_answer_token_seconds": 1.14,
+            "first_token_seconds": 1.14,
             "label": "Non-reasoning",
             "output_tps": 68,
             "slug": "gpt-5-2-non-reasoning"
           },
           {
             "effort": "medium",
-            "first_answer_token_seconds": 9.23,
-            "first_token_seconds": 9.23,
+            "first_answer_token_seconds": 4.52,
+            "first_token_seconds": 4.52,
             "label": "Medium",
-            "output_tps": 70,
+            "output_tps": 72,
             "slug": "gpt-5-2-medium"
           },
           {
             "effort": "xhigh",
-            "first_answer_token_seconds": 70.86,
-            "first_token_seconds": 70.86,
+            "first_answer_token_seconds": 65.65,
+            "first_token_seconds": 65.65,
             "label": "Xhigh",
-            "output_tps": 77,
+            "output_tps": 81,
             "slug": "gpt-5-2"
           }
         ],
-        "first_answer_token_seconds": 1.13,
-        "first_token_seconds": 1.13,
+        "first_answer_token_seconds": 1.14,
+        "first_token_seconds": 1.14,
         "methodology": "v3",
         "output_tps": 68,
         "source": "artificial-analysis"
@@ -2480,7 +2452,7 @@
         "cache_read": "0.175",
         "currency": "USD",
         "input": "1.75",
-        "observed_at": "2026-12-20T22:37:20.715493782Z",
+        "observed_at": "2026-12-22T01:41:02.079211533Z",
         "output": "14",
         "unit": "per_1m_tokens",
         "usd": {
@@ -2528,7 +2500,7 @@
       "pricing": {
         "currency": "USD",
         "input": "21",
-        "observed_at": "2026-12-20T22:37:20.715770633Z",
+        "observed_at": "2026-12-22T01:41:02.084312118Z",
         "output": "168",
         "unit": "per_1m_tokens",
         "usd": {
@@ -2573,38 +2545,38 @@
       "legacy": false,
       "performance": {
         "aa_slug": "gpt-5-1-non-reasoning",
-        "checked_at": "2026-12-20T22:37:48.78687052Z",
+        "checked_at": "2026-12-22T01:41:31.71728887Z",
         "effort": "non_reasoning",
         "effort_label": "Non-reasoning",
         "efforts": [
           {
             "effort": "non_reasoning",
-            "first_answer_token_seconds": 1.99,
-            "first_token_seconds": 1.99,
+            "first_answer_token_seconds": 1.96,
+            "first_token_seconds": 1.96,
             "label": "Non-reasoning",
-            "output_tps": 77,
+            "output_tps": 83,
             "slug": "gpt-5-1-non-reasoning"
           },
           {
             "effort": "high",
-            "first_answer_token_seconds": 47.5,
-            "first_token_seconds": 47.5,
+            "first_answer_token_seconds": 29.28,
+            "first_token_seconds": 29.28,
             "label": "High",
-            "output_tps": 84,
+            "output_tps": 93,
             "slug": "gpt-5-1"
           }
         ],
-        "first_answer_token_seconds": 1.99,
-        "first_token_seconds": 1.99,
+        "first_answer_token_seconds": 1.96,
+        "first_token_seconds": 1.96,
         "methodology": "v3",
-        "output_tps": 77,
+        "output_tps": 83,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.125",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-12-20T22:37:20.716019353Z",
+        "observed_at": "2026-12-22T01:41:02.084923555Z",
         "output": "10",
         "unit": "per_1m_tokens",
         "usd": {
@@ -2700,7 +2672,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.6",
-        "observed_at": "2026-12-20T22:37:20.718644022Z",
+        "observed_at": "2026-12-22T01:41:02.08798951Z",
         "output": "2.4",
         "unit": "per_1m_tokens",
         "usd": {
@@ -2741,7 +2713,7 @@
         "cache_read": "0.06",
         "currency": "USD",
         "input": "0.6",
-        "observed_at": "2026-12-20T22:37:20.718002998Z",
+        "observed_at": "2026-12-22T01:41:02.087280349Z",
         "output": "2.4",
         "unit": "per_1m_tokens",
         "usd": {
@@ -2780,7 +2752,7 @@
       "pricing": {
         "currency": "USD",
         "input": "2.5",
-        "observed_at": "2026-12-20T22:37:20.718848368Z",
+        "observed_at": "2026-12-22T01:41:02.088207558Z",
         "output": "10",
         "unit": "per_1m_tokens",
         "usd": {
@@ -2821,7 +2793,7 @@
         "cache_read": "0.4",
         "currency": "USD",
         "input": "4",
-        "observed_at": "2026-12-20T22:37:20.718240951Z",
+        "observed_at": "2026-12-22T01:41:02.087552831Z",
         "output": "16",
         "unit": "per_1m_tokens",
         "usd": {
@@ -2859,31 +2831,31 @@
       "legacy": false,
       "performance": {
         "aa_slug": "gpt-5-minimal",
-        "checked_at": "2026-12-20T22:37:48.78687052Z",
+        "checked_at": "2026-12-22T01:41:31.71728887Z",
         "effort": "minimal",
         "effort_label": "Minimal",
         "efforts": [
           {
             "effort": "minimal",
-            "first_answer_token_seconds": 2.17,
-            "first_token_seconds": 2.17,
+            "first_answer_token_seconds": 2.33,
+            "first_token_seconds": 2.33,
             "label": "Minimal",
-            "output_tps": 81,
+            "output_tps": 86,
             "slug": "gpt-5-minimal"
           },
           {
             "effort": "high",
-            "first_answer_token_seconds": 27.87,
-            "first_token_seconds": 27.87,
+            "first_answer_token_seconds": 24.42,
+            "first_token_seconds": 24.42,
             "label": "High",
-            "output_tps": 115,
+            "output_tps": 112,
             "slug": "gpt-5"
           }
         ],
-        "first_answer_token_seconds": 2.17,
-        "first_token_seconds": 2.17,
+        "first_answer_token_seconds": 2.33,
+        "first_token_seconds": 2.33,
         "methodology": "v3",
-        "output_tps": 81,
+        "output_tps": 86,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -2939,13 +2911,13 @@
       "legacy": false,
       "performance": {
         "aa_slug": "gpt-5-mini",
-        "checked_at": "2026-12-20T22:37:48.78687052Z",
+        "checked_at": "2026-12-22T01:41:31.71728887Z",
         "effort": "high",
         "effort_label": "High",
-        "first_answer_token_seconds": 32.62,
-        "first_token_seconds": 32.62,
+        "first_answer_token_seconds": 36.65,
+        "first_token_seconds": 36.65,
         "methodology": "v3",
-        "output_tps": 131,
+        "output_tps": 130,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -3000,13 +2972,13 @@
       "legacy": false,
       "performance": {
         "aa_slug": "gpt-5-nano",
-        "checked_at": "2026-12-20T22:37:48.78687052Z",
+        "checked_at": "2026-12-22T01:41:31.71728887Z",
         "effort": "high",
         "effort_label": "High",
-        "first_answer_token_seconds": 30.36,
-        "first_token_seconds": 30.36,
+        "first_answer_token_seconds": 25.04,
+        "first_token_seconds": 25.04,
         "methodology": "v3",
-        "output_tps": 241,
+        "output_tps": 254,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -3154,18 +3126,18 @@
       "legacy": false,
       "performance": {
         "aa_slug": "gpt-4-1",
-        "checked_at": "2026-12-20T22:37:48.78687052Z",
-        "first_answer_token_seconds": 1.97,
-        "first_token_seconds": 1.97,
+        "checked_at": "2026-12-22T01:41:31.71728887Z",
+        "first_answer_token_seconds": 2.12,
+        "first_token_seconds": 2.12,
         "methodology": "v3",
-        "output_tps": 128,
+        "output_tps": 112,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.5",
         "currency": "USD",
         "input": "2",
-        "observed_at": "2026-12-20T22:37:20.71627458Z",
+        "observed_at": "2026-12-22T01:41:02.085265921Z",
         "output": "8",
         "unit": "per_1m_tokens",
         "usd": {
@@ -3212,9 +3184,9 @@
       "legacy": false,
       "performance": {
         "aa_slug": "gpt-4-1-mini",
-        "checked_at": "2026-12-20T22:37:48.78687052Z",
-        "first_answer_token_seconds": 2.03,
-        "first_token_seconds": 2.03,
+        "checked_at": "2026-12-22T01:41:31.71728887Z",
+        "first_answer_token_seconds": 2.11,
+        "first_token_seconds": 2.11,
         "methodology": "v3",
         "output_tps": 58,
         "source": "artificial-analysis"
@@ -3223,7 +3195,7 @@
         "cache_read": "0.1",
         "currency": "USD",
         "input": "0.4",
-        "observed_at": "2026-12-20T22:37:20.716546806Z",
+        "observed_at": "2026-12-22T01:41:02.085564789Z",
         "output": "1.6",
         "unit": "per_1m_tokens",
         "usd": {
@@ -3270,7 +3242,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0",
-        "observed_at": "2026-12-20T22:37:20.794975523Z",
+        "observed_at": "2026-12-22T01:41:02.092715529Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0"
@@ -3299,18 +3271,18 @@
       "legacy": false,
       "performance": {
         "aa_slug": "gpt-4o-mini",
-        "checked_at": "2026-12-20T22:37:48.78687052Z",
-        "first_answer_token_seconds": 2.06,
-        "first_token_seconds": 2.06,
+        "checked_at": "2026-12-22T01:41:31.71728887Z",
+        "first_answer_token_seconds": 2.1,
+        "first_token_seconds": 2.1,
         "methodology": "v3",
-        "output_tps": 60,
+        "output_tps": 59,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.075",
         "currency": "USD",
         "input": "0.15",
-        "observed_at": "2026-12-20T22:37:20.717063671Z",
+        "observed_at": "2026-12-22T01:41:02.086191379Z",
         "output": "0.6",
         "unit": "per_1m_tokens",
         "usd": {
@@ -3356,18 +3328,18 @@
       "legacy": false,
       "performance": {
         "aa_slug": "gpt-4o",
-        "checked_at": "2026-12-20T22:37:48.78687052Z",
-        "first_answer_token_seconds": 2.19,
-        "first_token_seconds": 2.19,
+        "checked_at": "2026-12-22T01:41:31.71728887Z",
+        "first_answer_token_seconds": 2.53,
+        "first_token_seconds": 2.53,
         "methodology": "v3",
-        "output_tps": 114,
+        "output_tps": 92,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "1.25",
         "currency": "USD",
         "input": "2.5",
-        "observed_at": "2026-12-20T22:37:20.716820685Z",
+        "observed_at": "2026-12-22T01:41:02.085852309Z",
         "output": "10",
         "unit": "per_1m_tokens",
         "usd": {
@@ -3414,7 +3386,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.13",
-        "observed_at": "2026-12-20T22:37:20.729770099Z",
+        "observed_at": "2026-12-22T01:41:02.092359889Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.13"
@@ -3449,7 +3421,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.02",
-        "observed_at": "2026-12-20T22:37:20.729231315Z",
+        "observed_at": "2026-12-22T01:41:02.092167217Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.02"
@@ -3484,7 +3456,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-12-20T22:37:20.762143247Z",
+        "observed_at": "2026-12-22T01:41:02.09255032Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.1"
@@ -3511,6 +3483,94 @@
           "reference:models-dev"
         ]
       }
+    },
+    {
+      "basis": "official",
+      "id": "gpt-6-luna-healthcare",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.01",
+        "cache_write": "0.125",
+        "currency": "USD",
+        "input": "0.1",
+        "observed_at": "2026-12-22T01:41:02.091293746Z",
+        "output": "0.5",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.01",
+          "cache_write": "0.125",
+          "input": "0.1",
+          "output": "0.5"
+        }
+      },
+      "publisher": "openai",
+      "source_id": "openai"
+    },
+    {
+      "basis": "official",
+      "id": "gpt-6.1-terra-healthcare",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.05",
+        "cache_write": "1.25",
+        "currency": "USD",
+        "input": "1",
+        "observed_at": "2026-12-22T01:41:02.091144885Z",
+        "output": "5",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.05",
+          "cache_write": "1.25",
+          "input": "1",
+          "output": "5"
+        }
+      },
+      "publisher": "openai",
+      "source_id": "openai"
+    },
+    {
+      "basis": "official",
+      "id": "gpt-6.3-astra-healthcare",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.4",
+        "cache_write": "10",
+        "currency": "USD",
+        "input": "8",
+        "observed_at": "2026-12-22T01:41:02.090314261Z",
+        "output": "40",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.4",
+          "cache_write": "10",
+          "input": "8",
+          "output": "40"
+        }
+      },
+      "publisher": "openai",
+      "source_id": "openai"
+    },
+    {
+      "basis": "official",
+      "id": "gpt-6.3-astra-law",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.4",
+        "cache_write": "10",
+        "currency": "USD",
+        "input": "8",
+        "observed_at": "2026-12-22T01:41:02.089772041Z",
+        "output": "40",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.4",
+          "cache_write": "10",
+          "input": "8",
+          "output": "40"
+        }
+      },
+      "publisher": "openai",
+      "source_id": "openai"
     },
     {
       "basis": "official",
@@ -3565,11 +3625,11 @@
       "legacy": true,
       "performance": {
         "aa_slug": "gpt-4-1-nano",
-        "checked_at": "2026-12-20T22:37:48.78687052Z",
-        "first_answer_token_seconds": 1.1,
-        "first_token_seconds": 1.1,
+        "checked_at": "2026-12-22T01:41:31.71728887Z",
+        "first_answer_token_seconds": 1.24,
+        "first_token_seconds": 1.24,
         "methodology": "v3",
-        "output_tps": 189,
+        "output_tps": 170,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -3716,7 +3776,7 @@
         }
       },
       "publisher": "openai",
-      "released_at": "2024-12-17",
+      "released_at": "2024-12-05",
       "source_id": "openai",
       "specs": {
         "context_window": 200000,
@@ -3905,11 +3965,11 @@
       "legacy": true,
       "performance": {
         "aa_slug": "gpt-4o-2024-08-06",
-        "checked_at": "2026-12-20T22:37:48.78687052Z",
-        "first_answer_token_seconds": 2,
-        "first_token_seconds": 2,
+        "checked_at": "2026-12-22T01:41:31.71728887Z",
+        "first_answer_token_seconds": 2.12,
+        "first_token_seconds": 2.12,
         "methodology": "v3",
-        "output_tps": 94,
+        "output_tps": 95,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -3998,11 +4058,11 @@
       "legacy": true,
       "performance": {
         "aa_slug": "gpt-4o-2024-05-13",
-        "checked_at": "2026-12-20T22:37:48.78687052Z",
-        "first_answer_token_seconds": 2.18,
-        "first_token_seconds": 2.18,
+        "checked_at": "2026-12-22T01:41:31.71728887Z",
+        "first_answer_token_seconds": 2.15,
+        "first_token_seconds": 2.15,
         "methodology": "v3",
-        "output_tps": 92,
+        "output_tps": 91,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -4144,11 +4204,11 @@
       "legacy": true,
       "performance": {
         "aa_slug": "gpt-4-turbo",
-        "checked_at": "2026-12-20T22:37:48.78687052Z",
-        "first_answer_token_seconds": 1.03,
-        "first_token_seconds": 1.03,
+        "checked_at": "2026-12-22T01:41:31.71728887Z",
+        "first_answer_token_seconds": 1.08,
+        "first_token_seconds": 1.08,
         "methodology": "v3",
-        "output_tps": 122,
+        "output_tps": 126,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -4448,7 +4508,7 @@
     }
   ],
   "schema_version": "1.0",
-  "total": 89,
+  "total": 91,
   "vendor": "openai",
   "vendor_name": "OpenAI"
 }
