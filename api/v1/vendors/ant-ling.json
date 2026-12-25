@@ -1,12 +1,12 @@
 {
-  "active_count": 5,
+  "active_count": 6,
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.7114",
+    "rate": "6.6887",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-24T23:39:21Z",
+  "generated_at": "2026-12-25T23:29:49Z",
   "models": [
     {
       "basis": "official",
@@ -16,13 +16,13 @@
         "cache_read": "0.1",
         "currency": "CNY",
         "input": "0.5",
-        "observed_at": "2026-12-24T23:39:00.439407041Z",
+        "observed_at": "2026-12-25T23:29:34.451826204Z",
         "output": "1.5",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.0149",
-          "input": "0.0745",
-          "output": "0.2235"
+          "cache_read": "0.014951",
+          "input": "0.074753",
+          "output": "0.224259"
         }
       },
       "publisher": "ant-ling",
@@ -53,24 +53,24 @@
       "legacy": false,
       "performance": {
         "aa_slug": "ling-3-2-flash",
-        "checked_at": "2026-12-24T23:39:19.600721636Z",
-        "first_answer_token_seconds": 30.51,
-        "first_token_seconds": 3.24,
+        "checked_at": "2026-12-25T23:29:48.816475121Z",
+        "first_answer_token_seconds": 30.17,
+        "first_token_seconds": 2.95,
         "methodology": "v3",
-        "output_tps": 113,
+        "output_tps": 109,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.4",
         "currency": "CNY",
         "input": "2",
-        "observed_at": "2026-12-24T23:39:00.439197475Z",
+        "observed_at": "2026-12-25T23:29:34.451635887Z",
         "output": "6",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.0596",
-          "input": "0.298",
-          "output": "0.894001"
+          "cache_read": "0.059802",
+          "input": "0.299012",
+          "output": "0.897035"
         }
       },
       "publisher": "ant-ling",
@@ -105,13 +105,13 @@
         "cache_read": "0.4",
         "currency": "CNY",
         "input": "2",
-        "observed_at": "2026-12-24T23:39:00.439606352Z",
+        "observed_at": "2026-12-25T23:29:34.452077934Z",
         "output": "6",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.0596",
-          "input": "0.298",
-          "output": "0.894001"
+          "cache_read": "0.059802",
+          "input": "0.299012",
+          "output": "0.897035"
         }
       },
       "publisher": "ant-ling",
@@ -148,9 +148,9 @@
         "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.0149",
-          "input": "0.0745",
-          "output": "0.2235"
+          "cache_read": "0.014951",
+          "input": "0.074753",
+          "output": "0.224259"
         }
       },
       "publisher": "ant-ling",
@@ -183,11 +183,11 @@
       "legacy": false,
       "performance": {
         "aa_slug": "ling-3-0-flash",
-        "checked_at": "2026-12-24T23:39:19.600721636Z",
-        "first_answer_token_seconds": 4.9,
-        "first_token_seconds": 1.95,
+        "checked_at": "2026-12-25T23:29:48.816475121Z",
+        "first_answer_token_seconds": 4.77,
+        "first_token_seconds": 2.03,
         "methodology": "v3",
-        "output_tps": 265,
+        "output_tps": 258,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -199,9 +199,9 @@
         "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.0149",
-          "input": "0.0745",
-          "output": "0.2235"
+          "cache_read": "0.014951",
+          "input": "0.074753",
+          "output": "0.224259"
         }
       },
       "publisher": "ant-ling",
@@ -229,15 +229,35 @@
     },
     {
       "basis": "official",
+      "id": "Ling-3.3-flash",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.22",
+        "currency": "CNY",
+        "input": "2.2",
+        "observed_at": "2026-12-25T23:29:34.451382595Z",
+        "output": "8.8",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.032891",
+          "input": "0.328913",
+          "output": "1.315652"
+        }
+      },
+      "publisher": "ant-ling",
+      "source_id": "ant-ling"
+    },
+    {
+      "basis": "official",
       "id": "Ling-flash-2.0",
       "legacy": true,
       "performance": {
         "aa_slug": "ling-flash-2-0",
-        "checked_at": "2026-12-24T23:39:19.600721636Z",
-        "first_answer_token_seconds": 3.33,
-        "first_token_seconds": 3.33,
+        "checked_at": "2026-12-25T23:29:48.816475121Z",
+        "first_answer_token_seconds": 3.24,
+        "first_token_seconds": 3.24,
         "methodology": "v3",
-        "output_tps": 40,
+        "output_tps": 42,
         "source": "artificial-analysis"
       },
       "pricing": {
@@ -246,8 +266,8 @@
         "output": "4",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.149",
-          "output": "0.596001"
+          "input": "0.149506",
+          "output": "0.598024"
         }
       },
       "publisher": "ant-ling",
@@ -264,8 +284,8 @@
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.0745",
-          "output": "0.298"
+          "input": "0.074753",
+          "output": "0.299012"
         }
       },
       "publisher": "ant-ling",
@@ -274,7 +294,7 @@
     }
   ],
   "schema_version": "1.0",
-  "total": 7,
+  "total": 8,
   "vendor": "ant-ling",
   "vendor_name": "蚂蚁百灵 / inclusionAI / Ling、Ming"
 }
