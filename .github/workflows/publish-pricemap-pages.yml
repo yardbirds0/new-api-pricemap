@@ -28,6 +28,11 @@ on:
         required: false
         default: true
         type: boolean
+      sync_openrouter:
+        description: "若已配置 OPENROUTER_API_KEY Secret，同步 OpenRouter 实时延迟/吞吐兜底"
+        required: false
+        default: true
+        type: boolean
 
 permissions:
   contents: write
@@ -56,17 +61,23 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           INPUT_REFRESH: ${{ inputs.refresh_sources }}
           INPUT_SYNC_AA: ${{ inputs.sync_aa }}
+          INPUT_SYNC_OR: ${{ inputs.sync_openrouter }}
           ARTIFICIAL_ANALYSIS_API_KEY: ${{ secrets.ARTIFICIAL_ANALYSIS_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           REFRESH_FLAG="true"
           SYNC_AA_FLAG="true"
+          SYNC_OR_FLAG="true"
           if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
             if [ "$INPUT_REFRESH" = "false" ]; then
               REFRESH_FLAG="false"
             fi
             if [ "$INPUT_SYNC_AA" = "false" ]; then
               SYNC_AA_FLAG="false"
+            fi
+            if [ "$INPUT_SYNC_OR" = "false" ]; then
+              SYNC_OR_FLAG="false"
             fi
           fi
           PREV_CATALOG_ARG=""
@@ -84,7 +95,8 @@ jobs:
             -sources data/source-recipes.json \
             -out gh-pages-dist \
             -refresh-sources="$REFRESH_FLAG" \
-            -sync-aa="$SYNC_AA_FLAG"
+            -sync-aa="$SYNC_AA_FLAG" \
+            -sync-openrouter="$SYNC_OR_FLAG"
 
       - name: Publish snapshot to dedicated data branch
         env:

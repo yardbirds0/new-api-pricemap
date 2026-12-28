@@ -479,21 +479,24 @@ func (a *App) syncArtificialAnalysisGlobal(ctx context.Context) (Object, error) 
 }
 
 var (
-	reAAClaudeFamVer  = regexp.MustCompile(`^claude-(sonnet|opus|haiku)-(\d+(?:-\d+)?)$`)
-	reAAClaudeVerFam  = regexp.MustCompile(`^claude-(\d+(?:-\d+)?)-(sonnet|opus|haiku)$`)
-	reAABedrockVerSfx = regexp.MustCompile(`-v\d+:\d+$`)
-	reAANovaShortVer  = regexp.MustCompile(`^nova-(\d+)-(lite|pro|micro|omni|sonic)$`)
-	reAASpaceRun      = regexp.MustCompile(`\s+`)
+	reAAClaudeFamVer   = regexp.MustCompile(`^claude-(sonnet|opus|haiku)-(\d+(?:-\d+)?)$`)
+	reAAClaudeVerFam   = regexp.MustCompile(`^claude-(\d+(?:-\d+)?)-(sonnet|opus|haiku)$`)
+	reAABedrockVerSfx  = regexp.MustCompile(`-v\d+:\d+$`)
+	reAANovaShortVer   = regexp.MustCompile(`^nova-(\d+)-(lite|pro|micro|omni|sonic)$`)
+	reAASpaceRun       = regexp.MustCompile(`\s+`)
+	reAAParamSizeParen = regexp.MustCompile(`\s*\((\d+(?:\.\d+)?b)\)`)
 )
 
 // canonicalAADisplaySlug converts a clean single-model display_name or alias (such as
-// "DeepSeek-V4.1-Flash-1017", "Mistral Small 4", "Ministral 3 14B", "ERNIE-5.5-Flash")
+// "DeepSeek-V4.1-Flash-1017", "Mistral Small 4", "Ministral 3 (14B)", "ERNIE-5.5-Flash")
 // into a normalized slug candidate while rejecting noisy descriptions or legacy alias labels.
 func canonicalAADisplaySlug(raw string) string {
 	s := strings.ToLower(strings.TrimSpace(raw))
 	if s == "" || len(s) > 64 {
 		return ""
 	}
+	// Unwrap clean parameter-size parens such as "Ministral 3 (14B)" -> "ministral 3 14b".
+	s = reAAParamSizeParen.ReplaceAllString(s, " $1")
 	if strings.ContainsAny(s, ",()/") || strings.Contains(s, "legacy") || strings.Contains(s, "alias") || strings.Contains(s, " and ") {
 		return ""
 	}
@@ -617,6 +620,16 @@ func canonicalAASlugKeys(pub, rawID string) []string {
 		trimmed := strings.TrimPrefix(strings.TrimPrefix(norm, "nvidia/"), "nvidia-")
 		add(trimmed)
 		add("nvidia-" + trimmed)
+	case "mistral":
+		if strings.HasPrefix(norm, "mistral-5-0-") {
+			add("mistral-5-" + strings.TrimPrefix(norm, "mistral-5-0-"))
+		} else if strings.HasPrefix(norm, "mistral-5-") {
+			add("mistral-5-0-" + strings.TrimPrefix(norm, "mistral-5-"))
+		}
+	case "stepfun":
+		if norm == "step-3-5-flash-0202" {
+			add("step-3-5-flash")
+		}
 	case "perplexity":
 		add(strings.TrimPrefix(norm, "perplexity/"))
 	}

@@ -212,3 +212,126 @@ func TestAuditSpeechBenchmarkCoverageAgainstCatalog(t *testing.T) {
 	}
 	t.Logf("TOTAL matched=%d unmatched=%d", matched, unmatched)
 }
+
+func TestSpeechBenchmarksCekuraHFOpenASRTTSArenaAndChannelIntrinsic(t *testing.T) {
+	a, err := New(Config{DataDir: t.TempDir()})
+	if err != nil {
+		t.Fatalf("New app: %v", err)
+	}
+	defer a.Close()
+
+	seed := func(id, sid, pub, basis, oid, mt string) {
+		_, _ = a.store.Put("sources", sid, Object{"id": sid, "name": sid, "publisher_id": pub, "enabled": true}, 0)
+		_, err := a.store.Put("models", id, Object{
+			"id": id, "official_id": oid, "source_id": sid, "publisher_id": pub, "basis": basis, "model_type": mt,
+		}, 0)
+		if err != nil {
+			t.Fatalf("put model %s: %v", id, err)
+		}
+	}
+
+	// Official models filled by Cekura & TTS Arena V2
+	seed("oa-mini-tts", "openai", "openai", "official", "gpt-4o-mini-tts", "tts")
+	seed("oa-mini-asr", "openai", "openai", "official", "gpt-4o-mini-transcribe", "asr")
+	seed("fish-s1", "fish-audio", "fish-audio", "official", "transcribe-stream-1", "asr")
+	seed("qwen-cosy2", "alibaba-qwen", "alibaba-qwen", "official", "cosyvoice-v2", "tts")
+	// Channel models filled by HF Open ASR, TTS Arena V2, and AA intrinsic-only Elo (STRICTLY NO LATENCY!)
+	seed("sf-qwen3-asr", "siliconflow", "alibaba-qwen", "channel", "Qwen/Qwen3-ASR-1.7B", "asr")
+	seed("tg-kokoro", "together-ai", "hexgrad", "channel", "hexgrad/Kokoro-82M", "tts")
+	seed("ali-minimax-02", "alibaba-qwen", "minimax-cn", "channel", "MiniMax/speech-02-hd", "tts")
+
+	cekuraTTS := `[{"@type":"PropertyValue","name":"Median non-streaming latency (GPT-4o mini TTS)","value":688,"unitText":"milliseconds"}]`
+	cekuraSTT := `[
+		{"@type":"PropertyValue","name":"Pipecat Dataset word error rate (GPT-4o Mini Transcribe)","value":2.06,"unitText":"percent"},
+		{"@type":"PropertyValue","name":"Ocular Dataset word error rate (GPT-4o Mini Transcribe)","value":4.45,"unitText":"percent"},
+		{"@type":"PropertyValue","name":"Pipecat Dataset word error rate (Fish Audio Transcribe Stream 1)","value":1.86,"unitText":"percent"},
+		{"@type":"PropertyValue","name":"Ocular Dataset word error rate (Fish Audio Transcribe Stream 1)","value":2.78,"unitText":"percent"}
+	]`
+	hfOpenASR := `[{"rank":7,"modelId":"Qwen/Qwen3-ASR-1.7B","value":5.76}]`
+	ttsArena := `{"rows":[
+		{"rank":3,"id":"minimax-speech-02-hd","name":"MiniMax Speech 02 HD","url":"https://minimax.io/","elo":1584,"uncertainty":21,"winRate":68.2,"totalVotes":410},
+		{"rank":28,"id":"kokoro-v1","name":"Kokoro v1.0","url":"","elo":1476,"uncertainty":18,"winRate":54.1,"totalVotes":520},
+		{"rank":40,"id":"cosyvoice-2","name":"CosyVoice 2.0","url":"","elo":1380,"uncertainty":25,"winRate":49.0,"totalVotes":260}
+	]}`
+	aaTTSPayload := `[{"slug":"minimax_speech-02-hd","name":"Speech 02 HD","host":{"name":"MiniMax","slug":"minimax"},"model":{"slug":"speech-02-hd","creator":{"name":"MiniMax","slug":"minimax"},"qualityElo":1155.2,"qualityEloCi95Lower":1140,"qualityEloCi95Upper":1170},"pricePer1mCharacters":100,"latencyPerformance":{"medianTimeToFirstAudioMs":290.5},"performance":{"medianCharactersPerSecond":88.4},"isRepresentative":true}]`
+	aaTTSQuoted, _ := json.Marshal(`5:["$","div",null,{"models":` + aaTTSPayload + `}]`)
+
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/aa-tts":
+			_, _ = w.Write([]byte(`<script>self.__next_f.push([1,` + string(aaTTSQuoted) + `])</script>`))
+		case "/cekura-tts":
+			_, _ = w.Write([]byte(`<script type="application/ld+json">` + cekuraTTS + `</script>`))
+		case "/cekura-stt":
+			_, _ = w.Write([]byte(`<script type="application/ld+json">` + cekuraSTT + `</script>`))
+		case "/hf-asr":
+			_, _ = w.Write([]byte(hfOpenASR))
+		case "/tts-arena":
+			_, _ = w.Write([]byte(ttsArena))
+		}
+	}))
+	defer srv.Close()
+
+	res := a.syncSpeechBenchmarksWithURLs(t.Context(), speechBenchmarkSourceURLs{
+		AATTS:      srv.URL + "/aa-tts",
+		CekuraTTS:  srv.URL + "/cekura-tts",
+		CekuraSTT:  srv.URL + "/cekura-stt",
+		HFOpenASR:  srv.URL + "/hf-asr",
+		TTSArenaV2: srv.URL + "/tts-arena",
+	})
+	if str(res, "status") != "ok" {
+		t.Fatalf("expected status ok, got %+v", res)
+	}
+
+	// 1. Cekura TTS filled gpt-4o-mini-tts (688ms)
+	m1, _ := a.store.Get("models", "oa-mini-tts")
+	sp1 := extractPublicSpeechPerformance(m1.Data)
+	if v, _ := speechFloat(sp1, "ttfa_ms"); v != 688 || str(sp1, "latency_source") != "cekura" {
+		t.Fatalf("expected gpt-4o-mini-tts ttfa_ms=688 from cekura, got %+v", sp1)
+	}
+
+	// 2. Cekura STT filled gpt-4o-mini-transcribe (avg of 2.06 and 4.45 = 3.26) & fish transcribe-stream-1
+	m2, _ := a.store.Get("models", "oa-mini-asr")
+	sp2 := extractPublicSpeechPerformance(m2.Data)
+	if v, _ := speechFloat(sp2, "wer_percent"); v != 3.26 || str(sp2, "wer_source") != "cekura" {
+		t.Fatalf("expected gpt-4o-mini-transcribe wer_percent=3.26 from cekura, got %+v", sp2)
+	}
+	m3, _ := a.store.Get("models", "fish-s1")
+	sp3 := extractPublicSpeechPerformance(m3.Data)
+	if v, _ := speechFloat(sp3, "streaming_wer_percent"); v != 2.32 || str(sp3, "wer_source") != "cekura" {
+		t.Fatalf("expected fish transcribe-stream-1 streaming_wer_percent=2.32 from cekura, got %+v", sp3)
+	}
+
+	// 3. HF Open ASR filled siliconflow Qwen/Qwen3-ASR-1.7B WER=5.76%
+	m4, _ := a.store.Get("models", "sf-qwen3-asr")
+	sp4 := extractPublicSpeechPerformance(m4.Data)
+	if v, _ := speechFloat(sp4, "wer_percent"); v != 5.76 || str(sp4, "wer_source") != "hf-open-asr" {
+		t.Fatalf("expected Qwen3-ASR-1.7B wer_percent=5.76 from hf-open-asr, got %+v", sp4)
+	}
+
+	// 4. TTS Arena V2 filled CosyVoice v2 & Kokoro-82M with elo_source=tts-arena-v2 and NO latency
+	m5, _ := a.store.Get("models", "qwen-cosy2")
+	sp5 := extractPublicSpeechPerformance(m5.Data)
+	if v, _ := speechFloat(sp5, "elo"); v != 1380 || str(sp5, "elo_source") != "tts-arena-v2" || sp5["ttfa_ms"] != nil {
+		t.Fatalf("expected cosyvoice-v2 elo=1380 from tts-arena-v2 without latency, got %+v", sp5)
+	}
+	m6, _ := a.store.Get("models", "tg-kokoro")
+	sp6 := extractPublicSpeechPerformance(m6.Data)
+	if v, _ := speechFloat(sp6, "elo"); v != 1476 || str(sp6, "elo_source") != "tts-arena-v2" || sp6["ttfa_ms"] != nil {
+		t.Fatalf("expected Kokoro-82M elo=1476 from tts-arena-v2 without latency, got %+v", sp6)
+	}
+
+	// 5. Channel MiniMax/speech-02-hd on alibaba-qwen got AA Elo (1155.2, elo_source=artificial-analysis) + TTS Arena V2 sub-object,
+	//    AND STRICTLY ZERO first-party latency (ttfa_ms MUST be nil!)
+	m7, _ := a.store.Get("models", "ali-minimax-02")
+	sp7 := extractPublicSpeechPerformance(m7.Data)
+	if v, _ := speechFloat(sp7, "elo"); v != 1155.2 || str(sp7, "elo_source") != "artificial-analysis" {
+		t.Fatalf("expected channel MiniMax/speech-02-hd AA Elo=1155.2, got %+v", sp7)
+	}
+	if sp7["ttfa_ms"] != nil || sp7["chars_per_second"] != nil {
+		t.Fatalf("channel model MUST NOT inherit first-party latency/speed! got %+v", sp7)
+	}
+	if len(object(sp7, "tts_arena_v2")) == 0 {
+		t.Fatalf("expected tts_arena_v2 sub-object on channel MiniMax/speech-02-hd, got %+v", sp7)
+	}
+}

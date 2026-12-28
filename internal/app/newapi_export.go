@@ -1637,7 +1637,10 @@ func (a *App) RefreshPublicSources(ctx context.Context) Object {
 		}
 	}
 
-	// Sync public TTS/ASR latency, speed, WER & Elo leaderboards (Artificial Analysis & Coval, no API key required).
+	// Sync public per-provider LLM speed/latency leaderboard (Artificial Analysis Providers, no API key required).
+	aaProvidersBench := a.SyncAAProvidersBenchmarks(ctx)
+
+	// Sync public TTS/ASR latency, speed, WER & Elo leaderboards (AA, Coval, Cekura, HF Open ASR, TTS Arena V2; no API key required).
 	speechBench := a.SyncSpeechBenchmarks(ctx)
 
 	coverageGaps := a.summarizeOpenRouterCoverageGaps()
@@ -1654,6 +1657,7 @@ func (a *App) RefreshPublicSources(ctx context.Context) Object {
 		"capabilities_succeeded":   capSucceeded,
 		"capabilities_failed":      capFailed,
 		"openrouter_specs_updated": orSpecsEnriched,
+		"aa_providers_benchmarks":  aaProvidersBench,
 		"speech_benchmarks":        speechBench,
 		"openrouter_coverage_gaps": coverageGaps,
 	}

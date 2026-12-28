@@ -444,18 +444,63 @@ func extractPublicModelPerformance(modelData Object) Object {
 	if len(rawProfiles) == 0 {
 		return nil
 	}
-	aaProf := asCapabilityObject(rawProfiles["performance:artificial-analysis"])
-	fields := object(aaProf, "fields")
-	if len(fields) == 0 {
+	readFields := func(scope string) Object {
+		return object(asCapabilityObject(rawProfiles[scope]), "fields")
+	}
+	aaFields := readFields("performance:artificial-analysis")
+	aaHostFields := readFields("performance:artificial-analysis-providers")
+	orFields := readFields("performance:openrouter")
+	if len(aaFields) == 0 && len(aaHostFields) == 0 && len(orFields) == 0 {
 		return nil
 	}
+
+	sources := []string{}
+	if len(aaFields) > 0 {
+		sources = append(sources, "artificial-analysis")
+	}
+	if len(aaHostFields) > 0 {
+		sources = append(sources, "artificial-analysis-providers")
+	}
+	if len(orFields) > 0 {
+		sources = append(sources, "openrouter")
+	}
+
+	isChannel := strings.EqualFold(str(modelData, "basis"), "channel") || isPureAggregatorSource(str(modelData, "source_id"))
+
+	// Priority:
+	// - Official models: AA v3 > AA Providers (host-exact) > OpenRouter 30m telemetry
+	// - Channel models:  AA Providers (host-exact) > OpenRouter 30m telemetry > AA v3
+	var primaryFields Object
+	var primarySource, methodology string
+	if isChannel {
+		switch {
+		case len(aaHostFields) > 0:
+			primaryFields, primarySource, methodology = aaHostFields, "artificial-analysis-providers", "v3-host"
+		case len(orFields) > 0:
+			primaryFields, primarySource, methodology = orFields, "openrouter", "rolling-30m"
+		default:
+			primaryFields, primarySource, methodology = aaFields, "artificial-analysis", "v3"
+		}
+	} else {
+		switch {
+		case len(aaFields) > 0:
+			primaryFields, primarySource, methodology = aaFields, "artificial-analysis", "v3"
+		case len(aaHostFields) > 0:
+			primaryFields, primarySource, methodology = aaHostFields, "artificial-analysis-providers", "v3-host"
+		default:
+			primaryFields, primarySource, methodology = orFields, "openrouter", "rolling-30m"
+		}
+	}
+
 	out := Object{}
 	var checkedAt string
 	for _, key := range []string{
 		"output_tps", "first_token_seconds", "first_answer_token_seconds", "median_e2e_seconds",
 		"effort", "effort_label", "aa_slug", "efforts",
+		"host_slug", "host_name", "endpoint_error_rate",
+		"latency_p90_seconds", "throughput_p90", "uptime_30m", "provider_tag", "provider_name", "or_slug",
 	} {
-		fact := asCapabilityObject(fields[key])
+		fact := asCapabilityObject(primaryFields[key])
 		if val, ok := fact["value"]; ok && val != nil {
 			out[key] = val
 			if checkedAt == "" {
@@ -466,8 +511,9 @@ func extractPublicModelPerformance(modelData Object) Object {
 	if len(out) == 0 {
 		return nil
 	}
-	out["source"] = "artificial-analysis"
-	out["methodology"] = "v3"
+	out["source"] = primarySource
+	out["sources"] = sources
+	out["methodology"] = methodology
 	if checkedAt != "" {
 		out["checked_at"] = checkedAt
 	}
@@ -481,7 +527,10 @@ func extractPublicSpeechPerformance(modelData Object) Object {
 	}
 	aaFields := object(asCapabilityObject(rawProfiles["speech_performance:artificial-analysis"]), "fields")
 	covalFields := object(asCapabilityObject(rawProfiles["speech_performance:coval"]), "fields")
-	if len(aaFields) == 0 && len(covalFields) == 0 {
+	cekuraFields := object(asCapabilityObject(rawProfiles["speech_performance:cekura"]), "fields")
+	hfASRFields := object(asCapabilityObject(rawProfiles["speech_performance:hf-open-asr"]), "fields")
+	ttsArenaFields := object(asCapabilityObject(rawProfiles["speech_performance:tts-arena-v2"]), "fields")
+	if len(aaFields) == 0 && len(covalFields) == 0 && len(cekuraFields) == 0 && len(hfASRFields) == 0 && len(ttsArenaFields) == 0 {
 		return nil
 	}
 
@@ -517,10 +566,15 @@ func extractPublicSpeechPerformance(modelData Object) Object {
 		if out["ttfa_ms"] != nil || out["ttfp_ms"] != nil || out["final_latency_ms"] != nil || out["speed_factor"] != nil {
 			out["latency_source"] = "artificial-analysis"
 		}
+		if out["wer_percent"] != nil || out["streaming_wer_percent"] != nil {
+			out["wer_source"] = "artificial-analysis"
+		}
+		if out["elo"] != nil {
+			out["elo_source"] = "artificial-analysis"
+		}
 	}
 
 	if len(covalFields) > 0 {
-		sources = append(sources, "coval")
 		covalSub := Object{}
 		for _, key := range []string{
 			"mode", "ttfa_ms", "ttfa_p90_ms", "ttfa_roundtrip_ms", "ttfa_leading_silence_ms",
@@ -535,11 +589,12 @@ func extractPublicSpeechPerformance(modelData Object) Object {
 			}
 		}
 		if len(covalSub) > 0 {
+			sources = append(sources, "coval")
 			out["coval"] = covalSub
 			if str(out, "source") == "" {
 				out["source"] = "coval"
 			}
-			// Fill missing primary latency/WER metrics from Coval when AA lacks them, explicitly recording latency_source.
+			// Fill missing primary latency/WER metrics from Coval when AA lacks them, explicitly recording source.
 			if out["mode"] == nil && covalSub["mode"] != nil {
 				out["mode"] = covalSub["mode"]
 			}
@@ -567,12 +622,113 @@ func extractPublicSpeechPerformance(modelData Object) Object {
 			if out["wer_percent"] == nil && out["streaming_wer_percent"] == nil {
 				if covalSub["streaming_wer_percent"] != nil {
 					out["streaming_wer_percent"] = covalSub["streaming_wer_percent"]
+					out["wer_source"] = "coval"
 				} else if covalSub["wer_percent"] != nil {
 					out["wer_percent"] = covalSub["wer_percent"]
+					out["wer_source"] = "coval"
 				}
 			}
 			if out["sample_count"] == nil && covalSub["sample_count"] != nil {
 				out["sample_count"] = covalSub["sample_count"]
+			}
+		}
+	}
+
+	if len(cekuraFields) > 0 {
+		cekuraSub := Object{}
+		for _, key := range []string{
+			"mode", "ttfa_ms", "latency_type", "wer_percent", "streaming_wer_percent",
+			"pipecat_wer_percent", "ocular_wer_percent", "cekura_model",
+		} {
+			if val, ca, ok := readField(cekuraFields, key); ok {
+				cekuraSub[key] = val
+				if checkedAt == "" && ca != "" {
+					checkedAt = ca
+				}
+			}
+		}
+		if len(cekuraSub) > 0 {
+			sources = append(sources, "cekura")
+			out["cekura"] = cekuraSub
+			if str(out, "source") == "" {
+				out["source"] = "cekura"
+			}
+			if out["mode"] == nil && cekuraSub["mode"] != nil {
+				out["mode"] = cekuraSub["mode"]
+			}
+			if out["ttfa_ms"] == nil && cekuraSub["ttfa_ms"] != nil {
+				out["ttfa_ms"] = cekuraSub["ttfa_ms"]
+				if cekuraSub["latency_type"] != nil {
+					out["latency_type"] = cekuraSub["latency_type"]
+				}
+				if str(out, "latency_source") == "" {
+					out["latency_source"] = "cekura"
+				}
+			}
+			if out["wer_percent"] == nil && out["streaming_wer_percent"] == nil {
+				if cekuraSub["streaming_wer_percent"] != nil {
+					out["streaming_wer_percent"] = cekuraSub["streaming_wer_percent"]
+					out["wer_source"] = "cekura"
+				} else if cekuraSub["wer_percent"] != nil {
+					out["wer_percent"] = cekuraSub["wer_percent"]
+					out["wer_source"] = "cekura"
+				}
+			}
+		}
+	}
+
+	if len(hfASRFields) > 0 {
+		hfSub := Object{}
+		for _, key := range []string{"wer_percent", "hf_model_id", "hf_rank", "mode"} {
+			if val, ca, ok := readField(hfASRFields, key); ok {
+				hfSub[key] = val
+				if checkedAt == "" && ca != "" {
+					checkedAt = ca
+				}
+			}
+		}
+		if len(hfSub) > 0 {
+			sources = append(sources, "hf-open-asr")
+			out["hf_open_asr"] = hfSub
+			if str(out, "source") == "" {
+				out["source"] = "hf-open-asr"
+			}
+			if out["mode"] == nil && hfSub["mode"] != nil {
+				out["mode"] = hfSub["mode"]
+			}
+			if out["wer_percent"] == nil && out["streaming_wer_percent"] == nil && hfSub["wer_percent"] != nil {
+				out["wer_percent"] = hfSub["wer_percent"]
+				out["wer_source"] = "hf-open-asr"
+			}
+		}
+	}
+
+	if len(ttsArenaFields) > 0 {
+		arenaSub := Object{}
+		for _, key := range []string{"elo", "elo_ci_lower", "elo_ci_upper", "win_rate_percent", "sample_count", "arena_rank", "arena_name"} {
+			if val, ca, ok := readField(ttsArenaFields, key); ok {
+				arenaSub[key] = val
+				if checkedAt == "" && ca != "" {
+					checkedAt = ca
+				}
+			}
+		}
+		if len(arenaSub) > 0 {
+			sources = append(sources, "tts-arena-v2")
+			out["tts_arena_v2"] = arenaSub
+			if str(out, "source") == "" {
+				out["source"] = "tts-arena-v2"
+			}
+			// Keep Elo arena scales strictly attributed via elo_source; never overwrite AA Speech Arena Elo.
+			if out["elo"] == nil && arenaSub["elo"] != nil {
+				out["elo"] = arenaSub["elo"]
+				if arenaSub["elo_ci_lower"] != nil {
+					out["elo_ci_lower"] = arenaSub["elo_ci_lower"]
+				}
+				if arenaSub["elo_ci_upper"] != nil {
+					out["elo_ci_upper"] = arenaSub["elo_ci_upper"]
+				}
+				out["elo_source"] = "tts-arena-v2"
 			}
 		}
 	}

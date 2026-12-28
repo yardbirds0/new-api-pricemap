@@ -23,6 +23,10 @@ const (
 	defaultAASTTStreamingPageURL = "https://artificialanalysis.ai/speech-to-text/streaming"
 	defaultCovalTTSPageURL       = "https://benchmarks.coval.ai/tts"
 	defaultCovalSTTPageURL       = "https://benchmarks.coval.ai/stt"
+	defaultCekuraTTSPageURL      = "https://benchmarks.cekura.ai/text-to-speech"
+	defaultCekuraSTTPageURL      = "https://benchmarks.cekura.ai/stt"
+	defaultHFOpenASRURL          = "https://huggingface.co/api/datasets/hf-audio/open-asr-leaderboard/leaderboard"
+	defaultTTSArenaV2URL         = "https://tts-agi-tts-arena-v2.hf.space/api/leaderboard?type=tts"
 )
 
 type speechBenchmarkSourceURLs struct {
@@ -31,6 +35,10 @@ type speechBenchmarkSourceURLs struct {
 	AASTTStreaming string
 	CovalTTS       string
 	CovalSTT       string
+	CekuraTTS      string
+	CekuraSTT      string
+	HFOpenASR      string
+	TTSArenaV2     string
 }
 
 func defaultSpeechBenchmarkURLs() speechBenchmarkSourceURLs {
@@ -40,16 +48,21 @@ func defaultSpeechBenchmarkURLs() speechBenchmarkSourceURLs {
 		AASTTStreaming: defaultAASTTStreamingPageURL,
 		CovalTTS:       defaultCovalTTSPageURL,
 		CovalSTT:       defaultCovalSTTPageURL,
+		CekuraTTS:      defaultCekuraTTSPageURL,
+		CekuraSTT:      defaultCekuraSTTPageURL,
+		HFOpenASR:      defaultHFOpenASRURL,
+		TTSArenaV2:     defaultTTSArenaV2URL,
 	}
 }
 
 type speechBenchmarkRecord struct {
-	BenchmarkSource string // "artificial-analysis" or "coval"
+	BenchmarkSource string // "artificial-analysis", "coval", "cekura", "hf-open-asr", "tts-arena-v2"
 	SourceURL       string
 	ModelType       string // "tts" or "asr"
 	Mode            string // "offline", "streaming", or ""
 	HostSourceID    string // canonical source_id in PriceMap (e.g. "elevenlabs", "together-ai")
 	CreatorSourceID string // optional creator publisher_id
+	IntrinsicOnly   bool   // true when metrics are model-intrinsic (WER / Elo only, never host latency) and safe across official + channel hosts
 	RawSlug         string
 	ModelSlug       string
 	Name            string
@@ -111,10 +124,18 @@ func extractJSONObjectArraysContaining(text, anchorKey string) [][]map[string]an
 		offset = pos + len(anchorKey)
 
 		searchEnd := pos
-		for attempts := 0; attempts < 140; attempts++ {
-			s := strings.LastIndex(text[:searchEnd], "[{")
+		for attempts := 0; attempts < 200; attempts++ {
+			s := strings.LastIndexByte(text[:searchEnd], '[')
 			if s < 0 {
 				break
+			}
+			j := s + 1
+			for j < len(text) && (text[j] == ' ' || text[j] == '\t' || text[j] == '\n' || text[j] == '\r') {
+				j++
+			}
+			if j >= len(text) || text[j] != '{' {
+				searchEnd = s
+				continue
 			}
 			if seenStarts[s] {
 				break
@@ -239,12 +260,14 @@ func mapSpeechVendorSlug(raw string) string {
 	s := strings.ToLower(strings.TrimSpace(raw))
 	s = strings.ReplaceAll(s, " ", "-")
 	switch s {
-	case "alibaba", "alibaba_cloud", "alibaba-cloud", "qwen", "dashscope":
+	case "alibaba", "alibaba_cloud", "alibaba-cloud", "qwen", "dashscope", "funaudiollm":
 		return "alibaba-qwen"
 	case "assemblyai":
 		return "assemblyai"
 	case "byteplus", "bytedance", "bytedance-seed", "volcengine", "doubao":
 		return "bytedance-ark"
+	case "canopy", "canopy-labs", "canopylabs":
+		return "canopylabs"
 	case "cartesia":
 		return "cartesia"
 	case "deepgram":
@@ -255,10 +278,14 @@ func mapSpeechVendorSlug(raw string) string {
 		return "elevenlabs"
 	case "fishaudio", "fish-audio", "fish_audio":
 		return "fish-audio"
+	case "fnlp", "openmoss", "openmoss-team":
+		return "fnlp"
 	case "google", "gemini", "google-gemini", "google_cloud":
 		return "google-gemini"
 	case "groq":
 		return "groq"
+	case "hexgrad", "kokoro":
+		return "hexgrad"
 	case "meta", "meta-ai":
 		return "meta"
 	case "minimax", "minimax-cn", "minimax_cn":
@@ -833,6 +860,403 @@ var speechBenchmarkAliasMap = map[string]string{
 	"together-ai|asr|parakeet-tdt-0-6b-v3": "nvidia/parakeet-tdt-0.6b-v3",
 	// DeepInfra (channel)
 	"deepinfra|asr|voxtral-small": "voxtral-small-24b-2507",
+	// Cekura TTS exact mappings (post canonicalSpeechKey vendor-prefix stripping)
+	"openai|tts|gpt-4o-mini-tts":          "gpt-4o-mini-tts",
+	"elevenlabs|tts|v3":                   "eleven_v3",
+	"elevenlabs|tts|v4":                   "eleven_v4",
+	"elevenlabs|tts|v4-turbo":             "eleven_v4_turbo",
+	"elevenlabs|tts|elevenlabs-flash-v2-5": "eleven_flash_v2_5",
+	"elevenlabs|tts|elevenlabs-v3":        "eleven_v3",
+	"elevenlabs|tts|elevenlabs-v4-turbo":  "eleven_v4_turbo",
+	"elevenlabs|tts|elevenlabs-v4":        "eleven_v4",
+	"deepgram|tts|deepgram-aura-2":        "aura-2",
+	"deepgram|tts|deepgram-flux":          "flux-tts",
+	"google-gemini|tts|gemini-3-1-flash":  "gemini-3.1-flash-tts-preview",
+	"fish-audio|tts|fish-audio-s3-pro":    "s3-pro",
+	"fish-audio|tts|fish-audio-drama-3":   "drama-3",
+	"assemblyai|tts|assemblyai-tts-1":     "assemblyai-tts-1",
+	"assemblyai|tts|assemblyai-tts-1-1":   "assemblyai-tts-1.1",
+	"mistral|tts|voxtral-tts-3":           "voxtral-mini-tts-3-0",
+	"mistral|tts|mistral-voxtral-tts-3":   "voxtral-mini-tts-3-0",
+	// Cekura STT exact mappings
+	"openai|asr|gpt-4o-mini-transcribe":                    "gpt-4o-mini-transcribe",
+	"openai|asr|gpt-4o-transcribe":                         "gpt-4o-transcribe",
+	"fish-audio|asr|fish-audio-transcribe-stream-1":        "transcribe-stream-1",
+	"fish-audio|asr|fish-audio-transcribe-stream-2":        "transcribe-stream-2",
+	"deepgram|asr|flux-english":                            "flux-general-en",
+	"deepgram|asr|deepgram-flux-english":                   "flux-general-en",
+	"deepgram|asr|deepgram-nova-3":                         "nova-3-streaming",
+	"assemblyai|asr|assemblyai-stt-3-7-realtime-agent":     "assemblyai-stt-3-7-realtime-agent",
+	"assemblyai|asr|assemblyai-universal-3-6-pro":          "universal-3-6-pro",
+	"elevenlabs|asr|elevenlabs-scribe-v3-live":             "scribe_v3_live",
+	"mistral|asr|voxtral-mini-transcribe-realtime-3":       "voxtral-mini-transcribe-realtime-3-0",
+	"mistral|asr|mistral-voxtral-mini-transcribe-realtime-3": "voxtral-mini-transcribe-realtime-3-0",
+	"google-gemini|asr|google-gemini-transcribe-live-1":    "gemini-transcribe-live-1",
+}
+
+// intrinsicSpeechAliasMap maps verified model-intrinsic benchmark keys (scoped by publisher + model_type)
+// to one or more canonical bare IDs so model-intrinsic Elo / WER apply accurately to both official & channel entries.
+var intrinsicSpeechAliasMap = map[string][]string{
+	"alibaba-qwen|tts|cosyvoice-2-0":       {"cosyvoice-v2", "cosyvoice2-0-5b"},
+	"hexgrad|tts|kokoro-v1-0":              {"kokoro-82m"},
+	"hexgrad|tts|kokoro-82m":               {"kokoro-82m"},
+	"hexgrad|tts|kokoro":                   {"kokoro-82m"},
+	"canopylabs|tts|orpheus-3b":            {"orpheus-v1-english"},
+	"canopylabs|tts|orpheus-v1-english":    {"orpheus-v1-english"},
+	"cartesia|tts|cartesia-sonic-2":        {"sonic-2"},
+	"cartesia|tts|sonic-2":                 {"sonic-2"},
+	"cartesia|tts|sonic":                   {"sonic"},
+	"minimax-cn|tts|minimax-speech-02-hd":     {"speech-02-hd"},
+	"minimax-cn|tts|minimax-speech-02-turbo":  {"speech-02-turbo"},
+	"minimax-cn|tts|minimax-speech-2-6-hd":    {"speech-2-6-hd"},
+	"minimax-cn|tts|minimax-speech-2-6-turbo": {"speech-2-6-turbo"},
+	"minimax-cn|tts|minimax-speech-2-8-hd":    {"speech-2-8-hd"},
+	"minimax-cn|tts|minimax-speech-2-8-turbo": {"speech-2-8-turbo"},
+	"fish-audio|tts|openaudio-s1":          {"s1"},
+	"elevenlabs|tts|eleven-v3":             {"eleven-v3"},
+	"elevenlabs|tts|eleven-flash-v2-5":     {"eleven-flash-v2-5"},
+	"elevenlabs|tts|eleven-multilingual-v2": {"eleven-multilingual-v2"},
+}
+
+var (
+	reCekuraTTSLatency = regexp.MustCompile(`(?i)^Median (non-streaming|streaming) latency \((.+)\)$`)
+	reCekuraSTTWER     = regexp.MustCompile(`(?i)^(Pipecat|Ocular) Dataset word error rate \((.+)\)$`)
+)
+
+func inferCekuraVendor(modelName string) string {
+	low := strings.ToLower(strings.TrimSpace(modelName))
+	switch {
+	case strings.HasPrefix(low, "gpt-") || strings.HasPrefix(low, "openai"):
+		return "openai"
+	case strings.HasPrefix(low, "elevenlabs") || strings.HasPrefix(low, "eleven "):
+		return "elevenlabs"
+	case strings.HasPrefix(low, "deepgram"):
+		return "deepgram"
+	case strings.HasPrefix(low, "gemini") || strings.HasPrefix(low, "google"):
+		return "google-gemini"
+	case strings.HasPrefix(low, "fish audio"):
+		return "fish-audio"
+	case strings.HasPrefix(low, "assemblyai"):
+		return "assemblyai"
+	case strings.HasPrefix(low, "mistral") || strings.HasPrefix(low, "voxtral"):
+		return "mistral"
+	case strings.HasPrefix(low, "cartesia"):
+		return "cartesia"
+	case strings.HasPrefix(low, "nvidia"):
+		return "nvidia"
+	case strings.HasPrefix(low, "qwen"):
+		return "alibaba-qwen"
+	case strings.HasPrefix(low, "minimax"):
+		return "minimax-cn"
+	case strings.HasPrefix(low, "step"):
+		return "stepfun"
+	default:
+		return ""
+	}
+}
+
+func parseCekuraTTSPage(html, pageURL string) []speechBenchmarkRecord {
+	stream := extractNextFStreamText(html)
+	if stream == "" {
+		stream = html
+	}
+	arrays := extractJSONObjectArraysContaining(stream, `"PropertyValue"`)
+	if len(arrays) == 0 {
+		arrays = extractJSONObjectArraysContaining(html, `"PropertyValue"`)
+	}
+	var out []speechBenchmarkRecord
+	seen := map[string]bool{}
+	for _, arr := range arrays {
+		for _, item := range arr {
+			if speechStr(item, "@type") != "PropertyValue" {
+				continue
+			}
+			unit := strings.ToLower(speechStr(item, "unitText"))
+			if unit != "milliseconds" && unit != "ms" {
+				continue
+			}
+			m := reCekuraTTSLatency.FindStringSubmatch(speechStr(item, "name"))
+			if len(m) != 3 {
+				continue
+			}
+			latType := strings.ToLower(strings.TrimSpace(m[1]))
+			modelName := strings.TrimSpace(m[2])
+			val, ok := speechFloat(item, "value")
+			if !ok || val <= 0 || val > 30000 {
+				continue
+			}
+			vendor := inferCekuraVendor(modelName)
+			if vendor == "" {
+				continue
+			}
+			dk := vendor + "|" + strings.ToLower(modelName)
+			if seen[dk] {
+				continue
+			}
+			seen[dk] = true
+			out = append(out, speechBenchmarkRecord{
+				BenchmarkSource: "cekura",
+				SourceURL:       pageURL,
+				ModelType:       "tts",
+				HostSourceID:    vendor,
+				CreatorSourceID: vendor,
+				RawSlug:         modelName,
+				ModelSlug:       modelName,
+				Name:            modelName,
+				Fields: Object{
+					"ttfa_ms":      roundFloat(val, 1),
+					"latency_type": latType,
+					"cekura_model": modelName,
+				},
+			})
+		}
+	}
+	return out
+}
+
+func parseCekuraSTTPage(html, pageURL string) []speechBenchmarkRecord {
+	stream := extractNextFStreamText(html)
+	if stream == "" {
+		stream = html
+	}
+	arrays := extractJSONObjectArraysContaining(stream, `"PropertyValue"`)
+	if len(arrays) == 0 {
+		arrays = extractJSONObjectArraysContaining(html, `"PropertyValue"`)
+	}
+	type agg struct {
+		vendor  string
+		name    string
+		pipecat float64
+		hasPipe bool
+		ocular  float64
+		hasOcul bool
+	}
+	byModel := map[string]*agg{}
+	order := []string{}
+	for _, arr := range arrays {
+		for _, item := range arr {
+			if speechStr(item, "@type") != "PropertyValue" {
+				continue
+			}
+			unit := strings.ToLower(speechStr(item, "unitText"))
+			if unit != "percent" && unit != "%" {
+				continue
+			}
+			m := reCekuraSTTWER.FindStringSubmatch(speechStr(item, "name"))
+			if len(m) != 3 {
+				continue
+			}
+			ds := strings.ToLower(strings.TrimSpace(m[1]))
+			modelName := strings.TrimSpace(m[2])
+			val, ok := speechFloat(item, "value")
+			if !ok || val <= 0 || val > 100 {
+				continue
+			}
+			vendor := inferCekuraVendor(modelName)
+			if vendor == "" {
+				continue
+			}
+			k := vendor + "|" + strings.ToLower(modelName)
+			ent := byModel[k]
+			if ent == nil {
+				ent = &agg{vendor: vendor, name: modelName}
+				byModel[k] = ent
+				order = append(order, k)
+			}
+			if ds == "pipecat" {
+				ent.pipecat = roundFloat(val, 2)
+				ent.hasPipe = true
+			} else if ds == "ocular" {
+				ent.ocular = roundFloat(val, 2)
+				ent.hasOcul = true
+			}
+		}
+	}
+	out := make([]speechBenchmarkRecord, 0, len(order))
+	for _, k := range order {
+		ent := byModel[k]
+		fields := Object{
+			"cekura_model": ent.name,
+		}
+		sum := 0.0
+		cnt := 0.0
+		if ent.hasPipe {
+			fields["pipecat_wer_percent"] = ent.pipecat
+			sum += ent.pipecat
+			cnt++
+		}
+		if ent.hasOcul {
+			fields["ocular_wer_percent"] = ent.ocular
+			sum += ent.ocular
+			cnt++
+		}
+		if cnt == 0 {
+			continue
+		}
+		avg := roundFloat(sum/cnt, 2)
+		mode := "streaming"
+		lowName := strings.ToLower(ent.name)
+		// OpenAI gpt-4o-transcribe / gpt-4o-mini-transcribe are non-streaming SKUs evaluated in Cekura's STT suite.
+		if ent.vendor == "openai" && strings.Contains(lowName, "transcribe") && !strings.Contains(lowName, "realtime") {
+			mode = ""
+			fields["wer_percent"] = avg
+		} else {
+			fields["streaming_wer_percent"] = avg
+			fields["mode"] = "streaming"
+		}
+		out = append(out, speechBenchmarkRecord{
+			BenchmarkSource: "cekura",
+			SourceURL:       pageURL,
+			ModelType:       "asr",
+			Mode:            mode,
+			HostSourceID:    ent.vendor,
+			CreatorSourceID: ent.vendor,
+			RawSlug:         ent.name,
+			ModelSlug:       ent.name,
+			Name:            ent.name,
+			Fields:          fields,
+		})
+	}
+	return out
+}
+
+func parseHFOpenASRJSON(body, pageURL string) []speechBenchmarkRecord {
+	var rows []struct {
+		Rank    int     `json:"rank"`
+		ModelID string  `json:"modelId"`
+		Value   float64 `json:"value"`
+	}
+	if err := json.Unmarshal([]byte(body), &rows); err != nil {
+		return nil
+	}
+	out := make([]speechBenchmarkRecord, 0, len(rows))
+	for _, r := range rows {
+		mid := strings.TrimSpace(r.ModelID)
+		if mid == "" || r.Value <= 0 || r.Value > 100 {
+			continue
+		}
+		org, repo := "", mid
+		if idx := strings.IndexByte(mid, '/'); idx > 0 {
+			org = mid[:idx]
+			repo = mid[idx+1:]
+		}
+		pub := mapSpeechVendorSlug(org)
+		if pub == "" {
+			continue
+		}
+		fields := Object{
+			"wer_percent": roundFloat(r.Value, 2),
+			"hf_model_id": mid,
+			"mode":        "offline",
+		}
+		if r.Rank > 0 {
+			fields["hf_rank"] = r.Rank
+		}
+		out = append(out, speechBenchmarkRecord{
+			BenchmarkSource: "hf-open-asr",
+			SourceURL:       pageURL,
+			ModelType:       "asr",
+			Mode:            "offline",
+			HostSourceID:    pub,
+			CreatorSourceID: pub,
+			IntrinsicOnly:   true,
+			RawSlug:         mid,
+			ModelSlug:       repo,
+			Name:            mid,
+			Fields:          fields,
+		})
+	}
+	return out
+}
+
+func inferTTSArenaVendor(name, siteURL string) string {
+	lowName := strings.ToLower(strings.TrimSpace(name))
+	lowURL := strings.ToLower(strings.TrimSpace(siteURL))
+	switch {
+	case strings.Contains(lowName, "minimax") || strings.Contains(lowURL, "minimax"):
+		return "minimax-cn"
+	case strings.Contains(lowName, "eleven") || strings.Contains(lowURL, "elevenlabs"):
+		return "elevenlabs"
+	case strings.Contains(lowName, "openaudio") || strings.Contains(lowName, "fish") || strings.Contains(lowURL, "fish.audio"):
+		return "fish-audio"
+	case strings.Contains(lowName, "cartesia") || strings.Contains(lowURL, "cartesia"):
+		return "cartesia"
+	case strings.Contains(lowName, "cosyvoice") || strings.Contains(lowName, "qwen"):
+		return "alibaba-qwen"
+	case strings.Contains(lowName, "kokoro"):
+		return "hexgrad"
+	case strings.Contains(lowName, "orpheus"):
+		return "canopylabs"
+	case strings.Contains(lowName, "deepgram") || strings.Contains(lowName, "aura"):
+		return "deepgram"
+	case strings.Contains(lowName, "openai") || strings.Contains(lowName, "gpt-4o") || strings.Contains(lowName, "tts-1"):
+		return "openai"
+	case strings.Contains(lowName, "gemini") || strings.Contains(lowName, "google"):
+		return "google-gemini"
+	case strings.Contains(lowName, "step"):
+		return "stepfun"
+	default:
+		return ""
+	}
+}
+
+func parseTTSArenaV2JSON(body, pageURL string) []speechBenchmarkRecord {
+	var envelope struct {
+		Rows []struct {
+			Rank        int     `json:"rank"`
+			ID          string  `json:"id"`
+			Name        string  `json:"name"`
+			URL         string  `json:"url"`
+			Elo         float64 `json:"elo"`
+			Uncertainty float64 `json:"uncertainty"`
+			WinRate     float64 `json:"winRate"`
+			TotalVotes  int     `json:"totalVotes"`
+			Suspended   bool    `json:"suspended"`
+		} `json:"rows"`
+	}
+	if err := json.Unmarshal([]byte(body), &envelope); err != nil {
+		return nil
+	}
+	out := make([]speechBenchmarkRecord, 0, len(envelope.Rows))
+	for _, r := range envelope.Rows {
+		if r.Suspended || r.Elo <= 0 {
+			continue
+		}
+		vendor := inferTTSArenaVendor(r.Name, r.URL)
+		if vendor == "" {
+			continue
+		}
+		fields := Object{
+			"elo":        roundFloat(r.Elo, 1),
+			"arena_name": strings.TrimSpace(r.Name),
+		}
+		if r.Uncertainty > 0 {
+			fields["elo_ci_lower"] = roundFloat(r.Elo-r.Uncertainty, 1)
+			fields["elo_ci_upper"] = roundFloat(r.Elo+r.Uncertainty, 1)
+		}
+		if r.WinRate > 0 {
+			fields["win_rate_percent"] = roundFloat(r.WinRate, 1)
+		}
+		if r.TotalVotes > 0 {
+			fields["sample_count"] = r.TotalVotes
+		}
+		if r.Rank > 0 {
+			fields["arena_rank"] = r.Rank
+		}
+		out = append(out, speechBenchmarkRecord{
+			BenchmarkSource: "tts-arena-v2",
+			SourceURL:       pageURL,
+			ModelType:       "tts",
+			HostSourceID:    vendor,
+			CreatorSourceID: vendor,
+			IntrinsicOnly:   true,
+			RawSlug:         r.ID,
+			ModelSlug:       r.Name,
+			Name:            r.Name,
+			Fields:          fields,
+		})
+	}
+	return out
 }
 
 func isStreamingSpeechModelID(id string) bool {
@@ -875,16 +1299,20 @@ func (a *App) applySpeechBenchmarks(records []speechBenchmarkRecord, checkedAt s
 		return 0, 0
 	}
 
-	// Index speech models in store by (source_id, model_type, canonicalKey)
+	// Index speech models in store by (source_id, model_type, canonicalKey) AND by (publisher_id, model_type, canonicalKey)
+	// for strictly model-intrinsic benchmarks (HF Open ASR WER, TTS Arena V2 Elo, AA intrinsic Elo/WER on channel weights).
 	type modelEntry struct {
 		res       Resource
 		sourceID  string
+		pubID     string
+		basis     string
 		modelType string
 		official  string
 		streaming bool
 	}
-	exactLookup := map[string][]modelEntry{} // "source|type|canonical" -> models
-	idLookup := map[string][]modelEntry{}    // "source|type|lower_official_id" -> models
+	exactLookup := map[string][]modelEntry{}     // "source|type|canonical" -> models
+	idLookup := map[string][]modelEntry{}        // "source|type|lower_official_id" -> models
+	intrinsicLookup := map[string][]modelEntry{} // "publisher|type|canonical" -> models (official + channel)
 
 	for _, m := range models {
 		mt := normalizeModelType(str(m.Data, "model_type"))
@@ -899,9 +1327,19 @@ func (a *App) applySpeechBenchmarks(records []speechBenchmarkRecord, checkedAt s
 		if sid == "" || oid == "" {
 			continue
 		}
+		pub := normalizePublisherKey(str(m.Data, "publisher_id"))
+		if pub == "" {
+			pub = sid
+		}
+		basis := strings.ToLower(strings.TrimSpace(str(m.Data, "basis")))
+		if basis == "" {
+			basis = "official"
+		}
 		ent := modelEntry{
 			res:       m,
 			sourceID:  sid,
+			pubID:     pub,
+			basis:     basis,
 			modelType: mt,
 			official:  oid,
 			streaming: isStreamingSpeechModelID(oid),
@@ -912,12 +1350,14 @@ func (a *App) applySpeechBenchmarks(records []speechBenchmarkRecord, checkedAt s
 		ck := canonicalSpeechKey(oid)
 		if ck != "" {
 			exactLookup[sid+"|"+mt+"|"+ck] = append(exactLookup[sid+"|"+mt+"|"+ck], ent)
+			intrinsicLookup[pub+"|"+mt+"|"+ck] = append(intrinsicLookup[pub+"|"+mt+"|"+ck], ent)
 		}
 		// Also index stripped-org ID for channel models (e.g. "openai/whisper-large-v3" -> "whisper-large-v3")
 		if idx := strings.LastIndex(oid, "/"); idx > 0 {
 			ckBare := canonicalSpeechKey(oid[idx+1:])
 			if ckBare != "" && ckBare != ck {
 				exactLookup[sid+"|"+mt+"|"+ckBare] = append(exactLookup[sid+"|"+mt+"|"+ckBare], ent)
+				intrinsicLookup[pub+"|"+mt+"|"+ckBare] = append(intrinsicLookup[pub+"|"+mt+"|"+ckBare], ent)
 			}
 		}
 	}
@@ -929,7 +1369,7 @@ func (a *App) applySpeechBenchmarks(records []speechBenchmarkRecord, checkedAt s
 	}
 	bestByModel := map[string]map[string]chosenRec{} // modelID -> "benchSource|mode" -> chosenRec
 
-	matchCandidates := func(r speechBenchmarkRecord) []modelEntry {
+	collectKeys := func(r speechBenchmarkRecord) []string {
 		keys := []string{}
 		seenK := map[string]bool{}
 		addK := func(raw string) {
@@ -942,6 +1382,36 @@ func (a *App) applySpeechBenchmarks(records []speechBenchmarkRecord, checkedAt s
 		addK(r.RawSlug)
 		addK(r.ModelSlug)
 		addK(r.Name)
+		return keys
+	}
+
+	matchCandidates := func(r speechBenchmarkRecord) []modelEntry {
+		keys := collectKeys(r)
+		if r.IntrinsicOnly {
+			pub := r.CreatorSourceID
+			if pub == "" {
+				pub = r.HostSourceID
+			}
+			var hits []modelEntry
+			seenID := map[string]bool{}
+			appendHits := func(list []modelEntry) {
+				for _, h := range list {
+					if !seenID[h.res.ID] {
+						seenID[h.res.ID] = true
+						hits = append(hits, h)
+					}
+				}
+			}
+			for _, ck := range keys {
+				if mapped, ok := intrinsicSpeechAliasMap[pub+"|"+r.ModelType+"|"+ck]; ok {
+					for _, targetCK := range mapped {
+						appendHits(intrinsicLookup[pub+"|"+r.ModelType+"|"+targetCK])
+					}
+				}
+				appendHits(intrinsicLookup[pub+"|"+r.ModelType+"|"+ck])
+			}
+			return hits
+		}
 
 		// 1. Check explicit alias map first (mode-scoped before generic)
 		for _, ck := range keys {
@@ -967,8 +1437,46 @@ func (a *App) applySpeechBenchmarks(records []speechBenchmarkRecord, checkedAt s
 		return nil
 	}
 
-	matchedRecords := 0
+	// Derive model-intrinsic-only (Elo / offline WER, strictly NO latency) copies of AA records
+	// for channel-hosted third-party models (e.g. Together hosting Cartesia Sonic / Kokoro, Alibaba hosting MiniMax TTS).
+	expandedRecords := make([]speechBenchmarkRecord, 0, len(records)+32)
+	expandedRecords = append(expandedRecords, records...)
 	for _, r := range records {
+		if r.BenchmarkSource != "artificial-analysis" || r.IntrinsicOnly {
+			continue
+		}
+		intrFields := Object{}
+		if r.ModelType == "tts" && r.Fields["elo"] != nil {
+			intrFields["elo"] = r.Fields["elo"]
+			if v := r.Fields["elo_ci_lower"]; v != nil {
+				intrFields["elo_ci_lower"] = v
+			}
+			if v := r.Fields["elo_ci_upper"]; v != nil {
+				intrFields["elo_ci_upper"] = v
+			}
+			if v := r.Fields["aa_slug"]; v != nil {
+				intrFields["aa_slug"] = v
+			}
+			if v := r.Fields["aa_name"]; v != nil {
+				intrFields["aa_name"] = v
+			}
+		} else if r.ModelType == "asr" && r.Mode == "offline" && r.Fields["wer_percent"] != nil {
+			intrFields["wer_percent"] = r.Fields["wer_percent"]
+			intrFields["mode"] = "offline"
+			if v := r.Fields["aa_name"]; v != nil {
+				intrFields["aa_name"] = v
+			}
+		}
+		if len(intrFields) > 0 {
+			cp := r
+			cp.IntrinsicOnly = true
+			cp.Fields = intrFields
+			expandedRecords = append(expandedRecords, cp)
+		}
+	}
+
+	matchedRecords := 0
+	for _, r := range expandedRecords {
 		hits := matchCandidates(r)
 		if len(hits) == 0 {
 			continue
@@ -977,6 +1485,10 @@ func (a *App) applySpeechBenchmarks(records []speechBenchmarkRecord, checkedAt s
 		// (like meta/muse-voice-transcribe-1.0) or explicit alias match.
 		var filtered []modelEntry
 		for _, h := range hits {
+			// Derived AA intrinsic copies only apply to channel models (official models already get full host-matched AA rows).
+			if r.BenchmarkSource == "artificial-analysis" && r.IntrinsicOnly && h.basis != "channel" {
+				continue
+			}
 			if r.ModelType == "asr" && r.Mode != "" {
 				if r.Mode == "streaming" && !h.streaming && r.HostSourceID != "meta" && !strings.HasPrefix(strings.ToLower(h.official), "universal-3") {
 					continue
@@ -990,8 +1502,14 @@ func (a *App) applySpeechBenchmarks(records []speechBenchmarkRecord, checkedAt s
 		if len(filtered) == 0 {
 			continue
 		}
-		matchedRecords++
+		if !r.IntrinsicOnly || r.BenchmarkSource != "artificial-analysis" {
+			matchedRecords++
+		}
 		pref := speechRecordPreference(r)
+		if r.IntrinsicOnly && r.BenchmarkSource == "artificial-analysis" {
+			// Ensure host-matched AA records (if present for that channel host) always outrank intrinsic-only copies.
+			pref -= 100
+		}
 		slot := r.BenchmarkSource + "|" + r.Mode
 		for _, h := range filtered {
 			if bestByModel[h.res.ID] == nil {
@@ -1105,6 +1623,10 @@ func (a *App) syncSpeechBenchmarksWithURLs(ctx context.Context, urls speechBench
 		{"aa_stt_streaming", urls.AASTTStreaming, parseArtificialAnalysisSTTStreamingPage},
 		{"coval_tts", urls.CovalTTS, func(h, u string) []speechBenchmarkRecord { return parseCovalSpeechPage(h, u, "tts") }},
 		{"coval_stt", urls.CovalSTT, func(h, u string) []speechBenchmarkRecord { return parseCovalSpeechPage(h, u, "asr") }},
+		{"cekura_tts", urls.CekuraTTS, parseCekuraTTSPage},
+		{"cekura_stt", urls.CekuraSTT, parseCekuraSTTPage},
+		{"hf_open_asr", urls.HFOpenASR, parseHFOpenASRJSON},
+		{"tts_arena_v2", urls.TTSArenaV2, parseTTSArenaV2JSON},
 	}
 
 	var mu sync.Mutex
