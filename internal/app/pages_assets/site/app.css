@@ -2269,7 +2269,98 @@ table.cmp-table td.best { color: var(--accent-ink); font-weight: 600; background
   table.catalog-table tbody td[data-col-cell="caps"] .caps-wrap { max-width: none; }
   table.catalog-table tbody td[data-col-cell="cache"],
   table.catalog-table tbody td[data-col-cell="release"] { display: none !important; }
+  /* Mobile card layout for ASR & TTS tables */
+  table.catalog-table.is-speech tbody td[data-col-cell="speech_price"] {
+    grid-column: 2;
+    grid-row: 2;
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    flex-wrap: wrap;
+    text-align: left !important;
+  }
+  table.catalog-table.is-speech tbody td[data-col-cell="speech_equiv"] {
+    grid-column: 3;
+    grid-row: 2;
+    text-align: right !important;
+  }
+  table.catalog-table.is-speech tbody td[data-col-cell="speech_latency"] {
+    grid-column: 2;
+    grid-row: 3;
+    text-align: left !important;
+  }
+  table.catalog-table.is-speech tbody td[data-col-cell="speech_quality"] {
+    grid-column: 3;
+    grid-row: 3;
+    text-align: right !important;
+  }
+  table.catalog-table.is-speech tbody td[data-col-cell="speech_mode"] {
+    grid-column: 2 / 4;
+    grid-row: 4;
+    text-align: left;
+  }
   .quick-copy { display: none; }
+}
+
+/* Speech benchmark pills & metric typography */
+.bench-src-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 15px;
+  letter-spacing: 0.01em;
+  vertical-align: middle;
+}
+.bench-src-pill.aa {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+.bench-src-pill.coval {
+  background: var(--teal-soft);
+  color: var(--teal-ink);
+}
+.speech-metric-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+}
+.speech-metric-sub {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.wer-good { color: var(--teal); }
+.speech-elo-main { color: var(--text); font-weight: 600; }
+.speech-coval-box {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-control);
+  background: var(--raised);
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+  color: var(--text-2);
+}
+.speech-coval-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: var(--text);
+}
+.speech-coval-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
 }
 
 @media (max-width: 460px) {

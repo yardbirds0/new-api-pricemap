@@ -79,40 +79,42 @@ func publicVendorOrderRank(vendorID string) int {
 
 // PublicFeedSummary summarizes the generated general-purpose Open Data feed (no New API fields).
 type PublicFeedSummary struct {
-	GeneratedAt         string
-	ExchangeRate        string
-	ExchangeRateSource  string
-	OfficialModels      int
-	ActiveOfficialCount int
-	LegacyOfficialCount int
-	ChannelModels       int
-	VendorCount         int
-	ModelsWithSpecs     int
-	ModelsWithPerf      int
-	OffpeakModels       int
-	StaleOfficialCount  int
-	TTSModels           int
-	ASRModels           int
-	ActiveTTSModels     int
-	ActiveASRModels     int
-	Vendors             []Object
-	Files               map[string]Object
+	GeneratedAt          string
+	ExchangeRate         string
+	ExchangeRateSource   string
+	OfficialModels       int
+	ActiveOfficialCount  int
+	LegacyOfficialCount  int
+	ChannelModels        int
+	VendorCount          int
+	ModelsWithSpecs      int
+	ModelsWithPerf       int
+	ModelsWithSpeechPerf int
+	OffpeakModels        int
+	StaleOfficialCount   int
+	TTSModels            int
+	ASRModels            int
+	ActiveTTSModels      int
+	ActiveASRModels      int
+	Vendors              []Object
+	Files                map[string]Object
 }
 
 type publicModelCandidate struct {
-	model     Resource
-	price     Resource
-	hasP      bool
-	rank      exportCandidateRank
-	entry     Object
-	vendor    string
-	relDate   string
-	modelType string
-	legacy    bool
-	stale     bool
-	hasSpec   bool
-	hasPerf   bool
-	offpeak   bool
+	model         Resource
+	price         Resource
+	hasP          bool
+	rank          exportCandidateRank
+	entry         Object
+	vendor        string
+	relDate       string
+	modelType     string
+	legacy        bool
+	stale         bool
+	hasSpec       bool
+	hasPerf       bool
+	hasSpeechPerf bool
+	offpeak       bool
 }
 
 func extractRawPer1MRates(priceData Object) (currency string, native map[string]*big.Rat, offpeak map[string]*big.Rat) {
@@ -328,7 +330,7 @@ func isScheduledDeprecationPassed(modelData Object, todayUTC string) bool {
 		return false
 	}
 	for scopeKey, raw := range rawProfiles {
-		if strings.HasPrefix(scopeKey, "performance:") {
+		if strings.HasPrefix(scopeKey, "performance:") || strings.HasPrefix(scopeKey, "speech_performance:") {
 			continue
 		}
 		fields := object(asCapabilityObject(raw), "fields")
@@ -355,7 +357,7 @@ func mergePublicModelSpecs(modelData Object) Object {
 	}
 	profiles := []scopedProfile{}
 	for scopeKey, raw := range rawProfiles {
-		if strings.HasPrefix(scopeKey, "performance:") {
+		if strings.HasPrefix(scopeKey, "performance:") || strings.HasPrefix(scopeKey, "speech_performance:") {
 			continue
 		}
 		prof := asCapabilityObject(raw)
@@ -462,6 +464,119 @@ func extractPublicModelPerformance(modelData Object) Object {
 	}
 	out["source"] = "artificial-analysis"
 	out["methodology"] = "v3"
+	if checkedAt != "" {
+		out["checked_at"] = checkedAt
+	}
+	return out
+}
+
+func extractPublicSpeechPerformance(modelData Object) Object {
+	rawProfiles := object(modelData, "capability_profiles")
+	if len(rawProfiles) == 0 {
+		return nil
+	}
+	aaFields := object(asCapabilityObject(rawProfiles["speech_performance:artificial-analysis"]), "fields")
+	covalFields := object(asCapabilityObject(rawProfiles["speech_performance:coval"]), "fields")
+	if len(aaFields) == 0 && len(covalFields) == 0 {
+		return nil
+	}
+
+	readField := func(fields Object, key string) (any, string, bool) {
+		fact := asCapabilityObject(fields[key])
+		if val, ok := fact["value"]; ok && val != nil {
+			return val, str(fact, "checked_at"), true
+		}
+		return nil, "", false
+	}
+
+	out := Object{}
+	sources := []string{}
+	checkedAt := ""
+
+	if len(aaFields) > 0 {
+		sources = append(sources, "artificial-analysis")
+		out["source"] = "artificial-analysis"
+		for _, key := range []string{
+			"mode", "ttfa_ms", "ttfa_p90_ms", "first_audio_chunk_ms", "energy_onset_offset_ms",
+			"progressive_audio", "chars_per_second", "generation_time_seconds",
+			"elo", "elo_ci_lower", "elo_ci_upper",
+			"wer_percent", "streaming_wer_percent", "speed_factor",
+			"ttfp_ms", "final_latency_ms", "sample_count", "aa_slug", "aa_name",
+		} {
+			if val, ca, ok := readField(aaFields, key); ok {
+				out[key] = val
+				if checkedAt == "" && ca != "" {
+					checkedAt = ca
+				}
+			}
+		}
+		if out["ttfa_ms"] != nil || out["ttfp_ms"] != nil || out["final_latency_ms"] != nil || out["speed_factor"] != nil {
+			out["latency_source"] = "artificial-analysis"
+		}
+	}
+
+	if len(covalFields) > 0 {
+		sources = append(sources, "coval")
+		covalSub := Object{}
+		for _, key := range []string{
+			"mode", "ttfa_ms", "ttfa_p90_ms", "ttfa_roundtrip_ms", "ttfa_leading_silence_ms",
+			"wer_percent", "streaming_wer_percent", "ttfp_ms", "final_latency_ms", "final_latency_p90_ms",
+			"sample_count", "coval_model",
+		} {
+			if val, ca, ok := readField(covalFields, key); ok {
+				covalSub[key] = val
+				if checkedAt == "" && ca != "" {
+					checkedAt = ca
+				}
+			}
+		}
+		if len(covalSub) > 0 {
+			out["coval"] = covalSub
+			if str(out, "source") == "" {
+				out["source"] = "coval"
+			}
+			// Fill missing primary latency/WER metrics from Coval when AA lacks them, explicitly recording latency_source.
+			if out["mode"] == nil && covalSub["mode"] != nil {
+				out["mode"] = covalSub["mode"]
+			}
+			if out["ttfa_ms"] == nil && covalSub["ttfa_ms"] != nil {
+				out["ttfa_ms"] = covalSub["ttfa_ms"]
+				if covalSub["ttfa_p90_ms"] != nil {
+					out["ttfa_p90_ms"] = covalSub["ttfa_p90_ms"]
+				}
+				if str(out, "latency_source") == "" {
+					out["latency_source"] = "coval"
+				}
+			}
+			if out["ttfp_ms"] == nil && covalSub["ttfp_ms"] != nil {
+				out["ttfp_ms"] = covalSub["ttfp_ms"]
+				if str(out, "latency_source") == "" {
+					out["latency_source"] = "coval"
+				}
+			}
+			if out["final_latency_ms"] == nil && covalSub["final_latency_ms"] != nil {
+				out["final_latency_ms"] = covalSub["final_latency_ms"]
+				if str(out, "latency_source") == "" {
+					out["latency_source"] = "coval"
+				}
+			}
+			if out["wer_percent"] == nil && out["streaming_wer_percent"] == nil {
+				if covalSub["streaming_wer_percent"] != nil {
+					out["streaming_wer_percent"] = covalSub["streaming_wer_percent"]
+				} else if covalSub["wer_percent"] != nil {
+					out["wer_percent"] = covalSub["wer_percent"]
+				}
+			}
+			if out["sample_count"] == nil && covalSub["sample_count"] != nil {
+				out["sample_count"] = covalSub["sample_count"]
+			}
+		}
+	}
+
+	if len(out) == 0 {
+		return nil
+	}
+	out["sources"] = sources
 	if checkedAt != "" {
 		out["checked_at"] = checkedAt
 	}
@@ -761,6 +876,28 @@ func renderPublicPricingMarkdown(
 				if tps := perf["output_tps"]; tps != nil {
 					tpsCell = fmt.Sprintf("%v tok/s", tps)
 				}
+			} else if sp := object(m, "speech_performance"); len(sp) > 0 {
+				parts := []string{}
+				if v := sp["ttfa_ms"]; v != nil {
+					parts = append(parts, fmt.Sprintf("TTFA %vms", v))
+				}
+				if v := sp["ttfp_ms"]; v != nil {
+					parts = append(parts, fmt.Sprintf("TTFP %vms", v))
+				}
+				if v := sp["speed_factor"]; v != nil {
+					parts = append(parts, fmt.Sprintf("%vx", v))
+				}
+				if v := sp["elo"]; v != nil {
+					parts = append(parts, fmt.Sprintf("Elo %v", v))
+				}
+				if v := sp["wer_percent"]; v != nil {
+					parts = append(parts, fmt.Sprintf("WER %v%%", v))
+				} else if v := sp["streaming_wer_percent"]; v != nil {
+					parts = append(parts, fmt.Sprintf("WER %v%%", v))
+				}
+				if len(parts) > 0 {
+					tpsCell = strings.Join(parts, " / ")
+				}
 			}
 			b.WriteString(fmt.Sprintf("| %s | %s | %s | %s | %s | %s | %s | %s |\n",
 				idCell, rel, inCell, outCell, crCell, ctxCell, maxOutCell, tpsCell))
@@ -779,6 +916,8 @@ func renderPublicPricingCSV(models []Object) ([]byte, error) {
 		"usd_input_per_1m", "usd_output_per_1m", "has_offpeak",
 		"context_window", "max_output_tokens", "reasoning", "function_calling",
 		"output_tps", "first_token_seconds", "aa_effort",
+		"speech_ttfa_ms", "speech_chars_per_sec", "speech_elo", "speech_wer_percent",
+		"speech_speed_factor", "speech_ttfp_ms", "speech_final_latency_ms", "speech_perf_source",
 	}
 	if err := w.Write(header); err != nil {
 		return nil, err
@@ -813,9 +952,14 @@ func renderPublicPricingCSV(models []Object) ([]byte, error) {
 		usd := object(p, "usd")
 		specs := object(m, "specs")
 		perf := object(m, "performance")
+		sp := object(m, "speech_performance")
 		hasOffpeak := "false"
 		if len(object(p, "offpeak")) > 0 {
 			hasOffpeak = "true"
+		}
+		werVal := sp["wer_percent"]
+		if werVal == nil {
+			werVal = sp["streaming_wer_percent"]
 		}
 		row := []string{
 			str(m, "publisher"),
@@ -841,6 +985,14 @@ func renderPublicPricingCSV(models []Object) ([]byte, error) {
 			optStr(perf["output_tps"]),
 			optStr(perf["first_token_seconds"]),
 			optStr(perf["effort"]),
+			optStr(sp["ttfa_ms"]),
+			optStr(sp["chars_per_second"]),
+			optStr(sp["elo"]),
+			optStr(werVal),
+			optStr(sp["speed_factor"]),
+			optStr(sp["ttfp_ms"]),
+			optStr(sp["final_latency_ms"]),
+			str(sp, "source"),
 		}
 		if err := w.Write(row); err != nil {
 			return nil, err
@@ -1021,22 +1173,27 @@ func (a *App) BuildPublicOpenDataFeed(outDir string, cnyPerUSDOverride string, s
 			if len(perf) > 0 {
 				entry["performance"] = perf
 			}
+			speechPerf := extractPublicSpeechPerformance(m.Data)
+			if len(speechPerf) > 0 {
+				entry["speech_performance"] = speechPerf
+			}
 
 			key := officialKey{pub: pub, id: strings.ToLower(oid)}
 			cand := publicModelCandidate{
-				model:     m,
-				price:     pRes,
-				hasP:      true,
-				rank:      bestOfficialRank[m.ID],
-				entry:     entry,
-				vendor:    pub,
-				relDate:   rel,
-				modelType: mt,
-				legacy:    isLegacy,
-				stale:     isStale,
-				hasSpec:   len(specs) > 0,
-				hasPerf:   len(perf) > 0,
-				offpeak:   hasOffpeak,
+				model:         m,
+				price:         pRes,
+				hasP:          true,
+				rank:          bestOfficialRank[m.ID],
+				entry:         entry,
+				vendor:        pub,
+				relDate:       rel,
+				modelType:     mt,
+				legacy:        isLegacy,
+				stale:         isStale,
+				hasSpec:       len(specs) > 0,
+				hasPerf:       len(perf) > 0,
+				hasSpeechPerf: len(speechPerf) > 0,
+				offpeak:       hasOffpeak,
 			}
 			if prev, exists := officialBest[key]; !exists || (!cand.legacy && prev.legacy) || (cand.legacy == prev.legacy && candidateBeats(cand.rank, prev.rank)) {
 				officialBest[key] = cand
@@ -1076,6 +1233,9 @@ func (a *App) BuildPublicOpenDataFeed(outDir string, cnyPerUSDOverride string, s
 		if perf := extractPublicModelPerformance(m.Data); len(perf) > 0 {
 			chEntry["performance"] = perf
 		}
+		if speechPerf := extractPublicSpeechPerformance(m.Data); len(speechPerf) > 0 {
+			chEntry["speech_performance"] = speechPerf
+		}
 		channelEntries = append(channelEntries, chEntry)
 	}
 
@@ -1114,6 +1274,7 @@ func (a *App) BuildPublicOpenDataFeed(outDir string, cnyPerUSDOverride string, s
 	vendorSet := map[string]bool{}
 	specsCount := 0
 	perfCount := 0
+	speechPerfCount := 0
 	offpeakCount := 0
 	legacyCount := 0
 	staleCount := 0
@@ -1148,6 +1309,9 @@ func (a *App) BuildPublicOpenDataFeed(outDir string, cnyPerUSDOverride string, s
 		}
 		if c.hasPerf {
 			perfCount++
+		}
+		if c.hasSpeechPerf {
+			speechPerfCount++
 		}
 		if c.offpeak {
 			offpeakCount++
@@ -1320,9 +1484,10 @@ func (a *App) BuildPublicOpenDataFeed(outDir string, cnyPerUSDOverride string, s
 			"stale_official_models":   staleCount,
 			"channel_models":          len(channelEntries),
 			"vendors":                 len(vendorList),
-			"models_with_specs":       specsCount,
-			"models_with_performance": perfCount,
-			"offpeak_models":          offpeakCount,
+			"models_with_specs":              specsCount,
+			"models_with_performance":        perfCount,
+			"models_with_speech_performance": speechPerfCount,
+			"offpeak_models":                 offpeakCount,
 			"tts_models":              ttsCount,
 			"asr_models":              asrCount,
 			"active_tts_models":       activeTTSCount,
@@ -1356,9 +1521,10 @@ func (a *App) BuildPublicOpenDataFeed(outDir string, cnyPerUSDOverride string, s
 		LegacyOfficialCount: legacyCount,
 		ChannelModels:       len(channelEntries),
 		VendorCount:         len(vendorList),
-		ModelsWithSpecs:     specsCount,
-		ModelsWithPerf:      perfCount,
-		OffpeakModels:       offpeakCount,
+		ModelsWithSpecs:      specsCount,
+		ModelsWithPerf:       perfCount,
+		ModelsWithSpeechPerf: speechPerfCount,
+		OffpeakModels:        offpeakCount,
 		StaleOfficialCount:  staleCount,
 		TTSModels:           ttsCount,
 		ASRModels:           asrCount,

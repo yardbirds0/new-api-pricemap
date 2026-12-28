@@ -207,4 +207,21 @@ func TestSpeechModelsOpenDataAndExcludedFromNewAPI(t *testing.T) {
 	if integer(counts, "asr_models") != 4 || integer(counts, "tts_models") != 4 {
 		t.Fatalf("unexpected meta counts asr=%d tts=%d", integer(counts, "asr_models"), integer(counts, "tts_models"))
 	}
+
+	// Verify rendered index.html contains dedicated LLM/ASR/TTS navigation tabs and zero unreplaced placeholders
+	idxRaw, err := os.ReadFile(filepath.Join(outDir, "index.html"))
+	if err != nil {
+		t.Fatalf("read index.html: %v", err)
+	}
+	idxHTML := string(idxRaw)
+	for _, needle := range []string{`id="nav-catalog"`, `id="nav-asr"`, `id="nav-tts"`, `模型价格与规格库 (LLM)`} {
+		if !strings.Contains(idxHTML, needle) {
+			t.Errorf("index.html missing %q", needle)
+		}
+	}
+	for _, ph := range []string{"__ACTIVE_LLM__", "__TOTAL_LLM__", "__ASR_COUNT__", "__TTS_COUNT__", "__SPEECH_PERF_COUNT__"} {
+		if strings.Contains(idxHTML, ph) {
+			t.Errorf("index.html has unreplaced placeholder %s", ph)
+		}
+	}
 }

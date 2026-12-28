@@ -82,9 +82,20 @@ PriceMap 通过 GitHub Actions 每天定时（UTC 19:23 / 北京时间 03:23，�
     "output_tps": 50.74,
     "first_token_seconds": 36.07,
     "first_answer_token_seconds": 36.07
+  },
+  "speech_performance": {
+    "source": "artificial-analysis",
+    "sources": ["artificial-analysis", "coval"],
+    "latency_source": "artificial-analysis",
+    "ttfa_ms": 153.9,
+    "ttfa_p90_ms": 177.7,
+    "chars_per_second": 169.4,
+    "elo": 1204.8
   }
 }
 ```
+
+> 说明：`speech_performance` 仅出现在 TTS / ASR 模型上，自动同步自 **Artificial Analysis 语音榜**（TTS 首字音频延迟 TTFA / 生成速度 `chars_per_second` / Speech Arena `elo`；ASR 离线 `wer_percent` / `speed_factor`；ASR 流式 `ttfp_ms` / `final_latency_ms` / `streaming_wer_percent`）与 **Coval 真实网络语音延迟榜**（免 Key 持续探针实测，独立保留在 `coval` 子对象并标明 `latency_source`，不混算）。
 
 ### 快速接入示例
 

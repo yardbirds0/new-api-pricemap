@@ -1,0 +1,214 @@
+package app
+
+import (
+	"encoding/json"
+	"net/http"
+	"net/http/httptest"
+	"os"
+	"path/filepath"
+	"testing"
+)
+
+func TestSpeechBenchmarksParsingAndMatching(t *testing.T) {
+	aaTTSHTML := `<script>self.__next_f.push([1,"1:[{\"id\":\"1\",\"name\":\"Eleven v4, ElevenLabs\",\"slug\":\"elevenlabs_eleven-v4\",\"pricePer1mCharacters\":80,\"isRepresentative\":true,\"host\":{\"slug\":\"elevenlabs\"},\"model\":{\"slug\":\"eleven-v4\",\"qualityElo\":1234.5,\"qualityEloCi95Lower\":1220.1,\"qualityEloCi95Upper\":1248.9,\"releaseDate\":\"2026-10-15\",\"creator\":{\"slug\":\"elevenlabs\"}},\"latencyPerformance\":{\"medianTimeToFirstAudioMs\":153.85,\"p90TimeToFirstAudioMs\":177.65,\"medianFirstAudioChunkMs\":115.4,\"medianEnergyOnsetOffsetMs\":25,\"progressiveAudio\":true,\"sampleCount\":84},\"performance\":{\"medianCharactersPerSecond\":169.42}}]\n"])</script>`
+	aaSTTOfflineHTML := `<script>self.__next_f.push([1,"2:[{\"id\":\"2\",\"name\":\"Scribe v3, ElevenLabs\",\"defaultSelectedApi\":true,\"aaWerIndex\":0.018711,\"host\":{\"slug\":\"elevenlabs\"},\"model\":{\"name\":\"Scribe v3\",\"releaseDate\":\"2026-10-10\",\"creator\":{\"slug\":\"elevenlabs\"}},\"performance\":{\"medianSpeedFactor\":107.46}}]\n"])</script>`
+	aaSTTStreamHTML := `<script>self.__next_f.push([1,"3:[{\"id\":\"3\",\"name\":\"Qwen Audio 3.1 ASR Flash Message Streaming\",\"aaWerStreamingIndex\":0.018709,\"timeToFirstPartialTranscriptSeconds\":0.2106,\"timeToFinalTranscriptSeconds\":0.793,\"host\":{\"slug\":\"alibaba_cloud\"},\"model\":{\"name\":\"Qwen Audio 3.1 ASR Flash Message Streaming\",\"creator\":{\"slug\":\"alibaba\"}}}]\n"])</script>`
+	covalTTSHTML := `<script>self.__next_f.push([1,"{\"provider\":\"elevenlabs\",\"model\":\"eleven_v4\",\"metric_type\":\"TTFA\",\"avg_value\":241.4,\"p50\":220,\"p90\":236.2,\"sample_count\":48,\"insufficient_samples\":false}{\"provider\":\"elevenlabs\",\"model\":\"eleven_v4\",\"metric_type\":\"WER\",\"avg_value\":1.714,\"p50\":\"$NaN\",\"sample_count\":660,\"insufficient_samples\":false}{\"provider\":\"alibaba\",\"model\":\"qwen3-tts-flash-realtime\",\"metric_type\":\"TTFA\",\"avg_value\":185.2,\"p50\":180.5,\"p90\":205.1,\"sample_count\":48,\"insufficient_samples\":false}"])</script>`
+	covalSTTHTML := `<script>self.__next_f.push([1,"{\"provider\":\"elevenlabs\",\"model\":\"scribe_v3_live\",\"metric_type\":\"TTFS\",\"avg_value\":0.075,\"p50\":0.088,\"p90\":0.103,\"sample_count\":48,\"insufficient_samples\":false}{\"provider\":\"elevenlabs\",\"model\":\"scribe_v3_live\",\"metric_type\":\"TTFT\",\"avg_value\":0.31,\"p50\":0.32,\"sample_count\":48,\"insufficient_samples\":false}{\"provider\":\"elevenlabs\",\"model\":\"scribe_v3_live\",\"metric_type\":\"WER\",\"avg_value\":2.65,\"p50\":\"$NaN\",\"sample_count\":1200,\"insufficient_samples\":false}"])</script>`
+
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/aa-tts":
+			_, _ = w.Write([]byte(aaTTSHTML))
+		case "/aa-stt":
+			_, _ = w.Write([]byte(aaSTTOfflineHTML))
+		case "/aa-stt-streaming":
+			_, _ = w.Write([]byte(aaSTTStreamHTML))
+		case "/coval-tts":
+			_, _ = w.Write([]byte(covalTTSHTML))
+		case "/coval-stt":
+			_, _ = w.Write([]byte(covalSTTHTML))
+		default:
+			w.WriteHeader(404)
+		}
+	}))
+	defer srv.Close()
+
+	a, err := New(Config{DataDir: t.TempDir()})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer a.Close()
+
+	ev := Object{"id": "ev-bench"}
+	seed := func(sourceID, officialID, modelType, currency string, comps []Object) {
+		if _, gErr := a.store.Get("sources", sourceID); gErr == ErrNotFound {
+			_, _ = a.store.Put("sources", sourceID, Object{
+				"id": sourceID, "name": sourceID, "publisher_id": sourceID, "enabled": true, "status": "fetched",
+			}, 0)
+		}
+		ok, err := a.upsertExtractedModelAndPrice(
+			Resource{ID: sourceID, Data: Object{"publisher_id": sourceID}},
+			ev, officialID, officialID, currency, comps, Object{"model_type": modelType},
+		)
+		if err != nil || !ok {
+			t.Fatalf("seed %s/%s failed: ok=%v err=%v", sourceID, officialID, ok, err)
+		}
+	}
+
+	seed("elevenlabs", "eleven_v4", "tts", "USD", []Object{{"dimension": "input", "amount": "0.08", "unit_size": "1000", "unit": "character"}})
+	seed("elevenlabs", "scribe_v3", "asr", "USD", []Object{{"dimension": "input", "amount": "0.2", "unit_size": "1", "unit": "hour"}})
+	seed("elevenlabs", "scribe_v3_live", "asr", "USD", []Object{{"dimension": "input", "amount": "0.22", "unit_size": "1", "unit": "hour"}})
+	seed("alibaba-qwen", "qwen-audio-3.1-asr-flash-streaming", "asr", "CNY", []Object{{"dimension": "input", "amount": "6", "unit_size": "1000000", "unit": "token"}, {"dimension": "output", "amount": "4.5", "unit_size": "1000000", "unit": "token"}})
+	seed("alibaba-qwen", "qwen3-tts-flash-realtime", "tts", "CNY", []Object{{"dimension": "input", "amount": "1", "unit_size": "10000", "unit": "character"}})
+	// Also seed a regular LLM so ValidateGitHubPagesOutput has LLM exports
+	seed("openai", "gpt-5", "", "USD", []Object{{"dimension": "input", "amount": "1.25", "unit_size": "1000000", "unit": "token"}, {"dimension": "output", "amount": "10", "unit_size": "1000000", "unit": "token"}})
+
+	res := a.syncSpeechBenchmarksWithURLs(t.Context(), speechBenchmarkSourceURLs{
+		AATTS:          srv.URL + "/aa-tts",
+		AASTTOffline:   srv.URL + "/aa-stt",
+		AASTTStreaming: srv.URL + "/aa-stt-streaming",
+		CovalTTS:       srv.URL + "/coval-tts",
+		CovalSTT:       srv.URL + "/coval-stt",
+	})
+	if str(res, "status") != "ok" {
+		t.Fatalf("expected status=ok, got %+v", res)
+	}
+	if integer(res, "models_updated") != 5 {
+		t.Fatalf("expected 5 speech models updated, got %+v", res)
+	}
+
+	// Verify Open Data extraction preserves AA primary & Coval supplement cleanly without mixing
+	outDir := filepath.Join(t.TempDir(), "site")
+	summary, err := a.BuildPublicOpenDataFeed(outDir, "7.0", nil)
+	if err != nil {
+		t.Fatalf("BuildPublicOpenDataFeed failed: %v", err)
+	}
+	if summary.ModelsWithSpeechPerf != 5 {
+		t.Fatalf("expected ModelsWithSpeechPerf=5, got %d", summary.ModelsWithSpeechPerf)
+	}
+
+	rawModels, err := os.ReadFile(filepath.Join(outDir, "api", "v1", "models.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var doc struct {
+		Models []map[string]any `json:"models"`
+	}
+	if err := json.Unmarshal(rawModels, &doc); err != nil {
+		t.Fatal(err)
+	}
+	byID := map[string]map[string]any{}
+	for _, m := range doc.Models {
+		byID[str(m, "id")] = m
+	}
+
+	// eleven_v4: primary AA (ttfa_ms=153.9, elo=1234.5) + coval subobject (ttfa_ms=220) + backfilled release date
+	ev4 := byID["eleven_v4"]
+	if str(ev4, "released_at") != "2026-10-15" {
+		t.Fatalf("expected backfilled released_at=2026-10-15 on eleven_v4, got %+v", ev4)
+	}
+	ev4SP := object(ev4, "speech_performance")
+	if str(ev4SP, "source") != "artificial-analysis" || str(ev4SP, "latency_source") != "artificial-analysis" {
+		t.Fatalf("unexpected eleven_v4 speech_performance source: %+v", ev4SP)
+	}
+	if v, ok := speechFloat(ev4SP, "ttfa_ms"); !ok || v != 153.9 {
+		t.Fatalf("expected eleven_v4 AA ttfa_ms=153.9, got %+v", ev4SP)
+	}
+	if cov := object(ev4SP, "coval"); len(cov) == 0 {
+		t.Fatalf("expected coval sub-object preserved on eleven_v4: %+v", ev4SP)
+	}
+
+	// qwen3-tts-flash-realtime: Coval-only
+	qTTS := object(byID["qwen3-tts-flash-realtime"], "speech_performance")
+	if str(qTTS, "source") != "coval" || str(qTTS, "latency_source") != "coval" {
+		t.Fatalf("expected coval source on qwen3-tts-flash-realtime, got %+v", qTTS)
+	}
+
+	// scribe_v3: AA offline (wer=1.87%, speed_factor=107.5)
+	sc3 := object(byID["scribe_v3"], "speech_performance")
+	if v, _ := speechFloat(sc3, "wer_percent"); v != 1.87 {
+		t.Fatalf("expected scribe_v3 wer_percent=1.87, got %+v", sc3)
+	}
+	if v, _ := speechFloat(sc3, "speed_factor"); v != 107.5 {
+		t.Fatalf("expected scribe_v3 speed_factor=107.5, got %+v", sc3)
+	}
+
+	// scribe_v3_live: Coval streaming (final_latency_ms=88, ttfp_ms=320, streaming_wer_percent=2.65)
+	sc3L := object(byID["scribe_v3_live"], "speech_performance")
+	if v, _ := speechFloat(sc3L, "final_latency_ms"); v != 88 {
+		t.Fatalf("expected scribe_v3_live final_latency_ms=88, got %+v", sc3L)
+	}
+
+	// qwen-audio-3.1-asr-flash-streaming: AA streaming (ttfp_ms=210.6, final_latency_ms=793)
+	qASR := object(byID["qwen-audio-3.1-asr-flash-streaming"], "speech_performance")
+	if v, _ := speechFloat(qASR, "ttfp_ms"); v != 210.6 {
+		t.Fatalf("expected qwen-audio-3.1-asr-flash-streaming ttfp_ms=210.6, got %+v", qASR)
+	}
+}
+
+func TestAuditSpeechBenchmarkCoverageAgainstCatalog(t *testing.T) {
+	probeDir := os.Getenv("SPEECH_BENCH_PROBE_DIR")
+	if probeDir == "" {
+		t.Skip("set SPEECH_BENCH_PROBE_DIR to audit live probe matching against catalog.json")
+	}
+	readProbe := func(name string) string {
+		b, err := os.ReadFile(filepath.Join(probeDir, name))
+		if err != nil {
+			t.Fatalf("read probe %s: %v", name, err)
+		}
+		return string(b)
+	}
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/aa-tts":
+			_, _ = w.Write([]byte(readProbe("aa-tts.html")))
+		case "/aa-stt":
+			_, _ = w.Write([]byte(readProbe("aa-stt.html")))
+		case "/aa-stt-streaming":
+			_, _ = w.Write([]byte(readProbe("aa-stt-streaming.html")))
+		case "/coval-tts":
+			_, _ = w.Write([]byte(readProbe("coval-tts.html")))
+		case "/coval-stt":
+			_, _ = w.Write([]byte(readProbe("coval-stt.html")))
+		}
+	}))
+	defer srv.Close()
+
+	a, err := New(Config{DataDir: t.TempDir(), Sources: filepath.Join("..", "..", "data", "source-recipes.json")})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer a.Close()
+
+	res := a.syncSpeechBenchmarksWithURLs(t.Context(), speechBenchmarkSourceURLs{
+		AATTS:          srv.URL + "/aa-tts",
+		AASTTOffline:   srv.URL + "/aa-stt",
+		AASTTStreaming: srv.URL + "/aa-stt-streaming",
+		CovalTTS:       srv.URL + "/coval-tts",
+		CovalSTT:       srv.URL + "/coval-stt",
+	})
+	t.Logf("SYNC SUMMARY: %+v", res)
+
+	models, _ := a.store.List("models")
+	matched, unmatched := 0, 0
+	for _, m := range models {
+		mt := normalizeModelType(str(m.Data, "model_type"))
+		if mt != "asr" && mt != "tts" {
+			continue
+		}
+		sp := extractPublicSpeechPerformance(m.Data)
+		if len(sp) > 0 {
+			matched++
+			t.Logf("MATCH   [%s] %s / %s -> src=%s lat_src=%s ttfa=%v cps=%v elo=%v wer=%v swer=%v sf=%v ttfp=%v final=%v",
+				mt, str(m.Data, "source_id"), str(m.Data, "official_id"),
+				str(sp, "source"), str(sp, "latency_source"),
+				sp["ttfa_ms"], sp["chars_per_second"], sp["elo"],
+				sp["wer_percent"], sp["streaming_wer_percent"], sp["speed_factor"],
+				sp["ttfp_ms"], sp["final_latency_ms"])
+		} else {
+			unmatched++
+		}
+	}
+	t.Logf("TOTAL matched=%d unmatched=%d", matched, unmatched)
+}

@@ -1251,7 +1251,7 @@ func (a *App) LoadPreviousCatalogSnapshot(prevCatalogPath string) error {
 				data := clone(r.Data)
 				if profs := object(data, "capability_profiles"); len(profs) > 0 {
 					for pk := range profs {
-						if strings.HasPrefix(pk, "performance:") {
+						if strings.HasPrefix(pk, "performance:") || strings.HasPrefix(pk, "speech_performance:") {
 							delete(profs, pk)
 						}
 					}
@@ -1448,7 +1448,7 @@ func (a *App) restoreSourceFromPreviousSnapshot(sourceID string) int {
 		modelData := clone(pm.Data)
 		if profs := object(modelData, "capability_profiles"); len(profs) > 0 {
 			for pk := range profs {
-				if strings.HasPrefix(pk, "performance:") {
+				if strings.HasPrefix(pk, "performance:") || strings.HasPrefix(pk, "speech_performance:") {
 					delete(profs, pk)
 				}
 			}
@@ -1637,6 +1637,9 @@ func (a *App) RefreshPublicSources(ctx context.Context) Object {
 		}
 	}
 
+	// Sync public TTS/ASR latency, speed, WER & Elo leaderboards (Artificial Analysis & Coval, no API key required).
+	speechBench := a.SyncSpeechBenchmarks(ctx)
+
 	coverageGaps := a.summarizeOpenRouterCoverageGaps()
 
 	sort.Strings(failed)
@@ -1651,6 +1654,7 @@ func (a *App) RefreshPublicSources(ctx context.Context) Object {
 		"capabilities_succeeded":   capSucceeded,
 		"capabilities_failed":      capFailed,
 		"openrouter_specs_updated": orSpecsEnriched,
+		"speech_benchmarks":        speechBench,
 		"openrouter_coverage_gaps": coverageGaps,
 	}
 	if len(restoredFromPrev) > 0 {
@@ -1759,6 +1763,9 @@ func renderGitHubPagesIndexHTML(v1Base, v1Official, v1Active, hybrid, classicRat
 	odPerf := 0
 	odASR := 0
 	odTTS := 0
+	odActiveLLM := 0
+	odTotalLLM := 0
+	odSpeechPerf := 0
 	if openData != nil {
 		odOfficial = openData.OfficialModels
 		odActive = openData.ActiveOfficialCount
@@ -1768,6 +1775,15 @@ func renderGitHubPagesIndexHTML(v1Base, v1Official, v1Active, hybrid, classicRat
 		odPerf = openData.ModelsWithPerf
 		odASR = openData.ActiveASRModels
 		odTTS = openData.ActiveTTSModels
+		odActiveLLM = openData.ActiveOfficialCount - openData.ActiveASRModels - openData.ActiveTTSModels
+		odTotalLLM = openData.OfficialModels - openData.ASRModels - openData.TTSModels
+		odSpeechPerf = openData.ModelsWithSpeechPerf
+		if odActiveLLM < 0 {
+			odActiveLLM = 0
+		}
+		if odTotalLLM < 0 {
+			odTotalLLM = 0
+		}
 	}
 	raw, err := pagesAssetsFS.ReadFile("pages_assets/site/index.html")
 	if err != nil {
@@ -1778,9 +1794,12 @@ func renderGitHubPagesIndexHTML(v1Base, v1Official, v1Active, hybrid, classicRat
 		"__FX_RATE__", fx,
 		"__ACTIVE_OFFICIAL__", strconv.Itoa(odActive),
 		"__TOTAL_OFFICIAL__", strconv.Itoa(odOfficial),
+		"__ACTIVE_LLM__", strconv.Itoa(odActiveLLM),
+		"__TOTAL_LLM__", strconv.Itoa(odTotalLLM),
 		"__VENDOR_COUNT__", strconv.Itoa(odVendors),
 		"__SPECS_COUNT__", strconv.Itoa(odSpecs),
 		"__PERF_COUNT__", strconv.Itoa(odPerf),
+		"__SPEECH_PERF_COUNT__", strconv.Itoa(odSpeechPerf),
 		"__CHANNEL_COUNT__", strconv.Itoa(odChannel),
 		"__OFFPEAK_COUNT__", strconv.Itoa(v1Base.OffpeakCount),
 		"__ASR_COUNT__", strconv.Itoa(odASR),
@@ -1913,9 +1932,10 @@ func (a *App) BuildGitHubPagesSiteWithReport(outDir string, cnyPerUSDOverride st
 			"active_only":             v1Active.TotalModels,
 			"open_data_official":      openData.OfficialModels,
 			"open_data_channels":      openData.ChannelModels,
-			"open_data_with_specs":    openData.ModelsWithSpecs,
-			"open_data_with_perf":     openData.ModelsWithPerf,
-			"open_data_tts":           openData.TTSModels,
+			"open_data_with_specs":       openData.ModelsWithSpecs,
+			"open_data_with_perf":        openData.ModelsWithPerf,
+			"open_data_with_speech_perf": openData.ModelsWithSpeechPerf,
+			"open_data_tts":              openData.TTSModels,
 			"open_data_asr":           openData.ASRModels,
 			"open_data_vendor_shards": openData.VendorCount,
 		},
