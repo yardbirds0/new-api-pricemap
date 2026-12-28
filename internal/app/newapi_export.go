@@ -1763,6 +1763,10 @@ func renderGitHubPagesIndexHTML(v1Base, v1Official, v1Active, hybrid, classicRat
 	odPerf := 0
 	odASR := 0
 	odTTS := 0
+	odTotalASR := 0
+	odTotalTTS := 0
+	odChannelASR := 0
+	odChannelTTS := 0
 	odActiveLLM := 0
 	odTotalLLM := 0
 	odSpeechPerf := 0
@@ -1775,14 +1779,18 @@ func renderGitHubPagesIndexHTML(v1Base, v1Official, v1Active, hybrid, classicRat
 		odPerf = openData.ModelsWithPerf
 		odASR = openData.ActiveASRModels
 		odTTS = openData.ActiveTTSModels
-		odActiveLLM = openData.ActiveOfficialCount - openData.ActiveASRModels - openData.ActiveTTSModels
-		odTotalLLM = openData.OfficialModels - openData.ASRModels - openData.TTSModels
+		odTotalASR = openData.ASRModels
+		odTotalTTS = openData.TTSModels
+		odChannelASR = openData.ChannelASRModels
+		odChannelTTS = openData.ChannelTTSModels
+		odActiveLLM = openData.ActiveLLMModels
+		odTotalLLM = openData.LLMModels
 		odSpeechPerf = openData.ModelsWithSpeechPerf
-		if odActiveLLM < 0 {
-			odActiveLLM = 0
+		if odActiveLLM == 0 && openData.ActiveOfficialCount > openData.ActiveASRModels+openData.ActiveTTSModels {
+			odActiveLLM = openData.ActiveOfficialCount - openData.ActiveASRModels - openData.ActiveTTSModels
 		}
-		if odTotalLLM < 0 {
-			odTotalLLM = 0
+		if odTotalLLM == 0 && openData.OfficialModels > openData.ASRModels+openData.TTSModels {
+			odTotalLLM = openData.OfficialModels - openData.ASRModels - openData.TTSModels
 		}
 	}
 	raw, err := pagesAssetsFS.ReadFile("pages_assets/site/index.html")
@@ -1804,6 +1812,10 @@ func renderGitHubPagesIndexHTML(v1Base, v1Official, v1Active, hybrid, classicRat
 		"__OFFPEAK_COUNT__", strconv.Itoa(v1Base.OffpeakCount),
 		"__ASR_COUNT__", strconv.Itoa(odASR),
 		"__TTS_COUNT__", strconv.Itoa(odTTS),
+		"__TOTAL_ASR__", strconv.Itoa(odTotalASR),
+		"__TOTAL_TTS__", strconv.Itoa(odTotalTTS),
+		"__CHANNEL_ASR__", strconv.Itoa(odChannelASR),
+		"__CHANNEL_TTS__", strconv.Itoa(odChannelTTS),
 		"__V1_BASE_TOTAL__", strconv.Itoa(v1Base.TotalModels),
 		"__V1_ACTIVE_TOTAL__", strconv.Itoa(v1Active.TotalModels),
 		"__HYBRID_TOTAL__", strconv.Itoa(hybrid.TotalModels),
@@ -1918,26 +1930,38 @@ func (a *App) BuildGitHubPagesSiteWithReport(outDir string, cnyPerUSDOverride st
 			"meta":          "/api/v1/meta.json",
 			"models":        "/api/v1/models.json",
 			"models_active": "/api/v1/models-active.json",
+			"llm":           "/api/v1/llm.json",
+			"llm_active":    "/api/v1/llm-active.json",
+			"asr":           "/api/v1/asr.json",
+			"asr_active":    "/api/v1/asr-active.json",
+			"tts":           "/api/v1/tts.json",
+			"tts_active":    "/api/v1/tts-active.json",
 			"channels":      "/api/v1/channels.json",
 			"calendars":     "/api/v1/calendars.json",
 			"pricing_csv":   "/api/v1/pricing.csv",
 			"pricing_md":    "/PRICING.md",
 		},
 		"counts": Object{
-			"total_models":            v1Base.TotalModels,
-			"official_count":          v1Base.OfficialCount,
-			"channel_count":           v1Base.ChannelCount,
-			"legacy_count":            v1Base.LegacyCount,
-			"offpeak_count":           v1Base.OffpeakCount,
-			"active_only":             v1Active.TotalModels,
-			"open_data_official":      openData.OfficialModels,
-			"open_data_channels":      openData.ChannelModels,
+			"total_models":               v1Base.TotalModels,
+			"official_count":             v1Base.OfficialCount,
+			"channel_count":              v1Base.ChannelCount,
+			"legacy_count":               v1Base.LegacyCount,
+			"offpeak_count":              v1Base.OffpeakCount,
+			"active_only":                v1Active.TotalModels,
+			"open_data_official":         openData.OfficialModels,
+			"open_data_llm":              openData.LLMModels,
+			"open_data_active_llm":       openData.ActiveLLMModels,
+			"open_data_channels":         openData.ChannelModels,
+			"open_data_channel_asr":      openData.ChannelASRModels,
+			"open_data_channel_tts":      openData.ChannelTTSModels,
 			"open_data_with_specs":       openData.ModelsWithSpecs,
 			"open_data_with_perf":        openData.ModelsWithPerf,
 			"open_data_with_speech_perf": openData.ModelsWithSpeechPerf,
 			"open_data_tts":              openData.TTSModels,
-			"open_data_asr":           openData.ASRModels,
-			"open_data_vendor_shards": openData.VendorCount,
+			"open_data_asr":              openData.ASRModels,
+			"open_data_active_tts":       openData.ActiveTTSModels,
+			"open_data_active_asr":       openData.ActiveASRModels,
+			"open_data_vendor_shards":    openData.VendorCount,
 		},
 	}
 	if err := writeFormattedJSONFile(filepath.Join(outDir, "api", "newapi", "manifest.json"), manifest); err != nil {
@@ -2020,6 +2044,12 @@ func writeCloudflarePagesFiles(outDir string) error {
     pathname === "/api/v1/meta.json" ||
     pathname === "/api/v1/models.json" ||
     pathname === "/api/v1/models-active.json" ||
+    pathname === "/api/v1/llm.json" ||
+    pathname === "/api/v1/llm-active.json" ||
+    pathname === "/api/v1/asr.json" ||
+    pathname === "/api/v1/asr-active.json" ||
+    pathname === "/api/v1/tts.json" ||
+    pathname === "/api/v1/tts-active.json" ||
     pathname === "/api/v1/channels.json" ||
     pathname === "/api/v1/calendars.json" ||
     pathname === "/api/v1/pricing.csv" ||

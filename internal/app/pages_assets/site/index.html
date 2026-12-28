@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" /> <!-- taste-skill-ignore: IBM Plex Mono for literal model IDs and API URLs -->
-  <link rel="stylesheet" href="./site/app.css?v=10" />
+  <link rel="stylesheet" href="./site/app.css?v=11" />
 </head>
 <body>
   <div class="shell">
@@ -142,7 +142,7 @@
                 </svg>
                 <span data-i18n="nav.api">开放接口 &amp; New API</span>
               </span>
-              <span class="nav-count num">12</span>
+              <span class="nav-count num">19</span>
             </button>
           </nav>
         </div>
@@ -386,24 +386,24 @@
                 <div class="kpi-v">__ACTIVE_OFFICIAL__ / __TOTAL_OFFICIAL__</div>
               </div>
               <div class="kpi-cell">
-                <div class="kpi-k" data-i18n="kpi.vendors">覆盖原厂厂商</div>
-                <div class="kpi-v">__VENDOR_COUNT__</div>
+                <div class="kpi-k" data-i18n="kpi.speech">在售 ASR / TTS</div>
+                <div class="kpi-v">__ASR_COUNT__ / __TTS_COUNT__</div>
               </div>
               <div class="kpi-cell">
-                <div class="kpi-k" data-i18n="kpi.specs">含规格与能力</div>
-                <div class="kpi-v">__SPECS_COUNT__</div>
+                <div class="kpi-k" data-i18n="kpi.speechPerf">语音基准实测</div>
+                <div class="kpi-v">__SPEECH_PERF_COUNT__</div>
               </div>
               <div class="kpi-cell">
                 <div class="kpi-k" data-i18n="kpi.perf">AA v3 实测性能</div>
                 <div class="kpi-v">__PERF_COUNT__</div>
               </div>
               <div class="kpi-cell">
-                <div class="kpi-k" data-i18n="kpi.channels">渠道参考模型</div>
-                <div class="kpi-v">__CHANNEL_COUNT__</div>
+                <div class="kpi-k" data-i18n="kpi.vendors">覆盖原厂厂商</div>
+                <div class="kpi-v">__VENDOR_COUNT__</div>
               </div>
               <div class="kpi-cell">
-                <div class="kpi-k" data-i18n="kpi.offpeak">峰谷分时模型</div>
-                <div class="kpi-v">__OFFPEAK_COUNT__</div>
+                <div class="kpi-k" data-i18n="kpi.channels">渠道参考模型</div>
+                <div class="kpi-v">__CHANNEL_COUNT__</div>
               </div>
             </div>
 
@@ -413,7 +413,7 @@
                 <h2 data-i18n="api.sec1Title">一、通用开放数据接口（Open Data）</h2>
               </div>
               <p class="api-section-desc" data-i18n="api.sec1Desc">
-                金额均为每 1M tokens 十进制字符串，同时含原币种与 USD 折算价；未知字段严格省略不填 0；原厂官方价与第三方渠道价分文件隔离。
+                金额均为十进制字符串并同时提供原币种与 USD 折算价（LLM 按每 1M tokens，ASR/TTS 按原厂真实时长/字符/字节/Token 口径并附小时或百万字符折算价）；未知字段严格省略不填 0；原厂官方价与第三方渠道价分字段或分文件严格隔离。
               </p>
 
               <div class="ep-grid">
@@ -436,7 +436,7 @@
                     <div class="ep-top">
                       <span class="ep-title-group"><span class="ep-tag accent" data-i18n="tag.recommended">推荐</span><span class="ep-name" data-i18n="ep.active.name">仅在售官方模型（models-active.json）</span></span>
                     </div>
-                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.active.desc" data-count="__ACTIVE_OFFICIAL__">共 __ACTIVE_OFFICIAL__ 个在售原厂模型，排除已下架历史旧模型，适合生产拉取。</p>
+                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.active.desc" data-count="__ACTIVE_OFFICIAL__">共 __ACTIVE_OFFICIAL__ 个在售原厂模型（含 LLM + ASR + TTS），排除历史旧模型，适合全量生产拉取。</p>
                   </div>
                   <div class="url-join">
                     <code class="mono" data-rel="api/v1/models-active.json">/api/v1/models-active.json</code>
@@ -445,12 +445,96 @@
                   </div>
                 </div>
 
+                <div class="ep-item ep-featured">
+                  <div>
+                    <div class="ep-top">
+                      <span class="ep-title-group"><span class="ep-tag teal">ASR</span><span class="ep-name" data-i18n="ep.asr.name">语音识别专用接口（asr-active / asr.json）</span></span>
+                    </div>
+                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.asr.desc" data-count="__ASR_COUNT__" data-count2="__TOTAL_ASR__" data-count3="__CHANNEL_ASR__">在售 __ASR_COUNT__ / 全部 __TOTAL_ASR__ 个官方 ASR，asr.json 另附 __CHANNEL_ASR__ 条渠道价（独立 channels 字段）及延迟/WER 实测。</p>
+                  </div>
+                  <div style="display:grid;gap:6px;">
+                    <div class="url-join">
+                      <code class="mono" data-rel="api/v1/asr-active.json">/api/v1/asr-active.json</code>
+                      <a class="url-open" data-rel-href="api/v1/asr-active.json" href="./api/v1/asr-active.json" target="_blank" rel="noopener" data-i18n="btn.open">打开</a>
+                      <button type="button" data-copy-url data-i18n="btn.copy">复制</button>
+                    </div>
+                    <div class="url-join">
+                      <code class="mono" data-rel="api/v1/asr.json">/api/v1/asr.json</code>
+                      <a class="url-open" data-rel-href="api/v1/asr.json" href="./api/v1/asr.json" target="_blank" rel="noopener" data-i18n="btn.open">打开</a>
+                      <button type="button" data-copy-url data-i18n="btn.copy">复制</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="ep-item ep-featured">
+                  <div>
+                    <div class="ep-top">
+                      <span class="ep-title-group"><span class="ep-tag teal">TTS</span><span class="ep-name" data-i18n="ep.tts.name">语音合成专用接口（tts-active / tts.json）</span></span>
+                    </div>
+                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.tts.desc" data-count="__TTS_COUNT__" data-count2="__TOTAL_TTS__" data-count3="__CHANNEL_TTS__">在售 __TTS_COUNT__ / 全部 __TOTAL_TTS__ 个官方 TTS，tts.json 另附 __CHANNEL_TTS__ 条渠道价（独立 channels 字段）及 TTFA/Elo 实测。</p>
+                  </div>
+                  <div style="display:grid;gap:6px;">
+                    <div class="url-join">
+                      <code class="mono" data-rel="api/v1/tts-active.json">/api/v1/tts-active.json</code>
+                      <a class="url-open" data-rel-href="api/v1/tts-active.json" href="./api/v1/tts-active.json" target="_blank" rel="noopener" data-i18n="btn.open">打开</a>
+                      <button type="button" data-copy-url data-i18n="btn.copy">复制</button>
+                    </div>
+                    <div class="url-join">
+                      <code class="mono" data-rel="api/v1/tts.json">/api/v1/tts.json</code>
+                      <a class="url-open" data-rel-href="api/v1/tts.json" href="./api/v1/tts.json" target="_blank" rel="noopener" data-i18n="btn.open">打开</a>
+                      <button type="button" data-copy-url data-i18n="btn.copy">复制</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="ep-item">
+                  <div>
+                    <div class="ep-top">
+                      <span class="ep-title-group"><span class="ep-tag accent">LLM</span><span class="ep-name" data-i18n="ep.llm.name">纯大模型专用接口（llm-active / llm.json）</span></span>
+                    </div>
+                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.llm.desc" data-count="__ACTIVE_LLM__" data-count2="__TOTAL_LLM__">在售 __ACTIVE_LLM__ / 全部 __TOTAL_LLM__ 个纯 LLM 官方条目（已排除 ASR / TTS），免过滤直接消费。</p>
+                  </div>
+                  <div style="display:grid;gap:6px;">
+                    <div class="url-join">
+                      <code class="mono" data-rel="api/v1/llm-active.json">/api/v1/llm-active.json</code>
+                      <a class="url-open" data-rel-href="api/v1/llm-active.json" href="./api/v1/llm-active.json" target="_blank" rel="noopener" data-i18n="btn.open">打开</a>
+                      <button type="button" data-copy-url data-i18n="btn.copy">复制</button>
+                    </div>
+                    <div class="url-join">
+                      <code class="mono" data-rel="api/v1/llm.json">/api/v1/llm.json</code>
+                      <a class="url-open" data-rel-href="api/v1/llm.json" href="./api/v1/llm.json" target="_blank" rel="noopener" data-i18n="btn.open">打开</a>
+                      <button type="button" data-copy-url data-i18n="btn.copy">复制</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="ep-item">
+                  <div>
+                    <div class="ep-top">
+                      <span class="ep-title-group"><span class="ep-tag">EXPORT</span><span class="ep-name" data-i18n="ep.export.name">表格与可读文档（CSV / Markdown）</span></span>
+                    </div>
+                    <p class="ep-desc" style="margin-top:6px;" data-i18n="ep.export.desc">含全部模态价格、规格与语音实测列，适合 Excel 分析或直接投喂 AI Agent / RAG。</p>
+                  </div>
+                  <div style="display:grid;gap:6px;">
+                    <div class="url-join">
+                      <code class="mono" data-rel="api/v1/pricing.csv">/api/v1/pricing.csv</code>
+                      <a class="url-open" data-rel-href="api/v1/pricing.csv" href="./api/v1/pricing.csv" target="_blank" rel="noopener" data-i18n="btn.download">下载</a>
+                      <button type="button" data-copy-url data-i18n="btn.copy">复制</button>
+                    </div>
+                    <div class="url-join">
+                      <code class="mono" data-rel="PRICING.md">/PRICING.md</code>
+                      <a class="url-open" data-rel-href="PRICING.md" href="./PRICING.md" target="_blank" rel="noopener" data-i18n="btn.open">打开</a>
+                      <button type="button" data-copy-url data-i18n="btn.copy">复制</button>
+                    </div>
+                  </div>
+                </div>
+
                 <div class="ep-item">
                   <div>
                     <div class="ep-top">
                       <span class="ep-title-group"><span class="ep-tag">FULL</span><span class="ep-name" data-i18n="ep.full.name">全部官方模型总表（models.json）</span></span>
                     </div>
-                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.full.desc" data-count="__TOTAL_OFFICIAL__">共 __TOTAL_OFFICIAL__ 个原厂官方模型，含历史归档、分时规则与 AA v3 实测。</p>
+                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.full.desc" data-count="__TOTAL_OFFICIAL__">共 __TOTAL_OFFICIAL__ 个原厂官方模型（含 LLM + ASR + TTS、历史归档与 AA/Coval 实测）。</p>
                   </div>
                   <div class="url-join">
                     <code class="mono" data-rel="api/v1/models.json">/api/v1/models.json</code>
@@ -464,7 +548,7 @@
                     <div class="ep-top">
                       <span class="ep-title-group"><span class="ep-tag">CHANNEL</span><span class="ep-name" data-i18n="ep.channels.name">第三方渠道参考价（channels.json）</span></span>
                     </div>
-                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.channels.desc" data-count="__CHANNEL_COUNT__">共 __CHANNEL_COUNT__ 条聚合商/渠道报价（OpenRouter、DeepInfra、SiliconFlow 等）。</p>
+                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.channels.desc" data-count="__CHANNEL_COUNT__">共 __CHANNEL_COUNT__ 条聚合商/渠道报价（OpenRouter、DeepInfra、SiliconFlow、Together 等）。</p>
                   </div>
                   <div class="url-join">
                     <code class="mono" data-rel="api/v1/channels.json">/api/v1/channels.json</code>
@@ -477,7 +561,7 @@
                   <div class="ep-top">
                     <div>
                       <span class="ep-title-group"><span class="ep-tag teal">SHARD</span><span class="ep-name" data-i18n="ep.shard.name">按原厂分片（vendors/{vendor}.json）</span></span>
-                      <p class="ep-desc" style="margin-top:4px;" data-i18n-tpl="ep.shard.desc" data-count="__VENDOR_COUNT__">按需仅拉取单个原厂的轻量 JSON 分片（全部 __VENDOR_COUNT__ 家厂商可选）。</p>
+                      <p class="ep-desc" style="margin-top:4px;" data-i18n-tpl="ep.shard.desc" data-count="__VENDOR_COUNT__">按需仅拉取单个原厂的轻量 JSON 分片（全部 __VENDOR_COUNT__ 家厂商可选，含 ElevenLabs、Deepgram、AssemblyAI 等）。</p>
                     </div>
                     <!-- Custom Popover Vendor Shard Selector -->
                     <div id="vendor-cselect" class="cselect">
@@ -495,38 +579,15 @@
                   </div>
                 </div>
 
-                <div class="ep-item">
-                  <div>
-                    <div class="ep-top">
-                      <span class="ep-title-group"><span class="ep-tag">CALENDAR</span><span class="ep-name" data-i18n="ep.cal.name">法定节假日日历（calendars.json）</span></span>
-                    </div>
-                    <p class="ep-desc" style="margin-top:6px;" data-i18n="ep.cal.desc">用于解析分时定价中的 exclude_holidays 节假日豁免规则。</p>
+                <div class="ep-item ep-wide">
+                  <div class="ep-top">
+                    <span class="ep-title-group"><span class="ep-tag">CALENDAR</span><span class="ep-name" data-i18n="ep.cal.name">法定节假日日历（calendars.json）</span></span>
+                    <span class="ep-desc" data-i18n="ep.cal.desc">用于解析分时定价中的 exclude_holidays 节假日豁免规则。</span>
                   </div>
                   <div class="url-join">
                     <code class="mono" data-rel="api/v1/calendars.json">/api/v1/calendars.json</code>
                     <a class="url-open" data-rel-href="api/v1/calendars.json" href="./api/v1/calendars.json" target="_blank" rel="noopener" data-i18n="btn.open">打开</a>
                     <button type="button" data-copy-url data-i18n="btn.copy">复制</button>
-                  </div>
-                </div>
-
-                <div class="ep-item">
-                  <div>
-                    <div class="ep-top">
-                      <span class="ep-title-group"><span class="ep-tag">EXPORT</span><span class="ep-name" data-i18n="ep.export.name">表格与可读文档（CSV / Markdown）</span></span>
-                    </div>
-                    <p class="ep-desc" style="margin-top:6px;" data-i18n="ep.export.desc">适合 Excel 直接分析，或直接投喂 AI Agent / RAG 知识库。</p>
-                  </div>
-                  <div style="display:grid;gap:6px;">
-                    <div class="url-join">
-                      <code class="mono" data-rel="api/v1/pricing.csv">/api/v1/pricing.csv</code>
-                      <a class="url-open" data-rel-href="api/v1/pricing.csv" href="./api/v1/pricing.csv" target="_blank" rel="noopener" data-i18n="btn.download">下载</a>
-                      <button type="button" data-copy-url data-i18n="btn.copy">复制</button>
-                    </div>
-                    <div class="url-join">
-                      <code class="mono" data-rel="PRICING.md">/PRICING.md</code>
-                      <a class="url-open" data-rel-href="PRICING.md" href="./PRICING.md" target="_blank" rel="noopener" data-i18n="btn.open">打开</a>
-                      <button type="button" data-copy-url data-i18n="btn.copy">复制</button>
-                    </div>
                   </div>
                 </div>
               </div>
@@ -551,6 +612,9 @@
               <div class="api-section-head">
                 <h2 data-i18n="api.sec2Title">二、New API「获取上游价格 → 选择价格来源」专用接口</h2>
               </div>
+              <p class="api-section-desc" data-i18n="api.sec2Desc">
+                仅导出 LLM 大模型倍率与分时表达式（已自动排除全部 TTS / ASR 语音模型）；语音识别与语音合成数据请从上方 /api/v1/asr*.json 与 /api/v1/tts*.json 拉取。
+              </p>
               <div class="guide-card">
                 <div class="guide-row">
                   <span class="step-num num">1</span>
@@ -705,6 +769,6 @@
   <!-- Floating Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="./site/app.js?v=10"></script>
+  <script src="./site/app.js?v=11"></script>
 </body>
 </html>

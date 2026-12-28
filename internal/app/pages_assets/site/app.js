@@ -176,29 +176,37 @@
       "footer.showAll": "显示全部",
       "aria.apiSection": "开放数据接口与 New API 接入",
       "kpi.official": "在售 / 全部官方",
+      "kpi.speech": "在售 ASR / TTS",
+      "kpi.speechPerf": "语音基准实测",
       "kpi.vendors": "覆盖原厂厂商",
       "kpi.specs": "含规格与能力",
       "kpi.perf": "AA v3 实测性能",
       "kpi.channels": "渠道参考模型",
       "kpi.offpeak": "峰谷分时模型",
       "api.sec1Title": "一、通用开放数据接口（Open Data）",
-      "api.sec1Desc": "金额均为每 1M tokens 十进制字符串，同时含原币种与 USD 折算价；未知字段严格省略不填 0；原厂官方价与第三方渠道价分文件隔离。",
+      "api.sec1Desc": "金额均为十进制字符串并同时提供原币种与 USD 折算价（LLM 按每 1M tokens，ASR/TTS 按原厂真实时长/字符/字节/Token 口径并附小时或百万字符折算价）；未知字段严格省略不填 0；原厂官方价与第三方渠道价分字段或分文件严格隔离。",
       "ep.meta.name": "元数据与 SHA256 校验索引",
       "ep.meta.desc": "构建时间、汇率、{n} 家厂商分片目录及各文件 SHA256 校验和。",
       "tag.recommended": "推荐",
       "ep.active.name": "仅在售官方模型（models-active.json）",
-      "ep.active.desc": "共 {n} 个在售原厂模型，排除已下架历史旧模型，适合生产拉取。",
+      "ep.active.desc": "共 {n} 个在售原厂模型（含 LLM + ASR + TTS），排除历史旧模型，适合全量生产拉取。",
+      "ep.asr.name": "语音识别专用接口（asr-active / asr.json）",
+      "ep.asr.desc": "在售 {n} / 全部 {n2} 个官方 ASR，asr.json 另附 {n3} 条渠道价（独立 channels 字段）及延迟/WER 实测。",
+      "ep.tts.name": "语音合成专用接口（tts-active / tts.json）",
+      "ep.tts.desc": "在售 {n} / 全部 {n2} 个官方 TTS，tts.json 另附 {n3} 条渠道价（独立 channels 字段）及 TTFA/Elo 实测。",
+      "ep.llm.name": "纯大模型专用接口（llm-active / llm.json）",
+      "ep.llm.desc": "在售 {n} / 全部 {n2} 个纯 LLM 官方条目（已排除 ASR / TTS），免过滤直接消费。",
       "ep.full.name": "全部官方模型总表（models.json）",
-      "ep.full.desc": "共 {n} 个原厂官方模型，含历史归档、分时规则与 AA v3 实测。",
+      "ep.full.desc": "共 {n} 个原厂官方模型（含 LLM + ASR + TTS、历史归档与 AA/Coval 实测）。",
       "ep.channels.name": "第三方渠道参考价（channels.json）",
-      "ep.channels.desc": "共 {n} 条聚合商/渠道报价（OpenRouter、DeepInfra、SiliconFlow 等）。",
+      "ep.channels.desc": "共 {n} 条聚合商/渠道报价（OpenRouter、DeepInfra、SiliconFlow、Together 等）。",
       "ep.shard.name": "按原厂分片（vendors/{vendor}.json）",
-      "ep.shard.desc": "按需仅拉取单个原厂的轻量 JSON 分片（全部 {n} 家厂商可选）。",
+      "ep.shard.desc": "按需仅拉取单个原厂的轻量 JSON 分片（全部 {n} 家厂商可选，含 ElevenLabs、Deepgram、AssemblyAI 等）。",
       "aria.vendorShard": "选择原厂分片",
       "ep.cal.name": "法定节假日日历（calendars.json）",
       "ep.cal.desc": "用于解析分时定价中的 exclude_holidays 节假日豁免规则。",
       "ep.export.name": "表格与可读文档（CSV / Markdown）",
-      "ep.export.desc": "适合 Excel 直接分析，或直接投喂 AI Agent / RAG 知识库。",
+      "ep.export.desc": "含全部模态价格、规格与语音实测列，适合 Excel 分析或直接投喂 AI Agent / RAG。",
       "btn.open": "打开",
       "btn.download": "下载",
       "btn.copy": "复制",
@@ -206,6 +214,7 @@
       "aria.codeLang": "拉取示例语言",
       "btn.copyCode": "复制代码",
       "api.sec2Title": "二、New API「获取上游价格 → 选择价格来源」专用接口",
+      "api.sec2Desc": "仅导出 LLM 大模型倍率与分时表达式（已自动排除全部 TTS / ASR 语音模型）；语音识别与语音合成数据请从上方 /api/v1/asr*.json 与 /api/v1/tts*.json 拉取。",
       "tag.recV1": "推荐 V1",
       "ep.v1base.name": "纯原厂 v1 计费表达式预设",
       "ep.v1base.desc": "共 {n} 个原厂模型，完整支持峰谷分时与节假日规则。",
@@ -341,29 +350,37 @@
       "footer.showAll": "Show all",
       "aria.apiSection": "Open Data APIs and New API integration",
       "kpi.official": "Active / Official",
+      "kpi.speech": "Active ASR / TTS",
+      "kpi.speechPerf": "Speech Benchmarks",
       "kpi.vendors": "Official Vendors",
       "kpi.specs": "With Specs",
       "kpi.perf": "AA v3 Bench",
       "kpi.channels": "Channel Quotes",
       "kpi.offpeak": "Off-Peak Models",
       "api.sec1Title": "1. Open Data Endpoints",
-      "api.sec1Desc": "All prices are decimal strings per 1M tokens in both native currency and USD; unknown fields are omitted (never zero); official and third-party channel prices are strictly isolated.",
+      "api.sec1Desc": "All prices are decimal strings in both native currency and USD (per 1M tokens for LLMs; native duration/char/byte/token units plus normalized per-hour or per-1M-char rates for ASR/TTS); unknown fields are omitted (never zero); official and third-party channel quotes are strictly isolated.",
       "ep.meta.name": "Metadata & SHA256 Index",
       "ep.meta.desc": "Build timestamp, FX rate, {n} vendor shards directory, and SHA256 checksums.",
       "tag.recommended": "POPULAR",
       "ep.active.name": "Active Official Models (models-active.json)",
-      "ep.active.desc": "{n} active official models, excluding retired legacy entries — ideal for production sync.",
+      "ep.active.desc": "{n} active official models (LLM + ASR + TTS), excluding legacy entries — ideal for full production sync.",
+      "ep.asr.name": "Speech-to-Text ASR (asr-active / asr.json)",
+      "ep.asr.desc": "{n} active / {n2} total official ASR models; asr.json also includes {n3} isolated channel quotes & latency/WER benchmarks.",
+      "ep.tts.name": "Text-to-Speech TTS (tts-active / tts.json)",
+      "ep.tts.desc": "{n} active / {n2} total official TTS models; tts.json also includes {n3} isolated channel quotes & TTFA/Elo benchmarks.",
+      "ep.llm.name": "LLM-Only Feed (llm-active / llm.json)",
+      "ep.llm.desc": "{n} active / {n2} total pure LLM official models (excludes ASR & TTS) for zero-filtering consumption.",
       "ep.full.name": "Full Official Catalog (models.json)",
-      "ep.full.desc": "{n} official models including legacy archives, off-peak rules, and AA v3 benchmarks.",
+      "ep.full.desc": "{n} official models (LLM + ASR + TTS) including legacy archives, off-peak rules, and AA/Coval benchmarks.",
       "ep.channels.name": "Channel Reference Quotes (channels.json)",
-      "ep.channels.desc": "{n} aggregator/channel quotes (OpenRouter, DeepInfra, SiliconFlow, etc.).",
+      "ep.channels.desc": "{n} aggregator/channel quotes (OpenRouter, DeepInfra, SiliconFlow, Together, etc.).",
       "ep.shard.name": "Per-Vendor Shards (vendors/{vendor}.json)",
-      "ep.shard.desc": "Lightweight JSON shard for any single vendor ({n} official vendors available).",
+      "ep.shard.desc": "Lightweight JSON shard for any single vendor ({n} official vendors incl. ElevenLabs, Deepgram, AssemblyAI).",
       "aria.vendorShard": "Select vendor shard",
       "ep.cal.name": "Holiday Calendars (calendars.json)",
       "ep.cal.desc": "Public holiday dates used to evaluate exclude_holidays off-peak pricing rules.",
       "ep.export.name": "Spreadsheets & Docs (CSV / Markdown)",
-      "ep.export.desc": "Ready for Excel analysis or direct ingestion by AI Agents and RAG pipelines.",
+      "ep.export.desc": "Includes all modalities, specs, and speech benchmarks — ready for Excel or AI Agents / RAG.",
       "btn.open": "Open",
       "btn.download": "Download",
       "btn.copy": "Copy",
@@ -371,6 +388,7 @@
       "aria.codeLang": "Code snippet language",
       "btn.copyCode": "Copy Code",
       "api.sec2Title": "2. New API Upstream Pricing Endpoints",
+      "api.sec2Desc": "Exports LLM ratios and off-peak expressions only (all TTS / ASR speech models are strictly excluded); consume speech pricing & benchmarks via /api/v1/asr*.json and /api/v1/tts*.json above.",
       "tag.recV1": "RECOMMENDED",
       "ep.v1base.name": "Official v1 Billing Expressions",
       "ep.v1base.desc": "{n} official models with full off-peak schedule and holiday rule expressions.",
@@ -1012,7 +1030,9 @@
     $$("[data-i18n-tpl]").forEach((el) => {
       const key = el.getAttribute("data-i18n-tpl");
       const n = el.getAttribute("data-count") || "";
-      el.textContent = t(key).replace("{n}", n);
+      const n2 = el.getAttribute("data-count2") || "";
+      const n3 = el.getAttribute("data-count3") || "";
+      el.textContent = t(key).replace("{n}", n).replace("{n2}", n2).replace("{n3}", n3);
     });
 
     const base = getBaseUrl();
@@ -3381,12 +3401,16 @@
       syncDrawerCompareButton(m);
     };
 
-    if (m.basis === "official" && state.vendorMap[m.sourceKey] && state.vendorMap[m.sourceKey].path) {
+    if (m.modelType === "asr" || m.modelType === "tts") {
+      const speechPath = `./api/v1/${m.modelType}.json`;
+      els.drawerJsonLink.href = speechPath;
+      els.drawerJsonLink.textContent = isEn() ? `${m.modelType}.json Raw →` : `${m.modelType}.json 原始数据 →`;
+    } else if (m.basis === "official" && state.vendorMap[m.sourceKey] && state.vendorMap[m.sourceKey].path) {
       const relPath = state.vendorMap[m.sourceKey].path.replace(/^\/+/, "");
       els.drawerJsonLink.href = `./${relPath}`;
       els.drawerJsonLink.textContent = isEn() ? `${m.sourceKey}.json Raw →` : `${m.sourceKey}.json 原始数据 →`;
     } else {
-      els.drawerJsonLink.href = m.basis === "channel" ? "./api/v1/channels.json" : "./api/v1/models.json";
+      els.drawerJsonLink.href = m.basis === "channel" ? "./api/v1/channels.json" : "./api/v1/llm.json";
       els.drawerJsonLink.textContent = t("drawer.viewJson");
     }
 
@@ -3695,27 +3719,37 @@
   function renderCodeSnippet() {
     const base = getBaseUrl();
     const curlComment = isEn()
-      ? "# Fetch active official model pricing, specs & AA v3 benchmarks"
-      : "# 拉取在售原厂模型价格、规格与 AA v3 实测吞吐";
+      ? "# Fetch active LLMs, ASR, or TTS pricing & benchmarks"
+      : "# 按模态分别拉取在售 LLM、ASR 或 TTS 价格与延迟实测";
+    const pyComment = isEn()
+      ? "# Switch between llm-active.json / asr.json / tts.json / models-active.json"
+      : "# 可按需切换 llm-active.json / asr.json / tts.json / models-active.json";
     const cdnComment = isEn()
       ? "# Fetch globally via jsDelivr CDN (auto-synced daily from data branch)"
       : "# 通过 jsDelivr CDN 全球边缘拉取（与主站同源 data 分支每日自动同步）";
     const snippets = {
       curl: `${curlComment}
-curl -s "${base}/api/v1/models-active.json" | jq '.models[0]'`,
+curl -s "${base}/api/v1/llm-active.json" | jq '.models[0]'
+curl -s "${base}/api/v1/asr-active.json" | jq '.models[0]'
+curl -s "${base}/api/v1/tts-active.json" | jq '.models[0]'`,
       python: `import urllib.request, json
 
-url = "${base}/api/v1/models-active.json"
+${pyComment}
+url = "${base}/api/v1/tts-active.json"
 data = json.loads(urllib.request.urlopen(url).read())
 for m in data["models"][:5]:
     p = m["pricing"]
-    print(m["id"], p.get("currency"), p.get("input"), "/", p.get("output"))`,
-      node: `const res = await fetch("${base}/api/v1/models-active.json");
-const { models, exchange_rate } = await res.json();
-console.log("FX:", exchange_rate.rate, "Models:", models.length);
-console.log(models[0]);`,
+    sp = m.get("speech_performance", {})
+    print(m["id"], p.get("currency"), p.get("input"), p.get("unit"), "TTFA:", sp.get("ttfa_ms"))`,
+      node: `const [llm, asr, tts] = await Promise.all([
+  fetch("${base}/api/v1/llm-active.json").then((r) => r.json()),
+  fetch("${base}/api/v1/asr-active.json").then((r) => r.json()),
+  fetch("${base}/api/v1/tts-active.json").then((r) => r.json()),
+]);
+console.log({ llm: llm.total, asr: asr.total, tts: tts.total });`,
       cdn: `${cdnComment}
-curl -s "https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/models-active.json" | jq '.models[0]'`,
+curl -s "https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/asr-active.json" | jq '.models[0]'
+curl -s "https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/tts-active.json" | jq '.models[0]'`,
     };
     if (els.codeSnippet) els.codeSnippet.textContent = snippets[state.codeLang] || snippets.curl;
     $$("#code-tabs .code-tab").forEach((btn) => {

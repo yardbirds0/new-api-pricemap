@@ -96,6 +96,10 @@ type PublicFeedSummary struct {
 	ASRModels            int
 	ActiveTTSModels      int
 	ActiveASRModels      int
+	LLMModels            int
+	ActiveLLMModels      int
+	ChannelASRModels     int
+	ChannelTTSModels     int
 	Vendors              []Object
 	Files                map[string]Object
 }
@@ -1270,6 +1274,14 @@ func (a *App) BuildPublicOpenDataFeed(outDir string, cnyPerUSDOverride string, s
 
 	allOfficial := make([]Object, 0, len(officialCands))
 	activeOfficial := make([]Object, 0, len(officialCands))
+	allLLM := make([]Object, 0, len(officialCands))
+	activeLLM := make([]Object, 0, len(officialCands))
+	allASR := make([]Object, 0)
+	activeASR := make([]Object, 0)
+	allTTS := make([]Object, 0)
+	activeTTS := make([]Object, 0)
+	channelASR := make([]Object, 0)
+	channelTTS := make([]Object, 0)
 	byVendor := map[string][]Object{}
 	vendorSet := map[string]bool{}
 	specsCount := 0
@@ -1285,15 +1297,25 @@ func (a *App) BuildPublicOpenDataFeed(outDir string, cnyPerUSDOverride string, s
 
 	for _, c := range officialCands {
 		allOfficial = append(allOfficial, c.entry)
-		if c.modelType == "tts" {
+		switch c.modelType {
+		case "tts":
 			ttsCount++
+			allTTS = append(allTTS, c.entry)
 			if !c.legacy {
 				activeTTSCount++
+				activeTTS = append(activeTTS, c.entry)
 			}
-		} else if c.modelType == "asr" {
+		case "asr":
 			asrCount++
+			allASR = append(allASR, c.entry)
 			if !c.legacy {
 				activeASRCount++
+				activeASR = append(activeASR, c.entry)
+			}
+		default:
+			allLLM = append(allLLM, c.entry)
+			if !c.legacy {
+				activeLLM = append(activeLLM, c.entry)
 			}
 		}
 		if c.legacy {
@@ -1318,6 +1340,15 @@ func (a *App) BuildPublicOpenDataFeed(outDir string, cnyPerUSDOverride string, s
 		}
 		byVendor[c.vendor] = append(byVendor[c.vendor], c.entry)
 		vendorSet[c.vendor] = true
+	}
+
+	for _, ch := range channelEntries {
+		switch normalizeModelType(str(ch, "model_type")) {
+		case "asr":
+			channelASR = append(channelASR, ch)
+		case "tts":
+			channelTTS = append(channelTTS, ch)
+		}
 	}
 
 	vendorList := make([]string, 0, len(vendorSet))
@@ -1365,11 +1396,97 @@ func (a *App) BuildPublicOpenDataFeed(outDir string, cnyPerUSDOverride string, s
 		return nil, err
 	}
 
+	// 2b. Modality-scoped endpoints: LLM, ASR, TTS (official strictly isolated from channel)
+	llmDoc := Object{
+		"schema_version": "1.0",
+		"modality":       "llm",
+		"generated_at":   generatedAt,
+		"exchange_rate":  fxMeta,
+		"total":          len(allLLM),
+		"active_count":   len(activeLLM),
+		"legacy_count":   len(allLLM) - len(activeLLM),
+		"models":         allLLM,
+	}
+	if err := writeFormattedJSONFile(filepath.Join(outDir, "api", "v1", "llm.json"), llmDoc); err != nil {
+		return nil, err
+	}
+	llmActiveDoc := Object{
+		"schema_version": "1.0",
+		"modality":       "llm",
+		"generated_at":   generatedAt,
+		"exchange_rate":  fxMeta,
+		"total":          len(activeLLM),
+		"models":         activeLLM,
+	}
+	if err := writeFormattedJSONFile(filepath.Join(outDir, "api", "v1", "llm-active.json"), llmActiveDoc); err != nil {
+		return nil, err
+	}
+
+	asrDoc := Object{
+		"schema_version": "1.0",
+		"modality":       "asr",
+		"generated_at":   generatedAt,
+		"exchange_rate":  fxMeta,
+		"total":          len(allASR),
+		"active_count":   len(activeASR),
+		"legacy_count":   len(allASR) - len(activeASR),
+		"channel_count":  len(channelASR),
+		"models":         allASR,
+		"channels":       channelASR,
+	}
+	if err := writeFormattedJSONFile(filepath.Join(outDir, "api", "v1", "asr.json"), asrDoc); err != nil {
+		return nil, err
+	}
+	asrActiveDoc := Object{
+		"schema_version": "1.0",
+		"modality":       "asr",
+		"generated_at":   generatedAt,
+		"exchange_rate":  fxMeta,
+		"total":          len(activeASR),
+		"models":         activeASR,
+	}
+	if err := writeFormattedJSONFile(filepath.Join(outDir, "api", "v1", "asr-active.json"), asrActiveDoc); err != nil {
+		return nil, err
+	}
+
+	ttsDoc := Object{
+		"schema_version": "1.0",
+		"modality":       "tts",
+		"generated_at":   generatedAt,
+		"exchange_rate":  fxMeta,
+		"total":          len(allTTS),
+		"active_count":   len(activeTTS),
+		"legacy_count":   len(allTTS) - len(activeTTS),
+		"channel_count":  len(channelTTS),
+		"models":         allTTS,
+		"channels":       channelTTS,
+	}
+	if err := writeFormattedJSONFile(filepath.Join(outDir, "api", "v1", "tts.json"), ttsDoc); err != nil {
+		return nil, err
+	}
+	ttsActiveDoc := Object{
+		"schema_version": "1.0",
+		"modality":       "tts",
+		"generated_at":   generatedAt,
+		"exchange_rate":  fxMeta,
+		"total":          len(activeTTS),
+		"models":         activeTTS,
+	}
+	if err := writeFormattedJSONFile(filepath.Join(outDir, "api", "v1", "tts-active.json"), ttsActiveDoc); err != nil {
+		return nil, err
+	}
+
 	// 3. /api/v1/vendors/{vendor}.json
 	vendorSummaries := make([]Object, 0, len(vendorList))
 	writtenRelPaths := []string{
 		"api/v1/models.json",
 		"api/v1/models-active.json",
+		"api/v1/llm.json",
+		"api/v1/llm-active.json",
+		"api/v1/asr.json",
+		"api/v1/asr-active.json",
+		"api/v1/tts.json",
+		"api/v1/tts-active.json",
 	}
 	for _, vendor := range vendorList {
 		items := byVendor[vendor]
@@ -1478,25 +1595,35 @@ func (a *App) BuildPublicOpenDataFeed(outDir string, cnyPerUSDOverride string, s
 		"generated_at":   generatedAt,
 		"exchange_rate":  fxMeta,
 		"counts": Object{
-			"official_models":         len(allOfficial),
-			"active_official_models":  len(activeOfficial),
-			"legacy_official_models":  legacyCount,
-			"stale_official_models":   staleCount,
-			"channel_models":          len(channelEntries),
-			"vendors":                 len(vendorList),
+			"official_models":                len(allOfficial),
+			"active_official_models":         len(activeOfficial),
+			"legacy_official_models":         legacyCount,
+			"stale_official_models":          staleCount,
+			"llm_models":                     len(allLLM),
+			"active_llm_models":              len(activeLLM),
+			"channel_models":                 len(channelEntries),
+			"channel_asr_models":             len(channelASR),
+			"channel_tts_models":             len(channelTTS),
+			"vendors":                        len(vendorList),
 			"models_with_specs":              specsCount,
 			"models_with_performance":        perfCount,
 			"models_with_speech_performance": speechPerfCount,
 			"offpeak_models":                 offpeakCount,
-			"tts_models":              ttsCount,
-			"asr_models":              asrCount,
-			"active_tts_models":       activeTTSCount,
-			"active_asr_models":       activeASRCount,
+			"tts_models":                     ttsCount,
+			"asr_models":                     asrCount,
+			"active_tts_models":              activeTTSCount,
+			"active_asr_models":              activeASRCount,
 		},
 		"endpoints": Object{
 			"meta":          "/api/v1/meta.json",
 			"models":        "/api/v1/models.json",
 			"models_active": "/api/v1/models-active.json",
+			"llm":           "/api/v1/llm.json",
+			"llm_active":    "/api/v1/llm-active.json",
+			"asr":           "/api/v1/asr.json",
+			"asr_active":    "/api/v1/asr-active.json",
+			"tts":           "/api/v1/tts.json",
+			"tts_active":    "/api/v1/tts-active.json",
 			"channels":      "/api/v1/channels.json",
 			"calendars":     "/api/v1/calendars.json",
 			"pricing_csv":   "/api/v1/pricing.csv",
@@ -1526,12 +1653,16 @@ func (a *App) BuildPublicOpenDataFeed(outDir string, cnyPerUSDOverride string, s
 		ModelsWithSpeechPerf: speechPerfCount,
 		OffpeakModels:        offpeakCount,
 		StaleOfficialCount:  staleCount,
-		TTSModels:           ttsCount,
-		ASRModels:           asrCount,
-		ActiveTTSModels:     activeTTSCount,
-		ActiveASRModels:     activeASRCount,
-		Vendors:             vendorSummaries,
-		Files:               filesIndex,
+		TTSModels:            ttsCount,
+		ASRModels:            asrCount,
+		ActiveTTSModels:      activeTTSCount,
+		ActiveASRModels:      activeASRCount,
+		LLMModels:            len(allLLM),
+		ActiveLLMModels:      len(activeLLM),
+		ChannelASRModels:     len(channelASR),
+		ChannelTTSModels:     len(channelTTS),
+		Vendors:              vendorSummaries,
+		Files:                filesIndex,
 	}, nil
 }
 
@@ -1560,6 +1691,12 @@ func ValidateGitHubPagesOutput(outDir string, forbiddenSecrets ...string) error 
 		"api/v1/meta.json",
 		"api/v1/models.json",
 		"api/v1/models-active.json",
+		"api/v1/llm.json",
+		"api/v1/llm-active.json",
+		"api/v1/asr.json",
+		"api/v1/asr-active.json",
+		"api/v1/tts.json",
+		"api/v1/tts-active.json",
 		"api/v1/channels.json",
 		"api/v1/calendars.json",
 		"api/v1/pricing.csv",
@@ -1574,30 +1711,52 @@ func ValidateGitHubPagesOutput(outDir string, forbiddenSecrets ...string) error 
 		}
 	}
 
-	// Verify /api/v1/models.json parses cleanly, has official models, and contains ZERO New API fields.
-	modelsRaw, err := os.ReadFile(filepath.Join(outDir, "api", "v1", "models.json"))
-	if err != nil {
-		return err
-	}
-	var modelsDoc struct {
-		Total  int              `json:"total"`
-		Models []map[string]any `json:"models"`
-	}
-	if err := json.Unmarshal(modelsRaw, &modelsDoc); err != nil {
-		return fmt.Errorf("invalid api/v1/models.json: %w", err)
-	}
-	if modelsDoc.Total == 0 || len(modelsDoc.Models) == 0 {
-		return fmt.Errorf("api/v1/models.json contains 0 official models")
-	}
+	// Verify Open Data JSON feeds parse cleanly and contain ZERO New API fields.
 	forbiddenNewAPIKeys := []string{"model_ratio", "completion_ratio", "cache_ratio", "create_cache_ratio", "billing_expr", "billing_mode", "quota_type"}
-	for _, m := range modelsDoc.Models {
-		for _, badKey := range forbiddenNewAPIKeys {
-			if _, exists := m[badKey]; exists {
-				return fmt.Errorf("api/v1/models.json must not contain New API field %q", badKey)
+	checkOpenDataJSON := func(rel string, requireNonEmpty bool) error {
+		raw, err := os.ReadFile(filepath.Join(outDir, filepath.FromSlash(rel)))
+		if err != nil {
+			return err
+		}
+		var doc struct {
+			Total    int              `json:"total"`
+			Models   []map[string]any `json:"models"`
+			Channels []map[string]any `json:"channels"`
+		}
+		if err := json.Unmarshal(raw, &doc); err != nil {
+			return fmt.Errorf("invalid %s: %w", rel, err)
+		}
+		if requireNonEmpty && (doc.Total == 0 || len(doc.Models) == 0) {
+			return fmt.Errorf("%s contains 0 official models", rel)
+		}
+		for _, list := range [][]map[string]any{doc.Models, doc.Channels} {
+			for _, m := range list {
+				for _, badKey := range forbiddenNewAPIKeys {
+					if _, exists := m[badKey]; exists {
+						return fmt.Errorf("%s must not contain New API field %q", rel, badKey)
+					}
+				}
+				if _, hasNA := m["newapi"]; hasNA {
+					return fmt.Errorf("%s must not contain newapi section", rel)
+				}
 			}
 		}
-		if _, hasNA := m["newapi"]; hasNA {
-			return fmt.Errorf("api/v1/models.json must not contain newapi section")
+		return nil
+	}
+	if err := checkOpenDataJSON("api/v1/models.json", true); err != nil {
+		return err
+	}
+	for _, rel := range []string{
+		"api/v1/models-active.json",
+		"api/v1/llm.json",
+		"api/v1/llm-active.json",
+		"api/v1/asr.json",
+		"api/v1/asr-active.json",
+		"api/v1/tts.json",
+		"api/v1/tts-active.json",
+	} {
+		if err := checkOpenDataJSON(rel, false); err != nil {
+			return err
 		}
 	}
 
@@ -1610,7 +1769,7 @@ func ValidateGitHubPagesOutput(outDir string, forbiddenSecrets ...string) error 
 		}
 	}
 	if len(cleanSecrets) > 0 {
-		err = filepath.WalkDir(outDir, func(path string, d fs.DirEntry, wErr error) error {
+		if err := filepath.WalkDir(outDir, func(path string, d fs.DirEntry, wErr error) error {
 			if wErr != nil || d.IsDir() {
 				return wErr
 			}
@@ -1624,8 +1783,7 @@ func ValidateGitHubPagesOutput(outDir string, forbiddenSecrets ...string) error 
 				}
 			}
 			return nil
-		})
-		if err != nil {
+		}); err != nil {
 			return err
 		}
 	}

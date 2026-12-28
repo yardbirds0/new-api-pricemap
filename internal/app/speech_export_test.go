@@ -194,7 +194,7 @@ func TestSpeechModelsOpenDataAndExcludedFromNewAPI(t *testing.T) {
 		t.Fatalf("expected whisper-large in channels.json with channel_source=deepgram publisher=openai model_type=asr, got %+v", chDoc.Models)
 	}
 
-	// Check meta.json TTS & ASR counts
+	// Check meta.json TTS, ASR, LLM counts, endpoints, and SHA256 file entries
 	metaRaw, err := os.ReadFile(filepath.Join(outDir, "api", "v1", "meta.json"))
 	if err != nil {
 		t.Fatalf("read meta.json: %v", err)
@@ -204,24 +204,127 @@ func TestSpeechModelsOpenDataAndExcludedFromNewAPI(t *testing.T) {
 		t.Fatalf("unmarshal meta.json: %v", err)
 	}
 	counts := object(metaDoc, "counts")
-	if integer(counts, "asr_models") != 4 || integer(counts, "tts_models") != 4 {
-		t.Fatalf("unexpected meta counts asr=%d tts=%d", integer(counts, "asr_models"), integer(counts, "tts_models"))
+	if integer(counts, "asr_models") != 4 || integer(counts, "tts_models") != 4 || integer(counts, "llm_models") != 1 || integer(counts, "channel_asr_models") != 1 {
+		t.Fatalf("unexpected meta counts asr=%d tts=%d llm=%d ch_asr=%d",
+			integer(counts, "asr_models"), integer(counts, "tts_models"), integer(counts, "llm_models"), integer(counts, "channel_asr_models"))
+	}
+	endpoints := object(metaDoc, "endpoints")
+	filesIdx := object(metaDoc, "files")
+	for key, wantPath := range map[string]string{
+		"llm":        "/api/v1/llm.json",
+		"llm_active": "/api/v1/llm-active.json",
+		"asr":        "/api/v1/asr.json",
+		"asr_active": "/api/v1/asr-active.json",
+		"tts":        "/api/v1/tts.json",
+		"tts_active": "/api/v1/tts-active.json",
+	} {
+		if str(endpoints, key) != wantPath {
+			t.Errorf("meta.json endpoints[%q] = %q, want %q", key, str(endpoints, key), wantPath)
+		}
+		if len(object(filesIdx, wantPath)) == 0 {
+			t.Errorf("meta.json files missing SHA256 entry for %s", wantPath)
+		}
 	}
 
-	// Verify rendered index.html contains dedicated LLM/ASR/TTS navigation tabs and zero unreplaced placeholders
+	// Verify dedicated modality endpoints (/api/v1/llm*, /api/v1/asr*, /api/v1/tts*)
+	readModalityDoc := func(rel string) struct {
+		Modality     string           `json:"modality"`
+		Total        int              `json:"total"`
+		ChannelCount int              `json:"channel_count"`
+		Models       []map[string]any `json:"models"`
+		Channels     []map[string]any `json:"channels"`
+	} {
+		raw, rErr := os.ReadFile(filepath.Join(outDir, filepath.FromSlash(rel)))
+		if rErr != nil {
+			t.Fatalf("read %s: %v", rel, rErr)
+		}
+		var doc struct {
+			Modality     string           `json:"modality"`
+			Total        int              `json:"total"`
+			ChannelCount int              `json:"channel_count"`
+			Models       []map[string]any `json:"models"`
+			Channels     []map[string]any `json:"channels"`
+		}
+		if uErr := json.Unmarshal(raw, &doc); uErr != nil {
+			t.Fatalf("unmarshal %s: %v", rel, uErr)
+		}
+		return doc
+	}
+
+	llmDoc := readModalityDoc("api/v1/llm.json")
+	if llmDoc.Modality != "llm" || llmDoc.Total != 1 || len(llmDoc.Models) != 1 || str(llmDoc.Models[0], "id") != "gpt-5" {
+		t.Fatalf("unexpected llm.json: %+v", llmDoc)
+	}
+	llmActiveDoc := readModalityDoc("api/v1/llm-active.json")
+	if llmActiveDoc.Modality != "llm" || llmActiveDoc.Total != 1 {
+		t.Fatalf("unexpected llm-active.json: %+v", llmActiveDoc)
+	}
+
+	asrDoc := readModalityDoc("api/v1/asr.json")
+	if asrDoc.Modality != "asr" || asrDoc.Total != 4 || len(asrDoc.Models) != 4 || asrDoc.ChannelCount != 1 || len(asrDoc.Channels) != 1 {
+		t.Fatalf("unexpected asr.json: total=%d models=%d ch=%d", asrDoc.Total, len(asrDoc.Models), len(asrDoc.Channels))
+	}
+	for _, m := range asrDoc.Models {
+		if str(m, "model_type") != "asr" || str(m, "basis") != "official" {
+			t.Errorf("asr.json models entry must be official asr: %+v", m)
+		}
+	}
+	if str(asrDoc.Channels[0], "id") != "whisper-large" || str(asrDoc.Channels[0], "basis") != "channel" {
+		t.Errorf("asr.json channels[0] unexpected: %+v", asrDoc.Channels[0])
+	}
+	asrActiveDoc := readModalityDoc("api/v1/asr-active.json")
+	if asrActiveDoc.Modality != "asr" || asrActiveDoc.Total != 4 || len(asrActiveDoc.Models) != 4 {
+		t.Fatalf("unexpected asr-active.json: %+v", asrActiveDoc)
+	}
+
+	ttsDoc := readModalityDoc("api/v1/tts.json")
+	if ttsDoc.Modality != "tts" || ttsDoc.Total != 4 || len(ttsDoc.Models) != 4 || ttsDoc.ChannelCount != 0 || ttsDoc.Channels == nil {
+		t.Fatalf("unexpected tts.json: total=%d models=%d ch=%v", ttsDoc.Total, len(ttsDoc.Models), ttsDoc.Channels)
+	}
+	for _, m := range ttsDoc.Models {
+		if str(m, "model_type") != "tts" || str(m, "basis") != "official" {
+			t.Errorf("tts.json models entry must be official tts: %+v", m)
+		}
+	}
+	ttsActiveDoc := readModalityDoc("api/v1/tts-active.json")
+	if ttsActiveDoc.Modality != "tts" || ttsActiveDoc.Total != 4 || len(ttsActiveDoc.Models) != 4 {
+		t.Fatalf("unexpected tts-active.json: %+v", ttsActiveDoc)
+	}
+
+	// Verify rendered index.html contains dedicated LLM/ASR/TTS navigation tabs, API cards, and zero unreplaced placeholders
 	idxRaw, err := os.ReadFile(filepath.Join(outDir, "index.html"))
 	if err != nil {
 		t.Fatalf("read index.html: %v", err)
 	}
 	idxHTML := string(idxRaw)
-	for _, needle := range []string{`id="nav-catalog"`, `id="nav-asr"`, `id="nav-tts"`, `模型价格与规格库 (LLM)`} {
+	for _, needle := range []string{
+		`id="nav-catalog"`, `id="nav-asr"`, `id="nav-tts"`, `模型价格与规格库 (LLM)`,
+		`api/v1/asr-active.json`, `api/v1/asr.json`,
+		`api/v1/tts-active.json`, `api/v1/tts.json`,
+		`api/v1/llm-active.json`, `api/v1/llm.json`,
+	} {
 		if !strings.Contains(idxHTML, needle) {
 			t.Errorf("index.html missing %q", needle)
 		}
 	}
-	for _, ph := range []string{"__ACTIVE_LLM__", "__TOTAL_LLM__", "__ASR_COUNT__", "__TTS_COUNT__", "__SPEECH_PERF_COUNT__"} {
+	for _, ph := range []string{
+		"__ACTIVE_LLM__", "__TOTAL_LLM__", "__ASR_COUNT__", "__TTS_COUNT__",
+		"__TOTAL_ASR__", "__TOTAL_TTS__", "__CHANNEL_ASR__", "__CHANNEL_TTS__", "__SPEECH_PERF_COUNT__",
+	} {
 		if strings.Contains(idxHTML, ph) {
 			t.Errorf("index.html has unreplaced placeholder %s", ph)
+		}
+	}
+
+	// Verify Cloudflare Pages middleware classifies new speech & llm endpoints under open_data
+	mwRaw, err := os.ReadFile(filepath.Join(outDir, "functions", "_middleware.js"))
+	if err != nil {
+		t.Fatalf("read functions/_middleware.js: %v", err)
+	}
+	mwJS := string(mwRaw)
+	for _, ep := range []string{"/api/v1/asr.json", "/api/v1/asr-active.json", "/api/v1/tts.json", "/api/v1/tts-active.json", "/api/v1/llm.json", "/api/v1/llm-active.json"} {
+		if !strings.Contains(mwJS, ep) {
+			t.Errorf("functions/_middleware.js missing %s in classifyFeed", ep)
 		}
 	}
 }
