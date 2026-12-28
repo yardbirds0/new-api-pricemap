@@ -6,17 +6,32 @@
     "rate": "6.6857",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-28T09:16:54Z",
+  "generated_at": "2026-12-28T09:22:36Z",
   "models": [
     {
       "basis": "official",
       "display_name": "Command R+ 08-2024",
       "id": "command-r-plus-08-2024",
       "legacy": false,
+      "performance": {
+        "checked_at": "2026-12-28T09:22:35.822200559Z",
+        "first_token_seconds": 0.569,
+        "latency_p90_seconds": 0.841,
+        "methodology": "rolling-30m",
+        "or_slug": "cohere/command-r-plus-08-2024",
+        "output_tps": 4,
+        "provider_name": "Cohere",
+        "provider_tag": "cohere",
+        "source": "openrouter",
+        "sources": [
+          "openrouter"
+        ],
+        "throughput_p90": 4
+      },
       "pricing": {
         "currency": "USD",
         "input": "2.5",
-        "observed_at": "2026-12-28T09:16:35.844680695Z",
+        "observed_at": "2026-12-28T09:22:03.097136423Z",
         "output": "10",
         "unit": "per_1m_tokens",
         "usd": {
@@ -57,7 +72,7 @@
       "pricing": {
         "currency": "USD",
         "input": "3",
-        "observed_at": "2026-12-28T09:16:35.789954079Z",
+        "observed_at": "2026-12-28T09:22:03.096398875Z",
         "output": "15",
         "unit": "per_1m_tokens",
         "usd": {
@@ -85,7 +100,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.5",
-        "observed_at": "2026-12-28T09:16:35.78953708Z",
+        "observed_at": "2026-12-28T09:22:03.095491938Z",
         "output": "1.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -113,7 +128,7 @@
       "pricing": {
         "currency": "USD",
         "input": "1",
-        "observed_at": "2026-12-28T09:16:35.788538695Z",
+        "observed_at": "2026-12-28T09:22:03.035726838Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -133,7 +148,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.3",
-        "observed_at": "2026-12-28T09:16:35.789001109Z",
+        "observed_at": "2026-12-28T09:22:03.038782328Z",
         "output": "0.6",
         "unit": "per_1m_tokens",
         "usd": {
