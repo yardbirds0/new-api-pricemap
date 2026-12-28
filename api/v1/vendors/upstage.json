@@ -6,7 +6,7 @@
     "rate": "6.6857",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-28T08:43:58Z",
+  "generated_at": "2026-12-28T09:16:54Z",
   "models": [
     {
       "basis": "official",
@@ -15,18 +15,22 @@
       "legacy": false,
       "performance": {
         "aa_slug": "solar-mini-4-5",
-        "checked_at": "2026-12-28T08:43:56.44881354Z",
+        "checked_at": "2026-12-28T09:16:53.301011285Z",
         "first_answer_token_seconds": 18.1,
         "first_token_seconds": 1.73,
         "methodology": "v3",
         "output_tps": 306,
-        "source": "artificial-analysis"
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis",
+          "artificial-analysis-providers"
+        ]
       },
       "pricing": {
         "cache_read": "0.01",
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-12-28T08:42:19.54050688Z",
+        "observed_at": "2026-12-28T09:16:12.484035269Z",
         "output": "0.4",
         "unit": "per_1m_tokens",
         "usd": {
@@ -66,7 +70,7 @@
         "cache_read": "0.01",
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-12-28T08:42:19.560235549Z",
+        "observed_at": "2026-12-28T09:16:12.484586468Z",
         "output": "0.4",
         "unit": "per_1m_tokens",
         "usd": {
@@ -91,11 +95,26 @@
       "display_name": "Solar Pro 4",
       "id": "solar-pro-4",
       "legacy": false,
+      "performance": {
+        "aa_slug": "solar-pro-4",
+        "checked_at": "2026-12-28T09:16:52.181659542Z",
+        "endpoint_error_rate": 0.0092,
+        "first_answer_token_seconds": 18.76,
+        "first_token_seconds": 2.584,
+        "host_name": "Upstage",
+        "host_slug": "upstage",
+        "methodology": "v3-host",
+        "output_tps": 109.37,
+        "source": "artificial-analysis-providers",
+        "sources": [
+          "artificial-analysis-providers"
+        ]
+      },
       "pricing": {
         "cache_read": "0.06",
         "currency": "USD",
         "input": "0.3",
-        "observed_at": "2026-12-28T08:42:19.539685451Z",
+        "observed_at": "2026-12-28T09:16:12.483449404Z",
         "output": "1.2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -204,7 +223,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.02",
-        "observed_at": "2026-12-28T08:42:19.618966391Z",
+        "observed_at": "2026-12-28T09:16:12.485585094Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.02"
@@ -222,7 +241,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-12-28T08:42:19.618794441Z",
+        "observed_at": "2026-12-28T09:16:12.485104326Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.1"

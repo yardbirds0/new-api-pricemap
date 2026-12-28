@@ -41,7 +41,10 @@ PriceMap 通过 GitHub Actions 每天定时（UTC 19:23 / 北京时间 03:23，�
 - **未知字段直接省略，绝不填 `0` 或 `false`**。
 - **官方价与渠道价分离**：`models.json` 仅含 `basis: "official"`，`channels.json` 仅含 `basis: "channel"`。
 - **规格合并顺序**：`official` > `service:*` > `openrouter` > `reference:*`，并在 `specs.sources` 标明来源。
-- **实测性能**：当仓库配置了 Secret `ARTIFICIAL_ANALYSIS_API_KEY` 时，自动写入 Artificial Analysis Methodology v3.0 指标（`output_tps`、`first_token_seconds`、`first_answer_token_seconds`、`median_e2e_seconds`）。
+- **LLM 实测性能（`performance`）**：
+  - 主源：配置 `ARTIFICIAL_ANALYSIS_API_KEY` 时同步 Artificial Analysis Methodology v3.0 指标（`source: "artificial-analysis"`）；
+  - 免 Key 节点级实测：每日自动同步 Artificial Analysis Providers 榜（`source: "artificial-analysis-providers"`），按具体 Host 独立记录第三方渠道（DeepInfra、Together、Fireworks、SiliconFlow、Groq、Nebius、Novita、SambaNova 等）与原厂节点的实测吞吐与首字延迟；
+  - 可选兜底：配置免费 `OPENROUTER_API_KEY` Secret 时，自动对缺少 AA 实测的模型拉取 OpenRouter 30 分钟实时路由遥测（`source: "openrouter"`，含 `output_tps`、`first_token_seconds`、`latency_p90_seconds`、`uptime_30m`）。不同来源始终显式标注 `source`，互不混算。
 
 ### 单条模型 JSON 示例（`/api/v1/models-active.json`）
 
@@ -98,7 +101,7 @@ PriceMap 通过 GitHub Actions 每天定时（UTC 19:23 / 北京时间 03:23，�
 }
 ```
 
-> 说明：`speech_performance` 仅出现在 TTS / ASR 模型上，自动同步自 **Artificial Analysis 语音榜**（TTS 首字音频延迟 TTFA / 生成速度 `chars_per_second` / Speech Arena `elo`；ASR 离线 `wer_percent` / `speed_factor`；ASR 流式 `ttfp_ms` / `final_latency_ms` / `streaming_wer_percent`）与 **Coval 真实网络语音延迟榜**（免 Key 持续探针实测，独立保留在 `coval` 子对象并标明 `latency_source`，不混算）。
+> 说明：`speech_performance` 仅出现在 TTS / ASR 模型上，免 Key 自动同步自五类权威公开榜：**Artificial Analysis 语音榜**（TTS TTFA / `chars_per_second` / Speech Arena `elo`；ASR 离线 `wer_percent` / `speed_factor`；ASR 流式 `ttfp_ms` / `final_latency_ms` / `streaming_wer_percent`）、**Coval 真实网络探针**（`coval`）、**Cekura 语音 Agent 基准**（`cekura`，含 GPT-4o mini TTS / Transcribe、Fish Audio Stream 等）、**Hugging Face Open ASR Leaderboard**（`hf_open_asr`，开源权重标准化多数据集平均 WER）、**Hugging Face TTS Arena V2**（`tts_arena_v2`，社区盲测 Elo）。所有来源均通过 `sources`、`latency_source`、`wer_source`、`elo_source` 严格标注分立，且第三方渠道仅继承模型固有质量指标（WER / Elo），绝不把原厂延迟套用到第三方渠道。
 
 ### 快速接入示例
 
@@ -165,5 +168,8 @@ console.log(meta.generated_at, models.length);
 工作流定义在 [`.github/workflows/publish-pricemap-pages.yml`](../.github/workflows/publish-pricemap-pages.yml)：
 - **定时触发**：每日 UTC 19:23（北京时间 03:23，错峰避开整点队列拥堵）自动实时拉取公开源并发布。
 - **手动触发**：在 GitHub Actions 页面点击 **Run workflow**，可勾选是否实时刷新源（默认开启）。
-- **可选 Secret**：在仓库 `Settings → Secrets and variables → Actions` 配置 `ARTIFICIAL_ANALYSIS_API_KEY` 后，每日构建会自动同步 Artificial Analysis v3 性能数据；未配置时自动跳过。构建结束前会执行凭据扫描门禁，确保密钥绝不进入任何公开文件。
+- **可选 Secret**：
+  - `ARTIFICIAL_ANALYSIS_API_KEY`：配置后每日自动同步 Artificial Analysis v3 全球 LLM 性能（未配置时仍会自动同步免 Key 的 AA Providers 节点榜与全部语音榜）；
+  - `OPENROUTER_API_KEY`（免费账号即可生成，0 费用）：配置后对缺失 AA 数据的 LLM 自动兜底拉取 OpenRouter 30 分钟实时 TTFT / TPS 遥测；未配置时自动跳过。
+  - 构建结束前会执行凭据扫描门禁（`ValidateGitHubPagesOutput`），确保所有密钥绝不进入任何公开文件。
 - **数据分支**：构建产物除部署到 GitHub Pages 外，还会自动提交到独立的 `data` 分支，不污染 `main` 分支的代码提交历史。

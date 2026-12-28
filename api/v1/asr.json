@@ -12,7 +12,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.0048",
-        "observed_at": "2026-12-28T08:42:21.921693208Z",
+        "observed_at": "2026-12-28T09:16:21.774819591Z",
         "per_hour": "0.288",
         "unit": "per_minute",
         "usd": {
@@ -20,7 +20,23 @@
           "per_hour": "0.288"
         }
       },
-      "publisher": "openai"
+      "publisher": "openai",
+      "speech_performance": {
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
+        "hf_open_asr": {
+          "hf_model_id": "openai/whisper-large",
+          "hf_rank": 39,
+          "mode": "offline",
+          "wer_percent": 7.94
+        },
+        "mode": "offline",
+        "source": "hf-open-asr",
+        "sources": [
+          "hf-open-asr"
+        ],
+        "wer_percent": 7.94,
+        "wer_source": "hf-open-asr"
+      }
     },
     {
       "basis": "channel",
@@ -32,7 +48,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.0006",
-        "observed_at": "2026-12-28T08:42:22.04668853Z",
+        "observed_at": "2026-12-28T09:16:21.241055356Z",
         "per_hour": "0.036",
         "unit": "per_minute",
         "usd": {
@@ -52,7 +68,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.0002",
-        "observed_at": "2026-12-28T08:42:22.046882853Z",
+        "observed_at": "2026-12-28T09:16:21.241511979Z",
         "per_hour": "0.012",
         "unit": "per_minute",
         "usd": {
@@ -72,7 +88,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.001",
-        "observed_at": "2026-12-28T08:42:22.046472103Z",
+        "observed_at": "2026-12-28T09:16:21.240627687Z",
         "per_hour": "0.06",
         "unit": "per_minute",
         "usd": {
@@ -80,7 +96,23 @@
           "per_hour": "0.06"
         }
       },
-      "publisher": "mistral"
+      "publisher": "mistral",
+      "speech_performance": {
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
+        "hf_open_asr": {
+          "hf_model_id": "mistralai/Voxtral-Mini-3B-2507",
+          "hf_rank": 26,
+          "mode": "offline",
+          "wer_percent": 7.05
+        },
+        "mode": "offline",
+        "source": "hf-open-asr",
+        "sources": [
+          "hf-open-asr"
+        ],
+        "wer_percent": 7.05,
+        "wer_source": "hf-open-asr"
+      }
     },
     {
       "basis": "channel",
@@ -92,7 +124,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.003",
-        "observed_at": "2026-12-28T08:42:22.046143237Z",
+        "observed_at": "2026-12-28T09:16:21.24021693Z",
         "per_hour": "0.18",
         "unit": "per_minute",
         "usd": {
@@ -131,7 +163,8 @@
           "artificial-analysis"
         ],
         "speed_factor": 14.7,
-        "wer_percent": 3.29
+        "wer_percent": 3.29,
+        "wer_source": "artificial-analysis"
       }
     },
     {
@@ -143,7 +176,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.111",
-        "observed_at": "2026-12-28T08:42:20.427973076Z",
+        "observed_at": "2026-12-28T09:16:22.932138816Z",
         "per_hour": "0.111",
         "unit": "per_hour",
         "usd": {
@@ -154,14 +187,23 @@
       "publisher": "openai",
       "speech_performance": {
         "aa_name": "Whisper (L, v3), Groq",
-        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
+        "hf_open_asr": {
+          "hf_model_id": "openai/whisper-large-v3",
+          "hf_rank": 32,
+          "mode": "offline",
+          "wer_percent": 7.44
+        },
         "latency_source": "artificial-analysis",
         "mode": "offline",
         "source": "artificial-analysis",
         "sources": [
-          "artificial-analysis"
+          "artificial-analysis",
+          "hf-open-asr"
         ],
-        "speed_factor": 223.8
+        "speed_factor": 223.8,
+        "wer_percent": 7.44,
+        "wer_source": "hf-open-asr"
       }
     },
     {
@@ -173,7 +215,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.04",
-        "observed_at": "2026-12-28T08:42:20.428130254Z",
+        "observed_at": "2026-12-28T09:16:22.932537481Z",
         "per_hour": "0.04",
         "unit": "per_hour",
         "usd": {
@@ -192,7 +234,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0",
-        "observed_at": "2026-12-28T08:42:24.273568089Z",
+        "observed_at": "2026-12-28T09:16:16.368389543Z",
         "per_1m_utf8_bytes": "0",
         "unit": "per_1k_utf8_bytes",
         "usd": {
@@ -211,7 +253,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.00022",
-        "observed_at": "2026-12-28T08:42:24.276657593Z",
+        "observed_at": "2026-12-28T09:16:16.378402036Z",
         "per_hour": "0.792",
         "unit": "per_second",
         "usd": {
@@ -219,7 +261,23 @@
           "per_hour": "0.118462"
         }
       },
-      "publisher": "alibaba-qwen"
+      "publisher": "alibaba-qwen",
+      "speech_performance": {
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
+        "hf_open_asr": {
+          "hf_model_id": "Qwen/Qwen3-ASR-1.7B",
+          "hf_rank": 10,
+          "mode": "offline",
+          "wer_percent": 5.76
+        },
+        "mode": "offline",
+        "source": "hf-open-asr",
+        "sources": [
+          "hf-open-asr"
+        ],
+        "wer_percent": 5.76,
+        "wer_source": "hf-open-asr"
+      }
     },
     {
       "basis": "channel",
@@ -230,7 +288,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.000168",
-        "observed_at": "2026-12-28T08:42:24.281056454Z",
+        "observed_at": "2026-12-28T09:16:16.393240855Z",
         "per_hour": "0.6048",
         "unit": "per_second",
         "usd": {
@@ -249,7 +307,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.000168",
-        "observed_at": "2026-12-28T08:42:24.281349967Z",
+        "observed_at": "2026-12-28T09:16:16.394419446Z",
         "per_hour": "0.6048",
         "unit": "per_second",
         "usd": {
@@ -268,7 +326,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.000168",
-        "observed_at": "2026-12-28T08:42:24.28149076Z",
+        "observed_at": "2026-12-28T09:16:16.394819273Z",
         "per_hour": "0.6048",
         "unit": "per_second",
         "usd": {
@@ -287,7 +345,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.000168",
-        "observed_at": "2026-12-28T08:42:24.281639284Z",
+        "observed_at": "2026-12-28T09:16:16.39525679Z",
         "per_hour": "0.6048",
         "unit": "per_second",
         "usd": {
@@ -307,7 +365,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.0045",
-        "observed_at": "2026-12-28T08:42:21.364743526Z",
+        "observed_at": "2026-12-28T09:16:12.712869098Z",
         "per_hour": "0.27",
         "unit": "per_minute",
         "usd": {
@@ -318,7 +376,7 @@
       "publisher": "nvidia",
       "speech_performance": {
         "aa_name": "Nemotron 3 ASR 80ms, Together AI",
-        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
         "final_latency_ms": 69.9,
         "latency_source": "artificial-analysis",
         "mode": "streaming",
@@ -327,7 +385,8 @@
           "artificial-analysis"
         ],
         "streaming_wer_percent": 7.05,
-        "ttfp_ms": 62
+        "ttfp_ms": 62,
+        "wer_source": "artificial-analysis"
       }
     },
     {
@@ -340,7 +399,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.0045",
-        "observed_at": "2026-12-28T08:42:21.364894664Z",
+        "observed_at": "2026-12-28T09:16:12.713348744Z",
         "per_hour": "0.27",
         "unit": "per_minute",
         "usd": {
@@ -360,7 +419,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.0015",
-        "observed_at": "2026-12-28T08:42:21.365056609Z",
+        "observed_at": "2026-12-28T09:16:12.713851142Z",
         "per_hour": "0.09",
         "unit": "per_minute",
         "usd": {
@@ -371,7 +430,7 @@
       "publisher": "nvidia",
       "speech_performance": {
         "aa_name": "Parakeet TDT 0.6B V3, Togetherai",
-        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
         "latency_source": "artificial-analysis",
         "mode": "offline",
         "source": "artificial-analysis",
@@ -391,7 +450,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.0015",
-        "observed_at": "2026-12-28T08:42:21.365203761Z",
+        "observed_at": "2026-12-28T09:16:12.714340837Z",
         "per_hour": "0.09",
         "unit": "per_minute",
         "usd": {
@@ -399,7 +458,23 @@
           "per_hour": "0.09"
         }
       },
-      "publisher": "openai"
+      "publisher": "openai",
+      "speech_performance": {
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
+        "hf_open_asr": {
+          "hf_model_id": "openai/whisper-large-v3",
+          "hf_rank": 32,
+          "mode": "offline",
+          "wer_percent": 7.44
+        },
+        "mode": "offline",
+        "source": "hf-open-asr",
+        "sources": [
+          "hf-open-asr"
+        ],
+        "wer_percent": 7.44,
+        "wer_source": "hf-open-asr"
+      }
     }
   ],
   "exchange_rate": {
@@ -408,7 +483,7 @@
     "rate": "6.6857",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-28T08:43:58Z",
+  "generated_at": "2026-12-28T09:16:54Z",
   "legacy_count": 7,
   "modality": "asr",
   "models": [
@@ -420,7 +495,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.017",
-        "observed_at": "2026-12-28T08:42:26.578363451Z",
+        "observed_at": "2026-12-28T09:16:15.621228094Z",
         "per_hour": "1.02",
         "unit": "per_minute",
         "usd": {
@@ -446,7 +521,7 @@
       },
       "speech_performance": {
         "aa_name": "GPT Live Transcribe, OpenAI",
-        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
         "final_latency_ms": 812.2,
         "latency_source": "artificial-analysis",
         "mode": "streaming",
@@ -455,7 +530,8 @@
           "artificial-analysis"
         ],
         "streaming_wer_percent": 3.85,
-        "ttfp_ms": 255.9
+        "ttfp_ms": 255.9,
+        "wer_source": "artificial-analysis"
       }
     },
     {
@@ -466,7 +542,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.0045",
-        "observed_at": "2026-12-28T08:42:26.57870019Z",
+        "observed_at": "2026-12-28T09:16:15.622305125Z",
         "per_hour": "0.27",
         "unit": "per_minute",
         "usd": {
@@ -492,7 +568,7 @@
       },
       "speech_performance": {
         "aa_name": "GPT Transcribe, OpenAI",
-        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
         "latency_source": "artificial-analysis",
         "mode": "offline",
         "source": "artificial-analysis",
@@ -500,7 +576,8 @@
           "artificial-analysis"
         ],
         "speed_factor": 60.8,
-        "wer_percent": 3.25
+        "wer_percent": 3.25,
+        "wer_source": "artificial-analysis"
       }
     },
     {
@@ -511,7 +588,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.017",
-        "observed_at": "2026-12-28T08:42:26.578535321Z",
+        "observed_at": "2026-12-28T09:16:15.621776398Z",
         "per_hour": "1.02",
         "unit": "per_minute",
         "usd": {
@@ -540,7 +617,7 @@
       },
       "speech_performance": {
         "aa_name": "OpenAI GPT Realtime Whisper",
-        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
         "coval": {
           "coval_model": "openai/gpt-realtime-whisper",
           "final_latency_ms": 556.5,
@@ -560,7 +637,8 @@
           "coval"
         ],
         "streaming_wer_percent": 4.68,
-        "ttfp_ms": 178.4
+        "ttfp_ms": 178.4,
+        "wer_source": "artificial-analysis"
       }
     },
     {
@@ -575,7 +653,7 @@
           "estimated_per_minute": "$0.003 / minute"
         },
         "input": "3",
-        "observed_at": "2026-12-28T08:42:26.579040704Z",
+        "observed_at": "2026-12-28T09:16:15.623367829Z",
         "output": "5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -600,6 +678,21 @@
         "sources": [
           "official"
         ]
+      },
+      "speech_performance": {
+        "cekura": {
+          "cekura_model": "GPT-4o Mini Transcribe",
+          "ocular_wer_percent": 4.45,
+          "pipecat_wer_percent": 2.06,
+          "wer_percent": 3.26
+        },
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
+        "source": "cekura",
+        "sources": [
+          "cekura"
+        ],
+        "wer_percent": 3.26,
+        "wer_source": "cekura"
       }
     },
     {
@@ -614,7 +707,7 @@
           "estimated_per_minute": "$0.006 / minute"
         },
         "input": "6",
-        "observed_at": "2026-12-28T08:42:26.578893411Z",
+        "observed_at": "2026-12-28T09:16:15.622844182Z",
         "output": "10",
         "unit": "per_1m_tokens",
         "usd": {
@@ -638,6 +731,21 @@
         "sources": [
           "official"
         ]
+      },
+      "speech_performance": {
+        "cekura": {
+          "cekura_model": "GPT-4o Transcribe",
+          "ocular_wer_percent": 12.45,
+          "pipecat_wer_percent": 3.58,
+          "wer_percent": 8.02
+        },
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
+        "source": "cekura",
+        "sources": [
+          "cekura"
+        ],
+        "wer_percent": 8.02,
+        "wer_source": "cekura"
       }
     },
     {
@@ -652,7 +760,7 @@
           "estimated_per_minute": "$0.006 / minute"
         },
         "input": "6",
-        "observed_at": "2026-12-28T08:42:26.579189408Z",
+        "observed_at": "2026-12-28T09:16:15.62389301Z",
         "output": "10",
         "unit": "per_1m_tokens",
         "usd": {
@@ -687,7 +795,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.006",
-        "observed_at": "2026-12-28T08:42:26.579331172Z",
+        "observed_at": "2026-12-28T09:16:15.62438591Z",
         "per_hour": "0.36",
         "unit": "per_minute",
         "usd": {
@@ -718,7 +826,7 @@
       "pricing": {
         "currency": "USD",
         "input": "2",
-        "observed_at": "2026-12-28T08:42:20.316139896Z",
+        "observed_at": "2026-12-28T09:16:22.842867233Z",
         "output": "12",
         "unit": "per_1m_tokens",
         "usd": {
@@ -750,7 +858,7 @@
       },
       "speech_performance": {
         "aa_name": "Gemini 3.5 Transcribe",
-        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
         "latency_source": "artificial-analysis",
         "mode": "offline",
         "source": "artificial-analysis",
@@ -758,7 +866,8 @@
           "artificial-analysis"
         ],
         "speed_factor": 117.4,
-        "wer_percent": 2.54
+        "wer_percent": 2.54,
+        "wer_source": "artificial-analysis"
       }
     },
     {
@@ -770,7 +879,7 @@
       "pricing": {
         "currency": "USD",
         "input": "3.5",
-        "observed_at": "2026-12-28T08:42:20.316351155Z",
+        "observed_at": "2026-12-28T09:16:22.843446565Z",
         "output": "21",
         "unit": "per_1m_tokens",
         "usd": {
@@ -783,7 +892,7 @@
       "source_id": "google-gemini",
       "speech_performance": {
         "aa_name": "Gemini 3.5 Transcribe Live",
-        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
         "coval": {
           "coval_model": "gemini/gemini-3.5-transcribe-live",
           "final_latency_ms": 253.6,
@@ -803,7 +912,8 @@
           "coval"
         ],
         "streaming_wer_percent": 2.68,
-        "ttfp_ms": 281.8
+        "ttfp_ms": 281.8,
+        "wer_source": "artificial-analysis"
       }
     },
     {
@@ -815,7 +925,7 @@
       "pricing": {
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-12-28T08:42:20.315149351Z",
+        "observed_at": "2026-12-28T09:16:22.840443144Z",
         "output": "7.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -853,7 +963,7 @@
       },
       "speech_performance": {
         "aa_name": "Gemini Transcribe 1",
-        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
         "latency_source": "artificial-analysis",
         "mode": "offline",
         "source": "artificial-analysis",
@@ -861,7 +971,8 @@
           "artificial-analysis"
         ],
         "speed_factor": 154.1,
-        "wer_percent": 2.14
+        "wer_percent": 2.14,
+        "wer_source": "artificial-analysis"
       }
     },
     {
@@ -873,7 +984,7 @@
       "pricing": {
         "currency": "USD",
         "input": "2.5",
-        "observed_at": "2026-12-28T08:42:20.3153605Z",
+        "observed_at": "2026-12-28T09:16:22.841022557Z",
         "output": "15",
         "unit": "per_1m_tokens",
         "usd": {
@@ -915,16 +1026,25 @@
       },
       "speech_performance": {
         "aa_name": "Gemini Transcribe Live 1",
-        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "cekura": {
+          "cekura_model": "Google Gemini Transcribe Live 1",
+          "mode": "streaming",
+          "ocular_wer_percent": 2.95,
+          "pipecat_wer_percent": 1.53,
+          "streaming_wer_percent": 2.24
+        },
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
         "final_latency_ms": 329.6,
         "latency_source": "artificial-analysis",
         "mode": "streaming",
         "source": "artificial-analysis",
         "sources": [
-          "artificial-analysis"
+          "artificial-analysis",
+          "cekura"
         ],
         "streaming_wer_percent": 2.43,
-        "ttfp_ms": 223.6
+        "ttfp_ms": 223.6,
+        "wer_source": "artificial-analysis"
       }
     },
     {
@@ -936,7 +1056,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.2",
-        "observed_at": "2026-12-28T08:42:19.218851195Z",
+        "observed_at": "2026-12-28T09:16:12.605804578Z",
         "per_hour": "0.2",
         "unit": "per_hour",
         "usd": {
@@ -949,7 +1069,7 @@
       "source_id": "xai",
       "speech_performance": {
         "aa_name": "Grok Voice Transcribe 2.0 (Streaming)",
-        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
         "final_latency_ms": 490,
         "latency_source": "artificial-analysis",
         "mode": "streaming",
@@ -958,7 +1078,8 @@
           "artificial-analysis"
         ],
         "streaming_wer_percent": 2.54,
-        "ttfp_ms": 488.7
+        "ttfp_ms": 488.7,
+        "wer_source": "artificial-analysis"
       }
     },
     {
@@ -970,7 +1091,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-12-28T08:42:19.214988429Z",
+        "observed_at": "2026-12-28T09:16:12.605266343Z",
         "per_hour": "0.1",
         "unit": "per_hour",
         "usd": {
@@ -983,7 +1104,7 @@
       "source_id": "xai",
       "speech_performance": {
         "aa_name": "Grok Voice Transcribe 2.0",
-        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
         "latency_source": "artificial-analysis",
         "mode": "offline",
         "source": "artificial-analysis",
@@ -991,7 +1112,8 @@
           "artificial-analysis"
         ],
         "speed_factor": 154.3,
-        "wer_percent": 2.23
+        "wer_percent": 2.23,
+        "wer_source": "artificial-analysis"
       }
     },
     {
@@ -1002,7 +1124,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.00022",
-        "observed_at": "2026-12-28T08:42:36.041358079Z",
+        "observed_at": "2026-12-28T09:16:36.615005446Z",
         "per_hour": "0.792",
         "unit": "per_second",
         "usd": {
@@ -1022,7 +1144,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.00033",
-        "observed_at": "2026-12-28T08:42:36.041695839Z",
+        "observed_at": "2026-12-28T09:16:36.616015122Z",
         "per_hour": "1.188",
         "unit": "per_second",
         "usd": {
@@ -1042,7 +1164,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.00022",
-        "observed_at": "2026-12-28T08:42:36.042183645Z",
+        "observed_at": "2026-12-28T09:16:36.622444028Z",
         "per_hour": "0.792",
         "unit": "per_second",
         "usd": {
@@ -1062,7 +1184,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.00033",
-        "observed_at": "2026-12-28T08:42:36.04187551Z",
+        "observed_at": "2026-12-28T09:16:36.621323905Z",
         "per_hour": "1.188",
         "unit": "per_second",
         "usd": {
@@ -1082,7 +1204,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.00022",
-        "observed_at": "2026-12-28T08:42:36.041204577Z",
+        "observed_at": "2026-12-28T09:16:36.614514939Z",
         "per_hour": "0.792",
         "unit": "per_second",
         "usd": {
@@ -1102,7 +1224,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.00033",
-        "observed_at": "2026-12-28T08:42:36.04153748Z",
+        "observed_at": "2026-12-28T09:16:36.615533953Z",
         "per_hour": "1.188",
         "unit": "per_second",
         "usd": {
@@ -1115,7 +1237,7 @@
       "source_id": "alibaba-qwen",
       "speech_performance": {
         "aa_name": "Fun-Realtime-ASR-preview",
-        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
         "latency_source": "artificial-analysis",
         "mode": "offline",
         "source": "artificial-analysis",
@@ -1123,7 +1245,8 @@
           "artificial-analysis"
         ],
         "speed_factor": 20.6,
-        "wer_percent": 1.67
+        "wer_percent": 1.67,
+        "wer_source": "artificial-analysis"
       }
     },
     {
@@ -1134,7 +1257,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.00022",
-        "observed_at": "2026-12-28T08:42:36.040903272Z",
+        "observed_at": "2026-12-28T09:16:36.613481038Z",
         "per_hour": "0.792",
         "unit": "per_second",
         "usd": {
@@ -1154,7 +1277,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.00022",
-        "observed_at": "2026-12-28T08:42:36.040753426Z",
+        "observed_at": "2026-12-28T09:16:36.613003336Z",
         "per_hour": "0.792",
         "unit": "per_second",
         "usd": {
@@ -1174,7 +1297,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.00033",
-        "observed_at": "2026-12-28T08:42:36.041061611Z",
+        "observed_at": "2026-12-28T09:16:36.613992443Z",
         "per_hour": "1.188",
         "unit": "per_second",
         "usd": {
@@ -1187,7 +1310,7 @@
       "source_id": "alibaba-qwen",
       "speech_performance": {
         "aa_name": "Qwen3 ASR Flash Realtime",
-        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
         "final_latency_ms": 402.6,
         "latency_source": "artificial-analysis",
         "mode": "streaming",
@@ -1196,7 +1319,8 @@
           "artificial-analysis"
         ],
         "streaming_wer_percent": 3.51,
-        "ttfp_ms": 341.1
+        "ttfp_ms": 341.1,
+        "wer_source": "artificial-analysis"
       }
     },
     {
@@ -1207,7 +1331,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.00022",
-        "observed_at": "2026-12-28T08:42:36.042033488Z",
+        "observed_at": "2026-12-28T09:16:36.621951287Z",
         "per_hour": "0.792",
         "unit": "per_second",
         "usd": {
@@ -1226,7 +1350,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.00008",
-        "observed_at": "2026-12-28T08:42:36.042477789Z",
+        "observed_at": "2026-12-28T09:16:36.623319042Z",
         "per_hour": "0.288",
         "unit": "per_second",
         "usd": {
@@ -1245,7 +1369,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.00024",
-        "observed_at": "2026-12-28T08:42:36.042769369Z",
+        "observed_at": "2026-12-28T09:16:36.624221538Z",
         "per_hour": "0.864",
         "unit": "per_second",
         "usd": {
@@ -1264,7 +1388,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.00024",
-        "observed_at": "2026-12-28T08:42:36.042618351Z",
+        "observed_at": "2026-12-28T09:16:36.623755277Z",
         "per_hour": "0.864",
         "unit": "per_second",
         "usd": {
@@ -1283,7 +1407,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.00008",
-        "observed_at": "2026-12-28T08:42:36.042329185Z",
+        "observed_at": "2026-12-28T09:16:36.62290545Z",
         "per_hour": "0.288",
         "unit": "per_second",
         "usd": {
@@ -1302,7 +1426,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.00022",
-        "observed_at": "2026-12-28T08:42:36.039817213Z",
+        "observed_at": "2026-12-28T09:16:36.610041904Z",
         "per_hour": "0.792",
         "unit": "per_second",
         "usd": {
@@ -1321,7 +1445,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.00022",
-        "observed_at": "2026-12-28T08:42:36.040446062Z",
+        "observed_at": "2026-12-28T09:16:36.612029046Z",
         "per_hour": "0.792",
         "unit": "per_second",
         "usd": {
@@ -1340,7 +1464,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.00033",
-        "observed_at": "2026-12-28T08:42:36.040143135Z",
+        "observed_at": "2026-12-28T09:16:36.611072829Z",
         "per_hour": "1.188",
         "unit": "per_second",
         "usd": {
@@ -1359,7 +1483,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.8",
-        "observed_at": "2026-12-28T08:42:36.039656821Z",
+        "observed_at": "2026-12-28T09:16:36.609564823Z",
         "output": "2.7",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1378,7 +1502,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.8",
-        "observed_at": "2026-12-28T08:42:36.040291809Z",
+        "observed_at": "2026-12-28T09:16:36.61154398Z",
         "output": "2.7",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1397,7 +1521,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "6",
-        "observed_at": "2026-12-28T08:42:36.040584832Z",
+        "observed_at": "2026-12-28T09:16:36.612519933Z",
         "output": "4.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1416,7 +1540,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "6",
-        "observed_at": "2026-12-28T08:42:36.039982723Z",
+        "observed_at": "2026-12-28T09:16:36.610601359Z",
         "output": "4.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1428,7 +1552,7 @@
       "source_id": "alibaba-qwen",
       "speech_performance": {
         "aa_name": "Qwen Audio 3.1 ASR Flash Message Streaming",
-        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
         "final_latency_ms": 793,
         "latency_source": "artificial-analysis",
         "mode": "streaming",
@@ -1437,7 +1561,8 @@
           "artificial-analysis"
         ],
         "streaming_wer_percent": 1.87,
-        "ttfp_ms": 210.6
+        "ttfp_ms": 210.6,
+        "wer_source": "artificial-analysis"
       }
     },
     {
@@ -1451,7 +1576,7 @@
           "billing_note": "输入：16 元/百万 Tokens（约 0.0002 元/秒）；输出：不计费"
         },
         "input": "16",
-        "observed_at": "2026-12-28T08:42:19.341744314Z",
+        "observed_at": "2026-12-28T09:16:14.3868606Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "2.393168"
@@ -1469,7 +1594,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "2.5",
-        "observed_at": "2026-12-28T08:42:37.437949174Z",
+        "observed_at": "2026-12-28T09:16:20.627862935Z",
         "per_hour": "2.5",
         "unit": "per_hour",
         "usd": {
@@ -1489,7 +1614,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.8",
-        "observed_at": "2026-12-28T08:43:21.713452499Z",
+        "observed_at": "2026-12-28T09:16:32.164852131Z",
         "per_hour": "0.8",
         "unit": "per_hour",
         "usd": {
@@ -1509,7 +1634,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "1",
-        "observed_at": "2026-12-28T08:43:21.713299548Z",
+        "observed_at": "2026-12-28T09:16:32.164350444Z",
         "per_hour": "1",
         "unit": "per_hour",
         "usd": {
@@ -1529,7 +1654,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "2.3",
-        "observed_at": "2026-12-28T08:43:21.713995088Z",
+        "observed_at": "2026-12-28T09:16:32.166417496Z",
         "per_hour": "2.3",
         "unit": "per_hour",
         "usd": {
@@ -1549,7 +1674,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "4.5",
-        "observed_at": "2026-12-28T08:43:21.713832883Z",
+        "observed_at": "2026-12-28T09:16:32.165924645Z",
         "per_hour": "4.5",
         "unit": "per_hour",
         "usd": {
@@ -1569,7 +1694,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.0035",
-        "observed_at": "2026-12-28T08:42:33.427381057Z",
+        "observed_at": "2026-12-28T09:16:17.190194562Z",
         "per_hour": "0.21",
         "unit": "per_minute",
         "usd": {
@@ -1596,7 +1721,7 @@
       },
       "speech_performance": {
         "aa_name": "Voxtral Mini Transcribe 3.1",
-        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
         "latency_source": "artificial-analysis",
         "mode": "offline",
         "source": "artificial-analysis",
@@ -1604,7 +1729,8 @@
           "artificial-analysis"
         ],
         "speed_factor": 90.7,
-        "wer_percent": 1.98
+        "wer_percent": 1.98,
+        "wer_source": "artificial-analysis"
       }
     },
     {
@@ -1616,7 +1742,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.008",
-        "observed_at": "2026-12-28T08:42:33.428822643Z",
+        "observed_at": "2026-12-28T09:16:17.190920047Z",
         "per_hour": "0.48",
         "unit": "per_minute",
         "usd": {
@@ -1651,7 +1777,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.004",
-        "observed_at": "2026-12-28T08:42:33.430388832Z",
+        "observed_at": "2026-12-28T09:16:17.191720943Z",
         "per_hour": "0.24",
         "unit": "per_minute",
         "usd": {
@@ -1678,7 +1804,7 @@
       },
       "speech_performance": {
         "aa_name": "Voxtral Small Transcribe 3.1",
-        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
         "latency_source": "artificial-analysis",
         "mode": "offline",
         "source": "artificial-analysis",
@@ -1686,7 +1812,8 @@
           "artificial-analysis"
         ],
         "speed_factor": 45.1,
-        "wer_percent": 1.96
+        "wer_percent": 1.96,
+        "wer_source": "artificial-analysis"
       }
     },
     {
@@ -1698,7 +1825,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.0035",
-        "observed_at": "2026-12-28T08:42:33.428626897Z",
+        "observed_at": "2026-12-28T09:16:17.190564102Z",
         "per_hour": "0.21",
         "unit": "per_minute",
         "usd": {
@@ -1733,7 +1860,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.008",
-        "observed_at": "2026-12-28T08:42:33.429010997Z",
+        "observed_at": "2026-12-28T09:16:17.191337496Z",
         "per_hour": "0.48",
         "unit": "per_minute",
         "usd": {
@@ -1759,16 +1886,25 @@
       },
       "speech_performance": {
         "aa_name": "Voxtral Mini Transcribe Realtime 3 480ms",
-        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "cekura": {
+          "cekura_model": "Mistral Voxtral Mini Transcribe Realtime 3",
+          "mode": "streaming",
+          "ocular_wer_percent": 4.9,
+          "pipecat_wer_percent": 2.76,
+          "streaming_wer_percent": 3.83
+        },
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
         "final_latency_ms": 754.6,
         "latency_source": "artificial-analysis",
         "mode": "streaming",
         "source": "artificial-analysis",
         "sources": [
-          "artificial-analysis"
+          "artificial-analysis",
+          "cekura"
         ],
         "streaming_wer_percent": 3.32,
-        "ttfp_ms": 270.1
+        "ttfp_ms": 270.1,
+        "wer_source": "artificial-analysis"
       }
     },
     {
@@ -1780,7 +1916,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.004",
-        "observed_at": "2026-12-28T08:42:33.430601352Z",
+        "observed_at": "2026-12-28T09:16:17.19208365Z",
         "per_hour": "0.24",
         "unit": "per_minute",
         "usd": {
@@ -1815,7 +1951,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.18",
-        "observed_at": "2026-12-28T08:42:36.687178345Z",
+        "observed_at": "2026-12-28T09:16:22.268343242Z",
         "per_hour": "0.18",
         "unit": "per_hour",
         "usd": {
@@ -1827,7 +1963,7 @@
       "source_id": "meta",
       "speech_performance": {
         "aa_name": "Muse Voice Transcribe",
-        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
         "final_latency_ms": 163.1,
         "latency_source": "artificial-analysis",
         "mode": "streaming",
@@ -1836,7 +1972,8 @@
           "artificial-analysis"
         ],
         "streaming_wer_percent": 2.9,
-        "ttfp_ms": 127.1
+        "ttfp_ms": 127.1,
+        "wer_source": "artificial-analysis"
       }
     },
     {
@@ -1847,7 +1984,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.35",
-        "observed_at": "2026-12-28T08:42:23.624745067Z",
+        "observed_at": "2026-12-28T09:16:18.532666072Z",
         "per_hour": "0.35",
         "unit": "per_hour",
         "usd": {
@@ -1860,7 +1997,7 @@
       "source_id": "stepfun",
       "speech_performance": {
         "aa_name": "StepAudio 3 ASR, StepFun",
-        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
         "latency_source": "artificial-analysis",
         "mode": "offline",
         "source": "artificial-analysis",
@@ -1868,7 +2005,8 @@
           "artificial-analysis"
         ],
         "speed_factor": 81,
-        "wer_percent": 2.46
+        "wer_percent": 2.46,
+        "wer_source": "artificial-analysis"
       }
     },
     {
@@ -1879,7 +2017,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.9",
-        "observed_at": "2026-12-28T08:42:23.626940231Z",
+        "observed_at": "2026-12-28T09:16:20.403674095Z",
         "per_hour": "0.9",
         "unit": "per_hour",
         "usd": {
@@ -1898,7 +2036,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "2.2",
-        "observed_at": "2026-12-28T08:42:23.627082996Z",
+        "observed_at": "2026-12-28T09:16:20.545774848Z",
         "per_hour": "2.2",
         "unit": "per_hour",
         "usd": {
@@ -1917,7 +2055,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "5.5",
-        "observed_at": "2026-12-28T08:42:23.627226343Z",
+        "observed_at": "2026-12-28T09:16:20.687370993Z",
         "per_hour": "5.5",
         "unit": "per_hour",
         "usd": {
@@ -1936,7 +2074,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "2",
-        "observed_at": "2026-12-28T08:42:23.626785818Z",
+        "observed_at": "2026-12-28T09:16:20.189103122Z",
         "per_hour": "2",
         "unit": "per_hour",
         "usd": {
@@ -1955,7 +2093,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.45",
-        "observed_at": "2026-12-28T08:42:23.626471974Z",
+        "observed_at": "2026-12-28T09:16:19.895255132Z",
         "per_hour": "0.45",
         "unit": "per_hour",
         "usd": {
@@ -1974,7 +2112,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "4.2",
-        "observed_at": "2026-12-28T08:42:23.626632987Z",
+        "observed_at": "2026-12-28T09:16:19.953967697Z",
         "per_hour": "4.2",
         "unit": "per_hour",
         "usd": {
@@ -1986,7 +2124,7 @@
       "source_id": "stepfun",
       "speech_performance": {
         "aa_name": "StepAudio 2.5 ASR Stream, StepFun",
-        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
         "final_latency_ms": 285.3,
         "latency_source": "artificial-analysis",
         "mode": "streaming",
@@ -1995,7 +2133,8 @@
           "artificial-analysis"
         ],
         "streaming_wer_percent": 6.08,
-        "ttfp_ms": 180.3
+        "ttfp_ms": 180.3,
+        "wer_source": "artificial-analysis"
       }
     },
     {
@@ -2006,7 +2145,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "7.5",
-        "observed_at": "2026-12-28T08:42:23.624889705Z",
+        "observed_at": "2026-12-28T09:16:18.585908222Z",
         "per_hour": "7.5",
         "unit": "per_hour",
         "usd": {
@@ -2026,7 +2165,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.2",
-        "observed_at": "2026-12-28T08:42:21.111048661Z",
+        "observed_at": "2026-12-28T09:16:16.639471119Z",
         "per_hour": "0.2",
         "unit": "per_hour",
         "usd": {
@@ -2039,7 +2178,7 @@
       "source_id": "elevenlabs",
       "speech_performance": {
         "aa_name": "Scribe v3, ElevenLabs",
-        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
         "latency_source": "artificial-analysis",
         "mode": "offline",
         "source": "artificial-analysis",
@@ -2047,7 +2186,8 @@
           "artificial-analysis"
         ],
         "speed_factor": 107.5,
-        "wer_percent": 1.87
+        "wer_percent": 1.87,
+        "wer_source": "artificial-analysis"
       }
     },
     {
@@ -2059,7 +2199,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.22",
-        "observed_at": "2026-12-28T08:42:21.111237266Z",
+        "observed_at": "2026-12-28T09:16:16.63988403Z",
         "per_hour": "0.22",
         "unit": "per_hour",
         "usd": {
@@ -2072,7 +2212,14 @@
       "source_id": "elevenlabs",
       "speech_performance": {
         "aa_name": "ElevenLabs Scribe v3 Live",
-        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "cekura": {
+          "cekura_model": "ElevenLabs Scribe v3 Live",
+          "mode": "streaming",
+          "ocular_wer_percent": 2.05,
+          "pipecat_wer_percent": 1.76,
+          "streaming_wer_percent": 1.9
+        },
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
         "coval": {
           "coval_model": "elevenlabs/scribe_v3_live",
           "final_latency_ms": 70.8,
@@ -2089,10 +2236,12 @@
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis",
-          "coval"
+          "coval",
+          "cekura"
         ],
         "streaming_wer_percent": 2.66,
-        "ttfp_ms": 72.4
+        "ttfp_ms": 72.4,
+        "wer_source": "artificial-analysis"
       }
     },
     {
@@ -2104,7 +2253,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.2",
-        "observed_at": "2026-12-28T08:42:21.111387162Z",
+        "observed_at": "2026-12-28T09:16:16.647329393Z",
         "per_hour": "0.2",
         "unit": "per_hour",
         "usd": {
@@ -2117,7 +2266,7 @@
       "source_id": "elevenlabs",
       "speech_performance": {
         "aa_name": "Scribe v2",
-        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
         "latency_source": "artificial-analysis",
         "mode": "offline",
         "source": "artificial-analysis",
@@ -2125,7 +2274,8 @@
           "artificial-analysis"
         ],
         "speed_factor": 97.5,
-        "wer_percent": 2.11
+        "wer_percent": 2.11,
+        "wer_source": "artificial-analysis"
       }
     },
     {
@@ -2137,7 +2287,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.2",
-        "observed_at": "2026-12-28T08:42:21.111507494Z",
+        "observed_at": "2026-12-28T09:16:16.648915874Z",
         "per_hour": "0.2",
         "unit": "per_hour",
         "usd": {
@@ -2157,7 +2307,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.22",
-        "observed_at": "2026-12-28T08:42:21.111682718Z",
+        "observed_at": "2026-12-28T09:16:16.650753302Z",
         "per_hour": "0.22",
         "unit": "per_hour",
         "usd": {
@@ -2169,7 +2319,7 @@
       "source_id": "elevenlabs",
       "speech_performance": {
         "aa_name": "ElevenLabs Scribe v2 Realtime",
-        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
         "coval": {
           "coval_model": "elevenlabs/scribe_v2_realtime",
           "final_latency_ms": 64.4,
@@ -2189,7 +2339,8 @@
           "coval"
         ],
         "streaming_wer_percent": 3.29,
-        "ttfp_ms": 30.3
+        "ttfp_ms": 30.3,
+        "wer_source": "artificial-analysis"
       }
     },
     {
@@ -2201,7 +2352,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.0043",
-        "observed_at": "2026-12-28T08:42:21.920534149Z",
+        "observed_at": "2026-12-28T09:16:21.773790599Z",
         "per_hour": "0.258",
         "unit": "per_minute",
         "usd": {
@@ -2222,7 +2373,8 @@
           "artificial-analysis"
         ],
         "speed_factor": 592.9,
-        "wer_percent": 3.31
+        "wer_percent": 3.31,
+        "wer_source": "artificial-analysis"
       }
     },
     {
@@ -2234,7 +2386,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.0065",
-        "observed_at": "2026-12-28T08:42:21.915268811Z",
+        "observed_at": "2026-12-28T09:16:21.765526911Z",
         "per_hour": "0.39",
         "unit": "per_minute",
         "usd": {
@@ -2246,7 +2398,14 @@
       "source_id": "deepgram",
       "speech_performance": {
         "aa_name": "Deepgram Flux",
-        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "cekura": {
+          "cekura_model": "Deepgram Flux English",
+          "mode": "streaming",
+          "ocular_wer_percent": 4.18,
+          "pipecat_wer_percent": 3.85,
+          "streaming_wer_percent": 4.01
+        },
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
         "coval": {
           "coval_model": "deepgram/flux-general-en",
           "final_latency_ms": 140.5,
@@ -2263,10 +2422,12 @@
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis",
-          "coval"
+          "coval",
+          "cekura"
         ],
         "streaming_wer_percent": 5.72,
-        "ttfp_ms": 43.8
+        "ttfp_ms": 43.8,
+        "wer_source": "artificial-analysis"
       }
     },
     {
@@ -2278,7 +2439,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.0078",
-        "observed_at": "2026-12-28T08:42:21.91973035Z",
+        "observed_at": "2026-12-28T09:16:21.766006097Z",
         "per_hour": "0.468",
         "unit": "per_minute",
         "usd": {
@@ -2289,7 +2450,7 @@
       "publisher": "deepgram",
       "source_id": "deepgram",
       "speech_performance": {
-        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
         "coval": {
           "coval_model": "deepgram/flux-general-multi",
           "final_latency_ms": 146.6,
@@ -2308,7 +2469,8 @@
           "coval"
         ],
         "streaming_wer_percent": 8.96,
-        "ttfp_ms": 492.8
+        "ttfp_ms": 492.8,
+        "wer_source": "coval"
       }
     },
     {
@@ -2320,7 +2482,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.0052",
-        "observed_at": "2026-12-28T08:42:21.921260205Z",
+        "observed_at": "2026-12-28T09:16:21.774480378Z",
         "per_hour": "0.312",
         "unit": "per_minute",
         "usd": {
@@ -2340,7 +2502,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.0058",
-        "observed_at": "2026-12-28T08:42:21.920102331Z",
+        "observed_at": "2026-12-28T09:16:21.767026202Z",
         "per_hour": "0.348",
         "unit": "per_minute",
         "usd": {
@@ -2360,7 +2522,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.0048",
-        "observed_at": "2026-12-28T08:42:21.919952886Z",
+        "observed_at": "2026-12-28T09:16:21.76658604Z",
         "per_hour": "0.288",
         "unit": "per_minute",
         "usd": {
@@ -2372,7 +2534,14 @@
       "source_id": "deepgram",
       "speech_performance": {
         "aa_name": "Deepgram Nova-3 Realtime",
-        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "cekura": {
+          "cekura_model": "Deepgram Nova-3",
+          "mode": "streaming",
+          "ocular_wer_percent": 4.39,
+          "pipecat_wer_percent": 3.41,
+          "streaming_wer_percent": 3.9
+        },
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
         "coval": {
           "coval_model": "deepgram/nova-3",
           "final_latency_ms": 74.2,
@@ -2389,10 +2558,12 @@
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis",
-          "coval"
+          "coval",
+          "cekura"
         ],
         "streaming_wer_percent": 4.19,
-        "ttfp_ms": 63.7
+        "ttfp_ms": 63.7,
+        "wer_source": "artificial-analysis"
       }
     },
     {
@@ -2404,7 +2575,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.21",
-        "observed_at": "2026-12-28T08:42:30.424336162Z",
+        "observed_at": "2026-12-28T09:16:29.546598674Z",
         "per_hour": "0.21",
         "unit": "per_hour",
         "usd": {
@@ -2417,7 +2588,7 @@
       "source_id": "assemblyai",
       "speech_performance": {
         "aa_name": "AssemblyAI-STT-3.7",
-        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
         "latency_source": "artificial-analysis",
         "mode": "offline",
         "source": "artificial-analysis",
@@ -2425,7 +2596,8 @@
           "artificial-analysis"
         ],
         "speed_factor": 114.5,
-        "wer_percent": 2.44
+        "wer_percent": 2.44,
+        "wer_source": "artificial-analysis"
       }
     },
     {
@@ -2437,7 +2609,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.45",
-        "observed_at": "2026-12-28T08:42:30.425076159Z",
+        "observed_at": "2026-12-28T09:16:29.681721Z",
         "per_hour": "0.45",
         "unit": "per_hour",
         "usd": {
@@ -2450,7 +2622,14 @@
       "source_id": "assemblyai",
       "speech_performance": {
         "aa_name": "AssemblyAI-STT-3.7-Realtime-Agent",
-        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "cekura": {
+          "cekura_model": "AssemblyAI STT 3.7 Realtime Agent",
+          "mode": "streaming",
+          "ocular_wer_percent": 3.81,
+          "pipecat_wer_percent": 1.63,
+          "streaming_wer_percent": 2.72
+        },
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
         "coval": {
           "coval_model": "assemblyai/stt-3.7-realtime-agent",
           "final_latency_ms": 47.9,
@@ -2467,10 +2646,12 @@
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis",
-          "coval"
+          "coval",
+          "cekura"
         ],
         "streaming_wer_percent": 3.03,
-        "ttfp_ms": 99.6
+        "ttfp_ms": 99.6,
+        "wer_source": "artificial-analysis"
       }
     },
     {
@@ -2482,7 +2663,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.3",
-        "observed_at": "2026-12-28T08:42:30.424894094Z",
+        "observed_at": "2026-12-28T09:16:29.678715546Z",
         "per_hour": "0.3",
         "unit": "per_hour",
         "usd": {
@@ -2502,7 +2683,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.15",
-        "observed_at": "2026-12-28T08:42:30.424706211Z",
+        "observed_at": "2026-12-28T09:16:29.653481942Z",
         "per_hour": "0.15",
         "unit": "per_hour",
         "usd": {
@@ -2522,7 +2703,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.45",
-        "observed_at": "2026-12-28T08:42:30.425260878Z",
+        "observed_at": "2026-12-28T09:16:29.740972802Z",
         "per_hour": "0.45",
         "unit": "per_hour",
         "usd": {
@@ -2535,7 +2716,14 @@
       "source_id": "assemblyai",
       "speech_performance": {
         "aa_name": "Universal-3.6 Pro Realtime - Min Latency",
-        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "cekura": {
+          "cekura_model": "AssemblyAI Universal 3.6 Pro",
+          "mode": "streaming",
+          "ocular_wer_percent": 4.5,
+          "pipecat_wer_percent": 1.74,
+          "streaming_wer_percent": 3.12
+        },
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
         "coval": {
           "coval_model": "assemblyai/universal-3.6-pro",
           "final_latency_ms": 88.6,
@@ -2552,10 +2740,12 @@
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis",
-          "coval"
+          "coval",
+          "cekura"
         ],
         "streaming_wer_percent": 3.38,
-        "ttfp_ms": 187.7
+        "ttfp_ms": 187.7,
+        "wer_source": "artificial-analysis"
       }
     },
     {
@@ -2567,7 +2757,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.21",
-        "observed_at": "2026-12-28T08:42:30.424537165Z",
+        "observed_at": "2026-12-28T09:16:29.605429621Z",
         "per_hour": "0.21",
         "unit": "per_hour",
         "usd": {
@@ -2578,7 +2768,7 @@
       "publisher": "assemblyai",
       "source_id": "assemblyai",
       "speech_performance": {
-        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
         "coval": {
           "coval_model": "assemblyai/universal-3.5-pro",
           "final_latency_ms": 115.8,
@@ -2597,7 +2787,8 @@
           "coval"
         ],
         "streaming_wer_percent": 1.7,
-        "ttfp_ms": 518.3
+        "ttfp_ms": 518.3,
+        "wer_source": "coval"
       }
     },
     {
@@ -2609,7 +2800,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.15",
-        "observed_at": "2026-12-28T08:42:30.425430114Z",
+        "observed_at": "2026-12-28T09:16:29.742188937Z",
         "per_hour": "0.15",
         "unit": "per_hour",
         "usd": {
@@ -2620,7 +2811,7 @@
       "publisher": "assemblyai",
       "source_id": "assemblyai",
       "speech_performance": {
-        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
         "coval": {
           "coval_model": "assemblyai/universal-streaming",
           "mode": "streaming",
@@ -2636,7 +2827,8 @@
           "coval"
         ],
         "streaming_wer_percent": 6.4,
-        "ttfp_ms": 900.9
+        "ttfp_ms": 900.9,
+        "wer_source": "coval"
       }
     },
     {
@@ -2648,7 +2840,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.15",
-        "observed_at": "2026-12-28T08:42:30.425570746Z",
+        "observed_at": "2026-12-28T09:16:29.742842965Z",
         "per_hour": "0.15",
         "unit": "per_hour",
         "usd": {
@@ -2667,7 +2859,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.36",
-        "observed_at": "2026-12-28T08:42:20.727492043Z",
+        "observed_at": "2026-12-28T09:16:26.236376479Z",
         "per_hour": "0.36",
         "unit": "per_hour",
         "usd": {
@@ -2690,7 +2882,7 @@
           "standard_rate": "$0.16 / audio hour"
         },
         "input": "0.06",
-        "observed_at": "2026-12-28T08:42:20.722430308Z",
+        "observed_at": "2026-12-28T09:16:26.235951925Z",
         "per_hour": "0.06",
         "unit": "per_hour",
         "usd": {
@@ -2709,7 +2901,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.36",
-        "observed_at": "2026-12-28T08:42:20.741315337Z",
+        "observed_at": "2026-12-28T09:16:26.237820626Z",
         "per_hour": "0.36",
         "unit": "per_hour",
         "usd": {
@@ -2718,7 +2910,24 @@
         }
       },
       "publisher": "fish-audio",
-      "source_id": "fish-audio"
+      "source_id": "fish-audio",
+      "speech_performance": {
+        "cekura": {
+          "cekura_model": "Fish Audio Transcribe Stream 1",
+          "mode": "streaming",
+          "ocular_wer_percent": 2.78,
+          "pipecat_wer_percent": 1.86,
+          "streaming_wer_percent": 2.32
+        },
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
+        "mode": "streaming",
+        "source": "cekura",
+        "sources": [
+          "cekura"
+        ],
+        "streaming_wer_percent": 2.32,
+        "wer_source": "cekura"
+      }
     },
     {
       "basis": "official",
@@ -2732,7 +2941,7 @@
           "standard_rate": "$0.26 / session hour"
         },
         "input": "0.12",
-        "observed_at": "2026-12-28T08:42:20.735535113Z",
+        "observed_at": "2026-12-28T09:16:26.23730358Z",
         "per_hour": "0.12",
         "unit": "per_hour",
         "usd": {
@@ -2741,7 +2950,24 @@
         }
       },
       "publisher": "fish-audio",
-      "source_id": "fish-audio"
+      "source_id": "fish-audio",
+      "speech_performance": {
+        "cekura": {
+          "cekura_model": "Fish Audio Transcribe Stream 2",
+          "mode": "streaming",
+          "ocular_wer_percent": 2.42,
+          "pipecat_wer_percent": 1.77,
+          "streaming_wer_percent": 2.09
+        },
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
+        "mode": "streaming",
+        "source": "cekura",
+        "sources": [
+          "cekura"
+        ],
+        "streaming_wer_percent": 2.09,
+        "wer_source": "cekura"
+      }
     },
     {
       "basis": "official",
@@ -2751,7 +2977,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.36",
-        "observed_at": "2026-12-28T08:42:20.730635507Z",
+        "observed_at": "2026-12-28T09:16:26.236811752Z",
         "per_hour": "0.36",
         "unit": "per_hour",
         "usd": {
@@ -2770,7 +2996,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.5",
-        "observed_at": "2026-12-28T08:42:20.000341426Z",
+        "observed_at": "2026-12-28T09:16:13.178279439Z",
         "per_hour": "0.5",
         "unit": "per_hour",
         "usd": {

@@ -6,7 +6,7 @@
     "rate": "6.6857",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-28T08:43:58Z",
+  "generated_at": "2026-12-28T09:16:54Z",
   "models": [
     {
       "basis": "official",
@@ -17,7 +17,7 @@
       "pricing": {
         "currency": "USD",
         "input": "15",
-        "observed_at": "2026-12-28T08:42:30.425784328Z",
+        "observed_at": "2026-12-28T09:16:29.746134067Z",
         "per_1m_chars": "15",
         "unit": "per_1m_chars",
         "usd": {
@@ -31,7 +31,12 @@
       "speech_performance": {
         "aa_name": "AssemblyAI-TTS-1.1, AssemblyAI",
         "aa_slug": "assemblyai_assemblyai-tts-1-1",
-        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "cekura": {
+          "cekura_model": "AssemblyAI TTS 1.1",
+          "latency_type": "non-streaming",
+          "ttfa_ms": 158
+        },
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
         "coval": {
           "coval_model": "assemblyai/assemblyai-tts-1-1",
           "sample_count": 47,
@@ -44,16 +49,19 @@
         "elo": 1114,
         "elo_ci_lower": 1100,
         "elo_ci_upper": 1128,
+        "elo_source": "artificial-analysis",
         "latency_source": "coval",
         "sample_count": 47,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis",
-          "coval"
+          "coval",
+          "cekura"
         ],
         "ttfa_ms": 202.2,
         "ttfa_p90_ms": 226.9,
-        "wer_percent": 1.47
+        "wer_percent": 1.47,
+        "wer_source": "coval"
       }
     },
     {
@@ -65,7 +73,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.21",
-        "observed_at": "2026-12-28T08:42:30.424336162Z",
+        "observed_at": "2026-12-28T09:16:29.546598674Z",
         "per_hour": "0.21",
         "unit": "per_hour",
         "usd": {
@@ -78,7 +86,7 @@
       "source_id": "assemblyai",
       "speech_performance": {
         "aa_name": "AssemblyAI-STT-3.7",
-        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
         "latency_source": "artificial-analysis",
         "mode": "offline",
         "source": "artificial-analysis",
@@ -86,7 +94,8 @@
           "artificial-analysis"
         ],
         "speed_factor": 114.5,
-        "wer_percent": 2.44
+        "wer_percent": 2.44,
+        "wer_source": "artificial-analysis"
       }
     },
     {
@@ -98,7 +107,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.45",
-        "observed_at": "2026-12-28T08:42:30.425076159Z",
+        "observed_at": "2026-12-28T09:16:29.681721Z",
         "per_hour": "0.45",
         "unit": "per_hour",
         "usd": {
@@ -111,7 +120,14 @@
       "source_id": "assemblyai",
       "speech_performance": {
         "aa_name": "AssemblyAI-STT-3.7-Realtime-Agent",
-        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "cekura": {
+          "cekura_model": "AssemblyAI STT 3.7 Realtime Agent",
+          "mode": "streaming",
+          "ocular_wer_percent": 3.81,
+          "pipecat_wer_percent": 1.63,
+          "streaming_wer_percent": 2.72
+        },
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
         "coval": {
           "coval_model": "assemblyai/stt-3.7-realtime-agent",
           "final_latency_ms": 47.9,
@@ -128,10 +144,12 @@
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis",
-          "coval"
+          "coval",
+          "cekura"
         ],
         "streaming_wer_percent": 3.03,
-        "ttfp_ms": 99.6
+        "ttfp_ms": 99.6,
+        "wer_source": "artificial-analysis"
       }
     },
     {
@@ -143,7 +161,7 @@
       "pricing": {
         "currency": "USD",
         "input": "15",
-        "observed_at": "2026-12-28T08:42:30.425999553Z",
+        "observed_at": "2026-12-28T09:16:29.747065737Z",
         "per_1m_chars": "15",
         "unit": "per_1m_chars",
         "usd": {
@@ -157,8 +175,13 @@
       "speech_performance": {
         "aa_name": "AssemblyAI-TTS-1, AssemblyAI",
         "aa_slug": "assemblyai_assemblyai-tts-1",
+        "cekura": {
+          "cekura_model": "AssemblyAI TTS 1",
+          "latency_type": "non-streaming",
+          "ttfa_ms": 171
+        },
         "chars_per_second": 173.1,
-        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
         "coval": {
           "coval_model": "assemblyai/assemblyai-tts-1",
           "sample_count": 47,
@@ -171,6 +194,7 @@
         "elo": 1207.8,
         "elo_ci_lower": 1194.8,
         "elo_ci_upper": 1220.8,
+        "elo_source": "artificial-analysis",
         "energy_onset_offset_ms": 121.5,
         "first_audio_chunk_ms": 90.1,
         "generation_time_seconds": 10.27,
@@ -180,11 +204,13 @@
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis",
-          "coval"
+          "coval",
+          "cekura"
         ],
         "ttfa_ms": 216.5,
         "ttfa_p90_ms": 249.6,
-        "wer_percent": 1.58
+        "wer_percent": 1.58,
+        "wer_source": "coval"
       }
     },
     {
@@ -196,7 +222,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.3",
-        "observed_at": "2026-12-28T08:42:30.424894094Z",
+        "observed_at": "2026-12-28T09:16:29.678715546Z",
         "per_hour": "0.3",
         "unit": "per_hour",
         "usd": {
@@ -216,7 +242,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.15",
-        "observed_at": "2026-12-28T08:42:30.424706211Z",
+        "observed_at": "2026-12-28T09:16:29.653481942Z",
         "per_hour": "0.15",
         "unit": "per_hour",
         "usd": {
@@ -236,7 +262,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.45",
-        "observed_at": "2026-12-28T08:42:30.425260878Z",
+        "observed_at": "2026-12-28T09:16:29.740972802Z",
         "per_hour": "0.45",
         "unit": "per_hour",
         "usd": {
@@ -249,7 +275,14 @@
       "source_id": "assemblyai",
       "speech_performance": {
         "aa_name": "Universal-3.6 Pro Realtime - Min Latency",
-        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "cekura": {
+          "cekura_model": "AssemblyAI Universal 3.6 Pro",
+          "mode": "streaming",
+          "ocular_wer_percent": 4.5,
+          "pipecat_wer_percent": 1.74,
+          "streaming_wer_percent": 3.12
+        },
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
         "coval": {
           "coval_model": "assemblyai/universal-3.6-pro",
           "final_latency_ms": 88.6,
@@ -266,10 +299,12 @@
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis",
-          "coval"
+          "coval",
+          "cekura"
         ],
         "streaming_wer_percent": 3.38,
-        "ttfp_ms": 187.7
+        "ttfp_ms": 187.7,
+        "wer_source": "artificial-analysis"
       }
     },
     {
@@ -281,7 +316,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.21",
-        "observed_at": "2026-12-28T08:42:30.424537165Z",
+        "observed_at": "2026-12-28T09:16:29.605429621Z",
         "per_hour": "0.21",
         "unit": "per_hour",
         "usd": {
@@ -292,7 +327,7 @@
       "publisher": "assemblyai",
       "source_id": "assemblyai",
       "speech_performance": {
-        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
         "coval": {
           "coval_model": "assemblyai/universal-3.5-pro",
           "final_latency_ms": 115.8,
@@ -311,7 +346,8 @@
           "coval"
         ],
         "streaming_wer_percent": 1.7,
-        "ttfp_ms": 518.3
+        "ttfp_ms": 518.3,
+        "wer_source": "coval"
       }
     },
     {
@@ -323,7 +359,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.15",
-        "observed_at": "2026-12-28T08:42:30.425430114Z",
+        "observed_at": "2026-12-28T09:16:29.742188937Z",
         "per_hour": "0.15",
         "unit": "per_hour",
         "usd": {
@@ -334,7 +370,7 @@
       "publisher": "assemblyai",
       "source_id": "assemblyai",
       "speech_performance": {
-        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "checked_at": "2026-12-28T09:16:53.138201878Z",
         "coval": {
           "coval_model": "assemblyai/universal-streaming",
           "mode": "streaming",
@@ -350,7 +386,8 @@
           "coval"
         ],
         "streaming_wer_percent": 6.4,
-        "ttfp_ms": 900.9
+        "ttfp_ms": 900.9,
+        "wer_source": "coval"
       }
     },
     {
@@ -362,7 +399,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.15",
-        "observed_at": "2026-12-28T08:42:30.425570746Z",
+        "observed_at": "2026-12-28T09:16:29.742842965Z",
         "per_hour": "0.15",
         "unit": "per_hour",
         "usd": {

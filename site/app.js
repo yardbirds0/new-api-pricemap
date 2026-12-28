@@ -941,7 +941,22 @@
     if (src === "coval") {
       return `<span class="bench-src-pill coval" title="${isEn() ? "Measured continuously by Coval voice benchmark" : "来源：Coval 真实网络语音延迟探针"}">Coval</span>`;
     }
-    return `<span class="bench-src-pill aa" title="${isEn() ? "Measured by Artificial Analysis Speech Leaderboard" : "来源：Artificial Analysis 语音实测榜"}">AA</span>`;
+    if (src === "cekura") {
+      return `<span class="bench-src-pill cekura" title="${isEn() ? "Measured by Cekura Voice Agent Benchmarks" : "来源：Cekura 语音 Agent 基准测试"}">Cekura</span>`;
+    }
+    if (src === "hf-open-asr") {
+      return `<span class="bench-src-pill hf" title="${isEn() ? "Hugging Face Open ASR Leaderboard (standardized multi-dataset WER)" : "来源：Hugging Face Open ASR 多数据集标准 WER 榜"}">HF ASR</span>`;
+    }
+    if (src === "tts-arena-v2") {
+      return `<span class="bench-src-pill arena" title="${isEn() ? "Hugging Face TTS Arena V2 blind human-preference Elo (separate scale from AA)" : "来源：Hugging Face TTS Arena V2 盲测 Elo（独立分制，勿与 AA Elo 直接混比）"}">TTS Arena</span>`;
+    }
+    if (src === "artificial-analysis-providers") {
+      return `<span class="bench-src-pill aa" title="${isEn() ? "Artificial Analysis per-provider host benchmark" : "来源：Artificial Analysis 按推理商 Host 实测"}">AA Host</span>`;
+    }
+    if (src === "openrouter") {
+      return `<span class="bench-src-pill or" title="${isEn() ? "OpenRouter live 30-minute rolling endpoint telemetry (P50)" : "来源：OpenRouter 线上 30 分钟实时路由遥测 (P50)"}">OR</span>`;
+    }
+    return `<span class="bench-src-pill aa" title="${isEn() ? "Measured by Artificial Analysis Benchmark" : "来源：Artificial Analysis 独立实测榜"}">AA</span>`;
   }
 
   function getSourceDisplayName(sourceKey, basis) {
@@ -1443,6 +1458,9 @@
     const progressiveAudio = Boolean(speechPerf && speechPerf.progressive_audio);
     const speechPerfSource = speechPerf ? String(speechPerf.source || "") : "";
     const speechLatencySource = speechPerf ? String(speechPerf.latency_source || speechPerf.source || "") : "";
+    const speechWerSource = speechPerf ? String(speechPerf.wer_source || speechPerf.source || "") : "";
+    const speechEloSource = speechPerf ? String(speechPerf.elo_source || (speechElo !== null ? speechPerf.source : "") || "") : "";
+    const perfSource = perf ? String(perf.source || "artificial-analysis") : "";
     const lowerModelId = modelId.toLowerCase();
     const isStreamingSpeech = Boolean(
       (speechPerf && speechPerf.mode === "streaming") ||
@@ -1533,6 +1551,7 @@
       pricing,
       specs,
       perf,
+      perfSource,
       speechPerf,
       ttfaMs,
       ttfaP90Ms,
@@ -1545,6 +1564,8 @@
       progressiveAudio,
       speechPerfSource,
       speechLatencySource,
+      speechWerSource,
+      speechEloSource,
       inputMods,
       outputMods,
       capsList,
@@ -2310,10 +2331,16 @@
   function renderAsrWerCell(m) {
     if (m.speechWer === null) return `${DASH_HTML}`;
     const goodCls = m.speechWer <= 2.5 ? " wer-good" : "";
-    const srcPill = renderBenchSourcePill(m.speechPerfSource);
-    const subLbl = m.speechPerf && m.speechPerf.streaming_wer_percent !== undefined && m.speechPerf.wer_percent === undefined
-      ? (isEn() ? "Streaming WER" : "流式 WER")
-      : (isEn() ? "AA-WER" : "离线 WER");
+    const wSrc = m.speechWerSource || m.speechPerfSource;
+    const srcPill = renderBenchSourcePill(wSrc);
+    let subLbl = isEn() ? "AA-WER" : "离线 WER";
+    if (wSrc === "hf-open-asr") {
+      subLbl = isEn() ? "Open ASR Avg" : "开源 8 集平均";
+    } else if (wSrc === "cekura") {
+      subLbl = isEn() ? "Cekura Avg WER" : "Cekura 双集均 WER";
+    } else if (m.speechPerf && m.speechPerf.streaming_wer_percent !== undefined && m.speechPerf.wer_percent === undefined) {
+      subLbl = isEn() ? "Streaming WER" : "流式 WER";
+    }
     return `
       <div class="speech-metric-row"><span class="price-main mono${goodCls}">${trimDecimal(m.speechWer.toFixed(2))}%</span>${srcPill}</div>
       <div class="speech-metric-sub">${escHtml(subLbl)}</div>`;
@@ -2323,7 +2350,12 @@
     if (m.ttfaMs === null) return `${DASH_HTML}`;
     const srcPill = renderBenchSourcePill(m.speechLatencySource);
     const fastCls = m.ttfaMs <= 250 ? " wer-good" : "";
-    const subTxt = m.ttfaP90Ms !== null ? `P90 ${formatMsCompact(m.ttfaP90Ms)}` : (isEn() ? "Median TTFA" : "首字中位延迟");
+    let subTxt = isEn() ? "Median TTFA" : "首字中位延迟";
+    if (m.ttfaP90Ms !== null) {
+      subTxt = `P90 ${formatMsCompact(m.ttfaP90Ms)}`;
+    } else if (m.speechLatencySource === "cekura" && m.speechPerf && m.speechPerf.latency_type === "non-streaming") {
+      subTxt = isEn() ? "Non-streaming" : "非流式中位延迟";
+    }
     return `
       <div class="speech-metric-row"><span class="price-main mono${fastCls}">${escHtml(formatMsCompact(m.ttfaMs))}</span>${srcPill}</div>
       <div class="speech-metric-sub mono">${escHtml(subTxt)}</div>`;
@@ -2331,9 +2363,11 @@
 
   function renderTtsEloSpeedCell(m) {
     if (m.speechElo === null && m.charsPerSec === null) return `${DASH_HTML}`;
-    const srcPill = renderBenchSourcePill("artificial-analysis");
+    const eloSrc = m.speechEloSource || "artificial-analysis";
+    const srcPill = renderBenchSourcePill(m.speechElo !== null ? eloSrc : "artificial-analysis");
     if (m.speechElo !== null) {
-      const subTxt = m.charsPerSec !== null ? `${Math.round(m.charsPerSec)} char/s` : "Speech Arena Elo";
+      const arenaLbl = eloSrc === "tts-arena-v2" ? "TTS Arena V2" : "Speech Arena Elo";
+      const subTxt = m.charsPerSec !== null ? `${Math.round(m.charsPerSec)} char/s` : arenaLbl;
       return `
         <div class="speech-metric-row"><span class="price-main speech-elo-main mono">Elo ${Math.round(m.speechElo)}</span>${srcPill}</div>
         <div class="speech-metric-sub mono">${escHtml(subTxt)}</div>`;
@@ -2476,9 +2510,10 @@
         const effPill = effLbl
           ? `<span class="effort-pill mono ${effortToneClass(m.perfEffort)}" title="${escHtml(effTitle)}">${escHtml(effLbl)}</span>`
           : "";
+        const perfSrcPill = (m.perfSource && m.perfSource !== "artificial-analysis") ? renderBenchSourcePill(m.perfSource) : "";
         const ttftRow = m.ttft !== null
-          ? `<div class="perf-ttft-row"><span class="price-sub mono">TTFT ${formatSecondsCompact(m.ttft)}</span>${effPill}</div>`
-          : (effPill ? `<div class="perf-ttft-row">${effPill}</div>` : "");
+          ? `<div class="perf-ttft-row"><span class="price-sub mono">TTFT ${formatSecondsCompact(m.ttft)}</span>${effPill}${perfSrcPill}</div>`
+          : ((effPill || perfSrcPill) ? `<div class="perf-ttft-row">${effPill}${perfSrcPill}</div>` : "");
         perfHtml = `
           <div class="perf-wrap">
             ${m.tps !== null ? `<div class="price-main mono">${trimDecimal(m.tps.toFixed(1))} tok/s</div><div class="perf-bar-track"><div class="perf-bar-fill" style="width:${pct}%"></div></div>` : ""}
@@ -3121,16 +3156,28 @@
         : "";
 
       if (kpiHtml || chartCardHtml) {
+        const perfTitle = m.perfSource === "openrouter"
+          ? (isEn() ? "OpenRouter Live 30m Telemetry" : "OpenRouter 线上 30 分钟实时遥测")
+          : (m.perfSource === "artificial-analysis-providers"
+            ? (isEn() ? "Artificial Analysis Provider Host Benchmarks" : "Artificial Analysis 按推理商实测性能")
+            : (isEn() ? "Artificial Analysis v3 Benchmarks" : "Artificial Analysis v3 实测性能"));
+        const extraMetaBits = [];
+        if (m.perf.host_name) extraMetaBits.push(`${isEn() ? "Host: " : "实测节点："}${m.perf.host_name}`);
+        if (m.perf.provider_name) extraMetaBits.push(`${isEn() ? "Endpoint: " : "路由节点："}${m.perf.provider_name}`);
+        if (typeof m.perf.uptime_30m === "number") extraMetaBits.push(`${isEn() ? "30m Uptime: " : "30分可用率："}${trimDecimal(m.perf.uptime_30m.toFixed(1))}%`);
+        if (typeof m.perf.latency_p90_seconds === "number") extraMetaBits.push(`TTFT P90: ${formatSecondsCompact(m.perf.latency_p90_seconds)}`);
         perfSection = `
           <div class="drawer-section">
             <div class="perf-sec-head">
-              <h3>${isEn() ? "Artificial Analysis v3 Benchmarks" : "Artificial Analysis v3 实测性能"}</h3>
+              <h3>${perfTitle}</h3>
               ${secBadge}
             </div>
             <div class="detail-grid perf-kpi-grid" id="perf-kpi-grid">${kpiHtml}</div>
             ${cotNoteHtml}
             ${chartCardHtml}
-            ${m.perf.checked_at ? `<div style="margin-top:8px;font-size:12px;color:var(--faint);">${isEn() ? "Source: " : "来源："}${escHtml(m.perf.source || "artificial-analysis")} · ${isEn() ? "Sampled " : "采样于 "}${escHtml(formatSyncStamp(m.perf.checked_at))}</div>` : ""}
+            <div style="margin-top:8px;font-size:12px;color:var(--faint);">
+              ${isEn() ? "Source: " : "来源："}${escHtml(m.perf.source || "artificial-analysis")}${extraMetaBits.length ? ` · ${escHtml(extraMetaBits.join(" · "))}` : ""}${m.perf.checked_at ? ` · ${isEn() ? "Sampled " : "采样于 "}${escHtml(formatSyncStamp(m.perf.checked_at))}` : ""}
+            </div>
           </div>`;
       }
     }
@@ -3167,19 +3214,32 @@
     if (m.speechPerf) {
       const sp = m.speechPerf;
       const cards = [];
-      const srcLabel = sp.source === "coval" ? "Coval Voice Benchmark" : "Artificial Analysis Speech";
+      const srcNameMap = {
+        "artificial-analysis": "Artificial Analysis Speech",
+        "coval": "Coval Voice Benchmark",
+        "cekura": "Cekura Voice Benchmark",
+        "hf-open-asr": "Hugging Face Open ASR",
+        "tts-arena-v2": "Hugging Face TTS Arena V2",
+      };
+      const srcLabel = srcNameMap[sp.source] || sp.source || "Speech Benchmarks";
       const latBadge = renderBenchSourcePill(m.speechLatencySource);
+      const werBadge = renderBenchSourcePill(m.speechWerSource || sp.source);
+      const eloBadge = renderBenchSourcePill(m.speechEloSource || sp.source);
       if (m.ttfaMs !== null) {
-        cards.push(`<div class="detail-cell"><div class="detail-k detail-k-row"><span>${isEn() ? "Time to First Audio (TTFA)" : "首字音频延迟 (TTFA)"}</span>${latBadge}</div><div class="detail-v mono">${escHtml(formatMsCompact(m.ttfaMs))}${m.ttfaP90Ms !== null ? `<small>P90 ${escHtml(formatMsCompact(m.ttfaP90Ms))}</small>` : ""}</div></div>`);
+        const latSub = m.ttfaP90Ms !== null
+          ? `<small>P90 ${escHtml(formatMsCompact(m.ttfaP90Ms))}</small>`
+          : (sp.latency_type === "non-streaming" ? `<small>${isEn() ? "Non-streaming" : "非流式中位"}</small>` : "");
+        cards.push(`<div class="detail-cell"><div class="detail-k detail-k-row"><span>${isEn() ? "Time to First Audio (TTFA)" : "首字音频延迟 (TTFA)"}</span>${latBadge}</div><div class="detail-v mono">${escHtml(formatMsCompact(m.ttfaMs))}${latSub}</div></div>`);
       }
       if (m.charsPerSec !== null) {
         cards.push(`<div class="detail-cell"><div class="detail-k">${isEn() ? "Generation Speed" : "合成速率"}</div><div class="detail-v mono">${trimDecimal(m.charsPerSec.toFixed(1))}<small>char/s</small></div></div>`);
       }
       if (m.speechElo !== null) {
+        const arenaSub = m.speechEloSource === "tts-arena-v2" ? "TTS Arena V2" : "Speech Arena";
         const ciStr = (typeof sp.elo_ci_lower === "number" && typeof sp.elo_ci_upper === "number")
           ? `95% CI ${Math.round(sp.elo_ci_lower)}–${Math.round(sp.elo_ci_upper)}`
-          : "Speech Arena";
-        cards.push(`<div class="detail-cell"><div class="detail-k">${isEn() ? "Speech Arena Elo" : "音质盲测 Elo"}</div><div class="detail-v mono">${trimDecimal(m.speechElo.toFixed(1))}<small>${escHtml(ciStr)}</small></div></div>`);
+          : arenaSub;
+        cards.push(`<div class="detail-cell"><div class="detail-k detail-k-row"><span>${isEn() ? `${arenaSub} Elo` : `音质盲测 Elo`}</span>${eloBadge}</div><div class="detail-v mono">${trimDecimal(m.speechElo.toFixed(1))}<small>${escHtml(ciStr)}</small></div></div>`);
       }
       if (m.ttfpMs !== null) {
         cards.push(`<div class="detail-cell"><div class="detail-k detail-k-row"><span>${isEn() ? "First Partial Latency (TTFP)" : "流式首字出字延迟 (TTFP)"}</span>${latBadge}</div><div class="detail-v mono">${escHtml(formatMsCompact(m.ttfpMs))}</div></div>`);
@@ -3194,12 +3254,25 @@
         const werLbl = sp.streaming_wer_percent !== undefined && sp.wer_percent === undefined
           ? (isEn() ? "Streaming WER" : "流式词错误率 (WER)")
           : (isEn() ? "Word Error Rate (WER)" : "词错误率 (WER)");
-        cards.push(`<div class="detail-cell"><div class="detail-k">${werLbl}</div><div class="detail-v mono">${trimDecimal(m.speechWer.toFixed(2))}%<small>${isEn() ? "Lower is better" : "越低越准"}</small></div></div>`);
+        cards.push(`<div class="detail-cell"><div class="detail-k detail-k-row"><span>${werLbl}</span>${werBadge}</div><div class="detail-v mono">${trimDecimal(m.speechWer.toFixed(2))}%<small>${isEn() ? "Lower is better" : "越低越准"}</small></div></div>`);
       }
       if (typeof sp.first_audio_chunk_ms === "number" && sp.first_audio_chunk_ms > 0) {
         cards.push(`<div class="detail-cell"><div class="detail-k">${isEn() ? "First Audio Chunk / Onset" : "首包音频 / 起音静音"}</div><div class="detail-v mono">${escHtml(formatMsCompact(sp.first_audio_chunk_ms))}${typeof sp.energy_onset_offset_ms === "number" ? `<small>+${Math.round(sp.energy_onset_offset_ms)}ms</small>` : ""}</div></div>`);
       }
-      let covalBoxHtml = "";
+
+      const subBoxes = [];
+      const pushSubBox = (title, pillSrc, bits) => {
+        if (!bits.length) return;
+        subBoxes.push(`
+          <div class="speech-coval-box">
+            <div class="speech-coval-head">
+              <span>${escHtml(title)}</span>
+              ${renderBenchSourcePill(pillSrc)}
+            </div>
+            <div class="speech-coval-metrics mono">${bits.map((b) => `<span>${b}</span>`).join("")}</div>
+          </div>`);
+      };
+
       if (sp.coval && typeof sp.coval === "object") {
         const c = sp.coval;
         const cBits = [];
@@ -3210,17 +3283,33 @@
         if (typeof c.ttfp_ms === "number") cBits.push(`TTFT: <strong>${escHtml(formatMsCompact(c.ttfp_ms))}</strong>`);
         if (typeof c.wer_percent === "number") cBits.push(`WER: <strong>${trimDecimal(c.wer_percent.toFixed(2))}%</strong>`);
         if (typeof c.streaming_wer_percent === "number") cBits.push(`WER: <strong>${trimDecimal(c.streaming_wer_percent.toFixed(2))}%</strong>`);
-        if (cBits.length) {
-          covalBoxHtml = `
-            <div class="speech-coval-box">
-              <div class="speech-coval-head">
-                <span>${isEn() ? "Coval Continuous Network Probe" : "Coval 真实网络探针实测（独立对照）"}</span>
-                ${renderBenchSourcePill("coval")}
-              </div>
-              <div class="speech-coval-metrics mono">${cBits.map((b) => `<span>${b}</span>`).join("")}</div>
-            </div>`;
-        }
+        pushSubBox(isEn() ? "Coval Continuous Network Probe" : "Coval 真实网络探针实测（独立对照）", "coval", cBits);
       }
+      if (sp.cekura && typeof sp.cekura === "object") {
+        const ck = sp.cekura;
+        const ckBits = [];
+        if (typeof ck.ttfa_ms === "number") ckBits.push(`${ck.latency_type === "non-streaming" ? (isEn() ? "Non-streaming" : "非流式中位") : "TTFA"}: <strong>${escHtml(formatMsCompact(ck.ttfa_ms))}</strong>`);
+        if (typeof ck.pipecat_wer_percent === "number") ckBits.push(`Pipecat WER: <strong>${trimDecimal(ck.pipecat_wer_percent.toFixed(2))}%</strong>`);
+        if (typeof ck.ocular_wer_percent === "number") ckBits.push(`Ocular WER: <strong>${trimDecimal(ck.ocular_wer_percent.toFixed(2))}%</strong>`);
+        pushSubBox(isEn() ? "Cekura Voice Agent Benchmarks" : "Cekura 语音 Agent 实测（独立对照）", "cekura", ckBits);
+      }
+      if (sp.hf_open_asr && typeof sp.hf_open_asr === "object") {
+        const hf = sp.hf_open_asr;
+        const hfBits = [];
+        if (typeof hf.wer_percent === "number") hfBits.push(`Avg WER: <strong>${trimDecimal(hf.wer_percent.toFixed(2))}%</strong>`);
+        if (typeof hf.hf_rank === "number") hfBits.push(`Rank: <strong>#${hf.hf_rank}</strong>`);
+        if (hf.hf_model_id) hfBits.push(`Repo: <strong>${escHtml(hf.hf_model_id)}</strong>`);
+        pushSubBox(isEn() ? "Hugging Face Open ASR Leaderboard" : "Hugging Face Open ASR 开源 8 集标准榜", "hf-open-asr", hfBits);
+      }
+      if (sp.tts_arena_v2 && typeof sp.tts_arena_v2 === "object") {
+        const ar = sp.tts_arena_v2;
+        const arBits = [];
+        if (typeof ar.elo === "number") arBits.push(`Elo: <strong>${trimDecimal(ar.elo.toFixed(1))}</strong>`);
+        if (typeof ar.win_rate_percent === "number") arBits.push(`${isEn() ? "Win Rate" : "胜率"}: <strong>${trimDecimal(ar.win_rate_percent.toFixed(1))}%</strong>`);
+        if (typeof ar.sample_count === "number") arBits.push(`${isEn() ? "Votes" : "盲测票数"}: <strong>${ar.sample_count}</strong>`);
+        pushSubBox(isEn() ? "Hugging Face TTS Arena V2 (Separate Elo Scale)" : "Hugging Face TTS Arena V2 盲测榜（独立分制）", "tts-arena-v2", arBits);
+      }
+
       if (cards.length) {
         speechPerfSection = `
           <div class="drawer-section">
@@ -3229,7 +3318,7 @@
               ${sp.progressive_audio ? `<span class="cap-tag hl">${isEn() ? "Streaming Audio" : "支持流式首包"}</span>` : ""}
             </h3>
             <div class="detail-grid">${cards.join("")}</div>
-            ${covalBoxHtml}
+            ${subBoxes.join("")}
           </div>`;
       }
     }
@@ -3558,7 +3647,7 @@
         ${makeRow(isEn() ? "Streaming Latency (TTFP)" : "流式首字延迟 (TTFP)", (m) => m.ttfpMs !== null ? `<span class="mono">${escHtml(formatMsCompact(m.ttfpMs))}</span> ${renderBenchSourcePill(m.speechLatencySource)}` : `${DASH_HTML}`, (m) => minTtfp !== null && m.ttfpMs === minTtfp)}
         ${makeRow(isEn() ? "Final Transcript Latency" : "最终定稿延迟", (m) => m.finalLatencyMs !== null ? `<span class="mono">${escHtml(formatMsCompact(m.finalLatencyMs))}</span>` : `${DASH_HTML}`, (m) => minFinal !== null && m.finalLatencyMs === minFinal)}
         ${makeRow(isEn() ? "Batch Speed Factor" : "离线处理倍速", (m) => m.speedFactor !== null ? `<span class="mono">${trimDecimal(m.speedFactor.toFixed(1))}×</span>` : `${DASH_HTML}`, (m) => maxSF !== null && m.speedFactor === maxSF)}
-        ${makeRow(isEn() ? "Word Error Rate (WER)" : "词错误率 (WER)", (m) => m.speechWer !== null ? `<span class="mono">${trimDecimal(m.speechWer.toFixed(2))}%</span> ${renderBenchSourcePill(m.speechPerfSource)}` : `${DASH_HTML}`, (m) => minWer !== null && m.speechWer === minWer)}
+        ${makeRow(isEn() ? "Word Error Rate (WER)" : "词错误率 (WER)", (m) => m.speechWer !== null ? `<span class="mono">${trimDecimal(m.speechWer.toFixed(2))}%</span> ${renderBenchSourcePill(m.speechWerSource || m.speechPerfSource)}` : `${DASH_HTML}`, (m) => minWer !== null && m.speechWer === minWer)}
         ${makeRow(isEn() ? "Mode" : "运行模式", (m) => escHtml(m.isStreamingSpeech ? (isEn() ? "Real-Time Streaming" : "实时流式") : (isEn() ? "Batch / Offline" : "离线转写")))}
         ${makeRow(isEn() ? "Release Date" : "发布日期", (m) => m.releaseDate ? `<span class="mono">${escHtml(formatDateShort(m.releaseDate))}</span>` : `${DASH_HTML}`)}
       `;
@@ -3570,7 +3659,7 @@
           return r.text ? `<span class="mono">${escHtml(r.text)}${m.flags.bill_bytes ? (isEn() ? "/1M B" : "/1M字节") : (isEn() ? "/1M ch" : "/百万字")}</span>` : `<span style="color:var(--faint);">${m.isNonToken ? DASH : (isEn() ? "Token-billed" : "Token 计费")}</span>`;
         }, (m) => minSortP !== null && m.isNonToken && m.sortPriceUsd === minSortP)}
         ${makeRow(isEn() ? "First Audio Latency (TTFA)" : "首字音频延迟 (TTFA)", (m) => m.ttfaMs !== null ? `<span class="mono">${escHtml(formatMsCompact(m.ttfaMs))}</span>${m.ttfaP90Ms !== null ? ` <small class="mono">P90 ${escHtml(formatMsCompact(m.ttfaP90Ms))}</small>` : ""} ${renderBenchSourcePill(m.speechLatencySource)}` : `${DASH_HTML}`, (m) => minTtfa !== null && m.ttfaMs === minTtfa)}
-        ${makeRow(isEn() ? "Speech Arena Elo" : "音质盲测 Elo", (m) => m.speechElo !== null ? `<span class="mono">${trimDecimal(m.speechElo.toFixed(1))}</span> ${renderBenchSourcePill("artificial-analysis")}` : `${DASH_HTML}`, (m) => maxElo !== null && m.speechElo === maxElo)}
+        ${makeRow(isEn() ? "Speech Arena Elo" : "音质盲测 Elo", (m) => m.speechElo !== null ? `<span class="mono">${trimDecimal(m.speechElo.toFixed(1))}</span> ${renderBenchSourcePill(m.speechEloSource || "artificial-analysis")}` : `${DASH_HTML}`, (m) => maxElo !== null && m.speechElo === maxElo)}
         ${makeRow(isEn() ? "Generation Speed" : "合成速率 (char/s)", (m) => m.charsPerSec !== null ? `<span class="mono">${trimDecimal(m.charsPerSec.toFixed(1))} char/s</span>` : `${DASH_HTML}`, (m) => maxCps !== null && m.charsPerSec === maxCps)}
         ${makeRow(isEn() ? "Streaming Audio" : "流式首包", (m) => escHtml(m.flags.progressive ? (isEn() ? "Supported" : "支持") : DASH))}
         ${makeRow(isEn() ? "Release Date" : "发布日期", (m) => m.releaseDate ? `<span class="mono">${escHtml(formatDateShort(m.releaseDate))}</span>` : `${DASH_HTML}`)}
@@ -3590,7 +3679,7 @@
         })}
         ${makeRow(isEn() ? "Context Window" : "上下文窗口", (m) => formatContext(m.contextWindow) ? `<span class="mono">${escHtml(formatContext(m.contextWindow))}</span>` : `${DASH_HTML}`, (m) => maxCtx !== null && m.contextWindow === maxCtx)}
         ${makeRow(isEn() ? "Max Output" : "最大输出", (m) => formatContext(m.maxOutput) ? `<span class="mono">${escHtml(formatContext(m.maxOutput))}</span>` : `${DASH_HTML}`, (m) => maxOutTok !== null && m.maxOutput === maxOutTok)}
-        ${makeRow(isEn() ? "AA v3 Speed" : "AA v3 吞吐", (m) => m.tps !== null ? `<span class="mono">${trimDecimal(m.tps.toFixed(1))} tok/s</span>` : `${DASH_HTML}`, (m) => maxTps !== null && m.tps === maxTps)}
+        ${makeRow(isEn() ? "Measured Speed" : "实测吞吐", (m) => m.tps !== null ? `<span class="mono">${trimDecimal(m.tps.toFixed(1))} tok/s</span>${m.perfSource && m.perfSource !== "artificial-analysis" ? ` ${renderBenchSourcePill(m.perfSource)}` : ""}` : `${DASH_HTML}`, (m) => maxTps !== null && m.tps === maxTps)}
         ${makeRow(isEn() ? "TTFT" : "首 Token 延迟", (m) => {
           if (m.ttft === null) return `${DASH_HTML}`;
           const effPill = m.perfEffort ? ` <span class="effort-pill mono ${effortToneClass(m.perfEffort)}">${escHtml(formatEffortLabel(m.perfEffort, m.perfEffortLabel))}</span>` : "";

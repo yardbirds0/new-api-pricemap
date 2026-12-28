@@ -1,6 +1,6 @@
 # PriceMap Open LLM Pricing & Specs
 
-- **Generated At (UTC)**: `2026-12-28T08:43:58Z`
+- **Generated At (UTC)**: `2026-12-28T09:16:54Z`
 - **Exchange Rate**: `1 USD = 6.6857 CNY`
 - **Active Official Models**: `591` across `36` vendors
 - **Machine-Readable JSON**: [`/api/v1/models.json`](./api/v1/models.json) · [`/api/v1/meta.json`](./api/v1/meta.json) · [`/api/v1/pricing.csv`](./api/v1/pricing.csv)
@@ -52,8 +52,8 @@
 | `gpt-5.3-codex` | 2026-02-24 | $1.75 | $14 | $0.175 | 400K | 128K | 108 tok/s |
 | `gpt-audio-1.5` | 2026-02-23 | $2.5 | $10 | — | 128K | 16.4K | — |
 | `gpt-realtime-1.5` | 2026-02-23 | $4 | $16 | $0.4 | 32K | 4.1K | — |
-| `gpt-4o-mini-transcribe` (ASR) | 2025-12-15 | $3 | $5 | — | 16K | 2K | — |
-| `gpt-4o-mini-tts` (TTS) | 2025-12-15 | $0.6 | $12 | — | — | — | — |
+| `gpt-4o-mini-transcribe` (ASR) | 2025-12-15 | $3 | $5 | — | 16K | 2K | WER 3.26% |
+| `gpt-4o-mini-tts` (TTS) | 2025-12-15 | $0.6 | $12 | — | — | — | TTFA 688ms |
 | `gpt-5.2` | 2025-12-10 | $1.75 | $14 | $0.175 | 400K | 128K | 69 tok/s |
 | `gpt-5.2-pro` | 2025-12-10 | $21 | $168 | — | 400K | 128K | — |
 | `gpt-5.1` | 2025-11-13 | $1.25 | $10 | $0.125 | 400K | 128K | 82 tok/s |
@@ -77,7 +77,7 @@
 | `tts-1` (TTS) | 2023-11-06 | $15 /1M chars | — | — | — | — | TTFA 1512.6ms / Elo 1091.6 |
 | `tts-1-hd` (TTS) | 2023-11-06 | $30 /1M chars | — | — | — | — | TTFA 2576ms / Elo 1110.1 |
 | `text-embedding-ada-002` | 2022-12-15 | $0.1 | — | — | 8.2K | 1.5K | — |
-| `gpt-4o-transcribe` (ASR) | — | $6 | $10 | — | 16K | 2K | — |
+| `gpt-4o-transcribe` (ASR) | — | $6 | $10 | — | 16K | 2K | WER 8.02% |
 | `gpt-4o-transcribe-diarize` (ASR) | — | $6 | $10 | — | 16K | 2K | — |
 | `gpt-6-luna-healthcare` | — | $0.1 | $0.5 | $0.01 | — | — | — |
 | `gpt-6.1-terra-healthcare` | — | $1 | $5 | $0.05 | — | — | — |
@@ -267,7 +267,7 @@
 | `qwen-plus` | 2024-01-07 | ¥0.8 | ¥2 | — | — | 32.8K | — |
 | `text-embedding-v2` | 2023-11 | ¥0.7 | — | — | — | — | — |
 | `text-embedding-v1` | 2023-08 | ¥0.7 | — | — | — | — | — |
-| `cosyvoice-v2` (TTS) | — | ¥2 /10K chars | — | — | — | — | — |
+| `cosyvoice-v2` (TTS) | — | ¥2 /10K chars | — | — | — | — | Elo 1380 |
 | `cosyvoice-v3-flash` (TTS) | — | ¥1 /10K chars | — | — | — | — | — |
 | `cosyvoice-v3-plus` (TTS) | — | ¥2 /10K chars | — | — | — | — | — |
 | `cosyvoice-v3.5-flash` (TTS) | — | ¥0.8 /10K chars | — | — | — | — | — |
@@ -422,8 +422,8 @@
 | `voxtral-mini-transcribe-realtime-3-1` (ASR) | 2026-12-21 | $0.008 /min | — | — | 64K | — | — |
 | `voxtral-mini-tts-3-1` (TTS) | 2026-12-21 | $13 /1M chars | — | — | — | — | Elo 1348.7 |
 | `voxtral-small-transcribe-3-1` (ASR) | 2026-12-21 | $0.004 /min | — | — | 64K | — | 45.1x / WER 1.96% |
-| `mistral-5-flash` | 2026-12-17 | $0.21 | $0.6 | $0.025 | — | 256K | — |
-| `mistral-5-nano` | 2026-12-17 | $0.105 | $0.3 | $0.0125 | — | 256K | — |
+| `mistral-5-flash` | 2026-12-17 | $0.21 | $0.6 | $0.025 | — | 256K | 162 tok/s |
+| `mistral-5-nano` | 2026-12-17 | $0.105 | $0.3 | $0.0125 | — | 256K | 288 tok/s |
 | `voxtral-mini-transcribe-3-0` (ASR) | 2026-10-20 | $0.0035 /min | — | — | 32K | — | — |
 | `voxtral-mini-transcribe-realtime-3-0` (ASR) | 2026-10-20 | $0.008 /min | — | — | — | — | TTFP 270.1ms / WER 3.32% |
 | `voxtral-mini-tts-3-0` (TTS) | 2026-10-20 | $13 /1M chars | — | — | — | — | TTFA 559ms / Elo 1212.4 |
@@ -431,9 +431,9 @@
 | `mistral-large-4` | 2026-10-05 | $0.7 | $2.1 | $0.07 | — | 262.1K | 110 tok/s |
 | `mistral-small-2603` | 2026-03-16 | $0.15 | $0.6 | — | 256K | 209.7K | 104 tok/s |
 | `mistral-moderation-2603` | 2026-03-01 | $0 | — | — | 128K | — | — |
-| `ministral-14b-2512` | 2025-12-02 | $0.2 | $0.2 | — | 256K | 209.7K | — |
-| `ministral-3b-2512` | 2025-12-02 | $0.1 | $0.1 | — | 256K | 104.9K | — |
-| `ministral-8b-2512` | 2025-12-02 | $0.15 | $0.15 | — | 256K | 209.7K | — |
+| `ministral-14b-2512` | 2025-12-02 | $0.2 | $0.2 | — | 256K | 209.7K | 62 tok/s |
+| `ministral-3b-2512` | 2025-12-02 | $0.1 | $0.1 | — | 256K | 104.9K | 179 tok/s |
+| `ministral-8b-2512` | 2025-12-02 | $0.15 | $0.15 | — | 256K | 209.7K | 92 tok/s |
 | `voxtral-small-2507` | 2025-07-15 | $0.1 | $0.3 | — | 32K | 32K | — |
 | `codestral-2508` | 2025-07 | $0.3 | $0.9 | — | 128K | 8.2K | — |
 | `codestral-embed-2505` | 2025-05-28 | $0.15 | — | — | 8K | — | — |
@@ -502,7 +502,7 @@
 | `stepaudio-2.5-realtime` | 2026-04 | ¥13 | ¥90 | ¥3 | — | — | — |
 | `step-3.5-flash-2603` | 2026-03 | ¥0.7 | ¥2.1 | ¥0.14 | 256K | 256K | 104 tok/s |
 | `step-tts-2` (TTS) | 2026-02-12 | ¥280 /1M chars | — | — | — | — | TTFA 4020.6ms / Elo 1138.6 |
-| `step-3.5-flash` | 2026-01-29 | ¥0.7 | ¥2.1 | ¥0.14 | 256K | 256K | — |
+| `step-3.5-flash` | 2026-01-29 | ¥0.7 | ¥2.1 | ¥0.14 | 256K | 256K | 102 tok/s |
 | `step-audio-2` | 2025-07 | ¥10 | ¥70 | ¥2 | — | — | — |
 | `step-1o-audio` | 2025-02 | ¥25 | ¥60 | ¥5 | — | — | — |
 | `step-1o-turbo-vision` | 2025-01 | ¥2.5 | ¥8 | ¥0.5 | — | — | — |
@@ -584,14 +584,14 @@
 
 | Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `s3-pro` (TTS) | 2026-12-02 | $15 /1M UTF-8 B | — | — | — | — | Elo 1346.5 |
+| `s3-pro` (TTS) | 2026-12-02 | $15 /1M UTF-8 B | — | — | — | — | TTFA 190ms / Elo 1346.5 |
 | `drama-3` (TTS) | 2026-10-29 | $50 /1M UTF-8 B | — | — | — | — | TTFA 251.2ms / Elo 1285.4 |
 | `s2.1-pro` (TTS) | 2026-10-14 | $15 /1M UTF-8 B | — | — | — | — | TTFA 249.5ms / Elo 1179 / WER 1.41% |
 | `s2-pro` (TTS) | 2026-03-10 | $15 /1M UTF-8 B | — | — | — | — | TTFA 178ms / Elo 1101.9 |
 | `transcribe-1-pro` (ASR) | — | $0.36 /hr | — | — | — | — | — |
 | `transcribe-2-pro` (ASR) | — | $0.06 /hr | — | — | — | — | — |
-| `transcribe-stream-1` (ASR) | — | $0.36 /hr | — | — | — | — | — |
-| `transcribe-stream-2` (ASR) | — | $0.12 /hr | — | — | — | — | — |
+| `transcribe-stream-1` (ASR) | — | $0.36 /hr | — | — | — | — | WER 2.32% |
+| `transcribe-stream-2` (ASR) | — | $0.12 /hr | — | — | — | — | WER 2.09% |
 
 ## perplexity (10)
 
@@ -625,7 +625,7 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `solar-mini-4.5` | 2026-11-24 | $0.1 | $0.4 | $0.01 | 512K | 131.1K | 306 tok/s |
 | `solar-mini-4` | 2026-09-22 | $0.1 | $0.4 | $0.01 | 512K | — | — |
-| `solar-pro-4` | 2026-08-06 | $0.3 | $1.2 | $0.06 | 512K | 131.1K | — |
+| `solar-pro-4` | 2026-08-06 | $0.3 | $1.2 | $0.06 | 512K | 131.1K | 109.37 tok/s |
 | `solar-pro-3` | 2026-01-26 | $0.15 | $0.6 | $0.015 | — | — | — |
 | `solar-pro-2` | 2025-05-20 | $0.15 | $0.6 | $0.015 | — | — | — |
 | `solar-mini` | 2024-06-12 | $0.15 | $0.15 | — | — | — | — |

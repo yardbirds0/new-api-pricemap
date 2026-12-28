@@ -40,8 +40,8 @@ openai,openai,gpt-5.4-pro,,,2026-03-05,false,USD,per_1m_tokens,30,180,,,30,180,f
 openai,openai,gpt-5.3-codex,,,2026-02-24,false,USD,per_1m_tokens,1.75,14,0.175,,1.75,14,false,400000,128000,true,true,108,29.36,xhigh,,,,,,,,
 openai,openai,gpt-audio-1.5,,,2026-02-23,false,USD,per_1m_tokens,2.5,10,,,2.5,10,false,128000,16384,,true,,,,,,,,,,,
 openai,openai,gpt-realtime-1.5,,,2026-02-23,false,USD,per_1m_tokens,4,16,0.4,,4,16,false,32000,4096,,true,,,,,,,,,,,
-openai,openai,gpt-4o-mini-transcribe,,asr,2025-12-15,false,USD,per_1m_tokens,3,5,,,3,5,false,16000,2000,,,,,,,,,,,,,
-openai,openai,gpt-4o-mini-tts,,tts,2025-12-15,false,USD,per_1m_tokens,0.6,12,,,0.6,12,false,,,,,,,,,,,,,,,
+openai,openai,gpt-4o-mini-transcribe,,asr,2025-12-15,false,USD,per_1m_tokens,3,5,,,3,5,false,16000,2000,,,,,,,,,3.26,,,,cekura
+openai,openai,gpt-4o-mini-tts,,tts,2025-12-15,false,USD,per_1m_tokens,0.6,12,,,0.6,12,false,,,,,,,,688,,,,,,,cekura
 openai,openai,gpt-5.2,,,2025-12-10,false,USD,per_1m_tokens,1.75,14,0.175,,1.75,14,false,400000,128000,true,true,69,1.3,non_reasoning,,,,,,,,
 openai,openai,gpt-5.2-pro,,,2025-12-10,false,USD,per_1m_tokens,21,168,,,21,168,false,400000,128000,true,true,,,,,,,,,,,
 openai,openai,gpt-5.1,,,2025-11-13,false,USD,per_1m_tokens,1.25,10,0.125,,1.25,10,false,400000,128000,true,true,82,2.16,non_reasoning,,,,,,,,
@@ -65,7 +65,7 @@ openai,openai,text-embedding-3-small,,,2024-01-25,false,USD,per_1m_tokens,0.02,,
 openai,openai,tts-1,,tts,2023-11-06,false,USD,per_1m_chars,15,,,,15,,false,,,,,,,,1512.6,150.3,1091.6,,,,,artificial-analysis
 openai,openai,tts-1-hd,,tts,2023-11-06,false,USD,per_1m_chars,30,,,,30,,false,,,,,,,,2576,103.1,1110.1,,,,,artificial-analysis
 openai,openai,text-embedding-ada-002,,,2022-12-15,false,USD,per_1m_tokens,0.1,,,,0.1,,false,8192,1536,false,false,,,,,,,,,,,
-openai,openai,gpt-4o-transcribe,,asr,,false,USD,per_1m_tokens,6,10,,,6,10,false,16000,2000,,,,,,,,,,,,,
+openai,openai,gpt-4o-transcribe,,asr,,false,USD,per_1m_tokens,6,10,,,6,10,false,16000,2000,,,,,,,,,8.02,,,,cekura
 openai,openai,gpt-4o-transcribe-diarize,,asr,,false,USD,per_1m_tokens,6,10,,,6,10,false,16000,2000,,,,,,,,,,,,,
 openai,openai,gpt-6-luna-healthcare,,,,false,USD,per_1m_tokens,0.1,0.5,0.01,0.125,0.1,0.5,false,,,,,,,,,,,,,,,
 openai,openai,gpt-6.1-terra-healthcare,,,,false,USD,per_1m_tokens,1,5,0.05,1.25,1,5,false,,,,,,,,,,,,,,,
@@ -309,7 +309,7 @@ alibaba-qwen,alibaba-qwen,qwen-long,,,2024-05-21,false,CNY,per_1m_tokens,0.5,2,,
 alibaba-qwen,alibaba-qwen,qwen-plus,,,2024-01-07,false,CNY,per_1m_tokens,0.8,2,,,0.119658,0.299146,false,1000000,32768,true,true,,,,,,,,,,,
 alibaba-qwen,alibaba-qwen,text-embedding-v2,,,2023-11,false,CNY,per_1m_tokens,0.7,,,,0.104701,,false,,,,,,,,,,,,,,,
 alibaba-qwen,alibaba-qwen,text-embedding-v1,,,2023-08,false,CNY,per_1m_tokens,0.7,,,,0.104701,,false,,,,,,,,,,,,,,,
-alibaba-qwen,alibaba-qwen,cosyvoice-v2,,tts,,false,CNY,per_10k_chars,2,,,,0.299146,,false,,,,,,,,,,,,,,,
+alibaba-qwen,alibaba-qwen,cosyvoice-v2,,tts,,false,CNY,per_10k_chars,2,,,,0.299146,,false,,,,,,,,,,1380,,,,,tts-arena-v2
 alibaba-qwen,alibaba-qwen,cosyvoice-v3-flash,,tts,,false,CNY,per_10k_chars,1,,,,0.149573,,false,,,,,,,,,,,,,,,
 alibaba-qwen,alibaba-qwen,cosyvoice-v3-plus,,tts,,false,CNY,per_10k_chars,2,,,,0.299146,,false,,,,,,,,,,,,,,,
 alibaba-qwen,alibaba-qwen,cosyvoice-v3.5-flash,,tts,,false,CNY,per_10k_chars,0.8,,,,0.119658,,false,,,,,,,,,,,,,,,
@@ -490,8 +490,8 @@ mistral,mistral,voxtral-mini-transcribe-3-1,Voxtral Mini Transcribe 3.1,asr,2026
 mistral,mistral,voxtral-mini-transcribe-realtime-3-1,Voxtral Mini Transcribe Realtime 3.1,asr,2026-12-21,false,USD,per_minute,0.008,,,,0.008,,false,64000,,,,,,,,,,,,,,
 mistral,mistral,voxtral-mini-tts-3-1,Voxtral Mini TTS 3.1,tts,2026-12-21,false,USD,per_1m_chars,13,,,,13,,false,,,,,,,,,,1348.7,,,,,artificial-analysis
 mistral,mistral,voxtral-small-transcribe-3-1,Voxtral Small Transcribe 3.1,asr,2026-12-21,false,USD,per_minute,0.004,,,,0.004,,false,64000,,,,,,,,,,1.96,45.1,,,artificial-analysis
-mistral,mistral,mistral-5-flash,Mistral 5 Flash,,2026-12-17,false,USD,per_1m_tokens,0.21,0.6,0.025,,0.21,0.6,false,1000000,256000,true,true,,,,,,,,,,,
-mistral,mistral,mistral-5-nano,Mistral 5 Nano,,2026-12-17,false,USD,per_1m_tokens,0.105,0.3,0.0125,,0.105,0.3,false,1000000,256000,true,true,,,,,,,,,,,
+mistral,mistral,mistral-5-flash,Mistral 5 Flash,,2026-12-17,false,USD,per_1m_tokens,0.21,0.6,0.025,,0.21,0.6,false,1000000,256000,true,true,162,1.18,max,,,,,,,,
+mistral,mistral,mistral-5-nano,Mistral 5 Nano,,2026-12-17,false,USD,per_1m_tokens,0.105,0.3,0.0125,,0.105,0.3,false,1000000,256000,true,true,288,1.02,max,,,,,,,,
 mistral,mistral,voxtral-mini-transcribe-3-0,Voxtral Mini Transcribe 3,asr,2026-10-20,false,USD,per_minute,0.0035,,,,0.0035,,false,32000,,,,,,,,,,,,,,
 mistral,mistral,voxtral-mini-transcribe-realtime-3-0,Voxtral Mini Transcribe Realtime 3,asr,2026-10-20,false,USD,per_minute,0.008,,,,0.008,,false,,,,,,,,,,,3.32,,270.1,754.6,artificial-analysis
 mistral,mistral,voxtral-mini-tts-3-0,Voxtral Mini TTS 3,tts,2026-10-20,false,USD,per_1m_chars,13,,,,13,,false,,,,,,,,559,96.7,1212.4,,,,,artificial-analysis
@@ -499,9 +499,9 @@ mistral,mistral,voxtral-small-transcribe-3-0,Voxtral Small Transcribe 3,asr,2026
 mistral,mistral,mistral-large-4,Mistral Large 4,,2026-10-05,false,USD,per_1m_tokens,0.7,2.1,0.07,,0.7,2.1,false,1000000,262144,true,true,110,1.91,high,,,,,,,,
 mistral,mistral,mistral-small-2603,Mistral Small 4,,2026-03-16,false,USD,per_1m_tokens,0.15,0.6,,,0.15,0.6,false,256000,209715,true,true,104,2.95,reasoning,,,,,,,,
 mistral,mistral,mistral-moderation-2603,Mistral Moderation 2,,2026-03-01,false,USD,per_1m_tokens,0,,,,0,,false,128000,,,,,,,,,,,,,,
-mistral,mistral,ministral-14b-2512,Ministral 3 (14B),,2025-12-02,false,USD,per_1m_tokens,0.2,0.2,,,0.2,0.2,false,256000,209715,false,true,,,,,,,,,,,
-mistral,mistral,ministral-3b-2512,Ministral 3 (3B),,2025-12-02,false,USD,per_1m_tokens,0.1,0.1,,,0.1,0.1,false,256000,104857,false,true,,,,,,,,,,,
-mistral,mistral,ministral-8b-2512,Ministral 3 (8B),,2025-12-02,false,USD,per_1m_tokens,0.15,0.15,,,0.15,0.15,false,256000,209715,false,true,,,,,,,,,,,
+mistral,mistral,ministral-14b-2512,Ministral 3 (14B),,2025-12-02,false,USD,per_1m_tokens,0.2,0.2,,,0.2,0.2,false,256000,209715,false,true,62,2.27,,,,,,,,,
+mistral,mistral,ministral-3b-2512,Ministral 3 (3B),,2025-12-02,false,USD,per_1m_tokens,0.1,0.1,,,0.1,0.1,false,256000,104857,false,true,179,1.4,,,,,,,,,
+mistral,mistral,ministral-8b-2512,Ministral 3 (8B),,2025-12-02,false,USD,per_1m_tokens,0.15,0.15,,,0.15,0.15,false,256000,209715,false,true,92,4.93,,,,,,,,,
 mistral,mistral,voxtral-small-2507,Voxtral Small,,2025-07-15,false,USD,per_1m_tokens,0.1,0.3,,,0.1,0.3,false,32000,32000,false,true,,,,,,,,,,,
 mistral,mistral,codestral-2508,Codestral,,2025-07,false,USD,per_1m_tokens,0.3,0.9,,,0.3,0.9,false,128000,8192,false,true,,,,,,,,,,,
 mistral,mistral,codestral-embed-2505,Codestral Embed,,2025-05-28,false,USD,per_1m_tokens,0.15,,,,0.15,,false,8000,,,,,,,,,,,,,,
@@ -577,7 +577,7 @@ stepfun,stepfun,stepaudio-2.5-chat,,,2026-04,false,CNY,per_1m_tokens,13,32,3,,1.
 stepfun,stepfun,stepaudio-2.5-realtime,,,2026-04,false,CNY,per_1m_tokens,13,90,3,,1.944449,13.461567,false,,,,,,,,,,,,,,,
 stepfun,stepfun,step-3.5-flash-2603,,,2026-03,false,CNY,per_1m_tokens,0.7,2.1,0.14,,0.104701,0.314103,false,256000,256000,true,true,104,3.8,,,,,,,,,
 stepfun,stepfun,step-tts-2,,tts,2026-02-12,false,CNY,per_1m_chars,280,,,,41.880431,,false,,,,,,,,4020.6,35.8,1138.6,,,,,artificial-analysis
-stepfun,stepfun,step-3.5-flash,,,2026-01-29,false,CNY,per_1m_tokens,0.7,2.1,0.14,,0.104701,0.314103,false,256000,256000,true,true,,,,,,,,,,,
+stepfun,stepfun,step-3.5-flash,,,2026-01-29,false,CNY,per_1m_tokens,0.7,2.1,0.14,,0.104701,0.314103,false,256000,256000,true,true,102,3.95,,,,,,,,,
 stepfun,stepfun,step-audio-2,,,2025-07,false,CNY,per_1m_tokens,10,70,2,,1.49573,10.470108,false,,,,,,,,,,,,,,,
 stepfun,stepfun,step-1o-audio,,,2025-02,false,CNY,per_1m_tokens,25,60,5,,3.739324,8.974378,false,,,,,,,,,,,,,,,
 stepfun,stepfun,step-1o-turbo-vision,,,2025-01,false,CNY,per_1m_tokens,2.5,8,0.5,,0.373932,1.196584,false,,,,,,,,,,,,,,,
@@ -657,14 +657,14 @@ assemblyai,assemblyai,universal-3-6-pro,Universal-3.6 Pro Realtime,asr,2026-09-2
 assemblyai,assemblyai,universal-3-5-pro,Universal-3.5 Pro,asr,,true,USD,per_hour,0.21,,,,0.21,,false,,,,,,,,,,,1.7,,518.3,115.8,coval
 assemblyai,assemblyai,universal-streaming-english,Universal-Streaming English,asr,,true,USD,per_hour,0.15,,,,0.15,,false,,,,,,,,,,,6.4,,900.9,,coval
 assemblyai,assemblyai,universal-streaming-multilingual,Universal-Streaming Multilingual,asr,,true,USD,per_hour,0.15,,,,0.15,,false,,,,,,,,,,,,,,,
-fish-audio,fish-audio,s3-pro,,tts,2026-12-02,false,USD,per_1m_utf8_bytes,15,,,,15,,false,,,,,,,,,,1346.5,,,,,artificial-analysis
+fish-audio,fish-audio,s3-pro,,tts,2026-12-02,false,USD,per_1m_utf8_bytes,15,,,,15,,false,,,,,,,,190,,1346.5,,,,,artificial-analysis
 fish-audio,fish-audio,drama-3,,tts,2026-10-29,false,USD,per_1m_utf8_bytes,50,,,,50,,false,,,,,,,,251.2,91.5,1285.4,,,,,artificial-analysis
 fish-audio,fish-audio,s2.1-pro,,tts,2026-10-14,false,USD,per_1m_utf8_bytes,15,,,,15,,false,,,,,,,,249.5,78.9,1179,1.41,,,,artificial-analysis
 fish-audio,fish-audio,s2-pro,,tts,2026-03-10,false,USD,per_1m_utf8_bytes,15,,,,15,,false,,,,,,,,178,132.2,1101.9,,,,,artificial-analysis
 fish-audio,fish-audio,transcribe-1-pro,,asr,,false,USD,per_hour,0.36,,,,0.36,,false,,,,,,,,,,,,,,,
 fish-audio,fish-audio,transcribe-2-pro,,asr,,false,USD,per_hour,0.06,,,,0.06,,false,,,,,,,,,,,,,,,
-fish-audio,fish-audio,transcribe-stream-1,,asr,,false,USD,per_hour,0.36,,,,0.36,,false,,,,,,,,,,,,,,,
-fish-audio,fish-audio,transcribe-stream-2,,asr,,false,USD,per_hour,0.12,,,,0.12,,false,,,,,,,,,,,,,,,
+fish-audio,fish-audio,transcribe-stream-1,,asr,,false,USD,per_hour,0.36,,,,0.36,,false,,,,,,,,,,,2.32,,,,cekura
+fish-audio,fish-audio,transcribe-stream-2,,asr,,false,USD,per_hour,0.12,,,,0.12,,false,,,,,,,,,,,2.09,,,,cekura
 fish-audio,fish-audio,s1,,tts,2025-06-03,true,USD,per_1m_utf8_bytes,15,,,,15,,false,,,,,,,,,71,1093.1,,,,,artificial-analysis
 fish-audio,fish-audio,transcribe-1,,asr,,true,USD,per_hour,0.36,,,,0.36,,false,,,,,,,,,,,,,,,
 perplexity,perplexity,pplx-decider-flash-v1.3,,,2026-11,false,USD,per_1m_tokens,0.01,0,,,0.01,0,false,,,,,,,,,,,,,,,
@@ -685,7 +685,7 @@ inception,inception,mercury-edit-2,Mercury Edit 2,,2026-03-30,false,USD,per_1m_t
 inception,inception,mercury-2,Mercury 2,,2026-02-24,false,USD,per_1m_tokens,0.25,0.75,0.025,,0.25,0.75,false,128000,50000,,true,323,4.36,,,,,,,,,
 upstage,upstage,solar-mini-4.5,Solar Mini 4.5,,2026-11-24,false,USD,per_1m_tokens,0.1,0.4,0.01,,0.1,0.4,false,512000,131072,true,true,306,1.73,,,,,,,,,
 upstage,upstage,solar-mini-4,Solar Mini 4,,2026-09-22,false,USD,per_1m_tokens,0.1,0.4,0.01,,0.1,0.4,false,512000,,,,,,,,,,,,,,
-upstage,upstage,solar-pro-4,Solar Pro 4,,2026-08-06,false,USD,per_1m_tokens,0.3,1.2,0.06,,0.3,1.2,false,512000,131072,true,true,,,,,,,,,,,
+upstage,upstage,solar-pro-4,Solar Pro 4,,2026-08-06,false,USD,per_1m_tokens,0.3,1.2,0.06,,0.3,1.2,false,512000,131072,true,true,109.37,2.584,,,,,,,,,
 upstage,upstage,solar-pro-3,Solar Pro 3,,2026-01-26,false,USD,per_1m_tokens,0.15,0.6,0.015,,0.15,0.6,false,,,,,,,,,,,,,,,
 upstage,upstage,solar-pro-2,Solar Pro 2,,2025-05-20,false,USD,per_1m_tokens,0.15,0.6,0.015,,0.15,0.6,false,,,,,,,,,,,,,,,
 upstage,upstage,solar-mini,Solar Mini,,2024-06-12,false,USD,per_1m_tokens,0.15,0.15,,,0.15,0.15,false,,,,,,,,,,,,,,,
