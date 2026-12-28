@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" /> <!-- taste-skill-ignore: IBM Plex Mono for literal model IDs and API URLs -->
-  <link rel="stylesheet" href="./site/app.css?v=8" />
+  <link rel="stylesheet" href="./site/app.css?v=9" />
 </head>
 <body>
   <div class="shell">
@@ -67,7 +67,7 @@
           </div>
           <span id="fx-stamp" class="fx-stamp num" title="数据每日自动同步；点击币种切换可按此汇率实时折算" data-i18n-title="fx.title">
             <span class="fx-dot" aria-hidden="true"></span>
-            <span id="fx-stamp-text">1 USD = 6.6903 CNY</span>
+            <span id="fx-stamp-text">1 USD = 6.6857 CNY</span>
           </span>
           <button id="btn-view-switch" class="btn primary" type="button" data-target="api">
             <svg id="icon-switch-api" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -109,7 +109,7 @@
                 </svg>
                 <span data-i18n="nav.catalog">模型价格与规格库</span>
               </span>
-              <span id="nav-catalog-count" class="nav-count num">467</span>
+              <span id="nav-catalog-count" class="nav-count num">591</span>
             </button>
             <button id="nav-api" class="nav-btn" type="button" data-view="api">
               <span class="nav-btn-left">
@@ -161,6 +161,8 @@
               <button class="filter-chip" type="button" data-cap="cache" aria-pressed="false"><span data-i18n="cap.cache">提示词缓存</span> <span class="chip-n num" data-cap-cnt="cache"></span></button>
               <button class="filter-chip" type="button" data-cap="offpeak" aria-pressed="false"><span data-i18n="cap.offpeak">峰谷分时</span> <span class="chip-n num" data-cap-cnt="offpeak"></span></button>
               <button class="filter-chip" type="button" data-cap="perf" aria-pressed="false"><span data-i18n="cap.perf">AA v3 实测</span> <span class="chip-n num" data-cap-cnt="perf"></span></button>
+              <button class="filter-chip" type="button" data-cap="asr" aria-pressed="false"><span data-i18n="cap.asr">语音识别 ASR</span> <span class="chip-n num" data-cap-cnt="asr"></span></button>
+              <button class="filter-chip" type="button" data-cap="tts" aria-pressed="false"><span data-i18n="cap.tts">语音合成 TTS</span> <span class="chip-n num" data-cap-cnt="tts"></span></button>
             </div>
           </div>
 
@@ -232,10 +234,10 @@
             <div>
               <h1 id="sheet-title">公开模型价格与规格库</h1>
               <p id="catalog-sub" class="sheet-sub num">
-                在售 467 / 共 670 个原厂官方模型 · 32 家原厂 · 另含 958 条渠道参考报价 · 最近同步 2026-12-27T23:03:12Z
+                在售 591 / 共 805 个原厂官方模型 · 36 家原厂 · 另含 996 条渠道参考报价 · 最近同步 2026-12-28T03:28:09Z
               </p>
               <p id="api-sub" class="sheet-sub num" hidden>
-                每日自动从原厂定价页与公开元数据同步构建 · 基准汇率 1 USD = 6.6903 CNY · 最近构建 2026-12-27T23:03:12Z
+                每日自动从原厂定价页与公开元数据同步构建 · 基准汇率 1 USD = 6.6857 CNY · 最近构建 2026-12-28T03:28:09Z
               </p>
             </div>
             <div id="catalog-head-actions" class="sheet-actions">
@@ -292,15 +294,23 @@
               <span id="utabs-ink" class="utabs-ink" aria-hidden="true"></span>
               <button class="utab" type="button" role="tab" data-preset="active_official" aria-selected="true">
                 <span data-i18n="tab.activeOfficial">在售官方模型</span>
-                <span class="utab-n num" data-preset-cnt="active_official">467</span>
+                <span class="utab-n num" data-preset-cnt="active_official">591</span>
               </button>
               <button class="utab" type="button" role="tab" data-preset="all_official" aria-selected="false">
                 <span data-i18n="tab.allOfficial">全部官方含归档</span>
-                <span class="utab-n num" data-preset-cnt="all_official">670</span>
+                <span class="utab-n num" data-preset-cnt="all_official">805</span>
+              </button>
+              <button class="utab" type="button" role="tab" data-preset="asr" aria-selected="false">
+                <span data-i18n="tab.asr">语音识别 ASR</span>
+                <span class="utab-n num" data-preset-cnt="asr">73</span>
+              </button>
+              <button class="utab" type="button" role="tab" data-preset="tts" aria-selected="false">
+                <span data-i18n="tab.tts">语音合成 TTS</span>
+                <span class="utab-n num" data-preset-cnt="tts">54</span>
               </button>
               <button class="utab" type="button" role="tab" data-preset="channel" aria-selected="false">
                 <span data-i18n="tab.channel">第三方渠道参考价</span>
-                <span class="utab-n num" data-preset-cnt="channel">958</span>
+                <span class="utab-n num" data-preset-cnt="channel">996</span>
               </button>
               <button class="utab" type="button" role="tab" data-preset="offpeak" aria-selected="false">
                 <span data-i18n="tab.offpeak">峰谷分时优惠</span>
@@ -361,15 +371,15 @@
             <div class="kpi-strip num">
               <div class="kpi-cell">
                 <div class="kpi-k" data-i18n="kpi.official">在售 / 全部官方</div>
-                <div class="kpi-v">467 / 670</div>
+                <div class="kpi-v">591 / 805</div>
               </div>
               <div class="kpi-cell">
                 <div class="kpi-k" data-i18n="kpi.vendors">覆盖原厂厂商</div>
-                <div class="kpi-v">32</div>
+                <div class="kpi-v">36</div>
               </div>
               <div class="kpi-cell">
                 <div class="kpi-k" data-i18n="kpi.specs">含规格与能力</div>
-                <div class="kpi-v">355</div>
+                <div class="kpi-v">385</div>
               </div>
               <div class="kpi-cell">
                 <div class="kpi-k" data-i18n="kpi.perf">AA v3 实测性能</div>
@@ -377,7 +387,7 @@
               </div>
               <div class="kpi-cell">
                 <div class="kpi-k" data-i18n="kpi.channels">渠道参考模型</div>
-                <div class="kpi-v">958</div>
+                <div class="kpi-v">996</div>
               </div>
               <div class="kpi-cell">
                 <div class="kpi-k" data-i18n="kpi.offpeak">峰谷分时模型</div>
@@ -400,7 +410,7 @@
                     <div class="ep-top">
                       <span class="ep-title-group"><span class="ep-tag accent">INDEX</span><span class="ep-name" data-i18n="ep.meta.name">元数据与 SHA256 校验索引</span></span>
                     </div>
-                    <p class="ep-desc" style="margin-top:6px;" data-i18n-tpl="ep.meta.desc" data-count="32">构建时间、汇率、32 家厂商分片目录及各文件 SHA256 校验和。</p>
+                    <p class="ep-desc" style="margin-top:6px;" data-i18n-tpl="ep.meta.desc" data-count="36">构建时间、汇率、36 家厂商分片目录及各文件 SHA256 校验和。</p>
                   </div>
                   <div class="url-join">
                     <code class="mono" data-rel="api/v1/meta.json">/api/v1/meta.json</code>
@@ -414,7 +424,7 @@
                     <div class="ep-top">
                       <span class="ep-title-group"><span class="ep-tag accent" data-i18n="tag.recommended">推荐</span><span class="ep-name" data-i18n="ep.active.name">仅在售官方模型（models-active.json）</span></span>
                     </div>
-                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.active.desc" data-count="467">共 467 个在售原厂模型，排除已下架历史旧模型，适合生产拉取。</p>
+                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.active.desc" data-count="591">共 591 个在售原厂模型，排除已下架历史旧模型，适合生产拉取。</p>
                   </div>
                   <div class="url-join">
                     <code class="mono" data-rel="api/v1/models-active.json">/api/v1/models-active.json</code>
@@ -428,7 +438,7 @@
                     <div class="ep-top">
                       <span class="ep-title-group"><span class="ep-tag">FULL</span><span class="ep-name" data-i18n="ep.full.name">全部官方模型总表（models.json）</span></span>
                     </div>
-                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.full.desc" data-count="670">共 670 个原厂官方模型，含历史归档、分时规则与 AA v3 实测。</p>
+                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.full.desc" data-count="805">共 805 个原厂官方模型，含历史归档、分时规则与 AA v3 实测。</p>
                   </div>
                   <div class="url-join">
                     <code class="mono" data-rel="api/v1/models.json">/api/v1/models.json</code>
@@ -442,7 +452,7 @@
                     <div class="ep-top">
                       <span class="ep-title-group"><span class="ep-tag">CHANNEL</span><span class="ep-name" data-i18n="ep.channels.name">第三方渠道参考价（channels.json）</span></span>
                     </div>
-                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.channels.desc" data-count="958">共 958 条聚合商/渠道报价（OpenRouter、DeepInfra、SiliconFlow 等）。</p>
+                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.channels.desc" data-count="996">共 996 条聚合商/渠道报价（OpenRouter、DeepInfra、SiliconFlow 等）。</p>
                   </div>
                   <div class="url-join">
                     <code class="mono" data-rel="api/v1/channels.json">/api/v1/channels.json</code>
@@ -455,7 +465,7 @@
                   <div class="ep-top">
                     <div>
                       <span class="ep-title-group"><span class="ep-tag teal">SHARD</span><span class="ep-name" data-i18n="ep.shard.name">按原厂分片（vendors/{vendor}.json）</span></span>
-                      <p class="ep-desc" style="margin-top:4px;" data-i18n-tpl="ep.shard.desc" data-count="32">按需仅拉取单个原厂的轻量 JSON 分片（全部 32 家厂商可选）。</p>
+                      <p class="ep-desc" style="margin-top:4px;" data-i18n-tpl="ep.shard.desc" data-count="36">按需仅拉取单个原厂的轻量 JSON 分片（全部 36 家厂商可选）。</p>
                     </div>
                     <!-- Custom Popover Vendor Shard Selector -->
                     <div id="vendor-cselect" class="cselect">
@@ -550,7 +560,7 @@
                     <div class="ep-top">
                       <span class="ep-title-group"><span class="ep-tag accent" data-i18n="tag.recV1">推荐 V1</span><span class="ep-name" data-i18n="ep.v1base.name">纯原厂 v1 计费表达式预设</span></span>
                     </div>
-                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.v1base.desc" data-count="678">共 678 个原厂模型，完整支持峰谷分时与节假日规则。</p>
+                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.v1base.desc" data-count="669">共 669 个原厂模型，完整支持峰谷分时与节假日规则。</p>
                   </div>
                   <div class="url-join">
                     <code class="mono" data-rel="api/newapi/ratio_config-v1-base.json">/api/newapi/ratio_config-v1-base.json</code>
@@ -564,7 +574,7 @@
                     <div class="ep-top">
                       <span class="ep-title-group"><span class="ep-tag teal">ACTIVE</span><span class="ep-name" data-i18n="ep.v1active.name">仅现行在售原厂模型 v1 预设</span></span>
                     </div>
-                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.v1active.desc" data-count="475">共 475 个在售原厂模型，不含已下架历史条目。</p>
+                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.v1active.desc" data-count="464">共 464 个在售原厂模型，不含已下架历史条目。</p>
                   </div>
                   <div class="url-join">
                     <code class="mono" data-rel="api/newapi/ratio_config-v1-active.json">/api/newapi/ratio_config-v1-active.json</code>
@@ -578,7 +588,7 @@
                     <div class="ep-top">
                       <span class="ep-title-group"><span class="ep-tag">HYBRID</span><span class="ep-name" data-i18n="ep.hybrid.name">混合兼容预设</span></span>
                     </div>
-                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.hybrid.desc" data-count="678">共 678 个模型（常规数字倍率 + 分时表达式混合）。</p>
+                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.hybrid.desc" data-count="669">共 669 个模型（常规数字倍率 + 分时表达式混合）。</p>
                   </div>
                   <div class="url-join">
                     <code class="mono" data-rel="api/newapi/ratio_config-hybrid.json">/api/newapi/ratio_config-hybrid.json</code>
@@ -592,7 +602,7 @@
                     <div class="ep-top">
                       <span class="ep-title-group"><span class="ep-tag">CLASSIC</span><span class="ep-name" data-i18n="ep.classic.name">经典数字倍率预设</span></span>
                     </div>
-                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.classic.desc" data-count="678">共 678 个模型（model_ratio / completion_ratio / cache_ratio）。</p>
+                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.classic.desc" data-count="669">共 669 个模型（model_ratio / completion_ratio / cache_ratio）。</p>
                   </div>
                   <div class="url-join">
                     <code class="mono" data-rel="api/newapi/ratio_config-ratio.json">/api/newapi/ratio_config-ratio.json</code>
@@ -604,7 +614,7 @@
                 <div class="ep-item ep-wide">
                   <div class="ep-top">
                     <span class="ep-title-group"><span class="ep-tag">STANDARD</span><span class="ep-name" data-i18n="ep.std.name">标准 /api/pricing 端点</span></span>
-                    <span class="ep-desc num" data-i18n-tpl="ep.std.desc" data-count="678">共 678 个模型（适配 New API 标准 pricing 同步）</span>
+                    <span class="ep-desc num" data-i18n-tpl="ep.std.desc" data-count="669">共 669 个模型（适配 New API 标准 pricing 同步）</span>
                   </div>
                   <div class="url-join">
                     <code class="mono" data-rel="api/pricing">/api/pricing</code>
@@ -683,6 +693,6 @@
   <!-- Floating Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="./site/app.js?v=8"></script>
+  <script src="./site/app.js?v=9"></script>
 </body>
 </html>

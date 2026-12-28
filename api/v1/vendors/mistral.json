@@ -1,13 +1,153 @@
 {
-  "active_count": 12,
+  "active_count": 20,
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.6903",
+    "rate": "6.6857",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-27T23:03:13Z",
+  "generated_at": "2026-12-28T03:28:09Z",
   "models": [
+    {
+      "basis": "official",
+      "display_name": "Voxtral Mini Transcribe 3.1",
+      "id": "voxtral-mini-transcribe-3-1",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.0035",
+        "observed_at": "2026-12-28T03:27:10.14370502Z",
+        "per_hour": "0.21",
+        "unit": "per_minute",
+        "usd": {
+          "input": "0.0035",
+          "per_hour": "0.21"
+        }
+      },
+      "publisher": "mistral",
+      "released_at": "2026-12-21",
+      "source_id": "mistral",
+      "specs": {
+        "audio_input": true,
+        "context_window": 64000,
+        "input_modalities": [
+          "audio"
+        ],
+        "lifecycle": "publicPreview",
+        "output_modalities": [
+          "text"
+        ],
+        "sources": [
+          "service:mistral"
+        ]
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "Voxtral Mini Transcribe Realtime 3.1",
+      "id": "voxtral-mini-transcribe-realtime-3-1",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.008",
+        "observed_at": "2026-12-28T03:27:10.144794212Z",
+        "per_hour": "0.48",
+        "unit": "per_minute",
+        "usd": {
+          "input": "0.008",
+          "per_hour": "0.48"
+        }
+      },
+      "publisher": "mistral",
+      "released_at": "2026-12-21",
+      "source_id": "mistral",
+      "specs": {
+        "audio_input": true,
+        "context_window": 64000,
+        "input_modalities": [
+          "audio"
+        ],
+        "lifecycle": "publicPreview",
+        "output_modalities": [
+          "text"
+        ],
+        "sources": [
+          "service:mistral"
+        ]
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "Voxtral Mini TTS 3.1",
+      "id": "voxtral-mini-tts-3-1",
+      "legacy": false,
+      "model_type": "tts",
+      "pricing": {
+        "currency": "USD",
+        "input": "13",
+        "observed_at": "2026-12-28T03:27:10.146902524Z",
+        "per_1m_chars": "13",
+        "unit": "per_1m_chars",
+        "usd": {
+          "input": "13",
+          "per_1m_chars": "13"
+        }
+      },
+      "publisher": "mistral",
+      "released_at": "2026-12-21",
+      "source_id": "mistral",
+      "specs": {
+        "audio_input": true,
+        "input_modalities": [
+          "text",
+          "audio"
+        ],
+        "lifecycle": "publicPreview",
+        "output_modalities": [
+          "audio"
+        ],
+        "sources": [
+          "service:mistral"
+        ]
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "Voxtral Small Transcribe 3.1",
+      "id": "voxtral-small-transcribe-3-1",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.004",
+        "observed_at": "2026-12-28T03:27:10.14589277Z",
+        "per_hour": "0.24",
+        "unit": "per_minute",
+        "usd": {
+          "input": "0.004",
+          "per_hour": "0.24"
+        }
+      },
+      "publisher": "mistral",
+      "released_at": "2026-12-21",
+      "source_id": "mistral",
+      "specs": {
+        "audio_input": true,
+        "context_window": 64000,
+        "input_modalities": [
+          "audio"
+        ],
+        "lifecycle": "publicPreview",
+        "output_modalities": [
+          "text"
+        ],
+        "sources": [
+          "service:mistral"
+        ]
+      }
+    },
     {
       "basis": "official",
       "display_name": "Mistral 5 Flash",
@@ -17,7 +157,7 @@
         "cache_read": "0.025",
         "currency": "USD",
         "input": "0.21",
-        "observed_at": "2026-12-27T23:02:17.943920787Z",
+        "observed_at": "2026-12-28T03:27:10.138081081Z",
         "output": "0.6",
         "unit": "per_1m_tokens",
         "usd": {
@@ -60,7 +200,7 @@
         "cache_read": "0.0125",
         "currency": "USD",
         "input": "0.105",
-        "observed_at": "2026-12-27T23:02:17.897233407Z",
+        "observed_at": "2026-12-28T03:27:10.137434575Z",
         "output": "0.3",
         "unit": "per_1m_tokens",
         "usd": {
@@ -96,43 +236,182 @@
     },
     {
       "basis": "official",
+      "display_name": "Voxtral Mini Transcribe 3",
+      "id": "voxtral-mini-transcribe-3-0",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.0035",
+        "observed_at": "2026-12-28T03:27:10.144274022Z",
+        "per_hour": "0.21",
+        "unit": "per_minute",
+        "usd": {
+          "input": "0.0035",
+          "per_hour": "0.21"
+        }
+      },
+      "publisher": "mistral",
+      "released_at": "2026-10-20",
+      "source_id": "mistral",
+      "specs": {
+        "audio_input": true,
+        "context_window": 32000,
+        "input_modalities": [
+          "audio"
+        ],
+        "lifecycle": "publicPreview",
+        "output_modalities": [
+          "text"
+        ],
+        "sources": [
+          "service:mistral"
+        ]
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "Voxtral Mini Transcribe Realtime 3",
+      "id": "voxtral-mini-transcribe-realtime-3-0",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.008",
+        "observed_at": "2026-12-28T03:27:10.14534546Z",
+        "per_hour": "0.48",
+        "unit": "per_minute",
+        "usd": {
+          "input": "0.008",
+          "per_hour": "0.48"
+        }
+      },
+      "publisher": "mistral",
+      "released_at": "2026-10-20",
+      "source_id": "mistral",
+      "specs": {
+        "audio_input": true,
+        "input_modalities": [
+          "audio"
+        ],
+        "lifecycle": "publicPreview",
+        "output_modalities": [
+          "text"
+        ],
+        "sources": [
+          "service:mistral"
+        ]
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "Voxtral Mini TTS 3",
+      "id": "voxtral-mini-tts-3-0",
+      "legacy": false,
+      "model_type": "tts",
+      "pricing": {
+        "currency": "USD",
+        "input": "13",
+        "observed_at": "2026-12-28T03:27:10.147354637Z",
+        "per_1m_chars": "13",
+        "unit": "per_1m_chars",
+        "usd": {
+          "input": "13",
+          "per_1m_chars": "13"
+        }
+      },
+      "publisher": "mistral",
+      "released_at": "2026-10-20",
+      "source_id": "mistral",
+      "specs": {
+        "audio_input": true,
+        "input_modalities": [
+          "text",
+          "audio"
+        ],
+        "lifecycle": "publicPreview",
+        "output_modalities": [
+          "audio"
+        ],
+        "sources": [
+          "service:mistral"
+        ]
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "Voxtral Small Transcribe 3",
+      "id": "voxtral-small-transcribe-3-0",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.004",
+        "observed_at": "2026-12-28T03:27:10.146387072Z",
+        "per_hour": "0.24",
+        "unit": "per_minute",
+        "usd": {
+          "input": "0.004",
+          "per_hour": "0.24"
+        }
+      },
+      "publisher": "mistral",
+      "released_at": "2026-10-20",
+      "source_id": "mistral",
+      "specs": {
+        "audio_input": true,
+        "context_window": 32000,
+        "input_modalities": [
+          "audio"
+        ],
+        "lifecycle": "publicPreview",
+        "output_modalities": [
+          "text"
+        ],
+        "sources": [
+          "service:mistral"
+        ]
+      }
+    },
+    {
+      "basis": "official",
       "display_name": "Mistral Large 4",
       "id": "mistral-large-4",
       "legacy": false,
       "performance": {
-        "aa_slug": "mistral-large-4-medium",
-        "checked_at": "2026-12-27T23:03:11.490498408Z",
-        "effort": "medium",
-        "effort_label": "Medium",
+        "aa_slug": "mistral-large-4",
+        "checked_at": "2026-12-28T03:28:07.951178823Z",
+        "effort": "high",
+        "effort_label": "High",
         "efforts": [
           {
             "effort": "medium",
-            "first_answer_token_seconds": 19.49,
-            "first_token_seconds": 2.01,
+            "first_answer_token_seconds": 19.53,
+            "first_token_seconds": 2.14,
             "label": "Medium",
-            "output_tps": 114,
+            "output_tps": 116,
             "slug": "mistral-large-4-medium"
           },
           {
             "effort": "high",
-            "first_answer_token_seconds": 32.3,
-            "first_token_seconds": 2.12,
+            "first_answer_token_seconds": 29.27,
+            "first_token_seconds": 1.91,
             "label": "High",
-            "output_tps": 108,
+            "output_tps": 110,
             "slug": "mistral-large-4"
           }
         ],
-        "first_answer_token_seconds": 19.49,
-        "first_token_seconds": 2.01,
+        "first_answer_token_seconds": 29.27,
+        "first_token_seconds": 1.91,
         "methodology": "v3",
-        "output_tps": 114,
+        "output_tps": 110,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.07",
         "currency": "USD",
         "input": "0.7",
-        "observed_at": "2026-12-27T23:02:18.164663049Z",
+        "observed_at": "2026-12-28T03:27:10.140295822Z",
         "output": "2.1",
         "unit": "per_1m_tokens",
         "usd": {
@@ -175,38 +454,38 @@
       "id": "mistral-small-2603",
       "legacy": false,
       "performance": {
-        "aa_slug": "mistral-small-4-non-reasoning",
-        "checked_at": "2026-12-27T23:03:11.490498408Z",
-        "effort": "non_reasoning",
-        "effort_label": "Non-reasoning",
+        "aa_slug": "mistral-small-4",
+        "checked_at": "2026-12-28T03:28:07.951178823Z",
+        "effort": "reasoning",
+        "effort_label": "Reasoning",
         "efforts": [
           {
             "effort": "non_reasoning",
-            "first_answer_token_seconds": 2.65,
-            "first_token_seconds": 2.65,
+            "first_answer_token_seconds": 2.97,
+            "first_token_seconds": 2.97,
             "label": "Non-reasoning",
-            "output_tps": 90,
+            "output_tps": 86,
             "slug": "mistral-small-4-non-reasoning"
           },
           {
             "effort": "reasoning",
-            "first_answer_token_seconds": 12.88,
-            "first_token_seconds": 2.9,
+            "first_answer_token_seconds": 13.44,
+            "first_token_seconds": 2.95,
             "label": "Reasoning",
-            "output_tps": 102,
+            "output_tps": 104,
             "slug": "mistral-small-4"
           }
         ],
-        "first_answer_token_seconds": 2.65,
-        "first_token_seconds": 2.65,
+        "first_answer_token_seconds": 13.44,
+        "first_token_seconds": 2.95,
         "methodology": "v3",
-        "output_tps": 90,
+        "output_tps": 104,
         "source": "artificial-analysis"
       },
       "pricing": {
         "currency": "USD",
         "input": "0.15",
-        "observed_at": "2026-12-27T23:02:18.197423965Z",
+        "observed_at": "2026-12-28T03:27:10.141471084Z",
         "output": "0.6",
         "unit": "per_1m_tokens",
         "usd": {
@@ -252,7 +531,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0",
-        "observed_at": "2026-12-27T23:02:18.206289835Z",
+        "observed_at": "2026-12-28T03:27:10.149448573Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0"
@@ -284,7 +563,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.2",
-        "observed_at": "2026-12-27T23:02:18.199012521Z",
+        "observed_at": "2026-12-28T03:27:10.142032621Z",
         "output": "0.2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -328,7 +607,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-12-27T23:02:18.203248986Z",
+        "observed_at": "2026-12-28T03:27:10.143220787Z",
         "output": "0.1",
         "unit": "per_1m_tokens",
         "usd": {
@@ -372,7 +651,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.15",
-        "observed_at": "2026-12-27T23:02:18.200639437Z",
+        "observed_at": "2026-12-28T03:27:10.142574291Z",
         "output": "0.15",
         "unit": "per_1m_tokens",
         "usd": {
@@ -416,7 +695,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-12-27T23:02:18.204799855Z",
+        "observed_at": "2026-12-28T03:27:10.147859038Z",
         "output": "0.3",
         "unit": "per_1m_tokens",
         "usd": {
@@ -479,7 +758,7 @@
           "file"
         ],
         "lifecycle": "GA",
-        "max_output_tokens": 204800,
+        "max_output_tokens": 8192,
         "open_weights": false,
         "output_modalities": [
           "text"
@@ -503,7 +782,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.15",
-        "observed_at": "2026-12-27T23:02:18.205750769Z",
+        "observed_at": "2026-12-28T03:27:10.148369911Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.15"
@@ -535,7 +814,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-12-27T23:02:18.206028925Z",
+        "observed_at": "2026-12-28T03:27:10.148933973Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.1"
@@ -993,7 +1272,7 @@
     }
   ],
   "schema_version": "1.0",
-  "total": 28,
+  "total": 36,
   "vendor": "mistral",
   "vendor_name": "Mistral AI"
 }

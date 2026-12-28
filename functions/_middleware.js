@@ -19,7 +19,7 @@ function classifyFeed(pathname, method, status) {
     pathname === "/api/pricing" ||
     pathname === "/api/pricing.json" ||
     /^\/api\/newapi\/[a-z0-9_.-]+\.json$/i.test(pathname) ||
-    /^\/llm-metadata\/[a-z0-9_.-]+\.json$/i.test(pathname)
+    /^\/llm-metadata\/(?:api\/newapi\/)?[a-z0-9_.-]+\.json$/i.test(pathname)
   ) {
     return "new_api";
   }

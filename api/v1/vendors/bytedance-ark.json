@@ -1,49 +1,57 @@
 {
-  "active_count": 13,
+  "active_count": 17,
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.6903",
+    "rate": "6.6857",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-27T23:03:13Z",
+  "generated_at": "2026-12-28T03:28:09Z",
   "models": [
     {
       "basis": "official",
-      "id": "Doubao-Seed-2.1-lite",
+      "display_name": "Doubao-Seed-2.1-lite",
+      "id": "doubao-seed-2.1-lite",
       "legacy": false,
       "pricing": {
         "cache_read": "0.16",
         "currency": "CNY",
         "input": "0.8",
-        "observed_at": "2026-12-27T23:02:13.577852572Z",
+        "observed_at": "2026-12-28T03:27:25.636636837Z",
         "output": "2.7",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.023915",
-          "input": "0.119576",
-          "output": "0.403569"
+          "cache_read": "0.023932",
+          "input": "0.119658",
+          "output": "0.403847"
         }
       },
       "publisher": "bytedance-ark",
       "released_at": "2026-06-23",
-      "source_id": "bytedance-ark"
+      "source_id": "bytedance-ark",
+      "specs": {
+        "context_window": 1000000,
+        "sources": [
+          "official"
+        ]
+      }
     },
     {
       "basis": "official",
-      "id": "Doubao-Seed-2.1-pro",
+      "display_name": "Doubao-Seed-2.1-pro",
+      "id": "doubao-seed-2.1-pro",
       "legacy": false,
       "pricing": {
         "cache_read": "1.2",
         "currency": "CNY",
         "input": "6",
-        "observed_at": "2026-12-27T23:02:13.577483396Z",
+        "observed_at": "2026-12-28T03:27:25.636087011Z",
         "output": "30",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.179364",
-          "input": "0.896821",
-          "output": "4.484104"
+          "cache_read": "0.179488",
+          "input": "0.897438",
+          "output": "4.487189"
         }
       },
       "publisher": "bytedance-ark",
@@ -52,19 +60,20 @@
     },
     {
       "basis": "official",
-      "id": "Doubao-Seed-2.1-turbo",
+      "display_name": "Doubao-Seed-2.1-turbo",
+      "id": "doubao-seed-2.1-turbo",
       "legacy": false,
       "pricing": {
         "cache_read": "0.6",
         "currency": "CNY",
         "input": "3",
-        "observed_at": "2026-12-27T23:02:13.578362437Z",
+        "observed_at": "2026-12-28T03:27:25.637257204Z",
         "output": "15",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.089682",
-          "input": "0.44841",
-          "output": "2.242052"
+          "cache_read": "0.089744",
+          "input": "0.448719",
+          "output": "2.243595"
         }
       },
       "publisher": "bytedance-ark",
@@ -103,9 +112,9 @@
         "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.095661",
-          "input": "0.478304",
-          "output": "2.391522"
+          "cache_read": "0.095727",
+          "input": "0.478634",
+          "output": "2.393168"
         }
       },
       "publisher": "bytedance-ark",
@@ -115,19 +124,20 @@
     },
     {
       "basis": "official",
-      "id": "Doubao-Seed-2.0-lite",
+      "display_name": "Doubao-Seed-2.0-lite",
+      "id": "doubao-seed-2.0-lite",
       "legacy": false,
       "pricing": {
         "cache_read": "0.12",
         "currency": "CNY",
         "input": "0.6",
-        "observed_at": "2026-12-27T23:02:13.578901254Z",
+        "observed_at": "2026-12-28T03:27:25.638390809Z",
         "output": "3.6",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.017936",
-          "input": "0.089682",
-          "output": "0.538092"
+          "cache_read": "0.017949",
+          "input": "0.089744",
+          "output": "0.538463"
         }
       },
       "publisher": "bytedance-ark",
@@ -155,26 +165,27 @@
     },
     {
       "basis": "official",
-      "id": "Doubao-Seed-2.0-mini",
+      "display_name": "Doubao-Seed-2.0-mini",
+      "id": "doubao-seed-2.0-mini",
       "legacy": false,
       "pricing": {
         "cache_read": "0.04",
         "currency": "CNY",
         "input": "0.2",
-        "observed_at": "2026-12-27T23:02:13.579821956Z",
+        "observed_at": "2026-12-28T03:27:25.638999896Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.00597881",
-          "input": "0.029894",
-          "output": "0.29894"
+          "cache_read": "0.00598292",
+          "input": "0.029915",
+          "output": "0.299146"
         }
       },
       "publisher": "bytedance-ark",
       "released_at": "2026-02-14",
       "source_id": "bytedance-ark",
       "specs": {
-        "context_window": 262144,
+        "context_window": 256000,
         "function_calling": true,
         "image_input": true,
         "input_modalities": [
@@ -188,6 +199,7 @@
         ],
         "reasoning": true,
         "sources": [
+          "official",
           "openrouter"
         ],
         "structured_outputs": true
@@ -195,19 +207,20 @@
     },
     {
       "basis": "official",
-      "id": "Doubao-Seed-2.0-pro",
+      "display_name": "Doubao-Seed-2.0-pro",
+      "id": "doubao-seed-2.0-pro",
       "legacy": false,
       "pricing": {
         "cache_read": "0.64",
         "currency": "CNY",
         "input": "3.2",
-        "observed_at": "2026-12-27T23:02:13.578598272Z",
+        "observed_at": "2026-12-28T03:27:25.637782454Z",
         "output": "16",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.095661",
-          "input": "0.478304",
-          "output": "2.391522"
+          "cache_read": "0.095727",
+          "input": "0.478634",
+          "output": "2.393168"
         }
       },
       "publisher": "bytedance-ark",
@@ -216,19 +229,20 @@
     },
     {
       "basis": "official",
-      "id": "Coze-2.2-turbo",
+      "display_name": "Coze-2.2-turbo",
+      "id": "coze-2.2-turbo",
       "legacy": false,
       "pricing": {
         "cache_read": "0.15",
         "currency": "CNY",
         "input": "3",
-        "observed_at": "2026-12-27T23:02:13.577210862Z",
+        "observed_at": "2026-12-28T03:27:25.635536985Z",
         "output": "15",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.022421",
-          "input": "0.44841",
-          "output": "2.242052"
+          "cache_read": "0.022436",
+          "input": "0.448719",
+          "output": "2.243595"
         }
       },
       "publisher": "bytedance-ark",
@@ -236,15 +250,16 @@
     },
     {
       "basis": "official",
-      "id": "Doubao-Embedding-Vision",
+      "display_name": "Doubao-Embedding-Vision",
+      "id": "doubao-embedding-vision",
       "legacy": false,
       "pricing": {
         "currency": "CNY",
         "input": "0.7",
-        "observed_at": "2026-12-27T23:02:13.628738177Z",
+        "observed_at": "2026-12-28T03:27:25.644845643Z",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.104629"
+          "input": "0.104701"
         }
       },
       "publisher": "bytedance-ark",
@@ -252,19 +267,20 @@
     },
     {
       "basis": "official",
-      "id": "Doubao-Seed-2.2-turbo",
+      "display_name": "Doubao-Seed-2.2-turbo",
+      "id": "doubao-seed-2.2-turbo",
       "legacy": false,
       "pricing": {
         "cache_read": "0.15",
         "currency": "CNY",
         "input": "3",
-        "observed_at": "2026-12-27T23:02:13.576880362Z",
+        "observed_at": "2026-12-28T03:27:25.634999312Z",
         "output": "15",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.022421",
-          "input": "0.44841",
-          "output": "2.242052"
+          "cache_read": "0.022436",
+          "input": "0.448719",
+          "output": "2.243595"
         }
       },
       "publisher": "bytedance-ark",
@@ -272,19 +288,60 @@
     },
     {
       "basis": "official",
-      "id": "Doubao-Seed-Character",
+      "display_name": "Doubao-Seed-ASR-2.0",
+      "id": "doubao-seed-asr-2-0",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "CNY",
+        "input": "0.8",
+        "observed_at": "2026-12-28T03:27:28.839695646Z",
+        "per_hour": "0.8",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.119658",
+          "per_hour": "0.119658"
+        }
+      },
+      "publisher": "bytedance-ark",
+      "source_id": "bytedance-ark"
+    },
+    {
+      "basis": "official",
+      "display_name": "Doubao-Seed-ASR-2.0 Streaming",
+      "id": "doubao-seed-asr-2-0-streaming",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "CNY",
+        "input": "1",
+        "observed_at": "2026-12-28T03:27:28.839318883Z",
+        "per_hour": "1",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.149573",
+          "per_hour": "0.149573"
+        }
+      },
+      "publisher": "bytedance-ark",
+      "source_id": "bytedance-ark"
+    },
+    {
+      "basis": "official",
+      "display_name": "Doubao-Seed-Character",
+      "id": "doubao-seed-character",
       "legacy": false,
       "pricing": {
         "cache_read": "0.16",
         "currency": "CNY",
         "input": "0.8",
-        "observed_at": "2026-12-27T23:02:13.580611076Z",
+        "observed_at": "2026-12-28T03:27:25.639456147Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.023915",
-          "input": "0.119576",
-          "output": "0.29894"
+          "cache_read": "0.023932",
+          "input": "0.119658",
+          "output": "0.299146"
         }
       },
       "publisher": "bytedance-ark",
@@ -292,19 +349,71 @@
     },
     {
       "basis": "official",
-      "id": "Doubao-Seed-Evolving",
+      "display_name": "Doubao-Seed-Evolving",
+      "id": "doubao-seed-evolving",
       "legacy": false,
       "pricing": {
         "cache_read": "0.15",
         "currency": "CNY",
         "input": "3",
-        "observed_at": "2026-12-27T23:02:13.576485028Z",
+        "observed_at": "2026-12-28T03:27:25.634578336Z",
         "output": "15",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.022421",
-          "input": "0.44841",
-          "output": "2.242052"
+          "cache_read": "0.022436",
+          "input": "0.448719",
+          "output": "2.243595"
+        }
+      },
+      "publisher": "bytedance-ark",
+      "source_id": "bytedance-ark",
+      "specs": {
+        "context_window": 1000000,
+        "sources": [
+          "official"
+        ]
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "Doubao-Seed-Translation",
+      "id": "doubao-seed-translation",
+      "legacy": false,
+      "pricing": {
+        "currency": "CNY",
+        "input": "1.2",
+        "observed_at": "2026-12-28T03:27:25.639998128Z",
+        "output": "3.6",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "0.179488",
+          "output": "0.538463"
+        }
+      },
+      "publisher": "bytedance-ark",
+      "source_id": "bytedance-ark",
+      "specs": {
+        "context_window": 4000,
+        "sources": [
+          "official"
+        ]
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "Doubao-Seed-TTS-2.0",
+      "id": "doubao-seed-tts-2-0",
+      "legacy": false,
+      "model_type": "tts",
+      "pricing": {
+        "currency": "CNY",
+        "input": "3",
+        "observed_at": "2026-12-28T03:27:28.838964151Z",
+        "per_1m_chars": "300",
+        "unit": "per_10k_chars",
+        "usd": {
+          "input": "0.448719",
+          "per_1m_chars": "44.871891"
         }
       },
       "publisher": "bytedance-ark",
@@ -312,17 +421,19 @@
     },
     {
       "basis": "official",
-      "id": "Doubao-Seed-Translation",
+      "display_name": "Doubao-Seed-TTS-3.0",
+      "id": "doubao-seed-tts-3-0",
       "legacy": false,
+      "model_type": "tts",
       "pricing": {
         "currency": "CNY",
-        "input": "1.2",
-        "observed_at": "2026-12-27T23:02:13.625700263Z",
-        "output": "3.6",
-        "unit": "per_1m_tokens",
+        "input": "1.5",
+        "observed_at": "2026-12-28T03:27:28.838562452Z",
+        "per_1m_chars": "150",
+        "unit": "per_10k_chars",
         "usd": {
-          "input": "0.179364",
-          "output": "0.538092"
+          "input": "0.224359",
+          "per_1m_chars": "22.435945"
         }
       },
       "publisher": "bytedance-ark",
@@ -339,8 +450,8 @@
         "output": "8",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.119576",
-          "output": "1.195761"
+          "input": "0.119658",
+          "output": "1.196584"
         }
       },
       "publisher": "bytedance-ark",
@@ -358,8 +469,8 @@
         "output": "1.5",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.022421",
-          "output": "0.224205"
+          "input": "0.022436",
+          "output": "0.224359"
         }
       },
       "publisher": "bytedance-ark",
@@ -377,8 +488,8 @@
         "output": "8",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.119576",
-          "output": "1.195761"
+          "input": "0.119658",
+          "output": "1.196584"
         }
       },
       "publisher": "bytedance-ark",
@@ -396,8 +507,8 @@
         "output": "0.6",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.044841",
-          "output": "0.089682"
+          "input": "0.044872",
+          "output": "0.089744"
         }
       },
       "publisher": "bytedance-ark",
@@ -416,9 +527,9 @@
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.023915",
-          "input": "0.119576",
-          "output": "0.29894"
+          "cache_read": "0.023932",
+          "input": "0.119658",
+          "output": "0.299146"
         }
       },
       "publisher": "bytedance-ark",
@@ -437,9 +548,9 @@
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.023915",
-          "input": "0.119576",
-          "output": "0.29894"
+          "cache_read": "0.023932",
+          "input": "0.119658",
+          "output": "0.299146"
         }
       },
       "publisher": "bytedance-ark",
@@ -457,8 +568,8 @@
         "output": "0.6",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.044841",
-          "output": "0.089682"
+          "input": "0.044872",
+          "output": "0.089744"
         }
       },
       "publisher": "bytedance-ark",
@@ -476,8 +587,8 @@
         "output": "0.6",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.044841",
-          "output": "0.089682"
+          "input": "0.044872",
+          "output": "0.089744"
         }
       },
       "publisher": "bytedance-ark",
@@ -495,8 +606,8 @@
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.119576",
-          "output": "0.29894"
+          "input": "0.119658",
+          "output": "0.299146"
         }
       },
       "publisher": "bytedance-ark",
@@ -514,17 +625,77 @@
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.119576",
-          "output": "0.29894"
+          "input": "0.119658",
+          "output": "0.299146"
         }
       },
       "publisher": "bytedance-ark",
       "released_at": "2024-05-15",
       "source_id": "bytedance-ark"
+    },
+    {
+      "basis": "official",
+      "display_name": "豆包大模型录音文件识别（标准版）",
+      "id": "seedasr-auc",
+      "legacy": true,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "CNY",
+        "input": "2.3",
+        "observed_at": "2026-12-28T03:27:28.841088204Z",
+        "per_hour": "2.3",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.344018",
+          "per_hour": "0.344018"
+        }
+      },
+      "publisher": "bytedance-ark",
+      "source_id": "bytedance-ark"
+    },
+    {
+      "basis": "official",
+      "display_name": "豆包大模型流式语音识别",
+      "id": "seedasr-streaming",
+      "legacy": true,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "CNY",
+        "input": "4.5",
+        "observed_at": "2026-12-28T03:27:28.840561331Z",
+        "per_hour": "4.5",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.673078",
+          "per_hour": "0.673078"
+        }
+      },
+      "publisher": "bytedance-ark",
+      "source_id": "bytedance-ark"
+    },
+    {
+      "basis": "official",
+      "display_name": "豆包大模型语音合成",
+      "id": "ve-tts",
+      "legacy": true,
+      "model_type": "tts",
+      "pricing": {
+        "currency": "CNY",
+        "input": "5",
+        "observed_at": "2026-12-28T03:27:28.840142379Z",
+        "per_1m_chars": "500",
+        "unit": "per_10k_chars",
+        "usd": {
+          "input": "0.747865",
+          "per_1m_chars": "74.786485"
+        }
+      },
+      "publisher": "bytedance-ark",
+      "source_id": "bytedance-ark"
     }
   ],
   "schema_version": "1.0",
-  "total": 23,
+  "total": 30,
   "vendor": "bytedance-ark",
   "vendor_name": "火山方舟 / 豆包 Seed"
 }

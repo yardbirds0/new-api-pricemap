@@ -1,12 +1,12 @@
 {
-  "active_count": 13,
+  "active_count": 16,
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.6903",
+    "rate": "6.6857",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-27T23:03:13Z",
+  "generated_at": "2026-12-28T03:28:09Z",
   "models": [
     {
       "basis": "official",
@@ -14,37 +14,37 @@
       "legacy": false,
       "performance": {
         "aa_slug": "grok-4-7-low",
-        "checked_at": "2026-12-27T23:03:11.490498408Z",
+        "checked_at": "2026-12-28T03:28:07.951178823Z",
         "effort": "low",
         "effort_label": "Low",
         "efforts": [
           {
             "effort": "low",
-            "first_answer_token_seconds": 12.8,
-            "first_token_seconds": 12.8,
+            "first_answer_token_seconds": 12.43,
+            "first_token_seconds": 12.43,
             "label": "Low",
             "output_tps": 66,
             "slug": "grok-4-7-low"
           },
           {
             "effort": "high",
-            "first_answer_token_seconds": 53.23,
-            "first_token_seconds": 53.23,
+            "first_answer_token_seconds": 50.88,
+            "first_token_seconds": 50.88,
             "label": "High",
-            "output_tps": 67,
+            "output_tps": 66,
             "slug": "grok-4-7-high"
           },
           {
             "effort": "xhigh",
-            "first_answer_token_seconds": 67.8,
-            "first_token_seconds": 67.8,
+            "first_answer_token_seconds": 56.25,
+            "first_token_seconds": 56.25,
             "label": "Xhigh",
-            "output_tps": 66,
+            "output_tps": 65,
             "slug": "grok-4-7"
           }
         ],
-        "first_answer_token_seconds": 12.8,
-        "first_token_seconds": 12.8,
+        "first_answer_token_seconds": 12.43,
+        "first_token_seconds": 12.43,
         "methodology": "v3",
         "output_tps": 66,
         "source": "artificial-analysis"
@@ -53,7 +53,7 @@
         "cache_read": "0.5",
         "currency": "USD",
         "input": "2",
-        "observed_at": "2026-12-27T23:02:06.808029149Z",
+        "observed_at": "2026-12-28T03:27:04.741934475Z",
         "output": "6",
         "unit": "per_1m_tokens",
         "usd": {
@@ -99,58 +99,79 @@
     },
     {
       "basis": "official",
+      "display_name": "Grok Speech to Text (REST)",
+      "id": "grok-voice-transcribe-2.0",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.1",
+        "observed_at": "2026-12-28T03:27:04.912151945Z",
+        "per_hour": "0.1",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.1",
+          "per_hour": "0.1"
+        }
+      },
+      "publisher": "xai",
+      "released_at": "2026-09",
+      "source_id": "xai"
+    },
+    {
+      "basis": "official",
       "id": "grok-4.6",
       "legacy": false,
       "performance": {
         "aa_slug": "grok-4-6-low",
-        "checked_at": "2026-12-27T23:03:11.490498408Z",
+        "checked_at": "2026-12-28T03:28:07.951178823Z",
         "effort": "low",
         "effort_label": "Low",
         "efforts": [
           {
             "effort": "low",
-            "first_answer_token_seconds": 9.12,
-            "first_token_seconds": 9.12,
+            "first_answer_token_seconds": 9.89,
+            "first_token_seconds": 9.89,
             "label": "Low",
-            "output_tps": 88,
+            "output_tps": 86,
             "slug": "grok-4-6-low"
           },
           {
             "effort": "medium",
-            "first_answer_token_seconds": 14.3,
-            "first_token_seconds": 14.3,
+            "first_answer_token_seconds": 15,
+            "first_token_seconds": 15,
             "label": "Medium",
-            "output_tps": 85,
+            "output_tps": 83,
             "slug": "grok-4-6-medium"
           },
           {
             "effort": "high",
-            "first_answer_token_seconds": 16.81,
-            "first_token_seconds": 16.81,
+            "first_answer_token_seconds": 16.15,
+            "first_token_seconds": 16.15,
             "label": "High",
-            "output_tps": 95,
+            "output_tps": 93,
             "slug": "grok-4-6"
           },
           {
             "effort": "xhigh",
-            "first_answer_token_seconds": 20.79,
-            "first_token_seconds": 20.79,
+            "first_answer_token_seconds": 18.4,
+            "first_token_seconds": 18.4,
             "label": "Xhigh",
             "output_tps": 91,
             "slug": "grok-4-6-xhigh"
           }
         ],
-        "first_answer_token_seconds": 9.12,
-        "first_token_seconds": 9.12,
+        "first_answer_token_seconds": 9.89,
+        "first_token_seconds": 9.89,
         "methodology": "v3",
-        "output_tps": 88,
+        "output_tps": 86,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.5",
         "currency": "USD",
         "input": "2",
-        "observed_at": "2026-12-27T23:02:06.80759849Z",
+        "observed_at": "2026-12-28T03:27:04.741300833Z",
         "output": "6",
         "unit": "per_1m_tokens",
         "usd": {
@@ -193,20 +214,20 @@
       "legacy": false,
       "performance": {
         "aa_slug": "grok-4-5",
-        "checked_at": "2026-12-27T23:03:11.490498408Z",
+        "checked_at": "2026-12-28T03:28:07.951178823Z",
         "effort": "high",
         "effort_label": "High",
-        "first_answer_token_seconds": 7.1,
-        "first_token_seconds": 7.1,
+        "first_answer_token_seconds": 5.87,
+        "first_token_seconds": 5.87,
         "methodology": "v3",
-        "output_tps": 92,
+        "output_tps": 96,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.3",
         "currency": "USD",
         "input": "2",
-        "observed_at": "2026-12-27T23:02:06.80718188Z",
+        "observed_at": "2026-12-28T03:27:04.740633859Z",
         "output": "6",
         "unit": "per_1m_tokens",
         "usd": {
@@ -291,54 +312,54 @@
       "legacy": false,
       "performance": {
         "aa_slug": "grok-4-3-non-reasoning",
-        "checked_at": "2026-12-27T23:03:11.490498408Z",
+        "checked_at": "2026-12-28T03:28:07.951178823Z",
         "effort": "non_reasoning",
         "effort_label": "Non-reasoning",
         "efforts": [
           {
             "effort": "non_reasoning",
-            "first_answer_token_seconds": 0.9,
-            "first_token_seconds": 0.9,
+            "first_answer_token_seconds": 0.92,
+            "first_token_seconds": 0.92,
             "label": "Non-reasoning",
-            "output_tps": 74,
+            "output_tps": 72,
             "slug": "grok-4-3-non-reasoning"
           },
           {
             "effort": "low",
-            "first_answer_token_seconds": 6.49,
-            "first_token_seconds": 6.49,
+            "first_answer_token_seconds": 5.61,
+            "first_token_seconds": 5.61,
             "label": "Low",
-            "output_tps": 77,
+            "output_tps": 74,
             "slug": "grok-4-3-low"
           },
           {
             "effort": "medium",
-            "first_answer_token_seconds": 9.24,
-            "first_token_seconds": 9.24,
+            "first_answer_token_seconds": 8.9,
+            "first_token_seconds": 8.9,
             "label": "Medium",
-            "output_tps": 83,
+            "output_tps": 82,
             "slug": "grok-4-3-medium"
           },
           {
             "effort": "high",
-            "first_answer_token_seconds": 12.61,
-            "first_token_seconds": 12.61,
+            "first_answer_token_seconds": 11.28,
+            "first_token_seconds": 11.28,
             "label": "High",
-            "output_tps": 84,
+            "output_tps": 83,
             "slug": "grok-4-3"
           }
         ],
-        "first_answer_token_seconds": 0.9,
-        "first_token_seconds": 0.9,
+        "first_answer_token_seconds": 0.92,
+        "first_token_seconds": 0.92,
         "methodology": "v3",
-        "output_tps": 74,
+        "output_tps": 72,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.2",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-12-27T23:02:06.806728431Z",
+        "observed_at": "2026-12-28T03:27:04.740105494Z",
         "output": "2.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -380,20 +401,20 @@
       "legacy": false,
       "performance": {
         "aa_slug": "grok-4-20",
-        "checked_at": "2026-12-27T23:03:11.490498408Z",
+        "checked_at": "2026-12-28T03:28:07.951178823Z",
         "effort": "reasoning",
         "effort_label": "Reasoning",
-        "first_answer_token_seconds": 9.34,
-        "first_token_seconds": 9.34,
+        "first_answer_token_seconds": 6.79,
+        "first_token_seconds": 6.79,
         "methodology": "v3",
-        "output_tps": 131,
+        "output_tps": 139,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.2",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-12-27T23:02:06.805348251Z",
+        "observed_at": "2026-12-28T03:27:04.737941318Z",
         "output": "2.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -434,7 +455,7 @@
         "cache_read": "0.2",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-12-27T23:02:06.806345286Z",
+        "observed_at": "2026-12-28T03:27:04.739462535Z",
         "output": "2.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -474,7 +495,7 @@
         "cache_read": "0.2",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-12-27T23:02:06.804302814Z",
+        "observed_at": "2026-12-28T03:27:04.736360841Z",
         "output": "2.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -515,7 +536,7 @@
         "cache_read": "0.2",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-12-27T23:02:06.80499585Z",
+        "observed_at": "2026-12-28T03:27:04.737388618Z",
         "output": "2.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -556,7 +577,7 @@
         "cache_read": "0.2",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-12-27T23:02:06.805981144Z",
+        "observed_at": "2026-12-28T03:27:04.738892472Z",
         "output": "2.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -595,20 +616,20 @@
       "legacy": false,
       "performance": {
         "aa_slug": "grok-4-20-non-reasoning",
-        "checked_at": "2026-12-27T23:03:11.490498408Z",
+        "checked_at": "2026-12-28T03:28:07.951178823Z",
         "effort": "non_reasoning",
         "effort_label": "Non-reasoning",
-        "first_answer_token_seconds": 0.8,
-        "first_token_seconds": 0.8,
+        "first_answer_token_seconds": 0.79,
+        "first_token_seconds": 0.79,
         "methodology": "v3",
-        "output_tps": 129,
+        "output_tps": 135,
         "source": "artificial-analysis"
       },
       "pricing": {
         "cache_read": "0.2",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-12-27T23:02:06.804626964Z",
+        "observed_at": "2026-12-28T03:27:04.73682136Z",
         "output": "2.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -629,7 +650,7 @@
         "cache_read": "0.2",
         "currency": "USD",
         "input": "1.25",
-        "observed_at": "2026-12-27T23:02:06.805661438Z",
+        "observed_at": "2026-12-28T03:27:04.738338158Z",
         "output": "2.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -664,6 +685,46 @@
       "released_at": "2025-08-28",
       "source_id": "xai",
       "stale": true
+    },
+    {
+      "basis": "official",
+      "display_name": "Grok Text to Speech",
+      "id": "grok-tts",
+      "legacy": false,
+      "model_type": "tts",
+      "pricing": {
+        "currency": "USD",
+        "input": "15",
+        "observed_at": "2026-12-28T03:27:04.938874868Z",
+        "per_1m_chars": "15",
+        "unit": "per_1m_chars",
+        "usd": {
+          "input": "15",
+          "per_1m_chars": "15"
+        }
+      },
+      "publisher": "xai",
+      "source_id": "xai"
+    },
+    {
+      "basis": "official",
+      "display_name": "Grok Speech to Text (Streaming)",
+      "id": "grok-voice-transcribe-2.0-streaming",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.2",
+        "observed_at": "2026-12-28T03:27:04.912544407Z",
+        "per_hour": "0.2",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.2",
+          "per_hour": "0.2"
+        }
+      },
+      "publisher": "xai",
+      "source_id": "xai"
     },
     {
       "basis": "official",
@@ -838,7 +899,7 @@
     }
   ],
   "schema_version": "1.0",
-  "total": 22,
+  "total": 25,
   "vendor": "xai",
   "vendor_name": "xAI / Grok"
 }

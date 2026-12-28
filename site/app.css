@@ -1184,10 +1184,13 @@ table.catalog-table tbody tr:hover .quick-copy,
   white-space: nowrap;
 }
 .status-tag.offpeak { background: var(--teal-soft); color: var(--teal-ink); }
+.status-tag.asr { background: #e8f4fd; color: #0b66b2; font-weight: 600; }
+.status-tag.tts { background: #f1ecfe; color: #5b37c6; font-weight: 600; }
 .status-tag.legacy { background: var(--pill-warn-bg); color: var(--pill-warn-ink); }
 .status-tag.stale { background: var(--pill-warn-bg); color: var(--pill-warn-ink); }
 
 .price-main { font-size: 13.5px; font-weight: 600; color: var(--text); white-space: nowrap; }
+.price-unit-tag { font-size: 11px; font-weight: 500; color: var(--muted); margin-left: 2px; }
 .price-sub { margin-top: 2px; font-size: 12px; color: var(--faint); white-space: nowrap; }
 .price-sub.offpeak { color: var(--teal); font-weight: 500; }
 .cache-main { font-size: 13px; font-weight: 500; color: var(--text-2); white-space: nowrap; }
