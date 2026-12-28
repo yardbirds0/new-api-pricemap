@@ -5,8 +5,14 @@
     "legacy_count": 205,
     "official_count": 669,
     "offpeak_count": 6,
+    "open_data_active_asr": 73,
+    "open_data_active_llm": 464,
+    "open_data_active_tts": 54,
     "open_data_asr": 80,
-    "open_data_channels": 996,
+    "open_data_channel_asr": 17,
+    "open_data_channel_tts": 12,
+    "open_data_channels": 997,
+    "open_data_llm": 669,
     "open_data_official": 805,
     "open_data_tts": 56,
     "open_data_vendor_shards": 36,
@@ -27,15 +33,21 @@
     "v1_official": "/api/newapi/ratio_config-v1-official.json"
   },
   "exchange_rate": "6.6857",
-  "generated_at": "2026-12-28T04:09:11Z",
+  "generated_at": "2026-12-28T08:43:57Z",
   "open_data_endpoints": {
+    "asr": "/api/v1/asr.json",
+    "asr_active": "/api/v1/asr-active.json",
     "calendars": "/api/v1/calendars.json",
     "channels": "/api/v1/channels.json",
+    "llm": "/api/v1/llm.json",
+    "llm_active": "/api/v1/llm-active.json",
     "meta": "/api/v1/meta.json",
     "models": "/api/v1/models.json",
     "models_active": "/api/v1/models-active.json",
     "pricing_csv": "/api/v1/pricing.csv",
-    "pricing_md": "/PRICING.md"
+    "pricing_md": "/PRICING.md",
+    "tts": "/api/v1/tts.json",
+    "tts_active": "/api/v1/tts-active.json"
   },
   "product": "new-api-pricemap"
 }

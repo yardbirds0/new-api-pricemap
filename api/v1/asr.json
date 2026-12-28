@@ -1,0 +1,2795 @@
+{
+  "active_count": 73,
+  "channel_count": 17,
+  "channels": [
+    {
+      "basis": "channel",
+      "channel_source": "deepgram",
+      "display_name": "Whisper Large",
+      "id": "whisper-large",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.0048",
+        "observed_at": "2026-12-28T08:42:21.921693208Z",
+        "per_hour": "0.288",
+        "unit": "per_minute",
+        "usd": {
+          "input": "0.0048",
+          "per_hour": "0.288"
+        }
+      },
+      "publisher": "openai"
+    },
+    {
+      "basis": "channel",
+      "channel_source": "deepinfra",
+      "display_name": "Nemotron-3-Diarization",
+      "id": "nemotron-3-diarization",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.0006",
+        "observed_at": "2026-12-28T08:42:22.04668853Z",
+        "per_hour": "0.036",
+        "unit": "per_minute",
+        "usd": {
+          "input": "0.0006",
+          "per_hour": "0.036"
+        }
+      },
+      "publisher": "nvidia"
+    },
+    {
+      "basis": "channel",
+      "channel_source": "deepinfra",
+      "display_name": "Nemotron-3.5-ASR-Streaming-Multilingual-0.6b",
+      "id": "nemotron-3.5-asr-streaming-multilingual-0.6b",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.0002",
+        "observed_at": "2026-12-28T08:42:22.046882853Z",
+        "per_hour": "0.012",
+        "unit": "per_minute",
+        "usd": {
+          "input": "0.0002",
+          "per_hour": "0.012"
+        }
+      },
+      "publisher": "nvidia"
+    },
+    {
+      "basis": "channel",
+      "channel_source": "deepinfra",
+      "display_name": "Voxtral-Mini-3B-2507",
+      "id": "voxtral-mini-3b-2507",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.001",
+        "observed_at": "2026-12-28T08:42:22.046472103Z",
+        "per_hour": "0.06",
+        "unit": "per_minute",
+        "usd": {
+          "input": "0.001",
+          "per_hour": "0.06"
+        }
+      },
+      "publisher": "mistral"
+    },
+    {
+      "basis": "channel",
+      "channel_source": "deepinfra",
+      "display_name": "Voxtral-Small-24B-2507",
+      "id": "voxtral-small-24b-2507",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.003",
+        "observed_at": "2026-12-28T08:42:22.046143237Z",
+        "per_hour": "0.18",
+        "unit": "per_minute",
+        "usd": {
+          "input": "0.003",
+          "per_hour": "0.18"
+        }
+      },
+      "publisher": "mistral",
+      "released_at": "2025-10-30",
+      "specs": {
+        "audio_input": true,
+        "context_window": 32768,
+        "function_calling": true,
+        "input_modalities": [
+          "text",
+          "audio",
+          "file"
+        ],
+        "max_output_tokens": 26214,
+        "output_modalities": [
+          "text"
+        ],
+        "pdf_input": true,
+        "sources": [
+          "openrouter"
+        ],
+        "structured_outputs": true
+      },
+      "speech_performance": {
+        "aa_name": "Voxtral Small",
+        "checked_at": "2026-12-28T04:05:25.9539456Z",
+        "latency_source": "artificial-analysis",
+        "mode": "offline",
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis"
+        ],
+        "speed_factor": 14.7,
+        "wer_percent": 3.29
+      }
+    },
+    {
+      "basis": "channel",
+      "channel_source": "groq",
+      "id": "whisper-large-v3",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.111",
+        "observed_at": "2026-12-28T08:42:20.427973076Z",
+        "per_hour": "0.111",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.111",
+          "per_hour": "0.111"
+        }
+      },
+      "publisher": "openai",
+      "speech_performance": {
+        "aa_name": "Whisper (L, v3), Groq",
+        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "latency_source": "artificial-analysis",
+        "mode": "offline",
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis"
+        ],
+        "speed_factor": 223.8
+      }
+    },
+    {
+      "basis": "channel",
+      "channel_source": "groq",
+      "id": "whisper-large-v3-turbo",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.04",
+        "observed_at": "2026-12-28T08:42:20.428130254Z",
+        "per_hour": "0.04",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.04",
+          "per_hour": "0.04"
+        }
+      },
+      "publisher": "openai"
+    },
+    {
+      "basis": "channel",
+      "channel_source": "siliconflow",
+      "id": "FunAudioLLM/SenseVoiceSmall",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "CNY",
+        "input": "0",
+        "observed_at": "2026-12-28T08:42:24.273568089Z",
+        "per_1m_utf8_bytes": "0",
+        "unit": "per_1k_utf8_bytes",
+        "usd": {
+          "input": "0",
+          "per_1m_utf8_bytes": "0"
+        }
+      },
+      "publisher": "alibaba-qwen"
+    },
+    {
+      "basis": "channel",
+      "channel_source": "siliconflow",
+      "id": "Qwen/Qwen3-ASR-1.7B",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "CNY",
+        "input": "0.00022",
+        "observed_at": "2026-12-28T08:42:24.276657593Z",
+        "per_hour": "0.792",
+        "unit": "per_second",
+        "usd": {
+          "input": "0.00003291",
+          "per_hour": "0.118462"
+        }
+      },
+      "publisher": "alibaba-qwen"
+    },
+    {
+      "basis": "channel",
+      "channel_source": "siliconflow",
+      "id": "XingChenAGI/Xing-Audio4.0-ASR-Preview",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "CNY",
+        "input": "0.000168",
+        "observed_at": "2026-12-28T08:42:24.281056454Z",
+        "per_hour": "0.6048",
+        "unit": "per_second",
+        "usd": {
+          "input": "0.00002513",
+          "per_hour": "0.090462"
+        }
+      },
+      "publisher": "xingchenagi"
+    },
+    {
+      "basis": "channel",
+      "channel_source": "siliconflow",
+      "id": "XingChenAGI/XingChenASR-Diarize-V3.0",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "CNY",
+        "input": "0.000168",
+        "observed_at": "2026-12-28T08:42:24.281349967Z",
+        "per_hour": "0.6048",
+        "unit": "per_second",
+        "usd": {
+          "input": "0.00002513",
+          "per_hour": "0.090462"
+        }
+      },
+      "publisher": "xingchenagi"
+    },
+    {
+      "basis": "channel",
+      "channel_source": "siliconflow",
+      "id": "XingChenAGI/XingChenASR-V3.2",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "CNY",
+        "input": "0.000168",
+        "observed_at": "2026-12-28T08:42:24.28149076Z",
+        "per_hour": "0.6048",
+        "unit": "per_second",
+        "usd": {
+          "input": "0.00002513",
+          "per_hour": "0.090462"
+        }
+      },
+      "publisher": "xingchenagi"
+    },
+    {
+      "basis": "channel",
+      "channel_source": "siliconflow",
+      "id": "XingChenAGI/XingChenASR-V3.2-Ultra",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "CNY",
+        "input": "0.000168",
+        "observed_at": "2026-12-28T08:42:24.281639284Z",
+        "per_hour": "0.6048",
+        "unit": "per_second",
+        "usd": {
+          "input": "0.00002513",
+          "per_hour": "0.090462"
+        }
+      },
+      "publisher": "xingchenagi"
+    },
+    {
+      "basis": "channel",
+      "channel_source": "together-ai",
+      "display_name": "NVIDIA Nemotron 3 ASR Streaming 0.6B",
+      "id": "nvidia/nemotron-3-asr-streaming-0.6b",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.0045",
+        "observed_at": "2026-12-28T08:42:21.364743526Z",
+        "per_hour": "0.27",
+        "unit": "per_minute",
+        "usd": {
+          "input": "0.0045",
+          "per_hour": "0.27"
+        }
+      },
+      "publisher": "nvidia",
+      "speech_performance": {
+        "aa_name": "Nemotron 3 ASR 80ms, Together AI",
+        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "final_latency_ms": 69.9,
+        "latency_source": "artificial-analysis",
+        "mode": "streaming",
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis"
+        ],
+        "streaming_wer_percent": 7.05,
+        "ttfp_ms": 62
+      }
+    },
+    {
+      "basis": "channel",
+      "channel_source": "together-ai",
+      "display_name": "NVIDIA Nemotron 3.5 ASR Streaming 0.6B",
+      "id": "nvidia/nemotron-3.5-asr-streaming-0.6b",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.0045",
+        "observed_at": "2026-12-28T08:42:21.364894664Z",
+        "per_hour": "0.27",
+        "unit": "per_minute",
+        "usd": {
+          "input": "0.0045",
+          "per_hour": "0.27"
+        }
+      },
+      "publisher": "nvidia"
+    },
+    {
+      "basis": "channel",
+      "channel_source": "together-ai",
+      "display_name": "Parakeet TDT 0.6B v3",
+      "id": "nvidia/parakeet-tdt-0.6b-v3",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.0015",
+        "observed_at": "2026-12-28T08:42:21.365056609Z",
+        "per_hour": "0.09",
+        "unit": "per_minute",
+        "usd": {
+          "input": "0.0015",
+          "per_hour": "0.09"
+        }
+      },
+      "publisher": "nvidia",
+      "speech_performance": {
+        "aa_name": "Parakeet TDT 0.6B V3, Togetherai",
+        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "latency_source": "artificial-analysis",
+        "mode": "offline",
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis"
+        ],
+        "speed_factor": 442.6
+      }
+    },
+    {
+      "basis": "channel",
+      "channel_source": "together-ai",
+      "display_name": "Whisper large-v3",
+      "id": "openai/whisper-large-v3",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.0015",
+        "observed_at": "2026-12-28T08:42:21.365203761Z",
+        "per_hour": "0.09",
+        "unit": "per_minute",
+        "usd": {
+          "input": "0.0015",
+          "per_hour": "0.09"
+        }
+      },
+      "publisher": "openai"
+    }
+  ],
+  "exchange_rate": {
+    "base": "USD",
+    "quote": "CNY",
+    "rate": "6.6857",
+    "source": "open.er-api.com"
+  },
+  "generated_at": "2026-12-28T08:43:58Z",
+  "legacy_count": 7,
+  "modality": "asr",
+  "models": [
+    {
+      "basis": "official",
+      "id": "gpt-live-transcribe",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.017",
+        "observed_at": "2026-12-28T08:42:26.578363451Z",
+        "per_hour": "1.02",
+        "unit": "per_minute",
+        "usd": {
+          "input": "0.017",
+          "per_hour": "1.02"
+        }
+      },
+      "publisher": "openai",
+      "released_at": "2026-07-28",
+      "source_id": "openai",
+      "specs": {
+        "input_modalities": [
+          "audio",
+          "text"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "sources": [
+          "official"
+        ],
+        "streaming": true
+      },
+      "speech_performance": {
+        "aa_name": "GPT Live Transcribe, OpenAI",
+        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "final_latency_ms": 812.2,
+        "latency_source": "artificial-analysis",
+        "mode": "streaming",
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis"
+        ],
+        "streaming_wer_percent": 3.85,
+        "ttfp_ms": 255.9
+      }
+    },
+    {
+      "basis": "official",
+      "id": "gpt-transcribe",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.0045",
+        "observed_at": "2026-12-28T08:42:26.57870019Z",
+        "per_hour": "0.27",
+        "unit": "per_minute",
+        "usd": {
+          "input": "0.0045",
+          "per_hour": "0.27"
+        }
+      },
+      "publisher": "openai",
+      "released_at": "2026-07-28",
+      "source_id": "openai",
+      "specs": {
+        "input_modalities": [
+          "audio",
+          "text"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "sources": [
+          "official"
+        ],
+        "streaming": true
+      },
+      "speech_performance": {
+        "aa_name": "GPT Transcribe, OpenAI",
+        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "latency_source": "artificial-analysis",
+        "mode": "offline",
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis"
+        ],
+        "speed_factor": 60.8,
+        "wer_percent": 3.25
+      }
+    },
+    {
+      "basis": "official",
+      "id": "gpt-realtime-whisper",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.017",
+        "observed_at": "2026-12-28T08:42:26.578535321Z",
+        "per_hour": "1.02",
+        "unit": "per_minute",
+        "usd": {
+          "input": "0.017",
+          "per_hour": "1.02"
+        }
+      },
+      "publisher": "openai",
+      "released_at": "2026-05-07",
+      "source_id": "openai",
+      "specs": {
+        "context_window": 16000,
+        "input_modalities": [
+          "audio",
+          "text"
+        ],
+        "knowledge_cutoff": "Sep 30, 2024",
+        "max_output_tokens": 2000,
+        "output_modalities": [
+          "text"
+        ],
+        "sources": [
+          "official"
+        ],
+        "streaming": true
+      },
+      "speech_performance": {
+        "aa_name": "OpenAI GPT Realtime Whisper",
+        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "coval": {
+          "coval_model": "openai/gpt-realtime-whisper",
+          "final_latency_ms": 556.5,
+          "final_latency_p90_ms": 710.3,
+          "mode": "streaming",
+          "sample_count": 48,
+          "streaming_wer_percent": 4.62,
+          "ttfp_ms": 1287.4
+        },
+        "final_latency_ms": 584.2,
+        "latency_source": "artificial-analysis",
+        "mode": "streaming",
+        "sample_count": 48,
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis",
+          "coval"
+        ],
+        "streaming_wer_percent": 4.68,
+        "ttfp_ms": 178.4
+      }
+    },
+    {
+      "basis": "official",
+      "id": "gpt-4o-mini-transcribe",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "extended": {
+          "billing_note": "Audio input + text output per 1M tokens (text prompt input $1.25/1M)",
+          "estimated_per_minute": "$0.003 / minute"
+        },
+        "input": "3",
+        "observed_at": "2026-12-28T08:42:26.579040704Z",
+        "output": "5",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "3",
+          "output": "5"
+        }
+      },
+      "publisher": "openai",
+      "released_at": "2025-12-15",
+      "source_id": "openai",
+      "specs": {
+        "context_window": 16000,
+        "input_modalities": [
+          "audio",
+          "text"
+        ],
+        "knowledge_cutoff": "Jun 01, 2024",
+        "max_output_tokens": 2000,
+        "output_modalities": [
+          "text"
+        ],
+        "sources": [
+          "official"
+        ]
+      }
+    },
+    {
+      "basis": "official",
+      "id": "gpt-4o-transcribe",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "extended": {
+          "billing_note": "Audio input + text output per 1M tokens (text prompt input $2.50/1M)",
+          "estimated_per_minute": "$0.006 / minute"
+        },
+        "input": "6",
+        "observed_at": "2026-12-28T08:42:26.578893411Z",
+        "output": "10",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "6",
+          "output": "10"
+        }
+      },
+      "publisher": "openai",
+      "source_id": "openai",
+      "specs": {
+        "context_window": 16000,
+        "input_modalities": [
+          "audio",
+          "text"
+        ],
+        "knowledge_cutoff": "Jun 01, 2024",
+        "max_output_tokens": 2000,
+        "output_modalities": [
+          "text"
+        ],
+        "sources": [
+          "official"
+        ]
+      }
+    },
+    {
+      "basis": "official",
+      "id": "gpt-4o-transcribe-diarize",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "extended": {
+          "billing_note": "Audio input + text output per 1M tokens (text prompt input $2.50/1M)",
+          "estimated_per_minute": "$0.006 / minute"
+        },
+        "input": "6",
+        "observed_at": "2026-12-28T08:42:26.579189408Z",
+        "output": "10",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "6",
+          "output": "10"
+        }
+      },
+      "publisher": "openai",
+      "source_id": "openai",
+      "specs": {
+        "context_window": 16000,
+        "input_modalities": [
+          "text",
+          "audio"
+        ],
+        "knowledge_cutoff": "Jun 01, 2024",
+        "max_output_tokens": 2000,
+        "output_modalities": [
+          "text"
+        ],
+        "sources": [
+          "official"
+        ]
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "Whisper",
+      "id": "whisper-1",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.006",
+        "observed_at": "2026-12-28T08:42:26.579331172Z",
+        "per_hour": "0.36",
+        "unit": "per_minute",
+        "usd": {
+          "input": "0.006",
+          "per_hour": "0.36"
+        }
+      },
+      "publisher": "openai",
+      "source_id": "openai",
+      "specs": {
+        "input_modalities": [
+          "audio"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "sources": [
+          "official"
+        ]
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "Gemini 3.5 Transcribe",
+      "id": "gemini-3.5-transcribe",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "2",
+        "observed_at": "2026-12-28T08:42:20.316139896Z",
+        "output": "12",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "2",
+          "output": "12"
+        }
+      },
+      "publisher": "google-gemini",
+      "released_at": "2026-12-10",
+      "source_id": "google-gemini",
+      "specs": {
+        "function_calling": false,
+        "input_modalities": [
+          "audio",
+          "(up",
+          "to",
+          "1",
+          "hour)"
+        ],
+        "output_modalities": [
+          "text",
+          "word",
+          "annotations"
+        ],
+        "prompt_caching": false,
+        "sources": [
+          "official"
+        ]
+      },
+      "speech_performance": {
+        "aa_name": "Gemini 3.5 Transcribe",
+        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "latency_source": "artificial-analysis",
+        "mode": "offline",
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis"
+        ],
+        "speed_factor": 117.4,
+        "wer_percent": 2.54
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "Gemini 3.5 Transcribe Live",
+      "id": "gemini-3.5-transcribe-live",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "3.5",
+        "observed_at": "2026-12-28T08:42:20.316351155Z",
+        "output": "21",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "3.5",
+          "output": "21"
+        }
+      },
+      "publisher": "google-gemini",
+      "released_at": "2026-12-10",
+      "source_id": "google-gemini",
+      "speech_performance": {
+        "aa_name": "Gemini 3.5 Transcribe Live",
+        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "coval": {
+          "coval_model": "gemini/gemini-3.5-transcribe-live",
+          "final_latency_ms": 253.6,
+          "final_latency_p90_ms": 281.7,
+          "mode": "streaming",
+          "sample_count": 48,
+          "streaming_wer_percent": 3.08,
+          "ttfp_ms": 697.7
+        },
+        "final_latency_ms": 351.3,
+        "latency_source": "artificial-analysis",
+        "mode": "streaming",
+        "sample_count": 48,
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis",
+          "coval"
+        ],
+        "streaming_wer_percent": 2.68,
+        "ttfp_ms": 281.8
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "Gemini Transcribe 1",
+      "id": "gemini-transcribe-1",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "1.25",
+        "observed_at": "2026-12-28T08:42:20.315149351Z",
+        "output": "7.5",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "1.25",
+          "output": "7.5"
+        }
+      },
+      "publisher": "google-gemini",
+      "released_at": "2026-12-10",
+      "source_id": "google-gemini",
+      "specs": {
+        "function_calling": false,
+        "input_modalities": [
+          "audio",
+          "(up",
+          "to",
+          "8",
+          "hours)"
+        ],
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 262144,
+        "output_modalities": [
+          "text",
+          "word",
+          "annotations",
+          "(timestamps",
+          "speaker",
+          "labels)"
+        ],
+        "prompt_caching": false,
+        "realtime": false,
+        "sources": [
+          "official"
+        ]
+      },
+      "speech_performance": {
+        "aa_name": "Gemini Transcribe 1",
+        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "latency_source": "artificial-analysis",
+        "mode": "offline",
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis"
+        ],
+        "speed_factor": 154.1,
+        "wer_percent": 2.14
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "Gemini Transcribe Live 1",
+      "id": "gemini-transcribe-live-1",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "2.5",
+        "observed_at": "2026-12-28T08:42:20.3153605Z",
+        "output": "15",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "2.5",
+          "output": "15"
+        }
+      },
+      "publisher": "google-gemini",
+      "released_at": "2026-12-10",
+      "source_id": "google-gemini",
+      "specs": {
+        "function_calling": false,
+        "input_modalities": [
+          "streaming",
+          "audio",
+          "(raw",
+          "16-bit",
+          "pcm",
+          "including",
+          "8",
+          "khz",
+          "16",
+          "khz)"
+        ],
+        "max_input_tokens": 32768,
+        "max_output_tokens": 8192,
+        "output_modalities": [
+          "streaming",
+          "text",
+          "transcripts",
+          "(interim",
+          "finalized)"
+        ],
+        "prompt_caching": false,
+        "realtime": true,
+        "sources": [
+          "official"
+        ]
+      },
+      "speech_performance": {
+        "aa_name": "Gemini Transcribe Live 1",
+        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "final_latency_ms": 329.6,
+        "latency_source": "artificial-analysis",
+        "mode": "streaming",
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis"
+        ],
+        "streaming_wer_percent": 2.43,
+        "ttfp_ms": 223.6
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "Grok Speech to Text (Streaming)",
+      "id": "grok-voice-transcribe-2.0-streaming",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.2",
+        "observed_at": "2026-12-28T08:42:19.218851195Z",
+        "per_hour": "0.2",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.2",
+          "per_hour": "0.2"
+        }
+      },
+      "publisher": "xai",
+      "released_at": "2026-09-18",
+      "source_id": "xai",
+      "speech_performance": {
+        "aa_name": "Grok Voice Transcribe 2.0 (Streaming)",
+        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "final_latency_ms": 490,
+        "latency_source": "artificial-analysis",
+        "mode": "streaming",
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis"
+        ],
+        "streaming_wer_percent": 2.54,
+        "ttfp_ms": 488.7
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "Grok Speech to Text (REST)",
+      "id": "grok-voice-transcribe-2.0",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.1",
+        "observed_at": "2026-12-28T08:42:19.214988429Z",
+        "per_hour": "0.1",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.1",
+          "per_hour": "0.1"
+        }
+      },
+      "publisher": "xai",
+      "released_at": "2026-09",
+      "source_id": "xai",
+      "speech_performance": {
+        "aa_name": "Grok Voice Transcribe 2.0",
+        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "latency_source": "artificial-analysis",
+        "mode": "offline",
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis"
+        ],
+        "speed_factor": 154.3,
+        "wer_percent": 2.23
+      }
+    },
+    {
+      "basis": "official",
+      "id": "fun-asr-flash-2026-06-15",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "CNY",
+        "input": "0.00022",
+        "observed_at": "2026-12-28T08:42:36.041358079Z",
+        "per_hour": "0.792",
+        "unit": "per_second",
+        "usd": {
+          "input": "0.00003291",
+          "per_hour": "0.118462"
+        }
+      },
+      "publisher": "alibaba-qwen",
+      "released_at": "2026-06-15",
+      "source_id": "alibaba-qwen"
+    },
+    {
+      "basis": "official",
+      "id": "fun-asr-realtime-2026-02-28",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "CNY",
+        "input": "0.00033",
+        "observed_at": "2026-12-28T08:42:36.041695839Z",
+        "per_hour": "1.188",
+        "unit": "per_second",
+        "usd": {
+          "input": "0.00004936",
+          "per_hour": "0.177693"
+        }
+      },
+      "publisher": "alibaba-qwen",
+      "released_at": "2026-02-28",
+      "source_id": "alibaba-qwen"
+    },
+    {
+      "basis": "official",
+      "id": "fun-asr-flash-8k-realtime-2026-01-28",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "CNY",
+        "input": "0.00022",
+        "observed_at": "2026-12-28T08:42:36.042183645Z",
+        "per_hour": "0.792",
+        "unit": "per_second",
+        "usd": {
+          "input": "0.00003291",
+          "per_hour": "0.118462"
+        }
+      },
+      "publisher": "alibaba-qwen",
+      "released_at": "2026-01-28",
+      "source_id": "alibaba-qwen"
+    },
+    {
+      "basis": "official",
+      "id": "fun-asr-mtl-realtime-2025-12-10",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "CNY",
+        "input": "0.00033",
+        "observed_at": "2026-12-28T08:42:36.04187551Z",
+        "per_hour": "1.188",
+        "unit": "per_second",
+        "usd": {
+          "input": "0.00004936",
+          "per_hour": "0.177693"
+        }
+      },
+      "publisher": "alibaba-qwen",
+      "released_at": "2025-12-10",
+      "source_id": "alibaba-qwen"
+    },
+    {
+      "basis": "official",
+      "id": "fun-asr",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "CNY",
+        "input": "0.00022",
+        "observed_at": "2026-12-28T08:42:36.041204577Z",
+        "per_hour": "0.792",
+        "unit": "per_second",
+        "usd": {
+          "input": "0.00003291",
+          "per_hour": "0.118462"
+        }
+      },
+      "publisher": "alibaba-qwen",
+      "released_at": "2025-08-25",
+      "source_id": "alibaba-qwen"
+    },
+    {
+      "basis": "official",
+      "id": "fun-asr-realtime",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "CNY",
+        "input": "0.00033",
+        "observed_at": "2026-12-28T08:42:36.04153748Z",
+        "per_hour": "1.188",
+        "unit": "per_second",
+        "usd": {
+          "input": "0.00004936",
+          "per_hour": "0.177693"
+        }
+      },
+      "publisher": "alibaba-qwen",
+      "released_at": "2025-08-25",
+      "source_id": "alibaba-qwen",
+      "speech_performance": {
+        "aa_name": "Fun-Realtime-ASR-preview",
+        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "latency_source": "artificial-analysis",
+        "mode": "offline",
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis"
+        ],
+        "speed_factor": 20.6,
+        "wer_percent": 1.67
+      }
+    },
+    {
+      "basis": "official",
+      "id": "qwen3-asr-flash",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "CNY",
+        "input": "0.00022",
+        "observed_at": "2026-12-28T08:42:36.040903272Z",
+        "per_hour": "0.792",
+        "unit": "per_second",
+        "usd": {
+          "input": "0.00003291",
+          "per_hour": "0.118462"
+        }
+      },
+      "publisher": "alibaba-qwen",
+      "released_at": "2025-08-20",
+      "source_id": "alibaba-qwen"
+    },
+    {
+      "basis": "official",
+      "id": "qwen3-asr-flash-filetrans",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "CNY",
+        "input": "0.00022",
+        "observed_at": "2026-12-28T08:42:36.040753426Z",
+        "per_hour": "0.792",
+        "unit": "per_second",
+        "usd": {
+          "input": "0.00003291",
+          "per_hour": "0.118462"
+        }
+      },
+      "publisher": "alibaba-qwen",
+      "released_at": "2025-08-20",
+      "source_id": "alibaba-qwen"
+    },
+    {
+      "basis": "official",
+      "id": "qwen3-asr-flash-realtime",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "CNY",
+        "input": "0.00033",
+        "observed_at": "2026-12-28T08:42:36.041061611Z",
+        "per_hour": "1.188",
+        "unit": "per_second",
+        "usd": {
+          "input": "0.00004936",
+          "per_hour": "0.177693"
+        }
+      },
+      "publisher": "alibaba-qwen",
+      "released_at": "2025-08-20",
+      "source_id": "alibaba-qwen",
+      "speech_performance": {
+        "aa_name": "Qwen3 ASR Flash Realtime",
+        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "final_latency_ms": 402.6,
+        "latency_source": "artificial-analysis",
+        "mode": "streaming",
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis"
+        ],
+        "streaming_wer_percent": 3.51,
+        "ttfp_ms": 341.1
+      }
+    },
+    {
+      "basis": "official",
+      "id": "fun-asr-flash-8k-realtime",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "CNY",
+        "input": "0.00022",
+        "observed_at": "2026-12-28T08:42:36.042033488Z",
+        "per_hour": "0.792",
+        "unit": "per_second",
+        "usd": {
+          "input": "0.00003291",
+          "per_hour": "0.118462"
+        }
+      },
+      "publisher": "alibaba-qwen",
+      "source_id": "alibaba-qwen"
+    },
+    {
+      "basis": "official",
+      "id": "paraformer-8k-v2",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "CNY",
+        "input": "0.00008",
+        "observed_at": "2026-12-28T08:42:36.042477789Z",
+        "per_hour": "0.288",
+        "unit": "per_second",
+        "usd": {
+          "input": "0.00001197",
+          "per_hour": "0.043077"
+        }
+      },
+      "publisher": "alibaba-qwen",
+      "source_id": "alibaba-qwen"
+    },
+    {
+      "basis": "official",
+      "id": "paraformer-realtime-8k-v2",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "CNY",
+        "input": "0.00024",
+        "observed_at": "2026-12-28T08:42:36.042769369Z",
+        "per_hour": "0.864",
+        "unit": "per_second",
+        "usd": {
+          "input": "0.0000359",
+          "per_hour": "0.129231"
+        }
+      },
+      "publisher": "alibaba-qwen",
+      "source_id": "alibaba-qwen"
+    },
+    {
+      "basis": "official",
+      "id": "paraformer-realtime-v2",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "CNY",
+        "input": "0.00024",
+        "observed_at": "2026-12-28T08:42:36.042618351Z",
+        "per_hour": "0.864",
+        "unit": "per_second",
+        "usd": {
+          "input": "0.0000359",
+          "per_hour": "0.129231"
+        }
+      },
+      "publisher": "alibaba-qwen",
+      "source_id": "alibaba-qwen"
+    },
+    {
+      "basis": "official",
+      "id": "paraformer-v2",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "CNY",
+        "input": "0.00008",
+        "observed_at": "2026-12-28T08:42:36.042329185Z",
+        "per_hour": "0.288",
+        "unit": "per_second",
+        "usd": {
+          "input": "0.00001197",
+          "per_hour": "0.043077"
+        }
+      },
+      "publisher": "alibaba-qwen",
+      "source_id": "alibaba-qwen"
+    },
+    {
+      "basis": "official",
+      "id": "qwen-audio-3.0-asr-flash",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "CNY",
+        "input": "0.00022",
+        "observed_at": "2026-12-28T08:42:36.039817213Z",
+        "per_hour": "0.792",
+        "unit": "per_second",
+        "usd": {
+          "input": "0.00003291",
+          "per_hour": "0.118462"
+        }
+      },
+      "publisher": "alibaba-qwen",
+      "source_id": "alibaba-qwen"
+    },
+    {
+      "basis": "official",
+      "id": "qwen-audio-3.0-asr-flash-filetrans",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "CNY",
+        "input": "0.00022",
+        "observed_at": "2026-12-28T08:42:36.040446062Z",
+        "per_hour": "0.792",
+        "unit": "per_second",
+        "usd": {
+          "input": "0.00003291",
+          "per_hour": "0.118462"
+        }
+      },
+      "publisher": "alibaba-qwen",
+      "source_id": "alibaba-qwen"
+    },
+    {
+      "basis": "official",
+      "id": "qwen-audio-3.0-asr-flash-streaming",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "CNY",
+        "input": "0.00033",
+        "observed_at": "2026-12-28T08:42:36.040143135Z",
+        "per_hour": "1.188",
+        "unit": "per_second",
+        "usd": {
+          "input": "0.00004936",
+          "per_hour": "0.177693"
+        }
+      },
+      "publisher": "alibaba-qwen",
+      "source_id": "alibaba-qwen"
+    },
+    {
+      "basis": "official",
+      "id": "qwen-audio-3.1-asr-flash",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "CNY",
+        "input": "0.8",
+        "observed_at": "2026-12-28T08:42:36.039656821Z",
+        "output": "2.7",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "0.119658",
+          "output": "0.403847"
+        }
+      },
+      "publisher": "alibaba-qwen",
+      "source_id": "alibaba-qwen"
+    },
+    {
+      "basis": "official",
+      "id": "qwen-audio-3.1-asr-flash-filetrans",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "CNY",
+        "input": "0.8",
+        "observed_at": "2026-12-28T08:42:36.040291809Z",
+        "output": "2.7",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "0.119658",
+          "output": "0.403847"
+        }
+      },
+      "publisher": "alibaba-qwen",
+      "source_id": "alibaba-qwen"
+    },
+    {
+      "basis": "official",
+      "id": "qwen-audio-3.1-asr-flash-message",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "CNY",
+        "input": "6",
+        "observed_at": "2026-12-28T08:42:36.040584832Z",
+        "output": "4.5",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "0.897438",
+          "output": "0.673078"
+        }
+      },
+      "publisher": "alibaba-qwen",
+      "source_id": "alibaba-qwen"
+    },
+    {
+      "basis": "official",
+      "id": "qwen-audio-3.1-asr-flash-streaming",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "CNY",
+        "input": "6",
+        "observed_at": "2026-12-28T08:42:36.039982723Z",
+        "output": "4.5",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "0.897438",
+          "output": "0.673078"
+        }
+      },
+      "publisher": "alibaba-qwen",
+      "source_id": "alibaba-qwen",
+      "speech_performance": {
+        "aa_name": "Qwen Audio 3.1 ASR Flash Message Streaming",
+        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "final_latency_ms": 793,
+        "latency_source": "artificial-analysis",
+        "mode": "streaming",
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis"
+        ],
+        "streaming_wer_percent": 1.87,
+        "ttfp_ms": 210.6
+      }
+    },
+    {
+      "basis": "official",
+      "id": "GLM-ASR-2512",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "CNY",
+        "extended": {
+          "billing_note": "输入：16 元/百万 Tokens（约 0.0002 元/秒）；输出：不计费"
+        },
+        "input": "16",
+        "observed_at": "2026-12-28T08:42:19.341744314Z",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "2.393168"
+        }
+      },
+      "publisher": "zhipu",
+      "released_at": "2025-12-10",
+      "source_id": "zhipu"
+    },
+    {
+      "basis": "official",
+      "id": "asr-1.0",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "CNY",
+        "input": "2.5",
+        "observed_at": "2026-12-28T08:42:37.437949174Z",
+        "per_hour": "2.5",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.373932",
+          "per_hour": "0.373932"
+        }
+      },
+      "publisher": "minimax-cn",
+      "source_id": "minimax-cn"
+    },
+    {
+      "basis": "official",
+      "display_name": "Doubao-Seed-ASR-2.0",
+      "id": "doubao-seed-asr-2-0",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "CNY",
+        "input": "0.8",
+        "observed_at": "2026-12-28T08:43:21.713452499Z",
+        "per_hour": "0.8",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.119658",
+          "per_hour": "0.119658"
+        }
+      },
+      "publisher": "bytedance-ark",
+      "source_id": "bytedance-ark"
+    },
+    {
+      "basis": "official",
+      "display_name": "Doubao-Seed-ASR-2.0 Streaming",
+      "id": "doubao-seed-asr-2-0-streaming",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "CNY",
+        "input": "1",
+        "observed_at": "2026-12-28T08:43:21.713299548Z",
+        "per_hour": "1",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.149573",
+          "per_hour": "0.149573"
+        }
+      },
+      "publisher": "bytedance-ark",
+      "source_id": "bytedance-ark"
+    },
+    {
+      "basis": "official",
+      "display_name": "豆包大模型录音文件识别（标准版）",
+      "id": "seedasr-auc",
+      "legacy": true,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "CNY",
+        "input": "2.3",
+        "observed_at": "2026-12-28T08:43:21.713995088Z",
+        "per_hour": "2.3",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.344018",
+          "per_hour": "0.344018"
+        }
+      },
+      "publisher": "bytedance-ark",
+      "source_id": "bytedance-ark"
+    },
+    {
+      "basis": "official",
+      "display_name": "豆包大模型流式语音识别",
+      "id": "seedasr-streaming",
+      "legacy": true,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "CNY",
+        "input": "4.5",
+        "observed_at": "2026-12-28T08:43:21.713832883Z",
+        "per_hour": "4.5",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.673078",
+          "per_hour": "0.673078"
+        }
+      },
+      "publisher": "bytedance-ark",
+      "source_id": "bytedance-ark"
+    },
+    {
+      "basis": "official",
+      "display_name": "Voxtral Mini Transcribe 3.1",
+      "id": "voxtral-mini-transcribe-3-1",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.0035",
+        "observed_at": "2026-12-28T08:42:33.427381057Z",
+        "per_hour": "0.21",
+        "unit": "per_minute",
+        "usd": {
+          "input": "0.0035",
+          "per_hour": "0.21"
+        }
+      },
+      "publisher": "mistral",
+      "released_at": "2026-12-21",
+      "source_id": "mistral",
+      "specs": {
+        "audio_input": true,
+        "context_window": 64000,
+        "input_modalities": [
+          "audio"
+        ],
+        "lifecycle": "publicPreview",
+        "output_modalities": [
+          "text"
+        ],
+        "sources": [
+          "service:mistral"
+        ]
+      },
+      "speech_performance": {
+        "aa_name": "Voxtral Mini Transcribe 3.1",
+        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "latency_source": "artificial-analysis",
+        "mode": "offline",
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis"
+        ],
+        "speed_factor": 90.7,
+        "wer_percent": 1.98
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "Voxtral Mini Transcribe Realtime 3.1",
+      "id": "voxtral-mini-transcribe-realtime-3-1",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.008",
+        "observed_at": "2026-12-28T08:42:33.428822643Z",
+        "per_hour": "0.48",
+        "unit": "per_minute",
+        "usd": {
+          "input": "0.008",
+          "per_hour": "0.48"
+        }
+      },
+      "publisher": "mistral",
+      "released_at": "2026-12-21",
+      "source_id": "mistral",
+      "specs": {
+        "audio_input": true,
+        "context_window": 64000,
+        "input_modalities": [
+          "audio"
+        ],
+        "lifecycle": "publicPreview",
+        "output_modalities": [
+          "text"
+        ],
+        "sources": [
+          "service:mistral"
+        ]
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "Voxtral Small Transcribe 3.1",
+      "id": "voxtral-small-transcribe-3-1",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.004",
+        "observed_at": "2026-12-28T08:42:33.430388832Z",
+        "per_hour": "0.24",
+        "unit": "per_minute",
+        "usd": {
+          "input": "0.004",
+          "per_hour": "0.24"
+        }
+      },
+      "publisher": "mistral",
+      "released_at": "2026-12-21",
+      "source_id": "mistral",
+      "specs": {
+        "audio_input": true,
+        "context_window": 64000,
+        "input_modalities": [
+          "audio"
+        ],
+        "lifecycle": "publicPreview",
+        "output_modalities": [
+          "text"
+        ],
+        "sources": [
+          "service:mistral"
+        ]
+      },
+      "speech_performance": {
+        "aa_name": "Voxtral Small Transcribe 3.1",
+        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "latency_source": "artificial-analysis",
+        "mode": "offline",
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis"
+        ],
+        "speed_factor": 45.1,
+        "wer_percent": 1.96
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "Voxtral Mini Transcribe 3",
+      "id": "voxtral-mini-transcribe-3-0",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.0035",
+        "observed_at": "2026-12-28T08:42:33.428626897Z",
+        "per_hour": "0.21",
+        "unit": "per_minute",
+        "usd": {
+          "input": "0.0035",
+          "per_hour": "0.21"
+        }
+      },
+      "publisher": "mistral",
+      "released_at": "2026-10-20",
+      "source_id": "mistral",
+      "specs": {
+        "audio_input": true,
+        "context_window": 32000,
+        "input_modalities": [
+          "audio"
+        ],
+        "lifecycle": "publicPreview",
+        "output_modalities": [
+          "text"
+        ],
+        "sources": [
+          "service:mistral"
+        ]
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "Voxtral Mini Transcribe Realtime 3",
+      "id": "voxtral-mini-transcribe-realtime-3-0",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.008",
+        "observed_at": "2026-12-28T08:42:33.429010997Z",
+        "per_hour": "0.48",
+        "unit": "per_minute",
+        "usd": {
+          "input": "0.008",
+          "per_hour": "0.48"
+        }
+      },
+      "publisher": "mistral",
+      "released_at": "2026-10-20",
+      "source_id": "mistral",
+      "specs": {
+        "audio_input": true,
+        "input_modalities": [
+          "audio"
+        ],
+        "lifecycle": "publicPreview",
+        "output_modalities": [
+          "text"
+        ],
+        "sources": [
+          "service:mistral"
+        ]
+      },
+      "speech_performance": {
+        "aa_name": "Voxtral Mini Transcribe Realtime 3 480ms",
+        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "final_latency_ms": 754.6,
+        "latency_source": "artificial-analysis",
+        "mode": "streaming",
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis"
+        ],
+        "streaming_wer_percent": 3.32,
+        "ttfp_ms": 270.1
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "Voxtral Small Transcribe 3",
+      "id": "voxtral-small-transcribe-3-0",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.004",
+        "observed_at": "2026-12-28T08:42:33.430601352Z",
+        "per_hour": "0.24",
+        "unit": "per_minute",
+        "usd": {
+          "input": "0.004",
+          "per_hour": "0.24"
+        }
+      },
+      "publisher": "mistral",
+      "released_at": "2026-10-20",
+      "source_id": "mistral",
+      "specs": {
+        "audio_input": true,
+        "context_window": 32000,
+        "input_modalities": [
+          "audio"
+        ],
+        "lifecycle": "publicPreview",
+        "output_modalities": [
+          "text"
+        ],
+        "sources": [
+          "service:mistral"
+        ]
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "Muse Voice Transcribe",
+      "id": "muse-voice-transcribe-1.0",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.18",
+        "observed_at": "2026-12-28T08:42:36.687178345Z",
+        "per_hour": "0.18",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.18",
+          "per_hour": "0.18"
+        }
+      },
+      "publisher": "meta",
+      "source_id": "meta",
+      "speech_performance": {
+        "aa_name": "Muse Voice Transcribe",
+        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "final_latency_ms": 163.1,
+        "latency_source": "artificial-analysis",
+        "mode": "streaming",
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis"
+        ],
+        "streaming_wer_percent": 2.9,
+        "ttfp_ms": 127.1
+      }
+    },
+    {
+      "basis": "official",
+      "id": "stepaudio-3-asr",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "CNY",
+        "input": "0.35",
+        "observed_at": "2026-12-28T08:42:23.624745067Z",
+        "per_hour": "0.35",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.052351",
+          "per_hour": "0.052351"
+        }
+      },
+      "publisher": "stepfun",
+      "released_at": "2026-09-14",
+      "source_id": "stepfun",
+      "speech_performance": {
+        "aa_name": "StepAudio 3 ASR, StepFun",
+        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "latency_source": "artificial-analysis",
+        "mode": "offline",
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis"
+        ],
+        "speed_factor": 81,
+        "wer_percent": 2.46
+      }
+    },
+    {
+      "basis": "official",
+      "id": "step-asr",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "CNY",
+        "input": "0.9",
+        "observed_at": "2026-12-28T08:42:23.626940231Z",
+        "per_hour": "0.9",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.134616",
+          "per_hour": "0.134616"
+        }
+      },
+      "publisher": "stepfun",
+      "source_id": "stepfun"
+    },
+    {
+      "basis": "official",
+      "id": "step-asr-1.1",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "CNY",
+        "input": "2.2",
+        "observed_at": "2026-12-28T08:42:23.627082996Z",
+        "per_hour": "2.2",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.329061",
+          "per_hour": "0.329061"
+        }
+      },
+      "publisher": "stepfun",
+      "source_id": "stepfun"
+    },
+    {
+      "basis": "official",
+      "id": "step-asr-1.1-stream",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "CNY",
+        "input": "5.5",
+        "observed_at": "2026-12-28T08:42:23.627226343Z",
+        "per_hour": "5.5",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.822651",
+          "per_hour": "0.822651"
+        }
+      },
+      "publisher": "stepfun",
+      "source_id": "stepfun"
+    },
+    {
+      "basis": "official",
+      "id": "stepaudio-2-asr-pro",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "CNY",
+        "input": "2",
+        "observed_at": "2026-12-28T08:42:23.626785818Z",
+        "per_hour": "2",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.299146",
+          "per_hour": "0.299146"
+        }
+      },
+      "publisher": "stepfun",
+      "source_id": "stepfun"
+    },
+    {
+      "basis": "official",
+      "id": "stepaudio-2.5-asr",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "CNY",
+        "input": "0.45",
+        "observed_at": "2026-12-28T08:42:23.626471974Z",
+        "per_hour": "0.45",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.067308",
+          "per_hour": "0.067308"
+        }
+      },
+      "publisher": "stepfun",
+      "source_id": "stepfun"
+    },
+    {
+      "basis": "official",
+      "id": "stepaudio-2.5-asr-stream",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "CNY",
+        "input": "4.2",
+        "observed_at": "2026-12-28T08:42:23.626632987Z",
+        "per_hour": "4.2",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.628206",
+          "per_hour": "0.628206"
+        }
+      },
+      "publisher": "stepfun",
+      "source_id": "stepfun",
+      "speech_performance": {
+        "aa_name": "StepAudio 2.5 ASR Stream, StepFun",
+        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "final_latency_ms": 285.3,
+        "latency_source": "artificial-analysis",
+        "mode": "streaming",
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis"
+        ],
+        "streaming_wer_percent": 6.08,
+        "ttfp_ms": 180.3
+      }
+    },
+    {
+      "basis": "official",
+      "id": "stepaudio-3-asr-max",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "CNY",
+        "input": "7.5",
+        "observed_at": "2026-12-28T08:42:23.624889705Z",
+        "per_hour": "7.5",
+        "unit": "per_hour",
+        "usd": {
+          "input": "1.121797",
+          "per_hour": "1.121797"
+        }
+      },
+      "publisher": "stepfun",
+      "source_id": "stepfun"
+    },
+    {
+      "basis": "official",
+      "display_name": "Scribe v3",
+      "id": "scribe_v3",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.2",
+        "observed_at": "2026-12-28T08:42:21.111048661Z",
+        "per_hour": "0.2",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.2",
+          "per_hour": "0.2"
+        }
+      },
+      "publisher": "elevenlabs",
+      "released_at": "2026-11-10",
+      "source_id": "elevenlabs",
+      "speech_performance": {
+        "aa_name": "Scribe v3, ElevenLabs",
+        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "latency_source": "artificial-analysis",
+        "mode": "offline",
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis"
+        ],
+        "speed_factor": 107.5,
+        "wer_percent": 1.87
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "Scribe v3 Live",
+      "id": "scribe_v3_live",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.22",
+        "observed_at": "2026-12-28T08:42:21.111237266Z",
+        "per_hour": "0.22",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.22",
+          "per_hour": "0.22"
+        }
+      },
+      "publisher": "elevenlabs",
+      "released_at": "2026-11-10",
+      "source_id": "elevenlabs",
+      "speech_performance": {
+        "aa_name": "ElevenLabs Scribe v3 Live",
+        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "coval": {
+          "coval_model": "elevenlabs/scribe_v3_live",
+          "final_latency_ms": 70.8,
+          "final_latency_p90_ms": 75.9,
+          "mode": "streaming",
+          "sample_count": 48,
+          "streaming_wer_percent": 2.84,
+          "ttfp_ms": 968.4
+        },
+        "final_latency_ms": 81.2,
+        "latency_source": "artificial-analysis",
+        "mode": "streaming",
+        "sample_count": 48,
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis",
+          "coval"
+        ],
+        "streaming_wer_percent": 2.66,
+        "ttfp_ms": 72.4
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "Scribe v2",
+      "id": "scribe_v2",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.2",
+        "observed_at": "2026-12-28T08:42:21.111387162Z",
+        "per_hour": "0.2",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.2",
+          "per_hour": "0.2"
+        }
+      },
+      "publisher": "elevenlabs",
+      "released_at": "2026-01-09",
+      "source_id": "elevenlabs",
+      "speech_performance": {
+        "aa_name": "Scribe v2",
+        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "latency_source": "artificial-analysis",
+        "mode": "offline",
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis"
+        ],
+        "speed_factor": 97.5,
+        "wer_percent": 2.11
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "Scribe v2 Medical",
+      "id": "scribe_v2_medical",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.2",
+        "observed_at": "2026-12-28T08:42:21.111507494Z",
+        "per_hour": "0.2",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.2",
+          "per_hour": "0.2"
+        }
+      },
+      "publisher": "elevenlabs",
+      "source_id": "elevenlabs"
+    },
+    {
+      "basis": "official",
+      "display_name": "Scribe v2 Realtime",
+      "id": "scribe_v2_realtime",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.22",
+        "observed_at": "2026-12-28T08:42:21.111682718Z",
+        "per_hour": "0.22",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.22",
+          "per_hour": "0.22"
+        }
+      },
+      "publisher": "elevenlabs",
+      "source_id": "elevenlabs",
+      "speech_performance": {
+        "aa_name": "ElevenLabs Scribe v2 Realtime",
+        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "coval": {
+          "coval_model": "elevenlabs/scribe_v2_realtime",
+          "final_latency_ms": 64.4,
+          "final_latency_p90_ms": 69.7,
+          "mode": "streaming",
+          "sample_count": 48,
+          "streaming_wer_percent": 3.49,
+          "ttfp_ms": 1961.2
+        },
+        "final_latency_ms": 30.9,
+        "latency_source": "artificial-analysis",
+        "mode": "streaming",
+        "sample_count": 48,
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis",
+          "coval"
+        ],
+        "streaming_wer_percent": 3.29,
+        "ttfp_ms": 30.3
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "Nova-3 Monolingual",
+      "id": "nova-3",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.0043",
+        "observed_at": "2026-12-28T08:42:21.920534149Z",
+        "per_hour": "0.258",
+        "unit": "per_minute",
+        "usd": {
+          "input": "0.0043",
+          "per_hour": "0.258"
+        }
+      },
+      "publisher": "deepgram",
+      "released_at": "2025-02-12",
+      "source_id": "deepgram",
+      "speech_performance": {
+        "aa_name": "Nova-3",
+        "checked_at": "2026-12-28T04:05:25.9539456Z",
+        "latency_source": "artificial-analysis",
+        "mode": "offline",
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis"
+        ],
+        "speed_factor": 592.9,
+        "wer_percent": 3.31
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "Flux STT English",
+      "id": "flux-general-en",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.0065",
+        "observed_at": "2026-12-28T08:42:21.915268811Z",
+        "per_hour": "0.39",
+        "unit": "per_minute",
+        "usd": {
+          "input": "0.0065",
+          "per_hour": "0.39"
+        }
+      },
+      "publisher": "deepgram",
+      "source_id": "deepgram",
+      "speech_performance": {
+        "aa_name": "Deepgram Flux",
+        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "coval": {
+          "coval_model": "deepgram/flux-general-en",
+          "final_latency_ms": 140.5,
+          "final_latency_p90_ms": 146.8,
+          "mode": "streaming",
+          "sample_count": 48,
+          "streaming_wer_percent": 6.55,
+          "ttfp_ms": 490.9
+        },
+        "final_latency_ms": 45.1,
+        "latency_source": "artificial-analysis",
+        "mode": "streaming",
+        "sample_count": 48,
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis",
+          "coval"
+        ],
+        "streaming_wer_percent": 5.72,
+        "ttfp_ms": 43.8
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "Flux STT Multilingual",
+      "id": "flux-general-multi",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.0078",
+        "observed_at": "2026-12-28T08:42:21.91973035Z",
+        "per_hour": "0.468",
+        "unit": "per_minute",
+        "usd": {
+          "input": "0.0078",
+          "per_hour": "0.468"
+        }
+      },
+      "publisher": "deepgram",
+      "source_id": "deepgram",
+      "speech_performance": {
+        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "coval": {
+          "coval_model": "deepgram/flux-general-multi",
+          "final_latency_ms": 146.6,
+          "final_latency_p90_ms": 150.8,
+          "mode": "streaming",
+          "sample_count": 48,
+          "streaming_wer_percent": 8.96,
+          "ttfp_ms": 492.8
+        },
+        "final_latency_ms": 146.6,
+        "latency_source": "coval",
+        "mode": "streaming",
+        "sample_count": 48,
+        "source": "coval",
+        "sources": [
+          "coval"
+        ],
+        "streaming_wer_percent": 8.96,
+        "ttfp_ms": 492.8
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "Nova-3 Multilingual",
+      "id": "nova-3-multilingual",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.0052",
+        "observed_at": "2026-12-28T08:42:21.921260205Z",
+        "per_hour": "0.312",
+        "unit": "per_minute",
+        "usd": {
+          "input": "0.0052",
+          "per_hour": "0.312"
+        }
+      },
+      "publisher": "deepgram",
+      "source_id": "deepgram"
+    },
+    {
+      "basis": "official",
+      "display_name": "Nova-3 Multilingual (Streaming)",
+      "id": "nova-3-multilingual-streaming",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.0058",
+        "observed_at": "2026-12-28T08:42:21.920102331Z",
+        "per_hour": "0.348",
+        "unit": "per_minute",
+        "usd": {
+          "input": "0.0058",
+          "per_hour": "0.348"
+        }
+      },
+      "publisher": "deepgram",
+      "source_id": "deepgram"
+    },
+    {
+      "basis": "official",
+      "display_name": "Nova-3 Monolingual (Streaming)",
+      "id": "nova-3-streaming",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.0048",
+        "observed_at": "2026-12-28T08:42:21.919952886Z",
+        "per_hour": "0.288",
+        "unit": "per_minute",
+        "usd": {
+          "input": "0.0048",
+          "per_hour": "0.288"
+        }
+      },
+      "publisher": "deepgram",
+      "source_id": "deepgram",
+      "speech_performance": {
+        "aa_name": "Deepgram Nova-3 Realtime",
+        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "coval": {
+          "coval_model": "deepgram/nova-3",
+          "final_latency_ms": 74.2,
+          "final_latency_p90_ms": 99.3,
+          "mode": "streaming",
+          "sample_count": 48,
+          "streaming_wer_percent": 5.34,
+          "ttfp_ms": 955.6
+        },
+        "final_latency_ms": 68.8,
+        "latency_source": "artificial-analysis",
+        "mode": "streaming",
+        "sample_count": 48,
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis",
+          "coval"
+        ],
+        "streaming_wer_percent": 4.19,
+        "ttfp_ms": 63.7
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "AssemblyAI-STT-3.7",
+      "id": "assemblyai-stt-3-7",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.21",
+        "observed_at": "2026-12-28T08:42:30.424336162Z",
+        "per_hour": "0.21",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.21",
+          "per_hour": "0.21"
+        }
+      },
+      "publisher": "assemblyai",
+      "released_at": "2026-11-18",
+      "source_id": "assemblyai",
+      "speech_performance": {
+        "aa_name": "AssemblyAI-STT-3.7",
+        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "latency_source": "artificial-analysis",
+        "mode": "offline",
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis"
+        ],
+        "speed_factor": 114.5,
+        "wer_percent": 2.44
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "AssemblyAI-STT-3.7-Realtime-Agent",
+      "id": "assemblyai-stt-3-7-realtime-agent",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.45",
+        "observed_at": "2026-12-28T08:42:30.425076159Z",
+        "per_hour": "0.45",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.45",
+          "per_hour": "0.45"
+        }
+      },
+      "publisher": "assemblyai",
+      "released_at": "2026-11-18",
+      "source_id": "assemblyai",
+      "speech_performance": {
+        "aa_name": "AssemblyAI-STT-3.7-Realtime-Agent",
+        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "coval": {
+          "coval_model": "assemblyai/stt-3.7-realtime-agent",
+          "final_latency_ms": 47.9,
+          "final_latency_p90_ms": 58.4,
+          "mode": "streaming",
+          "sample_count": 48,
+          "streaming_wer_percent": 1.44,
+          "ttfp_ms": 427.8
+        },
+        "final_latency_ms": 101.3,
+        "latency_source": "artificial-analysis",
+        "mode": "streaming",
+        "sample_count": 48,
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis",
+          "coval"
+        ],
+        "streaming_wer_percent": 3.03,
+        "ttfp_ms": 99.6
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "AssemblyAI-STT-3.7-Realtime",
+      "id": "assemblyai-stt-3-7-realtime",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.3",
+        "observed_at": "2026-12-28T08:42:30.424894094Z",
+        "per_hour": "0.3",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.3",
+          "per_hour": "0.3"
+        }
+      },
+      "publisher": "assemblyai",
+      "source_id": "assemblyai"
+    },
+    {
+      "basis": "official",
+      "display_name": "Universal-2",
+      "id": "universal-2",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.15",
+        "observed_at": "2026-12-28T08:42:30.424706211Z",
+        "per_hour": "0.15",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.15",
+          "per_hour": "0.15"
+        }
+      },
+      "publisher": "assemblyai",
+      "source_id": "assemblyai"
+    },
+    {
+      "basis": "official",
+      "display_name": "Universal-3.6 Pro Realtime",
+      "id": "universal-3-6-pro",
+      "legacy": true,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.45",
+        "observed_at": "2026-12-28T08:42:30.425260878Z",
+        "per_hour": "0.45",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.45",
+          "per_hour": "0.45"
+        }
+      },
+      "publisher": "assemblyai",
+      "released_at": "2026-09-29",
+      "source_id": "assemblyai",
+      "speech_performance": {
+        "aa_name": "Universal-3.6 Pro Realtime - Min Latency",
+        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "coval": {
+          "coval_model": "assemblyai/universal-3.6-pro",
+          "final_latency_ms": 88.6,
+          "final_latency_p90_ms": 112.6,
+          "mode": "streaming",
+          "sample_count": 48,
+          "streaming_wer_percent": 1.54,
+          "ttfp_ms": 419.1
+        },
+        "final_latency_ms": 191.7,
+        "latency_source": "artificial-analysis",
+        "mode": "streaming",
+        "sample_count": 48,
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis",
+          "coval"
+        ],
+        "streaming_wer_percent": 3.38,
+        "ttfp_ms": 187.7
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "Universal-3.5 Pro",
+      "id": "universal-3-5-pro",
+      "legacy": true,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.21",
+        "observed_at": "2026-12-28T08:42:30.424537165Z",
+        "per_hour": "0.21",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.21",
+          "per_hour": "0.21"
+        }
+      },
+      "publisher": "assemblyai",
+      "source_id": "assemblyai",
+      "speech_performance": {
+        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "coval": {
+          "coval_model": "assemblyai/universal-3.5-pro",
+          "final_latency_ms": 115.8,
+          "final_latency_p90_ms": 177.7,
+          "mode": "streaming",
+          "sample_count": 48,
+          "streaming_wer_percent": 1.7,
+          "ttfp_ms": 518.3
+        },
+        "final_latency_ms": 115.8,
+        "latency_source": "coval",
+        "mode": "streaming",
+        "sample_count": 48,
+        "source": "coval",
+        "sources": [
+          "coval"
+        ],
+        "streaming_wer_percent": 1.7,
+        "ttfp_ms": 518.3
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "Universal-Streaming English",
+      "id": "universal-streaming-english",
+      "legacy": true,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.15",
+        "observed_at": "2026-12-28T08:42:30.425430114Z",
+        "per_hour": "0.15",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.15",
+          "per_hour": "0.15"
+        }
+      },
+      "publisher": "assemblyai",
+      "source_id": "assemblyai",
+      "speech_performance": {
+        "checked_at": "2026-12-28T08:43:56.369576952Z",
+        "coval": {
+          "coval_model": "assemblyai/universal-streaming",
+          "mode": "streaming",
+          "sample_count": 48,
+          "streaming_wer_percent": 6.4,
+          "ttfp_ms": 900.9
+        },
+        "latency_source": "coval",
+        "mode": "streaming",
+        "sample_count": 48,
+        "source": "coval",
+        "sources": [
+          "coval"
+        ],
+        "streaming_wer_percent": 6.4,
+        "ttfp_ms": 900.9
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "Universal-Streaming Multilingual",
+      "id": "universal-streaming-multilingual",
+      "legacy": true,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.15",
+        "observed_at": "2026-12-28T08:42:30.425570746Z",
+        "per_hour": "0.15",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.15",
+          "per_hour": "0.15"
+        }
+      },
+      "publisher": "assemblyai",
+      "source_id": "assemblyai"
+    },
+    {
+      "basis": "official",
+      "id": "transcribe-1-pro",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.36",
+        "observed_at": "2026-12-28T08:42:20.727492043Z",
+        "per_hour": "0.36",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.36",
+          "per_hour": "0.36"
+        }
+      },
+      "publisher": "fish-audio",
+      "source_id": "fish-audio"
+    },
+    {
+      "basis": "official",
+      "id": "transcribe-2-pro",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "extended": {
+          "launch_price_until": "2026-12-31",
+          "standard_rate": "$0.16 / audio hour"
+        },
+        "input": "0.06",
+        "observed_at": "2026-12-28T08:42:20.722430308Z",
+        "per_hour": "0.06",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.06",
+          "per_hour": "0.06"
+        }
+      },
+      "publisher": "fish-audio",
+      "source_id": "fish-audio"
+    },
+    {
+      "basis": "official",
+      "id": "transcribe-stream-1",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.36",
+        "observed_at": "2026-12-28T08:42:20.741315337Z",
+        "per_hour": "0.36",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.36",
+          "per_hour": "0.36"
+        }
+      },
+      "publisher": "fish-audio",
+      "source_id": "fish-audio"
+    },
+    {
+      "basis": "official",
+      "id": "transcribe-stream-2",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "extended": {
+          "launch_price_until": "2026-12-31",
+          "standard_rate": "$0.26 / session hour"
+        },
+        "input": "0.12",
+        "observed_at": "2026-12-28T08:42:20.735535113Z",
+        "per_hour": "0.12",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.12",
+          "per_hour": "0.12"
+        }
+      },
+      "publisher": "fish-audio",
+      "source_id": "fish-audio"
+    },
+    {
+      "basis": "official",
+      "id": "transcribe-1",
+      "legacy": true,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.36",
+        "observed_at": "2026-12-28T08:42:20.730635507Z",
+        "per_hour": "0.36",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.36",
+          "per_hour": "0.36"
+        }
+      },
+      "publisher": "fish-audio",
+      "source_id": "fish-audio"
+    },
+    {
+      "basis": "official",
+      "id": "mimo-v2.5-asr",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "CNY",
+        "input": "0.5",
+        "observed_at": "2026-12-28T08:42:20.000341426Z",
+        "per_hour": "0.5",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.074786",
+          "per_hour": "0.074786"
+        }
+      },
+      "publisher": "xiaomi-mimo",
+      "released_at": "2026-06-02",
+      "source_id": "xiaomi-mimo",
+      "specs": {
+        "context_window": 8000,
+        "max_output_tokens": 2000,
+        "sources": [
+          "official"
+        ]
+      }
+    }
+  ],
+  "schema_version": "1.0",
+  "total": 80
+}

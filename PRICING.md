@@ -1,6 +1,6 @@
 # PriceMap Open LLM Pricing & Specs
 
-- **Generated At (UTC)**: `2026-12-28T04:09:12Z`
+- **Generated At (UTC)**: `2026-12-28T08:43:58Z`
 - **Exchange Rate**: `1 USD = 6.6857 CNY`
 - **Active Official Models**: `591` across `36` vendors
 - **Machine-Readable JSON**: [`/api/v1/models.json`](./api/v1/models.json) · [`/api/v1/meta.json`](./api/v1/meta.json) · [`/api/v1/pricing.csv`](./api/v1/pricing.csv)
@@ -74,8 +74,8 @@
 | `gpt-4o` | 2024-05-13 | $2.5 | $10 | $1.25 | 128K | 16.4K | 100 tok/s |
 | `text-embedding-3-large` | 2024-01-25 | $0.13 | — | — | 8.2K | 3.1K | — |
 | `text-embedding-3-small` | 2024-01-25 | $0.02 | — | — | 8.2K | 1.5K | — |
-| `tts-1` (TTS) | 2023-11-06 | $15 /1M chars | — | — | — | — | TTFA 1512.6ms / Elo 1089.2 |
-| `tts-1-hd` (TTS) | 2023-11-06 | $30 /1M chars | — | — | — | — | TTFA 2576ms / Elo 1108.5 |
+| `tts-1` (TTS) | 2023-11-06 | $15 /1M chars | — | — | — | — | TTFA 1512.6ms / Elo 1091.6 |
+| `tts-1-hd` (TTS) | 2023-11-06 | $30 /1M chars | — | — | — | — | TTFA 2576ms / Elo 1110.1 |
 | `text-embedding-ada-002` | 2022-12-15 | $0.1 | — | — | 8.2K | 1.5K | — |
 | `gpt-4o-transcribe` (ASR) | — | $6 | $10 | — | 16K | 2K | — |
 | `gpt-4o-transcribe-diarize` (ASR) | — | $6 | $10 | — | 16K | 2K | — |
@@ -120,9 +120,9 @@
 | `gemini-helium` | 2026-12-18 | $1.5 | $7.5 | $0.075 | — | 65.5K | 194 tok/s |
 | `gemini-live-1` | 2026-12-16 | $0.75 | $4.5 | $0.0375 | — | 65.5K | — |
 | `gemini-decision-2` | 2026-12-15 | $0.1 | — | — | — | — | — |
-| `gemini-3.5-transcribe` (ASR) | 2026-12-10 | $2 | $12 | — | — | — | 118x / WER 2.54% |
+| `gemini-3.5-transcribe` (ASR) | 2026-12-10 | $2 | $12 | — | — | — | 117.4x / WER 2.54% |
 | `gemini-3.5-transcribe-live` (ASR) | 2026-12-10 | $3.5 | $21 | — | — | — | TTFP 281.8ms / WER 2.68% |
-| `gemini-transcribe-1` (ASR) | 2026-12-10 | $1.25 | $7.5 | — | — | 262.1K | 154.2x / WER 2.14% |
+| `gemini-transcribe-1` (ASR) | 2026-12-10 | $1.25 | $7.5 | — | — | 262.1K | 154.1x / WER 2.14% |
 | `gemini-transcribe-live-1` (ASR) | 2026-12-10 | $2.5 | $15 | — | — | 8.2K | TTFP 223.6ms / WER 2.43% |
 | `gemini-4-live` | 2026-12-02 | $0.75 | $4.5 | — | — | 65.5K | — |
 | `gemini-4-neon` | 2026-11-18 | $3 | $15 | $0.15 | — | 65.5K | 118 tok/s |
@@ -130,9 +130,9 @@
 | `gemini-decision-1` | 2026-11-11 | $0.1 | — | — | — | — | — |
 | `gemini-4-carbon` | 2026-11-10 | $4 | $20 | $0.2 | — | 65.5K | 77 tok/s |
 | `gemini-omni-1.2-flash` | 2026-11-05 | $1.5 | $9 | — | 131.1K | 65.5K | — |
-| `gemini-3.8-flash-tts` (TTS) | 2026-11-04 | $0.5 | $9 | — | — | 16.4K | TTFA 590ms / Elo 1289.5 |
+| `gemini-3.8-flash-tts` (TTS) | 2026-11-04 | $0.5 | $9 | — | — | 16.4K | TTFA 590ms / Elo 1289.3 |
 | `gemini-4-argon` | 2026-10-13 | $4 | $20 | $0.2 | — | 943.7K | 79 tok/s |
-| `gemini-3.8-flash-lite-tts` (TTS) | 2026-09-22 | $0.5 | $6 | — | — | 16.4K | TTFA 288.3ms / Elo 1270.3 |
+| `gemini-3.8-flash-lite-tts` (TTS) | 2026-09-22 | $0.5 | $6 | — | — | 16.4K | TTFA 288.3ms / Elo 1272.1 |
 | `gemini-3.8-live` | 2026-09-15 | $0.75 | $4.5 | — | — | 65.5K | — |
 | `gemini-3.8-flash` | 2026-09-02 | $0.75 | $3.75 | $0.075 | — | 65.5K | 111 tok/s |
 | `gemini-omni-1.1-flash` | 2026-08-27 | $1.5 | $9 | — | 131.1K | 65.5K | — |
@@ -142,7 +142,7 @@
 | `gemini-3.6-flash` | 2026-07-21 | $0.75 | $3.75 | $0.075 | — | 65.5K | 180 tok/s |
 | `gemini-3.1-flash-lite` | 2026-05-07 | $0.25 | $1.5 | $0.025 | — | 65.5K | — |
 | `gemini-embedding-2` | 2026-04-22 | $0.2 | — | — | 8.2K | 1 | — |
-| `gemini-3.1-flash-tts-preview` (TTS) | 2026-04-15 | $1 | $20 | — | — | 16.4K | TTFA 1018.9ms / Elo 1221.4 |
+| `gemini-3.1-flash-tts-preview` (TTS) | 2026-04-15 | $1 | $20 | — | — | 16.4K | TTFA 1018.9ms / Elo 1223.4 |
 | `gemini-3.1-flash-live-preview` | 2026-03-26 | $0.75 | $4.5 | — | — | 65.5K | — |
 | `gemini-3.1-pro-preview` | 2026-02-19 | $2 | $12 | $0.2 | — | 65.5K | 122 tok/s |
 | `gemini-3.1-pro-preview-customtools` | 2026-02-19 | $2 | $12 | $0.2 | — | 65.5K | — |
@@ -152,8 +152,8 @@
 | `gemini-embedding-001` | 2025-07-14 | $0.15 | — | — | 2K | 1 | — |
 | `gemini-2.5-flash` | 2025-06-17 | $0.3 | $2.5 | $0.03 | — | 65.5K | 250 tok/s |
 | `gemini-2.5-pro` | 2025-06-05 | $1.25 | $10 | $0.125 | — | 65.5K | 120 tok/s |
-| `gemini-2.5-flash-preview-tts` (TTS) | 2025-05-20 | $0.5 | $10 | — | — | 16.4K | TTFA 4292.9ms / Elo 1076.5 |
-| `gemini-2.5-pro-preview-tts` (TTS) | 2025-05-20 | $1 | $20 | — | — | 16.4K | TTFA 7844.4ms / Elo 1038 |
+| `gemini-2.5-flash-preview-tts` (TTS) | 2025-05-20 | $0.5 | $10 | — | — | 16.4K | TTFA 4292.9ms / Elo 1079 |
+| `gemini-2.5-pro-preview-tts` (TTS) | 2025-05-20 | $1 | $20 | — | — | 16.4K | TTFA 7844.4ms / Elo 1041 |
 | `gemini-3.8-live-extended-thinking` | — | $0.75 | $4.5 | — | — | 65.5K | — |
 
 ## deepseek (2)
@@ -169,14 +169,14 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `grok-4.7` | 2026-09-21 | $2 | $6 | $0.5 | 500K | 450K | 67 tok/s |
 | `grok-voice-transcribe-2.0-streaming` (ASR) | 2026-09-18 | $0.2 /hr | — | — | — | — | TTFP 488.7ms / WER 2.54% |
-| `grok-voice-transcribe-2.0` (ASR) | 2026-09 | $0.1 /hr | — | — | — | — | 126.7x / WER 2.23% |
+| `grok-voice-transcribe-2.0` (ASR) | 2026-09 | $0.1 /hr | — | — | — | — | 154.3x / WER 2.23% |
 | `grok-4.6` | 2026-08-12 | $2 | $6 | $0.5 | 500K | 450K | 83 tok/s |
 | `grok-4.5` | 2026-07-08 | $2 | $6 | $0.3 | 500K | 450K | 94 tok/s |
 | `grok-build-0.1` | 2026-05 | $1 | $2 | $0.2 | 256K | 256K | — |
 | `grok-4.3` | 2026-04-30 | $1.25 | $2.5 | $0.2 | — | 900K | 71 tok/s |
 | `grok-4.20` | 2026-03-31 | $1.25 | $2.5 | $0.2 | — | — | 135 tok/s |
 | `grok-4.20-multi-agent` | 2026-03-31 | $1.25 | $2.5 | $0.2 | — | — | — |
-| `grok-tts` (TTS) | 2026-03-16 | $15 /1M chars | — | — | — | — | TTFA 259.3ms / Elo 1166.7 / WER 1.47% |
+| `grok-tts` (TTS) | 2026-03-16 | $15 /1M chars | — | — | — | — | TTFA 259.3ms / Elo 1169 / WER 1.47% |
 | `grok-4.20-0309-non-reasoning` | 2026-03-09 | $1.25 | $2.5 | $0.2 | — | 30K | — |
 | `grok-4.20-0309-reasoning` | 2026-03-09 | $1.25 | $2.5 | $0.2 | — | 30K | — |
 | `grok-4.20-multi-agent-0309` | 2026-03-09 | $1.25 | $2.5 | $0.2 | — | 30K | — |
@@ -190,9 +190,9 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `qwen4-35b-a3b` | 2026-12-04 | ¥0.4 | ¥2.4 | — | — | 65.5K | 79 tok/s |
 | `qwen4-max` | 2026-11-16 | ¥10 | ¥30 | — | — | 131.1K | 83 tok/s |
-| `qwen-audio-3.1-tts-plus` (TTS) | 2026-10-21 | ¥1.4 /10K chars | — | — | — | — | Elo 1361.8 |
+| `qwen-audio-3.1-tts-plus` (TTS) | 2026-10-21 | ¥1.4 /10K chars | — | — | — | — | Elo 1367 |
 | `qwen3.8-omni-flash` | 2026-09-18 | ¥0.8 | ¥2.7 | ¥0.1 | — | 131.1K | — |
-| `qwen-audio-3.0-tts-plus` (TTS) | 2026-09-15 | ¥1.4 /10K chars | — | — | — | — | Elo 1265.3 |
+| `qwen-audio-3.0-tts-plus` (TTS) | 2026-09-15 | ¥1.4 /10K chars | — | — | — | — | Elo 1267.1 |
 | `qwen3.8-max-0902` | 2026-09-02 | ¥12 | ¥36 | — | — | 131.1K | — |
 | `qwen3.8-flash` | 2026-08-26 | ¥0.8 | ¥2.7 | — | — | 128K | — |
 | `qwen3.8-27b` | 2026-08-14 | ¥3 | ¥12 | — | — | 235.9K | 60 tok/s |
@@ -238,11 +238,11 @@
 | `text-embedding-v4` | 2025-12 | ¥0.5 | — | — | — | — | — |
 | `qwen-vl-ocr-2025-11-20` | 2025-11-20 | ¥0.3 | ¥0.5 | — | — | — | — |
 | `qwen3-omni-flash` | 2025-09-15 | ¥1.8 | ¥6.9 | — | 65.5K | 16.4K | — |
-| `qwen3-tts-flash` (TTS) | 2025-09-15 | ¥0.8 /10K chars | — | — | — | — | TTFA 634ms / Elo 941.8 |
-| `qwen3-tts-flash-realtime` (TTS) | 2025-09-15 | ¥1 /10K chars | — | — | — | — | TTFA 744.8ms / WER 2.66% |
+| `qwen3-tts-flash` (TTS) | 2025-09-15 | ¥0.8 /10K chars | — | — | — | — | TTFA 634ms / Elo 944.6 |
+| `qwen3-tts-flash-realtime` (TTS) | 2025-09-15 | ¥1 /10K chars | — | — | — | — | TTFA 745.2ms / WER 2.66% |
 | `qwen3-vl-plus` | 2025-09-15 | ¥1 | ¥10 | — | 262.1K | 32.8K | — |
 | `fun-asr` (ASR) | 2025-08-25 | ¥0.00022 /s | — | — | — | — | — |
-| `fun-asr-realtime` (ASR) | 2025-08-25 | ¥0.00033 /s | — | — | — | — | 20.7x / WER 1.67% |
+| `fun-asr-realtime` (ASR) | 2025-08-25 | ¥0.00033 /s | — | — | — | — | 20.6x / WER 1.67% |
 | `qwen2.5-vl-embedding` | 2025-08-20 | ¥0.7 | — | — | — | — | — |
 | `qwen3-asr-flash` (ASR) | 2025-08-20 | ¥0.00022 /s | — | — | — | — | — |
 | `qwen3-asr-flash-filetrans` (ASR) | 2025-08-20 | ¥0.00022 /s | — | — | — | — | — |
@@ -381,14 +381,14 @@
 | `MiniMax-M3.1-Flash` | 2026-10-19 | ¥1 | ¥4 | ¥0.1 | — | 524.3K | 152 tok/s |
 | `MiniMax-H3-Context-IR` | 2026-07-31 | ¥5.8 | ¥23 | — | — | — | — |
 | `MiniMax-M3` | 2026-05-31 | ¥2.1 | ¥8.4 | ¥0.42 | — | 512K | 135 tok/s |
-| `speech-2.8-hd` (TTS) | 2026-02-14 | ¥3.5 /10K chars | — | — | — | — | TTFA 463.8ms / Elo 1171.8 |
-| `speech-2.8-turbo` (TTS) | 2026-02-14 | ¥2 /10K chars | — | — | — | — | TTFA 428.2ms / Elo 1151.1 |
-| `speech-2.6-hd` (TTS) | 2025-10-30 | ¥3.5 /10K chars | — | — | — | — | TTFA 455.8ms / Elo 1124.7 |
-| `speech-2.6-turbo` (TTS) | 2025-10-30 | ¥2 /10K chars | — | — | — | — | TTFA 429.5ms / Elo 1127.8 |
-| `speech-02-hd` (TTS) | 2025-03-31 | ¥3.5 /10K chars | — | — | — | — | TTFA 448.5ms / Elo 1099.2 |
-| `speech-02-turbo` (TTS) | 2025-03-31 | ¥2 /10K chars | — | — | — | — | TTFA 409.4ms / Elo 1086.1 |
-| `speech-01-turbo` (TTS) | 2025-01-20 | ¥2 /10K chars | — | — | — | — | TTFA 617.9ms / Elo 1029.1 |
-| `speech-01-hd` (TTS) | 2025-01-15 | ¥3.5 /10K chars | — | — | — | — | TTFA 675.9ms / Elo 1072 |
+| `speech-2.8-hd` (TTS) | 2026-02-14 | ¥3.5 /10K chars | — | — | — | — | TTFA 463.8ms / Elo 1173.9 |
+| `speech-2.8-turbo` (TTS) | 2026-02-14 | ¥2 /10K chars | — | — | — | — | TTFA 428.2ms / Elo 1152.7 |
+| `speech-2.6-hd` (TTS) | 2025-10-30 | ¥3.5 /10K chars | — | — | — | — | TTFA 455.8ms / Elo 1126.4 |
+| `speech-2.6-turbo` (TTS) | 2025-10-30 | ¥2 /10K chars | — | — | — | — | TTFA 429.5ms / Elo 1128.9 |
+| `speech-02-hd` (TTS) | 2025-03-31 | ¥3.5 /10K chars | — | — | — | — | TTFA 448.5ms / Elo 1102.1 |
+| `speech-02-turbo` (TTS) | 2025-03-31 | ¥2 /10K chars | — | — | — | — | TTFA 409.4ms / Elo 1087.7 |
+| `speech-01-turbo` (TTS) | 2025-01-20 | ¥2 /10K chars | — | — | — | — | TTFA 617.9ms / Elo 1029.8 |
+| `speech-01-hd` (TTS) | 2025-01-15 | ¥3.5 /10K chars | — | — | — | — | TTFA 675.9ms / Elo 1074.7 |
 | `asr-1.0` (ASR) | — | ¥2.5 /hr | — | — | — | — | — |
 | `MiniMax-M4-Highspeed` | — | ¥10 | ¥40 | ¥0.6 | — | — | — |
 
@@ -418,15 +418,15 @@
 
 | Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `voxtral-mini-transcribe-3-1` (ASR) | 2026-12-21 | $0.0035 /min | — | — | 64K | — | 94.4x / WER 1.98% |
+| `voxtral-mini-transcribe-3-1` (ASR) | 2026-12-21 | $0.0035 /min | — | — | 64K | — | 90.7x / WER 1.98% |
 | `voxtral-mini-transcribe-realtime-3-1` (ASR) | 2026-12-21 | $0.008 /min | — | — | 64K | — | — |
-| `voxtral-mini-tts-3-1` (TTS) | 2026-12-21 | $13 /1M chars | — | — | — | — | Elo 1345.8 |
-| `voxtral-small-transcribe-3-1` (ASR) | 2026-12-21 | $0.004 /min | — | — | 64K | — | 45.8x / WER 1.96% |
+| `voxtral-mini-tts-3-1` (TTS) | 2026-12-21 | $13 /1M chars | — | — | — | — | Elo 1348.7 |
+| `voxtral-small-transcribe-3-1` (ASR) | 2026-12-21 | $0.004 /min | — | — | 64K | — | 45.1x / WER 1.96% |
 | `mistral-5-flash` | 2026-12-17 | $0.21 | $0.6 | $0.025 | — | 256K | — |
 | `mistral-5-nano` | 2026-12-17 | $0.105 | $0.3 | $0.0125 | — | 256K | — |
 | `voxtral-mini-transcribe-3-0` (ASR) | 2026-10-20 | $0.0035 /min | — | — | 32K | — | — |
 | `voxtral-mini-transcribe-realtime-3-0` (ASR) | 2026-10-20 | $0.008 /min | — | — | — | — | TTFP 270.1ms / WER 3.32% |
-| `voxtral-mini-tts-3-0` (TTS) | 2026-10-20 | $13 /1M chars | — | — | — | — | TTFA 559ms / Elo 1210.9 |
+| `voxtral-mini-tts-3-0` (TTS) | 2026-10-20 | $13 /1M chars | — | — | — | — | TTFA 559ms / Elo 1212.4 |
 | `voxtral-small-transcribe-3-0` (ASR) | 2026-10-20 | $0.004 /min | — | — | 32K | — | — |
 | `mistral-large-4` | 2026-10-05 | $0.7 | $2.1 | $0.07 | — | 262.1K | 110 tok/s |
 | `mistral-small-2603` | 2026-03-16 | $0.15 | $0.6 | — | 256K | 209.7K | 104 tok/s |
@@ -492,16 +492,16 @@
 | Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `step-5` | 2026-11-30 | ¥7 | ¥20 | ¥0.7 | — | 64K | 167 tok/s |
-| `stepaudio-3-tts` (TTS) | 2026-11-19 | ¥95 /1M chars | — | — | — | — | TTFA 1393.4ms / Elo 1308.9 |
+| `stepaudio-3-tts` (TTS) | 2026-11-19 | ¥95 /1M chars | — | — | — | — | TTFA 1393.4ms / Elo 1310.9 |
 | `step-5-preview` | 2026-10-08 | ¥7 | ¥20 | ¥0.7 | — | 64K | 168 tok/s |
-| `stepaudio-3-asr` (ASR) | 2026-09-14 | ¥0.35 /hr | — | — | — | — | 80.8x / WER 2.46% |
-| `stepaudio-2.5-tts` (TTS) | 2026-08-26 | ¥580 /1M chars | — | — | — | — | TTFA 3103.4ms / Elo 1218.2 |
+| `stepaudio-3-asr` (ASR) | 2026-09-14 | ¥0.35 /hr | — | — | — | — | 81x / WER 2.46% |
+| `stepaudio-2.5-tts` (TTS) | 2026-08-26 | ¥580 /1M chars | — | — | — | — | TTFA 3103.4ms / Elo 1218.7 |
 | `step-3.7-flash` | 2026-05-28 | ¥1.35 | ¥8.1 | ¥0.27 | 256K | 230.4K | 158 tok/s |
 | `step-audio-r1.5` | 2026-04-28 | ¥10 | ¥105 | ¥2 | — | — | — |
 | `stepaudio-2.5-chat` | 2026-04 | ¥13 | ¥32 | ¥3 | — | — | — |
 | `stepaudio-2.5-realtime` | 2026-04 | ¥13 | ¥90 | ¥3 | — | — | — |
 | `step-3.5-flash-2603` | 2026-03 | ¥0.7 | ¥2.1 | ¥0.14 | 256K | 256K | 104 tok/s |
-| `step-tts-2` (TTS) | 2026-02-12 | ¥280 /1M chars | — | — | — | — | TTFA 4020.6ms / Elo 1135.7 |
+| `step-tts-2` (TTS) | 2026-02-12 | ¥280 /1M chars | — | — | — | — | TTFA 4020.6ms / Elo 1138.6 |
 | `step-3.5-flash` | 2026-01-29 | ¥0.7 | ¥2.1 | ¥0.14 | 256K | 256K | — |
 | `step-audio-2` | 2025-07 | ¥10 | ¥70 | ¥2 | — | — | — |
 | `step-1o-audio` | 2025-02 | ¥25 | ¥60 | ¥5 | — | — | — |
@@ -545,12 +545,12 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `scribe_v3` (ASR) | 2026-11-10 | $0.2 /hr | — | — | — | — | 107.5x / WER 1.87% |
 | `scribe_v3_live` (ASR) | 2026-11-10 | $0.22 /hr | — | — | — | — | TTFP 72.4ms / WER 2.66% |
-| `eleven_v4` (TTS) | 2026-09-28 | $0.08 /1K chars | — | — | — | — | TTFA 657ms / Elo 1342.1 |
-| `eleven_v4_turbo` (TTS) | 2026-09-28 | $0.04 /1K chars | — | — | — | — | TTFA 173.1ms / Elo 1343.3 / WER 1.53% |
-| `eleven_v3` (TTS) | 2026-02-02 | $0.08 /1K chars | — | — | — | — | TTFA 431.1ms / Elo 1198.5 |
-| `scribe_v2` (ASR) | 2026-01-09 | $0.2 /hr | — | — | — | — | 100.1x / WER 2.11% |
-| `eleven_flash_v2_5` (TTS) | 2024-12-18 | $0.04 /1K chars | — | — | — | — | TTFA 155.3ms / Elo 1074.4 / WER 1.71% |
-| `eleven_multilingual_v2` (TTS) | 2023-08-22 | $0.08 /1K chars | — | — | — | — | TTFA 694.7ms / Elo 1090.6 |
+| `eleven_v4` (TTS) | 2026-09-28 | $0.08 /1K chars | — | — | — | — | TTFA 657ms / Elo 1344.1 |
+| `eleven_v4_turbo` (TTS) | 2026-09-28 | $0.04 /1K chars | — | — | — | — | TTFA 173.1ms / Elo 1344.6 / WER 1.53% |
+| `eleven_v3` (TTS) | 2026-02-02 | $0.08 /1K chars | — | — | — | — | TTFA 431.1ms / Elo 1201.3 |
+| `scribe_v2` (ASR) | 2026-01-09 | $0.2 /hr | — | — | — | — | 97.5x / WER 2.11% |
+| `eleven_flash_v2_5` (TTS) | 2024-12-18 | $0.04 /1K chars | — | — | — | — | TTFA 155.3ms / Elo 1074.9 / WER 1.71% |
+| `eleven_multilingual_v2` (TTS) | 2023-08-22 | $0.08 /1K chars | — | — | — | — | TTFA 694.7ms / Elo 1093 |
 | `eleven_v3_conversational` (TTS) | — | $0.04 /1K chars | — | — | — | — | — |
 | `scribe_v2_medical` (ASR) | — | $0.2 /hr | — | — | — | — | — |
 | `scribe_v2_realtime` (ASR) | — | $0.22 /hr | — | — | — | — | TTFP 30.3ms / WER 3.29% |
@@ -559,12 +559,12 @@
 
 | Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `flux-tts` (TTS) | 2026-08-12 | $0.045 /1K chars | — | — | — | — | TTFA 294.2ms / Elo 1046.6 / WER 1.65% |
+| `flux-tts` (TTS) | 2026-08-12 | $0.045 /1K chars | — | — | — | — | TTFA 294.2ms / Elo 1048.7 / WER 1.65% |
 | `nova-3` (ASR) | 2025-02-12 | $0.0043 /min | — | — | — | — | 592.9x / WER 3.31% |
 | `aura-1` (TTS) | — | $0.015 /1K chars | — | — | — | — | — |
-| `aura-2` (TTS) | — | $0.03 /1K chars | — | — | — | — | TTFA 261.7ms / WER 1.71% |
+| `aura-2` (TTS) | — | $0.03 /1K chars | — | — | — | — | TTFA 273.7ms / WER 1.71% |
 | `flux-general-en` (ASR) | — | $0.0065 /min | — | — | — | — | TTFP 43.8ms / WER 5.72% |
-| `flux-general-multi` (ASR) | — | $0.0078 /min | — | — | — | — | TTFP 492.6ms / WER 8.96% |
+| `flux-general-multi` (ASR) | — | $0.0078 /min | — | — | — | — | TTFP 492.8ms / WER 8.96% |
 | `nova-3-multilingual` (ASR) | — | $0.0052 /min | — | — | — | — | — |
 | `nova-3-multilingual-streaming` (ASR) | — | $0.0058 /min | — | — | — | — | — |
 | `nova-3-streaming` (ASR) | — | $0.0048 /min | — | — | — | — | TTFP 63.7ms / WER 4.19% |
@@ -573,10 +573,10 @@
 
 | Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `assemblyai-tts-1-1` (TTS) | 2026-12-09 | $15 /1M chars | — | — | — | — | TTFA 200.1ms / Elo 1111.5 / WER 1.47% |
-| `assemblyai-stt-3-7` (ASR) | 2026-11-18 | $0.21 /hr | — | — | — | — | 118.6x / WER 2.44% |
+| `assemblyai-tts-1-1` (TTS) | 2026-12-09 | $15 /1M chars | — | — | — | — | TTFA 202.2ms / Elo 1114 / WER 1.47% |
+| `assemblyai-stt-3-7` (ASR) | 2026-11-18 | $0.21 /hr | — | — | — | — | 114.5x / WER 2.44% |
 | `assemblyai-stt-3-7-realtime-agent` (ASR) | 2026-11-18 | $0.45 /hr | — | — | — | — | TTFP 99.6ms / WER 3.03% |
-| `assemblyai-tts-1` (TTS) | 2026-10-27 | $15 /1M chars | — | — | — | — | TTFA 216.5ms / Elo 1204.8 / WER 1.58% |
+| `assemblyai-tts-1` (TTS) | 2026-10-27 | $15 /1M chars | — | — | — | — | TTFA 216.5ms / Elo 1207.8 / WER 1.58% |
 | `assemblyai-stt-3-7-realtime` (ASR) | — | $0.3 /hr | — | — | — | — | — |
 | `universal-2` (ASR) | — | $0.15 /hr | — | — | — | — | — |
 
@@ -584,10 +584,10 @@
 
 | Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `s3-pro` (TTS) | 2026-12-02 | $15 /1M UTF-8 B | — | — | — | — | Elo 1345.2 |
-| `drama-3` (TTS) | 2026-10-29 | $50 /1M UTF-8 B | — | — | — | — | TTFA 251.2ms / Elo 1281.4 |
-| `s2.1-pro` (TTS) | 2026-10-14 | $15 /1M UTF-8 B | — | — | — | — | TTFA 249.5ms / Elo 1178.2 / WER 1.41% |
-| `s2-pro` (TTS) | 2026-03-10 | $15 /1M UTF-8 B | — | — | — | — | TTFA 178ms / Elo 1101.2 |
+| `s3-pro` (TTS) | 2026-12-02 | $15 /1M UTF-8 B | — | — | — | — | Elo 1346.5 |
+| `drama-3` (TTS) | 2026-10-29 | $50 /1M UTF-8 B | — | — | — | — | TTFA 251.2ms / Elo 1285.4 |
+| `s2.1-pro` (TTS) | 2026-10-14 | $15 /1M UTF-8 B | — | — | — | — | TTFA 249.5ms / Elo 1179 / WER 1.41% |
+| `s2-pro` (TTS) | 2026-03-10 | $15 /1M UTF-8 B | — | — | — | — | TTFA 178ms / Elo 1101.9 |
 | `transcribe-1-pro` (ASR) | — | $0.36 /hr | — | — | — | — | — |
 | `transcribe-2-pro` (ASR) | — | $0.06 /hr | — | — | — | — | — |
 | `transcribe-stream-1` (ASR) | — | $0.36 /hr | — | — | — | — | — |

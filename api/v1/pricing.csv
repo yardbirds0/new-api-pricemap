@@ -62,8 +62,8 @@ openai,openai,gpt-4o-mini,,,2024-07-18,false,USD,per_1m_tokens,0.15,0.6,0.075,,0
 openai,openai,gpt-4o,,,2024-05-13,false,USD,per_1m_tokens,2.5,10,1.25,,2.5,10,false,128000,16384,false,true,100,1.79,,,,,,,,,
 openai,openai,text-embedding-3-large,,,2024-01-25,false,USD,per_1m_tokens,0.13,,,,0.13,,false,8191,3072,false,false,,,,,,,,,,,
 openai,openai,text-embedding-3-small,,,2024-01-25,false,USD,per_1m_tokens,0.02,,,,0.02,,false,8191,1536,false,false,,,,,,,,,,,
-openai,openai,tts-1,,tts,2023-11-06,false,USD,per_1m_chars,15,,,,15,,false,,,,,,,,1512.6,150.1,1089.2,,,,,artificial-analysis
-openai,openai,tts-1-hd,,tts,2023-11-06,false,USD,per_1m_chars,30,,,,30,,false,,,,,,,,2576,102.1,1108.5,,,,,artificial-analysis
+openai,openai,tts-1,,tts,2023-11-06,false,USD,per_1m_chars,15,,,,15,,false,,,,,,,,1512.6,150.3,1091.6,,,,,artificial-analysis
+openai,openai,tts-1-hd,,tts,2023-11-06,false,USD,per_1m_chars,30,,,,30,,false,,,,,,,,2576,103.1,1110.1,,,,,artificial-analysis
 openai,openai,text-embedding-ada-002,,,2022-12-15,false,USD,per_1m_tokens,0.1,,,,0.1,,false,8192,1536,false,false,,,,,,,,,,,
 openai,openai,gpt-4o-transcribe,,asr,,false,USD,per_1m_tokens,6,10,,,6,10,false,16000,2000,,,,,,,,,,,,,
 openai,openai,gpt-4o-transcribe-diarize,,asr,,false,USD,per_1m_tokens,6,10,,,6,10,false,16000,2000,,,,,,,,,,,,,
@@ -140,9 +140,9 @@ anthropic,anthropic,claude-2.0,Claude 2.0,,2023-07-11,true,USD,per_1m_tokens,8,2
 google-gemini,google-gemini,gemini-helium,Gemini Helium,,2026-12-18,false,USD,per_1m_tokens,1.5,7.5,0.075,,1.5,7.5,false,1048576,65536,true,true,194,2.85,minimal,,,,,,,,
 google-gemini,google-gemini,gemini-live-1,Gemini Live 1,,2026-12-16,false,USD,per_1m_tokens,0.75,4.5,0.0375,,0.75,4.5,false,,65536,,true,,,,,,,,,,,
 google-gemini,google-gemini,gemini-decision-2,Gemini Decision 2,,2026-12-15,false,USD,per_1m_tokens,0.1,,,,0.1,,false,,,,,,,,,,,,,,,
-google-gemini,google-gemini,gemini-3.5-transcribe,Gemini 3.5 Transcribe,asr,2026-12-10,false,USD,per_1m_tokens,2,12,,,2,12,false,,,,false,,,,,,,2.54,118,,,artificial-analysis
+google-gemini,google-gemini,gemini-3.5-transcribe,Gemini 3.5 Transcribe,asr,2026-12-10,false,USD,per_1m_tokens,2,12,,,2,12,false,,,,false,,,,,,,2.54,117.4,,,artificial-analysis
 google-gemini,google-gemini,gemini-3.5-transcribe-live,Gemini 3.5 Transcribe Live,asr,2026-12-10,false,USD,per_1m_tokens,3.5,21,,,3.5,21,false,,,,,,,,,,,2.68,,281.8,351.3,artificial-analysis
-google-gemini,google-gemini,gemini-transcribe-1,Gemini Transcribe 1,asr,2026-12-10,false,USD,per_1m_tokens,1.25,7.5,,,1.25,7.5,false,,262144,,false,,,,,,,2.14,154.2,,,artificial-analysis
+google-gemini,google-gemini,gemini-transcribe-1,Gemini Transcribe 1,asr,2026-12-10,false,USD,per_1m_tokens,1.25,7.5,,,1.25,7.5,false,,262144,,false,,,,,,,2.14,154.1,,,artificial-analysis
 google-gemini,google-gemini,gemini-transcribe-live-1,Gemini Transcribe Live 1,asr,2026-12-10,false,USD,per_1m_tokens,2.5,15,,,2.5,15,false,,8192,,false,,,,,,,2.43,,223.6,329.6,artificial-analysis
 google-gemini,google-gemini,gemini-4-live,Gemini 4 Live,,2026-12-02,false,USD,per_1m_tokens,0.75,4.5,,,0.75,4.5,false,,65536,,true,,,,,,,,,,,
 google-gemini,google-gemini,gemini-4-neon,Gemini Neon,,2026-11-18,false,USD,per_1m_tokens,3,15,0.15,,3,15,false,1048576,65536,true,true,118,13.87,low,,,,,,,,
@@ -150,9 +150,9 @@ google-gemini,google-gemini,gemini-4-hydrogen,Gemini Hydrogen,,2026-11-12,false,
 google-gemini,google-gemini,gemini-decision-1,Gemini Decision 1,,2026-11-11,false,USD,per_1m_tokens,0.1,,,,0.1,,false,,,,,,,,,,,,,,,
 google-gemini,google-gemini,gemini-4-carbon,Gemini Carbon,,2026-11-10,false,USD,per_1m_tokens,4,20,0.2,,4,20,false,1048576,65536,true,true,77,7.16,low,,,,,,,,
 google-gemini,google-gemini,gemini-omni-1.2-flash,Gemini Omni 1.2 Flash,,2026-11-05,false,USD,per_1m_tokens,1.5,9,,,1.5,9,false,131072,65536,true,,,,,,,,,,,,
-google-gemini,google-gemini,gemini-3.8-flash-tts,Gemini 3.8 Flash TTS,tts,2026-11-04,false,USD,per_1m_tokens,0.5,9,,,0.5,9,false,,16384,,false,,,,590,63.5,1289.5,,,,,artificial-analysis
+google-gemini,google-gemini,gemini-3.8-flash-tts,Gemini 3.8 Flash TTS,tts,2026-11-04,false,USD,per_1m_tokens,0.5,9,,,0.5,9,false,,16384,,false,,,,590,63.5,1289.3,,,,,artificial-analysis
 google-gemini,google-gemini,gemini-4-argon,Gemini 4 Argon,,2026-10-13,false,USD,per_1m_tokens,4,20,0.2,,4,20,false,1048576,943718,true,true,79,21.25,medium,,,,,,,,
-google-gemini,google-gemini,gemini-3.8-flash-lite-tts,Gemini 3.8 Flash-Lite TTS,tts,2026-09-22,false,USD,per_1m_tokens,0.5,6,,,0.5,6,false,,16384,,false,,,,288.3,113.2,1270.3,,,,,artificial-analysis
+google-gemini,google-gemini,gemini-3.8-flash-lite-tts,Gemini 3.8 Flash-Lite TTS,tts,2026-09-22,false,USD,per_1m_tokens,0.5,6,,,0.5,6,false,,16384,,false,,,,288.3,113.2,1272.1,,,,,artificial-analysis
 google-gemini,google-gemini,gemini-3.8-live,"Gemini 3.8 Live, Gemini 3.8 Live Extended Thinking, and Gemini 3.1 Flash Live Preview",,2026-09-15,false,USD,per_1m_tokens,0.75,4.5,,,0.75,4.5,false,,65536,,true,,,,,,,,,,,
 google-gemini,google-gemini,gemini-3.8-flash,Gemini 3.8 Flash,,2026-09-02,false,USD,per_1m_tokens,0.75,3.75,0.075,,0.75,3.75,false,1048576,65536,true,true,111,4.48,low,,,,,,,,
 google-gemini,google-gemini,gemini-omni-1.1-flash,Gemini Omni 1.1 Flash,,2026-08-27,false,USD,per_1m_tokens,1.5,9,,,1.5,9,false,131072,65536,true,,,,,,,,,,,,
@@ -162,7 +162,7 @@ google-gemini,google-gemini,gemini-3.5-flash-lite,Gemini 3.5 Flash-Lite,,2026-07
 google-gemini,google-gemini,gemini-3.6-flash,Gemini 3.6 Flash,,2026-07-21,false,USD,per_1m_tokens,0.75,3.75,0.075,,0.75,3.75,false,1048576,65536,true,true,180,9.6,high,,,,,,,,
 google-gemini,google-gemini,gemini-3.1-flash-lite,Gemini 3.1 Flash-Lite,,2026-05-07,false,USD,per_1m_tokens,0.25,1.5,0.025,,0.25,1.5,false,1048576,65536,true,true,,,,,,,,,,,
 google-gemini,google-gemini,gemini-embedding-2,Gemini Embedding 2,,2026-04-22,false,USD,per_1m_tokens,0.2,,,,0.2,,false,8192,1,false,false,,,,,,,,,,,
-google-gemini,google-gemini,gemini-3.1-flash-tts-preview,Gemini 3.1 Flash TTS Preview,tts,2026-04-15,false,USD,per_1m_tokens,1,20,,,1,20,false,,16384,,false,,,,1018.9,42,1221.4,,,,,artificial-analysis
+google-gemini,google-gemini,gemini-3.1-flash-tts-preview,Gemini 3.1 Flash TTS Preview,tts,2026-04-15,false,USD,per_1m_tokens,1,20,,,1,20,false,,16384,,false,,,,1018.9,41.9,1223.4,,,,,artificial-analysis
 google-gemini,google-gemini,gemini-3.1-flash-live-preview,,,2026-03-26,false,USD,per_1m_tokens,0.75,4.5,,,0.75,4.5,false,,65536,,true,,,,,,,,,,,
 google-gemini,google-gemini,gemini-3.1-pro-preview,Gemini 3.1 Pro Preview,,2026-02-19,false,USD,per_1m_tokens,2,12,0.2,,2,12,false,1048576,65536,true,true,122,15.19,,,,,,,,,
 google-gemini,google-gemini,gemini-3.1-pro-preview-customtools,,,2026-02-19,false,USD,per_1m_tokens,2,12,0.2,,2,12,false,1048576,65536,true,true,,,,,,,,,,,
@@ -172,8 +172,8 @@ google-gemini,google-gemini,gemini-2.5-flash-lite,Gemini 2.5 Flash-Lite,,2025-07
 google-gemini,google-gemini,gemini-embedding-001,Gemini Embedding,,2025-07-14,false,USD,per_1m_tokens,0.15,,,,0.15,,false,2048,1,false,false,,,,,,,,,,,
 google-gemini,google-gemini,gemini-2.5-flash,Gemini 2.5 Flash,,2025-06-17,false,USD,per_1m_tokens,0.3,2.5,0.03,,0.3,2.5,false,1048576,65536,true,true,250,0.63,non_reasoning,,,,,,,,
 google-gemini,google-gemini,gemini-2.5-pro,Gemini 2.5 Pro,,2025-06-05,false,USD,per_1m_tokens,1.25,10,0.125,,1.25,10,false,1048576,65536,true,true,120,14.6,,,,,,,,,
-google-gemini,google-gemini,gemini-2.5-flash-preview-tts,Gemini 2.5 Flash Preview TTS,tts,2025-05-20,false,USD,per_1m_tokens,0.5,10,,,0.5,10,false,,16384,,false,,,,4292.9,35.8,1076.5,,,,,artificial-analysis
-google-gemini,google-gemini,gemini-2.5-pro-preview-tts,Gemini 2.5 Pro Preview TTS,tts,2025-05-20,false,USD,per_1m_tokens,1,20,,,1,20,false,,16384,,false,,,,7844.4,19.9,1038,,,,,artificial-analysis
+google-gemini,google-gemini,gemini-2.5-flash-preview-tts,Gemini 2.5 Flash Preview TTS,tts,2025-05-20,false,USD,per_1m_tokens,0.5,10,,,0.5,10,false,,16384,,false,,,,4292.9,35.7,1079,,,,,artificial-analysis
+google-gemini,google-gemini,gemini-2.5-pro-preview-tts,Gemini 2.5 Pro Preview TTS,tts,2025-05-20,false,USD,per_1m_tokens,1,20,,,1,20,false,,16384,,false,,,,7844.4,19.9,1041,,,,,artificial-analysis
 google-gemini,google-gemini,gemini-3.8-live-extended-thinking,,,,false,USD,per_1m_tokens,0.75,4.5,,,0.75,4.5,false,,65536,,true,,,,,,,,,,,
 google-gemini,google-gemini,gemini-2.0-flash,Gemini 2.0 Flash,,2025-08-18,true,USD,per_1m_tokens,0.1,0.4,0.025,,0.1,0.4,false,,8192,,true,,,,,,,,,,,
 google-gemini,google-gemini,gemini-2.0-flash-lite,Gemini 2.0 Flash-Lite,,2025-02-25,true,USD,per_1m_tokens,0.075,0.3,,,0.075,0.3,false,,8192,,true,,,,,,,,,,,
@@ -207,14 +207,14 @@ deepseek,deepseek,deepseek-chat,DeepSeek-Chat (Legacy Alias),,2024-05-17,true,CN
 deepseek,deepseek,deepseek-v2,DeepSeek-V2,,2024-05-06,true,CNY,per_1m_tokens,1,2,0.1,,0.149573,0.299146,false,,,,,,,,,,,,,,,
 xai,xai,grok-4.7,,,2026-09-21,false,USD,per_1m_tokens,2,6,0.5,,2,6,false,500000,450000,true,true,67,12.26,low,,,,,,,,
 xai,xai,grok-voice-transcribe-2.0-streaming,Grok Speech to Text (Streaming),asr,2026-09-18,false,USD,per_hour,0.2,,,,0.2,,false,,,,,,,,,,,2.54,,488.7,490,artificial-analysis
-xai,xai,grok-voice-transcribe-2.0,Grok Speech to Text (REST),asr,2026-09,false,USD,per_hour,0.1,,,,0.1,,false,,,,,,,,,,,2.23,126.7,,,artificial-analysis
+xai,xai,grok-voice-transcribe-2.0,Grok Speech to Text (REST),asr,2026-09,false,USD,per_hour,0.1,,,,0.1,,false,,,,,,,,,,,2.23,154.3,,,artificial-analysis
 xai,xai,grok-4.6,,,2026-08-12,false,USD,per_1m_tokens,2,6,0.5,,2,6,false,500000,450000,true,true,83,9.38,low,,,,,,,,
 xai,xai,grok-4.5,,,2026-07-08,false,USD,per_1m_tokens,2,6,0.3,,2,6,false,500000,450000,true,true,94,5.61,high,,,,,,,,
 xai,xai,grok-build-0.1,,,2026-05,false,USD,per_1m_tokens,1,2,0.2,,1,2,false,256000,256000,true,true,,,,,,,,,,,
 xai,xai,grok-4.3,,,2026-04-30,false,USD,per_1m_tokens,1.25,2.5,0.2,,1.25,2.5,false,1000000,900000,true,true,71,0.93,non_reasoning,,,,,,,,
 xai,xai,grok-4.20,,,2026-03-31,false,USD,per_1m_tokens,1.25,2.5,0.2,,1.25,2.5,false,2000000,1800000,true,true,135,6.8,reasoning,,,,,,,,
 xai,xai,grok-4.20-multi-agent,,,2026-03-31,false,USD,per_1m_tokens,1.25,2.5,0.2,,1.25,2.5,false,2000000,1800000,true,,,,,,,,,,,,
-xai,xai,grok-tts,Grok Text to Speech,tts,2026-03-16,false,USD,per_1m_chars,15,,,,15,,false,,,,,,,,259.3,368.2,1166.7,1.47,,,,artificial-analysis
+xai,xai,grok-tts,Grok Text to Speech,tts,2026-03-16,false,USD,per_1m_chars,15,,,,15,,false,,,,,,,,259.3,384,1169,1.47,,,,artificial-analysis
 xai,xai,grok-4.20-0309-non-reasoning,,,2026-03-09,false,USD,per_1m_tokens,1.25,2.5,0.2,,1.25,2.5,false,1000000,30000,false,true,,,,,,,,,,,
 xai,xai,grok-4.20-0309-reasoning,,,2026-03-09,false,USD,per_1m_tokens,1.25,2.5,0.2,,1.25,2.5,false,1000000,30000,true,true,,,,,,,,,,,
 xai,xai,grok-4.20-multi-agent-0309,,,2026-03-09,false,USD,per_1m_tokens,1.25,2.5,0.2,,1.25,2.5,false,1000000,30000,true,false,,,,,,,,,,,
@@ -232,9 +232,9 @@ xai,xai,grok-beta,Grok Beta,,2024-12,true,USD,per_1m_tokens,5,15,,,5,15,false,,,
 xai,xai,grok-vision-beta,Grok Vision Beta,,2024-12,true,USD,per_1m_tokens,5,15,,,5,15,false,,,,,,,,,,,,,,,
 alibaba-qwen,alibaba-qwen,qwen4-35b-a3b,,,2026-12-04,false,CNY,per_1m_tokens,0.4,2.4,,,0.059829,0.358975,false,1000000,65536,true,true,79,2.64,non_reasoning,,,,,,,,
 alibaba-qwen,alibaba-qwen,qwen4-max,,,2026-11-16,false,CNY,per_1m_tokens,10,30,,,1.49573,4.487189,false,1000000,131072,true,true,83,3.12,,,,,,,,,
-alibaba-qwen,alibaba-qwen,qwen-audio-3.1-tts-plus,,tts,2026-10-21,false,CNY,per_10k_chars,1.4,,,,0.209402,,false,,,,,,,,,,1361.8,,,,,artificial-analysis
+alibaba-qwen,alibaba-qwen,qwen-audio-3.1-tts-plus,,tts,2026-10-21,false,CNY,per_10k_chars,1.4,,,,0.209402,,false,,,,,,,,,,1367,,,,,artificial-analysis
 alibaba-qwen,alibaba-qwen,qwen3.8-omni-flash,,,2026-09-18,false,CNY,per_1m_tokens,0.8,2.7,0.1,,0.119658,0.403847,false,1000000,131072,true,true,,,,,,,,,,,
-alibaba-qwen,alibaba-qwen,qwen-audio-3.0-tts-plus,,tts,2026-09-15,false,CNY,per_10k_chars,1.4,,,,0.209402,,false,,,,,,,,,,1265.3,,,,,artificial-analysis
+alibaba-qwen,alibaba-qwen,qwen-audio-3.0-tts-plus,,tts,2026-09-15,false,CNY,per_10k_chars,1.4,,,,0.209402,,false,,,,,,,,,,1267.1,,,,,artificial-analysis
 alibaba-qwen,alibaba-qwen,qwen3.8-max-0902,,,2026-09-02,false,CNY,per_1m_tokens,12,36,,,1.794876,5.384627,false,1000000,131072,true,true,,,,,,,,,,,
 alibaba-qwen,alibaba-qwen,qwen3.8-flash,,,2026-08-26,false,CNY,per_1m_tokens,0.8,2.7,,,0.119658,0.403847,false,1000000,128000,true,true,,,,,,,,,,,
 alibaba-qwen,alibaba-qwen,qwen3.8-27b,,,2026-08-14,false,CNY,per_1m_tokens,3,12,,,0.448719,1.794876,false,1024000,235929,true,true,60,4.57,non_reasoning,,,,,,,,
@@ -280,11 +280,11 @@ alibaba-qwen,alibaba-qwen,qwen3-livetranslate-flash-2025-12-01,,,2025-12-01,fals
 alibaba-qwen,alibaba-qwen,text-embedding-v4,,,2025-12,false,CNY,per_1m_tokens,0.5,,,,0.074786,,false,,,,,,,,,,,,,,,
 alibaba-qwen,alibaba-qwen,qwen-vl-ocr-2025-11-20,,,2025-11-20,false,CNY,per_1m_tokens,0.3,0.5,,,0.044872,0.074786,false,,,,,,,,,,,,,,,
 alibaba-qwen,alibaba-qwen,qwen3-omni-flash,,,2025-09-15,false,CNY,per_1m_tokens,1.8,6.9,,,0.269231,1.032053,false,65536,16384,true,true,,,,,,,,,,,
-alibaba-qwen,alibaba-qwen,qwen3-tts-flash,,tts,2025-09-15,false,CNY,per_10k_chars,0.8,,,,0.119658,,false,,,,,,,,634,56.9,941.8,,,,,artificial-analysis
-alibaba-qwen,alibaba-qwen,qwen3-tts-flash-realtime,,tts,2025-09-15,false,CNY,per_10k_chars,1,,,,0.149573,,false,,,,,,,,744.8,,,2.66,,,,coval
+alibaba-qwen,alibaba-qwen,qwen3-tts-flash,,tts,2025-09-15,false,CNY,per_10k_chars,0.8,,,,0.119658,,false,,,,,,,,634,56.6,944.6,,,,,artificial-analysis
+alibaba-qwen,alibaba-qwen,qwen3-tts-flash-realtime,,tts,2025-09-15,false,CNY,per_10k_chars,1,,,,0.149573,,false,,,,,,,,745.2,,,2.66,,,,coval
 alibaba-qwen,alibaba-qwen,qwen3-vl-plus,,,2025-09-15,false,CNY,per_1m_tokens,1,10,,,0.149573,1.49573,false,262144,32768,true,true,,,,,,,,,,,
 alibaba-qwen,alibaba-qwen,fun-asr,,asr,2025-08-25,false,CNY,per_second,0.00022,,,,0.00003291,,false,,,,,,,,,,,,,,,
-alibaba-qwen,alibaba-qwen,fun-asr-realtime,,asr,2025-08-25,false,CNY,per_second,0.00033,,,,0.00004936,,false,,,,,,,,,,,1.67,20.7,,,artificial-analysis
+alibaba-qwen,alibaba-qwen,fun-asr-realtime,,asr,2025-08-25,false,CNY,per_second,0.00033,,,,0.00004936,,false,,,,,,,,,,,1.67,20.6,,,artificial-analysis
 alibaba-qwen,alibaba-qwen,qwen2.5-vl-embedding,,,2025-08-20,false,CNY,per_1m_tokens,0.7,,,,0.104701,,false,,,,,,,,,,,,,,,
 alibaba-qwen,alibaba-qwen,qwen3-asr-flash,,asr,2025-08-20,false,CNY,per_second,0.00022,,,,0.00003291,,false,,,,,,,,,,,,,,,
 alibaba-qwen,alibaba-qwen,qwen3-asr-flash-filetrans,,asr,2025-08-20,false,CNY,per_second,0.00022,,,,0.00003291,,false,,,,,,,,,,,,,,,
@@ -436,14 +436,14 @@ minimax-cn,minimax-cn,MiniMax-M4,,,2026-12-03,false,CNY,per_1m_tokens,5,20,0.3,,
 minimax-cn,minimax-cn,MiniMax-M3.1-Flash,,,2026-10-19,false,CNY,per_1m_tokens,1,4,0.1,,0.149573,0.598292,false,1000000,524288,true,true,152,1.33,,,,,,,,,
 minimax-cn,minimax-cn,MiniMax-H3-Context-IR,,,2026-07-31,false,CNY,per_1m_tokens,5.8,23,,,0.867523,3.440178,false,,,,,,,,,,,,,,,
 minimax-cn,minimax-cn,MiniMax-M3,,,2026-05-31,false,CNY,per_1m_tokens,2.1,8.4,0.42,,0.314103,1.256413,false,1000000,512000,true,true,135,1.59,,,,,,,,,
-minimax-cn,minimax-cn,speech-2.8-hd,,tts,2026-02-14,false,CNY,per_10k_chars,3.5,,,,0.523505,,false,,,,,,,,463.8,110,1171.8,,,,,artificial-analysis
-minimax-cn,minimax-cn,speech-2.8-turbo,,tts,2026-02-14,false,CNY,per_10k_chars,2,,,,0.299146,,false,,,,,,,,428.2,109.3,1151.1,,,,,artificial-analysis
-minimax-cn,minimax-cn,speech-2.6-hd,,tts,2025-10-30,false,CNY,per_10k_chars,3.5,,,,0.523505,,false,,,,,,,,455.8,107.6,1124.7,,,,,artificial-analysis
-minimax-cn,minimax-cn,speech-2.6-turbo,,tts,2025-10-30,false,CNY,per_10k_chars,2,,,,0.299146,,false,,,,,,,,429.5,114.9,1127.8,,,,,artificial-analysis
-minimax-cn,minimax-cn,speech-02-hd,,tts,2025-03-31,false,CNY,per_10k_chars,3.5,,,,0.523505,,false,,,,,,,,448.5,98.6,1099.2,,,,,artificial-analysis
-minimax-cn,minimax-cn,speech-02-turbo,,tts,2025-03-31,false,CNY,per_10k_chars,2,,,,0.299146,,false,,,,,,,,409.4,109.8,1086.1,,,,,artificial-analysis
-minimax-cn,minimax-cn,speech-01-turbo,,tts,2025-01-20,false,CNY,per_10k_chars,2,,,,0.299146,,false,,,,,,,,617.9,96.5,1029.1,,,,,artificial-analysis
-minimax-cn,minimax-cn,speech-01-hd,,tts,2025-01-15,false,CNY,per_10k_chars,3.5,,,,0.523505,,false,,,,,,,,675.9,99.7,1072,,,,,artificial-analysis
+minimax-cn,minimax-cn,speech-2.8-hd,,tts,2026-02-14,false,CNY,per_10k_chars,3.5,,,,0.523505,,false,,,,,,,,463.8,105.8,1173.9,,,,,artificial-analysis
+minimax-cn,minimax-cn,speech-2.8-turbo,,tts,2026-02-14,false,CNY,per_10k_chars,2,,,,0.299146,,false,,,,,,,,428.2,110,1152.7,,,,,artificial-analysis
+minimax-cn,minimax-cn,speech-2.6-hd,,tts,2025-10-30,false,CNY,per_10k_chars,3.5,,,,0.523505,,false,,,,,,,,455.8,104.7,1126.4,,,,,artificial-analysis
+minimax-cn,minimax-cn,speech-2.6-turbo,,tts,2025-10-30,false,CNY,per_10k_chars,2,,,,0.299146,,false,,,,,,,,429.5,118.8,1128.9,,,,,artificial-analysis
+minimax-cn,minimax-cn,speech-02-hd,,tts,2025-03-31,false,CNY,per_10k_chars,3.5,,,,0.523505,,false,,,,,,,,448.5,98.6,1102.1,,,,,artificial-analysis
+minimax-cn,minimax-cn,speech-02-turbo,,tts,2025-03-31,false,CNY,per_10k_chars,2,,,,0.299146,,false,,,,,,,,409.4,109.8,1087.7,,,,,artificial-analysis
+minimax-cn,minimax-cn,speech-01-turbo,,tts,2025-01-20,false,CNY,per_10k_chars,2,,,,0.299146,,false,,,,,,,,617.9,100.3,1029.8,,,,,artificial-analysis
+minimax-cn,minimax-cn,speech-01-hd,,tts,2025-01-15,false,CNY,per_10k_chars,3.5,,,,0.523505,,false,,,,,,,,675.9,99.7,1074.7,,,,,artificial-analysis
 minimax-cn,minimax-cn,asr-1.0,,asr,,false,CNY,per_hour,2.5,,,,0.373932,,false,,,,,,,,,,,,,,,
 minimax-cn,minimax-cn,MiniMax-M4-Highspeed,,,,false,CNY,per_1m_tokens,10,40,0.6,,1.49573,5.982919,false,1000000,,,,,,,,,,,,,,
 minimax-cn,minimax-cn,MiniMax-M2.7,,,2026-03-18,true,CNY,per_1m_tokens,2.1,8.4,0.42,,0.314103,1.256413,false,196608,131072,true,true,,,,,,,,,,,
@@ -486,15 +486,15 @@ bytedance-ark,bytedance-ark,doubao-pro-4k,Doubao-Pro-4K,,2024-05-15,true,CNY,per
 bytedance-ark,bytedance-ark,seedasr-auc,豆包大模型录音文件识别（标准版）,asr,,true,CNY,per_hour,2.3,,,,0.344018,,false,,,,,,,,,,,,,,,
 bytedance-ark,bytedance-ark,seedasr-streaming,豆包大模型流式语音识别,asr,,true,CNY,per_hour,4.5,,,,0.673078,,false,,,,,,,,,,,,,,,
 bytedance-ark,bytedance-ark,ve-tts,豆包大模型语音合成,tts,,true,CNY,per_10k_chars,5,,,,0.747865,,false,,,,,,,,,,,,,,,
-mistral,mistral,voxtral-mini-transcribe-3-1,Voxtral Mini Transcribe 3.1,asr,2026-12-21,false,USD,per_minute,0.0035,,,,0.0035,,false,64000,,,,,,,,,,1.98,94.4,,,artificial-analysis
+mistral,mistral,voxtral-mini-transcribe-3-1,Voxtral Mini Transcribe 3.1,asr,2026-12-21,false,USD,per_minute,0.0035,,,,0.0035,,false,64000,,,,,,,,,,1.98,90.7,,,artificial-analysis
 mistral,mistral,voxtral-mini-transcribe-realtime-3-1,Voxtral Mini Transcribe Realtime 3.1,asr,2026-12-21,false,USD,per_minute,0.008,,,,0.008,,false,64000,,,,,,,,,,,,,,
-mistral,mistral,voxtral-mini-tts-3-1,Voxtral Mini TTS 3.1,tts,2026-12-21,false,USD,per_1m_chars,13,,,,13,,false,,,,,,,,,,1345.8,,,,,artificial-analysis
-mistral,mistral,voxtral-small-transcribe-3-1,Voxtral Small Transcribe 3.1,asr,2026-12-21,false,USD,per_minute,0.004,,,,0.004,,false,64000,,,,,,,,,,1.96,45.8,,,artificial-analysis
+mistral,mistral,voxtral-mini-tts-3-1,Voxtral Mini TTS 3.1,tts,2026-12-21,false,USD,per_1m_chars,13,,,,13,,false,,,,,,,,,,1348.7,,,,,artificial-analysis
+mistral,mistral,voxtral-small-transcribe-3-1,Voxtral Small Transcribe 3.1,asr,2026-12-21,false,USD,per_minute,0.004,,,,0.004,,false,64000,,,,,,,,,,1.96,45.1,,,artificial-analysis
 mistral,mistral,mistral-5-flash,Mistral 5 Flash,,2026-12-17,false,USD,per_1m_tokens,0.21,0.6,0.025,,0.21,0.6,false,1000000,256000,true,true,,,,,,,,,,,
 mistral,mistral,mistral-5-nano,Mistral 5 Nano,,2026-12-17,false,USD,per_1m_tokens,0.105,0.3,0.0125,,0.105,0.3,false,1000000,256000,true,true,,,,,,,,,,,
 mistral,mistral,voxtral-mini-transcribe-3-0,Voxtral Mini Transcribe 3,asr,2026-10-20,false,USD,per_minute,0.0035,,,,0.0035,,false,32000,,,,,,,,,,,,,,
 mistral,mistral,voxtral-mini-transcribe-realtime-3-0,Voxtral Mini Transcribe Realtime 3,asr,2026-10-20,false,USD,per_minute,0.008,,,,0.008,,false,,,,,,,,,,,3.32,,270.1,754.6,artificial-analysis
-mistral,mistral,voxtral-mini-tts-3-0,Voxtral Mini TTS 3,tts,2026-10-20,false,USD,per_1m_chars,13,,,,13,,false,,,,,,,,559,99.1,1210.9,,,,,artificial-analysis
+mistral,mistral,voxtral-mini-tts-3-0,Voxtral Mini TTS 3,tts,2026-10-20,false,USD,per_1m_chars,13,,,,13,,false,,,,,,,,559,96.7,1212.4,,,,,artificial-analysis
 mistral,mistral,voxtral-small-transcribe-3-0,Voxtral Small Transcribe 3,asr,2026-10-20,false,USD,per_minute,0.004,,,,0.004,,false,32000,,,,,,,,,,,,,,
 mistral,mistral,mistral-large-4,Mistral Large 4,,2026-10-05,false,USD,per_1m_tokens,0.7,2.1,0.07,,0.7,2.1,false,1000000,262144,true,true,110,1.91,high,,,,,,,,
 mistral,mistral,mistral-small-2603,Mistral Small 4,,2026-03-16,false,USD,per_1m_tokens,0.15,0.6,,,0.15,0.6,false,256000,209715,true,true,104,2.95,reasoning,,,,,,,,
@@ -567,16 +567,16 @@ tencent-hunyuan,tencent-hunyuan,hunyuan-standard-256K,混元 Standard 256K,,2024
 tencent-hunyuan,tencent-hunyuan,hunyuan-translation,混元 Translation,,,true,CNY,per_1m_tokens,1.2,3.6,,,0.179488,0.538463,false,,,,,,,,,,,,,,,
 tencent-hunyuan,tencent-hunyuan,hunyuan-translation-lite,混元 Translation Lite,,,true,CNY,per_1m_tokens,1,3,,,0.149573,0.448719,false,,,,,,,,,,,,,,,
 stepfun,stepfun,step-5,,,2026-11-30,false,CNY,per_1m_tokens,7,20,0.7,,1.047011,2.991459,false,1000000,64000,true,true,167,0.74,,,,,,,,,
-stepfun,stepfun,stepaudio-3-tts,,tts,2026-11-19,false,CNY,per_1m_chars,95,,,,14.209432,,false,,,,,,,,1393.4,83.9,1308.9,,,,,artificial-analysis
+stepfun,stepfun,stepaudio-3-tts,,tts,2026-11-19,false,CNY,per_1m_chars,95,,,,14.209432,,false,,,,,,,,1393.4,82.9,1310.9,,,,,artificial-analysis
 stepfun,stepfun,step-5-preview,,,2026-10-08,false,CNY,per_1m_tokens,7,20,0.7,,1.047011,2.991459,false,1000000,64000,true,true,168,0.74,,,,,,,,,
-stepfun,stepfun,stepaudio-3-asr,,asr,2026-09-14,false,CNY,per_hour,0.35,,,,0.052351,,false,,,,,,,,,,,2.46,80.8,,,artificial-analysis
-stepfun,stepfun,stepaudio-2.5-tts,,tts,2026-08-26,false,CNY,per_1m_chars,580,,,,86.752322,,false,,,,,,,,3103.4,40.5,1218.2,,,,,artificial-analysis
+stepfun,stepfun,stepaudio-3-asr,,asr,2026-09-14,false,CNY,per_hour,0.35,,,,0.052351,,false,,,,,,,,,,,2.46,81,,,artificial-analysis
+stepfun,stepfun,stepaudio-2.5-tts,,tts,2026-08-26,false,CNY,per_1m_chars,580,,,,86.752322,,false,,,,,,,,3103.4,40.5,1218.7,,,,,artificial-analysis
 stepfun,stepfun,step-3.7-flash,,,2026-05-28,false,CNY,per_1m_tokens,1.35,8.1,0.27,,0.201924,1.211541,false,256000,230400,true,true,158,2.32,,,,,,,,,
 stepfun,stepfun,step-audio-r1.5,,,2026-04-28,false,CNY,per_1m_tokens,10,105,2,,1.49573,15.705162,false,,,,,,,,,,,,,,,
 stepfun,stepfun,stepaudio-2.5-chat,,,2026-04,false,CNY,per_1m_tokens,13,32,3,,1.944449,4.786335,false,,,,,,,,,,,,,,,
 stepfun,stepfun,stepaudio-2.5-realtime,,,2026-04,false,CNY,per_1m_tokens,13,90,3,,1.944449,13.461567,false,,,,,,,,,,,,,,,
 stepfun,stepfun,step-3.5-flash-2603,,,2026-03,false,CNY,per_1m_tokens,0.7,2.1,0.14,,0.104701,0.314103,false,256000,256000,true,true,104,3.8,,,,,,,,,
-stepfun,stepfun,step-tts-2,,tts,2026-02-12,false,CNY,per_1m_chars,280,,,,41.880431,,false,,,,,,,,4020.6,35.8,1135.7,,,,,artificial-analysis
+stepfun,stepfun,step-tts-2,,tts,2026-02-12,false,CNY,per_1m_chars,280,,,,41.880431,,false,,,,,,,,4020.6,35.8,1138.6,,,,,artificial-analysis
 stepfun,stepfun,step-3.5-flash,,,2026-01-29,false,CNY,per_1m_tokens,0.7,2.1,0.14,,0.104701,0.314103,false,256000,256000,true,true,,,,,,,,,,,
 stepfun,stepfun,step-audio-2,,,2025-07,false,CNY,per_1m_tokens,10,70,2,,1.49573,10.470108,false,,,,,,,,,,,,,,,
 stepfun,stepfun,step-1o-audio,,,2025-02,false,CNY,per_1m_tokens,25,60,5,,3.739324,8.974378,false,,,,,,,,,,,,,,,
@@ -629,43 +629,43 @@ cohere,cohere,embed-english-v3.0,Embed English v3.0,,2023-11-02,true,USD,per_1m_
 cohere,cohere,embed-multilingual-v3.0,Embed Multilingual v3.0,,2023-11-02,true,USD,per_1m_tokens,0.1,,,,0.1,,false,,,,,,,,,,,,,,,
 elevenlabs,elevenlabs,scribe_v3,Scribe v3,asr,2026-11-10,false,USD,per_hour,0.2,,,,0.2,,false,,,,,,,,,,,1.87,107.5,,,artificial-analysis
 elevenlabs,elevenlabs,scribe_v3_live,Scribe v3 Live,asr,2026-11-10,false,USD,per_hour,0.22,,,,0.22,,false,,,,,,,,,,,2.66,,72.4,81.2,artificial-analysis
-elevenlabs,elevenlabs,eleven_v4,Eleven v4,tts,2026-09-28,false,USD,per_1k_chars,0.08,,,,0.08,,false,,,,,,,,657,60.6,1342.1,,,,,artificial-analysis
-elevenlabs,elevenlabs,eleven_v4_turbo,Eleven v4 Turbo,tts,2026-09-28,false,USD,per_1k_chars,0.04,,,,0.04,,false,,,,,,,,173.1,122.4,1343.3,1.53,,,,artificial-analysis
-elevenlabs,elevenlabs,eleven_v3,Eleven v3,tts,2026-02-02,false,USD,per_1k_chars,0.08,,,,0.08,,false,,,,,,,,431.1,60.1,1198.5,,,,,artificial-analysis
-elevenlabs,elevenlabs,scribe_v2,Scribe v2,asr,2026-01-09,false,USD,per_hour,0.2,,,,0.2,,false,,,,,,,,,,,2.11,100.1,,,artificial-analysis
-elevenlabs,elevenlabs,eleven_flash_v2_5,Eleven Flash v2.5,tts,2024-12-18,false,USD,per_1k_chars,0.04,,,,0.04,,false,,,,,,,,155.3,728.7,1074.4,1.71,,,,artificial-analysis
-elevenlabs,elevenlabs,eleven_multilingual_v2,Eleven Multilingual v2,tts,2023-08-22,false,USD,per_1k_chars,0.08,,,,0.08,,false,,,,,,,,694.7,216.4,1090.6,,,,,artificial-analysis
+elevenlabs,elevenlabs,eleven_v4,Eleven v4,tts,2026-09-28,false,USD,per_1k_chars,0.08,,,,0.08,,false,,,,,,,,657,60.4,1344.1,,,,,artificial-analysis
+elevenlabs,elevenlabs,eleven_v4_turbo,Eleven v4 Turbo,tts,2026-09-28,false,USD,per_1k_chars,0.04,,,,0.04,,false,,,,,,,,173.1,125.2,1344.6,1.53,,,,artificial-analysis
+elevenlabs,elevenlabs,eleven_v3,Eleven v3,tts,2026-02-02,false,USD,per_1k_chars,0.08,,,,0.08,,false,,,,,,,,431.1,60.6,1201.3,,,,,artificial-analysis
+elevenlabs,elevenlabs,scribe_v2,Scribe v2,asr,2026-01-09,false,USD,per_hour,0.2,,,,0.2,,false,,,,,,,,,,,2.11,97.5,,,artificial-analysis
+elevenlabs,elevenlabs,eleven_flash_v2_5,Eleven Flash v2.5,tts,2024-12-18,false,USD,per_1k_chars,0.04,,,,0.04,,false,,,,,,,,155.3,714.1,1074.9,1.71,,,,artificial-analysis
+elevenlabs,elevenlabs,eleven_multilingual_v2,Eleven Multilingual v2,tts,2023-08-22,false,USD,per_1k_chars,0.08,,,,0.08,,false,,,,,,,,694.7,209.3,1093,,,,,artificial-analysis
 elevenlabs,elevenlabs,eleven_v3_conversational,Eleven v3 Conversational,tts,,false,USD,per_1k_chars,0.04,,,,0.04,,false,,,,,,,,,,,,,,,
 elevenlabs,elevenlabs,scribe_v2_medical,Scribe v2 Medical,asr,,false,USD,per_hour,0.2,,,,0.2,,false,,,,,,,,,,,,,,,
 elevenlabs,elevenlabs,scribe_v2_realtime,Scribe v2 Realtime,asr,,false,USD,per_hour,0.22,,,,0.22,,false,,,,,,,,,,,3.29,,30.3,30.9,artificial-analysis
-deepgram,deepgram,flux-tts,Flux TTS,tts,2026-08-12,false,USD,per_1k_chars,0.045,,,,0.045,,false,,,,,,,,294.2,22.5,1046.6,1.65,,,,artificial-analysis
+deepgram,deepgram,flux-tts,Flux TTS,tts,2026-08-12,false,USD,per_1k_chars,0.045,,,,0.045,,false,,,,,,,,294.2,23.3,1048.7,1.65,,,,artificial-analysis
 deepgram,deepgram,nova-3,Nova-3 Monolingual,asr,2025-02-12,false,USD,per_minute,0.0043,,,,0.0043,,false,,,,,,,,,,,3.31,592.9,,,artificial-analysis
 deepgram,deepgram,aura-1,Aura-1,tts,,false,USD,per_1k_chars,0.015,,,,0.015,,false,,,,,,,,,,,,,,,
-deepgram,deepgram,aura-2,Aura-2,tts,,false,USD,per_1k_chars,0.03,,,,0.03,,false,,,,,,,,261.7,,,1.71,,,,coval
+deepgram,deepgram,aura-2,Aura-2,tts,,false,USD,per_1k_chars,0.03,,,,0.03,,false,,,,,,,,273.7,,,1.71,,,,coval
 deepgram,deepgram,flux-general-en,Flux STT English,asr,,false,USD,per_minute,0.0065,,,,0.0065,,false,,,,,,,,,,,5.72,,43.8,45.1,artificial-analysis
-deepgram,deepgram,flux-general-multi,Flux STT Multilingual,asr,,false,USD,per_minute,0.0078,,,,0.0078,,false,,,,,,,,,,,8.96,,492.6,146.6,coval
+deepgram,deepgram,flux-general-multi,Flux STT Multilingual,asr,,false,USD,per_minute,0.0078,,,,0.0078,,false,,,,,,,,,,,8.96,,492.8,146.6,coval
 deepgram,deepgram,nova-3-multilingual,Nova-3 Multilingual,asr,,false,USD,per_minute,0.0052,,,,0.0052,,false,,,,,,,,,,,,,,,
 deepgram,deepgram,nova-3-multilingual-streaming,Nova-3 Multilingual (Streaming),asr,,false,USD,per_minute,0.0058,,,,0.0058,,false,,,,,,,,,,,,,,,
 deepgram,deepgram,nova-3-streaming,Nova-3 Monolingual (Streaming),asr,,false,USD,per_minute,0.0048,,,,0.0048,,false,,,,,,,,,,,4.19,,63.7,68.8,artificial-analysis
-assemblyai,assemblyai,assemblyai-tts-1-1,AssemblyAI-TTS-1.1,tts,2026-12-09,false,USD,per_1m_chars,15,,,,15,,false,,,,,,,,200.1,,1111.5,1.47,,,,artificial-analysis
-assemblyai,assemblyai,assemblyai-stt-3-7,AssemblyAI-STT-3.7,asr,2026-11-18,false,USD,per_hour,0.21,,,,0.21,,false,,,,,,,,,,,2.44,118.6,,,artificial-analysis
+assemblyai,assemblyai,assemblyai-tts-1-1,AssemblyAI-TTS-1.1,tts,2026-12-09,false,USD,per_1m_chars,15,,,,15,,false,,,,,,,,202.2,,1114,1.47,,,,artificial-analysis
+assemblyai,assemblyai,assemblyai-stt-3-7,AssemblyAI-STT-3.7,asr,2026-11-18,false,USD,per_hour,0.21,,,,0.21,,false,,,,,,,,,,,2.44,114.5,,,artificial-analysis
 assemblyai,assemblyai,assemblyai-stt-3-7-realtime-agent,AssemblyAI-STT-3.7-Realtime-Agent,asr,2026-11-18,false,USD,per_hour,0.45,,,,0.45,,false,,,,,,,,,,,3.03,,99.6,101.3,artificial-analysis
-assemblyai,assemblyai,assemblyai-tts-1,AssemblyAI-TTS-1,tts,2026-10-27,false,USD,per_1m_chars,15,,,,15,,false,,,,,,,,216.5,169.4,1204.8,1.58,,,,artificial-analysis
+assemblyai,assemblyai,assemblyai-tts-1,AssemblyAI-TTS-1,tts,2026-10-27,false,USD,per_1m_chars,15,,,,15,,false,,,,,,,,216.5,173.1,1207.8,1.58,,,,artificial-analysis
 assemblyai,assemblyai,assemblyai-stt-3-7-realtime,AssemblyAI-STT-3.7-Realtime,asr,,false,USD,per_hour,0.3,,,,0.3,,false,,,,,,,,,,,,,,,
 assemblyai,assemblyai,universal-2,Universal-2,asr,,false,USD,per_hour,0.15,,,,0.15,,false,,,,,,,,,,,,,,,
 assemblyai,assemblyai,universal-3-6-pro,Universal-3.6 Pro Realtime,asr,2026-09-29,true,USD,per_hour,0.45,,,,0.45,,false,,,,,,,,,,,3.38,,187.7,191.7,artificial-analysis
-assemblyai,assemblyai,universal-3-5-pro,Universal-3.5 Pro,asr,,true,USD,per_hour,0.21,,,,0.21,,false,,,,,,,,,,,1.7,,518.3,116,coval
-assemblyai,assemblyai,universal-streaming-english,Universal-Streaming English,asr,,true,USD,per_hour,0.15,,,,0.15,,false,,,,,,,,,,,6.4,,901.4,,coval
+assemblyai,assemblyai,universal-3-5-pro,Universal-3.5 Pro,asr,,true,USD,per_hour,0.21,,,,0.21,,false,,,,,,,,,,,1.7,,518.3,115.8,coval
+assemblyai,assemblyai,universal-streaming-english,Universal-Streaming English,asr,,true,USD,per_hour,0.15,,,,0.15,,false,,,,,,,,,,,6.4,,900.9,,coval
 assemblyai,assemblyai,universal-streaming-multilingual,Universal-Streaming Multilingual,asr,,true,USD,per_hour,0.15,,,,0.15,,false,,,,,,,,,,,,,,,
-fish-audio,fish-audio,s3-pro,,tts,2026-12-02,false,USD,per_1m_utf8_bytes,15,,,,15,,false,,,,,,,,,,1345.2,,,,,artificial-analysis
-fish-audio,fish-audio,drama-3,,tts,2026-10-29,false,USD,per_1m_utf8_bytes,50,,,,50,,false,,,,,,,,251.2,93.7,1281.4,,,,,artificial-analysis
-fish-audio,fish-audio,s2.1-pro,,tts,2026-10-14,false,USD,per_1m_utf8_bytes,15,,,,15,,false,,,,,,,,249.5,78.9,1178.2,1.41,,,,artificial-analysis
-fish-audio,fish-audio,s2-pro,,tts,2026-03-10,false,USD,per_1m_utf8_bytes,15,,,,15,,false,,,,,,,,178,132.2,1101.2,,,,,artificial-analysis
+fish-audio,fish-audio,s3-pro,,tts,2026-12-02,false,USD,per_1m_utf8_bytes,15,,,,15,,false,,,,,,,,,,1346.5,,,,,artificial-analysis
+fish-audio,fish-audio,drama-3,,tts,2026-10-29,false,USD,per_1m_utf8_bytes,50,,,,50,,false,,,,,,,,251.2,91.5,1285.4,,,,,artificial-analysis
+fish-audio,fish-audio,s2.1-pro,,tts,2026-10-14,false,USD,per_1m_utf8_bytes,15,,,,15,,false,,,,,,,,249.5,78.9,1179,1.41,,,,artificial-analysis
+fish-audio,fish-audio,s2-pro,,tts,2026-03-10,false,USD,per_1m_utf8_bytes,15,,,,15,,false,,,,,,,,178,132.2,1101.9,,,,,artificial-analysis
 fish-audio,fish-audio,transcribe-1-pro,,asr,,false,USD,per_hour,0.36,,,,0.36,,false,,,,,,,,,,,,,,,
 fish-audio,fish-audio,transcribe-2-pro,,asr,,false,USD,per_hour,0.06,,,,0.06,,false,,,,,,,,,,,,,,,
 fish-audio,fish-audio,transcribe-stream-1,,asr,,false,USD,per_hour,0.36,,,,0.36,,false,,,,,,,,,,,,,,,
 fish-audio,fish-audio,transcribe-stream-2,,asr,,false,USD,per_hour,0.12,,,,0.12,,false,,,,,,,,,,,,,,,
-fish-audio,fish-audio,s1,,tts,2025-06-03,true,USD,per_1m_utf8_bytes,15,,,,15,,false,,,,,,,,,71,1092.9,,,,,artificial-analysis
+fish-audio,fish-audio,s1,,tts,2025-06-03,true,USD,per_1m_utf8_bytes,15,,,,15,,false,,,,,,,,,71,1093.1,,,,,artificial-analysis
 fish-audio,fish-audio,transcribe-1,,asr,,true,USD,per_hour,0.36,,,,0.36,,false,,,,,,,,,,,,,,,
 perplexity,perplexity,pplx-decider-flash-v1.3,,,2026-11,false,USD,per_1m_tokens,0.01,0,,,0.01,0,false,,,,,,,,,,,,,,,
 perplexity,perplexity,pplx-decider-v1.3,,,2026-11,false,USD,per_1m_tokens,0.02,0,,,0.02,0,false,,,,,,,,,,,,,,,

@@ -6,7 +6,7 @@
     "rate": "6.6857",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-28T04:09:12Z",
+  "generated_at": "2026-12-28T08:43:58Z",
   "models": [
     {
       "basis": "official",
@@ -17,7 +17,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.045",
-        "observed_at": "2026-12-28T04:07:55.774498771Z",
+        "observed_at": "2026-12-28T08:42:21.922137909Z",
         "per_1m_chars": "45",
         "unit": "per_1k_chars",
         "usd": {
@@ -31,20 +31,20 @@
       "speech_performance": {
         "aa_name": "Flux TTS, Deepgram",
         "aa_slug": "deepgram_flux",
-        "chars_per_second": 22.5,
-        "checked_at": "2026-12-28T04:09:10.772819493Z",
+        "chars_per_second": 23.3,
+        "checked_at": "2026-12-28T08:43:56.369576952Z",
         "coval": {
           "coval_model": "deepgram/flux-haley-en",
-          "sample_count": 48,
+          "sample_count": 47,
           "ttfa_leading_silence_ms": 61,
-          "ttfa_ms": 219.8,
-          "ttfa_p90_ms": 259.5,
-          "ttfa_roundtrip_ms": 158.8,
+          "ttfa_ms": 209.2,
+          "ttfa_p90_ms": 253.2,
+          "ttfa_roundtrip_ms": 148.2,
           "wer_percent": 1.65
         },
-        "elo": 1046.6,
-        "elo_ci_lower": 1034.6,
-        "elo_ci_upper": 1058.6,
+        "elo": 1048.7,
+        "elo_ci_lower": 1036.7,
+        "elo_ci_upper": 1060.7,
         "energy_onset_offset_ms": 55,
         "first_audio_chunk_ms": 236.3,
         "generation_time_seconds": 1.34,
@@ -70,7 +70,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.0043",
-        "observed_at": "2026-12-28T04:07:55.753111069Z",
+        "observed_at": "2026-12-28T08:42:21.920534149Z",
         "per_hour": "0.258",
         "unit": "per_minute",
         "usd": {
@@ -83,7 +83,7 @@
       "source_id": "deepgram",
       "speech_performance": {
         "aa_name": "Nova-3",
-        "checked_at": "2026-12-28T04:09:10.772819493Z",
+        "checked_at": "2026-12-28T04:05:25.9539456Z",
         "latency_source": "artificial-analysis",
         "mode": "offline",
         "source": "artificial-analysis",
@@ -103,7 +103,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.015",
-        "observed_at": "2026-12-28T04:07:55.775686014Z",
+        "observed_at": "2026-12-28T08:42:21.922465203Z",
         "per_1m_chars": "15",
         "unit": "per_1k_chars",
         "usd": {
@@ -123,7 +123,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.03",
-        "observed_at": "2026-12-28T04:07:55.775181282Z",
+        "observed_at": "2026-12-28T08:42:21.922311712Z",
         "per_1m_chars": "30",
         "unit": "per_1k_chars",
         "usd": {
@@ -134,24 +134,24 @@
       "publisher": "deepgram",
       "source_id": "deepgram",
       "speech_performance": {
-        "checked_at": "2026-12-28T04:09:10.772819493Z",
+        "checked_at": "2026-12-28T08:43:56.369576952Z",
         "coval": {
           "coval_model": "deepgram/aura-2-thalia-en",
-          "sample_count": 48,
-          "ttfa_leading_silence_ms": 118,
-          "ttfa_ms": 261.7,
-          "ttfa_p90_ms": 426.1,
-          "ttfa_roundtrip_ms": 144.5,
+          "sample_count": 47,
+          "ttfa_leading_silence_ms": 124,
+          "ttfa_ms": 273.7,
+          "ttfa_p90_ms": 439.8,
+          "ttfa_roundtrip_ms": 142.3,
           "wer_percent": 1.71
         },
         "latency_source": "coval",
-        "sample_count": 48,
+        "sample_count": 47,
         "source": "coval",
         "sources": [
           "coval"
         ],
-        "ttfa_ms": 261.7,
-        "ttfa_p90_ms": 426.1,
+        "ttfa_ms": 273.7,
+        "ttfa_p90_ms": 439.8,
         "wer_percent": 1.71
       }
     },
@@ -164,7 +164,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.0065",
-        "observed_at": "2026-12-28T04:07:55.751892004Z",
+        "observed_at": "2026-12-28T08:42:21.915268811Z",
         "per_hour": "0.39",
         "unit": "per_minute",
         "usd": {
@@ -176,10 +176,10 @@
       "source_id": "deepgram",
       "speech_performance": {
         "aa_name": "Deepgram Flux",
-        "checked_at": "2026-12-28T04:09:10.772819493Z",
+        "checked_at": "2026-12-28T08:43:56.369576952Z",
         "coval": {
           "coval_model": "deepgram/flux-general-en",
-          "final_latency_ms": 140.3,
+          "final_latency_ms": 140.5,
           "final_latency_p90_ms": 146.8,
           "mode": "streaming",
           "sample_count": 48,
@@ -208,7 +208,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.0078",
-        "observed_at": "2026-12-28T04:07:55.752234231Z",
+        "observed_at": "2026-12-28T08:42:21.91973035Z",
         "per_hour": "0.468",
         "unit": "per_minute",
         "usd": {
@@ -219,15 +219,15 @@
       "publisher": "deepgram",
       "source_id": "deepgram",
       "speech_performance": {
-        "checked_at": "2026-12-28T04:09:10.772819493Z",
+        "checked_at": "2026-12-28T08:43:56.369576952Z",
         "coval": {
           "coval_model": "deepgram/flux-general-multi",
           "final_latency_ms": 146.6,
-          "final_latency_p90_ms": 150.9,
+          "final_latency_p90_ms": 150.8,
           "mode": "streaming",
           "sample_count": 48,
           "streaming_wer_percent": 8.96,
-          "ttfp_ms": 492.6
+          "ttfp_ms": 492.8
         },
         "final_latency_ms": 146.6,
         "latency_source": "coval",
@@ -238,7 +238,7 @@
           "coval"
         ],
         "streaming_wer_percent": 8.96,
-        "ttfp_ms": 492.6
+        "ttfp_ms": 492.8
       }
     },
     {
@@ -250,7 +250,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.0052",
-        "observed_at": "2026-12-28T04:07:55.753352767Z",
+        "observed_at": "2026-12-28T08:42:21.921260205Z",
         "per_hour": "0.312",
         "unit": "per_minute",
         "usd": {
@@ -270,7 +270,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.0058",
-        "observed_at": "2026-12-28T04:07:55.752836132Z",
+        "observed_at": "2026-12-28T08:42:21.920102331Z",
         "per_hour": "0.348",
         "unit": "per_minute",
         "usd": {
@@ -290,7 +290,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.0048",
-        "observed_at": "2026-12-28T04:07:55.752622997Z",
+        "observed_at": "2026-12-28T08:42:21.919952886Z",
         "per_hour": "0.288",
         "unit": "per_minute",
         "usd": {
@@ -302,15 +302,15 @@
       "source_id": "deepgram",
       "speech_performance": {
         "aa_name": "Deepgram Nova-3 Realtime",
-        "checked_at": "2026-12-28T04:09:10.772819493Z",
+        "checked_at": "2026-12-28T08:43:56.369576952Z",
         "coval": {
           "coval_model": "deepgram/nova-3",
-          "final_latency_ms": 78,
-          "final_latency_p90_ms": 98.8,
+          "final_latency_ms": 74.2,
+          "final_latency_p90_ms": 99.3,
           "mode": "streaming",
           "sample_count": 48,
           "streaming_wer_percent": 5.34,
-          "ttfp_ms": 957.5
+          "ttfp_ms": 955.6
         },
         "final_latency_ms": 68.8,
         "latency_source": "artificial-analysis",

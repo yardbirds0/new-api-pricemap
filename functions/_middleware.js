@@ -6,6 +6,12 @@ function classifyFeed(pathname, method, status) {
     pathname === "/api/v1/meta.json" ||
     pathname === "/api/v1/models.json" ||
     pathname === "/api/v1/models-active.json" ||
+    pathname === "/api/v1/llm.json" ||
+    pathname === "/api/v1/llm-active.json" ||
+    pathname === "/api/v1/asr.json" ||
+    pathname === "/api/v1/asr-active.json" ||
+    pathname === "/api/v1/tts.json" ||
+    pathname === "/api/v1/tts-active.json" ||
     pathname === "/api/v1/channels.json" ||
     pathname === "/api/v1/calendars.json" ||
     pathname === "/api/v1/pricing.csv" ||

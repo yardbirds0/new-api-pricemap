@@ -21,12 +21,15 @@ PriceMap 通过 GitHub Actions 每天定时（UTC 19:23 / 北京时间 03:23，�
 | 路径 | 用途 | 说明 |
 | --- | --- | --- |
 | `/api/v1/meta.json` | 索引与增量校验 | 构建时间、汇率、厂商分片清单、每个文件的 `sha256` 与字节数、同步状态 |
-| `/api/v1/models.json` | 全量官方模型 | 全部原厂模型（含 `legacy: true` 历史归档型号），含定价、分时、规格与性能 |
-| `/api/v1/models-active.json` | 仅在售官方模型 | 排除已下架历史旧模型，适合线上系统直接消费 |
-| `/api/v1/vendors/{vendor}.json` | 按原厂分片 | 例如 `openai.json`、`anthropic.json`、`google-gemini.json`、`deepseek.json` |
-| `/api/v1/channels.json` | 渠道与集合商参考价 | OpenRouter、SiliconFlow 等第三方渠道报价（`basis: "channel"`），与官方价严格分离 |
+| `/api/v1/models.json` | 全量官方模型 | 全部原厂模型（含 LLM + ASR + TTS 及 `legacy: true` 历史归档型号），含定价、分时、规格与性能 |
+| `/api/v1/models-active.json` | 仅在售官方模型 | 排除已下架历史旧模型（含 LLM + ASR + TTS），适合全量系统直接消费 |
+| `/api/v1/llm.json` / `/api/v1/llm-active.json` | 纯大模型 LLM 专用 | 仅包含非语音大模型（已排除 `asr` / `tts`），无需消费方再按模态过滤 |
+| `/api/v1/asr.json` / `/api/v1/asr-active.json` | 语音识别 ASR 专用 | `asr-active.json` 仅含在售官方 ASR；`asr.json` 包含全量官方 ASR（`models`）与严格隔离的第三方渠道 ASR（`channels`），含 `speech_performance` |
+| `/api/v1/tts.json` / `/api/v1/tts-active.json` | 语音合成 TTS 专用 | `tts-active.json` 仅含在售官方 TTS；`tts.json` 包含全量官方 TTS（`models`）与严格隔离的第三方渠道 TTS（`channels`），含 `speech_performance` |
+| `/api/v1/vendors/{vendor}.json` | 按原厂分片 | 例如 `openai.json`、`anthropic.json`、`elevenlabs.json`、`deepgram.json`、`assemblyai.json` |
+| `/api/v1/channels.json` | 渠道与集合商参考价 | OpenRouter、SiliconFlow、Together 等第三方渠道报价（`basis: "channel"`），与官方价严格分离 |
 | `/api/v1/calendars.json` | 公开节假日日历 | 例如 `cn-public-holidays`，配合 `schedule.exclude_holidays` 使用 |
-| `/api/v1/pricing.csv` | CSV 价格与规格表 | 可直接用 Excel / Pandas / SQL 导入 |
+| `/api/v1/pricing.csv` | CSV 价格与规格表 | 含 LLM 与 ASR/TTS 价格、规格及语音实测列，可直接用 Excel / Pandas / SQL 导入 |
 | `/PRICING.md` | Markdown 速查文档 | 适合直接阅读或喂给 LLM / RAG / Agent |
 
 ### 数据约定
@@ -104,8 +107,14 @@ PriceMap 通过 GitHub Actions 每天定时（UTC 19:23 / 北京时间 03:23，�
 # 1. 仅拉取 2KB 索引查看最新构建时间与文件哈希
 curl -s https://price.498756.xyz/api/v1/meta.json
 
-# 2. 仅拉取 OpenAI 官方模型
+# 2. 按模态拉取：纯 LLM / 语音识别 ASR / 语音合成 TTS
+curl -s https://price.498756.xyz/api/v1/llm-active.json
+curl -s https://price.498756.xyz/api/v1/asr-active.json
+curl -s https://price.498756.xyz/api/v1/tts-active.json
+
+# 3. 仅拉取单厂商分片（如 OpenAI / ElevenLabs）
 curl -s https://price.498756.xyz/api/v1/vendors/openai.json
+curl -s https://price.498756.xyz/api/v1/vendors/elevenlabs.json
 ```
 
 #### Python（使用 `Decimal` 精确计费）
