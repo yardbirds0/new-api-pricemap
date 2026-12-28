@@ -692,7 +692,7 @@ func parseOpenRouterEndpointsResponse(body []byte) ([]openRouterEndpointStats, e
 // Requires an OPENROUTER_API_KEY (free account key works); gracefully skips when empty.
 // Never persists or leaks apiKey into evidence, SQLite, logs, or exported files.
 func (a *App) SyncOpenRouterTelemetry(ctx context.Context, apiKey string) Object {
-	return a.syncOpenRouterTelemetryWithBaseURL(ctx, defaultOpenRouterAPIBaseURL, apiKey, 250)
+	return a.syncOpenRouterTelemetryWithBaseURL(ctx, defaultOpenRouterAPIBaseURL, apiKey, 500)
 }
 
 func (a *App) syncOpenRouterTelemetryWithBaseURL(ctx context.Context, baseURL, apiKey string, maxSlugs int) Object {
@@ -706,7 +706,7 @@ func (a *App) syncOpenRouterTelemetryWithBaseURL(ctx context.Context, baseURL, a
 		return Object{"status": "error", "error": "invalid OpenRouter API base URL"}
 	}
 	if maxSlugs <= 0 {
-		maxSlugs = 250
+		maxSlugs = 500
 	}
 
 	models, err := a.store.List("models")
@@ -795,6 +795,10 @@ func (a *App) syncOpenRouterTelemetryWithBaseURL(ctx context.Context, baseURL, a
 		if hasAAPerf(m) {
 			continue
 		}
+		isLegacy := boolean(m.Data, "legacy") || strings.EqualFold(str(m.Data, "status"), "legacy")
+		if isLegacy {
+			continue
+		}
 		if sid == "openrouter" {
 			if strings.Contains(oid, "/") && !strings.HasSuffix(oid, ":free") {
 				addTarget(oid, 3, m)
@@ -806,10 +810,6 @@ func (a *App) syncOpenRouterTelemetryWithBaseURL(ctx context.Context, baseURL, a
 			pub = sid
 		}
 		isChannel := isPureAggregatorSource(sid) || strings.EqualFold(str(m.Data, "basis"), "channel")
-		isLegacy := boolean(m.Data, "legacy") || strings.EqualFold(str(m.Data, "status"), "legacy")
-		if isLegacy {
-			continue
-		}
 
 		// Find matching OpenRouter {author}/{slug}
 		orSlug := ""
