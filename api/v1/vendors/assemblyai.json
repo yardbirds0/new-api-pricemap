@@ -6,7 +6,7 @@
     "rate": "6.6857",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-28T03:28:09Z",
+  "generated_at": "2026-12-28T04:09:12Z",
   "models": [
     {
       "basis": "official",
@@ -17,7 +17,7 @@
       "pricing": {
         "currency": "USD",
         "input": "15",
-        "observed_at": "2026-12-28T03:27:08.276472864Z",
+        "observed_at": "2026-12-28T04:07:54.594856445Z",
         "per_1m_chars": "15",
         "unit": "per_1m_chars",
         "usd": {
@@ -27,28 +27,34 @@
       },
       "publisher": "assemblyai",
       "released_at": "2026-12-09",
-      "source_id": "assemblyai"
-    },
-    {
-      "basis": "official",
-      "display_name": "AssemblyAI-TTS-1",
-      "id": "assemblyai-tts-1",
-      "legacy": false,
-      "model_type": "tts",
-      "pricing": {
-        "currency": "USD",
-        "input": "15",
-        "observed_at": "2026-12-28T03:27:08.277213896Z",
-        "per_1m_chars": "15",
-        "unit": "per_1m_chars",
-        "usd": {
-          "input": "15",
-          "per_1m_chars": "15"
-        }
-      },
-      "publisher": "assemblyai",
-      "released_at": "2026-10-27",
-      "source_id": "assemblyai"
+      "source_id": "assemblyai",
+      "speech_performance": {
+        "aa_name": "AssemblyAI-TTS-1.1, AssemblyAI",
+        "aa_slug": "assemblyai_assemblyai-tts-1-1",
+        "checked_at": "2026-12-28T04:09:10.772819493Z",
+        "coval": {
+          "coval_model": "assemblyai/assemblyai-tts-1-1",
+          "sample_count": 48,
+          "ttfa_leading_silence_ms": 123,
+          "ttfa_ms": 200.1,
+          "ttfa_p90_ms": 226,
+          "ttfa_roundtrip_ms": 76.1,
+          "wer_percent": 1.47
+        },
+        "elo": 1111.5,
+        "elo_ci_lower": 1097.5,
+        "elo_ci_upper": 1125.5,
+        "latency_source": "coval",
+        "sample_count": 48,
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis",
+          "coval"
+        ],
+        "ttfa_ms": 200.1,
+        "ttfa_p90_ms": 226,
+        "wer_percent": 1.47
+      }
     },
     {
       "basis": "official",
@@ -59,7 +65,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.21",
-        "observed_at": "2026-12-28T03:27:08.202666148Z",
+        "observed_at": "2026-12-28T04:07:54.586868528Z",
         "per_hour": "0.21",
         "unit": "per_hour",
         "usd": {
@@ -68,27 +74,20 @@
         }
       },
       "publisher": "assemblyai",
-      "source_id": "assemblyai"
-    },
-    {
-      "basis": "official",
-      "display_name": "AssemblyAI-STT-3.7-Realtime",
-      "id": "assemblyai-stt-3-7-realtime",
-      "legacy": false,
-      "model_type": "asr",
-      "pricing": {
-        "currency": "USD",
-        "input": "0.3",
-        "observed_at": "2026-12-28T03:27:08.208795482Z",
-        "per_hour": "0.3",
-        "unit": "per_hour",
-        "usd": {
-          "input": "0.3",
-          "per_hour": "0.3"
-        }
-      },
-      "publisher": "assemblyai",
-      "source_id": "assemblyai"
+      "released_at": "2026-11-18",
+      "source_id": "assemblyai",
+      "speech_performance": {
+        "aa_name": "AssemblyAI-STT-3.7",
+        "checked_at": "2026-12-28T04:09:10.772819493Z",
+        "latency_source": "artificial-analysis",
+        "mode": "offline",
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis"
+        ],
+        "speed_factor": 118.6,
+        "wer_percent": 2.44
+      }
     },
     {
       "basis": "official",
@@ -99,12 +98,110 @@
       "pricing": {
         "currency": "USD",
         "input": "0.45",
-        "observed_at": "2026-12-28T03:27:08.211631278Z",
+        "observed_at": "2026-12-28T04:07:54.593495767Z",
         "per_hour": "0.45",
         "unit": "per_hour",
         "usd": {
           "input": "0.45",
           "per_hour": "0.45"
+        }
+      },
+      "publisher": "assemblyai",
+      "released_at": "2026-11-18",
+      "source_id": "assemblyai",
+      "speech_performance": {
+        "aa_name": "AssemblyAI-STT-3.7-Realtime-Agent",
+        "checked_at": "2026-12-28T04:09:10.772819493Z",
+        "coval": {
+          "coval_model": "assemblyai/stt-3.7-realtime-agent",
+          "final_latency_ms": 48.1,
+          "final_latency_p90_ms": 56.7,
+          "mode": "streaming",
+          "sample_count": 48,
+          "streaming_wer_percent": 1.44,
+          "ttfp_ms": 428
+        },
+        "final_latency_ms": 101.3,
+        "latency_source": "artificial-analysis",
+        "mode": "streaming",
+        "sample_count": 48,
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis",
+          "coval"
+        ],
+        "streaming_wer_percent": 3.03,
+        "ttfp_ms": 99.6
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "AssemblyAI-TTS-1",
+      "id": "assemblyai-tts-1",
+      "legacy": false,
+      "model_type": "tts",
+      "pricing": {
+        "currency": "USD",
+        "input": "15",
+        "observed_at": "2026-12-28T04:07:54.595215064Z",
+        "per_1m_chars": "15",
+        "unit": "per_1m_chars",
+        "usd": {
+          "input": "15",
+          "per_1m_chars": "15"
+        }
+      },
+      "publisher": "assemblyai",
+      "released_at": "2026-10-27",
+      "source_id": "assemblyai",
+      "speech_performance": {
+        "aa_name": "AssemblyAI-TTS-1, AssemblyAI",
+        "aa_slug": "assemblyai_assemblyai-tts-1",
+        "chars_per_second": 169.4,
+        "checked_at": "2026-12-28T04:09:10.772819493Z",
+        "coval": {
+          "coval_model": "assemblyai/assemblyai-tts-1",
+          "sample_count": 48,
+          "ttfa_leading_silence_ms": 128.5,
+          "ttfa_ms": 378.2,
+          "ttfa_p90_ms": 497.3,
+          "ttfa_roundtrip_ms": 244.7,
+          "wer_percent": 1.58
+        },
+        "elo": 1204.8,
+        "elo_ci_lower": 1191.8,
+        "elo_ci_upper": 1217.8,
+        "energy_onset_offset_ms": 121.5,
+        "first_audio_chunk_ms": 90.1,
+        "generation_time_seconds": 10.24,
+        "latency_source": "artificial-analysis",
+        "progressive_audio": true,
+        "sample_count": 84,
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis",
+          "coval"
+        ],
+        "ttfa_ms": 216.5,
+        "ttfa_p90_ms": 249.6,
+        "wer_percent": 1.58
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "AssemblyAI-STT-3.7-Realtime",
+      "id": "assemblyai-stt-3-7-realtime",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.3",
+        "observed_at": "2026-12-28T04:07:54.593152461Z",
+        "per_hour": "0.3",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.3",
+          "per_hour": "0.3"
         }
       },
       "publisher": "assemblyai",
@@ -119,32 +216,12 @@
       "pricing": {
         "currency": "USD",
         "input": "0.15",
-        "observed_at": "2026-12-28T03:27:08.205950233Z",
+        "observed_at": "2026-12-28T04:07:54.59284063Z",
         "per_hour": "0.15",
         "unit": "per_hour",
         "usd": {
           "input": "0.15",
           "per_hour": "0.15"
-        }
-      },
-      "publisher": "assemblyai",
-      "source_id": "assemblyai"
-    },
-    {
-      "basis": "official",
-      "display_name": "Universal-3.5 Pro",
-      "id": "universal-3-5-pro",
-      "legacy": true,
-      "model_type": "asr",
-      "pricing": {
-        "currency": "USD",
-        "input": "0.21",
-        "observed_at": "2026-12-28T03:27:08.205504782Z",
-        "per_hour": "0.21",
-        "unit": "per_hour",
-        "usd": {
-          "input": "0.21",
-          "per_hour": "0.21"
         }
       },
       "publisher": "assemblyai",
@@ -159,7 +236,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.45",
-        "observed_at": "2026-12-28T03:27:08.214647401Z",
+        "observed_at": "2026-12-28T04:07:54.59385734Z",
         "per_hour": "0.45",
         "unit": "per_hour",
         "usd": {
@@ -168,7 +245,74 @@
         }
       },
       "publisher": "assemblyai",
-      "source_id": "assemblyai"
+      "released_at": "2026-09-29",
+      "source_id": "assemblyai",
+      "speech_performance": {
+        "aa_name": "Universal-3.6 Pro Realtime - Min Latency",
+        "checked_at": "2026-12-28T04:09:10.772819493Z",
+        "coval": {
+          "coval_model": "assemblyai/universal-3.6-pro",
+          "final_latency_ms": 87.9,
+          "final_latency_p90_ms": 112.6,
+          "mode": "streaming",
+          "sample_count": 48,
+          "streaming_wer_percent": 1.54,
+          "ttfp_ms": 419.2
+        },
+        "final_latency_ms": 191.7,
+        "latency_source": "artificial-analysis",
+        "mode": "streaming",
+        "sample_count": 48,
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis",
+          "coval"
+        ],
+        "streaming_wer_percent": 3.38,
+        "ttfp_ms": 187.7
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "Universal-3.5 Pro",
+      "id": "universal-3-5-pro",
+      "legacy": true,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.21",
+        "observed_at": "2026-12-28T04:07:54.592597438Z",
+        "per_hour": "0.21",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.21",
+          "per_hour": "0.21"
+        }
+      },
+      "publisher": "assemblyai",
+      "source_id": "assemblyai",
+      "speech_performance": {
+        "checked_at": "2026-12-28T04:09:10.772819493Z",
+        "coval": {
+          "coval_model": "assemblyai/universal-3.5-pro",
+          "final_latency_ms": 116,
+          "final_latency_p90_ms": 181.2,
+          "mode": "streaming",
+          "sample_count": 48,
+          "streaming_wer_percent": 1.7,
+          "ttfp_ms": 518.3
+        },
+        "final_latency_ms": 116,
+        "latency_source": "coval",
+        "mode": "streaming",
+        "sample_count": 48,
+        "source": "coval",
+        "sources": [
+          "coval"
+        ],
+        "streaming_wer_percent": 1.7,
+        "ttfp_ms": 518.3
+      }
     },
     {
       "basis": "official",
@@ -179,7 +323,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.15",
-        "observed_at": "2026-12-28T03:27:08.217509739Z",
+        "observed_at": "2026-12-28T04:07:54.594196Z",
         "per_hour": "0.15",
         "unit": "per_hour",
         "usd": {
@@ -188,7 +332,26 @@
         }
       },
       "publisher": "assemblyai",
-      "source_id": "assemblyai"
+      "source_id": "assemblyai",
+      "speech_performance": {
+        "checked_at": "2026-12-28T04:09:10.772819493Z",
+        "coval": {
+          "coval_model": "assemblyai/universal-streaming",
+          "mode": "streaming",
+          "sample_count": 48,
+          "streaming_wer_percent": 6.4,
+          "ttfp_ms": 901.4
+        },
+        "latency_source": "coval",
+        "mode": "streaming",
+        "sample_count": 48,
+        "source": "coval",
+        "sources": [
+          "coval"
+        ],
+        "streaming_wer_percent": 6.4,
+        "ttfp_ms": 901.4
+      }
     },
     {
       "basis": "official",
@@ -199,7 +362,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.15",
-        "observed_at": "2026-12-28T03:27:08.275703422Z",
+        "observed_at": "2026-12-28T04:07:54.594514901Z",
         "per_hour": "0.15",
         "unit": "per_hour",
         "usd": {

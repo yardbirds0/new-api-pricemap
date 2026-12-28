@@ -94,7 +94,9 @@
       "aria.closeSidebar": "关闭侧边栏",
       "sb.views": "工作视图",
       "aria.mainNav": "主导航",
-      "nav.catalog": "模型价格与规格库",
+      "nav.catalog": "模型价格与规格库 (LLM)",
+      "nav.asr": "语音识别 (ASR)",
+      "nav.tts": "语音合成 (TTS)",
       "nav.api": "开放接口 & New API",
       "sb.basis": "定价口径",
       "sb.resetAll": "重置全部",
@@ -109,8 +111,17 @@
       "cap.cache": "提示词缓存",
       "cap.offpeak": "峰谷分时",
       "cap.perf": "AA v3 实测",
-      "cap.asr": "语音识别 ASR",
-      "cap.tts": "语音合成 TTS",
+      "cap.streaming": "实时流式",
+      "cap.offline": "离线转写",
+      "cap.progressive": "流式首包",
+      "cap.speech_lat": "含延迟 / 倍速",
+      "cap.speech_wer": "含 WER 准确率",
+      "cap.speech_elo": "含 Elo 音质分",
+      "cap.speech_bench": "含语音实测",
+      "cap.bill_duration": "按时长计费",
+      "cap.bill_chars": "按字符计费",
+      "cap.bill_bytes": "按字节计费",
+      "cap.bill_token": "按 Token 计费",
       "sb.minContext": "最小上下文窗口",
       "ctx.any": "不限",
       "sb.columns": "自定义展示列",
@@ -125,7 +136,9 @@
       "sb.vendorSearchPlaceholder": "筛选厂商或渠道…",
       "aria.vendorList": "厂商或渠道筛选",
       "sb.noVendorMatch": "无匹配来源",
-      "sheet.catalogTitle": "公开模型价格与规格库",
+      "sheet.catalogTitle": "公开模型价格与规格库 (LLM)",
+      "sheet.asrTitle": "语音识别价格与延迟库 (ASR)",
+      "sheet.ttsTitle": "语音合成价格与延迟库 (TTS)",
       "sheet.apiTitle": "开放数据接口 & New API 上游价格源",
       "btn.switchToApi": "API 与 New API 接入",
       "btn.switchToCatalog": "浏览模型价格库",
@@ -246,7 +259,9 @@
       "aria.closeSidebar": "Close sidebar",
       "sb.views": "Views",
       "aria.mainNav": "Primary navigation",
-      "nav.catalog": "Model Pricing & Specs",
+      "nav.catalog": "Model Pricing & Specs (LLM)",
+      "nav.asr": "Speech-to-Text (ASR)",
+      "nav.tts": "Text-to-Speech (TTS)",
       "nav.api": "Open Data & New API",
       "sb.basis": "Pricing Basis",
       "sb.resetAll": "Reset all",
@@ -261,8 +276,17 @@
       "cap.cache": "Prompt Cache",
       "cap.offpeak": "Off-Peak",
       "cap.perf": "AA v3 Bench",
-      "cap.asr": "Speech-to-Text (ASR)",
-      "cap.tts": "Text-to-Speech (TTS)",
+      "cap.streaming": "Real-Time Streaming",
+      "cap.offline": "Batch / Offline",
+      "cap.progressive": "Streaming Audio",
+      "cap.speech_lat": "Has Latency / Speed",
+      "cap.speech_wer": "Has WER Score",
+      "cap.speech_elo": "Has Elo Score",
+      "cap.speech_bench": "Has Speech Bench",
+      "cap.bill_duration": "Duration-Billed",
+      "cap.bill_chars": "Char-Billed",
+      "cap.bill_bytes": "Byte-Billed",
+      "cap.bill_token": "Token-Billed",
       "sb.minContext": "Min Context Window",
       "ctx.any": "Any",
       "sb.columns": "Visible Columns",
@@ -277,7 +301,9 @@
       "sb.vendorSearchPlaceholder": "Filter vendors or channels…",
       "aria.vendorList": "Filter by vendor or channel",
       "sb.noVendorMatch": "No matching sources",
-      "sheet.catalogTitle": "Public Model Pricing & Specs",
+      "sheet.catalogTitle": "Public Model Pricing & Specs (LLM)",
+      "sheet.asrTitle": "Speech-to-Text Pricing & Latency (ASR)",
+      "sheet.ttsTitle": "Text-to-Speech Pricing & Latency (TTS)",
       "sheet.apiTitle": "Open Data Feeds & New API Upstream",
       "btn.switchToApi": "API & New API",
       "btn.switchToCatalog": "Model Catalog",
@@ -380,30 +406,76 @@
     },
   };
 
-  const SORT_OPTIONS_BY_LANG = {
-    zh: [
-      { value: "release_desc", label: "发布时间：最新优先" },
-      { value: "input_asc", label: "输入价格：从低到高" },
-      { value: "input_desc", label: "输入价格：从高到低" },
-      { value: "output_asc", label: "输出价格：从低到高" },
-      { value: "output_desc", label: "输出价格：从高到低" },
-      { value: "ctx_desc", label: "上下文窗口：从大到小" },
-      { value: "tps_desc", label: "AA v3 速度：最快优先" },
-      { value: "id_asc", label: "模型 ID：A → Z" },
-    ],
-    en: [
-      { value: "release_desc", label: "Release Date: Newest" },
-      { value: "input_asc", label: "Input Price: Low → High" },
-      { value: "input_desc", label: "Input Price: High → Low" },
-      { value: "output_asc", label: "Output Price: Low → High" },
-      { value: "output_desc", label: "Output Price: High → Low" },
-      { value: "ctx_desc", label: "Context: Largest First" },
-      { value: "tps_desc", label: "AA v3 Speed: Fastest" },
-      { value: "id_asc", label: "Model ID: A → Z" },
-    ],
+  const SORT_OPTIONS_BY_VIEW = {
+    catalog: {
+      zh: [
+        { value: "release_desc", label: "发布时间：最新优先" },
+        { value: "input_asc", label: "输入价格：从低到高" },
+        { value: "input_desc", label: "输入价格：从高到低" },
+        { value: "output_asc", label: "输出价格：从低到高" },
+        { value: "output_desc", label: "输出价格：从高到低" },
+        { value: "ctx_desc", label: "上下文窗口：从大到小" },
+        { value: "tps_desc", label: "AA v3 速度：最快优先" },
+        { value: "id_asc", label: "模型 ID：A → Z" },
+      ],
+      en: [
+        { value: "release_desc", label: "Release Date: Newest" },
+        { value: "input_asc", label: "Input Price: Low → High" },
+        { value: "input_desc", label: "Input Price: High → Low" },
+        { value: "output_asc", label: "Output Price: Low → High" },
+        { value: "output_desc", label: "Output Price: High → Low" },
+        { value: "ctx_desc", label: "Context: Largest First" },
+        { value: "tps_desc", label: "AA v3 Speed: Fastest" },
+        { value: "id_asc", label: "Model ID: A → Z" },
+      ],
+    },
+    asr: {
+      zh: [
+        { value: "release_desc", label: "发布时间：最新优先" },
+        { value: "input_asc", label: "折合小时价：从低到高" },
+        { value: "input_desc", label: "折合小时价：从高到低" },
+        { value: "ttfp_asc", label: "流式首字延迟：最低优先" },
+        { value: "sf_desc", label: "离线处理倍速：最快优先" },
+        { value: "wer_asc", label: "词错误率 WER：最低优先" },
+        { value: "id_asc", label: "模型 ID：A → Z" },
+      ],
+      en: [
+        { value: "release_desc", label: "Release Date: Newest" },
+        { value: "input_asc", label: "Hourly Equiv: Low → High" },
+        { value: "input_desc", label: "Hourly Equiv: High → Low" },
+        { value: "ttfp_asc", label: "Streaming Latency: Lowest" },
+        { value: "sf_desc", label: "Batch Speed Factor: Fastest" },
+        { value: "wer_asc", label: "WER Accuracy: Lowest" },
+        { value: "id_asc", label: "Model ID: A → Z" },
+      ],
+    },
+    tts: {
+      zh: [
+        { value: "release_desc", label: "发布时间：最新优先" },
+        { value: "input_asc", label: "折合百万字价：从低到高" },
+        { value: "input_desc", label: "折合百万字价：从高到低" },
+        { value: "ttfa_asc", label: "TTFA 首字延迟：最低优先" },
+        { value: "elo_desc", label: "音质 Elo 评分：最高优先" },
+        { value: "cps_desc", label: "生成速度 (char/s)：最快" },
+        { value: "id_asc", label: "模型 ID：A → Z" },
+      ],
+      en: [
+        { value: "release_desc", label: "Release Date: Newest" },
+        { value: "input_asc", label: "Per 1M Chars: Low → High" },
+        { value: "input_desc", label: "Per 1M Chars: High → Low" },
+        { value: "ttfa_asc", label: "TTFA Latency: Lowest" },
+        { value: "elo_desc", label: "Speech Arena Elo: Highest" },
+        { value: "cps_desc", label: "Generation Speed: Fastest" },
+        { value: "id_asc", label: "Model ID: A → Z" },
+      ],
+    },
   };
 
-  const CAP_KEYS = ["reasoning", "vision", "tools", "structured", "cache", "offpeak", "perf", "asr", "tts"];
+  const CAP_KEYS_BY_VIEW = {
+    catalog: ["reasoning", "vision", "tools", "structured", "cache", "offpeak", "perf"],
+    asr: ["streaming", "offline", "speech_lat", "speech_wer", "bill_duration", "bill_token"],
+    tts: ["progressive", "speech_lat", "speech_elo", "bill_chars", "bill_bytes", "bill_token"],
+  };
 
   const ROW_CAP_LABELS = {
     zh: { reasoning: "推理", vision: "视觉", audio: "音频", tools: "工具", structured: "结构化", doc: "文档" },
@@ -723,8 +795,12 @@
     guideStep3: $("#guide-step-3"),
 
     navCatalog: $("#nav-catalog"),
+    navAsr: $("#nav-asr"),
+    navTts: $("#nav-tts"),
     navApi: $("#nav-api"),
     navCatalogCount: $("#nav-catalog-count"),
+    navAsrCount: $("#nav-asr-count"),
+    navTtsCount: $("#nav-tts-count"),
 
     globalSearch: $("#global-search"),
     mobileSearch: $("#mobile-search"),
@@ -742,7 +818,9 @@
     legacyToggleRow: $("#legacy-toggle-row"),
     cntLegacy: $("#cnt-legacy"),
     capChips: $("#cap-chips"),
+    sbMinContext: $("#sb-min-context"),
     ctxPills: $("#ctx-pills"),
+    sbColToggles: $("#sb-col-toggles"),
     colToggles: $("#col-toggles"),
     vendorSectionTitle: $("#vendor-section-title"),
     btnVendorsClear: $("#btn-vendors-clear"),
@@ -758,6 +836,8 @@
     btnExportCsv: $("#btn-export-csv"),
     resultSummary: $("#result-summary"),
     activeChips: $("#active-chips"),
+    catalogTable: $("#catalog-table"),
+    catalogThead: $("#catalog-thead"),
     catalogTbody: $("#catalog-tbody"),
     emptyState: $("#empty-state"),
     emptyMsg: $("#empty-msg"),
@@ -815,8 +895,35 @@
     return dict[key] !== undefined ? dict[key] : (I18N.zh[key] || key);
   }
 
+  function isCatalogView() {
+    return state.view === "catalog" || state.view === "asr" || state.view === "tts";
+  }
+
+  function isSpeechView() {
+    return state.view === "asr" || state.view === "tts";
+  }
+
   function getSortOptions() {
-    return SORT_OPTIONS_BY_LANG[state.lang] || SORT_OPTIONS_BY_LANG.zh;
+    const bucket = SORT_OPTIONS_BY_VIEW[state.view] || SORT_OPTIONS_BY_VIEW.catalog;
+    return bucket[state.lang] || bucket.zh;
+  }
+
+  function getViewCapKeys() {
+    return CAP_KEYS_BY_VIEW[state.view] || CAP_KEYS_BY_VIEW.catalog;
+  }
+
+  function formatMsCompact(ms) {
+    if (ms === null || ms === undefined || !Number.isFinite(ms)) return "";
+    if (ms >= 1000) return `${trimDecimal((ms / 1000).toFixed(2))}s`;
+    return `${Math.round(ms)}ms`;
+  }
+
+  function renderBenchSourcePill(src) {
+    if (!src) return "";
+    if (src === "coval") {
+      return `<span class="bench-src-pill coval" title="${isEn() ? "Measured continuously by Coval voice benchmark" : "来源：Coval 真实网络语音延迟探针"}">Coval</span>`;
+    }
+    return `<span class="bench-src-pill aa" title="${isEn() ? "Measured by Artificial Analysis Speech Leaderboard" : "来源：Artificial Analysis 语音实测榜"}">AA</span>`;
   }
 
   function getSourceDisplayName(sourceKey, basis) {
@@ -1302,6 +1409,32 @@
     const specs = raw.specs || {};
     const perf = raw.performance || null;
     const perfPicked = pickLowestTtftPerf(perf);
+    const speechPerf = raw.speech_performance && typeof raw.speech_performance === "object" ? raw.speech_performance : null;
+
+    const spNum = (k) => (speechPerf && typeof speechPerf[k] === "number" && Number.isFinite(speechPerf[k]) ? speechPerf[k] : null);
+    const ttfaMs = spNum("ttfa_ms");
+    const ttfaP90Ms = spNum("ttfa_p90_ms");
+    const charsPerSec = spNum("chars_per_second");
+    const speechElo = spNum("elo");
+    const speechWer = spNum("wer_percent") ?? spNum("streaming_wer_percent");
+    const speedFactor = spNum("speed_factor");
+    const ttfpMs = spNum("ttfp_ms");
+    const finalLatencyMs = spNum("final_latency_ms");
+    const progressiveAudio = Boolean(speechPerf && speechPerf.progressive_audio);
+    const speechPerfSource = speechPerf ? String(speechPerf.source || "") : "";
+    const speechLatencySource = speechPerf ? String(speechPerf.latency_source || speechPerf.source || "") : "";
+    const lowerModelId = modelId.toLowerCase();
+    const isStreamingSpeech = Boolean(
+      (speechPerf && speechPerf.mode === "streaming") ||
+      ttfpMs !== null ||
+      lowerModelId.includes("realtime") ||
+      lowerModelId.includes("streaming") ||
+      lowerModelId.includes("stream") ||
+      lowerModelId.includes("-live") ||
+      lowerModelId.includes("_live") ||
+      lowerModelId.startsWith("flux-general") ||
+      lowerModelId.startsWith("gpt-live-")
+    );
 
     const inputMods = normalizeModalities(specs.input_modalities);
     const outputMods = normalizeModalities(specs.output_modalities);
@@ -1314,16 +1447,20 @@
       || Boolean(pricing.usd && (hasPrice(pricing.usd.cache_read) || hasPrice(pricing.usd.cache_write)));
     const hasOffpeak = Boolean(pricing.offpeak && (hasPrice(pricing.offpeak.input) || hasPrice(pricing.offpeak.output)));
     const hasPerf = perfPicked.tps !== null || perfPicked.ttft !== null;
+    const hasSpeechLat = ttfaMs !== null || ttfpMs !== null || finalLatencyMs !== null || speedFactor !== null;
+    const isDurationBilled = pricingUnit === "per_second" || pricingUnit === "per_minute" || pricingUnit === "per_hour";
+    const isCharsBilled = pricingUnit === "per_1k_chars" || pricingUnit === "per_10k_chars" || pricingUnit === "per_1m_chars";
+    const isBytesBilled = pricingUnit === "per_1k_utf8_bytes" || pricingUnit === "per_1m_utf8_bytes";
 
     const inputUsd = resolvePriceField(pricing, "input", "USD").usdNum;
     const outputUsd = resolvePriceField(pricing, "output", "USD").usdNum;
     const cacheReadUsd = resolvePriceField(pricing, "cache_read", "USD").usdNum;
     let sortPriceUsd = inputUsd;
-    if (pricingUnit === "per_second" || pricingUnit === "per_minute" || pricingUnit === "per_hour") {
+    if (isDurationBilled) {
       sortPriceUsd = resolvePriceField(pricing, "per_hour", "USD").usdNum ?? inputUsd;
-    } else if (pricingUnit === "per_1k_chars" || pricingUnit === "per_10k_chars" || pricingUnit === "per_1m_chars") {
+    } else if (isCharsBilled) {
       sortPriceUsd = resolvePriceField(pricing, "per_1m_chars", "USD").usdNum ?? inputUsd;
-    } else if (pricingUnit === "per_1k_utf8_bytes" || pricingUnit === "per_1m_utf8_bytes") {
+    } else if (isBytesBilled) {
       sortPriceUsd = resolvePriceField(pricing, "per_1m_utf8_bytes", "USD").usdNum ?? inputUsd;
     }
 
@@ -1348,12 +1485,14 @@
       raw.publisher,
       modelType === "asr" ? "asr stt 语音识别 语音转文字 speech-to-text transcribe" : "",
       modelType === "tts" ? "tts 语音合成 文字转语音 text-to-speech speech" : "",
+      isStreamingSpeech ? "realtime streaming live 实时 流式" : "",
       ...inputMods.map((k) => `${MODALITY_LABELS.zh[k] || ""} ${MODALITY_LABELS.en[k] || ""}`),
       ...capsList.map((k) => `${ROW_CAP_LABELS.zh[k] || ""} ${ROW_CAP_LABELS.en[k] || ""}`),
       specs.open_weights ? "开源 open weights" : "",
       hasOffpeak ? "峰谷 分时 offpeak off-peak" : "",
       hasCache ? "缓存 cache" : "",
       hasPerf ? "aa 实测 吞吐 speed bench" : "",
+      speechPerf ? `aa coval ttfa ttfp wer elo ${speechPerfSource}` : "",
     ].filter(Boolean).join(" ").toLowerCase();
 
     return {
@@ -1364,6 +1503,7 @@
       modelType,
       pricingUnit,
       isNonToken,
+      isStreamingSpeech,
       displayName: raw.display_name || "",
       sourceKey,
       sourceName: sourceNameZh,
@@ -1373,6 +1513,18 @@
       pricing,
       specs,
       perf,
+      speechPerf,
+      ttfaMs,
+      ttfaP90Ms,
+      charsPerSec,
+      speechElo,
+      speechWer,
+      speedFactor,
+      ttfpMs,
+      finalLatencyMs,
+      progressiveAudio,
+      speechPerfSource,
+      speechLatencySource,
       inputMods,
       outputMods,
       capsList,
@@ -1386,6 +1538,17 @@
         perf: hasPerf,
         asr: modelType === "asr",
         tts: modelType === "tts",
+        streaming: isStreamingSpeech,
+        offline: !isStreamingSpeech,
+        progressive: progressiveAudio || isStreamingSpeech,
+        speech_lat: hasSpeechLat,
+        speech_wer: speechWer !== null,
+        speech_elo: speechElo !== null,
+        speech_bench: Boolean(speechPerf),
+        bill_duration: isDurationBilled,
+        bill_chars: isCharsBilled,
+        bill_bytes: isBytesBilled,
+        bill_token: !isNonToken,
       },
       inputUsd,
       sortPriceUsd,
@@ -1472,63 +1635,72 @@
     }
   }
 
+  function filterByViewModality(list, viewName = state.view) {
+    if (viewName === "asr") return list.filter((m) => m.modelType === "asr");
+    if (viewName === "tts") return list.filter((m) => m.modelType === "tts");
+    return list.filter((m) => !m.modelType);
+  }
+
   function updateStaticCountsFromData() {
-    const activeCount = state.officialModels.filter((m) => !m.isLegacy).length;
-    const legacyCount = state.officialModels.length - activeCount;
-    const offpeakCount = state.officialModels.filter((m) => m.flags.offpeak).length;
-    const perfCount = state.officialModels.filter((m) => m.flags.perf).length;
-    const asrCount = state.officialModels.filter((m) => !m.isLegacy && m.flags.asr).length;
-    const ttsCount = state.officialModels.filter((m) => !m.isLegacy && m.flags.tts).length;
+    const llmAll = filterByViewModality(state.officialModels, "catalog");
+    const llmActive = llmAll.filter((m) => !m.isLegacy).length;
+    const asrAll = filterByViewModality(state.officialModels, "asr");
+    const asrActive = asrAll.filter((m) => !m.isLegacy).length;
+    const ttsAll = filterByViewModality(state.officialModels, "tts");
+    const ttsActive = ttsAll.filter((m) => !m.isLegacy).length;
+
+    const viewAll = filterByViewModality(state.officialModels, isSpeechView() ? state.view : "catalog");
+    const viewActive = viewAll.filter((m) => !m.isLegacy).length;
+    const viewLegacy = viewAll.length - viewActive;
+
     const channelCount = state.meta && state.meta.counts ? state.meta.counts.channel_models : null;
     const vendorCount = state.meta && state.meta.counts ? state.meta.counts.vendors : Object.keys(state.vendorMap).length;
 
-    els.navCatalogCount.textContent = String(activeCount);
-    els.cntLegacy.textContent = String(legacyCount);
-
-    const setPresetCnt = (name, val) => {
-      const el = $(`[data-preset-cnt="${name}"]`);
-      if (el && val !== null && val !== undefined) el.textContent = String(val);
-    };
-    setPresetCnt("active_official", activeCount);
-    setPresetCnt("all_official", state.officialModels.length);
-    setPresetCnt("asr", asrCount);
-    setPresetCnt("tts", ttsCount);
-    if (channelCount !== null) setPresetCnt("channel", channelCount);
-    setPresetCnt("offpeak", offpeakCount);
-    setPresetCnt("perf", perfCount);
+    if (els.navCatalogCount) els.navCatalogCount.textContent = String(llmActive);
+    if (els.navAsrCount) els.navAsrCount.textContent = String(asrActive);
+    if (els.navTtsCount) els.navTtsCount.textContent = String(ttsActive);
+    if (els.cntLegacy) els.cntLegacy.textContent = String(viewLegacy);
 
     const syncLabel = state.meta && state.meta.generated_at ? formatSyncStamp(state.meta.generated_at) : "";
-    if (isEn()) {
+    if (state.view === "asr") {
+      const benchCnt = asrAll.filter((m) => m.flags.speech_bench).length;
+      const streamCnt = asrAll.filter((m) => !m.isLegacy && m.flags.streaming).length;
+      els.catalogSub.textContent = isEn()
+        ? `${asrActive} active / ${asrAll.length} official ASR models · ${streamCnt} real-time streaming · ${benchCnt} with AA / Coval latency & WER` + (syncLabel ? ` · Synced ${syncLabel}` : "")
+        : `在售 ${asrActive} / 共 ${asrAll.length} 个官方 ASR 模型 · 含 ${streamCnt} 个实时流式、${benchCnt} 个带 AA / Coval 延迟与 WER 实测` + (syncLabel ? ` · 同步于 ${syncLabel}` : "");
+    } else if (state.view === "tts") {
+      const benchCnt = ttsAll.filter((m) => m.flags.speech_bench).length;
+      const ttfaCnt = ttsAll.filter((m) => m.ttfaMs !== null).length;
+      els.catalogSub.textContent = isEn()
+        ? `${ttsActive} active / ${ttsAll.length} official TTS models · ${ttfaCnt} with TTFA latency · ${benchCnt} with AA / Coval benchmarks` + (syncLabel ? ` · Synced ${syncLabel}` : "")
+        : `在售 ${ttsActive} / 共 ${ttsAll.length} 个官方 TTS 模型 · 含 ${ttfaCnt} 个 TTFA 首字延迟实测、${benchCnt} 个带 AA / Coval 榜单指标` + (syncLabel ? ` · 同步于 ${syncLabel}` : "");
+    } else if (isEn()) {
       els.catalogSub.textContent =
-        `${activeCount} active / ${state.officialModels.length} official models · ${vendorCount} vendors` +
+        `${llmActive} active / ${llmAll.length} official LLMs · ${vendorCount} vendors · +${asrActive} ASR & ${ttsActive} TTS` +
         (channelCount !== null ? ` · ${channelCount} channel quotes` : "") +
         (syncLabel ? ` · Synced ${syncLabel}` : "");
-      if (els.apiSub && state.meta) {
-        const fxStr = (state.meta.exchange_rate && state.meta.exchange_rate.rate) || String(state.fxRate);
-        els.apiSub.textContent =
-          `Auto-synced daily from official vendor pricing & metadata · Base FX 1 USD = ${fxStr} CNY` +
-          (syncLabel ? ` · Built ${syncLabel}` : "");
-      }
     } else {
       els.catalogSub.textContent =
-        `在售 ${activeCount} / 共 ${state.officialModels.length} 个原厂官方模型 · ${vendorCount} 家原厂` +
-        (channelCount !== null ? ` · 另含 ${channelCount} 条渠道参考报价` : "") +
+        `在售 ${llmActive} / 共 ${llmAll.length} 个原厂官方 LLM · ${vendorCount} 家原厂 · 另含 ${asrActive} 个 ASR、${ttsActive} 个 TTS` +
+        (channelCount !== null ? ` 与 ${channelCount} 条渠道报价` : "") +
         (syncLabel ? ` · 同步于 ${syncLabel}` : "");
-      if (els.apiSub && state.meta) {
-        const fxStr = (state.meta.exchange_rate && state.meta.exchange_rate.rate) || String(state.fxRate);
-        els.apiSub.textContent =
-          `每日自动从原厂定价页与公开元数据同步构建 · 基准汇率 1 USD = ${fxStr} CNY` +
-          (syncLabel ? ` · 最近构建 ${syncLabel}` : "");
-      }
+    }
+
+    if (els.apiSub && state.meta) {
+      const fxStr = (state.meta.exchange_rate && state.meta.exchange_rate.rate) || String(state.fxRate);
+      els.apiSub.textContent = isEn()
+        ? `Auto-synced daily from official vendor pricing & metadata · Base FX 1 USD = ${fxStr} CNY` + (syncLabel ? ` · Built ${syncLabel}` : "")
+        : `每日自动从原厂定价页与公开元数据同步构建 · 基准汇率 1 USD = ${fxStr} CNY` + (syncLabel ? ` · 最近构建 ${syncLabel}` : "");
     }
   }
 
   /* ---------- Filtering & Sorting (Default: Newest Release Date First) ---------- */
 
   function getBaseDataset() {
-    if (state.basis === "channel") return state.channelModels || [];
-    if (state.includeLegacy) return state.officialModels;
-    return state.officialModels.filter((m) => !m.isLegacy);
+    if (state.basis === "channel") return filterByViewModality(state.channelModels || []);
+    const scoped = filterByViewModality(state.officialModels);
+    if (state.includeLegacy) return scoped;
+    return scoped.filter((m) => !m.isLegacy);
   }
 
   function matchesNonVendorFilters(m) {
@@ -1576,6 +1748,21 @@
           return (b.contextWindow - a.contextWindow) || cmpNumAsc(a.inputUsd, b.inputUsd) || a.modelId.localeCompare(b.modelId);
         case "tps_desc":
           return cmpNumDesc(a.tps, b.tps) || a.modelId.localeCompare(b.modelId);
+        case "ttfa_asc":
+          return cmpNumAsc(a.ttfaMs, b.ttfaMs) || cmpNumDesc(a.speechElo, b.speechElo) || a.modelId.localeCompare(b.modelId);
+        case "elo_desc":
+          return cmpNumDesc(a.speechElo, b.speechElo) || cmpNumAsc(a.ttfaMs, b.ttfaMs) || a.modelId.localeCompare(b.modelId);
+        case "cps_desc":
+          return cmpNumDesc(a.charsPerSec, b.charsPerSec) || cmpNumAsc(a.ttfaMs, b.ttfaMs) || a.modelId.localeCompare(b.modelId);
+        case "ttfp_asc": {
+          const la = a.ttfpMs ?? a.finalLatencyMs;
+          const lb = b.ttfpMs ?? b.finalLatencyMs;
+          return cmpNumAsc(la, lb) || cmpNumDesc(a.speedFactor, b.speedFactor) || a.modelId.localeCompare(b.modelId);
+        }
+        case "sf_desc":
+          return cmpNumDesc(a.speedFactor, b.speedFactor) || cmpNumAsc(a.ttfpMs, b.ttfpMs) || a.modelId.localeCompare(b.modelId);
+        case "wer_asc":
+          return cmpNumAsc(a.speechWer, b.speechWer) || a.modelId.localeCompare(b.modelId);
         case "id_asc":
           return a.modelId.localeCompare(b.modelId);
         case "id_desc":
@@ -1583,14 +1770,14 @@
         case "release_desc":
         default: {
           // Newest release date first; models without release date placed after dated models;
-          // tie-break same release day by data richness (AA v3 + specs + offpeak) then model ID.
+          // tie-break same release day by data richness (AA v3 / speech benchmarks + specs) then model ID.
           const ra = a.releaseDate || "";
           const rb = b.releaseDate || "";
           if (Boolean(ra) !== Boolean(rb)) return ra ? -1 : 1;
           if (ra !== rb) return rb.localeCompare(ra);
           if (a.isLegacy !== b.isLegacy) return a.isLegacy ? 1 : -1;
-          const scoreA = (a.flags.perf ? 3 : 0) + (a.contextWindow > 0 ? 2 : 0) + (a.flags.offpeak ? 1 : 0);
-          const scoreB = (b.flags.perf ? 3 : 0) + (b.contextWindow > 0 ? 2 : 0) + (b.flags.offpeak ? 1 : 0);
+          const scoreA = (a.flags.perf ? 3 : 0) + (a.flags.speech_bench ? 3 : 0) + (a.contextWindow > 0 ? 2 : 0) + (a.flags.offpeak ? 1 : 0);
+          const scoreB = (b.flags.perf ? 3 : 0) + (b.flags.speech_bench ? 3 : 0) + (b.contextWindow > 0 ? 2 : 0) + (b.flags.offpeak ? 1 : 0);
           if (scoreA !== scoreB) return scoreB - scoreA;
           return a.modelId.localeCompare(b.modelId);
         }
@@ -1610,7 +1797,135 @@
     return n;
   }
 
+  function renderCapChips() {
+    if (!els.capChips) return;
+    const keys = getViewCapKeys();
+    els.capChips.innerHTML = keys.map((cap) => `
+      <button class="filter-chip" type="button" data-cap="${escHtml(cap)}" aria-pressed="${state.caps.has(cap) ? "true" : "false"}">
+        <span>${escHtml(t("cap." + cap))}</span>
+        <span class="chip-n num" data-cap-cnt="${escHtml(cap)}"></span>
+      </button>
+    `).join("");
+  }
+
+  function renderScopeTabs() {
+    if (!els.scopeTabs) return;
+    const viewAll = filterByViewModality(state.officialModels, isSpeechView() ? state.view : "catalog");
+    const activeCnt = viewAll.filter((m) => !m.isLegacy).length;
+    const chViewList = state.channelModels ? filterByViewModality(state.channelModels, isSpeechView() ? state.view : "catalog") : null;
+    const chCnt = chViewList !== null
+      ? chViewList.length
+      : (state.view === "catalog" && state.meta && state.meta.counts ? state.meta.counts.channel_models : null);
+
+    let tabs;
+    if (state.view === "asr") {
+      const streamCnt = viewAll.filter((m) => !m.isLegacy && m.flags.streaming).length;
+      const benchCnt = viewAll.filter((m) => m.flags.speech_bench).length;
+      tabs = [
+        { preset: "active_official", label: isEn() ? "Active Official ASR" : "在售官方 ASR", count: activeCnt },
+        { preset: "all_official", label: isEn() ? "All Official" : "全部官方含归档", count: viewAll.length },
+        { preset: "channel", label: isEn() ? "Channel ASR" : "第三方渠道 ASR", count: chCnt },
+        { preset: "streaming", label: isEn() ? "Real-Time Streaming" : "实时流式 ASR", count: streamCnt },
+        { preset: "speech_bench", label: isEn() ? "With AA / Coval Bench" : "含延迟 / WER 实测", count: benchCnt },
+      ];
+    } else if (state.view === "tts") {
+      const progCnt = viewAll.filter((m) => !m.isLegacy && m.flags.progressive).length;
+      const benchCnt = viewAll.filter((m) => m.flags.speech_bench).length;
+      tabs = [
+        { preset: "active_official", label: isEn() ? "Active Official TTS" : "在售官方 TTS", count: activeCnt },
+        { preset: "all_official", label: isEn() ? "All Official" : "全部官方含归档", count: viewAll.length },
+        { preset: "channel", label: isEn() ? "Channel TTS" : "第三方渠道 TTS", count: chCnt },
+        { preset: "progressive", label: isEn() ? "Streaming Audio" : "支持流式首包", count: progCnt },
+        { preset: "speech_bench", label: isEn() ? "With TTFA / Elo Bench" : "含 TTFA / Elo 实测", count: benchCnt },
+      ];
+    } else {
+      const offpeakCnt = viewAll.filter((m) => m.flags.offpeak).length;
+      const perfCnt = viewAll.filter((m) => m.flags.perf).length;
+      tabs = [
+        { preset: "active_official", label: t("tab.activeOfficial"), count: activeCnt },
+        { preset: "all_official", label: t("tab.allOfficial"), count: viewAll.length },
+        { preset: "channel", label: t("tab.channel"), count: chCnt },
+        { preset: "offpeak", label: t("tab.offpeak"), count: offpeakCnt },
+        { preset: "perf", label: t("tab.perf"), count: perfCnt },
+      ];
+    }
+
+    let activePreset = "";
+    if (state.basis === "channel") {
+      activePreset = "channel";
+    } else if (state.view === "asr" && state.caps.size === 1 && state.caps.has("streaming")) {
+      activePreset = "streaming";
+    } else if (state.view === "tts" && state.caps.size === 1 && state.caps.has("progressive")) {
+      activePreset = "progressive";
+    } else if (isSpeechView() && state.caps.size === 1 && state.caps.has("speech_bench")) {
+      activePreset = "speech_bench";
+    } else if (state.view === "catalog" && state.caps.size === 1 && state.caps.has("offpeak")) {
+      activePreset = "offpeak";
+    } else if (state.view === "catalog" && state.caps.size === 1 && state.caps.has("perf")) {
+      activePreset = "perf";
+    } else if (state.includeLegacy && state.caps.size === 0) {
+      activePreset = "all_official";
+    } else if (!state.includeLegacy && state.caps.size === 0) {
+      activePreset = "active_official";
+    }
+
+    const buttonsHtml = tabs.map((tb) => `
+      <button class="utab" type="button" role="tab" data-preset="${escHtml(tb.preset)}" aria-selected="${tb.preset === activePreset ? "true" : "false"}">
+        <span>${escHtml(tb.label)}</span>
+        ${tb.count !== null && tb.count !== undefined ? `<span class="utab-n num" data-preset-cnt="${escHtml(tb.preset)}">${tb.count}</span>` : ""}
+      </button>
+    `).join("");
+    els.scopeTabs.innerHTML = `<span id="utabs-ink" class="utabs-ink" aria-hidden="true"></span>${buttonsHtml}`;
+    els.utabsInk = $("#utabs-ink");
+  }
+
+  function renderTableHead() {
+    if (!els.catalogThead) return;
+    const cols = state.columns;
+    if (els.catalogTable) els.catalogTable.classList.toggle("is-speech", isSpeechView());
+
+    if (state.view === "asr") {
+      els.catalogThead.innerHTML = `
+        <tr>
+          <th class="col-cmp" aria-label="${escHtml(t("aria.selectCompare"))}"></th>
+          <th class="sortable" data-sort="id_asc"><span>${escHtml(t("th.model"))}</span> <span class="sort-arrow" data-arrow="id"></span></th>
+          <th class="r sortable" data-sort="input_asc"><span>${isEn() ? "List Price" : "官方计费单价"}</span> <span class="sort-arrow" data-arrow="input"></span></th>
+          <th class="r sortable" data-sort="input_asc"><span>${isEn() ? "Hourly Equiv" : "折合小时价"}</span> <span class="sort-arrow" data-arrow="equiv"></span></th>
+          <th class="r sortable" data-sort="ttfp_asc"><span>${isEn() ? "Latency / Speed" : "首字延迟 / 倍速"}</span> <span class="sort-arrow" data-arrow="speech_lat"></span></th>
+          <th class="r sortable" data-sort="wer_asc"><span>${isEn() ? "WER (Lower Better)" : "词错误率 WER"}</span> <span class="sort-arrow" data-arrow="wer"></span></th>
+          <th>${isEn() ? "Mode & Billing" : "模式与计费"}</th>
+          <th class="r sortable" data-col-cell="release" data-sort="release_desc"${cols.release ? "" : " hidden"}><span>${escHtml(t("th.release"))}</span> <span class="sort-arrow" data-arrow="release"></span></th>
+        </tr>`;
+    } else if (state.view === "tts") {
+      els.catalogThead.innerHTML = `
+        <tr>
+          <th class="col-cmp" aria-label="${escHtml(t("aria.selectCompare"))}"></th>
+          <th class="sortable" data-sort="id_asc"><span>${escHtml(t("th.model"))}</span> <span class="sort-arrow" data-arrow="id"></span></th>
+          <th class="r sortable" data-sort="input_asc"><span>${isEn() ? "List Price" : "官方计费单价"}</span> <span class="sort-arrow" data-arrow="input"></span></th>
+          <th class="r sortable" data-sort="input_asc"><span>${isEn() ? "Per 1M Chars" : "折合百万字价"}</span> <span class="sort-arrow" data-arrow="equiv"></span></th>
+          <th class="r sortable" data-sort="ttfa_asc"><span>${isEn() ? "First Audio (TTFA)" : "首字延迟 TTFA"}</span> <span class="sort-arrow" data-arrow="ttfa"></span></th>
+          <th class="r sortable" data-sort="elo_desc"><span>${isEn() ? "Elo & Speed" : "音质 Elo / 速度"}</span> <span class="sort-arrow" data-arrow="elo"></span></th>
+          <th>${isEn() ? "Mode & Billing" : "模式与计费"}</th>
+          <th class="r sortable" data-col-cell="release" data-sort="release_desc"${cols.release ? "" : " hidden"}><span>${escHtml(t("th.release"))}</span> <span class="sort-arrow" data-arrow="release"></span></th>
+        </tr>`;
+    } else {
+      els.catalogThead.innerHTML = `
+        <tr>
+          <th class="col-cmp" aria-label="${escHtml(t("aria.selectCompare"))}"></th>
+          <th class="sortable" data-sort="id_asc"><span>${escHtml(t("th.model"))}</span> <span class="sort-arrow" data-arrow="id"></span></th>
+          <th class="r sortable" data-sort="input_asc"><span>${escHtml(t("th.input"))}</span> <span class="sort-arrow" data-arrow="input"></span></th>
+          <th class="r sortable" data-sort="output_asc"><span>${escHtml(t("th.output"))}</span> <span class="sort-arrow" data-arrow="output"></span></th>
+          <th class="r" data-col-cell="cache"${cols.cache ? "" : " hidden"}>${escHtml(t("th.cache"))}</th>
+          <th class="r sortable" data-col-cell="context" data-sort="ctx_desc"${cols.context ? "" : " hidden"}><span>${escHtml(t("th.context"))}</span> <span class="sort-arrow" data-arrow="ctx"></span></th>
+          <th data-col-cell="caps"${cols.caps ? "" : " hidden"}>${escHtml(t("th.caps"))}</th>
+          <th class="r sortable" data-col-cell="perf" data-sort="tps_desc"${cols.perf ? "" : " hidden"}><span>${escHtml(t("th.perf"))}</span> <span class="sort-arrow" data-arrow="tps"></span></th>
+          <th class="r sortable" data-col-cell="release" data-sort="release_desc"${cols.release ? "" : " hidden"}><span>${escHtml(t("th.release"))}</span> <span class="sort-arrow" data-arrow="release"></span></th>
+        </tr>`;
+    }
+  }
+
   function applyAndRender() {
+    updateStaticCountsFromData();
     syncControlsUI();
 
     if (state.basis === "channel" && state.channelModels === null) {
@@ -1622,7 +1937,7 @@
 
     const capBase = base.filter((m) => {
       if (state.selectedVendors.size > 0 && !state.selectedVendors.has(m.sourceKey)) return false;
-      if (state.minContext > 0 && m.contextWindow < state.minContext) return false;
+      if (state.view === "catalog" && state.minContext > 0 && m.contextWindow < state.minContext) return false;
       if (state.search) {
         const tokens = state.search.toLowerCase().trim().split(/\s+/).filter(Boolean);
         for (const tok of tokens) {
@@ -1631,7 +1946,7 @@
       }
       return true;
     });
-    for (const cap of CAP_KEYS) {
+    for (const cap of getViewCapKeys()) {
       const cntEl = $(`[data-cap-cnt="${cap}"]`);
       if (cntEl) {
         let c = 0;
@@ -1665,22 +1980,40 @@
   /* ---------- UI Rendering ---------- */
 
   function syncControlsUI() {
-    const isCatalog = state.view === "catalog";
-    els.viewCatalog.hidden = !isCatalog;
-    els.viewApi.hidden = isCatalog;
-    els.sidebarFilters.hidden = !isCatalog;
-    els.sheetInner.classList.toggle("api-narrow", !isCatalog);
-    els.sheetTitle.textContent = isCatalog ? t("sheet.catalogTitle") : t("sheet.apiTitle");
-    els.catalogSub.hidden = !isCatalog;
-    els.apiSub.hidden = isCatalog;
-    els.catalogHeadActions.hidden = !isCatalog;
-    els.apiHeadActions.hidden = isCatalog;
-    els.navCatalog.setAttribute("aria-current", isCatalog ? "page" : "false");
-    els.navApi.setAttribute("aria-current", isCatalog ? "false" : "page");
-    els.btnViewSwitch.setAttribute("data-target", isCatalog ? "api" : "catalog");
-    els.btnViewSwitchLabel.textContent = isCatalog ? t("btn.switchToApi") : t("btn.switchToCatalog");
-    if (els.iconSwitchApi) els.iconSwitchApi.toggleAttribute("hidden", !isCatalog);
-    if (els.iconSwitchCatalog) els.iconSwitchCatalog.toggleAttribute("hidden", isCatalog);
+    const isCat = isCatalogView();
+    const isSpeech = isSpeechView();
+    els.viewCatalog.hidden = !isCat;
+    els.viewApi.hidden = isCat;
+    els.sidebarFilters.hidden = !isCat;
+    els.sheetInner.classList.toggle("api-narrow", !isCat);
+    if (state.view === "asr") els.sheetTitle.textContent = t("sheet.asrTitle");
+    else if (state.view === "tts") els.sheetTitle.textContent = t("sheet.ttsTitle");
+    else if (state.view === "api") els.sheetTitle.textContent = t("sheet.apiTitle");
+    else els.sheetTitle.textContent = t("sheet.catalogTitle");
+
+    els.catalogSub.hidden = !isCat;
+    els.apiSub.hidden = isCat;
+    els.catalogHeadActions.hidden = !isCat;
+    els.apiHeadActions.hidden = isCat;
+
+    els.navCatalog.setAttribute("aria-current", state.view === "catalog" ? "page" : "false");
+    if (els.navAsr) els.navAsr.setAttribute("aria-current", state.view === "asr" ? "page" : "false");
+    if (els.navTts) els.navTts.setAttribute("aria-current", state.view === "tts" ? "page" : "false");
+    els.navApi.setAttribute("aria-current", state.view === "api" ? "page" : "false");
+
+    els.btnViewSwitch.setAttribute("data-target", isCat ? "api" : "catalog");
+    els.btnViewSwitchLabel.textContent = isCat ? t("btn.switchToApi") : t("btn.switchToCatalog");
+    if (els.iconSwitchApi) els.iconSwitchApi.toggleAttribute("hidden", !isCat);
+    if (els.iconSwitchCatalog) els.iconSwitchCatalog.toggleAttribute("hidden", isCat);
+
+    // Hide LLM-only sidebar sections on ASR/TTS views
+    if (els.sbMinContext) els.sbMinContext.hidden = isSpeech;
+    if (els.colToggles) {
+      $$("[data-col-row]", els.colToggles).forEach((row) => {
+        const col = row.getAttribute("data-col-row");
+        row.hidden = isSpeech && col !== "release";
+      });
+    }
 
     // Basis segmented
     $$("[data-basis]").forEach((btn) => {
@@ -1690,11 +2023,10 @@
     els.chkIncludeLegacy.checked = state.includeLegacy;
     els.vendorSectionTitle.textContent = state.basis === "channel" ? t("sb.vendorsChannel") : t("sb.vendorsOfficial");
 
-    // Capability pills
-    $$("#cap-chips .filter-chip").forEach((btn) => {
-      const cap = btn.getAttribute("data-cap");
-      btn.setAttribute("aria-pressed", state.caps.has(cap) ? "true" : "false");
-    });
+    // View-specific capability pills, scope tabs, and table headers
+    renderCapChips();
+    renderScopeTabs();
+    renderTableHead();
 
     // Context floor pills
     $$("#ctx-pills .ctx-pill").forEach((btn) => {
@@ -1722,40 +2054,18 @@
       output_desc: ["output", "↓"],
       ctx_desc: ["ctx", "↓"],
       tps_desc: ["tps", "↓"],
+      ttfa_asc: ["ttfa", "↑"],
+      elo_desc: ["elo", "↓"],
+      cps_desc: ["elo", "↓"],
+      ttfp_asc: ["speech_lat", "↑"],
+      sf_desc: ["speech_lat", "↓"],
+      wer_asc: ["wer", "↑"],
       release_desc: ["release", "↓"],
     };
     const activeArrow = arrowMap[state.sort] || [null, ""];
     $$("[data-arrow]").forEach((sp) => {
       sp.textContent = sp.getAttribute("data-arrow") === activeArrow[0] ? activeArrow[1] : "";
     });
-
-    // Scope underline tabs
-    let activePreset = "";
-    if (state.basis === "channel") {
-      activePreset = "channel";
-    } else if (state.caps.size === 1 && state.caps.has("asr")) {
-      activePreset = "asr";
-    } else if (state.caps.size === 1 && state.caps.has("tts")) {
-      activePreset = "tts";
-    } else if (state.caps.size === 1 && state.caps.has("offpeak")) {
-      activePreset = "offpeak";
-    } else if (state.caps.size === 1 && state.caps.has("perf")) {
-      activePreset = "perf";
-    } else if (state.includeLegacy) {
-      activePreset = "all_official";
-    } else if (state.caps.size === 0) {
-      activePreset = "active_official";
-    }
-    $$("#scope-tabs .utab").forEach((tab) => {
-      tab.setAttribute("aria-selected", tab.getAttribute("data-preset") === activePreset ? "true" : "false");
-    });
-
-    // Column visibility headers
-    for (const [col, visible] of Object.entries(state.columns)) {
-      $$(`th[data-col-cell="${col}"]`).forEach((th) => {
-        th.hidden = !visible;
-      });
-    }
 
     // Reset & badges
     const activeCount = countActiveFilters();
@@ -1899,13 +2209,144 @@
     return `${readHtml}${writeHtml}`;
   }
 
+  function renderSpeechListPriceCell(m) {
+    if (!m.isNonToken) {
+      const pIn = resolvePriceField(m.pricing, "input", state.currency);
+      const pOut = resolvePriceField(m.pricing, "output", state.currency);
+      if (!pIn.text && !pOut.text) return `${DASH_HTML}`;
+      const inLbl = isEn() ? "In" : "入";
+      const outLbl = isEn() ? "Out" : "出";
+      const main = pIn.text ? `${pIn.text}${pOut.text ? ` / ${pOut.text}` : ""}` : pOut.text;
+      const sub = pIn.text && pOut.text
+        ? `${inLbl} / ${outLbl} · ${isEn() ? "per 1M tok" : "每 1M tok"}`
+        : (isEn() ? "per 1M tok" : "每 1M tok");
+      return `<div class="price-main mono">${escHtml(main)}</div><div class="price-sub mono">${escHtml(sub)}</div>`;
+    }
+    const resolved = resolvePriceField(m.pricing, "input", state.currency);
+    if (!resolved.text) return `${DASH_HTML}`;
+    const unitShort = formatUnitShort(m.pricingUnit);
+    return `<div class="price-main mono">${escHtml(resolved.text)}<span class="price-unit-tag">${escHtml(unitShort)}</span></div>${resolved.sub ? `<div class="price-sub mono">${escHtml(resolved.sub)}</div>` : ""}`;
+  }
+
+  function renderSpeechEquivPriceCell(m) {
+    if (!m.isNonToken) {
+      const est = m.pricing && m.pricing.extended && m.pricing.extended.estimated_per_minute;
+      if (est) {
+        return `<div class="price-main mono" style="font-size:12.5px;color:var(--muted);">${escHtml(est)}</div><div class="price-sub">${isEn() ? "Token-billed" : "按 Token 估算"}</div>`;
+      }
+      return `<div class="price-sub">${isEn() ? "Token-billed" : "Token 计费"}</div>`;
+    }
+    if (state.view === "asr") {
+      if (m.pricingUnit === "per_second" || m.pricingUnit === "per_minute" || m.pricingUnit === "per_hour") {
+        const hr = resolvePriceField(m.pricing, "per_hour", state.currency);
+        if (hr.text) {
+          return `<div class="price-main mono">${escHtml(hr.text)}<span class="price-unit-tag">${isEn() ? "/hr" : "/小时"}</span></div>${hr.sub ? `<div class="price-sub mono">${escHtml(hr.sub)}</div>` : ""}`;
+        }
+      }
+      if (m.pricingUnit === "per_1k_utf8_bytes" || m.pricingUnit === "per_1m_utf8_bytes") {
+        const b1m = resolvePriceField(m.pricing, "per_1m_utf8_bytes", state.currency);
+        if (b1m.text) {
+          return `<div class="price-main mono">${escHtml(b1m.text)}<span class="price-unit-tag">${isEn() ? "/1M B" : "/1M 字节"}</span></div>`;
+        }
+      }
+      return `${DASH_HTML}`;
+    }
+    // TTS normalized equivalent
+    if (m.pricingUnit === "per_1k_chars" || m.pricingUnit === "per_10k_chars" || m.pricingUnit === "per_1m_chars") {
+      const c1m = resolvePriceField(m.pricing, "per_1m_chars", state.currency);
+      if (c1m.text) {
+        return `<div class="price-main mono">${escHtml(c1m.text)}<span class="price-unit-tag">${isEn() ? "/1M ch" : "/百万字"}</span></div>${c1m.sub ? `<div class="price-sub mono">${escHtml(c1m.sub)}</div>` : ""}`;
+      }
+    } else if (m.pricingUnit === "per_1k_utf8_bytes" || m.pricingUnit === "per_1m_utf8_bytes") {
+      const b1m = resolvePriceField(m.pricing, "per_1m_utf8_bytes", state.currency);
+      if (b1m.text) {
+        return `<div class="price-main mono">${escHtml(b1m.text)}<span class="price-unit-tag">${isEn() ? "/1M B" : "/1M 字节"}</span></div>${b1m.sub ? `<div class="price-sub mono">${escHtml(b1m.sub)}</div>` : ""}`;
+      }
+    }
+    return `${DASH_HTML}`;
+  }
+
+  function renderAsrLatencyCell(m) {
+    const srcPill = renderBenchSourcePill(m.speechLatencySource);
+    if (m.ttfpMs !== null || m.finalLatencyMs !== null) {
+      const mainMs = m.ttfpMs !== null ? formatMsCompact(m.ttfpMs) : formatMsCompact(m.finalLatencyMs);
+      const mainLbl = m.ttfpMs !== null ? (isEn() ? "TTFP" : "首字") : (isEn() ? "Final" : "定稿");
+      const subParts = [];
+      if (m.ttfpMs !== null && m.finalLatencyMs !== null) {
+        subParts.push(`${isEn() ? "Final" : "定稿"} ${formatMsCompact(m.finalLatencyMs)}`);
+      }
+      return `
+        <div class="speech-metric-row"><span class="price-main mono">${escHtml(mainMs)}</span>${srcPill}</div>
+        <div class="speech-metric-sub mono">${escHtml(subParts.length ? subParts.join(" · ") : mainLbl)}</div>`;
+    }
+    if (m.speedFactor !== null) {
+      return `
+        <div class="speech-metric-row"><span class="price-main mono">${trimDecimal(m.speedFactor.toFixed(1))}×</span>${srcPill}</div>
+        <div class="speech-metric-sub">${isEn() ? "Batch Speed Factor" : "离线处理倍速"}</div>`;
+    }
+    return `${DASH_HTML}`;
+  }
+
+  function renderAsrWerCell(m) {
+    if (m.speechWer === null) return `${DASH_HTML}`;
+    const goodCls = m.speechWer <= 2.5 ? " wer-good" : "";
+    const srcPill = renderBenchSourcePill(m.speechPerfSource);
+    const subLbl = m.speechPerf && m.speechPerf.streaming_wer_percent !== undefined && m.speechPerf.wer_percent === undefined
+      ? (isEn() ? "Streaming WER" : "流式 WER")
+      : (isEn() ? "AA-WER" : "离线 WER");
+    return `
+      <div class="speech-metric-row"><span class="price-main mono${goodCls}">${trimDecimal(m.speechWer.toFixed(2))}%</span>${srcPill}</div>
+      <div class="speech-metric-sub">${escHtml(subLbl)}</div>`;
+  }
+
+  function renderTtsTtfaCell(m) {
+    if (m.ttfaMs === null) return `${DASH_HTML}`;
+    const srcPill = renderBenchSourcePill(m.speechLatencySource);
+    const fastCls = m.ttfaMs <= 250 ? " wer-good" : "";
+    const subTxt = m.ttfaP90Ms !== null ? `P90 ${formatMsCompact(m.ttfaP90Ms)}` : (isEn() ? "Median TTFA" : "首字中位延迟");
+    return `
+      <div class="speech-metric-row"><span class="price-main mono${fastCls}">${escHtml(formatMsCompact(m.ttfaMs))}</span>${srcPill}</div>
+      <div class="speech-metric-sub mono">${escHtml(subTxt)}</div>`;
+  }
+
+  function renderTtsEloSpeedCell(m) {
+    if (m.speechElo === null && m.charsPerSec === null) return `${DASH_HTML}`;
+    const srcPill = renderBenchSourcePill("artificial-analysis");
+    if (m.speechElo !== null) {
+      const subTxt = m.charsPerSec !== null ? `${Math.round(m.charsPerSec)} char/s` : "Speech Arena Elo";
+      return `
+        <div class="speech-metric-row"><span class="price-main speech-elo-main mono">Elo ${Math.round(m.speechElo)}</span>${srcPill}</div>
+        <div class="speech-metric-sub mono">${escHtml(subTxt)}</div>`;
+    }
+    return `
+      <div class="speech-metric-row"><span class="price-main mono">${Math.round(m.charsPerSec)} char/s</span>${srcPill}</div>
+      <div class="speech-metric-sub">${isEn() ? "Throughput" : "生成速率"}</div>`;
+  }
+
+  function renderSpeechModeTags(m) {
+    const tags = [];
+    if (state.view === "asr") {
+      if (m.isStreamingSpeech) tags.push(`<span class="cap-tag hl">${isEn() ? "Streaming" : "实时流式"}</span>`);
+      else tags.push(`<span class="cap-tag">${isEn() ? "Batch" : "离线转写"}</span>`);
+    } else if (state.view === "tts") {
+      if (m.flags.progressive) tags.push(`<span class="cap-tag hl">${isEn() ? "Streaming" : "流式首包"}</span>`);
+    }
+    if (!m.isNonToken) tags.push(`<span class="cap-tag">Token</span>`);
+    else if (m.flags.bill_duration) tags.push(`<span class="cap-tag">${isEn() ? "Duration" : "按时长"}</span>`);
+    else if (m.flags.bill_chars) tags.push(`<span class="cap-tag">${isEn() ? "Chars" : "按字符"}</span>`);
+    else if (m.flags.bill_bytes) tags.push(`<span class="cap-tag">UTF-8</span>`);
+    return tags.length ? `<div class="caps-wrap">${tags.join("")}</div>` : `${DASH_HTML}`;
+  }
+
   function renderTable() {
     const total = state.filtered.length;
+    const kindWordZh = state.view === "asr" ? "ASR 模型" : (state.view === "tts" ? "TTS 模型" : "LLM 模型");
+    const kindWordEn = state.view === "asr" ? "ASR models" : (state.view === "tts" ? "TTS models" : "LLM models");
     if (isEn()) {
-      const basisName = state.basis === "channel" ? "channel models" : (state.includeLegacy ? "official models (incl. legacy)" : "active official models");
+      const basisName = state.basis === "channel" ? `channel ${kindWordEn}` : (state.includeLegacy ? `official ${kindWordEn} (incl. legacy)` : `active official ${kindWordEn}`);
       els.resultSummary.innerHTML = `<strong>${total}</strong> ${basisName} matched`;
     } else {
-      const basisName = state.basis === "channel" ? "第三方渠道模型" : (state.includeLegacy ? "官方模型（含已下架）" : "在售官方模型");
+      const basisName = state.basis === "channel" ? `第三方渠道 ${kindWordZh}` : (state.includeLegacy ? `官方 ${kindWordZh}（含已下架）` : `在售官方 ${kindWordZh}`);
       els.resultSummary.innerHTML = `共匹配 <strong>${total}</strong> 个${basisName}`;
     }
 
@@ -1941,11 +2382,56 @@
       if (m.releaseDate) {
         metaBits.push(`<span class="meta-sep">·</span><span class="meta-date mono">${escHtml(formatDateShort(m.releaseDate))}</span>`);
       }
-      if (m.modelType === "asr") metaBits.push(`<span class="status-tag asr">ASR</span>`);
-      else if (m.modelType === "tts") metaBits.push(`<span class="status-tag tts">TTS</span>`);
       if (m.flags.offpeak) metaBits.push(`<span class="status-tag offpeak">${isEn() ? "Off-Peak" : "分时优惠"}</span>`);
       if (m.isLegacy) metaBits.push(`<span class="status-tag legacy">${isEn() ? "Legacy" : "已下架"}</span>`);
       else if (m.isStale) metaBits.push(`<span class="status-tag stale">${isEn() ? "Stale" : "待复核"}</span>`);
+
+      const relHtml = m.releaseDate
+        ? `<span class="mono" style="font-size:13px;color:var(--muted);">${escHtml(formatDateShort(m.releaseDate))}</span>`
+        : `${DASH_HTML}`;
+
+      const modelCellHtml = `
+          <td class="col-cmp">
+            <input class="chk cmp-box" type="checkbox" data-cmp-key="${escHtml(m.key)}" ${checked ? "checked" : ""} aria-label="${escHtml(cmpAriaPrefix + m.modelId)}" />
+          </td>
+          <td class="model-cell">
+            <div class="model-flex">
+              ${badgeHtml}
+              <div class="model-info">
+                <div class="model-id-row">
+                  <span class="model-id mono" title="${escHtml(m.modelId)}">${escHtml(m.modelId)}</span>
+                  <button class="quick-copy" type="button" data-copy-id="${escHtml(m.modelId)}" title="${escHtml(copyTitle)}">${escHtml(copyTxt)}</button>
+                </div>
+                <div class="model-meta">${metaBits.join("")}</div>
+              </div>
+            </div>
+          </td>`;
+
+      if (state.view === "asr") {
+        return `
+        <tr data-model-key="${escHtml(m.key)}" class="${selected ? "is-selected" : ""}">
+          ${modelCellHtml}
+          <td class="r" data-col-cell="speech_price">${renderSpeechListPriceCell(m)}</td>
+          <td class="r" data-col-cell="speech_equiv">${renderSpeechEquivPriceCell(m)}</td>
+          <td class="r" data-col-cell="speech_latency">${renderAsrLatencyCell(m)}</td>
+          <td class="r" data-col-cell="speech_quality">${renderAsrWerCell(m)}</td>
+          <td data-col-cell="speech_mode">${renderSpeechModeTags(m)}</td>
+          <td class="r" data-col-cell="release" ${cols.release ? "" : "hidden"}>${relHtml}</td>
+        </tr>`;
+      }
+
+      if (state.view === "tts") {
+        return `
+        <tr data-model-key="${escHtml(m.key)}" class="${selected ? "is-selected" : ""}">
+          ${modelCellHtml}
+          <td class="r" data-col-cell="speech_price">${renderSpeechListPriceCell(m)}</td>
+          <td class="r" data-col-cell="speech_equiv">${renderSpeechEquivPriceCell(m)}</td>
+          <td class="r" data-col-cell="speech_latency">${renderTtsTtfaCell(m)}</td>
+          <td class="r" data-col-cell="speech_quality">${renderTtsEloSpeedCell(m)}</td>
+          <td data-col-cell="speech_mode">${renderSpeechModeTags(m)}</td>
+          <td class="r" data-col-cell="release" ${cols.release ? "" : "hidden"}>${relHtml}</td>
+        </tr>`;
+      }
 
       const ctxMain = formatContext(m.contextWindow);
       const maxOut = formatContext(m.maxOutput);
@@ -1980,27 +2466,9 @@
           </div>`;
       }
 
-      const relHtml = m.releaseDate
-        ? `<span class="mono" style="font-size:13px;color:var(--muted);">${escHtml(formatDateShort(m.releaseDate))}</span>`
-        : `${DASH_HTML}`;
-
       return `
         <tr data-model-key="${escHtml(m.key)}" class="${selected ? "is-selected" : ""}">
-          <td class="col-cmp">
-            <input class="chk cmp-box" type="checkbox" data-cmp-key="${escHtml(m.key)}" ${checked ? "checked" : ""} aria-label="${escHtml(cmpAriaPrefix + m.modelId)}" />
-          </td>
-          <td class="model-cell">
-            <div class="model-flex">
-              ${badgeHtml}
-              <div class="model-info">
-                <div class="model-id-row">
-                  <span class="model-id mono" title="${escHtml(m.modelId)}">${escHtml(m.modelId)}</span>
-                  <button class="quick-copy" type="button" data-copy-id="${escHtml(m.modelId)}" title="${escHtml(copyTitle)}">${escHtml(copyTxt)}</button>
-                </div>
-                <div class="model-meta">${metaBits.join("")}</div>
-              </div>
-            </div>
-          </td>
+          ${modelCellHtml}
           <td class="r" data-col-cell="input">${renderPriceCell(m, "input")}</td>
           <td class="r" data-col-cell="output">${renderPriceCell(m, "output")}</td>
           <td class="r" data-col-cell="cache" ${cols.cache ? "" : "hidden"}>${renderCacheCell(m)}</td>
@@ -2199,11 +2667,15 @@
     const kvRows = [];
     if (m.displayName && m.displayName !== m.modelId) kvRows.push([isEn() ? "Display Name" : "显示名称", m.displayName]);
     if (Array.isArray(m.raw.aliases) && m.raw.aliases.length) kvRows.push([isEn() ? "Aliases" : "模型别名", m.raw.aliases.join(", ")]);
-    kvRows.push([isEn() ? "Context Window" : "上下文窗口", formatContext(m.contextWindow) ? `${formatContext(m.contextWindow)} (${m.contextWindow.toLocaleString()} tokens)` : DASH]);
-    kvRows.push([isEn() ? "Max Output" : "最大输出", formatContext(m.maxOutput) ? `${formatContext(m.maxOutput)} (${m.maxOutput.toLocaleString()} tokens)` : DASH]);
-    kvRows.push([isEn() ? "Input Modalities" : "输入模态", inModStr || DASH]);
-    kvRows.push([isEn() ? "Output Modalities" : "输出模态", outModStr || DASH]);
-    kvRows.push([isEn() ? "Capabilities" : "核心能力", capStr || DASH]);
+    if (!m.modelType || m.contextWindow > 0) {
+      kvRows.push([isEn() ? "Context Window" : "上下文窗口", formatContext(m.contextWindow) ? `${formatContext(m.contextWindow)} (${m.contextWindow.toLocaleString()} tokens)` : DASH]);
+    }
+    if (!m.modelType || m.maxOutput > 0) {
+      kvRows.push([isEn() ? "Max Output" : "最大输出", formatContext(m.maxOutput) ? `${formatContext(m.maxOutput)} (${m.maxOutput.toLocaleString()} tokens)` : DASH]);
+    }
+    if (!m.modelType || inModStr) kvRows.push([isEn() ? "Input Modalities" : "输入模态", inModStr || DASH]);
+    if (!m.modelType || outModStr) kvRows.push([isEn() ? "Output Modalities" : "输出模态", outModStr || DASH]);
+    if (!m.modelType || capStr) kvRows.push([isEn() ? "Capabilities" : "核心能力", capStr || DASH]);
     if (m.specs.open_weights) kvRows.push([isEn() ? "Weights" : "权重开放", isEn() ? "Open Weights" : "开源权重 (Open Weights)"]);
     if (m.specs.reasoning_mode) kvRows.push([isEn() ? "Reasoning Mode" : "思考模式", String(m.specs.reasoning_mode)]);
     if (Array.isArray(m.specs.reasoning_effort) && m.specs.reasoning_effort.length) {
@@ -2671,6 +3143,77 @@
       `;
     }
 
+    let speechPerfSection = "";
+    if (m.speechPerf) {
+      const sp = m.speechPerf;
+      const cards = [];
+      const srcLabel = sp.source === "coval" ? "Coval Voice Benchmark" : "Artificial Analysis Speech";
+      const latBadge = renderBenchSourcePill(m.speechLatencySource);
+      if (m.ttfaMs !== null) {
+        cards.push(`<div class="detail-cell"><div class="detail-k detail-k-row"><span>${isEn() ? "Time to First Audio (TTFA)" : "首字音频延迟 (TTFA)"}</span>${latBadge}</div><div class="detail-v mono">${escHtml(formatMsCompact(m.ttfaMs))}${m.ttfaP90Ms !== null ? `<small>P90 ${escHtml(formatMsCompact(m.ttfaP90Ms))}</small>` : ""}</div></div>`);
+      }
+      if (m.charsPerSec !== null) {
+        cards.push(`<div class="detail-cell"><div class="detail-k">${isEn() ? "Generation Speed" : "合成速率"}</div><div class="detail-v mono">${trimDecimal(m.charsPerSec.toFixed(1))}<small>char/s</small></div></div>`);
+      }
+      if (m.speechElo !== null) {
+        const ciStr = (typeof sp.elo_ci_lower === "number" && typeof sp.elo_ci_upper === "number")
+          ? `95% CI ${Math.round(sp.elo_ci_lower)}–${Math.round(sp.elo_ci_upper)}`
+          : "Speech Arena";
+        cards.push(`<div class="detail-cell"><div class="detail-k">${isEn() ? "Speech Arena Elo" : "音质盲测 Elo"}</div><div class="detail-v mono">${trimDecimal(m.speechElo.toFixed(1))}<small>${escHtml(ciStr)}</small></div></div>`);
+      }
+      if (m.ttfpMs !== null) {
+        cards.push(`<div class="detail-cell"><div class="detail-k detail-k-row"><span>${isEn() ? "First Partial Latency (TTFP)" : "流式首字出字延迟 (TTFP)"}</span>${latBadge}</div><div class="detail-v mono">${escHtml(formatMsCompact(m.ttfpMs))}</div></div>`);
+      }
+      if (m.finalLatencyMs !== null) {
+        cards.push(`<div class="detail-cell"><div class="detail-k detail-k-row"><span>${isEn() ? "Final Transcript Latency" : "最终定稿延迟"}</span>${latBadge}</div><div class="detail-v mono">${escHtml(formatMsCompact(m.finalLatencyMs))}</div></div>`);
+      }
+      if (m.speedFactor !== null) {
+        cards.push(`<div class="detail-cell"><div class="detail-k detail-k-row"><span>${isEn() ? "Batch Speed Factor" : "离线处理倍速"}</span>${renderBenchSourcePill("artificial-analysis")}</div><div class="detail-v mono">${trimDecimal(m.speedFactor.toFixed(1))}×<small>${isEn() ? "vs real-time" : "相对实时音频"}</small></div></div>`);
+      }
+      if (m.speechWer !== null) {
+        const werLbl = sp.streaming_wer_percent !== undefined && sp.wer_percent === undefined
+          ? (isEn() ? "Streaming WER" : "流式词错误率 (WER)")
+          : (isEn() ? "Word Error Rate (WER)" : "词错误率 (WER)");
+        cards.push(`<div class="detail-cell"><div class="detail-k">${werLbl}</div><div class="detail-v mono">${trimDecimal(m.speechWer.toFixed(2))}%<small>${isEn() ? "Lower is better" : "越低越准"}</small></div></div>`);
+      }
+      if (typeof sp.first_audio_chunk_ms === "number" && sp.first_audio_chunk_ms > 0) {
+        cards.push(`<div class="detail-cell"><div class="detail-k">${isEn() ? "First Audio Chunk / Onset" : "首包音频 / 起音静音"}</div><div class="detail-v mono">${escHtml(formatMsCompact(sp.first_audio_chunk_ms))}${typeof sp.energy_onset_offset_ms === "number" ? `<small>+${Math.round(sp.energy_onset_offset_ms)}ms</small>` : ""}</div></div>`);
+      }
+      let covalBoxHtml = "";
+      if (sp.coval && typeof sp.coval === "object") {
+        const c = sp.coval;
+        const cBits = [];
+        if (typeof c.ttfa_ms === "number") cBits.push(`TTFA P50: <strong>${escHtml(formatMsCompact(c.ttfa_ms))}</strong>${typeof c.ttfa_p90_ms === "number" ? ` (P90 ${escHtml(formatMsCompact(c.ttfa_p90_ms))})` : ""}`);
+        if (typeof c.ttfa_roundtrip_ms === "number") cBits.push(`${isEn() ? "Roundtrip" : "网络往返"}: <strong>${escHtml(formatMsCompact(c.ttfa_roundtrip_ms))}</strong>`);
+        if (typeof c.ttfa_leading_silence_ms === "number") cBits.push(`${isEn() ? "Leading Silence" : "开头静音"}: <strong>${escHtml(formatMsCompact(c.ttfa_leading_silence_ms))}</strong>`);
+        if (typeof c.final_latency_ms === "number") cBits.push(`TTFS: <strong>${escHtml(formatMsCompact(c.final_latency_ms))}</strong>`);
+        if (typeof c.ttfp_ms === "number") cBits.push(`TTFT: <strong>${escHtml(formatMsCompact(c.ttfp_ms))}</strong>`);
+        if (typeof c.wer_percent === "number") cBits.push(`WER: <strong>${trimDecimal(c.wer_percent.toFixed(2))}%</strong>`);
+        if (typeof c.streaming_wer_percent === "number") cBits.push(`WER: <strong>${trimDecimal(c.streaming_wer_percent.toFixed(2))}%</strong>`);
+        if (cBits.length) {
+          covalBoxHtml = `
+            <div class="speech-coval-box">
+              <div class="speech-coval-head">
+                <span>${isEn() ? "Coval Continuous Network Probe" : "Coval 真实网络探针实测（独立对照）"}</span>
+                ${renderBenchSourcePill("coval")}
+              </div>
+              <div class="speech-coval-metrics mono">${cBits.map((b) => `<span>${b}</span>`).join("")}</div>
+            </div>`;
+        }
+      }
+      if (cards.length) {
+        speechPerfSection = `
+          <div class="drawer-section">
+            <h3 class="drawer-sec-head">
+              <span>${isEn() ? `Speech Benchmarks (${srcLabel})` : `语音延迟与质量实测（${srcLabel}）`}</span>
+              ${sp.progressive_audio ? `<span class="cap-tag hl">${isEn() ? "Streaming Audio" : "支持流式首包"}</span>` : ""}
+            </h3>
+            <div class="detail-grid">${cards.join("")}</div>
+            ${covalBoxHtml}
+          </div>`;
+      }
+    }
+
     els.drawerBody.innerHTML = `
       <div class="drawer-section">
         <h3>${pricingTitle}</h3>
@@ -2680,6 +3223,7 @@
         ${scheduleFootnoteHtml}
       </div>
       ${calcHtml}
+      ${speechPerfSection}
       ${perfSection}
       <div class="drawer-section">
         <h3>${isEn() ? "Specs & Provenance" : "规格与溯源信息"}</h3>
@@ -2904,7 +3448,7 @@
     els.compareTrayInfo.textContent = isEn() ? `${n} / ${MAX_COMPARE} selected` : `已选 ${n} / ${MAX_COMPARE} 个模型`;
     els.btnOpenCompare.disabled = n < 2;
     els.btnOpenCompare.style.opacity = n < 2 ? "0.55" : "1";
-    els.compareTray.classList.toggle("open", n > 0 && state.view === "catalog");
+    els.compareTray.classList.toggle("open", n > 0 && isCatalogView());
   }
 
   function openCompareModal() {
@@ -2923,13 +3467,24 @@
       return vals.length >= 2 ? Math.max(...vals) : null;
     };
 
+    const allAsr = models.every((m) => m.modelType === "asr");
+    const allTts = models.every((m) => m.modelType === "tts");
+
     const minIn = bestMin((m) => m.inputUsd);
+    const minSortP = bestMin((m) => m.sortPriceUsd);
     const minOut = bestMin((m) => m.outputUsd);
     const minCr = bestMin((m) => m.cacheReadUsd);
     const maxCtx = bestMax((m) => m.contextWindow);
     const maxOutTok = bestMax((m) => m.maxOutput);
     const maxTps = bestMax((m) => m.tps);
     const minTtft = bestMin((m) => m.ttft);
+    const minTtfa = bestMin((m) => m.ttfaMs);
+    const maxCps = bestMax((m) => m.charsPerSec);
+    const maxElo = bestMax((m) => m.speechElo);
+    const minTtfp = bestMin((m) => m.ttfpMs);
+    const minFinal = bestMin((m) => m.finalLatencyMs);
+    const maxSF = bestMax((m) => m.speedFactor);
+    const minWer = bestMin((m) => m.speechWer);
 
     const colHead = models.map((m) => {
       const iconSlug = m.basis === "channel"
@@ -2968,33 +3523,65 @@
       return `<span class="mono">${escHtml(r.text + uSuf)}</span>`;
     };
 
+    let bodyRowsHtml = "";
+    if (allAsr) {
+      bodyRowsHtml = `
+        ${makeRow(isEn() ? `List Price (${cur})` : `官方计费单价 (${cur})`, (m) => fmtP(m, "input"))}
+        ${makeRow(isEn() ? `Hourly Equiv (${cur}/hr)` : `折合小时价 (${cur}/小时)`, (m) => {
+          const r = resolvePriceField(m.pricing, "per_hour", cur);
+          return r.text ? `<span class="mono">${escHtml(r.text)}</span>` : `<span style="color:var(--faint);">${m.isNonToken ? DASH : (isEn() ? "Token-billed" : "Token 计费")}</span>`;
+        }, (m) => minSortP !== null && m.isNonToken && m.sortPriceUsd === minSortP)}
+        ${makeRow(isEn() ? "Streaming Latency (TTFP)" : "流式首字延迟 (TTFP)", (m) => m.ttfpMs !== null ? `<span class="mono">${escHtml(formatMsCompact(m.ttfpMs))}</span> ${renderBenchSourcePill(m.speechLatencySource)}` : `${DASH_HTML}`, (m) => minTtfp !== null && m.ttfpMs === minTtfp)}
+        ${makeRow(isEn() ? "Final Transcript Latency" : "最终定稿延迟", (m) => m.finalLatencyMs !== null ? `<span class="mono">${escHtml(formatMsCompact(m.finalLatencyMs))}</span>` : `${DASH_HTML}`, (m) => minFinal !== null && m.finalLatencyMs === minFinal)}
+        ${makeRow(isEn() ? "Batch Speed Factor" : "离线处理倍速", (m) => m.speedFactor !== null ? `<span class="mono">${trimDecimal(m.speedFactor.toFixed(1))}×</span>` : `${DASH_HTML}`, (m) => maxSF !== null && m.speedFactor === maxSF)}
+        ${makeRow(isEn() ? "Word Error Rate (WER)" : "词错误率 (WER)", (m) => m.speechWer !== null ? `<span class="mono">${trimDecimal(m.speechWer.toFixed(2))}%</span> ${renderBenchSourcePill(m.speechPerfSource)}` : `${DASH_HTML}`, (m) => minWer !== null && m.speechWer === minWer)}
+        ${makeRow(isEn() ? "Mode" : "运行模式", (m) => escHtml(m.isStreamingSpeech ? (isEn() ? "Real-Time Streaming" : "实时流式") : (isEn() ? "Batch / Offline" : "离线转写")))}
+        ${makeRow(isEn() ? "Release Date" : "发布日期", (m) => m.releaseDate ? `<span class="mono">${escHtml(formatDateShort(m.releaseDate))}</span>` : `${DASH_HTML}`)}
+      `;
+    } else if (allTts) {
+      bodyRowsHtml = `
+        ${makeRow(isEn() ? `List Price (${cur})` : `官方计费单价 (${cur})`, (m) => fmtP(m, "input"))}
+        ${makeRow(isEn() ? `Per 1M Chars / Bytes (${cur})` : `折合百万字 / 字节价 (${cur})`, (m) => {
+          const r = resolvePriceField(m.pricing, m.flags.bill_bytes ? "per_1m_utf8_bytes" : "per_1m_chars", cur);
+          return r.text ? `<span class="mono">${escHtml(r.text)}${m.flags.bill_bytes ? (isEn() ? "/1M B" : "/1M字节") : (isEn() ? "/1M ch" : "/百万字")}</span>` : `<span style="color:var(--faint);">${m.isNonToken ? DASH : (isEn() ? "Token-billed" : "Token 计费")}</span>`;
+        }, (m) => minSortP !== null && m.isNonToken && m.sortPriceUsd === minSortP)}
+        ${makeRow(isEn() ? "First Audio Latency (TTFA)" : "首字音频延迟 (TTFA)", (m) => m.ttfaMs !== null ? `<span class="mono">${escHtml(formatMsCompact(m.ttfaMs))}</span>${m.ttfaP90Ms !== null ? ` <small class="mono">P90 ${escHtml(formatMsCompact(m.ttfaP90Ms))}</small>` : ""} ${renderBenchSourcePill(m.speechLatencySource)}` : `${DASH_HTML}`, (m) => minTtfa !== null && m.ttfaMs === minTtfa)}
+        ${makeRow(isEn() ? "Speech Arena Elo" : "音质盲测 Elo", (m) => m.speechElo !== null ? `<span class="mono">${trimDecimal(m.speechElo.toFixed(1))}</span> ${renderBenchSourcePill("artificial-analysis")}` : `${DASH_HTML}`, (m) => maxElo !== null && m.speechElo === maxElo)}
+        ${makeRow(isEn() ? "Generation Speed" : "合成速率 (char/s)", (m) => m.charsPerSec !== null ? `<span class="mono">${trimDecimal(m.charsPerSec.toFixed(1))} char/s</span>` : `${DASH_HTML}`, (m) => maxCps !== null && m.charsPerSec === maxCps)}
+        ${makeRow(isEn() ? "Streaming Audio" : "流式首包", (m) => escHtml(m.flags.progressive ? (isEn() ? "Supported" : "支持") : DASH))}
+        ${makeRow(isEn() ? "Release Date" : "发布日期", (m) => m.releaseDate ? `<span class="mono">${escHtml(formatDateShort(m.releaseDate))}</span>` : `${DASH_HTML}`)}
+      `;
+    } else {
+      bodyRowsHtml = `
+        ${makeRow(isEn() ? `Input (${cur} / 1M)` : `输入价格 (${cur} / 1M)`, (m) => fmtP(m, "input"), (m) => minIn !== null && m.inputUsd === minIn)}
+        ${makeRow(isEn() ? `Output (${cur} / 1M)` : `输出价格 (${cur} / 1M)`, (m) => fmtP(m, "output"), (m) => minOut !== null && m.outputUsd === minOut)}
+        ${makeRow(isEn() ? `Cache Read (${cur} / 1M)` : `缓存读取 (${cur} / 1M)`, (m) => fmtP(m, "cache_read"), (m) => minCr !== null && m.cacheReadUsd === minCr)}
+        ${makeRow(isEn() ? "Off-Peak Pricing" : "峰谷分时优惠", (m) => {
+          if (!m.flags.offpeak) return `${DASH_HTML}`;
+          const oi = resolveOffpeakPrice(m.pricing, "input", cur);
+          const oo = resolveOffpeakPrice(m.pricing, "output", cur);
+          const inLbl = isEn() ? "In" : "入";
+          const outLbl = isEn() ? "Out" : "出";
+          return `<span class="mono" style="color:var(--teal);">${escHtml([oi ? `${inLbl} ${oi}` : "", oo ? `${outLbl} ${oo}` : ""].filter(Boolean).join(" / "))}</span>`;
+        })}
+        ${makeRow(isEn() ? "Context Window" : "上下文窗口", (m) => formatContext(m.contextWindow) ? `<span class="mono">${escHtml(formatContext(m.contextWindow))}</span>` : `${DASH_HTML}`, (m) => maxCtx !== null && m.contextWindow === maxCtx)}
+        ${makeRow(isEn() ? "Max Output" : "最大输出", (m) => formatContext(m.maxOutput) ? `<span class="mono">${escHtml(formatContext(m.maxOutput))}</span>` : `${DASH_HTML}`, (m) => maxOutTok !== null && m.maxOutput === maxOutTok)}
+        ${makeRow(isEn() ? "AA v3 Speed" : "AA v3 吞吐", (m) => m.tps !== null ? `<span class="mono">${trimDecimal(m.tps.toFixed(1))} tok/s</span>` : `${DASH_HTML}`, (m) => maxTps !== null && m.tps === maxTps)}
+        ${makeRow(isEn() ? "TTFT" : "首 Token 延迟", (m) => {
+          if (m.ttft === null) return `${DASH_HTML}`;
+          const effPill = m.perfEffort ? ` <span class="effort-pill mono ${effortToneClass(m.perfEffort)}">${escHtml(formatEffortLabel(m.perfEffort, m.perfEffortLabel))}</span>` : "";
+          return `<span class="mono">${formatSecondsCompact(m.ttft)}</span>${effPill}`;
+        }, (m) => minTtft !== null && m.ttft === minTtft)}
+        ${makeRow(isEn() ? "Input Modalities" : "输入模态", (m) => m.inputMods.length ? escHtml(formatModalityList(m.inputMods).join(" / ")) : `${DASH_HTML}`)}
+        ${makeRow(isEn() ? "Capabilities" : "核心能力", (m) => m.capsList.length ? escHtml(m.capsList.map(formatRowCap).join(" · ")) : `${DASH_HTML}`)}
+        ${makeRow(isEn() ? "Release Date" : "发布日期", (m) => m.releaseDate ? `<span class="mono">${escHtml(formatDateShort(m.releaseDate))}</span>` : `${DASH_HTML}`)}
+      `;
+    }
+
     els.compareModalBody.innerHTML = `
       <table class="cmp-table">
         <thead><tr><th>${isEn() ? "Metric" : "对比维度"}</th>${colHead}</tr></thead>
-        <tbody>
-          ${makeRow(isEn() ? `Input (${cur} / 1M)` : `输入价格 (${cur} / 1M)`, (m) => fmtP(m, "input"), (m) => minIn !== null && m.inputUsd === minIn)}
-          ${makeRow(isEn() ? `Output (${cur} / 1M)` : `输出价格 (${cur} / 1M)`, (m) => fmtP(m, "output"), (m) => minOut !== null && m.outputUsd === minOut)}
-          ${makeRow(isEn() ? `Cache Read (${cur} / 1M)` : `缓存读取 (${cur} / 1M)`, (m) => fmtP(m, "cache_read"), (m) => minCr !== null && m.cacheReadUsd === minCr)}
-          ${makeRow(isEn() ? "Off-Peak Pricing" : "峰谷分时优惠", (m) => {
-            if (!m.flags.offpeak) return `${DASH_HTML}`;
-            const oi = resolveOffpeakPrice(m.pricing, "input", cur);
-            const oo = resolveOffpeakPrice(m.pricing, "output", cur);
-            const inLbl = isEn() ? "In" : "入";
-            const outLbl = isEn() ? "Out" : "出";
-            return `<span class="mono" style="color:var(--teal);">${escHtml([oi ? `${inLbl} ${oi}` : "", oo ? `${outLbl} ${oo}` : ""].filter(Boolean).join(" / "))}</span>`;
-          })}
-          ${makeRow(isEn() ? "Context Window" : "上下文窗口", (m) => formatContext(m.contextWindow) ? `<span class="mono">${escHtml(formatContext(m.contextWindow))}</span>` : `${DASH_HTML}`, (m) => maxCtx !== null && m.contextWindow === maxCtx)}
-          ${makeRow(isEn() ? "Max Output" : "最大输出", (m) => formatContext(m.maxOutput) ? `<span class="mono">${escHtml(formatContext(m.maxOutput))}</span>` : `${DASH_HTML}`, (m) => maxOutTok !== null && m.maxOutput === maxOutTok)}
-          ${makeRow(isEn() ? "AA v3 Speed" : "AA v3 吞吐", (m) => m.tps !== null ? `<span class="mono">${trimDecimal(m.tps.toFixed(1))} tok/s</span>` : `${DASH_HTML}`, (m) => maxTps !== null && m.tps === maxTps)}
-          ${makeRow(isEn() ? "TTFT" : "首 Token 延迟", (m) => {
-            if (m.ttft === null) return `${DASH_HTML}`;
-            const effPill = m.perfEffort ? ` <span class="effort-pill mono ${effortToneClass(m.perfEffort)}">${escHtml(formatEffortLabel(m.perfEffort, m.perfEffortLabel))}</span>` : "";
-            return `<span class="mono">${formatSecondsCompact(m.ttft)}</span>${effPill}`;
-          }, (m) => minTtft !== null && m.ttft === minTtft)}
-          ${makeRow(isEn() ? "Input Modalities" : "输入模态", (m) => m.inputMods.length ? escHtml(formatModalityList(m.inputMods).join(" / ")) : `${DASH_HTML}`)}
-          ${makeRow(isEn() ? "Capabilities" : "核心能力", (m) => m.capsList.length ? escHtml(m.capsList.map(formatRowCap).join(" · ")) : `${DASH_HTML}`)}
-          ${makeRow(isEn() ? "Release Date" : "发布日期", (m) => m.releaseDate ? `<span class="mono">${escHtml(formatDateShort(m.releaseDate))}</span>` : `${DASH_HTML}`)}
-        </tbody>
+        <tbody>${bodyRowsHtml}</tbody>
       </table>
     `;
 
@@ -3022,7 +3609,10 @@
       "model_id", "model_type", "basis", "source", "publisher", "currency", "pricing_unit",
       "input_per_1m", "output_per_1m", "cache_read_per_1m", "cache_write_per_1m",
       "input_usd_per_1m", "output_usd_per_1m", "context_window", "max_output_tokens",
-      "capabilities", "aa_output_tps", "aa_ttft_seconds", "aa_effort", "release_date", "is_legacy",
+      "capabilities", "aa_output_tps", "aa_ttft_seconds", "aa_effort",
+      "speech_ttfa_ms", "speech_chars_per_sec", "speech_elo", "speech_wer_percent",
+      "speech_speed_factor", "speech_ttfp_ms", "speech_final_latency_ms", "speech_perf_source",
+      "release_date", "is_legacy",
     ];
     const csvCell = (val) => {
       const s = val == null ? "" : String(val);
@@ -3039,6 +3629,10 @@
         usd.output || (p.currency === "USD" ? (p.output || "") : ""),
         m.contextWindow || "", m.maxOutput || "", m.capsList.map(formatRowCap).join("|"),
         m.tps !== null ? m.tps : "", m.ttft !== null ? m.ttft : "", m.perfEffort || "",
+        m.ttfaMs !== null ? m.ttfaMs : "", m.charsPerSec !== null ? m.charsPerSec : "",
+        m.speechElo !== null ? m.speechElo : "", m.speechWer !== null ? m.speechWer : "",
+        m.speedFactor !== null ? m.speedFactor : "", m.ttfpMs !== null ? m.ttfpMs : "",
+        m.finalLatencyMs !== null ? m.finalLatencyMs : "", m.speechPerfSource || "",
         m.releaseDate, m.isLegacy ? "true" : "false",
       ].map(csvCell).join(","));
     }
@@ -3047,7 +3641,8 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `pricemap-${state.basis}-${new Date().toISOString().slice(0, 10)}.csv`;
+    const viewSlug = state.view === "asr" ? "asr" : (state.view === "tts" ? "tts" : "llm");
+    a.download = `pricemap-${viewSlug}-${state.basis}-${new Date().toISOString().slice(0, 10)}.csv`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -3159,14 +3754,32 @@ curl -s "https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/mod
   }
 
   function setView(viewName, updateHash = true) {
-    state.view = viewName === "api" ? "api" : "catalog";
+    const valid = viewName === "api" || viewName === "asr" || viewName === "tts" ? viewName : "catalog";
+    const changed = valid !== state.view;
+    state.view = valid;
+    if (changed && isCatalogView()) {
+      state.basis = "official";
+      state.includeLegacy = false;
+      state.caps.clear();
+      state.minContext = 0;
+      state.selectedVendors.clear();
+      state.vendorSearch = "";
+      if (els.vendorSearch) els.vendorSearch.value = "";
+      state.limit = PAGE_SIZE;
+      const validSorts = new Set(getSortOptions().map((o) => o.value));
+      if (!validSorts.has(state.sort)) state.sort = "release_desc";
+    }
     closeMobileSidebar();
     closeAllSelects();
-    syncControlsUI();
+    if (isCatalogView() && (state.officialModels.length || state.channelModels !== null)) {
+      applyAndRender();
+    } else {
+      syncControlsUI();
+      syncAnimatedIndicators();
+    }
     syncCompareTray();
-    syncAnimatedIndicators();
     if (updateHash) {
-      const targetHash = state.view === "api" ? "#api" : "#catalog";
+      const targetHash = `#${state.view}`;
       if (window.location.hash !== targetHash) history.replaceState(null, "", targetHash);
     }
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -3201,6 +3814,8 @@ curl -s "https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/mod
       setView("catalog");
     });
     els.navCatalog.addEventListener("click", () => setView("catalog"));
+    if (els.navAsr) els.navAsr.addEventListener("click", () => setView("asr"));
+    if (els.navTts) els.navTts.addEventListener("click", () => setView("tts"));
     els.navApi.addEventListener("click", () => setView("api"));
 
     let searchDebounce = null;
@@ -3208,7 +3823,7 @@ curl -s "https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/mod
       state.search = val;
       if (els.globalSearch.value !== val) els.globalSearch.value = val;
       if (els.mobileSearch.value !== val) els.mobileSearch.value = val;
-      if (state.view !== "catalog") setView("catalog");
+      if (!isCatalogView()) setView("catalog");
       state.limit = PAGE_SIZE;
       clearTimeout(searchDebounce);
       searchDebounce = setTimeout(applyAndRender, 80);
@@ -3302,17 +3917,23 @@ curl -s "https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/mod
         state.includeLegacy = true;
         state.caps.clear();
         state.selectedVendors.clear();
-      } else if (preset === "asr") {
+      } else if (preset === "streaming") {
         state.basis = "official";
         state.includeLegacy = false;
         state.caps.clear();
-        state.caps.add("asr");
+        state.caps.add("streaming");
         state.selectedVendors.clear();
-      } else if (preset === "tts") {
+      } else if (preset === "progressive") {
         state.basis = "official";
         state.includeLegacy = false;
         state.caps.clear();
-        state.caps.add("tts");
+        state.caps.add("progressive");
+        state.selectedVendors.clear();
+      } else if (preset === "speech_bench") {
+        state.basis = "official";
+        state.includeLegacy = true;
+        state.caps.clear();
+        state.caps.add("speech_bench");
         state.selectedVendors.clear();
       } else if (preset === "channel") {
         state.basis = "channel";
@@ -3359,16 +3980,19 @@ curl -s "https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/mod
     });
     document.addEventListener("click", () => closeAllSelects());
 
-    $$("table.catalog-table thead th.sortable").forEach((th) => {
-      th.addEventListener("click", () => {
+    if (els.catalogThead) {
+      els.catalogThead.addEventListener("click", (e) => {
+        const th = e.target.closest("th.sortable");
+        if (!th) return;
         const baseSort = th.getAttribute("data-sort");
         if (baseSort === "input_asc") state.sort = state.sort === "input_asc" ? "input_desc" : "input_asc";
         else if (baseSort === "output_asc") state.sort = state.sort === "output_asc" ? "output_desc" : "output_asc";
         else if (baseSort === "id_asc") state.sort = state.sort === "id_asc" ? "id_desc" : "id_asc";
+        else if (baseSort === "ttfp_asc") state.sort = state.sort === "ttfp_asc" ? "sf_desc" : "ttfp_asc";
         else state.sort = state.sort === baseSort ? "release_desc" : baseSort;
         applyAndRender();
       });
-    });
+    }
 
     els.activeChips.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-chip-rm]");
@@ -3484,7 +4108,7 @@ curl -s "https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/mod
 
       if (e.key === "/") {
         e.preventDefault();
-        if (state.view !== "catalog") setView("catalog");
+        if (!isCatalogView()) setView("catalog");
         (isMobileViewport() ? els.mobileSearch : els.globalSearch).focus();
       } else if (e.key === "[") {
         e.preventDefault();
@@ -3502,9 +4126,15 @@ curl -s "https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/mod
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(syncAnimatedIndicators);
     }
+    const resolveHashView = () => {
+      const h = (window.location.hash || "").toLowerCase();
+      if (h === "#api") return "api";
+      if (h === "#asr") return "asr";
+      if (h === "#tts") return "tts";
+      return "catalog";
+    };
     window.addEventListener("hashchange", () => {
-      if (window.location.hash === "#api") setView("api", false);
-      else setView("catalog", false);
+      setView(resolveHashView(), false);
     });
   }
 
@@ -3518,7 +4148,8 @@ curl -s "https://cdn.jsdelivr.net/gh/yardbirds0/new-api-pricemap@data/api/v1/mod
     renderSelectMenu(els.sortMenu, els.sortTriggerText, getSortOptions(), state.sort);
     renderSelectMenu(els.vendorMenu, els.vendorTriggerText, state.vendorShardOptions, state.selectedVendorShard);
     bindEvents();
-    const initialHash = window.location.hash === "#api" ? "api" : "catalog";
+    const h = (window.location.hash || "").toLowerCase();
+    const initialHash = h === "#api" ? "api" : (h === "#asr" ? "asr" : (h === "#tts" ? "tts" : "catalog"));
     setView(initialHash, false);
     loadInitialData();
   }
