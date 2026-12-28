@@ -161,6 +161,22 @@ func mapOrgNamespaceToPublisher(org string) (string, bool) {
 		return "sakana", true
 	case "liquid":
 		return "liquid", true
+	case "elevenlabs":
+		return "elevenlabs", true
+	case "deepgram":
+		return "deepgram", true
+	case "assemblyai":
+		return "assemblyai", true
+	case "fish-audio", "fishaudio":
+		return "fish-audio", true
+	case "cartesia":
+		return "cartesia", true
+	case "canopylabs":
+		return "canopylabs", true
+	case "hexgrad":
+		return "hexgrad", true
+	case "funaudiollm":
+		return "alibaba-qwen", true
 	}
 	return "", false
 }
@@ -286,6 +302,22 @@ func inferModelPublisher(sourceID, sourcePub, officialID, displayName string) st
 			return "together-ai"
 		case "paddlepaddle":
 			return "baidu-qianfan"
+		case "elevenlabs":
+			return "elevenlabs"
+		case "deepgram":
+			return "deepgram"
+		case "assemblyai":
+			return "assemblyai"
+		case "fish-audio", "fishaudio":
+			return "fish-audio"
+		case "cartesia":
+			return "cartesia"
+		case "canopylabs":
+			return "canopylabs"
+		case "hexgrad":
+			return "hexgrad"
+		case "funaudiollm":
+			return "alibaba-qwen"
 		}
 	}
 
@@ -299,7 +331,9 @@ func inferModelPublisher(sourceID, sourcePub, officialID, displayName string) st
 	switch {
 	case strings.HasPrefix(slug, "deepseek"):
 		return "deepseek"
-	case strings.HasPrefix(slug, "qwen"), strings.HasPrefix(slug, "qwq"), strings.HasPrefix(slug, "qvq"), strings.HasPrefix(slug, "tongyi"):
+	case strings.HasPrefix(slug, "qwen"), strings.HasPrefix(slug, "qwq"), strings.HasPrefix(slug, "qvq"), strings.HasPrefix(slug, "tongyi"),
+		strings.HasPrefix(slug, "paraformer"), strings.HasPrefix(slug, "cosyvoice"), strings.HasPrefix(slug, "fun-asr"),
+		strings.HasPrefix(slug, "sensevoice"), strings.HasPrefix(slug, "sambert"), strings.HasPrefix(slug, "gummy-"):
 		return "alibaba-qwen"
 	case strings.HasPrefix(slug, "glm"), strings.HasPrefix(slug, "zai-glm"), strings.HasPrefix(slug, "z-ai-"),
 		strings.HasPrefix(slug, "codegeex"), strings.HasPrefix(slug, "cogview"), strings.HasPrefix(slug, "chatglm"):
@@ -311,16 +345,19 @@ func inferModelPublisher(sourceID, sourcePub, officialID, displayName string) st
 	case strings.HasPrefix(slug, "gpt-"), strings.HasPrefix(slug, "chatgpt"), slug == "chat-latest",
 		strings.HasPrefix(slug, "o1"), strings.HasPrefix(slug, "o3"), strings.HasPrefix(slug, "o4"),
 		strings.HasPrefix(slug, "text-embedding-3-"), strings.HasPrefix(slug, "text-embedding-ada"),
-		strings.HasPrefix(slug, "omni-moderation"), strings.HasPrefix(slug, "computer-use"):
+		strings.HasPrefix(slug, "omni-moderation"), strings.HasPrefix(slug, "computer-use"),
+		strings.HasPrefix(slug, "whisper"), slug == "tts-1", slug == "tts-1-hd":
 		return "openai"
 	case strings.HasPrefix(slug, "gemini"), strings.HasPrefix(slug, "gemma"):
 		return "google-gemini"
 	case strings.HasPrefix(slug, "mistral"), strings.HasPrefix(slug, "ministral"), strings.HasPrefix(slug, "codestral"),
 		strings.HasPrefix(slug, "pixtral"), strings.HasPrefix(slug, "voxtral"), strings.HasPrefix(slug, "devstral"), strings.HasPrefix(slug, "magistral"):
 		return "mistral"
-	case strings.HasPrefix(slug, "minimax"), strings.HasPrefix(slug, "abab"), strings.HasPrefix(slug, "embo-"), strings.Contains(disp, "minimax"):
+	case strings.HasPrefix(slug, "minimax"), strings.HasPrefix(slug, "abab"), strings.HasPrefix(slug, "embo-"),
+		strings.HasPrefix(slug, "speech-2"), strings.HasPrefix(slug, "speech-0"), strings.Contains(disp, "minimax"):
 		return "minimax-cn"
-	case strings.HasPrefix(slug, "doubao"), strings.HasPrefix(slug, "seed-"), strings.HasPrefix(slug, "skylark"):
+	case strings.HasPrefix(slug, "doubao"), strings.HasPrefix(slug, "seed-"), strings.HasPrefix(slug, "seedasr"),
+		strings.HasPrefix(slug, "ve-tts"), strings.HasPrefix(slug, "skylark"):
 		return "bytedance-ark"
 	case strings.HasPrefix(slug, "ernie"), strings.HasPrefix(slug, "qianfan"), strings.HasPrefix(slug, "tao-"), strings.HasPrefix(slug, "paddle"):
 		return "baidu-qianfan"
@@ -352,12 +389,19 @@ func inferModelPublisher(sourceID, sourcePub, officialID, displayName string) st
 		return "arcee"
 	case strings.HasPrefix(slug, "llama"), strings.HasPrefix(slug, "meta-llama"), strings.HasPrefix(slug, "muse-"), strings.Contains(disp, "llama"):
 		return "meta"
-	case strings.HasPrefix(slug, "nemotron"), strings.HasPrefix(slug, "nvidia"):
+	case strings.HasPrefix(slug, "nemotron"), strings.HasPrefix(slug, "parakeet-"), strings.HasPrefix(slug, "nvidia"):
 		return "nvidia"
 	case slug == "ember-1":
 		return "fireworks-ai"
 	case strings.HasPrefix(slug, "phi-"), strings.HasPrefix(slug, "wizardlm"):
 		return "microsoft"
+	case strings.HasPrefix(slug, "eleven_"), strings.HasPrefix(slug, "scribe_"):
+		return "elevenlabs"
+	case sourceID == "deepgram" && (strings.HasPrefix(slug, "nova-") || strings.HasPrefix(slug, "flux-") || strings.HasPrefix(slug, "aura-")),
+		strings.HasPrefix(slug, "nova-3"), strings.HasPrefix(slug, "flux-general-"), slug == "flux-tts", strings.HasPrefix(slug, "aura-"):
+		return "deepgram"
+	case strings.HasPrefix(slug, "assemblyai-"), strings.HasPrefix(slug, "universal-2"), strings.HasPrefix(slug, "universal-3"), strings.HasPrefix(slug, "universal-streaming"):
+		return "assemblyai"
 	case strings.HasPrefix(slug, "amazon.nova"), strings.HasPrefix(slug, "nova-"):
 		return "amazon-nova"
 	case strings.HasPrefix(slug, "palmyra"):
@@ -436,6 +480,7 @@ func (a *App) parseDocumentPrices(source Resource, ev Object, body string, seenM
 		}
 		ok, err := a.upsertExtractedModelAndPrice(source, ev, officialID, strings.TrimSpace(m.DisplayName), m.Currency, comps, Object{
 			"provider_model_id": m.ProviderModelID,
+			"model_type":        m.ModelType,
 			"conditions":        m.Conditions,
 			"schedule":          m.Schedule,
 			"extended_pricing":  m.ExtendedPricing,
@@ -507,6 +552,11 @@ func (a *App) upsertExtractedModelAndPrice(
 	if displayName != "" && displayName != officialID {
 		modelObj["display_name"] = displayName
 	}
+	if len(metadata) > 0 {
+		if mt := normalizeModelType(str(metadata[0], "model_type")); mt != "" {
+			modelObj["model_type"] = mt
+		}
+	}
 	releasedAt := ""
 	if len(metadata) > 0 {
 		releasedAt = kit.NormalizeReleaseDate(str(metadata[0], "released_at"))
@@ -559,4 +609,39 @@ func (a *App) upsertExtractedModelAndPrice(
 		return false, e
 	}
 	return true, nil
+}
+
+func normalizeModelType(raw string) string {
+	switch strings.ToLower(strings.TrimSpace(raw)) {
+	case "tts", "text-to-speech", "text_to_speech":
+		return "tts"
+	case "asr", "stt", "speech-to-text", "speech_to_text":
+		return "asr"
+	default:
+		return ""
+	}
+}
+
+func isSpeechModelType(modelData, priceData Object) bool {
+	if mt := normalizeModelType(str(modelData, "model_type")); mt == "tts" || mt == "asr" {
+		return true
+	}
+	if priceData != nil {
+		hasToken := false
+		hasNonTokenSpeech := false
+		for _, rawC := range array(priceData, "components") {
+			c := asCapabilityObject(rawC)
+			u := strings.ToLower(strings.TrimSpace(str(c, "unit")))
+			switch u {
+			case "", "token", "tokens":
+				hasToken = true
+			case "second", "seconds", "minute", "minutes", "hour", "hours", "character", "characters", "char", "chars", "utf8_byte", "utf8_bytes", "byte", "bytes":
+				hasNonTokenSpeech = true
+			}
+		}
+		if hasNonTokenSpeech && !hasToken {
+			return true
+		}
+	}
+	return false
 }

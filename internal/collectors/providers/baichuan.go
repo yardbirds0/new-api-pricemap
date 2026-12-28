@@ -22,7 +22,6 @@ func (p *BaichuanProvider) Name() string { return "百川智能 / Baichuan" }
 func (p *BaichuanProvider) DefaultURLs() []string {
 	return []string{
 		"https://platform.baichuan-ai.com/prices",
-		"https://platform.baichuan-ai.com/_next/static/chunks/pages/prices-f18e810b14b65a1e.js",
 	}
 }
 

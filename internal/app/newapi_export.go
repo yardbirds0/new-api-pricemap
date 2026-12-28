@@ -146,6 +146,7 @@ type exportCandidateRank struct {
 	basisRank    int
 	uncondRank   int
 	freshRank    int
+	observedAt   string
 	authorRank   int
 	currencyRank int
 	sourceID     string
@@ -161,6 +162,9 @@ func candidateBeats(a, b exportCandidateRank) bool {
 	}
 	if a.freshRank != b.freshRank {
 		return a.freshRank > b.freshRank
+	}
+	if a.observedAt != b.observedAt {
+		return a.observedAt > b.observedAt
 	}
 	if a.authorRank != b.authorRank {
 		return a.authorRank > b.authorRank
@@ -184,6 +188,7 @@ func isEmbeddingOrRerankModel(officialID, sourceID string) bool {
 		"embed", "rerank", "bge-", "/bge", "gte-", "bce-", "e5-",
 		"voyage-", "jina-clip", "jina-colbert", "moderation",
 		"text2vec", "minilm", "mpnet", "tao-8k", "decision", "-decide",
+		"qwen-mt-uni",
 	} {
 		if strings.Contains(id, kw) {
 			return true
@@ -487,7 +492,9 @@ func (a *App) buildNewAPIExportBundle(opts NewAPIExportOptions) (*newAPIExportBu
 	for _, cal := range calendarsList {
 		calendarsByID[cal.ID] = cal.Data
 	}
-	exportYear := time.Now().UTC().Year()
+	nowUTC := time.Now().UTC()
+	exportYear := nowUTC.Year()
+	exportToday := nowUTC.Format("2006-01-02")
 
 	_, canonical := canonicalModels(modelsList)
 	modelsByID := map[string]Resource{}
@@ -501,11 +508,16 @@ func (a *App) buildNewAPIExportBundle(opts NewAPIExportOptions) (*newAPIExportBu
 	}
 
 	type winner struct {
-		rank  exportCandidateRank
-		price Resource
-		model Resource
+		officialID string
+		rank       exportCandidateRank
+		price      Resource
+		model      Resource
 	}
-	winners := map[string]winner{}
+	type pubModelKey struct {
+		pub     string
+		idLower string
+	}
+	pubWinners := map[pubModelKey]winner{}
 	skipped := 0
 
 	for _, p := range pricesList {
@@ -534,8 +546,13 @@ func (a *App) buildNewAPIExportBundle(opts NewAPIExportOptions) (*newAPIExportBu
 		if officialID == "" {
 			continue
 		}
+		// TTS / ASR models are cataloged in Open Data but intentionally excluded from New API exports.
+		if isSpeechModelType(m.Data, p.Data) {
+			skipped++
+			continue
+		}
 
-		isLegacy := boolean(p.Data, "legacy") || boolean(m.Data, "legacy")
+		isLegacy := boolean(p.Data, "legacy") || boolean(m.Data, "legacy") || isScheduledDeprecationPassed(m.Data, exportToday)
 		if !opts.IncludeLegacy && isLegacy {
 			continue
 		}
@@ -606,13 +623,26 @@ func (a *App) buildNewAPIExportBundle(opts NewAPIExportOptions) (*newAPIExportBu
 			basisRank:    basisRank,
 			uncondRank:   uncondRank,
 			freshRank:    freshRank,
+			observedAt:   strings.TrimSpace(str(p.Data, "observed_at")),
 			authorRank:   authorRank,
 			currencyRank: currencyRank,
 			sourceID:     sourceID,
 			priceID:      p.ID,
 		}
-		if prev, exists := winners[officialID]; !exists || candidateBeats(rk, prev.rank) {
-			winners[officialID] = winner{rank: rk, price: p, model: m}
+		pub := normalizePublisherKey(str(m.Data, "publisher_id"))
+		if pub == "" {
+			pub = strings.ToLower(strings.TrimSpace(sourceID))
+		}
+		pk := pubModelKey{pub: pub, idLower: strings.ToLower(officialID)}
+		if prev, exists := pubWinners[pk]; !exists || candidateBeats(rk, prev.rank) {
+			pubWinners[pk] = winner{officialID: officialID, rank: rk, price: p, model: m}
+		}
+	}
+
+	winners := map[string]winner{}
+	for _, w := range pubWinners {
+		if prev, exists := winners[w.officialID]; !exists || candidateBeats(w.rank, prev.rank) {
+			winners[w.officialID] = w
 		}
 	}
 
@@ -789,7 +819,7 @@ func (a *App) buildNewAPIExportBundle(opts NewAPIExportOptions) (*newAPIExportBu
 		case "retail":
 			retailCount++
 		}
-		isLegacy := boolean(p, "legacy") || boolean(m, "legacy")
+		isLegacy := boolean(p, "legacy") || boolean(m, "legacy") || isScheduledDeprecationPassed(m, exportToday)
 		if isLegacy {
 			legacyCount++
 		}
@@ -1121,6 +1151,12 @@ func (a *App) LoadMaintainerCatalog(catalogPath string) error {
 					if bundledRel := object(existing.Data, "release_dates"); len(stringsFromField(bundledRel, "urls")) > 0 {
 						data["release_dates"] = clone(bundledRel)
 					}
+					if bundledHosts := stringsFromField(existing.Data, "allowed_hosts"); len(bundledHosts) > 0 {
+						mergedHosts, _ := mergeUniqueStringList(stringsFromField(data, "allowed_hosts"), bundledHosts)
+						if len(mergedHosts) > 0 {
+							data["allowed_hosts"] = mergedHosts
+						}
+					}
 				} else if mergedRel, changed := mergeBundledReleaseDates(object(data, "release_dates"), object(existing.Data, "release_dates")); changed {
 					data["release_dates"] = mergedRel
 				}
@@ -1129,6 +1165,9 @@ func (a *App) LoadMaintainerCatalog(catalogPath string) error {
 				}
 			}
 			if r.Kind == "models" {
+				if str(data, "model_type") == "" && str(existing.Data, "model_type") != "" {
+					data["model_type"] = str(existing.Data, "model_type")
+				}
 				if str(data, "released_at") == "" && str(existing.Data, "released_at") != "" {
 					data["released_at"] = str(existing.Data, "released_at")
 				}
@@ -1176,6 +1215,19 @@ func (a *App) LoadPreviousCatalogSnapshot(prevCatalogPath string) error {
 	if err := dec.Decode(&doc); err != nil {
 		return err
 	}
+
+	// Retain a copy of the previous published snapshot in memory so RefreshPublicSources can
+	// fall back to yesterday's live data when an upstream source times out, without polluting
+	// sources that refresh cleanly today.
+	snapshotCopy := make([]Resource, 0, len(doc.Resources))
+	for _, r := range doc.Resources {
+		if (r.Kind == "models" || r.Kind == "prices") && r.ID != "" {
+			snapshotCopy = append(snapshotCopy, Resource{Kind: r.Kind, ID: r.ID, Data: clone(r.Data)})
+		}
+	}
+	a.mu.Lock()
+	a.prevSnapshot = snapshotCopy
+	a.mu.Unlock()
 
 	pricesByModel := map[string][]Resource{}
 	for _, r := range doc.Resources {
@@ -1306,6 +1358,135 @@ func mergeBundledSourceTargets(catalogTargets, existingTargets []any) []any {
 	return out
 }
 
+// restoreSourceFromPreviousSnapshot restores fresher active models and prices for a source
+// that failed/timed out during RefreshPublicSources from the previous published snapshot
+// (e.g. yesterday's data branch), marking restored prices stale so temporary outages neither
+// drop newly discovered models nor revert prices to an older static baseline in main.
+func (a *App) restoreSourceFromPreviousSnapshot(sourceID string) int {
+	a.mu.Lock()
+	snap := a.prevSnapshot
+	a.mu.Unlock()
+	if len(snap) == 0 || sourceID == "" {
+		return 0
+	}
+
+	prevModels := map[string]Resource{}
+	prevPricesByModel := map[string][]Resource{}
+	for _, r := range snap {
+		if str(r.Data, "source_id") != sourceID {
+			continue
+		}
+		switch r.Kind {
+		case "models":
+			if !boolean(r.Data, "legacy") && str(r.Data, "origin") == "collector" {
+				prevModels[r.ID] = r
+			}
+		case "prices":
+			if !boolean(r.Data, "legacy") && !boolean(r.Data, "stale") && str(r.Data, "origin") == "collector" {
+				if mid := str(r.Data, "model_id"); mid != "" {
+					prevPricesByModel[mid] = append(prevPricesByModel[mid], r)
+				}
+			}
+		}
+	}
+	if len(prevPricesByModel) == 0 {
+		return 0
+	}
+
+	// Index existing observed_at per (lower official_id) for this source so we only carry
+	// forward entries strictly fresher than the static baseline.
+	existingModels, _ := a.store.List("models")
+	existingPrices, _ := a.store.List("prices")
+	existingModelOID := map[string]string{}
+	for _, m := range existingModels {
+		if str(m.Data, "source_id") == sourceID {
+			existingModelOID[m.ID] = strings.ToLower(strings.TrimSpace(str(m.Data, "official_id")))
+		}
+	}
+	freshestObsByOID := map[string]string{}
+	for _, p := range existingPrices {
+		if str(p.Data, "source_id") != sourceID || boolean(p.Data, "legacy") {
+			continue
+		}
+		oidLow := existingModelOID[str(p.Data, "model_id")]
+		if oidLow == "" {
+			continue
+		}
+		obs := strings.TrimSpace(str(p.Data, "observed_at"))
+		if obs > freshestObsByOID[oidLow] {
+			freshestObsByOID[oidLow] = obs
+		}
+	}
+
+	restored := 0
+	for mid, pList := range prevPricesByModel {
+		pm, hasModel := prevModels[mid]
+		if !hasModel {
+			continue
+		}
+		oidLow := strings.ToLower(strings.TrimSpace(str(pm.Data, "official_id")))
+		if oidLow == "" {
+			continue
+		}
+		if err := a.validate("models", pm.ID, pm.Data); err != nil {
+			continue
+		}
+
+		// Determine if any previous non-stale price is strictly newer than what the store has.
+		hasFresher := false
+		for _, pr := range pList {
+			obs := strings.TrimSpace(str(pr.Data, "observed_at"))
+			if obs != "" && obs > freshestObsByOID[oidLow] {
+				hasFresher = true
+				break
+			}
+		}
+		if !hasFresher {
+			continue
+		}
+
+		modelData := clone(pm.Data)
+		if profs := object(modelData, "capability_profiles"); len(profs) > 0 {
+			for pk := range profs {
+				if strings.HasPrefix(pk, "performance:") {
+					delete(profs, pk)
+				}
+			}
+			if len(profs) == 0 {
+				delete(modelData, "capability_profiles")
+			}
+		}
+		if existing, getErr := a.store.Get("models", pm.ID); getErr == ErrNotFound {
+			if _, putErr := a.store.Put("models", pm.ID, modelData, 0); putErr != nil {
+				continue
+			}
+		} else if getErr == nil && !boolean(existing.Data, "locked") && str(existing.Data, "origin") != "local" {
+			if _, putErr := a.store.Put("models", pm.ID, modelData, existing.Version); putErr != nil {
+				continue
+			}
+		}
+
+		for _, pr := range pList {
+			if err := a.validate("prices", pr.ID, pr.Data); err != nil {
+				continue
+			}
+			pData := clone(pr.Data)
+			pData["stale"] = true
+			pData["stale_reason"] = "最近一次刷新失败，已保留上一日最新快照"
+			if existing, getErr := a.store.Get("prices", pr.ID); getErr == ErrNotFound {
+				if _, putErr := a.store.Put("prices", pr.ID, pData, 0); putErr == nil {
+					restored++
+				}
+			} else if getErr == nil && !boolean(existing.Data, "locked") && str(existing.Data, "origin") != "local" {
+				if _, putErr := a.store.Put("prices", pr.ID, pData, existing.Version); putErr == nil {
+					restored++
+				}
+			}
+		}
+	}
+	return restored
+}
+
 // RefreshPublicSources refreshes holiday calendars, USD/CNY exchange rate, OpenRouter
 // (first, for standard-global-endpoint normalization & free specs), and enabled public sources
 // concurrently, keeping existing baseline prices for any source that fails or times out.
@@ -1326,6 +1507,7 @@ func (a *App) RefreshPublicSources(ctx context.Context) Object {
 	succeeded := 0
 	partial := []string{}
 	failed := []string{}
+	failedIDs := []string{}
 	capSucceeded := 0
 	capFailed := []string{}
 
@@ -1341,6 +1523,7 @@ func (a *App) RefreshPublicSources(ctx context.Context) Object {
 
 		if rErr != nil {
 			failed = append(failed, srcID+": "+rErr.Error())
+			failedIDs = append(failedIDs, srcID)
 		} else if status == "failed" || (len(sourceURLsForRole(src, "pricing")) > 0 && normCount == 0) {
 			msg := status
 			if errSummary != "" {
@@ -1349,6 +1532,7 @@ func (a *App) RefreshPublicSources(ctx context.Context) Object {
 				msg = "0 models normalized"
 			}
 			failed = append(failed, srcID+": "+msg)
+			failedIDs = append(failedIDs, srcID)
 		} else if status == "partial_failure" || status == "fetched_requires_extraction" {
 			msg := status
 			if errSummary != "" {
@@ -1437,6 +1621,14 @@ func (a *App) RefreshPublicSources(ctx context.Context) Object {
 	}
 	wg.Wait()
 
+	restoredFromPrev := []string{}
+	sort.Strings(failedIDs)
+	for _, srcID := range failedIDs {
+		if n := a.restoreSourceFromPreviousSnapshot(srcID); n > 0 {
+			restoredFromPrev = append(restoredFromPrev, fmt.Sprintf("%s:%d", srcID, n))
+		}
+	}
+
 	// Re-apply OpenRouter free capability & release-date enrichment once more against any newly discovered official models.
 	orSpecsEnriched := 0
 	if openRouterBody != "" {
@@ -1450,7 +1642,7 @@ func (a *App) RefreshPublicSources(ctx context.Context) Object {
 	sort.Strings(failed)
 	sort.Strings(partial)
 	sort.Strings(capFailed)
-	return Object{
+	summary := Object{
 		"fx":                       fxStatus,
 		"holidays_checked":         true,
 		"succeeded":                succeeded,
@@ -1461,6 +1653,10 @@ func (a *App) RefreshPublicSources(ctx context.Context) Object {
 		"openrouter_specs_updated": orSpecsEnriched,
 		"openrouter_coverage_gaps": coverageGaps,
 	}
+	if len(restoredFromPrev) > 0 {
+		summary["restored_from_previous"] = restoredFromPrev
+	}
+	return summary
 }
 
 // summarizeOpenRouterCoverageGaps inspects OpenRouter channel models whose publisher matches
@@ -1561,6 +1757,8 @@ func renderGitHubPagesIndexHTML(v1Base, v1Official, v1Active, hybrid, classicRat
 	odVendors := 0
 	odSpecs := 0
 	odPerf := 0
+	odASR := 0
+	odTTS := 0
 	if openData != nil {
 		odOfficial = openData.OfficialModels
 		odActive = openData.ActiveOfficialCount
@@ -1568,6 +1766,8 @@ func renderGitHubPagesIndexHTML(v1Base, v1Official, v1Active, hybrid, classicRat
 		odVendors = openData.VendorCount
 		odSpecs = openData.ModelsWithSpecs
 		odPerf = openData.ModelsWithPerf
+		odASR = openData.ActiveASRModels
+		odTTS = openData.ActiveTTSModels
 	}
 	raw, err := pagesAssetsFS.ReadFile("pages_assets/site/index.html")
 	if err != nil {
@@ -1583,6 +1783,8 @@ func renderGitHubPagesIndexHTML(v1Base, v1Official, v1Active, hybrid, classicRat
 		"__PERF_COUNT__", strconv.Itoa(odPerf),
 		"__CHANNEL_COUNT__", strconv.Itoa(odChannel),
 		"__OFFPEAK_COUNT__", strconv.Itoa(v1Base.OffpeakCount),
+		"__ASR_COUNT__", strconv.Itoa(odASR),
+		"__TTS_COUNT__", strconv.Itoa(odTTS),
 		"__V1_BASE_TOTAL__", strconv.Itoa(v1Base.TotalModels),
 		"__V1_ACTIVE_TOTAL__", strconv.Itoa(v1Active.TotalModels),
 		"__HYBRID_TOTAL__", strconv.Itoa(hybrid.TotalModels),
@@ -1713,6 +1915,8 @@ func (a *App) BuildGitHubPagesSiteWithReport(outDir string, cnyPerUSDOverride st
 			"open_data_channels":      openData.ChannelModels,
 			"open_data_with_specs":    openData.ModelsWithSpecs,
 			"open_data_with_perf":     openData.ModelsWithPerf,
+			"open_data_tts":           openData.TTSModels,
+			"open_data_asr":           openData.ASRModels,
 			"open_data_vendor_shards": openData.VendorCount,
 		},
 	}
@@ -1809,7 +2013,7 @@ func writeCloudflarePagesFiles(outDir string) error {
     pathname === "/api/pricing" ||
     pathname === "/api/pricing.json" ||
     /^\/api\/newapi\/[a-z0-9_.-]+\.json$/i.test(pathname) ||
-    /^\/llm-metadata\/[a-z0-9_.-]+\.json$/i.test(pathname)
+    /^\/llm-metadata\/(?:api\/newapi\/)?[a-z0-9_.-]+\.json$/i.test(pathname)
   ) {
     return "new_api";
   }

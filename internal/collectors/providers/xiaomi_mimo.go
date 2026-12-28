@@ -43,6 +43,7 @@ func (p *XiaomiMimoProvider) Parse(body, url string) ([]collectors.ExtractedMode
 		cacheCol := -1
 		inCol := -1
 		outCol := -1
+		audioDurCol := -1
 
 		for idx, h := range header {
 			hl := strings.ToLower(kit.CleanTableCell(h))
@@ -51,6 +52,8 @@ func (p *XiaomiMimoProvider) Parse(body, url string) ([]collectors.ExtractedMode
 				infCol = idx
 			case strings.Contains(hl, "model name") || strings.Contains(hl, "模型"):
 				modelCol = idx
+			case strings.Contains(hl, "audio duration") || strings.Contains(hl, "音频时长"):
+				audioDurCol = idx
 			case strings.Contains(hl, "cache hit") || strings.Contains(hl, "缓存命中"):
 				cacheCol = idx
 			case strings.Contains(hl, "cache miss") || strings.Contains(hl, "缓存未命中") || (strings.Contains(hl, "input") && !strings.Contains(hl, "hit")) || (strings.Contains(hl, "输入") && !strings.Contains(hl, "命中")):
@@ -63,12 +66,12 @@ func (p *XiaomiMimoProvider) Parse(body, url string) ([]collectors.ExtractedMode
 				}
 			}
 		}
-		if modelCol == -1 || inCol == -1 {
+		if modelCol == -1 || (inCol == -1 && audioDurCol == -1) {
 			continue
 		}
 
 		for _, row := range table[1:] {
-			if kit.IsSeparatorRow(row) || len(row) <= modelCol || len(row) <= inCol {
+			if kit.IsSeparatorRow(row) || len(row) <= modelCol {
 				continue
 			}
 			if infCol >= 0 && infCol < len(row) {
@@ -78,15 +81,46 @@ func (p *XiaomiMimoProvider) Parse(body, url string) ([]collectors.ExtractedMode
 				}
 			}
 
-			modelName := strings.TrimSpace(row[modelCol])
+			modelName := strings.Trim(strings.TrimSpace(kit.CleanTableCell(row[modelCol])), "`")
 			lowerModel := strings.ToLower(modelName)
-			if !kit.IsValidModelID(modelName) ||
-				strings.Contains(lowerModel, "model name") ||
-				strings.Contains(lowerModel, "asr") ||
-				strings.Contains(lowerModel, "tts") {
+			if !kit.IsValidModelID(modelName) || strings.Contains(lowerModel, "model name") || seen[modelName] {
 				continue
 			}
-			if seen[modelName] {
+
+			if audioDurCol >= 0 && audioDurCol < len(row) {
+				cell := strings.TrimSpace(kit.CleanTableCell(row[audioDurCol]))
+				amt, ok := kit.ExtractPriceAmount(cell)
+				if !ok {
+					continue
+				}
+				currency := "CNY"
+				if strings.Contains(cell, "$") {
+					currency = "USD"
+				}
+				unit := "hour"
+				lc := strings.ToLower(cell)
+				if strings.Contains(lc, "/min") || strings.Contains(lc, "/分钟") {
+					unit = "minute"
+				} else if strings.Contains(lc, "/s") || strings.Contains(lc, "/秒") {
+					unit = "second"
+				}
+				seen[modelName] = true
+				models = append(models, collectors.ExtractedModel{
+					ModelType:   "asr",
+					OfficialID:  modelName,
+					DisplayName: modelName,
+					Currency:    currency,
+					Components: []collectors.ExtractedComponent{{
+						Dimension: "input",
+						Amount:    amt,
+						UnitSize:  "1",
+						Unit:      unit,
+					}},
+				})
+				continue
+			}
+
+			if len(row) <= inCol || strings.Contains(lowerModel, "asr") || strings.Contains(lowerModel, "tts") {
 				continue
 			}
 

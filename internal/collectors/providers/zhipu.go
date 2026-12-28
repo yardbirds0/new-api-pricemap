@@ -44,6 +44,7 @@ func (p *ZhipuProvider) Parse(body, url string) ([]collectors.ExtractedModel, er
 		outputCol := -1
 		cacheCol := -1
 		singleTokenCol := -1
+		genericPriceCol := -1
 
 		for idx, h := range header {
 			hl := strings.ToLower(kit.CleanTableCell(h))
@@ -57,10 +58,12 @@ func (p *ZhipuProvider) Parse(body, url string) ([]collectors.ExtractedModel, er
 				outputCol = idx
 			} else if strings.Contains(hl, "单价") && strings.Contains(hl, "token") && !strings.Contains(hl, "batch") {
 				singleTokenCol = idx
+			} else if hl == "单价" && genericPriceCol == -1 {
+				genericPriceCol = idx
 			}
 		}
 
-		if modelCol == -1 || (inputCol == -1 && outputCol == -1 && singleTokenCol == -1) {
+		if modelCol == -1 || (inputCol == -1 && outputCol == -1 && singleTokenCol == -1 && genericPriceCol == -1) {
 			continue
 		}
 
@@ -85,8 +88,75 @@ func (p *ZhipuProvider) Parse(body, url string) ([]collectors.ExtractedModel, er
 
 			currency := "CNY"
 			var comps []collectors.ExtractedComponent
+			var modelType string
+			var extPricing map[string]any
 
-			if singleTokenCol >= 0 && singleTokenCol < len(row) && inputCol == -1 {
+			if genericPriceCol >= 0 && genericPriceCol < len(row) && inputCol == -1 && outputCol == -1 && singleTokenCol == -1 {
+				lowerID := strings.ToLower(officialID)
+				if strings.Contains(lowerID, "clone") {
+					continue
+				}
+				if strings.Contains(lowerID, "-tts") {
+					modelType = "tts"
+				} else if strings.Contains(lowerID, "-asr") {
+					modelType = "asr"
+				} else {
+					continue
+				}
+				priceCell := kit.CleanTableCell(row[genericPriceCol])
+				priceLower := strings.ToLower(priceCell)
+				amt, okAmt := kit.ExtractAnyPriceAmount(priceCell)
+				if !okAmt {
+					continue
+				}
+				switch {
+				case strings.Contains(priceCell, "元/万字符"):
+					comps = append(comps, collectors.ExtractedComponent{
+						Dimension: "input",
+						Amount:    amt,
+						UnitSize:  "10000",
+						Unit:      "character",
+					})
+				case strings.Contains(priceCell, "元/百万字符"):
+					comps = append(comps, collectors.ExtractedComponent{
+						Dimension: "input",
+						Amount:    amt,
+						UnitSize:  "1000000",
+						Unit:      "character",
+					})
+				case strings.Contains(priceCell, "元/小时"):
+					comps = append(comps, collectors.ExtractedComponent{
+						Dimension: "input",
+						Amount:    amt,
+						UnitSize:  "1",
+						Unit:      "hour",
+					})
+				case strings.Contains(priceCell, "元/分钟"):
+					comps = append(comps, collectors.ExtractedComponent{
+						Dimension: "input",
+						Amount:    amt,
+						UnitSize:  "1",
+						Unit:      "minute",
+					})
+				case strings.Contains(priceCell, "元/秒") && !strings.Contains(priceLower, "token"):
+					comps = append(comps, collectors.ExtractedComponent{
+						Dimension: "input",
+						Amount:    amt,
+						UnitSize:  "1",
+						Unit:      "second",
+					})
+				case strings.Contains(priceLower, "token"):
+					comps = append(comps, collectors.ExtractedComponent{
+						Dimension: "input",
+						Amount:    amt,
+						UnitSize:  "1000000",
+						Unit:      "token",
+					})
+					if strings.Contains(priceCell, "输出：不计费") || strings.Contains(priceCell, "输出:不计费") {
+						extPricing = map[string]any{"billing_note": priceCell}
+					}
+				}
+			} else if singleTokenCol >= 0 && singleTokenCol < len(row) && inputCol == -1 {
 				if amt, ok := kit.ExtractPriceAmount(row[singleTokenCol]); ok {
 					comps = append(comps, collectors.ExtractedComponent{
 						Dimension: "input",
@@ -139,10 +209,12 @@ func (p *ZhipuProvider) Parse(body, url string) ([]collectors.ExtractedModel, er
 			if len(comps) > 0 {
 				seen[officialID] = true
 				models = append(models, collectors.ExtractedModel{
-					OfficialID:  officialID,
-					DisplayName: officialID,
-					Currency:    currency,
-					Components:  comps,
+					ModelType:       modelType,
+					ExtendedPricing: extPricing,
+					OfficialID:      officialID,
+					DisplayName:     officialID,
+					Currency:        currency,
+					Components:      comps,
 				})
 			}
 		}

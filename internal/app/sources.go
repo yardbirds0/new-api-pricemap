@@ -5,9 +5,11 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"golang.org/x/net/html"
 	"io"
+	"net"
 	"net/http"
 	"net/url"
 	"regexp"
@@ -128,45 +130,100 @@ func (a *App) fetchEvidence(ctx context.Context, source Resource, raw string) (O
 	return a.fetchSourceEvidence(ctx, source, raw, nil)
 }
 
+func isRetryableFetchError(ctx context.Context, err error) bool {
+	if err == nil || ctx.Err() != nil {
+		return false
+	}
+	var apiErr *APIError
+	if errors.As(err, &apiErr) {
+		return false
+	}
+	var netErr net.Error
+	if errors.As(err, &netErr) && netErr.Timeout() {
+		return true
+	}
+	if errors.Is(err, io.EOF) || errors.Is(err, io.ErrUnexpectedEOF) {
+		return true
+	}
+	msg := strings.ToLower(err.Error())
+	return strings.Contains(msg, "timeout") ||
+		strings.Contains(msg, "connection reset") ||
+		strings.Contains(msg, "eof")
+}
+
+func canRetryFetch(ctx context.Context, rawURL string) (time.Duration, bool) {
+	if ctx.Err() != nil {
+		return 0, false
+	}
+	backoff := 1500 * time.Millisecond
+	if isLoopbackURLList([]string{rawURL}) {
+		backoff = 50 * time.Millisecond
+	}
+	if deadline, ok := ctx.Deadline(); ok {
+		minRemaining := 10 * time.Second
+		if isLoopbackURLList([]string{rawURL}) {
+			minRemaining = 200 * time.Millisecond
+		}
+		if time.Until(deadline) < minRemaining {
+			return 0, false
+		}
+	}
+	return backoff, true
+}
+
 func (a *App) fetchSourceEvidence(ctx context.Context, source Resource, raw string, target Object) (Object, error) {
 	if !allowedSourceURL(source.Data, raw) {
 		return nil, bad("目标 URL 域名不属于该价格源配置的官方安全域名")
 	}
-	req, e := http.NewRequestWithContext(ctx, "GET", raw, nil)
-	if e != nil {
-		return nil, e
-	}
-	req.Header.Set("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36")
-	hostLower := strings.ToLower(req.URL.Host)
-	if !strings.Contains(hostLower, "tencent.com") {
-		req.Header.Set("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8")
-		if strings.HasSuffix(hostLower, ".cn") || strings.Contains(hostLower, "volcengine.com") || strings.Contains(hostLower, "aliyun.com") || strings.Contains(hostLower, "baidu.com") {
-			req.Header.Set("Accept-Language", "zh-CN,zh;q=0.9,en;q=0.8")
-		} else {
-			req.Header.Set("Accept-Language", "en-US,en;q=0.9")
-		}
-	}
 	var secret string
 	if auth := str(object(target, "auth"), "type"); auth != "" {
+		parsedRaw, parseErr := url.Parse(raw)
+		if parseErr != nil {
+			return nil, parseErr
+		}
 		base, _ := url.Parse(str(target, "url"))
-		if req.URL.Scheme != "https" || !strings.EqualFold(req.URL.Host, base.Host) {
+		if parsedRaw.Scheme != "https" || base == nil || !strings.EqualFold(parsedRaw.Host, base.Host) {
 			return nil, bad("带凭据的抓取只能访问配置的 HTTPS 主机")
 		}
-		secret, e = a.store.Secret(sourceTargetSecretRef(source.ID, target))
-		if e != nil {
+		var secErr error
+		secret, secErr = a.store.Secret(sourceTargetSecretRef(source.ID, target))
+		if secErr != nil {
 			return nil, bad("该采集入口尚未保存凭据")
 		}
-		if auth == "bearer" {
-			req.Header.Set("Authorization", "Bearer "+secret)
-		} else {
-			req.Header.Set(auth, secret)
-		}
-		if version := str(target, "anthropic_version"); version != "" {
-			req.Header.Set("anthropic-version", version)
-		}
 	}
-	if (str(object(source.Data, "parser"), "type") == "kimi_static_tables" || strings.Contains(raw, "platform.kimi.")) && strings.HasSuffix(raw, "/pricing/chat") {
-		req.Header.Set("Accept", "text/html")
+	buildReq := func() (*http.Request, error) {
+		req, e := http.NewRequestWithContext(ctx, "GET", raw, nil)
+		if e != nil {
+			return nil, e
+		}
+		req.Header.Set("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36")
+		hostLower := strings.ToLower(req.URL.Host)
+		if !strings.Contains(hostLower, "tencent.com") {
+			if strings.Contains(hostLower, "elevenlabs.io") || strings.Contains(hostLower, "deepgram.com") || strings.Contains(hostLower, "assemblyai.com") {
+				req.Header.Set("Accept", "text/markdown,text/html;q=0.9,*/*;q=0.8")
+			} else {
+				req.Header.Set("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8")
+			}
+			if strings.HasSuffix(hostLower, ".cn") || strings.Contains(hostLower, "volcengine.com") || strings.Contains(hostLower, "aliyun.com") || strings.Contains(hostLower, "baidu.com") {
+				req.Header.Set("Accept-Language", "zh-CN,zh;q=0.9,en;q=0.8")
+			} else {
+				req.Header.Set("Accept-Language", "en-US,en;q=0.9")
+			}
+		}
+		if auth := str(object(target, "auth"), "type"); auth != "" {
+			if auth == "bearer" {
+				req.Header.Set("Authorization", "Bearer "+secret)
+			} else {
+				req.Header.Set(auth, secret)
+			}
+			if version := str(target, "anthropic_version"); version != "" {
+				req.Header.Set("anthropic-version", version)
+			}
+		}
+		if (str(object(source.Data, "parser"), "type") == "kimi_static_tables" || strings.Contains(raw, "platform.kimi.")) && strings.HasSuffix(raw, "/pricing/chat") {
+			req.Header.Set("Accept", "text/html")
+		}
+		return req, nil
 	}
 	client := *a.client
 	client.CheckRedirect = func(req *http.Request, via []*http.Request) error {
@@ -177,14 +234,49 @@ func (a *App) fetchSourceEvidence(ctx context.Context, source Resource, raw stri
 		}
 		return nil
 	}
-	resp, e := client.Do(req)
-	if e != nil {
+	var resp *http.Response
+	var reqErr error
+	for attempt := 0; attempt < 2; attempt++ {
+		req, e := buildReq()
+		if e != nil {
+			return nil, e
+		}
+		resp, reqErr = client.Do(req)
+		if reqErr == nil && (resp.StatusCode == 502 || resp.StatusCode == 503 || resp.StatusCode == 504) && attempt == 0 {
+			if wait, ok := canRetryFetch(ctx, raw); ok {
+				_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, 4096))
+				resp.Body.Close()
+				timer := time.NewTimer(wait)
+				select {
+				case <-ctx.Done():
+					timer.Stop()
+					return nil, ctx.Err()
+				case <-timer.C:
+				}
+				continue
+			}
+		}
+		if reqErr != nil && attempt == 0 && isRetryableFetchError(ctx, reqErr) {
+			if wait, ok := canRetryFetch(ctx, raw); ok {
+				timer := time.NewTimer(wait)
+				select {
+				case <-ctx.Done():
+					timer.Stop()
+					return nil, ctx.Err()
+				case <-timer.C:
+				}
+				continue
+			}
+		}
+		break
+	}
+	if reqErr != nil {
 		if secret != "" {
-			if requestError, ok := e.(*url.Error); ok {
+			if requestError, ok := reqErr.(*url.Error); ok {
 				return nil, fmt.Errorf("采集入口请求失败：%s", strings.ReplaceAll(requestError.Err.Error(), secret, "[REDACTED]"))
 			}
 		}
-		return nil, e
+		return nil, reqErr
 	}
 	defer resp.Body.Close()
 	if resp.StatusCode != 200 {
@@ -951,6 +1043,22 @@ func (a *App) archiveSupersededCheckpoint(old Resource, newDN string) {
 	}
 }
 
+func priceHasTokenDimensions(d Object) (hasInput, hasOutput bool) {
+	for _, raw := range array(d, "components") {
+		c := asCapabilityObject(raw)
+		if u := strings.ToLower(strings.TrimSpace(str(c, "unit"))); u != "" && u != "token" && u != "tokens" {
+			continue
+		}
+		switch strings.ToLower(strings.TrimSpace(str(c, "dimension"))) {
+		case "input":
+			hasInput = true
+		case "output":
+			hasOutput = true
+		}
+	}
+	return hasInput, hasOutput
+}
+
 func (a *App) upsertCollected(kind, id string, d Object) error {
 	for attempt := 0; attempt < 4; attempt++ {
 		next := clone(d)
@@ -962,6 +1070,24 @@ func (a *App) upsertCollected(kind, id string, d Object) error {
 			version = old.Version
 			if boolean(old.Data, "locked") || str(old.Data, "origin") == "local" {
 				return nil
+			}
+			// Guard against partial upstream HTML glitches dropping the output price of an
+			// existing two-way token-priced model (e.g. ERNIE-5.1 losing output rate while
+			// keeping input rate): retain the previous complete price marked stale instead
+			// of silently overwriting it with an incomplete input-only record.
+			if kind == "prices" && !boolean(old.Data, "legacy") && !boolean(next, "legacy") {
+				oldIn, oldOut := priceHasTokenDimensions(old.Data)
+				newIn, newOut := priceHasTokenDimensions(next)
+				if oldIn && oldOut && newIn && !newOut {
+					retained := clone(old.Data)
+					retained["stale"] = true
+					retained["stale_reason"] = "最近一次抓取缺失输出单价，已保留上次完整价目"
+					if _, putErr := a.store.Put(kind, id, retained, version); putErr == ErrConflict {
+						continue
+					} else {
+						return putErr
+					}
+				}
 			}
 			if oldDN := strings.TrimSpace(str(old.Data, "display_name")); oldDN != "" {
 				newDN := strings.TrimSpace(str(next, "display_name"))
@@ -982,6 +1108,9 @@ func (a *App) upsertCollected(kind, id string, d Object) error {
 			if kind == "models" {
 				if profiles, ok := old.Data["capability_profiles"]; ok {
 					next["capability_profiles"] = profiles
+				}
+				if oldMT := str(old.Data, "model_type"); oldMT != "" && str(next, "model_type") == "" {
+					next["model_type"] = oldMT
 				}
 				if merged := kit.MergeReleaseDate(str(old.Data, "released_at"), str(next, "released_at")); merged != "" {
 					next["released_at"] = merged

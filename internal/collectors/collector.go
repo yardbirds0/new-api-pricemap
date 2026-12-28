@@ -16,6 +16,7 @@ type ExtractedComponent struct {
 // ExtractedModel represents a normalized model and its official price components.
 type ExtractedModel struct {
 	ProviderModelID string               `json:"provider_model_id,omitempty"`
+	ModelType       string               `json:"model_type,omitempty"`
 	Conditions      map[string]any       `json:"conditions,omitempty"`
 	Schedule        map[string]any       `json:"schedule,omitempty"`
 	ExtendedPricing map[string]any       `json:"extended_pricing,omitempty"`

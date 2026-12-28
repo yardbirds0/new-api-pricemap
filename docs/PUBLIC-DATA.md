@@ -30,7 +30,10 @@ PriceMap 通过 GitHub Actions 每天定时（UTC 19:23 / 北京时间 03:23，�
 | `/PRICING.md` | Markdown 速查文档 | 适合直接阅读或喂给 LLM / RAG / Agent |
 
 ### 数据约定
-- **金额一律为十进制字符串**（如 `"0.75"`、`"3.75"`），单位固定为 `per_1m_tokens`（每百万 tokens），避免浮点数精度误差。
+- **金额一律为十进制字符串**（如 `"0.75"`、`"3.75"`），避免浮点数精度误差：
+  - 文本 / 多模态大模型及按 Token 计费的语音模型：`pricing.unit` 为 `"per_1m_tokens"`（每百万 tokens）；
+  - 语音识别（ASR）与语音合成（TTS）模型带有顶层字段 `"model_type": "asr"` 或 `"tts"`，并按原厂真实计量口径保留 `pricing.unit`（`per_second`、`per_minute`、`per_hour`、`per_1k_chars`、`per_10k_chars`、`per_1m_chars`、`per_1k_utf8_bytes`、`per_1m_utf8_bytes` 或 `per_1m_tokens`），同时提供精确有理数折算的 `per_hour` / `per_1m_chars` / `per_1m_utf8_bytes` 便于跨厂比价；
+  - **TTS / ASR 模型仅收录于通用开放数据（`/api/v1/*`、`PRICING.md`），不同步导出到 New API 倍率接口（`/api/newapi/*`、`/api/pricing`）**。
 - **原币种 + USD 双口径**：原厂按人民币计价时，顶层保留 `currency: "CNY"` 原始报价，同时在 `pricing.usd` 提供按当日汇率折算的 USD 价，方便跨厂比价。
 - **未知字段直接省略，绝不填 `0` 或 `false`**。
 - **官方价与渠道价分离**：`models.json` 仅含 `basis: "official"`，`channels.json` 仅含 `basis: "channel"`。

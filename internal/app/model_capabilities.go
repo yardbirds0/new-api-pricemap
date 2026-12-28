@@ -29,13 +29,27 @@ func capabilityModel(source Resource, id string) (string, Object) {
 	return hash(Object{"publisher": publisher, "official_id": id}), data
 }
 
+func (a *App) modelHasOfficialPrice(modelID string) bool {
+	if modelID == "" {
+		return false
+	}
+	var one int
+	err := a.store.db.QueryRow(
+		`SELECT 1 FROM resources WHERE kind = 'prices' AND json_extract(data, '$.model_id') = ? LIMIT 1`,
+		modelID,
+	).Scan(&one)
+	return err == nil
+}
+
 func (a *App) applyTargetCapabilities(source Resource, target Object, row capabilityRow, evidence Object) (string, bool, error) {
 	modelID, identity := capabilityModel(source, row.ID)
 	// When a vendor spec page uses hyphenated versions (e.g. doubao-seed-2-1-lite) while the
 	// pricing catalog already tracks dot-versioned official IDs (doubao-seed-2.1-lite), match the
-	// existing priced official model rather than creating an unpriced duplicate identity.
+	// existing priced official model rather than writing specs onto an unpriced duplicate stub.
 	if !boolean(target, "match_only") && str(target, "role") != "performance" {
-		if _, err := a.store.Get("models", modelID); err == ErrNotFound {
+		_, directErr := a.store.Get("models", modelID)
+		directPriced := directErr == nil && a.modelHasOfficialPrice(modelID)
+		if !directPriced {
 			dotID := row.ID
 			for {
 				next := reDigitHyphenDigit.ReplaceAllString(dotID, "$1.$2")
@@ -44,10 +58,16 @@ func (a *App) applyTargetCapabilities(source Resource, target Object, row capabi
 				}
 				dotID = next
 			}
-			if dotID != row.ID {
-				altID, altIdentity := capabilityModel(source, dotID)
-				if existing, gErr := a.store.Get("models", altID); gErr == nil && str(existing.Data, "publisher_id") == str(altIdentity, "publisher_id") {
+			for _, candOID := range []string{dotID, strings.ToLower(dotID), strings.ToLower(row.ID)} {
+				if candOID == "" || candOID == row.ID {
+					continue
+				}
+				altID, altIdentity := capabilityModel(source, candOID)
+				if existing, gErr := a.store.Get("models", altID); gErr == nil &&
+					str(existing.Data, "publisher_id") == str(altIdentity, "publisher_id") &&
+					(directErr == ErrNotFound || a.modelHasOfficialPrice(altID)) {
 					modelID, identity = altID, altIdentity
+					break
 				}
 			}
 		}

@@ -44,12 +44,20 @@ func (p *DeepInfraProvider) Parse(body, url string) ([]collectors.ExtractedModel
 			continue
 		}
 		header := t[0]
-		modelCol, inCol, cacheCol, outCol := -1, -1, -1, -1
+		modelCol, inCol, cacheCol, outCol, audioMinCol, ttsCharCol := -1, -1, -1, -1, -1, -1
 
 		for idx, h := range header {
 			hl := strings.ToLower(kit.CleanTableCell(h))
 			if modelCol == -1 && strings.Contains(hl, "model") {
 				modelCol = idx
+			}
+			if strings.Contains(hl, "per minute") && strings.Contains(hl, "audio") {
+				audioMinCol = idx
+				continue
+			}
+			if strings.Contains(hl, "character") && (strings.Contains(hl, "1m") || strings.Contains(hl, "million") || strings.Contains(hl, "1000") || strings.Contains(hl, "1k")) {
+				ttsCharCol = idx
+				continue
 			}
 			if strings.Contains(hl, "cache") {
 				cacheCol = idx
@@ -59,6 +67,62 @@ func (p *DeepInfraProvider) Parse(body, url string) ([]collectors.ExtractedModel
 			if strings.Contains(hl, "output") {
 				outCol = idx
 			}
+		}
+
+		if modelCol >= 0 && (audioMinCol >= 0 || ttsCharCol >= 0) {
+			for _, row := range t[1:] {
+				if kit.IsSeparatorRow(row) || len(row) <= modelCol {
+					continue
+				}
+				raw := kit.CleanTableCell(row[modelCol])
+				raw = strings.TrimSpace(reDeepInfraPromo.ReplaceAllString(raw, ""))
+				if raw == "" || strings.EqualFold(raw, "Model") {
+					continue
+				}
+				id := strings.Join(strings.Fields(strings.ToLower(raw)), "-")
+				if !kit.IsValidModelID(id) || seen[id] {
+					continue
+				}
+				if audioMinCol >= 0 && audioMinCol < len(row) {
+					if amt, ok := kit.ExtractPriceAmount(row[audioMinCol]); ok {
+						seen[id] = true
+						models = append(models, collectors.ExtractedModel{
+							ModelType:   "asr",
+							OfficialID:  id,
+							DisplayName: raw,
+							Currency:    "USD",
+							Components: []collectors.ExtractedComponent{{
+								Dimension: "input",
+								Amount:    amt,
+								UnitSize:  "1",
+								Unit:      "minute",
+							}},
+						})
+					}
+				} else if ttsCharCol >= 0 && ttsCharCol < len(row) {
+					if amt, ok := kit.ExtractPriceAmount(row[ttsCharCol]); ok {
+						hl := strings.ToLower(kit.CleanTableCell(header[ttsCharCol]))
+						uSize := "1000000"
+						if strings.Contains(hl, "1000") || strings.Contains(hl, "1k") {
+							uSize = "1000"
+						}
+						seen[id] = true
+						models = append(models, collectors.ExtractedModel{
+							ModelType:   "tts",
+							OfficialID:  id,
+							DisplayName: raw,
+							Currency:    "USD",
+							Components: []collectors.ExtractedComponent{{
+								Dimension: "input",
+								Amount:    amt,
+								UnitSize:  uSize,
+								Unit:      "character",
+							}},
+						})
+					}
+				}
+			}
+			continue
 		}
 
 		if modelCol == -1 || (inCol == -1 && outCol == -1) {

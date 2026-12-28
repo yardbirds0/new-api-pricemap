@@ -254,6 +254,37 @@ func parseMistralRSCExtracted(body string) []collectors.ExtractedModel {
 				}
 			}
 		}
+		modelType := ""
+		if len(comps) == 0 {
+			for _, pr := range m.Pricing {
+				amt, ok := formatMistralPriceNumber(pr.PriceUSD)
+				if !ok {
+					continue
+				}
+				u := strings.ToLower(strings.TrimSpace(pr.Unit))
+				switch {
+				case u == "/min" || strings.Contains(u, "/min"):
+					modelType = "asr"
+					comps = append(comps, collectors.ExtractedComponent{
+						Dimension: "input",
+						Amount:    amt,
+						UnitSize:  "1",
+						Unit:      "minute",
+					})
+				case strings.Contains(u, "/m char"):
+					modelType = "tts"
+					comps = append(comps, collectors.ExtractedComponent{
+						Dimension: "input",
+						Amount:    amt,
+						UnitSize:  "1000000",
+						Unit:      "character",
+					})
+				}
+				if len(comps) > 0 {
+					break
+				}
+			}
+		}
 		if len(comps) == 0 {
 			continue
 		}
@@ -268,6 +299,7 @@ func parseMistralRSCExtracted(body string) []collectors.ExtractedModel {
 		}
 		seen[officialID] = true
 		models = append(models, collectors.ExtractedModel{
+			ModelType:   modelType,
 			OfficialID:  officialID,
 			DisplayName: displayName,
 			Currency:    "USD",
@@ -355,7 +387,30 @@ func (p *MistralProvider) Parse(body, url string) ([]collectors.ExtractedModel, 
 
 				priceText := kit.CleanTableCell(row[priceCol])
 				lowerPrice := strings.ToLower(priceText)
-				if strings.Contains(lowerPrice, "/1000 pages") || strings.Contains(lowerPrice, "/m chars") || strings.Contains(lowerPrice, "/min") {
+				if strings.Contains(lowerPrice, "/1000 pages") {
+					continue
+				}
+				if strings.Contains(lowerPrice, "/m chars") || strings.Contains(lowerPrice, "/min") {
+					if amt, ok := kit.ExtractPriceAmount(strings.ReplaceAll(priceText, "$ ", "$")); ok {
+						u, uSize, mt := "minute", "1", "asr"
+						if strings.Contains(lowerPrice, "/m chars") {
+							u, uSize, mt = "character", "1000000", "tts"
+						}
+						seen[officialID] = true
+						models = append(models, collectors.ExtractedModel{
+							ModelType:   mt,
+							OfficialID:  officialID,
+							DisplayName: displayName,
+							Currency:    "USD",
+							ReleasedAt:  extractMistralReleaseDate(officialID),
+							Components: []collectors.ExtractedComponent{{
+								Dimension: "input",
+								Amount:    amt,
+								UnitSize:  uSize,
+								Unit:      u,
+							}},
+						})
+					}
 					continue
 				}
 

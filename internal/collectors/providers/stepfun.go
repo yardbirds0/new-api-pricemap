@@ -39,6 +39,8 @@ func (p *StepFunProvider) Parse(body, url string) ([]collectors.ExtractedModel, 
 		}
 		header := table[0]
 		modelCol := -1
+		capCol := -1
+		priceCol := -1
 		inputCol := -1
 		outputCol := -1
 		cacheCol := -1
@@ -47,6 +49,10 @@ func (p *StepFunProvider) Parse(body, url string) ([]collectors.ExtractedModel, 
 			hl := strings.ToLower(kit.CleanTableCell(h))
 			if strings.Contains(hl, "模型") || strings.Contains(hl, "model") {
 				modelCol = idx
+			} else if hl == "能力" {
+				capCol = idx
+			} else if hl == "单价" || hl == "价格" {
+				priceCol = idx
 			} else if strings.Contains(hl, "缓存命中") || strings.Contains(hl, "cache hit") {
 				cacheCol = idx
 			} else if (strings.Contains(hl, "输入") || strings.Contains(hl, "input")) && !strings.Contains(hl, "缓存命中") && !strings.Contains(hl, "模态") && !strings.Contains(hl, "长度") && !strings.Contains(hl, "token数") {
@@ -56,7 +62,7 @@ func (p *StepFunProvider) Parse(body, url string) ([]collectors.ExtractedModel, 
 			}
 		}
 
-		if modelCol == -1 || (inputCol == -1 && outputCol == -1) {
+		if modelCol == -1 || (inputCol == -1 && outputCol == -1 && priceCol == -1) {
 			continue
 		}
 
@@ -65,7 +71,7 @@ func (p *StepFunProvider) Parse(body, url string) ([]collectors.ExtractedModel, 
 				continue
 			}
 			rawModel := kit.CleanTableCell(row[modelCol])
-			if rawModel == "" || strings.Contains(rawModel, "模型") || strings.EqualFold(rawModel, "model") {
+			if rawModel == "" || strings.Contains(rawModel, "模型") || strings.EqualFold(rawModel, "model") || strings.Contains(rawModel, "、") {
 				continue
 			}
 			if idx := strings.Index(rawModel, "("); idx > 0 {
@@ -75,47 +81,102 @@ func (p *StepFunProvider) Parse(body, url string) ([]collectors.ExtractedModel, 
 				rawModel = strings.TrimSpace(rawModel[:idx])
 			}
 			officialID := strings.Trim(strings.TrimSpace(rawModel), "` \t\r\n")
-			if officialID == "" || seen[officialID] {
+			if officialID == "" || !kit.IsValidModelID(officialID) || seen[officialID] {
 				continue
 			}
 
 			currency := "CNY"
 			var comps []collectors.ExtractedComponent
+			var modelType string
 
-			if inputCol >= 0 && inputCol < len(row) {
-				if amt, ok := kit.ExtractPriceAmount(row[inputCol]); ok {
+			if priceCol >= 0 && priceCol < len(row) && inputCol == -1 && outputCol == -1 {
+				capTxt := ""
+				if capCol >= 0 && capCol < len(row) {
+					capTxt = kit.CleanTableCell(row[capCol])
+					if strings.Contains(capTxt, "音色复刻") || strings.Contains(capTxt, "音色设计") || strings.Contains(capTxt, "音乐") || strings.Contains(capTxt, "音频生成") || strings.Contains(capTxt, "实时语音") {
+						continue
+					}
+				}
+				lowerID := strings.ToLower(officialID)
+				if strings.Contains(lowerID, "-tts") || strings.Contains(capTxt, "语音合成") {
+					modelType = "tts"
+				} else if strings.Contains(lowerID, "-asr") || strings.Contains(capTxt, "语音识别") {
+					modelType = "asr"
+				} else {
+					continue
+				}
+				pCell := strings.ReplaceAll(kit.CleanTableCell(row[priceCol]), "／", "/")
+				amt, okAmt := kit.ExtractAnyPriceAmount(pCell)
+				if !okAmt {
+					continue
+				}
+				switch {
+				case strings.Contains(pCell, "元/百万") && strings.Contains(pCell, "字符"):
 					comps = append(comps, collectors.ExtractedComponent{
 						Dimension: "input",
 						Amount:    amt,
 						UnitSize:  "1000000",
-						Unit:      "token",
+						Unit:      "character",
+					})
+				case strings.Contains(pCell, "元/万字符"):
+					comps = append(comps, collectors.ExtractedComponent{
+						Dimension: "input",
+						Amount:    amt,
+						UnitSize:  "10000",
+						Unit:      "character",
+					})
+				case strings.Contains(pCell, "元/音频小时") || strings.Contains(pCell, "元/小时"):
+					comps = append(comps, collectors.ExtractedComponent{
+						Dimension: "input",
+						Amount:    amt,
+						UnitSize:  "1",
+						Unit:      "hour",
+					})
+				case strings.Contains(pCell, "元/分钟"):
+					comps = append(comps, collectors.ExtractedComponent{
+						Dimension: "input",
+						Amount:    amt,
+						UnitSize:  "1",
+						Unit:      "minute",
 					})
 				}
-			}
-			if outputCol >= 0 && outputCol < len(row) {
-				if amt, ok := kit.ExtractPriceAmount(row[outputCol]); ok {
-					comps = append(comps, collectors.ExtractedComponent{
-						Dimension: "output",
-						Amount:    amt,
-						UnitSize:  "1000000",
-						Unit:      "token",
-					})
+			} else {
+				if inputCol >= 0 && inputCol < len(row) {
+					if amt, ok := kit.ExtractPriceAmount(row[inputCol]); ok {
+						comps = append(comps, collectors.ExtractedComponent{
+							Dimension: "input",
+							Amount:    amt,
+							UnitSize:  "1000000",
+							Unit:      "token",
+						})
+					}
 				}
-			}
-			if cacheCol >= 0 && cacheCol < len(row) {
-				if amt, ok := kit.ExtractPriceAmount(row[cacheCol]); ok {
-					comps = append(comps, collectors.ExtractedComponent{
-						Dimension: "cache_read",
-						Amount:    amt,
-						UnitSize:  "1000000",
-						Unit:      "token",
-					})
+				if outputCol >= 0 && outputCol < len(row) {
+					if amt, ok := kit.ExtractPriceAmount(row[outputCol]); ok {
+						comps = append(comps, collectors.ExtractedComponent{
+							Dimension: "output",
+							Amount:    amt,
+							UnitSize:  "1000000",
+							Unit:      "token",
+						})
+					}
+				}
+				if cacheCol >= 0 && cacheCol < len(row) {
+					if amt, ok := kit.ExtractPriceAmount(row[cacheCol]); ok {
+						comps = append(comps, collectors.ExtractedComponent{
+							Dimension: "cache_read",
+							Amount:    amt,
+							UnitSize:  "1000000",
+							Unit:      "token",
+						})
+					}
 				}
 			}
 
 			if len(comps) > 0 {
 				seen[officialID] = true
 				models = append(models, collectors.ExtractedModel{
+					ModelType:   modelType,
 					OfficialID:  officialID,
 					DisplayName: officialID,
 					Currency:    currency,

@@ -709,6 +709,16 @@ func normalizeAACreatorToPublisher(raw string) string {
 		return "arcee"
 	case "liquid", "liquid ai":
 		return "liquid"
+	case "elevenlabs":
+		return "elevenlabs"
+	case "deepgram":
+		return "deepgram"
+	case "assemblyai":
+		return "assemblyai"
+	case "fish audio", "fish-audio", "fishaudio":
+		return "fish-audio"
+	case "cartesia":
+		return "cartesia"
 	case "nous research":
 		return "nous-research"
 	case "writer":
@@ -768,6 +778,24 @@ type aaEffortSuffixRule struct {
 var (
 	reAAParenGroup      = regexp.MustCompile(`\(([^()]+)\)`)
 	aaEffortSuffixRules = []aaEffortSuffixRule{
+		{"-non-reasoning-minimal-effort", "minimal", "Minimal", false},
+		{"-non-reasoning-low-effort", "low", "Low", false},
+		{"-non-reasoning-medium-effort", "medium", "Medium", false},
+		{"-non-reasoning-high-effort", "high", "High", false},
+		{"-non-reasoning-xhigh-effort", "xhigh", "Xhigh", false},
+		{"-non-reasoning-max-effort", "max", "Max", false},
+		{"-reasoning-minimal-effort", "minimal", "Minimal", false},
+		{"-reasoning-low-effort", "low", "Low", false},
+		{"-reasoning-medium-effort", "medium", "Medium", false},
+		{"-reasoning-high-effort", "high", "High", false},
+		{"-reasoning-xhigh-effort", "xhigh", "Xhigh", false},
+		{"-reasoning-max-effort", "max", "Max", false},
+		{"-minimal-effort", "minimal", "Minimal", false},
+		{"-low-effort", "low", "Low", false},
+		{"-medium-effort", "medium", "Medium", false},
+		{"-high-effort", "high", "High", false},
+		{"-xhigh-effort", "xhigh", "Xhigh", false},
+		{"-max-effort", "max", "Max", false},
 		{"-non-reasoning", "non_reasoning", "Non-reasoning", false},
 		{"-reasoning-minimal", "minimal", "Minimal", false},
 		{"-reasoning-low", "low", "Low", false},
@@ -799,21 +827,21 @@ func parseAAEffortToken(raw string) (key, label string, ok bool) {
 	switch s {
 	case "non-reasoning", "non reasoning", "no reasoning", "no-reasoning", "reasoning off", "reasoning-off", "off", "none":
 		return "non_reasoning", "Non-reasoning", true
-	case "minimal", "reasoning-minimal", "reasoning minimal":
+	case "minimal", "minimal effort", "minimal-effort", "reasoning-minimal", "reasoning minimal", "non-reasoning minimal effort", "non-reasoning-minimal-effort":
 		return "minimal", "Minimal", true
-	case "low", "reasoning-low", "reasoning low":
+	case "low", "low effort", "low-effort", "reasoning-low", "reasoning low", "non-reasoning low effort", "non-reasoning-low-effort":
 		return "low", "Low", true
-	case "medium", "med", "reasoning-medium", "reasoning medium":
+	case "medium", "med", "medium effort", "medium-effort", "reasoning-medium", "reasoning medium", "non-reasoning medium effort", "non-reasoning-medium-effort":
 		return "medium", "Medium", true
 	case "adaptive":
 		return "adaptive", "Adaptive", true
 	case "reasoning", "thinking":
 		return "reasoning", "Reasoning", true
-	case "high", "reasoning-high", "reasoning high":
+	case "high", "high effort", "high-effort", "reasoning-high", "reasoning high", "non-reasoning high effort", "non-reasoning-high-effort":
 		return "high", "High", true
-	case "xhigh", "x-high", "extra high", "extra-high", "reasoning-xhigh", "reasoning xhigh":
+	case "xhigh", "x-high", "extra high", "extra-high", "xhigh effort", "xhigh-effort", "reasoning-xhigh", "reasoning xhigh":
 		return "xhigh", "Xhigh", true
-	case "max", "reasoning-max", "reasoning max":
+	case "max", "max effort", "max-effort", "reasoning-max", "reasoning max":
 		return "max", "Max", true
 	case "persistent":
 		return "persistent", "Persistent", true
@@ -826,7 +854,9 @@ func parseAAEffortToken(raw string) (key, label string, ok bool) {
 
 func aaEffortSpecificity(key string) int {
 	switch key {
-	case "non_reasoning", "minimal", "low", "medium", "adaptive", "high", "xhigh", "max", "persistent":
+	case "minimal", "low", "medium", "adaptive", "high", "xhigh", "max", "persistent":
+		return 4
+	case "non_reasoning":
 		return 3
 	case "reasoning":
 		return 2
@@ -921,6 +951,11 @@ func stripAAEffortSlugSuffix(slug string) (baseSlug, key, label string, ambiguou
 func isUnambiguousAAEffortSuffix(slug string) bool {
 	low := strings.ToLower(strings.TrimSpace(slug))
 	for _, suf := range []string{
+		"-non-reasoning-minimal-effort", "-non-reasoning-low-effort", "-non-reasoning-medium-effort",
+		"-non-reasoning-high-effort", "-non-reasoning-xhigh-effort", "-non-reasoning-max-effort",
+		"-reasoning-minimal-effort", "-reasoning-low-effort", "-reasoning-medium-effort",
+		"-reasoning-high-effort", "-reasoning-xhigh-effort", "-reasoning-max-effort",
+		"-minimal-effort", "-low-effort", "-medium-effort", "-high-effort", "-xhigh-effort", "-max-effort",
 		"-non-reasoning", "-reasoning-minimal", "-reasoning-low", "-reasoning-medium",
 		"-reasoning-high", "-reasoning-xhigh", "-reasoning-max", "-reasoning-none",
 		"-reasoning-off", "-reasoning", "-thinking", "-persistent", "-adaptive", "-xhigh",
@@ -1069,6 +1104,14 @@ func pickHeadlineAAVariant(variants []aaVariantRecord) aaVariantRecord {
 			continue
 		}
 		if curTTFT == bestTTFT {
+			bestAns := best.FirstAnswerTokenSeconds
+			curAns := v.FirstAnswerTokenSeconds
+			if curAns > 0 && bestAns > 0 && curAns != bestAns {
+				if curAns < bestAns {
+					best = v
+				}
+				continue
+			}
 			if v.OutputTPS > best.OutputTPS {
 				best = v
 				continue

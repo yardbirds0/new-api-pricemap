@@ -70,6 +70,54 @@ func (p *MetaProvider) Parse(body, url string) ([]collectors.ExtractedModel, err
 		}
 		table := tables[0]
 		header := table[0]
+
+		// Handle Muse Voice Transcribe (ASR per-hour billing).
+		if strings.EqualFold(heading, "Muse Voice Transcribe") {
+			for _, row := range table[1:] {
+				if kit.IsSeparatorRow(row) || len(row) < 2 {
+					continue
+				}
+				usage := strings.ToLower(kit.CleanTableCell(row[0]))
+				priceCell := strings.ToLower(kit.CleanTableCell(row[1]))
+				if !strings.Contains(usage, "audio") {
+					continue
+				}
+				amt, ok := kit.ExtractPriceAmount(priceCell)
+				if !ok {
+					continue
+				}
+				unit := "hour"
+				if strings.Contains(priceCell, "per minute") {
+					unit = "minute"
+				} else if strings.Contains(priceCell, "per second") {
+					unit = "second"
+				}
+				id := "muse-voice-transcribe-1.0"
+				for _, m := range reMetaModelSlug.FindAllStringSubmatch(body, -1) {
+					if strings.HasPrefix(strings.ToLower(m[1]), "muse-voice-transcribe") {
+						id = strings.ToLower(m[1])
+						break
+					}
+				}
+				if !seen[id] {
+					seen[id] = true
+					models = append(models, collectors.ExtractedModel{
+						ModelType:   "asr",
+						OfficialID:  id,
+						DisplayName: "Muse Voice Transcribe",
+						Currency:    "USD",
+						Components: []collectors.ExtractedComponent{{
+							Dimension: "input",
+							Amount:    amt,
+							UnitSize:  "1",
+							Unit:      unit,
+						}},
+					})
+				}
+			}
+			continue
+		}
+
 		stdCol, contribCol, baseTierCol := -1, -1, -1
 		for idx, h := range header {
 			hl := strings.ToLower(kit.CleanTableCell(h))

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" /> <!-- taste-skill-ignore: IBM Plex Mono for literal model IDs and API URLs -->
-  <link rel="stylesheet" href="./site/app.css?v=8" />
+  <link rel="stylesheet" href="./site/app.css?v=9" />
 </head>
 <body>
   <div class="shell">
@@ -161,6 +161,8 @@
               <button class="filter-chip" type="button" data-cap="cache" aria-pressed="false"><span data-i18n="cap.cache">提示词缓存</span> <span class="chip-n num" data-cap-cnt="cache"></span></button>
               <button class="filter-chip" type="button" data-cap="offpeak" aria-pressed="false"><span data-i18n="cap.offpeak">峰谷分时</span> <span class="chip-n num" data-cap-cnt="offpeak"></span></button>
               <button class="filter-chip" type="button" data-cap="perf" aria-pressed="false"><span data-i18n="cap.perf">AA v3 实测</span> <span class="chip-n num" data-cap-cnt="perf"></span></button>
+              <button class="filter-chip" type="button" data-cap="asr" aria-pressed="false"><span data-i18n="cap.asr">语音识别 ASR</span> <span class="chip-n num" data-cap-cnt="asr"></span></button>
+              <button class="filter-chip" type="button" data-cap="tts" aria-pressed="false"><span data-i18n="cap.tts">语音合成 TTS</span> <span class="chip-n num" data-cap-cnt="tts"></span></button>
             </div>
           </div>
 
@@ -297,6 +299,14 @@
               <button class="utab" type="button" role="tab" data-preset="all_official" aria-selected="false">
                 <span data-i18n="tab.allOfficial">全部官方含归档</span>
                 <span class="utab-n num" data-preset-cnt="all_official">__TOTAL_OFFICIAL__</span>
+              </button>
+              <button class="utab" type="button" role="tab" data-preset="asr" aria-selected="false">
+                <span data-i18n="tab.asr">语音识别 ASR</span>
+                <span class="utab-n num" data-preset-cnt="asr">__ASR_COUNT__</span>
+              </button>
+              <button class="utab" type="button" role="tab" data-preset="tts" aria-selected="false">
+                <span data-i18n="tab.tts">语音合成 TTS</span>
+                <span class="utab-n num" data-preset-cnt="tts">__TTS_COUNT__</span>
               </button>
               <button class="utab" type="button" role="tab" data-preset="channel" aria-selected="false">
                 <span data-i18n="tab.channel">第三方渠道参考价</span>
@@ -683,6 +693,6 @@
   <!-- Floating Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="./site/app.js?v=8"></script>
+  <script src="./site/app.js?v=9"></script>
 </body>
 </html>

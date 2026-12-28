@@ -149,6 +149,7 @@ func capabilityTableValue(parser Object, key, cell string) any {
 
 func parseCapabilityTable(body string, parser Object) []capabilityRow {
 	out := []capabilityRow{}
+	byID := map[string]int{}
 	idField := str(parser, "id_field")
 	var idPattern *regexp.Regexp
 	if pattern := str(parser, "id_pattern"); pattern != "" {
@@ -241,8 +242,25 @@ func parseCapabilityTable(body string, parser Object) []capabilityRow {
 			for _, id := range ids {
 				id = strings.TrimSuffix(id, str(parser, "id_trim_suffix"))
 				if capabilityModelID.MatchString(id) && len(fields) > 0 {
-					enrichDerivedFeatureSpecs(fields)
-					out = append(out, capabilityRow{id, fields})
+					rowFields := make(Object, len(fields))
+					for k, v := range fields {
+						rowFields[k] = v
+					}
+					enrichDerivedFeatureSpecs(rowFields)
+					// When the same model appears across multiple tables in one document (e.g. Alibaba
+					// Bailian's primary text-generation table with 256k context followed by a narrower
+					// image/video multimodal limits table with 32k context), preserve earlier primary
+					// table values and let subsequent tables only fill missing fields.
+					if idx, exists := byID[id]; exists {
+						for k, v := range rowFields {
+							if _, already := out[idx].Fields[k]; !already {
+								out[idx].Fields[k] = v
+							}
+						}
+					} else {
+						byID[id] = len(out)
+						out = append(out, capabilityRow{id, rowFields})
+					}
 				}
 			}
 		}

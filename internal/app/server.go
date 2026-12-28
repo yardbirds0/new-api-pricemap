@@ -55,6 +55,7 @@ type App struct {
 	loginMu       sync.Mutex
 	loginFailures map[string][]time.Time
 	lastCalCheck  time.Time
+	prevSnapshot  []Resource
 }
 type APIError struct {
 	Status        int
@@ -241,9 +242,9 @@ func (a *App) seed() error {
 					next["targets"] = curTargets
 				}
 			}
-			// Migrate deprecated bundled xAI docs.x.ai URLs (now redirecting to docs.grok.com).
+			// Migrate deprecated bundled xAI docs.x.ai URLs (now redirecting to docs.grok.com) and add voice pricing URL.
 			if id == "xai" {
-				if pURLs := stringsFromField(object(next, "pricing"), "urls"); len(pURLs) == 1 && pURLs[0] == "https://docs.x.ai/developers/models" {
+				if pURLs := stringsFromField(object(next, "pricing"), "urls"); len(pURLs) == 1 && (pURLs[0] == "https://docs.x.ai/developers/models" || pURLs[0] == "https://docs.grok.com/developers/models") {
 					if bundledP := object(d, "pricing"); len(bundledP) > 0 {
 						next["pricing"] = clone(bundledP)
 					}
@@ -262,6 +263,20 @@ func (a *App) seed() error {
 						}
 					}
 					next["targets"] = curTargets
+				}
+			}
+			// Migrate bundled ByteDance Ark source to include Volcengine Speech (TTS/ASR) pricing doc.
+			if id == "bytedance-ark" {
+				if pURLs := stringsFromField(object(next, "pricing"), "urls"); len(pURLs) == 1 && strings.Contains(pURLs[0], "docs.volcengine.com/docs/ark/model-pricing") {
+					if bundledP := object(d, "pricing"); len(bundledP) > 0 {
+						next["pricing"] = clone(bundledP)
+					}
+					if bundledHosts := stringsFromField(d, "allowed_hosts"); len(bundledHosts) > 0 {
+						mergedHosts, _ := mergeUniqueStringList(stringsFromField(next, "allowed_hosts"), bundledHosts)
+						if len(mergedHosts) > 0 {
+							next["allowed_hosts"] = mergedHosts
+						}
+					}
 				}
 			}
 			// Migrate Google Gemini model-specs parser from legacy Markdoc {% /section %} syntax to HTML table + Markdoc format.

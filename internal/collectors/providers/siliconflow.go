@@ -59,6 +59,7 @@ func (p *SiliconFlowProvider) Parse(body, url string) ([]collectors.ExtractedMod
 				if err := json.Unmarshal([]byte(rawArray), &items); err == nil && len(items) > 0 {
 					type modelAcc struct {
 						displayName string
+						modelType   string
 						comps       map[string]collectors.ExtractedComponent
 						peakWins    []kit.TimeWindow
 						offpeakWins []kit.TimeWindow
@@ -68,7 +69,12 @@ func (p *SiliconFlowProvider) Parse(body, url string) ([]collectors.ExtractedMod
 					var order []string
 
 					for _, item := range items {
-						if !strings.Contains(strings.ToLower(item.UnitZhCnName), "token") {
+						codeLower := strings.ToLower(strings.TrimSpace(item.ComponentCode))
+						unitLower := strings.ToLower(strings.TrimSpace(item.UnitZhCnName))
+						isToken := strings.Contains(unitLower, "token")
+						isAudioSec := codeLower == "input-audio-seconds"
+						isUTF8Bytes := codeLower == "utf8-bytes"
+						if !isToken && !isAudioSec && !isUTF8Bytes {
 							continue
 						}
 						modelID := strings.TrimSpace(item.SkuName)
@@ -94,6 +100,45 @@ func (p *SiliconFlowProvider) Parse(body, url string) ([]collectors.ExtractedMod
 							order = append(order, modelID)
 						}
 
+						if isAudioSec || isUTF8Bytes {
+							priceRat, okRat := new(big.Rat).SetString(strings.TrimSpace(item.RealTimePriceCnyUnit))
+							if !okRat || priceRat.Sign() < 0 {
+								continue
+							}
+							amtStr := priceRat.FloatString(12)
+							amtStr = strings.TrimRight(strings.TrimRight(amtStr, "0"), ".")
+							if amtStr == "" || amtStr == "-0" {
+								amtStr = "0"
+							}
+							lowerID := strings.ToLower(modelID)
+							if isAudioSec {
+								acc.modelType = "asr"
+								acc.comps["input"] = collectors.ExtractedComponent{
+									Dimension: "input",
+									Amount:    amtStr,
+									UnitSize:  "1",
+									Unit:      "second",
+								}
+							} else {
+								if strings.Contains(lowerID, "sensevoice") || strings.Contains(lowerID, "asr") || strings.Contains(lowerID, "whisper") {
+									acc.modelType = "asr"
+								} else {
+									acc.modelType = "tts"
+								}
+								uSize := "1000"
+								if strings.Contains(unitLower, "百万") || strings.Contains(unitLower, "m") {
+									uSize = "1000000"
+								}
+								acc.comps["input"] = collectors.ExtractedComponent{
+									Dimension: "input",
+									Amount:    amtStr,
+									UnitSize:  uSize,
+									Unit:      "utf8_byte",
+								}
+							}
+							continue
+						}
+
 						coordClean := strings.Join(strings.Fields(item.CoordinateDesc), " ")
 						coordWins := kit.ParseTimeWindowsFromText(coordClean)
 						isNightOnlyWindow := len(coordWins) == 1 && coordWins[0].Start >= "00:00" && coordWins[0].End <= "09:00"
@@ -116,7 +161,6 @@ func (p *SiliconFlowProvider) Parse(body, url string) ([]collectors.ExtractedMod
 						}
 
 						var dim string
-						codeLower := strings.ToLower(item.ComponentCode)
 						switch {
 						case strings.Contains(codeLower, "write") || strings.Contains(codeLower, "create"):
 							dim = "cache_write"
@@ -203,6 +247,7 @@ func (p *SiliconFlowProvider) Parse(body, url string) ([]collectors.ExtractedMod
 						}
 						out = append(out, collectors.ExtractedModel{
 							ProviderModelID: acc.displayName,
+							ModelType:       acc.modelType,
 							OfficialID:      modelID,
 							DisplayName:     acc.displayName,
 							Currency:        "CNY",

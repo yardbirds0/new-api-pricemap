@@ -117,3 +117,74 @@ func TestXAIAllowsDocsGrokAndUpstageConsoleMarkdownParse(t *testing.T) {
 		t.Fatalf("unexpected Upstage console .md prices: %+v", byDim)
 	}
 }
+
+func TestBytedanceArkNormalizesTitleCaseIDs(t *testing.T) {
+	html := `<!doctype html><html><head><script>window._ROUTER_DATA = {"curDoc":{"MDContent":"# 大语言模型\n## 在线推理（常规）\n|模型名称 |条件 |输入(非音频) |缓存命中(非音频) |输出 |\n|---|---|---|---|---|\n|Doubao\\-Seed\\-Evolving |输入长度 [0, 256] |3.00 |0.15 |15.00 |\n|Coze\\-2.2\\-turbo |输入长度 [0, 256] |3.00 |0.15 |15.00 |\n"}};</script></head><body></body></html>`
+
+	p := &BytedanceArkProvider{}
+	models, err := p.Parse(html, "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh")
+	if err != nil {
+		t.Fatalf("BytedanceArkProvider.Parse failed: %v", err)
+	}
+	if len(models) != 2 {
+		t.Fatalf("expected 2 models, got %d: %+v", len(models), models)
+	}
+	if models[0].OfficialID != "doubao-seed-evolving" || models[0].DisplayName != "Doubao-Seed-Evolving" {
+		t.Fatalf("expected lowercase OfficialID with preserved DisplayName, got %+v", models[0])
+	}
+	if models[1].OfficialID != "coze-2.2-turbo" || models[1].DisplayName != "Coze-2.2-turbo" {
+		t.Fatalf("expected lowercase OfficialID for coze-2.2-turbo, got %+v", models[1])
+	}
+}
+
+func TestAlibabaQwenSkipsNonTokenPerSongAndKeepsInputOnly(t *testing.T) {
+	html := `<html><body>
+<table>
+  <tr><th>模型 ID</th><th>输入单价（每百万 Token）</th><th>输出单价（每百万 Token）</th></tr>
+  <tr><td>qwen3.5-plus</td><td>0.8 元</td><td>2.0 元</td></tr>
+</table>
+<table>
+  <tr><th>模型 ID</th><th>参考音频输入</th><th>输出单价（元/首）</th></tr>
+  <tr><td>happyshrimp-2.0</td><td>未传入参考音频</td><td>0.2</td></tr>
+  <tr><td>new-music-gen-1.0</td><td>未传入参考音频</td><td>0.3</td></tr>
+</table>
+<table>
+  <tr><th>模型 ID</th><th>输出单价（元/张）</th></tr>
+  <tr><td>custom-painter-v1</td><td>0.15</td></tr>
+</table>
+<table>
+  <tr><th>模型 ID（Model ID）</th><th>输入单价（每百万 Token）</th><th>免费额度</th></tr>
+  <tr><td>qwen-mt-uni</td><td>65 元</td><td>100 万 Token</td></tr>
+</table>
+</body></html>`
+
+	p := &AlibabaQwenProvider{}
+	models, err := p.Parse(html, "https://help.aliyun.com/zh/model-studio/model-pricing")
+	if err != nil {
+		t.Fatalf("AlibabaQwenProvider.Parse failed: %v", err)
+	}
+	byID := map[string]bool{}
+	for _, m := range models {
+		byID[m.OfficialID] = true
+	}
+	if !byID["qwen3.5-plus"] || !byID["qwen-mt-uni"] {
+		t.Fatalf("expected qwen3.5-plus and qwen-mt-uni, got %+v", models)
+	}
+	for _, forbidden := range []string{"happyshrimp-2.0", "new-music-gen-1.0", "custom-painter-v1"} {
+		if byID[forbidden] {
+			t.Fatalf("non-token priced model %q must not be extracted as per-token pricing", forbidden)
+		}
+	}
+}
+
+func TestBaichuanDefaultURLsExcludeDeadNextChunk(t *testing.T) {
+	p := &BaichuanProvider{}
+	for _, u := range p.DefaultURLs() {
+		if len(u) == 0 {
+			t.Fatalf("empty default URL")
+		}
+		if u == "https://platform.baichuan-ai.com/_next/static/chunks/pages/prices-f18e810b14b65a1e.js" {
+			t.Fatalf("dead hardcoded Next.js chunk URL should be removed from DefaultURLs")
+		}
+	}
+}

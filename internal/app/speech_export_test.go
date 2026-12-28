@@ -1,0 +1,210 @@
+package app
+
+import (
+	"encoding/json"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+)
+
+func TestSpeechModelsOpenDataAndExcludedFromNewAPI(t *testing.T) {
+	a, err := New(Config{
+		DataDir: t.TempDir(),
+	})
+	if err != nil {
+		t.Fatalf("New app failed: %v", err)
+	}
+	defer a.Close()
+
+	ev := Object{"id": "ev-speech-test"}
+	seed := func(sourceID, sourcePub, officialID, displayName, modelType, currency string, comps []Object) {
+		if _, gErr := a.store.Get("sources", sourceID); gErr == ErrNotFound {
+			_, _ = a.store.Put("sources", sourceID, Object{
+				"id":           sourceID,
+				"name":         sourceID,
+				"publisher_id": sourcePub,
+				"enabled":      true,
+				"status":       "fetched",
+			}, 0)
+		}
+		src := Resource{ID: sourceID, Data: Object{"publisher_id": sourcePub}}
+		meta := Object{}
+		if modelType != "" {
+			meta["model_type"] = modelType
+		}
+		ok, err := a.upsertExtractedModelAndPrice(src, ev, officialID, displayName, currency, comps, meta)
+		if err != nil || !ok {
+			t.Fatalf("seed %s/%s failed: ok=%v err=%v", sourceID, officialID, ok, err)
+		}
+	}
+
+	// 1. Regular LLM (must appear in BOTH Open Data AND New API)
+	seed("openai", "openai", "gpt-5", "GPT-5", "", "USD", []Object{
+		{"dimension": "input", "amount": "1.25", "unit_size": "1000000", "unit": "token"},
+		{"dimension": "output", "amount": "10", "unit_size": "1000000", "unit": "token"},
+	})
+	// 2. Token-billed ASR & TTS (must appear in Open Data, MUST BE EXCLUDED from New API)
+	seed("alibaba-qwen", "alibaba-qwen", "qwen-audio-3.1-asr-flash-streaming", "qwen-audio-3.1-asr-flash-streaming", "asr", "CNY", []Object{
+		{"dimension": "input", "amount": "6", "unit_size": "1000000", "unit": "token"},
+		{"dimension": "output", "amount": "4.5", "unit_size": "1000000", "unit": "token"},
+	})
+	seed("google-gemini", "google-gemini", "gemini-2.5-flash-preview-tts", "Gemini 2.5 Flash Preview TTS", "tts", "USD", []Object{
+		{"dimension": "input", "amount": "0.5", "unit_size": "1000000", "unit": "token"},
+		{"dimension": "output", "amount": "10", "unit_size": "1000000", "unit": "token"},
+	})
+	// 3. Duration-billed ASR (second, minute, hour)
+	seed("alibaba-qwen", "alibaba-qwen", "paraformer-realtime-v2", "paraformer-realtime-v2", "asr", "CNY", []Object{
+		{"dimension": "input", "amount": "0.00024", "unit_size": "1", "unit": "second"},
+	})
+	seed("openai", "openai", "whisper-1", "Whisper", "asr", "USD", []Object{
+		{"dimension": "input", "amount": "0.006", "unit_size": "1", "unit": "minute"},
+	})
+	seed("deepgram", "deepgram", "nova-3", "Nova-3 Monolingual", "asr", "USD", []Object{
+		{"dimension": "input", "amount": "0.0043", "unit_size": "1", "unit": "minute"},
+	})
+	// Deepgram hosted Whisper Large must be attributed to publisher=openai with basis=channel!
+	seed("deepgram", "deepgram", "whisper-large", "Whisper Large", "asr", "USD", []Object{
+		{"dimension": "input", "amount": "0.0048", "unit_size": "1", "unit": "minute"},
+	})
+	// 4. Character & UTF-8 byte billed TTS
+	seed("alibaba-qwen", "alibaba-qwen", "cosyvoice-v3.5-plus", "cosyvoice-v3.5-plus", "tts", "CNY", []Object{
+		{"dimension": "input", "amount": "1.5", "unit_size": "10000", "unit": "character"},
+	})
+	seed("elevenlabs", "elevenlabs", "eleven_v4", "Eleven v4", "tts", "USD", []Object{
+		{"dimension": "input", "amount": "0.08", "unit_size": "1000", "unit": "character"},
+	})
+	seed("fish-audio", "fish-audio", "s3-pro", "s3-pro", "tts", "USD", []Object{
+		{"dimension": "input", "amount": "15", "unit_size": "1000000", "unit": "utf8_byte"},
+	})
+
+	outDir := filepath.Join(t.TempDir(), "site")
+	if _, err := a.BuildGitHubPagesSiteWithReport(outDir, "7.2", nil); err != nil {
+		t.Fatalf("BuildGitHubPagesSiteWithReport failed: %v", err)
+	}
+	if err := ValidateGitHubPagesOutput(outDir); err != nil {
+		t.Fatalf("ValidateGitHubPagesOutput failed: %v", err)
+	}
+
+	// Verify ALL New API exports exclude EVERY TTS and ASR model (even token-billed ones)
+	speechIDs := []string{
+		"qwen-audio-3.1-asr-flash-streaming",
+		"gemini-2.5-flash-preview-tts",
+		"paraformer-realtime-v2",
+		"whisper-1",
+		"nova-3",
+		"whisper-large",
+		"cosyvoice-v3.5-plus",
+		"eleven_v4",
+		"s3-pro",
+	}
+	for _, rel := range []string{
+		"api/newapi/ratio_config-v1-base.json",
+		"api/newapi/ratio_config-v1-active.json",
+		"api/newapi/ratio_config-hybrid.json",
+		"api/newapi/ratio_config-ratio.json",
+		"api/newapi/pricing.json",
+	} {
+		raw, err := os.ReadFile(filepath.Join(outDir, filepath.FromSlash(rel)))
+		if err != nil {
+			t.Fatalf("read %s: %v", rel, err)
+		}
+		txt := string(raw)
+		if !strings.Contains(txt, "gpt-5") {
+			t.Errorf("%s should still contain regular LLM gpt-5", rel)
+		}
+		for _, sid := range speechIDs {
+			if strings.Contains(txt, sid) {
+				t.Errorf("%s MUST NOT contain TTS/ASR model %q", rel, sid)
+			}
+		}
+	}
+
+	// Verify Open Data official models.json includes all official TTS/ASR with exact units & normalized equivalents
+	modelsRaw, err := os.ReadFile(filepath.Join(outDir, "api", "v1", "models.json"))
+	if err != nil {
+		t.Fatalf("read models.json: %v", err)
+	}
+	var modelsDoc struct {
+		Models []map[string]any `json:"models"`
+	}
+	if err := json.Unmarshal(modelsRaw, &modelsDoc); err != nil {
+		t.Fatalf("unmarshal models.json: %v", err)
+	}
+	byID := map[string]map[string]any{}
+	for _, m := range modelsDoc.Models {
+		byID[str(m, "id")] = m
+	}
+
+	// Check paraformer-realtime-v2: 0.00024 CNY/s -> 0.864 CNY/hr -> 0.12 USD/hr at FX 7.2
+	pf := byID["paraformer-realtime-v2"]
+	if pf == nil || str(pf, "model_type") != "asr" {
+		t.Fatalf("missing or wrong model_type for paraformer-realtime-v2: %+v", pf)
+	}
+	pfP := object(pf, "pricing")
+	if str(pfP, "unit") != "per_second" || str(pfP, "input") != "0.00024" || str(pfP, "per_hour") != "0.864" {
+		t.Fatalf("unexpected paraformer pricing: %+v", pfP)
+	}
+	if str(object(pfP, "usd"), "per_hour") != "0.12" {
+		t.Fatalf("expected paraformer USD per_hour=0.12 at fx=7.2, got %+v", pfP["usd"])
+	}
+
+	// Check Deepgram nova-3 publisher is deepgram (NOT amazon-nova!)
+	dg := byID["nova-3"]
+	if dg == nil || str(dg, "publisher") != "deepgram" || str(dg, "model_type") != "asr" {
+		t.Fatalf("unexpected deepgram nova-3: %+v", dg)
+	}
+	if str(object(dg, "pricing"), "per_hour") != "0.258" {
+		t.Fatalf("expected nova-3 per_hour=0.258, got %+v", dg["pricing"])
+	}
+
+	// Check ElevenLabs eleven_v4: $0.08/1K -> $80/1M chars
+	el := byID["eleven_v4"]
+	if el == nil || str(el, "model_type") != "tts" || str(object(el, "pricing"), "unit") != "per_1k_chars" || str(object(el, "pricing"), "per_1m_chars") != "80" {
+		t.Fatalf("unexpected eleven_v4: %+v", el)
+	}
+
+	// Check Fish Audio s3-pro: $15/1M UTF-8 bytes
+	fa := byID["s3-pro"]
+	if fa == nil || str(fa, "model_type") != "tts" || str(object(fa, "pricing"), "unit") != "per_1m_utf8_bytes" || str(object(fa, "pricing"), "input") != "15" {
+		t.Fatalf("unexpected s3-pro: %+v", fa)
+	}
+
+	// Check Deepgram hosted whisper-large is in channels.json (NOT official models.json) with publisher=openai
+	if _, inOfficial := byID["whisper-large"]; inOfficial {
+		t.Fatalf("Deepgram-hosted whisper-large must be in channels.json, not official models.json")
+	}
+	chRaw, err := os.ReadFile(filepath.Join(outDir, "api", "v1", "channels.json"))
+	if err != nil {
+		t.Fatalf("read channels.json: %v", err)
+	}
+	var chDoc struct {
+		Models []map[string]any `json:"models"`
+	}
+	if err := json.Unmarshal(chRaw, &chDoc); err != nil {
+		t.Fatalf("unmarshal channels.json: %v", err)
+	}
+	foundDGWhisper := false
+	for _, m := range chDoc.Models {
+		if str(m, "id") == "whisper-large" && str(m, "channel_source") == "deepgram" && str(m, "publisher") == "openai" && str(m, "model_type") == "asr" {
+			foundDGWhisper = true
+		}
+	}
+	if !foundDGWhisper {
+		t.Fatalf("expected whisper-large in channels.json with channel_source=deepgram publisher=openai model_type=asr, got %+v", chDoc.Models)
+	}
+
+	// Check meta.json TTS & ASR counts
+	metaRaw, err := os.ReadFile(filepath.Join(outDir, "api", "v1", "meta.json"))
+	if err != nil {
+		t.Fatalf("read meta.json: %v", err)
+	}
+	var metaDoc map[string]any
+	if err := json.Unmarshal(metaRaw, &metaDoc); err != nil {
+		t.Fatalf("unmarshal meta.json: %v", err)
+	}
+	counts := object(metaDoc, "counts")
+	if integer(counts, "asr_models") != 4 || integer(counts, "tts_models") != 4 {
+		t.Fatalf("unexpected meta counts asr=%d tts=%d", integer(counts, "asr_models"), integer(counts, "tts_models"))
+	}
+}

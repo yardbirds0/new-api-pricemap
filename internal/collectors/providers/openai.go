@@ -34,6 +34,14 @@ func (p *OpenAIProvider) Parse(body, url string) ([]collectors.ExtractedModel, e
 	seen := map[string]bool{}
 	var models []collectors.ExtractedModel
 
+	type ttsTokenAcc struct {
+		displayName string
+		inputAmt    string
+		outputAmt   string
+	}
+	ttsTokenMap := map[string]*ttsTokenAcc{}
+	var ttsTokenOrder []string
+
 	for _, table := range tables {
 		if len(table) < 2 {
 			continue
@@ -41,6 +49,11 @@ func (p *OpenAIProvider) Parse(body, url string) ([]collectors.ExtractedModel, e
 		header := table[0]
 		modelCol := -1
 		modalityCol := -1
+		useCaseCol := -1
+		audioInCol := -1
+		textInCol := -1
+		textOutCol := -1
+		estCostCol := -1
 		inputCol := -1
 		cacheCol := -1
 		cacheWriteCol := -1
@@ -56,6 +69,16 @@ func (p *OpenAIProvider) Parse(body, url string) ([]collectors.ExtractedModel, e
 				}
 			case hl == "modality":
 				modalityCol = idx
+			case hl == "use case":
+				useCaseCol = idx
+			case hl == "audio input":
+				audioInCol = idx
+			case hl == "text input":
+				textInCol = idx
+			case hl == "text output":
+				textOutCol = idx
+			case hl == "estimated cost":
+				estCostCol = idx
 			case hl == "training" || strings.Contains(hl, "training"):
 				isTraining = true
 			case hl == "short context 30m write" || hl == "30m write" || strings.Contains(hl, "cache write"):
@@ -77,6 +100,97 @@ func (p *OpenAIProvider) Parse(body, url string) ([]collectors.ExtractedModel, e
 			}
 		}
 
+		// Handle Speech & Transcription (ASR) table:
+		// | Model | Use case | Audio input | Text input | Text output | Estimated cost |
+		if !isTraining && modelCol >= 0 && useCaseCol >= 0 && estCostCol >= 0 {
+			for _, row := range table[1:] {
+				if kit.IsSeparatorRow(row) || len(row) <= modelCol || len(row) <= useCaseCol {
+					continue
+				}
+				useCase := strings.ToLower(kit.CleanTableCell(row[useCaseCol]))
+				if !strings.Contains(useCase, "transcription") {
+					continue
+				}
+				rawModel := kit.CleanTableCell(row[modelCol])
+				if idx := strings.Index(rawModel, "("); idx > 0 {
+					rawModel = strings.TrimSpace(rawModel[:idx])
+				}
+				rawModel = strings.TrimSuffix(rawModel, "*")
+				officialID := strings.ToLower(strings.TrimSpace(rawModel))
+				displayName := rawModel
+				if officialID == "whisper" {
+					officialID = "whisper-1"
+					displayName = "Whisper"
+				}
+				if officialID == "" || !kit.IsValidModelID(officialID) || seen[officialID] {
+					continue
+				}
+
+				var comps []collectors.ExtractedComponent
+				var ext map[string]any
+				estCell := ""
+				if estCostCol < len(row) {
+					estCell = kit.CleanTableCell(row[estCostCol])
+				}
+				// Prefer explicit token rates when present (e.g. gpt-4o-transcribe), recording estimated per-minute in extended_pricing.
+				if audioInCol >= 0 && audioInCol < len(row) {
+					if amt, ok := kit.ExtractPriceAmount(row[audioInCol]); ok {
+						comps = append(comps, collectors.ExtractedComponent{
+							Dimension: "input",
+							Amount:    amt,
+							UnitSize:  "1000000",
+							Unit:      "token",
+						})
+					}
+				}
+				if textOutCol >= 0 && textOutCol < len(row) {
+					if amt, ok := kit.ExtractPriceAmount(row[textOutCol]); ok {
+						comps = append(comps, collectors.ExtractedComponent{
+							Dimension: "output",
+							Amount:    amt,
+							UnitSize:  "1000000",
+							Unit:      "token",
+						})
+					}
+				}
+				if len(comps) > 0 {
+					ext = map[string]any{}
+					if estCell != "" && estCell != "-" {
+						ext["estimated_per_minute"] = estCell
+					}
+					if textInCol >= 0 && textInCol < len(row) {
+						if txtIn, ok := kit.ExtractPriceAmount(row[textInCol]); ok {
+							ext["billing_note"] = "Audio input + text output per 1M tokens (text prompt input $" + txtIn + "/1M)"
+						}
+					}
+					if len(ext) == 0 {
+						ext = nil
+					}
+				} else if estCell != "" && strings.Contains(strings.ToLower(estCell), "/ minute") {
+					if amt, ok := kit.ExtractAnyPriceAmount(estCell); ok {
+						comps = append(comps, collectors.ExtractedComponent{
+							Dimension: "input",
+							Amount:    amt,
+							UnitSize:  "1",
+							Unit:      "minute",
+						})
+					}
+				}
+				if len(comps) > 0 {
+					seen[officialID] = true
+					models = append(models, collectors.ExtractedModel{
+						ModelType:       "asr",
+						OfficialID:      officialID,
+						DisplayName:     displayName,
+						Currency:        "USD",
+						ExtendedPricing: ext,
+						Components:      comps,
+					})
+				}
+			}
+			continue
+		}
+
 		if isTraining || modelCol == -1 || (inputCol == -1 && outputCol == -1) {
 			continue
 		}
@@ -84,12 +198,6 @@ func (p *OpenAIProvider) Parse(body, url string) ([]collectors.ExtractedModel, e
 		for _, row := range table[1:] {
 			if kit.IsSeparatorRow(row) || len(row) <= modelCol {
 				continue
-			}
-			if modalityCol >= 0 && modalityCol < len(row) {
-				mod := strings.ToLower(kit.CleanTableCell(row[modalityCol]))
-				if mod != "" && mod != "text" {
-					continue
-				}
 			}
 			rawModel := kit.CleanTableCell(row[modelCol])
 			if rawModel == "" || strings.EqualFold(rawModel, "Model") {
@@ -105,9 +213,66 @@ func (p *OpenAIProvider) Parse(body, url string) ([]collectors.ExtractedModel, e
 			if officialID == "" || !kit.IsValidModelID(officialID) || seen[officialID] {
 				continue
 			}
-			if strings.HasPrefix(officialID, "tts-") ||
-				strings.HasSuffix(officialID, "-tts") ||
-				strings.HasPrefix(officialID, "whisper") ||
+
+			// Handle TTS rows inside the Modality table (tts-1, tts-1-hd, gpt-4o-mini-tts).
+			if strings.HasPrefix(officialID, "tts-") || strings.HasSuffix(officialID, "-tts") {
+				mod := ""
+				if modalityCol >= 0 && modalityCol < len(row) {
+					mod = strings.ToLower(kit.CleanTableCell(row[modalityCol]))
+				}
+				inCell := ""
+				if inputCol >= 0 && inputCol < len(row) {
+					inCell = kit.CleanTableCell(row[inputCol])
+				}
+				outCell := ""
+				if outputCol >= 0 && outputCol < len(row) {
+					outCell = kit.CleanTableCell(row[outputCol])
+				}
+				if strings.Contains(strings.ToLower(inCell), "1m characters") || strings.Contains(strings.ToLower(inCell), "characters") {
+					if amt, ok := kit.ExtractAnyPriceAmount(inCell); ok {
+						seen[officialID] = true
+						models = append(models, collectors.ExtractedModel{
+							ModelType:   "tts",
+							OfficialID:  officialID,
+							DisplayName: rawModel,
+							Currency:    "USD",
+							Components: []collectors.ExtractedComponent{{
+								Dimension: "input",
+								Amount:    amt,
+								UnitSize:  "1000000",
+								Unit:      "character",
+							}},
+						})
+					}
+					continue
+				}
+				// Token-billed TTS split across Audio (output) and Text (input) rows (e.g. gpt-4o-mini-tts).
+				acc, ok := ttsTokenMap[officialID]
+				if !ok {
+					acc = &ttsTokenAcc{displayName: rawModel}
+					ttsTokenMap[officialID] = acc
+					ttsTokenOrder = append(ttsTokenOrder, officialID)
+				}
+				if mod == "text" || mod == "" {
+					if amt, ok := kit.ExtractPriceAmount(inCell); ok && acc.inputAmt == "" {
+						acc.inputAmt = amt
+					}
+				}
+				if mod == "audio" || mod == "" {
+					if amt, ok := kit.ExtractPriceAmount(outCell); ok && acc.outputAmt == "" {
+						acc.outputAmt = amt
+					}
+				}
+				continue
+			}
+
+			if modalityCol >= 0 && modalityCol < len(row) {
+				mod := strings.ToLower(kit.CleanTableCell(row[modalityCol]))
+				if mod != "" && mod != "text" {
+					continue
+				}
+			}
+			if strings.HasPrefix(officialID, "whisper") ||
 				strings.HasPrefix(officialID, "dall-e") ||
 				strings.Contains(officialID, "-image") ||
 				strings.HasPrefix(officialID, "sora") ||
@@ -167,6 +332,40 @@ func (p *OpenAIProvider) Parse(body, url string) ([]collectors.ExtractedModel, e
 					Components:  comps,
 				})
 			}
+		}
+	}
+
+	for _, id := range ttsTokenOrder {
+		if seen[id] {
+			continue
+		}
+		acc := ttsTokenMap[id]
+		var comps []collectors.ExtractedComponent
+		if acc.inputAmt != "" {
+			comps = append(comps, collectors.ExtractedComponent{
+				Dimension: "input",
+				Amount:    acc.inputAmt,
+				UnitSize:  "1000000",
+				Unit:      "token",
+			})
+		}
+		if acc.outputAmt != "" {
+			comps = append(comps, collectors.ExtractedComponent{
+				Dimension: "output",
+				Amount:    acc.outputAmt,
+				UnitSize:  "1000000",
+				Unit:      "token",
+			})
+		}
+		if len(comps) > 0 {
+			seen[id] = true
+			models = append(models, collectors.ExtractedModel{
+				ModelType:   "tts",
+				OfficialID:  id,
+				DisplayName: acc.displayName,
+				Currency:    "USD",
+				Components:  comps,
+			})
 		}
 	}
 

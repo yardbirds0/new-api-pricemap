@@ -42,12 +42,14 @@ func (p *TogetherProvider) Parse(body, url string) ([]collectors.ExtractedModel,
 			continue
 		}
 		header := t[0]
-		nameCol, apiCol, inCol, cacheCol, outCol := -1, -1, -1, -1, -1
+		typeCol, nameCol, apiCol, inCol, cacheCol, outCol, priceCol := -1, -1, -1, -1, -1, -1, -1
 
 		for idx, h := range header {
 			hl := strings.ToLower(kit.CleanTableCell(h))
 			switch {
-			case hl == "api model string":
+			case hl == "type" || hl == "modality":
+				typeCol = idx
+			case hl == "api model string" || hl == "model string for api":
 				apiCol = idx
 			case hl == "model name" || (nameCol == -1 && hl == "model"):
 				nameCol = idx
@@ -61,10 +63,72 @@ func (p *TogetherProvider) Parse(body, url string) ([]collectors.ExtractedModel,
 				if outCol == -1 {
 					outCol = idx
 				}
+			case hl == "pricing" || hl == "price":
+				priceCol = idx
 			}
 		}
 
-		// Require canonical API model string + token Input pricing (skips US-only +25% surcharge table and non-token Image/Video/Audio tables)
+		// Handle Audio models table (Text-to-Speech per 1M chars, Speech-to-Text per audio min).
+		if apiCol >= 0 && inCol == -1 && priceCol >= 0 && typeCol >= 0 {
+			for _, row := range t[1:] {
+				if kit.IsSeparatorRow(row) || len(row) <= apiCol || len(row) <= priceCol || len(row) <= typeCol {
+					continue
+				}
+				rowType := strings.ToLower(kit.CleanTableCell(row[typeCol]))
+				modelType := ""
+				switch {
+				case strings.Contains(rowType, "text-to-speech"):
+					modelType = "tts"
+				case strings.Contains(rowType, "speech-to-text"):
+					modelType = "asr"
+				default:
+					continue
+				}
+				id := strings.TrimSpace(kit.CleanTableCell(row[apiCol]))
+				if !kit.IsValidModelID(id) || seen[id] {
+					continue
+				}
+				dispName := id
+				if nameCol >= 0 && nameCol < len(row) {
+					if dn := strings.TrimSpace(kit.CleanTableCell(row[nameCol])); dn != "" {
+						dispName = dn
+					}
+				}
+				pCell := strings.ReplaceAll(kit.CleanTableCell(row[priceCol]), `\$`, "$")
+				pLower := strings.ToLower(pCell)
+				amt, ok := kit.ExtractAnyPriceAmount(pCell)
+				if !ok {
+					continue
+				}
+				var unit, unitSize string
+				switch {
+				case strings.Contains(pLower, "per 1m chars") || strings.Contains(pLower, "per million chars"):
+					unit, unitSize = "character", "1000000"
+				case strings.Contains(pLower, "per audio min") || strings.Contains(pLower, "per min"):
+					unit, unitSize = "minute", "1"
+				case strings.Contains(pLower, "per hour"):
+					unit, unitSize = "hour", "1"
+				default:
+					continue
+				}
+				seen[id] = true
+				models = append(models, collectors.ExtractedModel{
+					ModelType:   modelType,
+					OfficialID:  id,
+					DisplayName: dispName,
+					Currency:    "USD",
+					Components: []collectors.ExtractedComponent{{
+						Dimension: "input",
+						Amount:    amt,
+						UnitSize:  unitSize,
+						Unit:      unit,
+					}},
+				})
+			}
+			continue
+		}
+
+		// Require canonical API model string + token Input pricing (skips US-only +25% surcharge table and non-token Image/Video tables)
 		if apiCol == -1 || inCol == -1 {
 			continue
 		}

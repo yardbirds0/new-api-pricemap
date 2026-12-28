@@ -9,12 +9,16 @@ import (
 	"encoding/json"
 	"fmt"
 	"io/fs"
+	"math"
 	"math/big"
 	"os"
 	"path/filepath"
 	"sort"
+	"strconv"
 	"strings"
 	"time"
+
+	"new-api-pricemap/internal/collectors/kit"
 )
 
 var publicVendorPopularityOrder = []string{
@@ -37,6 +41,11 @@ var publicVendorPopularityOrder = []string{
 	"stepfun",
 	"baidu-qianfan",
 	"cohere",
+	"elevenlabs",
+	"deepgram",
+	"assemblyai",
+	"fish-audio",
+	"cartesia",
 	"perplexity",
 	"inception",
 	"upstage",
@@ -82,23 +91,28 @@ type PublicFeedSummary struct {
 	ModelsWithPerf      int
 	OffpeakModels       int
 	StaleOfficialCount  int
+	TTSModels           int
+	ASRModels           int
+	ActiveTTSModels     int
+	ActiveASRModels     int
 	Vendors             []Object
 	Files               map[string]Object
 }
 
 type publicModelCandidate struct {
-	model   Resource
-	price   Resource
-	hasP    bool
-	rank    exportCandidateRank
-	entry   Object
-	vendor  string
-	relDate string
-	legacy  bool
-	stale   bool
-	hasSpec bool
-	hasPerf bool
-	offpeak bool
+	model     Resource
+	price     Resource
+	hasP      bool
+	rank      exportCandidateRank
+	entry     Object
+	vendor    string
+	relDate   string
+	modelType string
+	legacy    bool
+	stale     bool
+	hasSpec   bool
+	hasPerf   bool
+	offpeak   bool
 }
 
 func extractRawPer1MRates(priceData Object) (currency string, native map[string]*big.Rat, offpeak map[string]*big.Rat) {
@@ -229,6 +243,11 @@ func extractPublicExtendedPricing(priceData Object) Object {
 	if tiers := array(ep, "context_tiers"); len(tiers) > 0 {
 		out["context_tiers"] = tiers
 	}
+	for _, k := range []string{"estimated_per_minute", "billing_note", "standard_rate", "launch_price_until"} {
+		if v := strings.TrimSpace(str(ep, k)); v != "" {
+			out[k] = v
+		}
+	}
 	if len(out) == 0 {
 		return nil
 	}
@@ -283,6 +302,45 @@ var publicSpecAllowedKeys = []string{
 	"lifecycle",
 	"deprecation_scheduled_at",
 	"retired_at",
+}
+
+func specPositiveInt(v any) (int64, bool) {
+	if v == nil {
+		return 0, false
+	}
+	n, err := decimal(v)
+	if err != nil || n.Sign() <= 0 {
+		return 0, false
+	}
+	f, _ := n.Float64()
+	if f <= 0 || math.IsNaN(f) || math.IsInf(f, 0) {
+		return 0, false
+	}
+	return int64(f), true
+}
+
+func isScheduledDeprecationPassed(modelData Object, todayUTC string) bool {
+	if todayUTC == "" {
+		todayUTC = time.Now().UTC().Format("2006-01-02")
+	}
+	rawProfiles := object(modelData, "capability_profiles")
+	if len(rawProfiles) == 0 {
+		return false
+	}
+	for scopeKey, raw := range rawProfiles {
+		if strings.HasPrefix(scopeKey, "performance:") {
+			continue
+		}
+		fields := object(asCapabilityObject(raw), "fields")
+		for _, k := range []string{"retired_at", "deprecation_scheduled_at"} {
+			fact := asCapabilityObject(fields[k])
+			dt := kit.NormalizeReleaseDate(str(fact, "value"))
+			if len(dt) == 10 && dt < todayUTC {
+				return true
+			}
+		}
+	}
+	return false
 }
 
 func mergePublicModelSpecs(modelData Object) Object {
@@ -343,6 +401,23 @@ func mergePublicModelSpecs(modelData Object) Object {
 			if !hasVal || val == nil {
 				continue
 			}
+			// Guard against contradictory cross-source token limits (e.g. a higher-priority vendor
+			// table providing context_window=128000 while a lower-priority aggregator reports
+			// max_output_tokens=204800): reject incompatible lower-priority bounds so a consistent
+			// fallback source can fill the field cleanly.
+			if key == "max_output_tokens" || key == "max_input_tokens" || key == "max_reasoning_tokens" {
+				if ctxVal, okCtx := specPositiveInt(merged["context_window"]); okCtx {
+					if boundVal, okBound := specPositiveInt(val); okBound && boundVal > ctxVal {
+						continue
+					}
+				}
+			} else if key == "context_window" {
+				if incomingCtx, okCtx := specPositiveInt(val); okCtx {
+					if mout, okOut := specPositiveInt(merged["max_output_tokens"]); okOut && incomingCtx < mout {
+						continue
+					}
+				}
+			}
 			merged[key] = val
 			contributed = true
 		}
@@ -393,10 +468,141 @@ func extractPublicModelPerformance(modelData Object) Object {
 	return out
 }
 
+func convertSingleRateToUSD(currency string, r *big.Rat, cnyPerUSD *big.Rat) string {
+	if r == nil {
+		return ""
+	}
+	switch currency {
+	case "USD":
+		return formatCleanRat(r)
+	case "CNY":
+		if cnyPerUSD != nil && cnyPerUSD.Sign() > 0 {
+			return formatCleanRat(new(big.Rat).Quo(r, cnyPerUSD))
+		}
+	}
+	return ""
+}
+
+func buildPublicNonTokenPricingObject(priceData Object, cnyPerUSD *big.Rat) Object {
+	currency := strings.ToUpper(strings.TrimSpace(str(priceData, "currency")))
+	if currency == "" {
+		currency = "USD"
+	}
+	for _, rawComp := range array(priceData, "components") {
+		var comp Object
+		if o, ok := rawComp.(Object); ok {
+			comp = o
+		} else if m, ok := rawComp.(map[string]any); ok {
+			comp = Object(m)
+		} else {
+			continue
+		}
+		unit := strings.ToLower(strings.TrimSpace(str(comp, "unit")))
+		if unit == "" || unit == "token" || unit == "tokens" {
+			continue
+		}
+		amt, err := decimal(comp["amount"])
+		if err != nil || amt.Sign() < 0 {
+			continue
+		}
+		unitSizeStr := strings.TrimSpace(str(comp, "unit_size"))
+		if unitSizeStr == "" {
+			unitSizeStr = "1"
+		}
+		unitSize, err := decimal(unitSizeStr)
+		if err != nil || unitSize.Sign() <= 0 {
+			continue
+		}
+		perBase := new(big.Rat).Quo(amt, unitSize)
+		var (
+			publicUnit  string
+			displayRate *big.Rat
+			normKey     string
+			normRate    *big.Rat
+		)
+		switch unit {
+		case "second", "seconds":
+			publicUnit = "per_second"
+			displayRate = perBase
+			normKey = "per_hour"
+			normRate = new(big.Rat).Mul(perBase, big.NewRat(3600, 1))
+		case "minute", "minutes":
+			publicUnit = "per_minute"
+			displayRate = perBase
+			normKey = "per_hour"
+			normRate = new(big.Rat).Mul(perBase, big.NewRat(60, 1))
+		case "hour", "hours":
+			publicUnit = "per_hour"
+			displayRate = perBase
+			normKey = "per_hour"
+			normRate = perBase
+		case "character", "characters", "char", "chars":
+			normKey = "per_1m_chars"
+			normRate = new(big.Rat).Mul(perBase, big.NewRat(1_000_000, 1))
+			switch unitSizeStr {
+			case "1000":
+				publicUnit = "per_1k_chars"
+				displayRate = new(big.Rat).Mul(perBase, big.NewRat(1000, 1))
+			case "10000":
+				publicUnit = "per_10k_chars"
+				displayRate = new(big.Rat).Mul(perBase, big.NewRat(10_000, 1))
+			default:
+				publicUnit = "per_1m_chars"
+				displayRate = normRate
+			}
+		case "utf8_byte", "utf8_bytes", "byte", "bytes":
+			normKey = "per_1m_utf8_bytes"
+			normRate = new(big.Rat).Mul(perBase, big.NewRat(1_000_000, 1))
+			switch unitSizeStr {
+			case "1000":
+				publicUnit = "per_1k_utf8_bytes"
+				displayRate = new(big.Rat).Mul(perBase, big.NewRat(1000, 1))
+			default:
+				publicUnit = "per_1m_utf8_bytes"
+				displayRate = normRate
+			}
+		default:
+			continue
+		}
+
+		pObj := Object{
+			"currency": currency,
+			"unit":     publicUnit,
+			"input":    formatCleanRat(displayRate),
+		}
+		if normKey != "" && normRate != nil {
+			pObj[normKey] = formatCleanRat(normRate)
+		}
+		usdObj := Object{}
+		if uIn := convertSingleRateToUSD(currency, displayRate, cnyPerUSD); uIn != "" {
+			usdObj["input"] = uIn
+		}
+		if normKey != "" {
+			if uNorm := convertSingleRateToUSD(currency, normRate, cnyPerUSD); uNorm != "" {
+				usdObj[normKey] = uNorm
+			}
+		}
+		if len(usdObj) > 0 {
+			pObj["usd"] = usdObj
+		}
+		if ext := extractPublicExtendedPricing(priceData); len(ext) > 0 {
+			pObj["extended"] = ext
+		}
+		if obs := strings.TrimSpace(str(priceData, "observed_at")); obs != "" {
+			pObj["observed_at"] = obs
+		}
+		return pObj
+	}
+	return nil
+}
+
 func buildPublicModelPricingObject(priceData Object, cnyPerUSD *big.Rat) (Object, bool) {
 	currency, native, offpeak := extractRawPer1MRates(priceData)
 	nativeFmt := formatRatesMap(native)
 	if len(nativeFmt) == 0 {
+		if nonTok := buildPublicNonTokenPricingObject(priceData, cnyPerUSD); nonTok != nil {
+			return nonTok, false
+		}
 		return nil, false
 	}
 	pObj := Object{
@@ -463,8 +669,30 @@ func renderPublicPricingMarkdown(
 	b.WriteString(fmt.Sprintf("- **Exchange Rate**: `1 USD = %s CNY`\n", fxRate))
 	b.WriteString(fmt.Sprintf("- **Active Official Models**: `%d` across `%d` vendors\n", len(activeOfficial), len(vendorOrder)))
 	b.WriteString("- **Machine-Readable JSON**: [`/api/v1/models.json`](./api/v1/models.json) · [`/api/v1/meta.json`](./api/v1/meta.json) · [`/api/v1/pricing.csv`](./api/v1/pricing.csv)\n\n")
-	b.WriteString("> All prices are per 1M tokens in decimal strings. Missing fields indicate unknown/unreported (never zero).\n\n")
+	b.WriteString("> Token-billed models are priced per 1M tokens in decimal strings; TTS/ASR models with duration, character, or UTF-8 byte billing show their explicit unit. Missing fields indicate unknown/unreported (never zero).\n\n")
 
+	unitSuffix := func(unit string) string {
+		switch unit {
+		case "per_second":
+			return "/s"
+		case "per_minute":
+			return "/min"
+		case "per_hour":
+			return "/hr"
+		case "per_1k_chars":
+			return "/1K chars"
+		case "per_10k_chars":
+			return "/10K chars"
+		case "per_1m_chars":
+			return "/1M chars"
+		case "per_1k_utf8_bytes":
+			return "/1K UTF-8 B"
+		case "per_1m_utf8_bytes":
+			return "/1M UTF-8 B"
+		default:
+			return ""
+		}
+	}
 	fmtCell := func(currency, val string) string {
 		if val == "" {
 			return "—"
@@ -502,13 +730,22 @@ func renderPublicPricingMarkdown(
 		b.WriteString("| --- | --- | --- | --- | --- | --- | --- | --- |\n")
 		for _, m := range items {
 			id := strings.ReplaceAll(str(m, "id"), "|", "\\|")
+			mt := strings.ToUpper(str(m, "model_type"))
+			idCell := fmt.Sprintf("`%s`", id)
+			if mt == "TTS" || mt == "ASR" {
+				idCell += " (" + mt + ")"
+			}
 			rel := str(m, "released_at")
 			if rel == "" {
 				rel = "—"
 			}
 			p := object(m, "pricing")
 			cur := str(p, "currency")
+			uSuf := unitSuffix(str(p, "unit"))
 			inCell := fmtCell(cur, str(p, "input"))
+			if inCell != "—" && uSuf != "" {
+				inCell += " " + uSuf
+			}
 			outCell := fmtCell(cur, str(p, "output"))
 			crCell := fmtCell(cur, str(p, "cache_read"))
 			if off := object(p, "offpeak"); len(off) > 0 {
@@ -525,8 +762,8 @@ func renderPublicPricingMarkdown(
 					tpsCell = fmt.Sprintf("%v tok/s", tps)
 				}
 			}
-			b.WriteString(fmt.Sprintf("| `%s` | %s | %s | %s | %s | %s | %s | %s |\n",
-				id, rel, inCell, outCell, crCell, ctxCell, maxOutCell, tpsCell))
+			b.WriteString(fmt.Sprintf("| %s | %s | %s | %s | %s | %s | %s | %s |\n",
+				idCell, rel, inCell, outCell, crCell, ctxCell, maxOutCell, tpsCell))
 		}
 		b.WriteString("\n")
 	}
@@ -537,8 +774,8 @@ func renderPublicPricingCSV(models []Object) ([]byte, error) {
 	var buf bytes.Buffer
 	w := csv.NewWriter(&buf)
 	header := []string{
-		"publisher", "source_id", "model_id", "display_name", "released_at", "legacy",
-		"currency", "input_per_1m", "output_per_1m", "cache_read_per_1m", "cache_write_per_1m",
+		"publisher", "source_id", "model_id", "display_name", "model_type", "released_at", "legacy",
+		"currency", "pricing_unit", "input_per_1m", "output_per_1m", "cache_read_per_1m", "cache_write_per_1m",
 		"usd_input_per_1m", "usd_output_per_1m", "has_offpeak",
 		"context_window", "max_output_tokens", "reasoning", "function_calling",
 		"output_tps", "first_token_seconds", "aa_effort",
@@ -550,7 +787,26 @@ func renderPublicPricingCSV(models []Object) ([]byte, error) {
 		if v == nil {
 			return ""
 		}
-		return fmt.Sprint(v)
+		switch x := v.(type) {
+		case json.Number:
+			return x.String()
+		case int:
+			return strconv.Itoa(x)
+		case int64:
+			return strconv.FormatInt(x, 10)
+		case uint64:
+			return strconv.FormatUint(x, 10)
+		case float64:
+			if math.IsNaN(x) || math.IsInf(x, 0) {
+				return ""
+			}
+			if math.Trunc(x) == x {
+				return strconv.FormatFloat(x, 'f', 0, 64)
+			}
+			return strconv.FormatFloat(x, 'f', -1, 64)
+		default:
+			return fmt.Sprint(v)
+		}
 	}
 	for _, m := range models {
 		p := object(m, "pricing")
@@ -566,9 +822,11 @@ func renderPublicPricingCSV(models []Object) ([]byte, error) {
 			str(m, "source_id"),
 			str(m, "id"),
 			str(m, "display_name"),
+			str(m, "model_type"),
 			str(m, "released_at"),
 			fmt.Sprint(boolean(m, "legacy")),
 			str(p, "currency"),
+			str(p, "unit"),
 			str(p, "input"),
 			str(p, "output"),
 			str(p, "cache_read"),
@@ -674,6 +932,7 @@ func (a *App) BuildPublicOpenDataFeed(outDir string, cnyPerUSDOverride string, s
 			basisRank:    map[bool]int{true: 2, false: 1}[isOfficial],
 			uncondRank:   1,
 			freshRank:    freshRank,
+			observedAt:   strings.TrimSpace(str(p.Data, "observed_at")),
 			authorRank:   1,
 			currencyRank: currRank,
 			sourceID:     srcID,
@@ -693,6 +952,7 @@ func (a *App) BuildPublicOpenDataFeed(outDir string, cnyPerUSDOverride string, s
 	}
 
 	generatedAt := time.Now().UTC().Format(time.RFC3339)
+	todayUTC := time.Now().UTC().Format("2006-01-02")
 
 	// Deduplicate official models cleanly by (publisher, lowercase official_id).
 	type officialKey struct {
@@ -712,7 +972,7 @@ func (a *App) BuildPublicOpenDataFeed(outDir string, cnyPerUSDOverride string, s
 		if pub == "" {
 			pub = srcID
 		}
-		isLegacy := boolean(m.Data, "legacy") || strings.EqualFold(str(m.Data, "status"), "legacy")
+		isLegacy := boolean(m.Data, "legacy") || strings.EqualFold(str(m.Data, "status"), "legacy") || isScheduledDeprecationPassed(m.Data, todayUTC)
 		basis := strings.ToLower(strings.TrimSpace(str(m.Data, "basis")))
 		isPureAgg := isPureAggregatorSource(srcID)
 		isOfficialModel := !isPureAgg && basis != "channel" && str(m.Data, "identity_status") != "provider_id_only"
@@ -745,6 +1005,10 @@ func (a *App) BuildPublicOpenDataFeed(outDir string, cnyPerUSDOverride string, s
 			if dn := strings.TrimSpace(str(m.Data, "display_name")); dn != "" && dn != oid {
 				entry["display_name"] = dn
 			}
+			mt := normalizeModelType(str(m.Data, "model_type"))
+			if mt != "" {
+				entry["model_type"] = mt
+			}
 			rel := strings.TrimSpace(str(m.Data, "released_at"))
 			if rel != "" {
 				entry["released_at"] = rel
@@ -760,18 +1024,19 @@ func (a *App) BuildPublicOpenDataFeed(outDir string, cnyPerUSDOverride string, s
 
 			key := officialKey{pub: pub, id: strings.ToLower(oid)}
 			cand := publicModelCandidate{
-				model:   m,
-				price:   pRes,
-				hasP:    true,
-				rank:    bestOfficialRank[m.ID],
-				entry:   entry,
-				vendor:  pub,
-				relDate: rel,
-				legacy:  isLegacy,
-				stale:   isStale,
-				hasSpec: len(specs) > 0,
-				hasPerf: len(perf) > 0,
-				offpeak: hasOffpeak,
+				model:     m,
+				price:     pRes,
+				hasP:      true,
+				rank:      bestOfficialRank[m.ID],
+				entry:     entry,
+				vendor:    pub,
+				relDate:   rel,
+				modelType: mt,
+				legacy:    isLegacy,
+				stale:     isStale,
+				hasSpec:   len(specs) > 0,
+				hasPerf:   len(perf) > 0,
+				offpeak:   hasOffpeak,
 			}
 			if prev, exists := officialBest[key]; !exists || (!cand.legacy && prev.legacy) || (cand.legacy == prev.legacy && candidateBeats(cand.rank, prev.rank)) {
 				officialBest[key] = cand
@@ -798,6 +1063,9 @@ func (a *App) BuildPublicOpenDataFeed(outDir string, cnyPerUSDOverride string, s
 		}
 		if dn := strings.TrimSpace(str(m.Data, "display_name")); dn != "" && dn != oid {
 			chEntry["display_name"] = dn
+		}
+		if mt := normalizeModelType(str(m.Data, "model_type")); mt != "" {
+			chEntry["model_type"] = mt
 		}
 		if rel := strings.TrimSpace(str(m.Data, "released_at")); rel != "" {
 			chEntry["released_at"] = rel
@@ -849,9 +1117,24 @@ func (a *App) BuildPublicOpenDataFeed(outDir string, cnyPerUSDOverride string, s
 	offpeakCount := 0
 	legacyCount := 0
 	staleCount := 0
+	ttsCount := 0
+	asrCount := 0
+	activeTTSCount := 0
+	activeASRCount := 0
 
 	for _, c := range officialCands {
 		allOfficial = append(allOfficial, c.entry)
+		if c.modelType == "tts" {
+			ttsCount++
+			if !c.legacy {
+				activeTTSCount++
+			}
+		} else if c.modelType == "asr" {
+			asrCount++
+			if !c.legacy {
+				activeASRCount++
+			}
+		}
 		if c.legacy {
 			legacyCount++
 		} else {
@@ -1040,6 +1323,10 @@ func (a *App) BuildPublicOpenDataFeed(outDir string, cnyPerUSDOverride string, s
 			"models_with_specs":       specsCount,
 			"models_with_performance": perfCount,
 			"offpeak_models":          offpeakCount,
+			"tts_models":              ttsCount,
+			"asr_models":              asrCount,
+			"active_tts_models":       activeTTSCount,
+			"active_asr_models":       activeASRCount,
 		},
 		"endpoints": Object{
 			"meta":          "/api/v1/meta.json",
@@ -1073,6 +1360,10 @@ func (a *App) BuildPublicOpenDataFeed(outDir string, cnyPerUSDOverride string, s
 		ModelsWithPerf:      perfCount,
 		OffpeakModels:       offpeakCount,
 		StaleOfficialCount:  staleCount,
+		TTSModels:           ttsCount,
+		ASRModels:           asrCount,
+		ActiveTTSModels:     activeTTSCount,
+		ActiveASRModels:     activeASRCount,
 		Vendors:             vendorSummaries,
 		Files:               filesIndex,
 	}, nil

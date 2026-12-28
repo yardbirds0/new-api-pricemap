@@ -23,7 +23,7 @@ func (p *XAIProvider) Name() string { return "xAI / Grok" }
 func (p *XAIProvider) DefaultURLs() []string {
 	return []string{
 		"https://docs.grok.com/developers/models",
-		"https://docs.x.ai/developers/models",
+		"https://docs.grok.com/developers/models.md",
 	}
 }
 
@@ -157,8 +157,100 @@ func parseXAIPublicModelsJSON(body string) []collectors.ExtractedModel {
 	return models
 }
 
+var (
+	reXAISTTRest   = regexp.MustCompile(`(?i)\$([0-9]+(?:\.[0-9]+)?)\s*/\s*hr\s*\(REST\)`)
+	reXAISTTStream = regexp.MustCompile(`(?i)\$([0-9]+(?:\.[0-9]+)?)\s*/\s*hr\s*\(Streaming\)`)
+	reXAITTSChars  = regexp.MustCompile(`(?i)\$([0-9]+(?:\.[0-9]+)?)\s*/\s*1M\s*chars`)
+)
+
+func parseXAIVoicePricing(body string, seen map[string]bool) []collectors.ExtractedModel {
+	tables := kit.ExtractMarkdownTables(body)
+	tables = append(tables, kit.ExtractHTMLTables(body)...)
+	var out []collectors.ExtractedModel
+	for _, t := range tables {
+		if len(t) < 2 {
+			continue
+		}
+		header := t[0]
+		modeCol, costCol := -1, -1
+		for idx, h := range header {
+			hl := strings.ToLower(kit.CleanTableCell(h))
+			if hl == "mode" || hl == "model" {
+				modeCol = idx
+			} else if hl == "cost" || hl == "price" {
+				costCol = idx
+			}
+		}
+		if modeCol < 0 || costCol < 0 {
+			continue
+		}
+		for _, row := range t[1:] {
+			if kit.IsSeparatorRow(row) || len(row) <= modeCol || len(row) <= costCol {
+				continue
+			}
+			mode := strings.ToLower(kit.CleanTableCell(row[modeCol]))
+			cost := kit.CleanTableCell(row[costCol])
+			switch {
+			case mode == "speech to text" || strings.HasPrefix(mode, "speech to text"):
+				if m := reXAISTTRest.FindStringSubmatch(cost); m != nil && !seen["grok-voice-transcribe-2.0"] {
+					seen["grok-voice-transcribe-2.0"] = true
+					out = append(out, collectors.ExtractedModel{
+						ModelType:   "asr",
+						OfficialID:  "grok-voice-transcribe-2.0",
+						DisplayName: "Grok Speech to Text (REST)",
+						Currency:    "USD",
+						Components: []collectors.ExtractedComponent{{
+							Dimension: "input",
+							Amount:    m[1],
+							UnitSize:  "1",
+							Unit:      "hour",
+						}},
+					})
+				}
+				if m := reXAISTTStream.FindStringSubmatch(cost); m != nil && !seen["grok-voice-transcribe-2.0-streaming"] {
+					seen["grok-voice-transcribe-2.0-streaming"] = true
+					out = append(out, collectors.ExtractedModel{
+						ModelType:   "asr",
+						OfficialID:  "grok-voice-transcribe-2.0-streaming",
+						DisplayName: "Grok Speech to Text (Streaming)",
+						Currency:    "USD",
+						Components: []collectors.ExtractedComponent{{
+							Dimension: "input",
+							Amount:    m[1],
+							UnitSize:  "1",
+							Unit:      "hour",
+						}},
+					})
+				}
+			case mode == "text to speech" || strings.HasPrefix(mode, "text to speech"):
+				if m := reXAITTSChars.FindStringSubmatch(cost); m != nil && !seen["grok-tts"] {
+					seen["grok-tts"] = true
+					out = append(out, collectors.ExtractedModel{
+						ModelType:   "tts",
+						OfficialID:  "grok-tts",
+						DisplayName: "Grok Text to Speech",
+						Currency:    "USD",
+						Components: []collectors.ExtractedComponent{{
+							Dimension: "input",
+							Amount:    m[1],
+							UnitSize:  "1000000",
+							Unit:      "character",
+						}},
+					})
+				}
+			}
+		}
+	}
+	return out
+}
+
 func (p *XAIProvider) Parse(body, url string) ([]collectors.ExtractedModel, error) {
+	seen := map[string]bool{}
 	if ssrModels := parseXAIPublicModelsJSON(body); len(ssrModels) > 0 {
+		for _, m := range ssrModels {
+			seen[m.OfficialID] = true
+		}
+		ssrModels = append(ssrModels, parseXAIVoicePricing(body, seen)...)
 		return ssrModels, nil
 	}
 
@@ -170,7 +262,6 @@ func (p *XAIProvider) Parse(body, url string) ([]collectors.ExtractedModel, erro
 		return nil, collectors.FormatError(p.ID(), "no pricing tables found")
 	}
 
-	seen := map[string]bool{}
 	var models []collectors.ExtractedModel
 
 	for _, t := range tables {
@@ -262,6 +353,7 @@ func (p *XAIProvider) Parse(body, url string) ([]collectors.ExtractedModel, erro
 		}
 	}
 
+	models = append(models, parseXAIVoicePricing(body, seen)...)
 	if len(models) == 0 {
 		return nil, collectors.FormatError(p.ID(), "no Grok models extracted")
 	}

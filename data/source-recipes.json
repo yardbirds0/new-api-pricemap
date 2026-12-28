@@ -2,7 +2,7 @@
   "schema_version": "1",
   "checked_on": "2026-11-19",
   "kind": "runtime_source_recipes",
-  "source_count": 37,
+  "source_count": 45,
   "public_github_repository": null,
   "shared_vs_local": "Maintainer GitHub baseline; users and their agents modify local data/recipes only.",
   "sources": [
@@ -495,7 +495,8 @@
       },
       "pricing": {
         "urls": [
-          "https://docs.grok.com/developers/models"
+          "https://docs.grok.com/developers/models",
+          "https://docs.grok.com/developers/models.md"
         ],
         "retrieval": "http_get",
         "format": "markdown_or_html",
@@ -1004,7 +1005,8 @@
       },
       "pricing": {
         "urls": [
-          "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh"
+          "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh",
+          "https://www.volcengine.com/docs/6561/1359370"
         ],
         "retrieval": "http_get",
         "format": "markdown_or_html",
@@ -3197,6 +3199,126 @@
           }
         }
       ]
+    },
+    {
+      "id": "elevenlabs",
+      "name": "ElevenLabs",
+      "identity": {
+        "urls": [
+          "https://elevenlabs.io/docs/overview/models.md"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown"
+      },
+      "pricing": {
+        "urls": [
+          "https://elevenlabs.io/pricing/api"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown",
+        "availability": "verified_content",
+        "units": "USD / 1K chars (TTS), USD / hour (ASR)"
+      },
+      "publisher_id": "elevenlabs",
+      "enabled": true,
+      "collector_implemented": true,
+      "targets": []
+    },
+    {
+      "id": "deepgram",
+      "name": "Deepgram",
+      "identity": {
+        "urls": [
+          "https://developers.deepgram.com/docs/models-languages-overview.md"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown"
+      },
+      "pricing": {
+        "urls": [
+          "https://deepgram.com/pricing"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown",
+        "availability": "verified_content",
+        "units": "USD / min (ASR), USD / 1K chars (TTS)"
+      },
+      "publisher_id": "deepgram",
+      "enabled": true,
+      "collector_implemented": true,
+      "targets": []
+    },
+    {
+      "id": "assemblyai",
+      "name": "AssemblyAI",
+      "identity": {
+        "urls": [
+          "https://www.assemblyai.com/docs/getting-started/models"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown"
+      },
+      "pricing": {
+        "urls": [
+          "https://www.assemblyai.com/pricing"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown",
+        "availability": "verified_content",
+        "units": "USD / hour (ASR), USD / 1M chars (TTS)"
+      },
+      "publisher_id": "assemblyai",
+      "enabled": true,
+      "collector_implemented": true,
+      "targets": []
+    },
+    {
+      "id": "fish-audio",
+      "name": "Fish Audio",
+      "identity": {
+        "urls": [
+          "https://docs.fish.audio/developer-guide/models-pricing/models-overview.md"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown"
+      },
+      "pricing": {
+        "urls": [
+          "https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits.md"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown",
+        "availability": "verified_content",
+        "units": "USD / 1M UTF-8 bytes (TTS), USD / hour (ASR)"
+      },
+      "publisher_id": "fish-audio",
+      "enabled": true,
+      "collector_implemented": true,
+      "targets": []
+    },
+    {
+      "id": "groq",
+      "name": "Groq",
+      "identity": {
+        "urls": [
+          "https://console.groq.com/docs/models.md"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown"
+      },
+      "pricing": {
+        "urls": [
+          "https://console.groq.com/docs/models.md"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown",
+        "availability": "verified_content",
+        "units": "USD / 1M tokens (LLM), USD / hour (ASR), USD / 1M chars (TTS)"
+      },
+      "publisher_id": "groq",
+      "enabled": true,
+      "collector_implemented": true,
+      "targets": []
     }
   ],
   "product_name": "new-api-pricemap"

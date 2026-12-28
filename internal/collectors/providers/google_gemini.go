@@ -76,10 +76,15 @@ func (p *GoogleGeminiProvider) Parse(body, url string) ([]collectors.ExtractedMo
 				continue
 			}
 			if strings.Contains(id, "-image") || strings.Contains(id, "nano-banana") ||
-				strings.Contains(id, "-tts") || strings.Contains(id, "imagen") ||
-				strings.Contains(id, "veo") || strings.Contains(id, "lyria") ||
-				strings.Contains(id, "transcribe") || strings.Contains(id, "live-translate") {
+				strings.Contains(id, "imagen") || strings.Contains(id, "veo") ||
+				strings.Contains(id, "lyria") || strings.Contains(id, "live-translate") {
 				continue
+			}
+			modelType := ""
+			if strings.Contains(id, "-tts") {
+				modelType = "tts"
+			} else if strings.Contains(id, "transcribe") {
+				modelType = "asr"
 			}
 
 			// Extract explicit backtick model IDs in header intro before <table> / {% tabs %} / {% table %}
@@ -120,7 +125,7 @@ func (p *GoogleGeminiProvider) Parse(body, url string) ([]collectors.ExtractedMo
 				content = content[:tabLoc[0]]
 			}
 
-			isAudioModel := strings.Contains(id, "audio") || strings.Contains(id, "live")
+			isAudioModel := strings.Contains(id, "audio") || strings.Contains(id, "live") || modelType != ""
 			var comps []collectors.ExtractedComponent
 			seenDim := map[string]bool{}
 			if tbl := extractFirstGeminiHTMLTable(content); len(tbl) >= 2 {
@@ -203,6 +208,7 @@ func (p *GoogleGeminiProvider) Parse(body, url string) ([]collectors.ExtractedMo
 						dName = tid
 					}
 					models = append(models, collectors.ExtractedModel{
+						ModelType:   modelType,
 						OfficialID:  tid,
 						DisplayName: dName,
 						Currency:    "USD",

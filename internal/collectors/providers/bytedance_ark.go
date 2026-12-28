@@ -19,11 +19,14 @@ func (p *BytedanceArkProvider) ID() string   { return "bytedance-ark" }
 func (p *BytedanceArkProvider) Name() string { return "火山方舟 / 豆包 Seed" }
 
 func (p *BytedanceArkProvider) DefaultURLs() []string {
-	return []string{"https://docs.volcengine.com/docs/ark/model-pricing?lang=zh"}
+	return []string{
+		"https://docs.volcengine.com/docs/ark/model-pricing?lang=zh",
+		"https://www.volcengine.com/docs/6561/1359370",
+	}
 }
 
 func (p *BytedanceArkProvider) AllowedHosts() []string {
-	return []string{"docs.volcengine.com", "ark.cn-beijing.volces.com"}
+	return []string{"docs.volcengine.com", "www.volcengine.com", "ark.cn-beijing.volces.com"}
 }
 
 // extractVolcengineRouterMDContent extracts the embedded Markdown document from
@@ -119,11 +122,162 @@ func filterVolcengineStandardMarkdownSections(md string) string {
 	return out.String()
 }
 
+func parseVolcengineSpeechPricing(md string) []collectors.ExtractedModel {
+	type spec struct {
+		officialID  string
+		displayName string
+		modelType   string
+	}
+	mapService := func(raw string, isLegacy bool) (spec, bool) {
+		clean := kit.CleanTableCell(raw)
+		switch {
+		case strings.Contains(clean, "豆包语音合成模型3.0") || strings.Contains(strings.ToLower(clean), "doubao-seed-tts-3.0"):
+			return spec{"doubao-seed-tts-3-0", "Doubao-Seed-TTS-3.0", "tts"}, true
+		case strings.Contains(clean, "豆包语音合成模型2.0") || strings.Contains(strings.ToLower(clean), "doubao-seed-tts-2.0"):
+			return spec{"doubao-seed-tts-2-0", "Doubao-Seed-TTS-2.0", "tts"}, true
+		case strings.Contains(clean, "豆包流式语音识别模型2.0"):
+			return spec{"doubao-seed-asr-2-0-streaming", "Doubao-Seed-ASR-2.0 Streaming", "asr"}, true
+		case strings.Contains(clean, "豆包录音文件识别模型2.0"):
+			return spec{"doubao-seed-asr-2-0", "Doubao-Seed-ASR-2.0", "asr"}, true
+		case isLegacy && clean == "大模型语音合成":
+			return spec{"ve-tts", "豆包大模型语音合成", "tts"}, true
+		case isLegacy && clean == "大模型流式语音识别":
+			return spec{"seedasr-streaming", "豆包大模型流式语音识别", "asr"}, true
+		case isLegacy && strings.HasPrefix(clean, "大模型录音文件识别（标准版）"):
+			return spec{"seedasr-auc", "豆包大模型录音文件识别（标准版）", "asr"}, true
+		}
+		return spec{}, false
+	}
+
+	var out []collectors.ExtractedModel
+	seen := map[string]bool{}
+	isLegacy := false
+	inPayg := false
+	var tableLines []string
+
+	flushTable := func() {
+		if len(tableLines) < 3 {
+			tableLines = nil
+			return
+		}
+		tables := kit.ExtractMarkdownTables(strings.Join(tableLines, "\n"))
+		tableLines = nil
+		for _, t := range tables {
+			if len(t) < 2 {
+				continue
+			}
+			header := t[0]
+			svcCol, itemCol, priceCol := -1, -1, -1
+			for idx, h := range header {
+				hl := strings.ToLower(kit.CleanTableCell(h))
+				switch {
+				case strings.Contains(hl, "商品服务"):
+					svcCol = idx
+				case strings.Contains(hl, "计费项"):
+					itemCol = idx
+				case strings.Contains(hl, "单价"):
+					priceCol = idx
+				}
+			}
+			if svcCol < 0 || priceCol < 0 {
+				continue
+			}
+			for _, row := range t[1:] {
+				if kit.IsSeparatorRow(row) || len(row) <= svcCol || len(row) <= priceCol {
+					continue
+				}
+				svcName := kit.CleanTableCell(row[svcCol])
+				if svcName == "" {
+					continue
+				}
+				if itemCol >= 0 && itemCol < len(row) {
+					itemTxt := kit.CleanTableCell(row[itemCol])
+					if itemTxt != "" && !strings.Contains(itemTxt, "API调用") {
+						continue
+					}
+				}
+				sp, ok := mapService(svcName, isLegacy)
+				if !ok || seen[sp.officialID] {
+					continue
+				}
+				priceCell := kit.CleanTableCell(row[priceCol])
+				amt, okAmt := kit.ExtractAnyPriceAmount(priceCell)
+				if !okAmt {
+					continue
+				}
+				var unit, unitSize string
+				switch {
+				case strings.Contains(priceCell, "元/万字符") || strings.Contains(priceCell, "元/万字"):
+					unit, unitSize = "character", "10000"
+				case strings.Contains(priceCell, "元/百万字符"):
+					unit, unitSize = "character", "1000000"
+				case strings.Contains(priceCell, "元/小时"):
+					unit, unitSize = "hour", "1"
+				case strings.Contains(priceCell, "元/分钟"):
+					unit, unitSize = "minute", "1"
+				case strings.Contains(priceCell, "元/秒"):
+					unit, unitSize = "second", "1"
+				default:
+					continue
+				}
+				seen[sp.officialID] = true
+				out = append(out, collectors.ExtractedModel{
+					ModelType:   sp.modelType,
+					OfficialID:  sp.officialID,
+					DisplayName: sp.displayName,
+					Currency:    "CNY",
+					Legacy:      isLegacy,
+					Components: []collectors.ExtractedComponent{{
+						Dimension: "input",
+						Amount:    amt,
+						UnitSize:  unitSize,
+						Unit:      unit,
+					}},
+				})
+			}
+		}
+	}
+
+	for _, line := range strings.Split(md, "\n") {
+		tr := strings.TrimSpace(line)
+		if strings.HasPrefix(tr, "#") {
+			flushTable()
+			heading := strings.TrimSpace(strings.TrimLeft(tr, "#"))
+			if strings.HasPrefix(tr, "# ") {
+				if strings.Contains(heading, "历史模型价格") {
+					isLegacy = true
+				}
+				inPayg = false
+			} else if strings.HasPrefix(tr, "## ") {
+				inPayg = strings.Contains(heading, "按调用后付费")
+			}
+			continue
+		}
+		if inPayg && strings.HasPrefix(tr, "|") {
+			tableLines = append(tableLines, tr)
+		} else if len(tableLines) > 0 {
+			flushTable()
+		}
+	}
+	flushTable()
+	return out
+}
+
 func (p *BytedanceArkProvider) Parse(body, url string) ([]collectors.ExtractedModel, error) {
 	var tables [][][]string
 	if mdContent := extractVolcengineRouterMDContent(body); mdContent != "" {
+		if strings.Contains(url, "/docs/6561/") || strings.Contains(mdContent, "豆包语音合成模型") {
+			if speech := parseVolcengineSpeechPricing(mdContent); len(speech) > 0 {
+				return speech, nil
+			}
+		}
 		filtered := filterVolcengineStandardMarkdownSections(mdContent)
 		tables = kit.ExtractMarkdownTables(filtered)
+	}
+	if len(tables) == 0 && (strings.Contains(url, "/docs/6561/") || strings.Contains(body, "豆包语音合成模型")) {
+		if speech := parseVolcengineSpeechPricing(body); len(speech) > 0 {
+			return speech, nil
+		}
 	}
 	if len(tables) == 0 {
 		tables = kit.ExtractHTMLTables(body)
@@ -232,13 +386,14 @@ func (p *BytedanceArkProvider) Parse(body, url string) ([]collectors.ExtractedMo
 			if fields := strings.Fields(rawModel); len(fields) > 0 {
 				rawModel = fields[0]
 			}
-			officialID := strings.TrimSpace(rawModel)
+			rawDisplay := strings.TrimSpace(rawModel)
+			officialID := strings.ToLower(rawDisplay)
 			if !kit.IsValidModelID(officialID) || seen[officialID] {
 				continue
 			}
 			// Skip pure image/video/3D models or empty strings
-			lowerOfficial := strings.ToLower(officialID)
-			if strings.Contains(officialID, "生图") || strings.Contains(officialID, "视频") ||
+			lowerOfficial := officialID
+			if strings.Contains(rawDisplay, "生图") || strings.Contains(rawDisplay, "视频") ||
 				strings.Contains(lowerOfficial, "seedream") || strings.Contains(lowerOfficial, "seevideo") ||
 				strings.Contains(lowerOfficial, "seedance") || strings.Contains(lowerOfficial, "seed3d") ||
 				strings.Contains(lowerOfficial, "image") || strings.Contains(lowerOfficial, "video") ||
@@ -287,7 +442,7 @@ func (p *BytedanceArkProvider) Parse(body, url string) ([]collectors.ExtractedMo
 				seen[officialID] = true
 				models = append(models, collectors.ExtractedModel{
 					OfficialID:  officialID,
-					DisplayName: officialID,
+					DisplayName: rawDisplay,
 					Currency:    "CNY",
 					Components:  comps,
 				})

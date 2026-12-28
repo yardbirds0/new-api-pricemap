@@ -136,6 +136,25 @@ func ExtractPriceAmount(raw string) (string, bool) {
 	return m[1], true
 }
 
+// ExtractAnyPriceAmount extracts a clean non-negative decimal string from a pricing cell
+// regardless of billing unit (duration, character, UTF-8 byte, or token).
+func ExtractAnyPriceAmount(raw string) (string, bool) {
+	s := reStrikethrough.ReplaceAllString(raw, " ")
+	s = CleanTableCell(s)
+	lower := strings.ToLower(s)
+	if s == "" || s == "-" || s == "—" || strings.Contains(lower, "不支持") || lower == "不计费" || strings.HasPrefix(lower, "不计费") || strings.Contains(lower, "n/a") || strings.Contains(s, "限时免费") {
+		return "", false
+	}
+	if lower == "free" || s == "免费" {
+		return "0", true
+	}
+	m := reDecimalNumber.FindStringSubmatch(s)
+	if m == nil {
+		return "", false
+	}
+	return m[1], true
+}
+
 // ExtractMarkdownTables parses all Markdown pipe tables from body.
 func ExtractMarkdownTables(body string) [][][]string {
 	var tables [][][]string

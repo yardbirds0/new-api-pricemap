@@ -25,6 +25,97 @@ func (p *MiniMaxProvider) AllowedHosts() []string {
 	return []string{"platform.minimax.cn", "api.minimax.chat"}
 }
 
+func parseMiniMaxSpeechTables(body string, seen map[string]bool) []collectors.ExtractedModel {
+	// Strip blockquote prefix on lines inside the ## 语音 section so accordion tables are parsed.
+	var speechBuf strings.Builder
+	inSpeech := false
+	for _, rawLine := range strings.Split(body, "\n") {
+		tr := strings.TrimSpace(rawLine)
+		if strings.HasPrefix(tr, "## ") {
+			if strings.Contains(tr, "语音") && !strings.Contains(tr, "资源包") {
+				inSpeech = true
+			} else if inSpeech {
+				inSpeech = false
+			}
+			continue
+		}
+		if !inSpeech {
+			continue
+		}
+		unquoted := strings.TrimSpace(strings.TrimPrefix(tr, ">"))
+		speechBuf.WriteString(unquoted)
+		speechBuf.WriteByte('\n')
+	}
+	tables := kit.ExtractMarkdownTables(speechBuf.String())
+	var out []collectors.ExtractedModel
+	for _, table := range tables {
+		if len(table) < 2 {
+			continue
+		}
+		header := table[0]
+		itemCol, modelCol, priceCol := -1, -1, -1
+		var unit, unitSize, modelType string
+		for idx, h := range header {
+			hl := strings.ToLower(kit.CleanTableCell(h))
+			switch {
+			case strings.Contains(hl, "计费项"):
+				itemCol = idx
+			case strings.Contains(hl, "模型"):
+				modelCol = idx
+			case strings.Contains(hl, "单价"):
+				priceCol = idx
+				switch {
+				case strings.Contains(hl, "元/小时"):
+					unit, unitSize, modelType = "hour", "1", "asr"
+				case strings.Contains(hl, "元/万字符"):
+					unit, unitSize, modelType = "character", "10000", "tts"
+				case strings.Contains(hl, "元/百万字符"):
+					unit, unitSize, modelType = "character", "1000000", "tts"
+				}
+			}
+		}
+		if modelCol < 0 || priceCol < 0 || unit == "" {
+			continue
+		}
+		for _, row := range table[1:] {
+			if kit.IsSeparatorRow(row) || len(row) <= modelCol || len(row) <= priceCol {
+				continue
+			}
+			if itemCol >= 0 && itemCol < len(row) {
+				it := kit.CleanTableCell(row[itemCol])
+				if strings.Contains(it, "音色设计") || strings.Contains(it, "复刻") {
+					continue
+				}
+			}
+			amt, okAmt := kit.ExtractPriceAmount(row[priceCol])
+			if !okAmt {
+				continue
+			}
+			rawModels := kit.CleanTableCell(row[modelCol])
+			for _, part := range strings.Split(rawModels, "/") {
+				id := strings.TrimSpace(part)
+				if !kit.IsValidModelID(id) || seen[id] {
+					continue
+				}
+				seen[id] = true
+				out = append(out, collectors.ExtractedModel{
+					ModelType:   modelType,
+					OfficialID:  id,
+					DisplayName: id,
+					Currency:    "CNY",
+					Components: []collectors.ExtractedComponent{{
+						Dimension: "input",
+						Amount:    amt,
+						UnitSize:  unitSize,
+						Unit:      unit,
+					}},
+				})
+			}
+		}
+	}
+	return out
+}
+
 func (p *MiniMaxProvider) Parse(body, url string) ([]collectors.ExtractedModel, error) {
 	tables := kit.ExtractMarkdownTables(body)
 	if len(tables) == 0 {
@@ -156,6 +247,7 @@ func (p *MiniMaxProvider) Parse(body, url string) ([]collectors.ExtractedModel, 
 		}
 	}
 
+	models = append(models, parseMiniMaxSpeechTables(body, seen)...)
 	return models, nil
 }
 
