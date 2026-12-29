@@ -3,10 +3,10 @@
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.6857",
+    "rate": "6.6916",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-28T09:28:19Z",
+  "generated_at": "2026-12-29T02:33:21Z",
   "models": [
     {
       "basis": "official",
@@ -16,7 +16,7 @@
       "pricing": {
         "currency": "USD",
         "input": "15",
-        "observed_at": "2026-12-28T09:27:38.089703924Z",
+        "observed_at": "2026-12-29T02:32:15.179597766Z",
         "per_1m_utf8_bytes": "15",
         "unit": "per_1m_utf8_bytes",
         "usd": {
@@ -35,7 +35,7 @@
           "latency_type": "non-streaming",
           "ttfa_ms": 190
         },
-        "checked_at": "2026-12-28T09:28:09.638918824Z",
+        "checked_at": "2026-12-29T02:33:11.417238049Z",
         "elo": 1346.5,
         "elo_ci_lower": 1329.5,
         "elo_ci_upper": 1363.5,
@@ -58,7 +58,7 @@
       "pricing": {
         "currency": "USD",
         "input": "50",
-        "observed_at": "2026-12-28T09:27:38.091073823Z",
+        "observed_at": "2026-12-29T02:32:15.180402604Z",
         "per_1m_utf8_bytes": "50",
         "unit": "per_1m_utf8_bytes",
         "usd": {
@@ -78,24 +78,24 @@
           "ttfa_ms": 321
         },
         "chars_per_second": 91.5,
-        "checked_at": "2026-12-28T09:28:09.638918824Z",
+        "checked_at": "2026-12-29T02:33:11.417238049Z",
         "elo": 1285.4,
         "elo_ci_lower": 1271.4,
         "elo_ci_upper": 1299.4,
         "elo_source": "artificial-analysis",
-        "energy_onset_offset_ms": 68,
-        "first_audio_chunk_ms": 181.4,
+        "energy_onset_offset_ms": 69.5,
+        "first_audio_chunk_ms": 183,
         "generation_time_seconds": 6.66,
         "latency_source": "artificial-analysis",
         "progressive_audio": true,
-        "sample_count": 84,
+        "sample_count": 72,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis",
           "cekura"
         ],
-        "ttfa_ms": 251.2,
-        "ttfa_p90_ms": 286.9
+        "ttfa_ms": 251.9,
+        "ttfa_p90_ms": 290.4
       }
     },
     {
@@ -106,7 +106,7 @@
       "pricing": {
         "currency": "USD",
         "input": "15",
-        "observed_at": "2026-12-28T09:27:38.09230343Z",
+        "observed_at": "2026-12-29T02:32:15.602781035Z",
         "per_1m_utf8_bytes": "15",
         "unit": "per_1m_utf8_bytes",
         "usd": {
@@ -125,35 +125,35 @@
           "latency_type": "non-streaming",
           "ttfa_ms": 333
         },
-        "chars_per_second": 78.9,
-        "checked_at": "2026-12-28T09:28:09.638918824Z",
+        "chars_per_second": 78.3,
+        "checked_at": "2026-12-29T02:33:11.417238049Z",
         "coval": {
           "coval_model": "fishaudio/s2.1-pro",
           "sample_count": 47,
-          "ttfa_leading_silence_ms": 3,
-          "ttfa_ms": 326.8,
-          "ttfa_p90_ms": 420.8,
-          "ttfa_roundtrip_ms": 325.8,
+          "ttfa_leading_silence_ms": 2,
+          "ttfa_ms": 310.1,
+          "ttfa_p90_ms": 494.6,
+          "ttfa_roundtrip_ms": 310.1,
           "wer_percent": 1.41
         },
         "elo": 1179,
         "elo_ci_lower": 1168,
         "elo_ci_upper": 1190,
         "elo_source": "artificial-analysis",
-        "energy_onset_offset_ms": 6.5,
-        "first_audio_chunk_ms": 236.8,
-        "generation_time_seconds": 4.56,
+        "energy_onset_offset_ms": 9,
+        "first_audio_chunk_ms": 246.8,
+        "generation_time_seconds": 4.6,
         "latency_source": "artificial-analysis",
         "progressive_audio": true,
-        "sample_count": 84,
+        "sample_count": 72,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis",
           "coval",
           "cekura"
         ],
-        "ttfa_ms": 249.5,
-        "ttfa_p90_ms": 312.1,
+        "ttfa_ms": 262,
+        "ttfa_p90_ms": 321.3,
         "wer_percent": 1.41,
         "wer_source": "coval"
       }
@@ -166,7 +166,7 @@
       "pricing": {
         "currency": "USD",
         "input": "15",
-        "observed_at": "2026-12-28T09:27:38.09355586Z",
+        "observed_at": "2026-12-29T02:32:15.709450904Z",
         "per_1m_utf8_bytes": "15",
         "unit": "per_1m_utf8_bytes",
         "usd": {
@@ -180,24 +180,24 @@
       "speech_performance": {
         "aa_name": "Fish Audio S2 Pro",
         "aa_slug": "fishaudio_fishaudio-s2-pro",
-        "chars_per_second": 132.2,
-        "checked_at": "2026-12-28T09:28:09.638918824Z",
+        "chars_per_second": 131.8,
+        "checked_at": "2026-12-29T02:33:11.417238049Z",
         "elo": 1101.9,
         "elo_ci_lower": 1090.9,
         "elo_ci_upper": 1112.9,
         "elo_source": "artificial-analysis",
         "energy_onset_offset_ms": 6,
-        "first_audio_chunk_ms": 170.8,
-        "generation_time_seconds": 7.87,
+        "first_audio_chunk_ms": 174.1,
+        "generation_time_seconds": 7.79,
         "latency_source": "artificial-analysis",
         "progressive_audio": true,
-        "sample_count": 84,
+        "sample_count": 72,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis"
         ],
-        "ttfa_ms": 178,
-        "ttfa_p90_ms": 232.5
+        "ttfa_ms": 180.8,
+        "ttfa_p90_ms": 232.8
       }
     },
     {
@@ -208,7 +208,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.36",
-        "observed_at": "2026-12-28T09:27:38.151988262Z",
+        "observed_at": "2026-12-29T02:32:15.712465444Z",
         "per_hour": "0.36",
         "unit": "per_hour",
         "usd": {
@@ -231,7 +231,7 @@
           "standard_rate": "$0.16 / audio hour"
         },
         "input": "0.06",
-        "observed_at": "2026-12-28T09:27:38.09559632Z",
+        "observed_at": "2026-12-29T02:32:15.712194362Z",
         "per_hour": "0.06",
         "unit": "per_hour",
         "usd": {
@@ -250,7 +250,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.36",
-        "observed_at": "2026-12-28T09:27:38.15449864Z",
+        "observed_at": "2026-12-29T02:32:15.725820165Z",
         "per_hour": "0.36",
         "unit": "per_hour",
         "usd": {
@@ -268,7 +268,7 @@
           "pipecat_wer_percent": 1.86,
           "streaming_wer_percent": 2.32
         },
-        "checked_at": "2026-12-28T09:28:09.638918824Z",
+        "checked_at": "2026-12-29T02:33:11.417238049Z",
         "mode": "streaming",
         "source": "cekura",
         "sources": [
@@ -290,7 +290,7 @@
           "standard_rate": "$0.26 / session hour"
         },
         "input": "0.12",
-        "observed_at": "2026-12-28T09:27:38.153704288Z",
+        "observed_at": "2026-12-29T02:32:15.724402301Z",
         "per_hour": "0.12",
         "unit": "per_hour",
         "usd": {
@@ -308,7 +308,7 @@
           "pipecat_wer_percent": 1.77,
           "streaming_wer_percent": 2.09
         },
-        "checked_at": "2026-12-28T09:28:09.638918824Z",
+        "checked_at": "2026-12-29T02:33:11.417238049Z",
         "mode": "streaming",
         "source": "cekura",
         "sources": [
@@ -326,7 +326,7 @@
       "pricing": {
         "currency": "USD",
         "input": "15",
-        "observed_at": "2026-12-28T09:27:38.094756493Z",
+        "observed_at": "2026-12-29T02:32:15.711113596Z",
         "per_1m_utf8_bytes": "15",
         "unit": "per_1m_utf8_bytes",
         "usd": {
@@ -340,13 +340,13 @@
       "speech_performance": {
         "aa_name": "OpenAudio S1",
         "aa_slug": "fishaudio_openaudio-s1",
-        "chars_per_second": 71,
-        "checked_at": "2026-12-28T09:28:09.638918824Z",
+        "chars_per_second": 66.1,
+        "checked_at": "2026-12-29T02:33:11.417238049Z",
         "elo": 1093.1,
         "elo_ci_lower": 1083.1,
         "elo_ci_upper": 1103.1,
         "elo_source": "artificial-analysis",
-        "generation_time_seconds": 4.13,
+        "generation_time_seconds": 4.26,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis",
@@ -371,7 +371,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.36",
-        "observed_at": "2026-12-28T09:27:38.153053492Z",
+        "observed_at": "2026-12-29T02:32:15.715044582Z",
         "per_hour": "0.36",
         "unit": "per_hour",
         "usd": {

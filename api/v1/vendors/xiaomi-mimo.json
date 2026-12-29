@@ -3,10 +3,10 @@
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.6857",
+    "rate": "6.6916",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-28T09:28:19Z",
+  "generated_at": "2026-12-29T02:33:21Z",
   "models": [
     {
       "basis": "official",
@@ -14,11 +14,11 @@
       "legacy": false,
       "performance": {
         "aa_slug": "mimo-v2-6-flash",
-        "checked_at": "2026-12-28T09:28:09.810547446Z",
-        "first_answer_token_seconds": 33.89,
-        "first_token_seconds": 3.15,
+        "checked_at": "2026-12-29T02:33:11.603754831Z",
+        "first_answer_token_seconds": 24.42,
+        "first_token_seconds": 3.24,
         "methodology": "v3",
-        "output_tps": 38,
+        "output_tps": 36,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis",
@@ -29,13 +29,13 @@
         "cache_read": "0.02",
         "currency": "CNY",
         "input": "1",
-        "observed_at": "2026-12-28T09:27:30.490712811Z",
+        "observed_at": "2026-12-29T02:32:17.612452341Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.00299146",
-          "input": "0.149573",
-          "output": "0.299146"
+          "cache_read": "0.00298882",
+          "input": "0.149441",
+          "output": "0.298882"
         }
       },
       "publisher": "xiaomi-mimo",
@@ -73,11 +73,11 @@
       "legacy": false,
       "performance": {
         "aa_slug": "mimo-v2-6-pro",
-        "checked_at": "2026-12-28T09:28:09.810547446Z",
-        "first_answer_token_seconds": 96.58,
-        "first_token_seconds": 4.52,
+        "checked_at": "2026-12-29T02:33:11.603754831Z",
+        "first_answer_token_seconds": 102.68,
+        "first_token_seconds": 4.87,
         "methodology": "v3",
-        "output_tps": 76,
+        "output_tps": 79,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis",
@@ -88,13 +88,13 @@
         "cache_read": "0.025",
         "currency": "CNY",
         "input": "3",
-        "observed_at": "2026-12-28T09:27:30.407189687Z",
+        "observed_at": "2026-12-29T02:32:17.610956758Z",
         "output": "6",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.00373932",
-          "input": "0.448719",
-          "output": "0.897438"
+          "cache_read": "0.00373603",
+          "input": "0.448323",
+          "output": "0.896647"
         }
       },
       "publisher": "xiaomi-mimo",
@@ -131,32 +131,32 @@
       "id": "mimo-v2.6-pro-ultraspeed",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-28T09:28:18.712977971Z",
-        "first_token_seconds": 2.539,
-        "latency_p90_seconds": 6.692,
+        "checked_at": "2026-12-29T02:33:21.063637574Z",
+        "first_token_seconds": 3.089,
+        "latency_p90_seconds": 6.565,
         "methodology": "rolling-30m",
         "or_slug": "xiaomi/mimo-v2.6-pro-ultraspeed",
-        "output_tps": 112,
+        "output_tps": 127,
         "provider_name": "Xiaomi",
         "provider_tag": "xiaomi/fp8",
         "source": "openrouter",
         "sources": [
           "openrouter"
         ],
-        "throughput_p90": 59,
+        "throughput_p90": 50.9,
         "uptime_30m": 100
       },
       "pricing": {
         "cache_read": "0.25",
         "currency": "CNY",
         "input": "30",
-        "observed_at": "2026-12-28T09:27:30.516028016Z",
+        "observed_at": "2026-12-29T02:32:17.813134843Z",
         "output": "60",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.037393",
-          "input": "4.487189",
-          "output": "8.974378"
+          "cache_read": "0.03736",
+          "input": "4.483233",
+          "output": "8.966465"
         }
       },
       "publisher": "xiaomi-mimo",
@@ -196,12 +196,12 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.5",
-        "observed_at": "2026-12-28T09:27:30.519137474Z",
+        "observed_at": "2026-12-29T02:32:17.813732679Z",
         "per_hour": "0.5",
         "unit": "per_hour",
         "usd": {
-          "input": "0.074786",
-          "per_hour": "0.074786"
+          "input": "0.074721",
+          "per_hour": "0.074721"
         }
       },
       "publisher": "xiaomi-mimo",
@@ -227,9 +227,9 @@
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.00299146",
-          "input": "0.149573",
-          "output": "0.299146"
+          "cache_read": "0.00298882",
+          "input": "0.149441",
+          "output": "0.298882"
         }
       },
       "publisher": "xiaomi-mimo",
@@ -268,9 +268,9 @@
         "output": "6",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.00373932",
-          "input": "0.448719",
-          "output": "0.897438"
+          "cache_read": "0.00373603",
+          "input": "0.448323",
+          "output": "0.896647"
         }
       },
       "publisher": "xiaomi-mimo",
