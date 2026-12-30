@@ -1,0 +1,108 @@
+{
+  "active_count": 2,
+  "exchange_rate": {
+    "base": "USD",
+    "quote": "CNY",
+    "rate": "6.6822",
+    "source": "open.er-api.com"
+  },
+  "generated_at": "2026-12-30T03:51:05Z",
+  "models": [
+    {
+      "aliases": [
+        "espnet/owsm_ctc_v3.1_1B"
+      ],
+      "basis": "official",
+      "id": "owsm_ctc_v3.1_1B",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "extended": {
+          "deployment": "open_weights",
+          "hf_repo": "espnet/owsm_ctc_v3.1_1B",
+          "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+          "note_en": "Open weights · Free self-hosted / local (no official cloud API)",
+          "repo_url": "https://huggingface.co/espnet/owsm_ctc_v3.1_1B"
+        },
+        "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+        "observed_at": "2026-12-30T03:50:20.878733375Z",
+        "unit": "open_weights"
+      },
+      "publisher": "espnet",
+      "source_id": "espnet",
+      "source_registry": "huggingface-open",
+      "specs": {
+        "open_weights": true,
+        "sources": [
+          "open_weights"
+        ]
+      },
+      "speech_performance": {
+        "checked_at": "2026-12-30T03:50:54.923697506Z",
+        "hf_open_asr": {
+          "hf_model_id": "espnet/owsm_ctc_v3.1_1B",
+          "hf_rank": 41,
+          "mode": "offline",
+          "wer_percent": 8.12
+        },
+        "mode": "offline",
+        "source": "hf-open-asr",
+        "sources": [
+          "hf-open-asr"
+        ],
+        "wer_percent": 8.12,
+        "wer_source": "hf-open-asr"
+      }
+    },
+    {
+      "aliases": [
+        "espnet/owsm_ctc_v4_1B"
+      ],
+      "basis": "official",
+      "id": "owsm_ctc_v4_1B",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "extended": {
+          "deployment": "open_weights",
+          "hf_repo": "espnet/owsm_ctc_v4_1B",
+          "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+          "note_en": "Open weights · Free self-hosted / local (no official cloud API)",
+          "repo_url": "https://huggingface.co/espnet/owsm_ctc_v4_1B"
+        },
+        "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+        "observed_at": "2026-12-30T03:50:20.717751891Z",
+        "unit": "open_weights"
+      },
+      "publisher": "espnet",
+      "source_id": "espnet",
+      "source_registry": "huggingface-open",
+      "specs": {
+        "open_weights": true,
+        "sources": [
+          "open_weights"
+        ]
+      },
+      "speech_performance": {
+        "checked_at": "2026-12-30T03:50:54.923697506Z",
+        "hf_open_asr": {
+          "hf_model_id": "espnet/owsm_ctc_v4_1B",
+          "hf_rank": 31,
+          "mode": "offline",
+          "wer_percent": 7.42
+        },
+        "mode": "offline",
+        "source": "hf-open-asr",
+        "sources": [
+          "hf-open-asr"
+        ],
+        "wer_percent": 7.42,
+        "wer_source": "hf-open-asr"
+      }
+    }
+  ],
+  "schema_version": "1.0",
+  "total": 2,
+  "vendor": "espnet",
+  "vendor_name": "ESPnet"
+}

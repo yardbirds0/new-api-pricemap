@@ -1,0 +1,108 @@
+{
+  "active_count": 2,
+  "exchange_rate": {
+    "base": "USD",
+    "quote": "CNY",
+    "rate": "6.6822",
+    "source": "open.er-api.com"
+  },
+  "generated_at": "2026-12-30T03:51:05Z",
+  "models": [
+    {
+      "aliases": [
+        "OpenMOSS-Team/MOSS-Transcribe-Diarize"
+      ],
+      "basis": "official",
+      "id": "MOSS-Transcribe-Diarize",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "extended": {
+          "deployment": "open_weights",
+          "hf_repo": "OpenMOSS-Team/MOSS-Transcribe-Diarize",
+          "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+          "note_en": "Open weights · Free self-hosted / local (no official cloud API)",
+          "repo_url": "https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize"
+        },
+        "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+        "observed_at": "2026-12-30T03:50:20.510365748Z",
+        "unit": "open_weights"
+      },
+      "publisher": "openmoss",
+      "source_id": "openmoss",
+      "source_registry": "huggingface-open",
+      "specs": {
+        "open_weights": true,
+        "sources": [
+          "open_weights"
+        ]
+      },
+      "speech_performance": {
+        "checked_at": "2026-12-30T03:50:54.923697506Z",
+        "hf_open_asr": {
+          "hf_model_id": "OpenMOSS-Team/MOSS-Transcribe-Diarize",
+          "hf_rank": 3,
+          "mode": "offline",
+          "wer_percent": 5.17
+        },
+        "mode": "offline",
+        "source": "hf-open-asr",
+        "sources": [
+          "hf-open-asr"
+        ],
+        "wer_percent": 5.17,
+        "wer_source": "hf-open-asr"
+      }
+    },
+    {
+      "aliases": [
+        "OpenMOSS-Team/MOSS-Transcribe-preview-2B"
+      ],
+      "basis": "official",
+      "id": "MOSS-Transcribe-preview-2B",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "extended": {
+          "deployment": "open_weights",
+          "hf_repo": "OpenMOSS-Team/MOSS-Transcribe-preview-2B",
+          "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+          "note_en": "Open weights · Free self-hosted / local (no official cloud API)",
+          "repo_url": "https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-preview-2B"
+        },
+        "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+        "observed_at": "2026-12-30T03:50:20.509240905Z",
+        "unit": "open_weights"
+      },
+      "publisher": "openmoss",
+      "source_id": "openmoss",
+      "source_registry": "huggingface-open",
+      "specs": {
+        "open_weights": true,
+        "sources": [
+          "open_weights"
+        ]
+      },
+      "speech_performance": {
+        "checked_at": "2026-12-30T03:50:54.923697506Z",
+        "hf_open_asr": {
+          "hf_model_id": "OpenMOSS-Team/MOSS-Transcribe-preview-2B",
+          "hf_rank": 2,
+          "mode": "offline",
+          "wer_percent": 4.87
+        },
+        "mode": "offline",
+        "source": "hf-open-asr",
+        "sources": [
+          "hf-open-asr"
+        ],
+        "wer_percent": 4.87,
+        "wer_source": "hf-open-asr"
+      }
+    }
+  ],
+  "schema_version": "1.0",
+  "total": 2,
+  "vendor": "openmoss",
+  "vendor_name": "OpenMOSS"
+}

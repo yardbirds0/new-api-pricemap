@@ -1,13 +1,45 @@
 {
-  "active_count": 5,
+  "active_count": 6,
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
     "rate": "6.6822",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-30T03:27:58Z",
+  "generated_at": "2026-12-30T03:51:05Z",
   "models": [
+    {
+      "aliases": [
+        "SakanaAI/longtail-tts"
+      ],
+      "basis": "official",
+      "id": "longtail-tts",
+      "legacy": false,
+      "model_type": "tts",
+      "pricing": {
+        "extended": {
+          "deployment": "open_weights",
+          "hf_likes": 44,
+          "hf_repo": "SakanaAI/longtail-tts",
+          "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+          "note_en": "Open weights · Free self-hosted / local (no official cloud API)",
+          "repo_url": "https://huggingface.co/SakanaAI/longtail-tts"
+        },
+        "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+        "observed_at": "2026-12-30T03:50:18.76066615Z",
+        "unit": "open_weights"
+      },
+      "publisher": "sakana",
+      "released_at": "2026-12-23",
+      "source_id": "sakana",
+      "source_registry": "huggingface-open",
+      "specs": {
+        "open_weights": true,
+        "sources": [
+          "open_weights"
+        ]
+      }
+    },
     {
       "basis": "official",
       "display_name": "Fugu Max",
@@ -17,7 +49,7 @@
         "cache_read": "0.1",
         "currency": "USD",
         "input": "1",
-        "observed_at": "2026-12-30T03:27:16.98705434Z",
+        "observed_at": "2026-12-30T03:50:21.365566483Z",
         "output": "4.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -103,7 +135,7 @@
         "cache_read": "0.5",
         "currency": "USD",
         "input": "5",
-        "observed_at": "2026-12-30T03:27:16.963607737Z",
+        "observed_at": "2026-12-30T03:50:21.35911718Z",
         "output": "30",
         "unit": "per_1m_tokens",
         "usd": {
@@ -144,7 +176,7 @@
         "cache_read": "0.3",
         "currency": "USD",
         "input": "1.9",
-        "observed_at": "2026-12-30T03:27:16.987336282Z",
+        "observed_at": "2026-12-30T03:50:21.37192946Z",
         "output": "6",
         "unit": "per_1m_tokens",
         "usd": {
@@ -186,7 +218,7 @@
         "cache_read": "0.25",
         "currency": "USD",
         "input": "5",
-        "observed_at": "2026-12-30T03:27:16.917894057Z",
+        "observed_at": "2026-12-30T03:50:21.357225473Z",
         "output": "25",
         "unit": "per_1m_tokens",
         "usd": {
@@ -200,7 +232,7 @@
     }
   ],
   "schema_version": "1.0",
-  "total": 5,
+  "total": 6,
   "vendor": "sakana",
   "vendor_name": "Sakana AI / Fugu \u0026 Namazu"
 }

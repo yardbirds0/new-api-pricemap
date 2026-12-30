@@ -1,37 +1,188 @@
 {
-  "active_count": 7,
+  "active_count": 12,
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
     "rate": "6.6822",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-30T03:27:58Z",
+  "generated_at": "2026-12-30T03:51:05Z",
   "models": [
+    {
+      "aliases": [
+        "CohereLabs/cohere-transcribe-2.0"
+      ],
+      "basis": "official",
+      "id": "cohere-transcribe-2.0",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "extended": {
+          "deployment": "open_weights",
+          "hf_likes": 1559,
+          "hf_repo": "CohereLabs/cohere-transcribe-2.0",
+          "languages_count": 14,
+          "license": "apache-2.0",
+          "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+          "note_en": "Open weights · Free self-hosted / local (no official cloud API)",
+          "repo_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0"
+        },
+        "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+        "observed_at": "2026-12-30T03:50:17.745515146Z",
+        "unit": "open_weights"
+      },
+      "publisher": "cohere",
+      "released_at": "2026-12-04",
+      "source_id": "cohere",
+      "source_registry": "huggingface-open",
+      "specs": {
+        "open_weights": true,
+        "sources": [
+          "open_weights"
+        ]
+      }
+    },
+    {
+      "aliases": [
+        "CohereLabs/cohere-transcribe-2.0-nano"
+      ],
+      "basis": "official",
+      "id": "cohere-transcribe-2.0-nano",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "extended": {
+          "deployment": "open_weights",
+          "hf_likes": 753,
+          "hf_repo": "CohereLabs/cohere-transcribe-2.0-nano",
+          "languages_count": 14,
+          "license": "apache-2.0",
+          "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+          "note_en": "Open weights · Free self-hosted / local (no official cloud API)",
+          "repo_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano"
+        },
+        "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+        "observed_at": "2026-12-30T03:50:17.675854448Z",
+        "unit": "open_weights"
+      },
+      "publisher": "cohere",
+      "released_at": "2026-12-04",
+      "source_id": "cohere",
+      "source_registry": "huggingface-open",
+      "specs": {
+        "open_weights": true,
+        "sources": [
+          "open_weights"
+        ]
+      }
+    },
+    {
+      "aliases": [
+        "CohereLabs/cohere-transcribe-arabic-07-2026"
+      ],
+      "basis": "official",
+      "id": "cohere-transcribe-arabic-07-2026",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "extended": {
+          "deployment": "open_weights",
+          "hf_likes": 293,
+          "hf_repo": "CohereLabs/cohere-transcribe-arabic-07-2026",
+          "license": "apache-2.0",
+          "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+          "note_en": "Open weights · Free self-hosted / local (no official cloud API)",
+          "repo_url": "https://huggingface.co/CohereLabs/cohere-transcribe-arabic-07-2026"
+        },
+        "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+        "observed_at": "2026-12-30T03:50:18.72815924Z",
+        "unit": "open_weights"
+      },
+      "publisher": "cohere",
+      "released_at": "2026-06-18",
+      "source_id": "cohere",
+      "source_registry": "huggingface-open",
+      "specs": {
+        "open_weights": true,
+        "sources": [
+          "open_weights"
+        ]
+      }
+    },
+    {
+      "aliases": [
+        "CohereLabs/cohere-transcribe-03-2026"
+      ],
+      "basis": "official",
+      "id": "cohere-transcribe-03-2026",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "extended": {
+          "deployment": "open_weights",
+          "hf_likes": 1288,
+          "hf_repo": "CohereLabs/cohere-transcribe-03-2026",
+          "languages_count": 14,
+          "license": "apache-2.0",
+          "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+          "note_en": "Open weights · Free self-hosted / local (no official cloud API)",
+          "repo_url": "https://huggingface.co/CohereLabs/cohere-transcribe-03-2026"
+        },
+        "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+        "observed_at": "2026-12-30T03:50:18.039204059Z",
+        "unit": "open_weights"
+      },
+      "publisher": "cohere",
+      "released_at": "2026-03-24",
+      "source_id": "cohere",
+      "source_registry": "huggingface-open",
+      "specs": {
+        "open_weights": true,
+        "sources": [
+          "open_weights"
+        ]
+      },
+      "speech_performance": {
+        "checked_at": "2026-12-30T03:50:54.923697506Z",
+        "hf_open_asr": {
+          "hf_model_id": "CohereLabs/cohere-transcribe-03-2026",
+          "hf_rank": 7,
+          "mode": "offline",
+          "wer_percent": 5.42
+        },
+        "mode": "offline",
+        "source": "hf-open-asr",
+        "sources": [
+          "hf-open-asr"
+        ],
+        "wer_percent": 5.42,
+        "wer_source": "hf-open-asr"
+      }
+    },
     {
       "basis": "official",
       "display_name": "Command R+ 08-2024",
       "id": "command-r-plus-08-2024",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-30T03:27:57.541101164Z",
-        "first_token_seconds": 0.327,
-        "latency_p90_seconds": 0.815,
+        "checked_at": "2026-12-30T03:51:04.036118339Z",
+        "first_token_seconds": 0.459,
+        "latency_p90_seconds": 0.551,
         "methodology": "rolling-30m",
         "or_slug": "cohere/command-r-plus-08-2024",
-        "output_tps": 16,
+        "output_tps": 22,
         "provider_name": "Cohere",
         "provider_tag": "cohere",
         "source": "openrouter",
         "sources": [
           "openrouter"
         ],
-        "throughput_p90": 15.2
+        "throughput_p90": 20.4
       },
       "pricing": {
         "currency": "USD",
         "input": "2.5",
-        "observed_at": "2026-12-30T03:27:15.738555182Z",
+        "observed_at": "2026-12-30T03:50:25.877335091Z",
         "output": "10",
         "unit": "per_1m_tokens",
         "usd": {
@@ -65,6 +216,39 @@
       }
     },
     {
+      "aliases": [
+        "CohereLabs/c4ai-command-r-plus"
+      ],
+      "basis": "official",
+      "id": "c4ai-command-r-plus",
+      "legacy": false,
+      "pricing": {
+        "extended": {
+          "deployment": "open_weights",
+          "hf_likes": 1841,
+          "hf_repo": "CohereLabs/c4ai-command-r-plus",
+          "languages_count": 10,
+          "license": "cc-by-nc-4.0",
+          "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+          "note_en": "Open weights · Free self-hosted / local (no official cloud API)",
+          "repo_url": "https://huggingface.co/CohereLabs/c4ai-command-r-plus"
+        },
+        "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+        "observed_at": "2026-12-30T03:50:20.413097621Z",
+        "unit": "open_weights"
+      },
+      "publisher": "cohere",
+      "released_at": "2024-04-03",
+      "source_id": "cohere",
+      "source_registry": "huggingface-open",
+      "specs": {
+        "open_weights": true,
+        "sources": [
+          "open_weights"
+        ]
+      }
+    },
+    {
       "basis": "official",
       "display_name": "Command R+ 04-2024",
       "id": "command-r-plus-04-2024",
@@ -72,7 +256,7 @@
       "pricing": {
         "currency": "USD",
         "input": "3",
-        "observed_at": "2026-12-30T03:27:15.738279006Z",
+        "observed_at": "2026-12-30T03:50:25.875625035Z",
         "output": "15",
         "unit": "per_1m_tokens",
         "usd": {
@@ -100,7 +284,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.5",
-        "observed_at": "2026-12-30T03:27:15.735734919Z",
+        "observed_at": "2026-12-30T03:50:25.872536958Z",
         "output": "1.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -128,7 +312,7 @@
       "pricing": {
         "currency": "USD",
         "input": "1",
-        "observed_at": "2026-12-30T03:27:15.72757712Z",
+        "observed_at": "2026-12-30T03:50:25.839058656Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -148,7 +332,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.3",
-        "observed_at": "2026-12-30T03:27:15.732536649Z",
+        "observed_at": "2026-12-30T03:50:25.869323016Z",
         "output": "0.6",
         "unit": "per_1m_tokens",
         "usd": {
@@ -176,7 +360,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.5",
-        "observed_at": "2026-12-30T03:27:15.740545099Z",
+        "observed_at": "2026-12-30T03:50:25.88326603Z",
         "output": "1.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -195,7 +379,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.5",
-        "observed_at": "2026-12-30T03:27:15.7387252Z",
+        "observed_at": "2026-12-30T03:50:25.880216872Z",
         "output": "1.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -432,7 +616,7 @@
     }
   ],
   "schema_version": "1.0",
-  "total": 15,
+  "total": 20,
   "vendor": "cohere",
   "vendor_name": "Cohere / Command / Aya / Embed / Rerank"
 }

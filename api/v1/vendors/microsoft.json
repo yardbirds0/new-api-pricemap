@@ -1,12 +1,12 @@
 {
-  "active_count": 30,
+  "active_count": 36,
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
     "rate": "6.6822",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-30T03:27:58Z",
+  "generated_at": "2026-12-30T03:51:05Z",
   "models": [
     {
       "basis": "official",
@@ -17,7 +17,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-12-30T03:27:28.514045741Z",
+        "observed_at": "2026-12-30T03:50:29.302043106Z",
         "per_hour": "0.1",
         "unit": "per_hour",
         "usd": {
@@ -30,7 +30,7 @@
       "source_id": "microsoft",
       "speech_performance": {
         "aa_name": "MAI-Transcribe-2.5",
-        "checked_at": "2026-12-30T03:27:49.573943378Z",
+        "checked_at": "2026-12-30T03:50:54.923697506Z",
         "latency_source": "artificial-analysis",
         "mode": "offline",
         "source": "artificial-analysis",
@@ -51,7 +51,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-12-30T03:27:28.513661308Z",
+        "observed_at": "2026-12-30T03:50:29.300693168Z",
         "per_hour": "0.1",
         "unit": "per_hour",
         "usd": {
@@ -64,7 +64,7 @@
       "source_id": "microsoft",
       "speech_performance": {
         "aa_name": "MAI-Transcribe-2",
-        "checked_at": "2026-12-30T03:27:49.573943378Z",
+        "checked_at": "2026-12-30T03:50:54.923697506Z",
         "latency_source": "artificial-analysis",
         "mode": "offline",
         "source": "artificial-analysis",
@@ -85,7 +85,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.36",
-        "observed_at": "2026-12-30T03:27:28.5138631Z",
+        "observed_at": "2026-12-30T03:50:29.301472662Z",
         "per_hour": "0.36",
         "unit": "per_hour",
         "usd": {
@@ -98,7 +98,7 @@
       "source_id": "microsoft",
       "speech_performance": {
         "aa_name": "MAI-Transcribe-1.5",
-        "checked_at": "2026-12-30T03:27:49.573943378Z",
+        "checked_at": "2026-12-30T03:50:54.923697506Z",
         "latency_source": "artificial-analysis",
         "mode": "offline",
         "source": "artificial-analysis",
@@ -119,7 +119,7 @@
       "pricing": {
         "currency": "USD",
         "input": "22",
-        "observed_at": "2026-12-30T03:27:28.515193893Z",
+        "observed_at": "2026-12-30T03:50:29.304992848Z",
         "per_1m_chars": "22",
         "unit": "per_1m_chars",
         "usd": {
@@ -134,7 +134,7 @@
         "aa_name": "MAI-Voice-1, Microsoft Azure",
         "aa_slug": "azure_mai-voice-1",
         "chars_per_second": 250.5,
-        "checked_at": "2026-12-30T03:27:49.573943378Z",
+        "checked_at": "2026-12-30T03:50:54.923697506Z",
         "elo": 1029.9,
         "elo_ci_lower": 1017.9,
         "elo_ci_upper": 1041.9,
@@ -162,7 +162,7 @@
       "pricing": {
         "currency": "USD",
         "input": "22",
-        "observed_at": "2026-12-30T03:27:28.51497512Z",
+        "observed_at": "2026-12-30T03:50:29.304442602Z",
         "per_1m_chars": "22",
         "unit": "per_1m_chars",
         "usd": {
@@ -177,7 +177,7 @@
         "aa_name": "Azure HD 2.5",
         "aa_slug": "azure_azure-hd-2-5",
         "chars_per_second": 84.6,
-        "checked_at": "2026-12-30T03:27:49.573943378Z",
+        "checked_at": "2026-12-30T03:50:54.923697506Z",
         "elo": 1158.8,
         "elo_ci_lower": 1148.8,
         "elo_ci_upper": 1168.8,
@@ -197,17 +197,180 @@
       }
     },
     {
+      "aliases": [
+        "microsoft/VibeVoice-ASR"
+      ],
+      "basis": "official",
+      "id": "VibeVoice-ASR",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "extended": {
+          "deployment": "open_weights",
+          "hf_likes": 1329,
+          "hf_repo": "microsoft/VibeVoice-ASR",
+          "languages_count": 51,
+          "license": "mit",
+          "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+          "note_en": "Open weights · Free self-hosted / local (no official cloud API)",
+          "repo_url": "https://huggingface.co/microsoft/VibeVoice-ASR"
+        },
+        "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+        "observed_at": "2026-12-30T03:50:18.270062565Z",
+        "unit": "open_weights"
+      },
+      "publisher": "microsoft",
+      "released_at": "2026-01-21",
+      "source_id": "microsoft",
+      "source_registry": "huggingface-open",
+      "specs": {
+        "open_weights": true,
+        "sources": [
+          "open_weights"
+        ]
+      }
+    },
+    {
+      "aliases": [
+        "microsoft/VibeVoice-Realtime-0.5B"
+      ],
+      "basis": "official",
+      "id": "VibeVoice-Realtime-0.5B",
+      "legacy": false,
+      "model_type": "tts",
+      "pricing": {
+        "extended": {
+          "deployment": "open_weights",
+          "hf_likes": 1322,
+          "hf_repo": "microsoft/VibeVoice-Realtime-0.5B",
+          "license": "mit",
+          "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+          "note_en": "Open weights · Free self-hosted / local (no official cloud API)",
+          "repo_url": "https://huggingface.co/microsoft/VibeVoice-Realtime-0.5B",
+          "streaming": true
+        },
+        "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+        "observed_at": "2026-12-30T03:50:18.99145044Z",
+        "unit": "open_weights"
+      },
+      "publisher": "microsoft",
+      "released_at": "2025-12-04",
+      "source_id": "microsoft",
+      "source_registry": "huggingface-open",
+      "specs": {
+        "open_weights": true,
+        "sources": [
+          "open_weights"
+        ]
+      }
+    },
+    {
+      "aliases": [
+        "microsoft/VibeVoice-1.5B"
+      ],
+      "basis": "official",
+      "id": "VibeVoice-1.5B",
+      "legacy": false,
+      "model_type": "tts",
+      "pricing": {
+        "extended": {
+          "deployment": "open_weights",
+          "hf_likes": 2527,
+          "hf_repo": "microsoft/VibeVoice-1.5B",
+          "license": "mit",
+          "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+          "note_en": "Open weights · Free self-hosted / local (no official cloud API)",
+          "repo_url": "https://huggingface.co/microsoft/VibeVoice-1.5B"
+        },
+        "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+        "observed_at": "2026-12-30T03:50:18.921990143Z",
+        "unit": "open_weights"
+      },
+      "publisher": "microsoft",
+      "released_at": "2025-08-25",
+      "source_id": "microsoft",
+      "source_registry": "huggingface-open",
+      "specs": {
+        "open_weights": true,
+        "sources": [
+          "open_weights"
+        ]
+      }
+    },
+    {
+      "aliases": [
+        "microsoft/Phi-4-multimodal-instruct"
+      ],
+      "basis": "official",
+      "id": "Phi-4-multimodal-instruct",
+      "legacy": false,
+      "model_type": "asr",
+      "performance": {
+        "aa_slug": "phi-4-multimodal",
+        "checked_at": "2026-12-30T03:50:55.190309412Z",
+        "first_answer_token_seconds": 1.07,
+        "first_token_seconds": 1.07,
+        "methodology": "v3",
+        "output_tps": 19,
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis"
+        ]
+      },
+      "pricing": {
+        "extended": {
+          "deployment": "open_weights",
+          "hf_likes": 1619,
+          "hf_repo": "microsoft/Phi-4-multimodal-instruct",
+          "languages_count": 23,
+          "license": "mit",
+          "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+          "note_en": "Open weights · Free self-hosted / local (no official cloud API)",
+          "repo_url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct"
+        },
+        "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+        "observed_at": "2026-12-30T03:50:18.200764844Z",
+        "unit": "open_weights"
+      },
+      "publisher": "microsoft",
+      "released_at": "2025-02-24",
+      "source_id": "microsoft",
+      "source_registry": "huggingface-open",
+      "specs": {
+        "open_weights": true,
+        "sources": [
+          "open_weights"
+        ]
+      },
+      "speech_performance": {
+        "checked_at": "2026-12-30T03:50:54.923697506Z",
+        "hf_open_asr": {
+          "hf_model_id": "microsoft/Phi-4-multimodal-instruct",
+          "hf_rank": 11,
+          "mode": "offline",
+          "wer_percent": 6.02
+        },
+        "mode": "offline",
+        "source": "hf-open-asr",
+        "sources": [
+          "hf-open-asr"
+        ],
+        "wer_percent": 6.02,
+        "wer_source": "hf-open-asr"
+      }
+    },
+    {
       "basis": "official",
       "display_name": "Phi-4",
       "id": "phi-4",
       "legacy": false,
       "performance": {
         "aa_slug": "phi-4",
-        "checked_at": "2026-12-30T03:27:49.726567208Z",
-        "first_answer_token_seconds": 1.7,
-        "first_token_seconds": 1.7,
+        "checked_at": "2026-12-30T03:50:55.190309412Z",
+        "first_answer_token_seconds": 1.87,
+        "first_token_seconds": 1.87,
         "methodology": "v3",
-        "output_tps": 40,
+        "output_tps": 39,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis",
@@ -217,7 +380,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.125",
-        "observed_at": "2026-12-30T03:27:39.080212398Z",
+        "observed_at": "2026-12-30T03:50:39.046996212Z",
         "output": "0.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -244,6 +407,39 @@
       }
     },
     {
+      "aliases": [
+        "microsoft/speecht5_tts"
+      ],
+      "basis": "official",
+      "id": "speecht5_tts",
+      "legacy": false,
+      "model_type": "tts",
+      "pricing": {
+        "extended": {
+          "deployment": "open_weights",
+          "hf_likes": 849,
+          "hf_repo": "microsoft/speecht5_tts",
+          "license": "mit",
+          "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+          "note_en": "Open weights · Free self-hosted / local (no official cloud API)",
+          "repo_url": "https://huggingface.co/microsoft/speecht5_tts"
+        },
+        "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+        "observed_at": "2026-12-30T03:50:19.061300858Z",
+        "unit": "open_weights"
+      },
+      "publisher": "microsoft",
+      "released_at": "2023-02-02",
+      "source_id": "microsoft",
+      "source_registry": "huggingface-open",
+      "specs": {
+        "open_weights": true,
+        "sources": [
+          "open_weights"
+        ]
+      }
+    },
+    {
       "basis": "official",
       "display_name": "Azure Speech Batch STT",
       "id": "azure-speech-stt-batch",
@@ -252,7 +448,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.18",
-        "observed_at": "2026-12-30T03:27:28.514571255Z",
+        "observed_at": "2026-12-30T03:50:29.303422699Z",
         "per_hour": "0.18",
         "unit": "per_hour",
         "usd": {
@@ -272,7 +468,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.36",
-        "observed_at": "2026-12-30T03:27:28.514417337Z",
+        "observed_at": "2026-12-30T03:50:29.303067557Z",
         "per_hour": "0.36",
         "unit": "per_hour",
         "usd": {
@@ -284,7 +480,7 @@
       "source_id": "microsoft",
       "speech_performance": {
         "aa_name": "Azure Speech 11-2026",
-        "checked_at": "2026-12-30T03:27:49.573943378Z",
+        "checked_at": "2026-12-30T03:50:54.923697506Z",
         "latency_source": "artificial-analysis",
         "mode": "offline",
         "source": "artificial-analysis",
@@ -305,7 +501,7 @@
       "pricing": {
         "currency": "USD",
         "input": "1",
-        "observed_at": "2026-12-30T03:27:28.514249035Z",
+        "observed_at": "2026-12-30T03:50:29.302568957Z",
         "per_hour": "1",
         "unit": "per_hour",
         "usd": {
@@ -317,7 +513,7 @@
       "source_id": "microsoft",
       "speech_performance": {
         "aa_name": "Azure STT Real-time Transcription",
-        "checked_at": "2026-12-30T03:27:49.573943378Z",
+        "checked_at": "2026-12-30T03:50:54.923697506Z",
         "final_latency_ms": 624.9,
         "latency_source": "artificial-analysis",
         "mode": "streaming",
@@ -339,7 +535,7 @@
       "pricing": {
         "currency": "USD",
         "input": "15",
-        "observed_at": "2026-12-30T03:27:28.51477089Z",
+        "observed_at": "2026-12-30T03:50:29.303959621Z",
         "per_1m_chars": "15",
         "unit": "per_1m_chars",
         "usd": {
@@ -353,7 +549,7 @@
         "aa_name": "Azure Neural",
         "aa_slug": "azure_azure-neural",
         "chars_per_second": 89.6,
-        "checked_at": "2026-12-30T03:27:49.573943378Z",
+        "checked_at": "2026-12-30T03:50:54.923697506Z",
         "elo": 1034,
         "elo_ci_lower": 1014,
         "elo_ci_upper": 1054,
@@ -381,7 +577,7 @@
         "cache_read": "0.02",
         "currency": "USD",
         "input": "0.2",
-        "observed_at": "2026-12-30T03:27:39.377838362Z",
+        "observed_at": "2026-12-30T03:50:39.890437534Z",
         "output": "1.2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -402,7 +598,7 @@
         "cache_read": "0.005",
         "currency": "USD",
         "input": "0.05",
-        "observed_at": "2026-12-30T03:27:39.378028632Z",
+        "observed_at": "2026-12-30T03:50:39.890881372Z",
         "output": "0.25",
         "unit": "per_1m_tokens",
         "usd": {
@@ -423,7 +619,7 @@
         "cache_read": "0.06",
         "currency": "USD",
         "input": "0.6",
-        "observed_at": "2026-12-30T03:27:39.078564286Z",
+        "observed_at": "2026-12-30T03:50:39.042280124Z",
         "output": "3.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -444,7 +640,7 @@
         "cache_read": "0.06",
         "currency": "USD",
         "input": "0.6",
-        "observed_at": "2026-12-30T03:27:39.378213308Z",
+        "observed_at": "2026-12-30T03:50:39.891299261Z",
         "output": "3.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -465,7 +661,7 @@
         "cache_read": "0.005",
         "currency": "USD",
         "input": "0.05",
-        "observed_at": "2026-12-30T03:27:39.378387495Z",
+        "observed_at": "2026-12-30T03:50:39.891797491Z",
         "output": "0.25",
         "unit": "per_1m_tokens",
         "usd": {
@@ -485,7 +681,7 @@
       "pricing": {
         "currency": "USD",
         "input": "1.35",
-        "observed_at": "2026-12-30T03:27:39.078201289Z",
+        "observed_at": "2026-12-30T03:50:39.041519886Z",
         "output": "5.4",
         "unit": "per_1m_tokens",
         "usd": {
@@ -505,7 +701,7 @@
         "cache_read": "0.2",
         "currency": "USD",
         "input": "2",
-        "observed_at": "2026-12-30T03:27:39.078393035Z",
+        "observed_at": "2026-12-30T03:50:39.041923178Z",
         "output": "8",
         "unit": "per_1m_tokens",
         "usd": {
@@ -525,7 +721,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.042",
-        "observed_at": "2026-12-30T03:27:39.07872922Z",
+        "observed_at": "2026-12-30T03:50:39.042663369Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.042"
@@ -542,7 +738,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.17",
-        "observed_at": "2026-12-30T03:27:39.079823867Z",
+        "observed_at": "2026-12-30T03:50:39.04584839Z",
         "output": "0.68",
         "unit": "per_1m_tokens",
         "usd": {
@@ -561,7 +757,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.17",
-        "observed_at": "2026-12-30T03:27:39.079682253Z",
+        "observed_at": "2026-12-30T03:50:39.045336015Z",
         "output": "0.68",
         "unit": "per_1m_tokens",
         "usd": {
@@ -580,7 +776,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.13",
-        "observed_at": "2026-12-30T03:27:39.079049846Z",
+        "observed_at": "2026-12-30T03:50:39.043388201Z",
         "output": "0.52",
         "unit": "per_1m_tokens",
         "usd": {
@@ -599,7 +795,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.13",
-        "observed_at": "2026-12-30T03:27:39.078896458Z",
+        "observed_at": "2026-12-30T03:50:39.043046093Z",
         "output": "0.52",
         "unit": "per_1m_tokens",
         "usd": {
@@ -618,7 +814,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.15",
-        "observed_at": "2026-12-30T03:27:39.079538132Z",
+        "observed_at": "2026-12-30T03:50:39.044819371Z",
         "output": "0.6",
         "unit": "per_1m_tokens",
         "usd": {
@@ -637,7 +833,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.15",
-        "observed_at": "2026-12-30T03:27:39.079379228Z",
+        "observed_at": "2026-12-30T03:50:39.044322113Z",
         "output": "0.6",
         "unit": "per_1m_tokens",
         "usd": {
@@ -656,7 +852,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.13",
-        "observed_at": "2026-12-30T03:27:39.079226817Z",
+        "observed_at": "2026-12-30T03:50:39.043807203Z",
         "output": "0.52",
         "unit": "per_1m_tokens",
         "usd": {
@@ -675,7 +871,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.16",
-        "observed_at": "2026-12-30T03:27:39.079983063Z",
+        "observed_at": "2026-12-30T03:50:39.046359885Z",
         "output": "0.64",
         "unit": "per_1m_tokens",
         "usd": {
@@ -693,9 +889,9 @@
       "legacy": false,
       "performance": {
         "aa_slug": "phi-4-mini",
-        "checked_at": "2026-12-30T03:27:49.726567208Z",
-        "first_answer_token_seconds": 4.67,
-        "first_token_seconds": 4.67,
+        "checked_at": "2026-12-30T03:50:55.190309412Z",
+        "first_answer_token_seconds": 4.66,
+        "first_token_seconds": 4.66,
         "methodology": "v3",
         "output_tps": 21,
         "source": "artificial-analysis",
@@ -707,7 +903,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.075",
-        "observed_at": "2026-12-30T03:27:39.080391177Z",
+        "observed_at": "2026-12-30T03:50:39.04744048Z",
         "output": "0.3",
         "unit": "per_1m_tokens",
         "usd": {
@@ -726,7 +922,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.075",
-        "observed_at": "2026-12-30T03:27:39.080538547Z",
+        "observed_at": "2026-12-30T03:50:39.04797116Z",
         "output": "0.3",
         "unit": "per_1m_tokens",
         "usd": {
@@ -745,7 +941,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.125",
-        "observed_at": "2026-12-30T03:27:39.080682851Z",
+        "observed_at": "2026-12-30T03:50:39.048457357Z",
         "output": "0.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -764,7 +960,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.125",
-        "observed_at": "2026-12-30T03:27:39.080869212Z",
+        "observed_at": "2026-12-30T03:50:39.0489948Z",
         "output": "0.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -774,10 +970,56 @@
       },
       "publisher": "microsoft",
       "source_id": "microsoft"
+    },
+    {
+      "aliases": [
+        "microsoft/VibeVoice-ASR-HF"
+      ],
+      "basis": "official",
+      "id": "VibeVoice-ASR-HF",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "extended": {
+          "deployment": "open_weights",
+          "hf_repo": "microsoft/VibeVoice-ASR-HF",
+          "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+          "note_en": "Open weights · Free self-hosted / local (no official cloud API)",
+          "repo_url": "https://huggingface.co/microsoft/VibeVoice-ASR-HF"
+        },
+        "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+        "observed_at": "2026-12-30T03:50:20.871255464Z",
+        "unit": "open_weights"
+      },
+      "publisher": "microsoft",
+      "source_id": "microsoft",
+      "source_registry": "huggingface-open",
+      "specs": {
+        "open_weights": true,
+        "sources": [
+          "open_weights"
+        ]
+      },
+      "speech_performance": {
+        "checked_at": "2026-12-30T03:50:54.923697506Z",
+        "hf_open_asr": {
+          "hf_model_id": "microsoft/VibeVoice-ASR-HF",
+          "hf_rank": 36,
+          "mode": "offline",
+          "wer_percent": 7.77
+        },
+        "mode": "offline",
+        "source": "hf-open-asr",
+        "sources": [
+          "hf-open-asr"
+        ],
+        "wer_percent": 7.77,
+        "wer_source": "hf-open-asr"
+      }
     }
   ],
   "schema_version": "1.0",
-  "total": 30,
+  "total": 36,
   "vendor": "microsoft",
   "vendor_name": "Microsoft / MAI \u0026 Azure Speech"
 }

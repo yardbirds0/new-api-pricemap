@@ -1,0 +1,127 @@
+{
+  "active_count": 3,
+  "exchange_rate": {
+    "base": "USD",
+    "quote": "CNY",
+    "rate": "6.6822",
+    "source": "open.er-api.com"
+  },
+  "generated_at": "2026-12-30T03:51:05Z",
+  "models": [
+    {
+      "aliases": [
+        "openbmb/MiniCPM5-15B-A2.5B"
+      ],
+      "basis": "official",
+      "id": "MiniCPM5-15B-A2.5B",
+      "legacy": false,
+      "performance": {
+        "aa_slug": "minicpm5-15b-a2-5b",
+        "checked_at": "2026-12-30T03:50:55.190309412Z",
+        "first_answer_token_seconds": 37.81,
+        "first_token_seconds": 4.83,
+        "methodology": "v3",
+        "output_tps": 97,
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis"
+        ]
+      },
+      "pricing": {
+        "extended": {
+          "deployment": "on_device",
+          "hf_likes": 1440,
+          "hf_repo": "openbmb/MiniCPM5-15B-A2.5B",
+          "license": "apache-2.0",
+          "note": "开源端侧本地模型 · 免费自部署（无官方云端 API）",
+          "note_en": "Open-weight on-device · Free local deployment (no official cloud API)",
+          "repo_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B"
+        },
+        "note": "开源端侧本地模型 · 免费自部署（无官方云端 API）",
+        "observed_at": "2026-12-30T03:50:19.854838668Z",
+        "unit": "open_weights"
+      },
+      "publisher": "openbmb",
+      "released_at": "2026-11-18",
+      "source_id": "openbmb",
+      "source_registry": "huggingface-open",
+      "specs": {
+        "open_weights": true,
+        "sources": [
+          "open_weights"
+        ]
+      }
+    },
+    {
+      "aliases": [
+        "openbmb/VoxCPM2"
+      ],
+      "basis": "official",
+      "id": "VoxCPM2",
+      "legacy": false,
+      "model_type": "tts",
+      "pricing": {
+        "extended": {
+          "deployment": "open_weights",
+          "hf_likes": 1443,
+          "hf_repo": "openbmb/VoxCPM2",
+          "languages_count": 30,
+          "license": "apache-2.0",
+          "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+          "note_en": "Open weights · Free self-hosted / local (no official cloud API)",
+          "repo_url": "https://huggingface.co/openbmb/VoxCPM2"
+        },
+        "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+        "observed_at": "2026-12-30T03:50:18.759567403Z",
+        "unit": "open_weights"
+      },
+      "publisher": "openbmb",
+      "released_at": "2026-04-03",
+      "source_id": "openbmb",
+      "source_registry": "huggingface-open",
+      "specs": {
+        "open_weights": true,
+        "sources": [
+          "open_weights"
+        ]
+      }
+    },
+    {
+      "aliases": [
+        "openbmb/VoxCPM-0.5B"
+      ],
+      "basis": "official",
+      "id": "VoxCPM-0.5B",
+      "legacy": false,
+      "model_type": "tts",
+      "pricing": {
+        "extended": {
+          "deployment": "open_weights",
+          "hf_likes": 652,
+          "hf_repo": "openbmb/VoxCPM-0.5B",
+          "license": "apache-2.0",
+          "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+          "note_en": "Open weights · Free self-hosted / local (no official cloud API)",
+          "repo_url": "https://huggingface.co/openbmb/VoxCPM-0.5B"
+        },
+        "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+        "observed_at": "2026-12-30T03:50:19.159529127Z",
+        "unit": "open_weights"
+      },
+      "publisher": "openbmb",
+      "released_at": "2025-09-16",
+      "source_id": "openbmb",
+      "source_registry": "huggingface-open",
+      "specs": {
+        "open_weights": true,
+        "sources": [
+          "open_weights"
+        ]
+      }
+    }
+  ],
+  "schema_version": "1.0",
+  "total": 3,
+  "vendor": "openbmb",
+  "vendor_name": "OpenBMB"
+}

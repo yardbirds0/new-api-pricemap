@@ -1,12 +1,12 @@
 {
-  "active_count": 3,
+  "active_count": 5,
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
     "rate": "6.6822",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-30T03:27:58Z",
+  "generated_at": "2026-12-30T03:51:05Z",
   "models": [
     {
       "basis": "official",
@@ -17,7 +17,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.014",
-        "observed_at": "2026-12-30T03:27:19.31227076Z",
+        "observed_at": "2026-12-30T03:50:24.833497632Z",
         "per_1m_chars": "14",
         "unit": "per_1k_chars",
         "usd": {
@@ -37,7 +37,7 @@
           "ttfa_ms": 159
         },
         "chars_per_second": 67.2,
-        "checked_at": "2026-12-30T03:27:49.573943378Z",
+        "checked_at": "2026-12-30T03:50:54.923697506Z",
         "elo": 1031,
         "elo_ci_lower": 1019,
         "elo_ci_upper": 1043,
@@ -54,6 +54,71 @@
       }
     },
     {
+      "aliases": [
+        "bosonai/higgs-tts-3-4b"
+      ],
+      "basis": "official",
+      "id": "higgs-tts-3-4b",
+      "legacy": false,
+      "model_type": "tts",
+      "pricing": {
+        "extended": {
+          "deployment": "open_weights",
+          "hf_likes": 926,
+          "hf_repo": "bosonai/higgs-tts-3-4b",
+          "languages_count": 90,
+          "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+          "note_en": "Open weights · Free self-hosted / local (no official cloud API)",
+          "repo_url": "https://huggingface.co/bosonai/higgs-tts-3-4b"
+        },
+        "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+        "observed_at": "2026-12-30T03:50:18.765534059Z",
+        "unit": "open_weights"
+      },
+      "publisher": "boson",
+      "released_at": "2026-06-04",
+      "source_id": "boson",
+      "source_registry": "huggingface-open",
+      "specs": {
+        "open_weights": true,
+        "sources": [
+          "open_weights"
+        ]
+      }
+    },
+    {
+      "aliases": [
+        "bosonai/higgs-tts-2-3b-base"
+      ],
+      "basis": "official",
+      "id": "higgs-tts-2-3b-base",
+      "legacy": false,
+      "model_type": "tts",
+      "pricing": {
+        "extended": {
+          "deployment": "open_weights",
+          "hf_likes": 688,
+          "hf_repo": "bosonai/higgs-tts-2-3b-base",
+          "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+          "note_en": "Open weights · Free self-hosted / local (no official cloud API)",
+          "repo_url": "https://huggingface.co/bosonai/higgs-tts-2-3b-base"
+        },
+        "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+        "observed_at": "2026-12-30T03:50:19.158725289Z",
+        "unit": "open_weights"
+      },
+      "publisher": "boson",
+      "released_at": "2025-07-01",
+      "source_id": "boson",
+      "source_registry": "huggingface-open",
+      "specs": {
+        "open_weights": true,
+        "sources": [
+          "open_weights"
+        ]
+      }
+    },
+    {
       "basis": "official",
       "display_name": "Higgs Realtime",
       "id": "higgs-realtime",
@@ -62,7 +127,7 @@
         "cache_read": "0.25",
         "currency": "USD",
         "input": "0.75",
-        "observed_at": "2026-12-30T03:27:19.312638729Z",
+        "observed_at": "2026-12-30T03:50:24.874316306Z",
         "output": "4.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -83,7 +148,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.014",
-        "observed_at": "2026-12-30T03:27:19.312482025Z",
+        "observed_at": "2026-12-30T03:50:24.872509524Z",
         "per_1m_chars": "14",
         "unit": "per_1k_chars",
         "usd": {
@@ -99,7 +164,7 @@
           "latency_type": "non-streaming",
           "ttfa_ms": 134
         },
-        "checked_at": "2026-12-30T03:27:49.573943378Z",
+        "checked_at": "2026-12-30T03:50:54.923697506Z",
         "latency_source": "cekura",
         "latency_type": "non-streaming",
         "source": "cekura",
@@ -111,7 +176,7 @@
     }
   ],
   "schema_version": "1.0",
-  "total": 3,
+  "total": 5,
   "vendor": "boson",
   "vendor_name": "Boson AI"
 }

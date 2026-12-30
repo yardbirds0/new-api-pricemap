@@ -1,13 +1,47 @@
 {
-  "active_count": 6,
+  "active_count": 8,
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
     "rate": "6.6822",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-30T03:27:58Z",
+  "generated_at": "2026-12-30T03:51:05Z",
   "models": [
+    {
+      "aliases": [
+        "inclusionAI/LLaDA3.0-Live"
+      ],
+      "basis": "official",
+      "id": "LLaDA3.0-Live",
+      "legacy": false,
+      "model_type": "tts",
+      "pricing": {
+        "extended": {
+          "deployment": "open_weights",
+          "hf_likes": 128,
+          "hf_repo": "inclusionAI/LLaDA3.0-Live",
+          "license": "apache-2.0",
+          "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+          "note_en": "Open weights · Free self-hosted / local (no official cloud API)",
+          "repo_url": "https://huggingface.co/inclusionAI/LLaDA3.0-Live",
+          "streaming": true
+        },
+        "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+        "observed_at": "2026-12-30T03:50:18.756931713Z",
+        "unit": "open_weights"
+      },
+      "publisher": "ant-ling",
+      "released_at": "2026-12-28",
+      "source_id": "ant-ling",
+      "source_registry": "huggingface-open",
+      "specs": {
+        "open_weights": true,
+        "sources": [
+          "open_weights"
+        ]
+      }
+    },
     {
       "basis": "official",
       "id": "Ling-3.2-air",
@@ -16,7 +50,7 @@
         "cache_read": "0.1",
         "currency": "CNY",
         "input": "0.5",
-        "observed_at": "2026-12-30T03:27:24.963848887Z",
+        "observed_at": "2026-12-30T03:50:37.225111214Z",
         "output": "1.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -53,7 +87,7 @@
       "legacy": false,
       "performance": {
         "aa_slug": "ling-3-2-flash",
-        "checked_at": "2026-12-30T03:27:49.726567208Z",
+        "checked_at": "2026-12-30T03:50:55.190309412Z",
         "first_answer_token_seconds": 38.4,
         "first_token_seconds": 2.62,
         "methodology": "v3",
@@ -67,7 +101,7 @@
         "cache_read": "0.4",
         "currency": "CNY",
         "input": "2",
-        "observed_at": "2026-12-30T03:27:24.963631306Z",
+        "observed_at": "2026-12-30T03:50:37.221678864Z",
         "output": "6",
         "unit": "per_1m_tokens",
         "usd": {
@@ -108,7 +142,7 @@
         "cache_read": "0.4",
         "currency": "CNY",
         "input": "2",
-        "observed_at": "2026-12-30T03:27:24.964095478Z",
+        "observed_at": "2026-12-30T03:50:37.31296062Z",
         "output": "6",
         "unit": "per_1m_tokens",
         "usd": {
@@ -136,6 +170,40 @@
           "openrouter"
         ],
         "structured_outputs": true
+      }
+    },
+    {
+      "aliases": [
+        "inclusionAI/Ming-3.0-tts-0.5B"
+      ],
+      "basis": "official",
+      "id": "Ming-3.0-tts-0.5B",
+      "legacy": false,
+      "model_type": "tts",
+      "pricing": {
+        "extended": {
+          "deployment": "open_weights",
+          "hf_likes": 278,
+          "hf_repo": "inclusionAI/Ming-3.0-tts-0.5B",
+          "languages_count": 7,
+          "license": "mit",
+          "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+          "note_en": "Open weights · Free self-hosted / local (no official cloud API)",
+          "repo_url": "https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B"
+        },
+        "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+        "observed_at": "2026-12-30T03:50:18.766105093Z",
+        "unit": "open_weights"
+      },
+      "publisher": "ant-ling",
+      "released_at": "2026-09-22",
+      "source_id": "ant-ling",
+      "source_registry": "huggingface-open",
+      "specs": {
+        "open_weights": true,
+        "sources": [
+          "open_weights"
+        ]
       }
     },
     {
@@ -186,7 +254,7 @@
       "legacy": false,
       "performance": {
         "aa_slug": "ling-3-0-flash",
-        "checked_at": "2026-12-30T03:27:49.726567208Z",
+        "checked_at": "2026-12-30T03:50:55.190309412Z",
         "first_answer_token_seconds": 4.64,
         "first_token_seconds": 1.29,
         "methodology": "v3",
@@ -239,11 +307,11 @@
       "legacy": false,
       "performance": {
         "aa_slug": "ling-3-3-flash",
-        "checked_at": "2026-12-30T03:27:49.726567208Z",
-        "first_answer_token_seconds": 8.49,
-        "first_token_seconds": 2.37,
+        "checked_at": "2026-12-30T03:50:55.190309412Z",
+        "first_answer_token_seconds": 8.3,
+        "first_token_seconds": 2.38,
         "methodology": "v3",
-        "output_tps": 205,
+        "output_tps": 204,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis",
@@ -254,7 +322,7 @@
         "cache_read": "0.22",
         "currency": "CNY",
         "input": "2.2",
-        "observed_at": "2026-12-30T03:27:24.963354754Z",
+        "observed_at": "2026-12-30T03:50:37.175995201Z",
         "output": "8.8",
         "unit": "per_1m_tokens",
         "usd": {
@@ -278,7 +346,7 @@
       "legacy": true,
       "performance": {
         "aa_slug": "ling-flash-2-0",
-        "checked_at": "2026-12-30T03:27:49.726567208Z",
+        "checked_at": "2026-12-30T03:50:55.190309412Z",
         "first_answer_token_seconds": 3.2,
         "first_token_seconds": 3.2,
         "methodology": "v3",
@@ -322,7 +390,7 @@
     }
   ],
   "schema_version": "1.0",
-  "total": 8,
+  "total": 10,
   "vendor": "ant-ling",
   "vendor_name": "蚂蚁百灵 / inclusionAI / Ling、Ming"
 }
