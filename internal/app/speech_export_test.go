@@ -7,6 +7,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"testing"
 )
@@ -354,6 +355,29 @@ func TestSpeechModelsOpenDataAndExcludedFromNewAPI(t *testing.T) {
 	}
 	if !strings.Contains(string(nfRaw), `href="/favicon.svg?v=1"`) {
 		t.Errorf("404.html missing project favicon link")
+	}
+
+	// Verify every vendor icon slug referenced by VENDOR_ICON_MAP exists as a non-empty SVG in site/icons/
+	appJSRaw, err := os.ReadFile(filepath.Join(outDir, "site", "app.js"))
+	if err != nil {
+		t.Fatalf("read site/app.js: %v", err)
+	}
+	reMapBlock := regexp.MustCompile(`(?s)const VENDOR_ICON_MAP = \{(.+?)\};`)
+	mapMatch := reMapBlock.FindSubmatch(appJSRaw)
+	if len(mapMatch) < 2 {
+		t.Fatalf("VENDOR_ICON_MAP block not found in site/app.js")
+	}
+	rePair := regexp.MustCompile(`"([^"]+)"\s*:\s*"([^"]+)"`)
+	pairs := rePair.FindAllSubmatch(mapMatch[1], -1)
+	if len(pairs) < 100 {
+		t.Fatalf("expected >= 100 VENDOR_ICON_MAP entries, got %d", len(pairs))
+	}
+	for _, p := range pairs {
+		slug := string(p[2])
+		info, sErr := os.Stat(filepath.Join(outDir, "site", "icons", slug+".svg"))
+		if sErr != nil || info.Size() < 50 {
+			t.Errorf("VENDOR_ICON_MAP entry %q -> %q missing or empty SVG: %v", string(p[1]), slug, sErr)
+		}
 	}
 }
 
