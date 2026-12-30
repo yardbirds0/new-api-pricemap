@@ -3,10 +3,10 @@
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.6916",
+    "rate": "6.6822",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-29T02:33:21Z",
+  "generated_at": "2026-12-30T00:53:44Z",
   "models": [
     {
       "basis": "official",
@@ -14,8 +14,8 @@
       "legacy": false,
       "performance": {
         "aa_slug": "step-5",
-        "checked_at": "2026-12-29T02:33:11.603754831Z",
-        "first_answer_token_seconds": 25.96,
+        "checked_at": "2026-12-30T00:53:26.515676444Z",
+        "first_answer_token_seconds": 28.58,
         "first_token_seconds": 0.76,
         "methodology": "v3",
         "output_tps": 164,
@@ -29,13 +29,13 @@
         "cache_read": "0.7",
         "currency": "CNY",
         "input": "7",
-        "observed_at": "2026-12-29T02:32:22.680835534Z",
+        "observed_at": "2026-12-30T00:52:49.425921772Z",
         "output": "20",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.104609",
-          "input": "1.046088",
-          "output": "2.988822"
+          "cache_read": "0.104756",
+          "input": "1.047559",
+          "output": "2.993026"
         }
       },
       "publisher": "stepfun",
@@ -70,12 +70,12 @@
       "pricing": {
         "currency": "CNY",
         "input": "95",
-        "observed_at": "2026-12-29T02:32:22.683725866Z",
+        "observed_at": "2026-12-30T00:52:49.428400104Z",
         "per_1m_chars": "95",
         "unit": "per_1m_chars",
         "usd": {
-          "input": "14.196904",
-          "per_1m_chars": "14.196904"
+          "input": "14.216875",
+          "per_1m_chars": "14.216875"
         }
       },
       "publisher": "stepfun",
@@ -84,15 +84,15 @@
       "speech_performance": {
         "aa_name": "StepAudio 3 TTS, StepFun",
         "aa_slug": "stepfun_stepaudio-3-tts",
-        "chars_per_second": 84.1,
-        "checked_at": "2026-12-29T02:33:11.417238049Z",
-        "elo": 1310.9,
-        "elo_ci_lower": 1296.9,
-        "elo_ci_upper": 1324.9,
+        "chars_per_second": 82.4,
+        "checked_at": "2026-12-30T00:53:26.397221011Z",
+        "elo": 1310.7,
+        "elo_ci_lower": 1296.7,
+        "elo_ci_upper": 1324.7,
         "elo_source": "artificial-analysis",
-        "energy_onset_offset_ms": 189,
-        "first_audio_chunk_ms": 1221.4,
-        "generation_time_seconds": 4.84,
+        "energy_onset_offset_ms": 183.5,
+        "first_audio_chunk_ms": 1231.4,
+        "generation_time_seconds": 5.07,
         "latency_source": "artificial-analysis",
         "progressive_audio": false,
         "sample_count": 60,
@@ -100,8 +100,8 @@
         "sources": [
           "artificial-analysis"
         ],
-        "ttfa_ms": 1393.4,
-        "ttfa_p90_ms": 3980.6
+        "ttfa_ms": 1404.2,
+        "ttfa_p90_ms": 3997.4
       }
     },
     {
@@ -110,11 +110,11 @@
       "legacy": false,
       "performance": {
         "aa_slug": "step-5-preview",
-        "checked_at": "2026-12-29T02:33:11.603754831Z",
-        "first_answer_token_seconds": 27.72,
+        "checked_at": "2026-12-30T00:53:26.515676444Z",
+        "first_answer_token_seconds": 31.3,
         "first_token_seconds": 0.76,
         "methodology": "v3",
-        "output_tps": 170,
+        "output_tps": 173,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis"
@@ -124,13 +124,13 @@
         "cache_read": "0.7",
         "currency": "CNY",
         "input": "7",
-        "observed_at": "2026-12-29T02:32:22.681309057Z",
+        "observed_at": "2026-12-30T00:52:49.426315923Z",
         "output": "20",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.104609",
-          "input": "1.046088",
-          "output": "2.988822"
+          "cache_read": "0.104756",
+          "input": "1.047559",
+          "output": "2.993026"
         }
       },
       "publisher": "stepfun",
@@ -171,12 +171,12 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.35",
-        "observed_at": "2026-12-29T02:32:22.684067077Z",
+        "observed_at": "2026-12-30T00:52:49.428698874Z",
         "per_hour": "0.35",
         "unit": "per_hour",
         "usd": {
-          "input": "0.052304",
-          "per_hour": "0.052304"
+          "input": "0.052378",
+          "per_hour": "0.052378"
         }
       },
       "publisher": "stepfun",
@@ -184,14 +184,14 @@
       "source_id": "stepfun",
       "speech_performance": {
         "aa_name": "StepAudio 3 ASR, StepFun",
-        "checked_at": "2026-12-29T02:33:11.417238049Z",
+        "checked_at": "2026-12-30T00:53:26.397221011Z",
         "latency_source": "artificial-analysis",
         "mode": "offline",
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis"
         ],
-        "speed_factor": 80.3,
+        "speed_factor": 79.7,
         "wer_percent": 2.46,
         "wer_source": "artificial-analysis"
       }
@@ -204,12 +204,12 @@
       "pricing": {
         "currency": "CNY",
         "input": "580",
-        "observed_at": "2026-12-29T02:32:22.686319454Z",
+        "observed_at": "2026-12-30T00:52:49.43095568Z",
         "per_1m_chars": "580",
         "unit": "per_1m_chars",
         "usd": {
-          "input": "86.675832",
-          "per_1m_chars": "86.675832"
+          "input": "86.797761",
+          "per_1m_chars": "86.797761"
         }
       },
       "publisher": "stepfun",
@@ -218,15 +218,15 @@
       "speech_performance": {
         "aa_name": "StepAudio 2.5 TTS (Aug 2026), StepFun",
         "aa_slug": "stepfun_st260826",
-        "chars_per_second": 40.2,
-        "checked_at": "2026-12-29T02:33:11.417238049Z",
-        "elo": 1218.7,
-        "elo_ci_lower": 1207.7,
-        "elo_ci_upper": 1229.7,
+        "chars_per_second": 41.1,
+        "checked_at": "2026-12-30T00:53:26.397221011Z",
+        "elo": 1218.5,
+        "elo_ci_lower": 1207.5,
+        "elo_ci_upper": 1229.5,
         "elo_source": "artificial-analysis",
-        "energy_onset_offset_ms": 230,
+        "energy_onset_offset_ms": 240,
         "first_audio_chunk_ms": 2941.9,
-        "generation_time_seconds": 2.43,
+        "generation_time_seconds": 2.44,
         "latency_source": "artificial-analysis",
         "progressive_audio": false,
         "sample_count": 60,
@@ -244,11 +244,11 @@
       "legacy": false,
       "performance": {
         "aa_slug": "step-3-7-flash",
-        "checked_at": "2026-12-29T02:33:11.603754831Z",
-        "first_answer_token_seconds": 15.36,
-        "first_token_seconds": 2.26,
+        "checked_at": "2026-12-30T00:53:26.515676444Z",
+        "first_answer_token_seconds": 13.56,
+        "first_token_seconds": 2.1,
         "methodology": "v3",
-        "output_tps": 162,
+        "output_tps": 166,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis"
@@ -258,13 +258,13 @@
         "cache_read": "0.27",
         "currency": "CNY",
         "input": "1.35",
-        "observed_at": "2026-12-29T02:32:22.681801986Z",
+        "observed_at": "2026-12-30T00:52:49.426676694Z",
         "output": "8.1",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.040349",
-          "input": "0.201745",
-          "output": "1.210473"
+          "cache_read": "0.040406",
+          "input": "0.202029",
+          "output": "1.212176"
         }
       },
       "publisher": "stepfun",
@@ -302,13 +302,13 @@
         "cache_read": "2",
         "currency": "CNY",
         "input": "10",
-        "observed_at": "2026-12-29T02:32:22.685924018Z",
+        "observed_at": "2026-12-30T00:52:49.4305891Z",
         "output": "105",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.298882",
-          "input": "1.494411",
-          "output": "15.691314"
+          "cache_read": "0.299303",
+          "input": "1.496513",
+          "output": "15.713388"
         }
       },
       "publisher": "stepfun",
@@ -323,13 +323,13 @@
         "cache_read": "3",
         "currency": "CNY",
         "input": "13",
-        "observed_at": "2026-12-29T02:32:22.685139493Z",
+        "observed_at": "2026-12-30T00:52:49.429760649Z",
         "output": "32",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.448323",
-          "input": "1.942734",
-          "output": "4.782115"
+          "cache_read": "0.448954",
+          "input": "1.945467",
+          "output": "4.788842"
         }
       },
       "publisher": "stepfun",
@@ -344,13 +344,13 @@
         "cache_read": "3",
         "currency": "CNY",
         "input": "13",
-        "observed_at": "2026-12-29T02:32:22.684838035Z",
+        "observed_at": "2026-12-30T00:52:49.429521296Z",
         "output": "90",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.448323",
-          "input": "1.942734",
-          "output": "13.449698"
+          "cache_read": "0.448954",
+          "input": "1.945467",
+          "output": "13.468618"
         }
       },
       "publisher": "stepfun",
@@ -363,11 +363,11 @@
       "legacy": false,
       "performance": {
         "aa_slug": "step-3-5-flash",
-        "checked_at": "2026-12-29T02:33:11.603754831Z",
-        "first_answer_token_seconds": 19.61,
-        "first_token_seconds": 3.8,
+        "checked_at": "2026-12-30T00:53:26.515676444Z",
+        "first_answer_token_seconds": 21.28,
+        "first_token_seconds": 3.82,
         "methodology": "v3",
-        "output_tps": 107,
+        "output_tps": 115,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis"
@@ -377,13 +377,13 @@
         "cache_read": "0.14",
         "currency": "CNY",
         "input": "0.7",
-        "observed_at": "2026-12-29T02:32:22.682709318Z",
+        "observed_at": "2026-12-30T00:52:49.427408883Z",
         "output": "2.1",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.020922",
-          "input": "0.104609",
-          "output": "0.313826"
+          "cache_read": "0.020951",
+          "input": "0.104756",
+          "output": "0.314268"
         }
       },
       "publisher": "stepfun",
@@ -417,12 +417,12 @@
       "pricing": {
         "currency": "CNY",
         "input": "280",
-        "observed_at": "2026-12-29T02:32:22.686659386Z",
+        "observed_at": "2026-12-30T00:52:49.431234761Z",
         "per_1m_chars": "280",
         "unit": "per_1m_chars",
         "usd": {
-          "input": "41.843505",
-          "per_1m_chars": "41.843505"
+          "input": "41.902367",
+          "per_1m_chars": "41.902367"
         }
       },
       "publisher": "stepfun",
@@ -431,24 +431,24 @@
       "speech_performance": {
         "aa_name": "Step TTS 2 (Mar 2026)",
         "aa_slug": "step-tts-2-mar-2026",
-        "chars_per_second": 35.8,
-        "checked_at": "2026-12-29T02:33:11.417238049Z",
-        "elo": 1138.6,
-        "elo_ci_lower": 1128.6,
-        "elo_ci_upper": 1148.6,
+        "chars_per_second": 36,
+        "checked_at": "2026-12-30T00:53:26.397221011Z",
+        "elo": 1138.8,
+        "elo_ci_lower": 1128.8,
+        "elo_ci_upper": 1148.8,
         "elo_source": "artificial-analysis",
-        "energy_onset_offset_ms": 44.5,
+        "energy_onset_offset_ms": 43,
         "first_audio_chunk_ms": 3970.1,
-        "generation_time_seconds": 2.45,
+        "generation_time_seconds": 2.49,
         "latency_source": "artificial-analysis",
         "progressive_audio": false,
-        "sample_count": 72,
+        "sample_count": 60,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis"
         ],
         "ttfa_ms": 4020.6,
-        "ttfa_p90_ms": 13851.2
+        "ttfa_p90_ms": 15797.2
       }
     },
     {
@@ -457,11 +457,11 @@
       "legacy": false,
       "performance": {
         "aa_slug": "step-3-5-flash-0202",
-        "checked_at": "2026-12-29T02:33:11.603754831Z",
-        "first_answer_token_seconds": 19.61,
-        "first_token_seconds": 3.94,
+        "checked_at": "2026-12-30T00:53:26.515676444Z",
+        "first_answer_token_seconds": 22.99,
+        "first_token_seconds": 3.83,
         "methodology": "v3",
-        "output_tps": 112,
+        "output_tps": 118,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis"
@@ -471,13 +471,13 @@
         "cache_read": "0.14",
         "currency": "CNY",
         "input": "0.7",
-        "observed_at": "2026-12-29T02:32:22.682308371Z",
+        "observed_at": "2026-12-30T00:52:49.427045207Z",
         "output": "2.1",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.020922",
-          "input": "0.104609",
-          "output": "0.313826"
+          "cache_read": "0.020951",
+          "input": "0.104756",
+          "output": "0.314268"
         }
       },
       "publisher": "stepfun",
@@ -511,13 +511,13 @@
         "cache_read": "2",
         "currency": "CNY",
         "input": "10",
-        "observed_at": "2026-12-29T02:32:22.685628149Z",
+        "observed_at": "2026-12-30T00:52:49.430298531Z",
         "output": "70",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.298882",
-          "input": "1.494411",
-          "output": "10.460876"
+          "cache_read": "0.299303",
+          "input": "1.496513",
+          "output": "10.475592"
         }
       },
       "publisher": "stepfun",
@@ -532,13 +532,13 @@
         "cache_read": "5",
         "currency": "CNY",
         "input": "25",
-        "observed_at": "2026-12-29T02:32:22.685409743Z",
+        "observed_at": "2026-12-30T00:52:49.430021243Z",
         "output": "60",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.747205",
-          "input": "3.736027",
-          "output": "8.966465"
+          "cache_read": "0.748257",
+          "input": "3.741283",
+          "output": "8.979079"
         }
       },
       "publisher": "stepfun",
@@ -553,13 +553,13 @@
         "cache_read": "0.5",
         "currency": "CNY",
         "input": "2.5",
-        "observed_at": "2026-12-29T02:32:22.683013754Z",
+        "observed_at": "2026-12-30T00:52:49.427697439Z",
         "output": "8",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.074721",
-          "input": "0.373603",
-          "output": "1.195529"
+          "cache_read": "0.074826",
+          "input": "0.374128",
+          "output": "1.19721"
         }
       },
       "publisher": "stepfun",
@@ -574,12 +574,12 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.9",
-        "observed_at": "2026-12-29T02:32:22.687998089Z",
+        "observed_at": "2026-12-30T00:52:49.432585361Z",
         "per_hour": "0.9",
         "unit": "per_hour",
         "usd": {
-          "input": "0.134497",
-          "per_hour": "0.134497"
+          "input": "0.134686",
+          "per_hour": "0.134686"
         }
       },
       "publisher": "stepfun",
@@ -593,12 +593,12 @@
       "pricing": {
         "currency": "CNY",
         "input": "2.2",
-        "observed_at": "2026-12-29T02:32:22.688249026Z",
+        "observed_at": "2026-12-30T00:52:49.432887016Z",
         "per_hour": "2.2",
         "unit": "per_hour",
         "usd": {
-          "input": "0.32877",
-          "per_hour": "0.32877"
+          "input": "0.329233",
+          "per_hour": "0.329233"
         }
       },
       "publisher": "stepfun",
@@ -612,12 +612,12 @@
       "pricing": {
         "currency": "CNY",
         "input": "5.5",
-        "observed_at": "2026-12-29T02:32:22.688488876Z",
+        "observed_at": "2026-12-30T00:52:49.433155872Z",
         "per_hour": "5.5",
         "unit": "per_hour",
         "usd": {
-          "input": "0.821926",
-          "per_hour": "0.821926"
+          "input": "0.823082",
+          "per_hour": "0.823082"
         }
       },
       "publisher": "stepfun",
@@ -631,12 +631,12 @@
       "pricing": {
         "currency": "CNY",
         "input": "90",
-        "observed_at": "2026-12-29T02:32:22.686902166Z",
+        "observed_at": "2026-12-30T00:52:49.431495425Z",
         "per_1m_chars": "90",
         "unit": "per_1m_chars",
         "usd": {
-          "input": "13.449698",
-          "per_1m_chars": "13.449698"
+          "input": "13.468618",
+          "per_1m_chars": "13.468618"
         }
       },
       "publisher": "stepfun",
@@ -650,12 +650,12 @@
       "pricing": {
         "currency": "CNY",
         "input": "2",
-        "observed_at": "2026-12-29T02:32:22.687736365Z",
+        "observed_at": "2026-12-30T00:52:49.432339769Z",
         "per_hour": "2",
         "unit": "per_hour",
         "usd": {
-          "input": "0.298882",
-          "per_hour": "0.298882"
+          "input": "0.299303",
+          "per_hour": "0.299303"
         }
       },
       "publisher": "stepfun",
@@ -669,12 +669,12 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.45",
-        "observed_at": "2026-12-29T02:32:22.687202763Z",
+        "observed_at": "2026-12-30T00:52:49.431792593Z",
         "per_hour": "0.45",
         "unit": "per_hour",
         "usd": {
-          "input": "0.067248",
-          "per_hour": "0.067248"
+          "input": "0.067343",
+          "per_hour": "0.067343"
         }
       },
       "publisher": "stepfun",
@@ -688,19 +688,19 @@
       "pricing": {
         "currency": "CNY",
         "input": "4.2",
-        "observed_at": "2026-12-29T02:32:22.687492483Z",
+        "observed_at": "2026-12-30T00:52:49.432101759Z",
         "per_hour": "4.2",
         "unit": "per_hour",
         "usd": {
-          "input": "0.627653",
-          "per_hour": "0.627653"
+          "input": "0.628536",
+          "per_hour": "0.628536"
         }
       },
       "publisher": "stepfun",
       "source_id": "stepfun",
       "speech_performance": {
         "aa_name": "StepAudio 2.5 ASR Stream, StepFun",
-        "checked_at": "2026-12-29T02:33:11.417238049Z",
+        "checked_at": "2026-12-30T00:53:26.397221011Z",
         "final_latency_ms": 285.3,
         "latency_source": "artificial-analysis",
         "mode": "streaming",
@@ -721,12 +721,12 @@
       "pricing": {
         "currency": "CNY",
         "input": "7.5",
-        "observed_at": "2026-12-29T02:32:22.684315243Z",
+        "observed_at": "2026-12-30T00:52:49.428993929Z",
         "per_hour": "7.5",
         "unit": "per_hour",
         "usd": {
-          "input": "1.120808",
-          "per_hour": "1.120808"
+          "input": "1.122385",
+          "per_hour": "1.122385"
         }
       },
       "publisher": "stepfun",
@@ -740,13 +740,13 @@
         "cache_read": "0.7",
         "currency": "CNY",
         "input": "2.7",
-        "observed_at": "2026-12-29T02:32:22.684566945Z",
+        "observed_at": "2026-12-30T00:52:49.429256877Z",
         "output": "22",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.104609",
-          "input": "0.403491",
-          "output": "3.287704"
+          "cache_read": "0.104756",
+          "input": "0.404059",
+          "output": "3.292329"
         }
       },
       "publisher": "stepfun",
@@ -763,8 +763,8 @@
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.149441",
-          "output": "0.298882"
+          "input": "0.149651",
+          "output": "0.299303"
         }
       },
       "publisher": "stepfun",
@@ -782,8 +782,8 @@
         "output": "120",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "5.678761",
-          "output": "17.932931"
+          "input": "5.68675",
+          "output": "17.958157"
         }
       },
       "publisher": "stepfun",
@@ -801,8 +801,8 @@
         "output": "200",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "5.977644",
-          "output": "29.888218"
+          "input": "5.986052",
+          "output": "29.930262"
         }
       },
       "publisher": "stepfun",
@@ -820,8 +820,8 @@
         "output": "300",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "14.196904",
-          "output": "44.832327"
+          "input": "14.216875",
+          "output": "44.895394"
         }
       },
       "publisher": "stepfun",
@@ -839,8 +839,8 @@
         "output": "70",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "2.241616",
-          "output": "10.460876"
+          "input": "2.24477",
+          "output": "10.475592"
         }
       },
       "publisher": "stepfun",
@@ -858,8 +858,8 @@
         "output": "20",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.747205",
-          "output": "2.988822"
+          "input": "0.748257",
+          "output": "2.993026"
         }
       },
       "publisher": "stepfun",

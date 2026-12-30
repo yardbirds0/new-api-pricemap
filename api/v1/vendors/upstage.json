@@ -3,10 +3,10 @@
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.6916",
+    "rate": "6.6822",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-29T02:33:21Z",
+  "generated_at": "2026-12-30T00:53:44Z",
   "models": [
     {
       "basis": "official",
@@ -15,11 +15,11 @@
       "legacy": false,
       "performance": {
         "aa_slug": "solar-mini-4-5",
-        "checked_at": "2026-12-29T02:33:11.603754831Z",
-        "first_answer_token_seconds": 18.58,
-        "first_token_seconds": 1.76,
+        "checked_at": "2026-12-30T00:53:26.515676444Z",
+        "first_answer_token_seconds": 25.25,
+        "first_token_seconds": 1.82,
         "methodology": "v3",
-        "output_tps": 310,
+        "output_tps": 281,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis",
@@ -30,7 +30,7 @@
         "cache_read": "0.01",
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-12-29T02:32:19.489187556Z",
+        "observed_at": "2026-12-30T00:52:45.879152909Z",
         "output": "0.4",
         "unit": "per_1m_tokens",
         "usd": {
@@ -67,26 +67,26 @@
       "id": "solar-mini-4",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-29T02:33:21.063637574Z",
-        "first_token_seconds": 0.568,
-        "latency_p90_seconds": 0.915,
+        "checked_at": "2026-12-30T00:53:43.539344084Z",
+        "first_token_seconds": 0.612,
+        "latency_p90_seconds": 0.916,
         "methodology": "rolling-30m",
         "or_slug": "upstage/solar-mini4",
-        "output_tps": 208,
+        "output_tps": 152,
         "provider_name": "Upstage",
         "provider_tag": "upstage/zdr",
         "source": "openrouter",
         "sources": [
           "openrouter"
         ],
-        "throughput_p90": 134.1,
+        "throughput_p90": 79,
         "uptime_30m": 100
       },
       "pricing": {
         "cache_read": "0.01",
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-12-29T02:32:19.490189839Z",
+        "observed_at": "2026-12-30T00:52:45.879512449Z",
         "output": "0.4",
         "unit": "per_1m_tokens",
         "usd": {
@@ -113,14 +113,14 @@
       "legacy": false,
       "performance": {
         "aa_slug": "solar-pro-4",
-        "checked_at": "2026-12-29T02:33:10.023875748Z",
+        "checked_at": "2026-12-30T00:53:25.217040281Z",
         "endpoint_error_rate": 0,
-        "first_answer_token_seconds": 20.069,
-        "first_token_seconds": 2.633,
+        "first_answer_token_seconds": 19.57,
+        "first_token_seconds": 2.649,
         "host_name": "Upstage",
         "host_slug": "upstage",
         "methodology": "v3-host",
-        "output_tps": 115.6,
+        "output_tps": 123.87,
         "source": "artificial-analysis-providers",
         "sources": [
           "artificial-analysis-providers"
@@ -130,7 +130,7 @@
         "cache_read": "0.06",
         "currency": "USD",
         "input": "0.3",
-        "observed_at": "2026-12-29T02:32:19.422881341Z",
+        "observed_at": "2026-12-30T00:52:45.839054063Z",
         "output": "1.2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -239,7 +239,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.02",
-        "observed_at": "2026-12-29T02:32:19.490716445Z",
+        "observed_at": "2026-12-30T00:52:45.880079318Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.02"
@@ -257,7 +257,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-12-29T02:32:19.490468964Z",
+        "observed_at": "2026-12-30T00:52:45.879812682Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.1"
