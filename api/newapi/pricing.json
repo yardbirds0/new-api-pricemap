@@ -2160,6 +2160,40 @@
       ]
     },
     {
+      "billing_expr": "tier(\"standard\", p * 0.5 + c * 1.5)",
+      "billing_mode": "tiered_expr",
+      "completion_ratio": 3,
+      "description": "Aya Expanse 32B",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "c4ai-aya-expanse-32b",
+      "model_price": 0,
+      "model_ratio": 0.25,
+      "owner_by": "cohere",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 0.5 + c * 1.5)",
+      "billing_mode": "tiered_expr",
+      "completion_ratio": 3,
+      "description": "Aya Expanse 8B",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "c4ai-aya-expanse-8b",
+      "model_price": 0,
+      "model_ratio": 0.25,
+      "owner_by": "cohere",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
       "billing_expr": "tier(\"standard\", p * 5 + c * 30 + cr * 0.5)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.1,
@@ -6585,6 +6619,22 @@
       ]
     },
     {
+      "billing_expr": "tier(\"standard\", p * 0.02 + c * 0)",
+      "billing_mode": "tiered_expr",
+      "completion_ratio": 0,
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "guardian-1-decider",
+      "model_price": 0,
+      "model_ratio": 0.01,
+      "owner_by": "perplexity",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
       "billing_expr": "tier(\"standard\", p * 0.224477 + c * 0.673431)",
       "billing_mode": "tiered_expr",
       "completion_ratio": 3,
@@ -6611,6 +6661,24 @@
       "model_price": 0,
       "model_ratio": 0.112238,
       "owner_by": "alibaba-qwen",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 0.75 + c * 4.5 + cr * 0.25)",
+      "billing_mode": "tiered_expr",
+      "cache_ratio": 0.333333,
+      "completion_ratio": 6,
+      "description": "Higgs Realtime",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "higgs-realtime",
+      "model_price": 0,
+      "model_ratio": 0.375,
+      "owner_by": "boson",
       "quota_type": 0,
       "supported_endpoint_types": [
         "openai"
@@ -7434,6 +7502,131 @@
       ]
     },
     {
+      "billing_expr": "tier(\"standard\", p * 0.2 + c * 1.2 + cr * 0.02)",
+      "billing_mode": "tiered_expr",
+      "cache_ratio": 0.1,
+      "completion_ratio": 6,
+      "description": "MAI-Code-1.1-Flash",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "mai-code-1.1-flash",
+      "model_price": 0,
+      "model_ratio": 0.1,
+      "owner_by": "microsoft",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 0.05 + c * 0.25 + cr * 0.005)",
+      "billing_mode": "tiered_expr",
+      "cache_ratio": 0.1,
+      "completion_ratio": 5,
+      "description": "MAI-Code-2-Flash",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "mai-code-2-flash",
+      "model_price": 0,
+      "model_ratio": 0.025,
+      "owner_by": "microsoft",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 0.6 + c * 3.5 + cr * 0.06)",
+      "billing_mode": "tiered_expr",
+      "cache_ratio": 0.1,
+      "completion_ratio": 5.833333,
+      "description": "MAI-Cyber-1 Flash",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "mai-cyber-1-flash",
+      "model_price": 0,
+      "model_ratio": 0.3,
+      "owner_by": "microsoft",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 0.6 + c * 3.5 + cr * 0.06)",
+      "billing_mode": "tiered_expr",
+      "cache_ratio": 0.1,
+      "completion_ratio": 5.833333,
+      "description": "MAI-Cyber-1.1",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "mai-cyber-1.1",
+      "model_price": 0,
+      "model_ratio": 0.3,
+      "owner_by": "microsoft",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 0.05 + c * 0.25 + cr * 0.005)",
+      "billing_mode": "tiered_expr",
+      "cache_ratio": 0.1,
+      "completion_ratio": 5,
+      "description": "MAI-Cyber-2-Flash",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "mai-cyber-2-flash",
+      "model_price": 0,
+      "model_ratio": 0.025,
+      "owner_by": "microsoft",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 1.35 + c * 5.4)",
+      "billing_mode": "tiered_expr",
+      "completion_ratio": 4,
+      "description": "MAI-DS-R1",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "mai-ds-r1",
+      "model_price": 0,
+      "model_ratio": 0.675,
+      "owner_by": "microsoft",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 2 + c * 8 + cr * 0.2)",
+      "billing_mode": "tiered_expr",
+      "cache_ratio": 0.1,
+      "completion_ratio": 4,
+      "description": "MAI-Thinking-1",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "mai-thinking-1",
+      "model_price": 0,
+      "model_ratio": 1,
+      "owner_by": "microsoft",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
       "billing_expr": "tier(\"standard\", p * 0.25 + c * 0.75 + cr * 0.025)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.1,
@@ -7536,6 +7729,23 @@
       "model_price": 0,
       "model_ratio": 0.1,
       "owner_by": "inception",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 0.042 + c * 0)",
+      "billing_mode": "tiered_expr",
+      "completion_ratio": 0,
+      "description": "Microsoft-Decision-1",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "microsoft-decision-1",
+      "model_price": 0,
+      "model_ratio": 0.021,
+      "owner_by": "microsoft",
       "quota_type": 0,
       "supported_endpoint_types": [
         "openai"
@@ -8378,6 +8588,227 @@
       "model_price": 0,
       "model_ratio": 1,
       "owner_by": "writer",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 0.17 + c * 0.68)",
+      "billing_mode": "tiered_expr",
+      "completion_ratio": 4,
+      "description": "Phi-3-medium-128k-instruct",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "phi-3-medium-128k-instruct",
+      "model_price": 0,
+      "model_ratio": 0.085,
+      "owner_by": "microsoft",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 0.17 + c * 0.68)",
+      "billing_mode": "tiered_expr",
+      "completion_ratio": 4,
+      "description": "Phi-3-medium-4k-instruct",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "phi-3-medium-4k-instruct",
+      "model_price": 0,
+      "model_ratio": 0.085,
+      "owner_by": "microsoft",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 0.13 + c * 0.52)",
+      "billing_mode": "tiered_expr",
+      "completion_ratio": 4,
+      "description": "Phi-3-mini-128k-instruct",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "phi-3-mini-128k-instruct",
+      "model_price": 0,
+      "model_ratio": 0.065,
+      "owner_by": "microsoft",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 0.13 + c * 0.52)",
+      "billing_mode": "tiered_expr",
+      "completion_ratio": 4,
+      "description": "Phi-3-mini-4k-instruct",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "phi-3-mini-4k-instruct",
+      "model_price": 0,
+      "model_ratio": 0.065,
+      "owner_by": "microsoft",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 0.15 + c * 0.6)",
+      "billing_mode": "tiered_expr",
+      "completion_ratio": 4,
+      "description": "Phi-3-small-128k-instruct",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "phi-3-small-128k-instruct",
+      "model_price": 0,
+      "model_ratio": 0.075,
+      "owner_by": "microsoft",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 0.15 + c * 0.6)",
+      "billing_mode": "tiered_expr",
+      "completion_ratio": 4,
+      "description": "Phi-3-small-8k-instruct",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "phi-3-small-8k-instruct",
+      "model_price": 0,
+      "model_ratio": 0.075,
+      "owner_by": "microsoft",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 0.13 + c * 0.52)",
+      "billing_mode": "tiered_expr",
+      "completion_ratio": 4,
+      "description": "Phi-3.5-mini-instruct",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "phi-3.5-mini-instruct",
+      "model_price": 0,
+      "model_ratio": 0.065,
+      "owner_by": "microsoft",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 0.16 + c * 0.64)",
+      "billing_mode": "tiered_expr",
+      "completion_ratio": 4,
+      "description": "Phi-3.5-MoE-instruct",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "phi-3.5-moe-instruct",
+      "model_price": 0,
+      "model_ratio": 0.08,
+      "owner_by": "microsoft",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 0.125 + c * 0.5)",
+      "billing_mode": "tiered_expr",
+      "completion_ratio": 4,
+      "description": "Phi-4",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "phi-4",
+      "model_price": 0,
+      "model_ratio": 0.0625,
+      "owner_by": "microsoft",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 0.075 + c * 0.3)",
+      "billing_mode": "tiered_expr",
+      "completion_ratio": 4,
+      "description": "Phi-4-mini",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "phi-4-mini",
+      "model_price": 0,
+      "model_ratio": 0.0375,
+      "owner_by": "microsoft",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 0.075 + c * 0.3)",
+      "billing_mode": "tiered_expr",
+      "completion_ratio": 4,
+      "description": "Phi-4-mini-reasoning",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "phi-4-mini-reasoning",
+      "model_price": 0,
+      "model_ratio": 0.0375,
+      "owner_by": "microsoft",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 0.125 + c * 0.5)",
+      "billing_mode": "tiered_expr",
+      "completion_ratio": 4,
+      "description": "Phi-4-reasoning",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "phi-4-reasoning",
+      "model_price": 0,
+      "model_ratio": 0.0625,
+      "owner_by": "microsoft",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 0.125 + c * 0.5)",
+      "billing_mode": "tiered_expr",
+      "completion_ratio": 4,
+      "description": "Phi-4-reasoning-plus",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "phi-4-reasoning-plus",
+      "model_price": 0,
+      "model_ratio": 0.0625,
+      "owner_by": "microsoft",
       "quota_type": 0,
       "supported_endpoint_types": [
         "openai"
@@ -10834,6 +11265,24 @@
       "model_price": 0,
       "model_ratio": 0.037413,
       "owner_by": "alibaba-qwen",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 0.3 + c * 0.72 + cr * 0.036)",
+      "billing_mode": "tiered_expr",
+      "cache_ratio": 0.12,
+      "completion_ratio": 2.4,
+      "description": "Toast 1",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "toast-1",
+      "model_price": 0,
+      "model_ratio": 0.15,
+      "owner_by": "mixedbread",
       "quota_type": 0,
       "supported_endpoint_types": [
         "openai"

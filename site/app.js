@@ -732,6 +732,21 @@
     "fish-audio": ["FA", 3],
     "groq": ["GQ", 4],
     "cartesia": ["CT", 1],
+    "microsoft": ["MS", 0],
+    "speechmatics": ["SM", 2],
+    "gladia": ["GL", 3],
+    "inworld": ["IW", 1],
+    "soniox": ["SX", 0],
+    "rime": ["RM", 4],
+    "gradium": ["GR", 2],
+    "smallest": ["SL", 3],
+    "revai": ["RV", 0],
+    "boson": ["BS", 1],
+    "sarvam": ["SV", 4],
+    "mixedbread": ["MB", 2],
+    "cerebras": ["CB", 4],
+    "parasail": ["PS", 0],
+    "cloudflare-workers-ai": ["CF", 4],
   };
 
   const state = {
@@ -1172,6 +1187,8 @@
 
   function currencySymbol(cur) {
     if (cur === "CNY") return "¥";
+    if (cur === "EUR") return "€";
+    if (cur === "INR") return "₹";
     if (cur === "USD") return "$";
     return cur ? `${cur} ` : "$";
   }

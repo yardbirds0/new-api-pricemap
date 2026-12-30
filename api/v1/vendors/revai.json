@@ -1,0 +1,70 @@
+{
+  "active_count": 2,
+  "exchange_rate": {
+    "base": "USD",
+    "quote": "CNY",
+    "rate": "6.6822",
+    "source": "open.er-api.com"
+  },
+  "generated_at": "2026-12-30T03:13:25Z",
+  "models": [
+    {
+      "basis": "official",
+      "display_name": "Rev AI Reverb",
+      "id": "reverb",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.2",
+        "observed_at": "2026-12-30T03:12:16.42600066Z",
+        "per_hour": "0.2",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.2",
+          "per_hour": "0.2"
+        }
+      },
+      "publisher": "revai",
+      "source_id": "revai",
+      "speech_performance": {
+        "aa_name": "RevAI Streaming",
+        "checked_at": "2026-12-30T03:13:12.147619587Z",
+        "final_latency_ms": 752.5,
+        "latency_source": "artificial-analysis",
+        "mode": "streaming",
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis"
+        ],
+        "streaming_wer_percent": 10.12,
+        "ttfp_ms": 180.2,
+        "wer_source": "artificial-analysis"
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "Rev AI Reverb Foreign Language",
+      "id": "reverb-foreign",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.3",
+        "observed_at": "2026-12-30T03:12:16.426224458Z",
+        "per_hour": "0.3",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.3",
+          "per_hour": "0.3"
+        }
+      },
+      "publisher": "revai",
+      "source_id": "revai"
+    }
+  ],
+  "schema_version": "1.0",
+  "total": 2,
+  "vendor": "revai",
+  "vendor_name": "Rev AI"
+}

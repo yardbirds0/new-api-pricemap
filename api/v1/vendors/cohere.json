@@ -1,12 +1,12 @@
 {
-  "active_count": 5,
+  "active_count": 7,
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
     "rate": "6.6822",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-30T00:53:44Z",
+  "generated_at": "2026-12-30T03:13:25Z",
   "models": [
     {
       "basis": "official",
@@ -14,24 +14,24 @@
       "id": "command-r-plus-08-2024",
       "legacy": false,
       "performance": {
-        "checked_at": "2026-12-30T00:53:43.539344084Z",
-        "first_token_seconds": 0.298,
-        "latency_p90_seconds": 0.33,
+        "checked_at": "2026-12-30T03:13:24.479266904Z",
+        "first_token_seconds": 0.332,
+        "latency_p90_seconds": 0.792,
         "methodology": "rolling-30m",
         "or_slug": "cohere/command-r-plus-08-2024",
-        "output_tps": 32,
+        "output_tps": 17,
         "provider_name": "Cohere",
         "provider_tag": "cohere",
         "source": "openrouter",
         "sources": [
           "openrouter"
         ],
-        "throughput_p90": 24
+        "throughput_p90": 15.4
       },
       "pricing": {
         "currency": "USD",
         "input": "2.5",
-        "observed_at": "2026-12-30T00:53:00.090242379Z",
+        "observed_at": "2026-12-30T03:12:18.949904327Z",
         "output": "10",
         "unit": "per_1m_tokens",
         "usd": {
@@ -72,7 +72,7 @@
       "pricing": {
         "currency": "USD",
         "input": "3",
-        "observed_at": "2026-12-30T00:53:00.027578419Z",
+        "observed_at": "2026-12-30T03:12:18.949678716Z",
         "output": "15",
         "unit": "per_1m_tokens",
         "usd": {
@@ -100,7 +100,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.5",
-        "observed_at": "2026-12-30T00:53:00.027214703Z",
+        "observed_at": "2026-12-30T03:12:18.949490352Z",
         "output": "1.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -128,7 +128,7 @@
       "pricing": {
         "currency": "USD",
         "input": "1",
-        "observed_at": "2026-12-30T00:53:00.026456236Z",
+        "observed_at": "2026-12-30T03:12:18.949068705Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -148,7 +148,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.3",
-        "observed_at": "2026-12-30T00:53:00.026855965Z",
+        "observed_at": "2026-12-30T03:12:18.949288277Z",
         "output": "0.6",
         "unit": "per_1m_tokens",
         "usd": {
@@ -167,6 +167,44 @@
           "official"
         ]
       }
+    },
+    {
+      "basis": "official",
+      "display_name": "Aya Expanse 32B",
+      "id": "c4ai-aya-expanse-32b",
+      "legacy": false,
+      "pricing": {
+        "currency": "USD",
+        "input": "0.5",
+        "observed_at": "2026-12-30T03:12:18.950262568Z",
+        "output": "1.5",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "0.5",
+          "output": "1.5"
+        }
+      },
+      "publisher": "cohere",
+      "source_id": "cohere"
+    },
+    {
+      "basis": "official",
+      "display_name": "Aya Expanse 8B",
+      "id": "c4ai-aya-expanse-8b",
+      "legacy": false,
+      "pricing": {
+        "currency": "USD",
+        "input": "0.5",
+        "observed_at": "2026-12-30T03:12:18.950094254Z",
+        "output": "1.5",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "0.5",
+          "output": "1.5"
+        }
+      },
+      "publisher": "cohere",
+      "source_id": "cohere"
     },
     {
       "basis": "official",
@@ -394,7 +432,7 @@
     }
   ],
   "schema_version": "1.0",
-  "total": 13,
+  "total": 15,
   "vendor": "cohere",
   "vendor_name": "Cohere / Command / Aya / Embed / Rerank"
 }

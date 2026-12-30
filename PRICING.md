@@ -1,8 +1,8 @@
 # PriceMap Open LLM Pricing & Specs
 
-- **Generated At (UTC)**: `2026-12-30T00:53:44Z`
+- **Generated At (UTC)**: `2026-12-30T03:13:25Z`
 - **Exchange Rate**: `1 USD = 6.6822 CNY`
-- **Active Official Models**: `591` across `36` vendors
+- **Active Official Models**: `683` across `49` vendors
 - **Machine-Readable JSON**: [`/api/v1/models.json`](./api/v1/models.json) · [`/api/v1/meta.json`](./api/v1/meta.json) · [`/api/v1/pricing.csv`](./api/v1/pricing.csv)
 
 > Token-billed models are priced per 1M tokens in decimal strings; TTS/ASR models with duration, character, or UTF-8 byte billing show their explicit unit. Missing fields indicate unknown/unreported (never zero).
@@ -43,19 +43,19 @@
 | `gpt-realtime-whisper` (ASR) | 2026-05-07 | $0.017 /min | — | — | 16K | 2K | TTFP 178.4ms / WER 4.68% |
 | `chat-latest` | 2026-05-05 | $5 | $30 | $0.5 | 400K | 128K | — |
 | `gpt-5.5` | 2026-04-24 | $5 | $30 | $0.5 | — | 128K | 85 tok/s |
-| `gpt-5.5-pro` | 2026-04-24 | $30 | $180 | — | — | 128K | 33 tok/s |
+| `gpt-5.5-pro` | 2026-04-24 | $30 | $180 | — | — | 128K | 14.5 tok/s |
 | `gpt-rosalind-discovery` | 2026-04-16 | $5 | $25 | $0.5 | — | — | — |
 | `gpt-5.4-mini` | 2026-03-17 | $0.75 | $4.5 | $0.075 | 400K | 128K | 139 tok/s |
 | `gpt-5.4-nano` | 2026-03-17 | $0.2 | $1.25 | $0.02 | 400K | 128K | 140 tok/s |
 | `gpt-5.4` | 2026-03-05 | $2.5 | $15 | $0.25 | — | 128K | 83 tok/s |
-| `gpt-5.4-pro` | 2026-03-05 | $30 | $180 | — | — | 128K | 4 tok/s |
+| `gpt-5.4-pro` | 2026-03-05 | $30 | $180 | — | — | 128K | 9.5 tok/s |
 | `gpt-5.3-codex` | 2026-02-24 | $1.75 | $14 | $0.175 | 400K | 128K | 109 tok/s |
 | `gpt-audio-1.5` | 2026-02-23 | $2.5 | $10 | — | 128K | 16.4K | — |
 | `gpt-realtime-1.5` | 2026-02-23 | $4 | $16 | $0.4 | 32K | 4.1K | — |
 | `gpt-4o-mini-transcribe` (ASR) | 2025-12-15 | $3 | $5 | — | 16K | 2K | WER 3.26% |
 | `gpt-4o-mini-tts` (TTS) | 2025-12-15 | $0.6 | $12 | — | — | — | TTFA 688ms |
 | `gpt-5.2` | 2025-12-10 | $1.75 | $14 | $0.175 | 400K | 128K | 73 tok/s |
-| `gpt-5.2-pro` | 2025-12-10 | $21 | $168 | — | 400K | 128K | — |
+| `gpt-5.2-pro` | 2025-12-10 | $21 | $168 | — | 400K | 128K | 23 tok/s |
 | `gpt-5.1` | 2025-11-13 | $1.25 | $10 | $0.125 | 400K | 128K | 74 tok/s |
 | `gpt-5-pro` | 2025-10-06 | $15 | $120 | — | 400K | 272K | — |
 | `gpt-audio-mini` | 2025-10-06 | $0.6 | $2.4 | — | 128K | 16.4K | — |
@@ -113,7 +113,7 @@
 | `claude-opus-4` | 2025-05-22 | $15 | $75 | $1.5 | — | — | — |
 | `claude-sonnet-4` | 2025-05-22 | $3 | $15 | $0.3 | — | — | — |
 
-## google-gemini (38)
+## google-gemini (48)
 
 | Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -140,12 +140,12 @@
 | `gemini-robotics-er-2-streaming-preview` | 2026-07-30 | $1 | $5 | — | — | — | — |
 | `gemini-3.5-flash-lite` | 2026-07-21 | $0.3 | $2.5 | $0.03 | — | 65.5K | 348 tok/s |
 | `gemini-3.6-flash` | 2026-07-21 | $0.75 | $3.75 | $0.075 | — | 65.5K | 175 tok/s |
-| `gemini-3.1-flash-lite` | 2026-05-07 | $0.25 | $1.5 | $0.025 | — | 65.5K | 324 tok/s |
+| `gemini-3.1-flash-lite` | 2026-05-07 | $0.25 | $1.5 | $0.025 | — | 65.5K | 159 tok/s |
 | `gemini-embedding-2` | 2026-04-22 | $0.2 | — | — | 8.2K | 1 | — |
 | `gemini-3.1-flash-tts-preview` (TTS) | 2026-04-15 | $1 | $20 | — | — | 16.4K | TTFA 1015.4ms / Elo 1222.3 |
 | `gemini-3.1-flash-live-preview` | 2026-03-26 | $0.75 | $4.5 | — | — | 65.5K | — |
 | `gemini-3.1-pro-preview` | 2026-02-19 | $2 | $12 | $0.2 | — | 65.5K | 124 tok/s |
-| `gemini-3.1-pro-preview-customtools` | 2026-02-19 | $2 | $12 | $0.2 | — | 65.5K | 57 tok/s |
+| `gemini-3.1-pro-preview-customtools` | 2026-02-19 | $2 | $12 | $0.2 | — | 65.5K | 78 tok/s |
 | `gemini-3-flash-preview` | 2025-12-17 | $0.5 | $3 | $0.05 | — | 65.5K | 171 tok/s |
 | `gemini-2.5-flash-native-audio-preview-12-2025` | 2025-12-12 | $0.5 | $2 | — | — | 8.2K | — |
 | `gemini-2.5-flash-lite` | 2025-07-22 | $0.1 | $0.4 | $0.01 | — | 65.5K | 338 tok/s |
@@ -154,7 +154,17 @@
 | `gemini-2.5-pro` | 2025-06-05 | $1.25 | $10 | $0.125 | — | 65.5K | 118 tok/s |
 | `gemini-2.5-flash-preview-tts` (TTS) | 2025-05-20 | $0.5 | $10 | — | — | 16.4K | TTFA 3934.7ms / Elo 1077.3 |
 | `gemini-2.5-pro-preview-tts` (TTS) | 2025-05-20 | $1 | $20 | — | — | 16.4K | TTFA 11906.4ms / Elo 1040.5 |
+| `chirp-3-hd` (TTS) | 2025-03-12 | $30 /1M chars | — | — | — | — | TTFA 1756.3ms / Elo 1063.9 / WER 1.45% |
+| `chirp-3` (ASR) | — | $0.016 /min | — | — | — | — | TTFP 1204ms / WER 4.86% |
+| `chirp-3-batch` (ASR) | — | $0.003 /min | — | — | — | — | — |
+| `chirp-3-instant-custom-voice` (TTS) | — | $60 /1M chars | — | — | — | — | — |
 | `gemini-3.8-live-extended-thinking` | — | $0.75 | $4.5 | — | — | 65.5K | — |
+| `google-cloud-stt-medical` (ASR) | — | $0.078 /min | — | — | — | — | — |
+| `google-cloud-tts-neural2` (TTS) | — | $16 /1M chars | — | — | — | — | — |
+| `google-cloud-tts-polyglot` (TTS) | — | $16 /1M chars | — | — | — | — | — |
+| `google-cloud-tts-standard` (TTS) | — | $4 /1M chars | — | — | — | — | — |
+| `google-cloud-tts-studio` (TTS) | — | $160 /1M chars | — | — | — | — | — |
+| `google-cloud-tts-wavenet` (TTS) | — | $4 /1M chars | — | — | — | — | — |
 
 ## deepseek (2)
 
@@ -175,7 +185,7 @@
 | `grok-build-0.1` | 2026-05 | $1 | $2 | $0.2 | 256K | 256K | — |
 | `grok-4.3` | 2026-04-30 | $1.25 | $2.5 | $0.2 | — | 900K | 82 tok/s |
 | `grok-4.20` | 2026-03-31 | $1.25 | $2.5 | $0.2 | — | — | 134 tok/s |
-| `grok-4.20-multi-agent` | 2026-03-31 | $1.25 | $2.5 | $0.2 | — | — | 511 tok/s |
+| `grok-4.20-multi-agent` | 2026-03-31 | $1.25 | $2.5 | $0.2 | — | — | 1090.5 tok/s |
 | `grok-tts` (TTS) | 2026-03-16 | $15 /1M chars | — | — | — | — | TTFA 261.2ms / Elo 1168.4 / WER 1.47% |
 | `grok-4.20-0309-non-reasoning` | 2026-03-09 | $1.25 | $2.5 | $0.2 | — | 30K | — |
 | `grok-4.20-0309-reasoning` | 2026-03-09 | $1.25 | $2.5 | $0.2 | — | 30K | — |
@@ -191,14 +201,14 @@
 | `qwen4-35b-a3b` | 2026-12-04 | ¥0.4 | ¥2.4 | — | — | 65.5K | 85 tok/s |
 | `qwen4-max` | 2026-11-16 | ¥10 | ¥30 | — | — | 131.1K | 87 tok/s |
 | `qwen-audio-3.1-tts-plus` (TTS) | 2026-10-21 | ¥1.4 /10K chars | — | — | — | — | Elo 1364.8 |
-| `qwen3.8-omni-flash` | 2026-09-18 | ¥0.8 | ¥2.7 | ¥0.1 | — | 131.1K | 57 tok/s |
+| `qwen3.8-omni-flash` | 2026-09-18 | ¥0.8 | ¥2.7 | ¥0.1 | — | 131.1K | 56 tok/s |
 | `qwen-audio-3.0-tts-plus` (TTS) | 2026-09-15 | ¥1.4 /10K chars | — | — | — | — | Elo 1266.9 |
-| `qwen3.8-max-0902` | 2026-09-02 | ¥12 | ¥36 | — | — | 131.1K | 82 tok/s |
-| `qwen3.8-flash` | 2026-08-26 | ¥0.8 | ¥2.7 | — | — | 128K | 58 tok/s |
+| `qwen3.8-max-0902` | 2026-09-02 | ¥12 | ¥36 | — | — | 131.1K | 79 tok/s |
+| `qwen3.8-flash` | 2026-08-26 | ¥0.8 | ¥2.7 | — | — | 128K | 68 tok/s |
 | `qwen3.8-27b` | 2026-08-14 | ¥3 | ¥12 | — | — | 235.9K | 64 tok/s |
 | `qwen3.8-2.4t-a95b` | 2026-08-12 | ¥12 | ¥36 | — | — | 900K | 42 tok/s |
 | `qwen3.8-max` | 2026-08-03 | ¥12 | ¥36 | — | — | 128K | 66 tok/s |
-| `qwen3.7-flash` | 2026-07-27 | ¥0.2 | ¥0.8 | — | — | 131.1K | 77 tok/s |
+| `qwen3.7-flash` | 2026-07-27 | ¥0.2 | ¥0.8 | — | — | 131.1K | 72 tok/s |
 | `qwen3.7-flash-2026-07-15` | 2026-07-15 | ¥0.2 | ¥0.8 | — | — | — | — |
 | `fun-asr-flash-2026-06-15` (ASR) | 2026-06-15 | ¥0.00022 /s | — | — | — | — | — |
 | `qwen3.7-max-2026-06-08` | 2026-06-08 | ¥12 | ¥36 | — | — | — | — |
@@ -210,7 +220,7 @@
 | `qwen3.7-max-2026-05-17` | 2026-05-17 | ¥12 | ¥36 | — | — | — | — |
 | `qwen3.6-27b` | 2026-04-27 | ¥3 | ¥18 | — | 262.1K | 32.8K | 58 tok/s |
 | `qwen3.6-35b-a3b` | 2026-04-27 | ¥1.8 | ¥10.8 | — | 256K | 65.5K | 87 tok/s |
-| `qwen3.6-flash` | 2026-04-27 | ¥1.2 | ¥7.2 | — | — | 65.5K | 82 tok/s |
+| `qwen3.6-flash` | 2026-04-27 | ¥1.2 | ¥7.2 | — | — | 65.5K | 93 tok/s |
 | `qwen3.5-plus-2026-04-20` | 2026-04-20 | ¥0.8 | ¥4.8 | — | — | — | — |
 | `qwen3.6-flash-2026-04-16` | 2026-04-16 | ¥1.2 | ¥7.2 | — | — | — | — |
 | `qwen3.6-plus` | 2026-04-02 | ¥2 | ¥12 | — | — | 65.5K | 46 tok/s |
@@ -247,7 +257,7 @@
 | `qwen3-asr-flash` (ASR) | 2025-08-20 | ¥0.00022 /s | — | — | — | — | — |
 | `qwen3-asr-flash-filetrans` (ASR) | 2025-08-20 | ¥0.00022 /s | — | — | — | — | — |
 | `qwen3-asr-flash-realtime` (ASR) | 2025-08-20 | ¥0.00033 /s | — | — | — | — | TTFP 341.1ms / WER 3.51% |
-| `qwen3-coder-flash` | 2025-08-20 | ¥1 | ¥4 | — | — | 65.5K | 61 tok/s |
+| `qwen3-coder-flash` | 2025-08-20 | ¥1 | ¥4 | — | — | 65.5K | 90 tok/s |
 | `qwen-flash` | 2025-07-28 | ¥0.15 | ¥1.5 | — | — | 32.8K | — |
 | `qwen-flash-2025-07-28` | 2025-07-28 | ¥0.15 | ¥1.5 | — | — | — | — |
 | `qwen3-coder-flash-2025-07-28` | 2025-07-28 | ¥1 | ¥4 | — | — | — | — |
@@ -264,7 +274,7 @@
 | `qwen-vl-ocr-2024-10-28` | 2024-10-28 | ¥5 | ¥5 | — | — | — | — |
 | `text-embedding-v3` | 2024-09-19 | ¥0.5 | — | — | — | — | — |
 | `qwen-long` | 2024-05-21 | ¥0.5 | ¥2 | — | — | — | — |
-| `qwen-plus` | 2024-01-07 | ¥0.8 | ¥2 | — | — | 32.8K | 83 tok/s |
+| `qwen-plus` | 2024-01-07 | ¥0.8 | ¥2 | — | — | 32.8K | 80 tok/s |
 | `text-embedding-v2` | 2023-11 | ¥0.7 | — | — | — | — | — |
 | `text-embedding-v1` | 2023-08 | ¥0.7 | — | — | — | — | — |
 | `cosyvoice-v2` (TTS) | — | ¥2 /10K chars | — | — | — | — | Elo 1380 |
@@ -320,13 +330,13 @@
 | Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `GLM-5.4` | 2026-11-23 | ¥8 | ¥28 | ¥2 | — | 128K | 96 tok/s |
-| `GLM-5.3-FlashX-Legal` | 2026-11-02 | ¥2 | ¥7 | ¥0.57 | — | 128K | 97 tok/s |
-| `GLM-5.3-FlashX` | 2026-09-18 | ¥2 | ¥7 | ¥0.57 | — | 128K | 107 tok/s |
+| `GLM-5.3-FlashX-Legal` | 2026-11-02 | ¥2 | ¥7 | ¥0.57 | — | 128K | 69 tok/s |
+| `GLM-5.3-FlashX` | 2026-09-18 | ¥2 | ¥7 | ¥0.57 | — | 128K | 78 tok/s |
 | `GLM-5.3-Flash` | 2026-08-26 | ¥0.8 | ¥2.8 | ¥0.23 | — | 128K | 61 tok/s |
 | `GLM-5.3` | 2026-08-18 | ¥8 | ¥28 | ¥2 | — | 128K | 72 tok/s |
 | `GLM-5.2` | 2026-06-16 | ¥8 | ¥28 | ¥2 | — | 128K | 216 tok/s |
 | `GLM-5.1` | 2026-04-07 | ¥6 | ¥24 | ¥1.3 | 200K | 128K | 109 tok/s |
-| `GLM-5V-Turbo` | 2026-04-01 | ¥5 | ¥22 | ¥1.2 | 200K | 128K | 46 tok/s |
+| `GLM-5V-Turbo` | 2026-04-01 | ¥5 | ¥22 | ¥1.2 | 200K | 128K | 37 tok/s |
 | `GLM-5-Turbo` | 2026-03-15 | ¥5 | ¥22 | ¥1.2 | 200K | 128K | — |
 | `GLM-5` | 2026-02-11 | ¥4 | ¥18 | ¥1 | 200K | 128K | 97 tok/s |
 | `GLM-OCR` | 2026-02-03 | ¥0.2 | ¥0.2 | — | — | — | — |
@@ -335,7 +345,7 @@
 | `GLM-4.7` | 2025-12-22 | ¥2 | ¥8 | ¥0.4 | 200K | 128K | 90 tok/s |
 | `GLM-TTS` (TTS) | 2025-12-11 | ¥2 /10K chars | — | — | — | — | — |
 | `GLM-ASR-2512` (ASR) | 2025-12-10 | ¥16 | — | — | — | — | — |
-| `GLM-4.6V` | 2025-12-08 | ¥1 | ¥3 | ¥0.2 | 128K | 32K | 59 tok/s |
+| `GLM-4.6V` | 2025-12-08 | ¥1 | ¥3 | ¥0.2 | 128K | 32K | 47 tok/s |
 | `GLM-4.6V-Flash` | 2025-12-08 | ¥0 | ¥0 | ¥0 | 128K | 32K | — |
 | `GLM-4.6V-FlashX` | 2025-12-08 | ¥0.15 | ¥1.5 | ¥0.03 | — | — | — |
 | `GLM-4.5V` | 2025-08-11 | ¥2 | ¥6 | ¥0.4 | 65.5K | 16.4K | — |
@@ -392,10 +402,11 @@
 | `asr-1.0` (ASR) | — | ¥2.5 /hr | — | — | — | — | — |
 | `MiniMax-M4-Highspeed` | — | ¥10 | ¥40 | ¥0.6 | — | — | — |
 
-## bytedance-ark (17)
+## bytedance-ark (18)
 
 | Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| `doubao-seed-asr-2-5-streaming` (ASR) | 2026-12-24 | ¥1 /hr | — | — | — | — | 28.1x / WER 1.59% |
 | `doubao-seed-2.1-lite` | 2026-06-23 | ¥0.8 | ¥2.7 | ¥0.16 | — | — | — |
 | `doubao-seed-2.1-pro` | 2026-06-23 | ¥6 | ¥30 | ¥1.2 | — | — | — |
 | `doubao-seed-2.1-turbo` | 2026-06-23 | ¥3 | ¥15 | ¥0.6 | 262.1K | 235.9K | — |
@@ -435,7 +446,7 @@
 | `ministral-3b-2512` | 2025-12-02 | $0.1 | $0.1 | — | 256K | 104.9K | 188 tok/s |
 | `ministral-8b-2512` | 2025-12-02 | $0.15 | $0.15 | — | 256K | 209.7K | 89 tok/s |
 | `voxtral-small-2507` | 2025-07-15 | $0.1 | $0.3 | — | 32K | 32K | — |
-| `codestral-2508` | 2025-07 | $0.3 | $0.9 | — | 128K | 8.2K | 165.5 tok/s |
+| `codestral-2508` | 2025-07 | $0.3 | $0.9 | — | 128K | 8.2K | 121 tok/s |
 | `codestral-embed-2505` | 2025-05-28 | $0.15 | — | — | 8K | — | — |
 | `mistral-embed-2312` | 2023-12-11 | $0.1 | — | — | 8K | — | — |
 
@@ -453,7 +464,42 @@
 | `muse-spark-1.1` | 2026-07-16 | $1.25 | $4.25 | $0.15 | — | 943.7K | 333 tok/s |
 | `muse-voice-transcribe-1.0` (ASR) | — | $0.18 /hr | — | — | — | — | TTFP 127.1ms / WER 2.9% |
 
-## amazon-nova (12)
+## microsoft (30)
+
+| Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `mai-transcribe-2.5` (ASR) | 2026-12-03 | $0.1 /hr | — | — | — | — | 286.6x / WER 1.88% |
+| `mai-transcribe-2` (ASR) | 2026-09-03 | $0.1 /hr | — | — | — | — | 349.6x / WER 1.97% |
+| `mai-transcribe-1.5` (ASR) | 2026-06-02 | $0.36 /hr | — | — | — | — | 80.9x / WER 2.29% |
+| `mai-voice-1` (TTS) | 2026-04-02 | $22 /1M chars | — | — | — | — | TTFA 831.4ms / Elo 1029.9 |
+| `azure-speech-tts-neural-hd` (TTS) | 2026-03-30 | $22 /1M chars | — | — | — | — | TTFA 167.2ms / Elo 1158.8 |
+| `phi-4` | 2025-01-10 | $0.125 | $0.5 | — | 16.4K | 14.7K | 40 tok/s |
+| `azure-speech-stt-batch` (ASR) | — | $0.18 /hr | — | — | — | — | — |
+| `azure-speech-stt-fast` (ASR) | — | $0.36 /hr | — | — | — | — | 274.9x / WER 2.56% |
+| `azure-speech-stt-realtime` (ASR) | — | $1 /hr | — | — | — | — | TTFP 214.9ms / WER 5.25% |
+| `azure-speech-tts-neural` (TTS) | — | $15 /1M chars | — | — | — | — | TTFA 185.1ms / Elo 1034 |
+| `mai-code-1.1-flash` | — | $0.2 | $1.2 | $0.02 | — | — | — |
+| `mai-code-2-flash` | — | $0.05 | $0.25 | $0.005 | — | — | — |
+| `mai-cyber-1-flash` | — | $0.6 | $3.5 | $0.06 | — | — | — |
+| `mai-cyber-1.1` | — | $0.6 | $3.5 | $0.06 | — | — | — |
+| `mai-cyber-2-flash` | — | $0.05 | $0.25 | $0.005 | — | — | — |
+| `mai-ds-r1` | — | $1.35 | $5.4 | — | — | — | — |
+| `mai-thinking-1` | — | $2 | $8 | $0.2 | — | — | — |
+| `microsoft-decision-1` | — | $0.042 | — | — | — | — | — |
+| `phi-3-medium-128k-instruct` | — | $0.17 | $0.68 | — | — | — | — |
+| `phi-3-medium-4k-instruct` | — | $0.17 | $0.68 | — | — | — | — |
+| `phi-3-mini-128k-instruct` | — | $0.13 | $0.52 | — | — | — | — |
+| `phi-3-mini-4k-instruct` | — | $0.13 | $0.52 | — | — | — | — |
+| `phi-3-small-128k-instruct` | — | $0.15 | $0.6 | — | — | — | — |
+| `phi-3-small-8k-instruct` | — | $0.15 | $0.6 | — | — | — | — |
+| `phi-3.5-mini-instruct` | — | $0.13 | $0.52 | — | — | — | — |
+| `phi-3.5-moe-instruct` | — | $0.16 | $0.64 | — | — | — | — |
+| `phi-4-mini` | — | $0.075 | $0.3 | — | — | — | 21 tok/s |
+| `phi-4-mini-reasoning` | — | $0.075 | $0.3 | — | — | — | — |
+| `phi-4-reasoning` | — | $0.125 | $0.5 | — | — | — | — |
+| `phi-4-reasoning-plus` | — | $0.125 | $0.5 | — | — | — | — |
+
+## amazon-nova (21)
 
 | Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -469,6 +515,15 @@
 | `amazon.nova-lite-v1:0` | 2024-12-05 | $0.06 | $0.24 | $0.015 | 300K | 5.1K | 148 tok/s |
 | `amazon.nova-micro-v1:0` | 2024-12-05 | $0.035 | $0.14 | $0.00875 | 128K | 5.1K | 233 tok/s |
 | `amazon.nova-pro-v1:0` | 2024-12-05 | $0.8 | $3.2 | $0.2 | 300K | 5.1K | 102 tok/s |
+| `polly-generative` (TTS) | 2024-05-08 | $30 /1M chars | — | — | — | — | TTFA 222.9ms / Elo 1066.1 |
+| `polly-long-form` (TTS) | 2023-11-16 | $100 /1M chars | — | — | — | — | TTFA 1748.7ms / Elo 1037.9 |
+| `amazon-transcribe-batch` (ASR) | — | $0.0001 /s | — | — | — | — | — |
+| `amazon-transcribe-medical` (ASR) | — | $0.00125 /s | — | — | — | — | — |
+| `amazon-transcribe-medical-streaming` (ASR) | — | $0.00125 /s | — | — | — | — | — |
+| `amazon-transcribe-streaming` (ASR) | — | $0.000167 /s | — | — | — | — | TTFP 229.8ms / WER 4.96% |
+| `amazon-transcribe-sync` (ASR) | — | $0.000117 /s | — | — | — | — | — |
+| `polly-neural` (TTS) | — | $16 /1M chars | — | — | — | — | TTFA 185.8ms / Elo 899 |
+| `polly-standard` (TTS) | — | $4 /1M chars | — | — | — | — | TTFA 77.5ms / Elo 826.4 |
 
 ## tencent-hunyuan (12)
 
@@ -529,15 +584,17 @@
 | `tao-8k` | — | ¥0.5 | — | — | — | — | — |
 | `Unlimited-SVG` | — | ¥2 | ¥8 | — | — | — | — |
 
-## cohere (5)
+## cohere (7)
 
 | Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `command-r-plus-08-2024` | 2024-08-30 | $2.5 | $10 | — | 128K | 4K | 32 tok/s |
+| `command-r-plus-08-2024` | 2024-08-30 | $2.5 | $10 | — | 128K | 4K | 17 tok/s |
 | `command-r-plus-04-2024` | 2024-04 | $3 | $15 | — | 128K | 4K | — |
 | `command-r-03-2024` | 2024-03 | $0.5 | $1.5 | — | 128K | 4K | — |
 | `command` | 2023-03 | $1 | $2 | — | — | — | — |
 | `command-light` | 2023-03 | $0.3 | $0.6 | — | 4K | 4K | — |
+| `c4ai-aya-expanse-32b` | — | $0.5 | $1.5 | — | — | — | — |
+| `c4ai-aya-expanse-8b` | — | $0.5 | $1.5 | — | — | — | — |
 
 ## elevenlabs (11)
 
@@ -562,7 +619,7 @@
 | `flux-tts` (TTS) | 2026-08-12 | $0.045 /1K chars | — | — | — | — | TTFA 289.3ms / Elo 1047.5 / WER 1.65% |
 | `nova-3` (ASR) | 2025-02-12 | $0.0043 /min | — | — | — | — | 592.9x / WER 3.31% |
 | `aura-1` (TTS) | — | $0.015 /1K chars | — | — | — | — | — |
-| `aura-2` (TTS) | — | $0.03 /1K chars | — | — | — | — | TTFA 260.6ms / WER 1.71% |
+| `aura-2` (TTS) | — | $0.03 /1K chars | — | — | — | — | TTFA 251.2ms / WER 1.71% |
 | `flux-general-en` (ASR) | — | $0.0065 /min | — | — | — | — | TTFP 43.8ms / WER 5.72% |
 | `flux-general-multi` (ASR) | — | $0.0078 /min | — | — | — | — | TTFP 492.8ms / WER 8.96% |
 | `nova-3-multilingual` (ASR) | — | $0.0052 /min | — | — | — | — | — |
@@ -573,7 +630,7 @@
 
 | Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `assemblyai-tts-1-1` (TTS) | 2026-12-09 | $15 /1M chars | — | — | — | — | TTFA 209.8ms / Elo 1113.7 / WER 1.47% |
+| `assemblyai-tts-1-1` (TTS) | 2026-12-09 | $15 /1M chars | — | — | — | — | TTFA 209.1ms / Elo 1113.7 / WER 1.47% |
 | `assemblyai-stt-3-7` (ASR) | 2026-11-18 | $0.21 /hr | — | — | — | — | 118.9x / WER 2.44% |
 | `assemblyai-stt-3-7-realtime-agent` (ASR) | 2026-11-18 | $0.45 /hr | — | — | — | — | TTFP 99.6ms / WER 3.03% |
 | `assemblyai-tts-1` (TTS) | 2026-10-27 | $15 /1M chars | — | — | — | — | TTFA 219.2ms / Elo 1207.3 / WER 1.58% |
@@ -593,7 +650,100 @@
 | `transcribe-stream-1` (ASR) | — | $0.36 /hr | — | — | — | — | WER 2.32% |
 | `transcribe-stream-2` (ASR) | — | $0.12 /hr | — | — | — | — | WER 2.09% |
 
-## perplexity (10)
+## cartesia (2)
+
+| Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `sonic-3.6` (TTS) | 2026-08-17 | $39.2 /1M chars | — | — | — | — | TTFA 281ms / Elo 1299.4 / WER 1.32% |
+| `ink-2` (ASR) | — | $0.4234 /hr | — | — | — | — | TTFP 117ms / WER 2.93% |
+
+## speechmatics (9)
+
+| Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `speechmatics-linden-1-realtime` (ASR) | 2026-09-16 | $0.3 /hr | — | — | — | — | TTFP 128ms / WER 4.23% |
+| `speechmatics-enhanced` (ASR) | — | $0.75 /hr | — | — | — | — | — |
+| `speechmatics-enhanced-realtime` (ASR) | — | $0.8 /hr | — | — | — | — | TTFP 201.4ms / WER 8.05% |
+| `speechmatics-melia-1` (ASR) | — | $0.24 /hr | — | — | — | — | — |
+| `speechmatics-melia-1-realtime` (ASR) | — | $0.4 /hr | — | — | — | — | — |
+| `speechmatics-oak-1` (ASR) | — | $0.3 /hr | — | — | — | — | — |
+| `speechmatics-oak-1-realtime` (ASR) | — | $0.46 /hr | — | — | — | — | — |
+| `speechmatics-standard` (ASR) | — | $0.45 /hr | — | — | — | — | — |
+| `speechmatics-standard-realtime` (ASR) | — | $0.45 /hr | — | — | — | — | — |
+
+## gladia (4)
+
+| Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `solaria-3` (ASR) | 2026-06-10 | €0.17 /hr | — | — | — | — | 95.2x / WER 3.15% |
+| `solaria-1` (ASR) | — | €0.28 /hr | — | — | — | — | — |
+| `solaria-1-realtime` (ASR) | — | €0.43 /hr | — | — | — | — | TTFP 430.9ms / WER 7.82% |
+| `solaria-3-realtime` (ASR) | — | €0.35 /hr | — | — | — | — | — |
+
+## inworld (3)
+
+| Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `inworld-tts-2` (TTS) | 2026-08-31 | $20 /1M chars | — | — | — | — | TTFA 188ms / Elo 1280.5 / WER 1.48% |
+| `inworld-tts-2-flash` (TTS) | 2026-08-25 | $15 /1M chars | — | — | — | — | TTFA 76.6ms / Elo 1216.8 / WER 1.6% |
+| `inworld-stt-1` (ASR) | — | $0.1 /hr | — | — | — | — | TTFP 67.8ms / WER 3.9% |
+
+## soniox (3)
+
+| Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `stt-async-v6` (ASR) | 2026-11-03 | $0.1 /hr | — | — | — | — | 61.5x / WER 2.86% |
+| `stt-rt-v6` (ASR) | 2026-11-03 | $0.12 /hr | — | — | — | — | TTFP 60.9ms / WER 4.35% |
+| `tts-rt-v2` (TTS) | 2026-08-12 | $4 | — | — | — | — | TTFA 300.4ms / Elo 1184.3 / WER 1.84% |
+
+## rime (3)
+
+| Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `coda-v2` (TTS) | 2026-10-22 | $0.05 /min | — | — | — | — | TTFA 142ms / Elo 1126.5 / WER 1.6% |
+| `mist-v3` (TTS) | — | $0.03 /min | — | — | — | — | TTFA 292ms |
+| `rime-stt` (ASR) | — | $0.002 /min | — | — | — | — | WER 3.02% |
+
+## gradium (2)
+
+| Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `gradium-tts` (TTS) | 2026-08-31 | $33 /1M chars | — | — | — | — | TTFA 87.8ms / Elo 1156.4 |
+| `gradium-stt` (ASR) | — | $0.2376 /hr | — | — | — | — | TTFP 141.6ms / WER 7.34% |
+
+## smallest (4)
+
+| Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `lightning-v3.1-pro` (TTS) | 2026-10-29 | $0.195 /10K chars | — | — | — | — | TTFA 177.7ms / Elo 1301.2 / WER 1.41% |
+| `lightning-v3.1` (TTS) | 2026-03-24 | $0.175 /10K chars | — | — | — | — | TTFA 412.4ms / Elo 1032.8 |
+| `pulse` (ASR) | 2026-02-18 | $0.003 /min | — | — | — | — | 265.8x / WER 3.28% |
+| `pulse-realtime` (ASR) | — | $0.004 /min | — | — | — | — | TTFP 122.1ms / WER 4.8% |
+
+## revai (2)
+
+| Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `reverb` (ASR) | — | $0.2 /hr | — | — | — | — | TTFP 180.2ms / WER 10.12% |
+| `reverb-foreign` (ASR) | — | $0.3 /hr | — | — | — | — | — |
+
+## boson (3)
+
+| Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `higgs-tts-3` (TTS) | 2026-06-04 | $0.014 /1K chars | — | — | — | — | TTFA 159ms / Elo 1031 |
+| `higgs-realtime` | — | $0.75 | $4.5 | $0.25 | — | — | — |
+| `higgs-tts-3.1` (TTS) | — | $0.014 /1K chars | — | — | — | — | TTFA 134ms |
+
+## sarvam (3)
+
+| Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `bulbul-v3` (TTS) | — | ₹3 /1K chars | — | — | — | — | — |
+| `bulbul-v4-flash` (TTS) | — | ₹2 /1K chars | — | — | — | — | — |
+| `saaras-v4` (ASR) | — | ₹0.49 /min | — | — | — | — | TTFP 206.1ms / WER 3.31% |
+
+## perplexity (11)
 
 | Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -607,6 +757,7 @@
 | `pplx-embed-context-v1-4b` | 2026-02-26 | $0.05 | — | — | — | — | — |
 | `pplx-embed-v1-0.6b` | 2026-02-26 | $0.004 | — | — | — | — | — |
 | `pplx-embed-v1-4b` | 2026-02-26 | $0.03 | — | — | — | — | — |
+| `guardian-1-decider` | — | $0.02 | $0 | — | — | — | — |
 
 ## inception (6)
 
@@ -624,7 +775,7 @@
 | Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `solar-mini-4.5` | 2026-11-24 | $0.1 | $0.4 | $0.01 | 512K | 131.1K | 281 tok/s |
-| `solar-mini-4` | 2026-09-22 | $0.1 | $0.4 | $0.01 | 512K | — | 152 tok/s |
+| `solar-mini-4` | 2026-09-22 | $0.1 | $0.4 | $0.01 | 512K | — | — |
 | `solar-pro-4` | 2026-08-06 | $0.3 | $1.2 | $0.06 | 512K | 131.1K | 123.87 tok/s |
 | `solar-pro-3` | 2026-01-26 | $0.15 | $0.6 | $0.015 | — | — | — |
 | `solar-pro-2` | 2025-05-20 | $0.15 | $0.6 | $0.015 | — | — | — |
@@ -638,7 +789,7 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mimo-v2.6-flash` | 2026-09-21 | ¥1 | ¥2 | ¥0.02 | — | 128K | 92 tok/s |
 | `mimo-v2.6-pro` | 2026-09-21 | ¥3 | ¥6 | ¥0.025 | — | 128K | 225 tok/s |
-| `mimo-v2.6-pro-ultraspeed` | 2026-09-21 | ¥30 | ¥60 | ¥0.25 | — | 128K | 133 tok/s |
+| `mimo-v2.6-pro-ultraspeed` | 2026-09-21 | ¥30 | ¥60 | ¥0.25 | — | 128K | 106 tok/s |
 | `mimo-v2.5-asr` (ASR) | 2026-06-02 | ¥0.5 /hr | — | — | 8K | 2K | — |
 
 ## meituan-longcat (1)
@@ -726,6 +877,12 @@
 | `voyage-lite-01` | 2023-10-24 | $0.1 | — | — | 4K | — | — |
 | `voyage-lite-01-instruct` | 2023-10-24 | $0.1 | — | — | 4K | — | — |
 
+## mixedbread (1)
+
+| Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `toast-1` | — | $0.3 | $0.72 | $0.036 | — | — | — |
+
 ## ai21 (2)
 
 | Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
@@ -744,7 +901,7 @@
 | Model ID | Released | Input / 1M | Output / 1M | Cache Read | Context | Max Output | Speed (TPS) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `lfm3-1.7b` | 2026-11-06 | $0.08 | $0.2 | $0.02 | 128K | 8.2K | 319 tok/s |
-| `lfm2.5-24b-a2b` | 2026-10-13 | $0.05 | $0.7 | $0.025 | 128K | 8.2K | 312 tok/s |
+| `lfm2.5-24b-a2b` | 2026-10-13 | $0.05 | $0.7 | $0.025 | 128K | 8.2K | 285 tok/s |
 | `d1.2` | — | $0.02 | $0 | — | 65.5K | — | — |
 | `d1.2-ultra` | — | $0.042 | $0 | — | 65.5K | — | — |
 | `d1.3` | — | $0.02 | $0 | — | 65.5K | — | — |

@@ -1,0 +1,130 @@
+{
+  "active_count": 2,
+  "exchange_rate": {
+    "base": "USD",
+    "quote": "CNY",
+    "rate": "6.6822",
+    "source": "open.er-api.com"
+  },
+  "generated_at": "2026-12-30T03:13:25Z",
+  "models": [
+    {
+      "basis": "official",
+      "display_name": "Sonic-3.6",
+      "id": "sonic-3.6",
+      "legacy": false,
+      "model_type": "tts",
+      "pricing": {
+        "currency": "USD",
+        "input": "39.2",
+        "observed_at": "2026-12-30T03:12:23.166479453Z",
+        "per_1m_chars": "39.2",
+        "unit": "per_1m_chars",
+        "usd": {
+          "input": "39.2",
+          "per_1m_chars": "39.2"
+        }
+      },
+      "publisher": "cartesia",
+      "released_at": "2026-08-17",
+      "source_id": "cartesia",
+      "speech_performance": {
+        "aa_name": "Sonic 3.6, Cartesia",
+        "aa_slug": "cartesia_jasmine",
+        "cekura": {
+          "cekura_model": "Cartesia Sonic 3.6",
+          "latency_type": "non-streaming",
+          "ttfa_ms": 286
+        },
+        "chars_per_second": 202.7,
+        "checked_at": "2026-12-30T03:13:12.147619587Z",
+        "coval": {
+          "coval_model": "cartesia/sonic-3.6",
+          "sample_count": 48,
+          "ttfa_leading_silence_ms": 140,
+          "ttfa_ms": 287.4,
+          "ttfa_p90_ms": 340.6,
+          "ttfa_roundtrip_ms": 145.7,
+          "wer_percent": 1.32
+        },
+        "elo": 1299.4,
+        "elo_ci_lower": 1288.4,
+        "elo_ci_upper": 1310.4,
+        "elo_source": "artificial-analysis",
+        "energy_onset_offset_ms": 135,
+        "first_audio_chunk_ms": 120.5,
+        "generation_time_seconds": 12.79,
+        "latency_source": "artificial-analysis",
+        "progressive_audio": true,
+        "sample_count": 72,
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis",
+          "coval",
+          "cekura"
+        ],
+        "ttfa_ms": 281,
+        "ttfa_p90_ms": 358.4,
+        "wer_percent": 1.32,
+        "wer_source": "coval"
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "Ink-2",
+      "id": "ink-2",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.4234",
+        "observed_at": "2026-12-30T03:12:23.188407987Z",
+        "per_hour": "0.4234",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.4234",
+          "per_hour": "0.4234"
+        }
+      },
+      "publisher": "cartesia",
+      "source_id": "cartesia",
+      "speech_performance": {
+        "aa_name": "Cartesia Ink-2 (external endpoints)",
+        "cekura": {
+          "cekura_model": "Cartesia Ink 2",
+          "mode": "streaming",
+          "ocular_wer_percent": 3.09,
+          "pipecat_wer_percent": 2.1,
+          "streaming_wer_percent": 2.6
+        },
+        "checked_at": "2026-12-30T03:13:12.147619587Z",
+        "coval": {
+          "coval_model": "cartesia/ink-2",
+          "final_latency_ms": 117.3,
+          "final_latency_p90_ms": 141.6,
+          "mode": "streaming",
+          "sample_count": 48,
+          "streaming_wer_percent": 3.39,
+          "ttfp_ms": 1620
+        },
+        "final_latency_ms": 135.7,
+        "latency_source": "artificial-analysis",
+        "mode": "streaming",
+        "sample_count": 48,
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis",
+          "coval",
+          "cekura"
+        ],
+        "streaming_wer_percent": 2.93,
+        "ttfp_ms": 117,
+        "wer_source": "artificial-analysis"
+      }
+    }
+  ],
+  "schema_version": "1.0",
+  "total": 2,
+  "vendor": "cartesia",
+  "vendor_name": "Cartesia"
+}

@@ -1,0 +1,149 @@
+{
+  "active_count": 3,
+  "exchange_rate": {
+    "base": "USD",
+    "quote": "CNY",
+    "rate": "6.6822",
+    "source": "open.er-api.com"
+  },
+  "generated_at": "2026-12-30T03:13:25Z",
+  "models": [
+    {
+      "basis": "official",
+      "display_name": "Rime Coda v2",
+      "id": "coda-v2",
+      "legacy": false,
+      "model_type": "tts",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.05",
+        "observed_at": "2026-12-30T03:12:16.427667881Z",
+        "per_hour": "3",
+        "unit": "per_minute",
+        "usd": {
+          "input": "0.05",
+          "per_hour": "3"
+        }
+      },
+      "publisher": "rime",
+      "released_at": "2026-10-22",
+      "source_id": "rime",
+      "speech_performance": {
+        "aa_name": "Coda v2, Rime",
+        "aa_slug": "rime_coda-v2",
+        "cekura": {
+          "cekura_model": "Rime Coda",
+          "latency_type": "non-streaming",
+          "ttfa_ms": 282
+        },
+        "chars_per_second": 80.5,
+        "checked_at": "2026-12-30T03:13:12.147619587Z",
+        "coval": {
+          "coval_model": "rime/coda",
+          "sample_count": 48,
+          "ttfa_leading_silence_ms": 24,
+          "ttfa_ms": 78,
+          "ttfa_p90_ms": 130.1,
+          "ttfa_roundtrip_ms": 47.6,
+          "wer_percent": 1.6
+        },
+        "elo": 1126.5,
+        "elo_ci_lower": 1114.5,
+        "elo_ci_upper": 1138.5,
+        "elo_source": "artificial-analysis",
+        "energy_onset_offset_ms": 26,
+        "first_audio_chunk_ms": 113.6,
+        "generation_time_seconds": 5.18,
+        "latency_source": "artificial-analysis",
+        "progressive_audio": true,
+        "sample_count": 72,
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis",
+          "coval",
+          "cekura"
+        ],
+        "ttfa_ms": 142,
+        "ttfa_p90_ms": 202.2,
+        "wer_percent": 1.6,
+        "wer_source": "coval"
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "Rime Mist v3",
+      "id": "mist-v3",
+      "legacy": false,
+      "model_type": "tts",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.03",
+        "observed_at": "2026-12-30T03:12:16.42636198Z",
+        "per_hour": "1.8",
+        "unit": "per_minute",
+        "usd": {
+          "input": "0.03",
+          "per_hour": "1.8"
+        }
+      },
+      "publisher": "rime",
+      "source_id": "rime",
+      "speech_performance": {
+        "cekura": {
+          "cekura_model": "Rime Mist v3",
+          "latency_type": "non-streaming",
+          "ttfa_ms": 292
+        },
+        "checked_at": "2026-12-30T03:13:12.147619587Z",
+        "latency_source": "cekura",
+        "latency_type": "non-streaming",
+        "source": "cekura",
+        "sources": [
+          "cekura"
+        ],
+        "ttfa_ms": 292
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "Rime STT",
+      "id": "rime-stt",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.002",
+        "observed_at": "2026-12-30T03:12:16.46743106Z",
+        "per_hour": "0.12",
+        "unit": "per_minute",
+        "usd": {
+          "input": "0.002",
+          "per_hour": "0.12"
+        }
+      },
+      "publisher": "rime",
+      "source_id": "rime",
+      "speech_performance": {
+        "cekura": {
+          "cekura_model": "Rime",
+          "mode": "streaming",
+          "ocular_wer_percent": 3.56,
+          "pipecat_wer_percent": 2.47,
+          "streaming_wer_percent": 3.02
+        },
+        "checked_at": "2026-12-30T03:13:12.147619587Z",
+        "mode": "streaming",
+        "source": "cekura",
+        "sources": [
+          "cekura"
+        ],
+        "streaming_wer_percent": 3.02,
+        "wer_source": "cekura"
+      }
+    }
+  ],
+  "schema_version": "1.0",
+  "total": 3,
+  "vendor": "rime",
+  "vendor_name": "Rime"
+}

@@ -1,0 +1,98 @@
+{
+  "active_count": 3,
+  "exchange_rate": {
+    "base": "USD",
+    "quote": "CNY",
+    "rate": "6.6822",
+    "source": "open.er-api.com"
+  },
+  "generated_at": "2026-12-30T03:13:25Z",
+  "models": [
+    {
+      "basis": "official",
+      "display_name": "Sarvam Bulbul V3",
+      "id": "bulbul-v3",
+      "legacy": false,
+      "model_type": "tts",
+      "pricing": {
+        "currency": "INR",
+        "input": "3",
+        "observed_at": "2026-12-30T03:12:15.468939905Z",
+        "per_1m_chars": "3000",
+        "unit": "per_1k_chars",
+        "usd": {
+          "input": "0.032041",
+          "per_1m_chars": "32.04067"
+        }
+      },
+      "publisher": "sarvam",
+      "source_id": "sarvam"
+    },
+    {
+      "basis": "official",
+      "display_name": "Sarvam Bulbul V4 Flash",
+      "id": "bulbul-v4-flash",
+      "legacy": false,
+      "model_type": "tts",
+      "pricing": {
+        "currency": "INR",
+        "input": "2",
+        "observed_at": "2026-12-30T03:12:15.468746052Z",
+        "per_1m_chars": "2000",
+        "unit": "per_1k_chars",
+        "usd": {
+          "input": "0.02136",
+          "per_1m_chars": "21.360447"
+        }
+      },
+      "publisher": "sarvam",
+      "source_id": "sarvam"
+    },
+    {
+      "basis": "official",
+      "display_name": "Sarvam Saaras STT",
+      "id": "saaras-v4",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "INR",
+        "input": "0.49",
+        "observed_at": "2026-12-30T03:12:15.469164514Z",
+        "per_hour": "29.4",
+        "unit": "per_minute",
+        "usd": {
+          "input": "0.00523331",
+          "per_hour": "0.313999"
+        }
+      },
+      "publisher": "sarvam",
+      "source_id": "sarvam",
+      "speech_performance": {
+        "aa_name": "Saaras v4 Realtime, Sarvam",
+        "cekura": {
+          "cekura_model": "Sarvam Saaras v4",
+          "mode": "streaming",
+          "ocular_wer_percent": 3.56,
+          "pipecat_wer_percent": 1.85,
+          "streaming_wer_percent": 2.71
+        },
+        "checked_at": "2026-12-30T03:13:12.147619587Z",
+        "final_latency_ms": 422.3,
+        "latency_source": "artificial-analysis",
+        "mode": "streaming",
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis",
+          "cekura"
+        ],
+        "streaming_wer_percent": 3.31,
+        "ttfp_ms": 206.1,
+        "wer_source": "artificial-analysis"
+      }
+    }
+  ],
+  "schema_version": "1.0",
+  "total": 3,
+  "vendor": "sarvam",
+  "vendor_name": "Sarvam AI"
+}

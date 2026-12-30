@@ -1,0 +1,124 @@
+{
+  "active_count": 4,
+  "exchange_rate": {
+    "base": "USD",
+    "quote": "CNY",
+    "rate": "6.6822",
+    "source": "open.er-api.com"
+  },
+  "generated_at": "2026-12-30T03:13:25Z",
+  "models": [
+    {
+      "basis": "official",
+      "display_name": "Solaria-3",
+      "id": "solaria-3",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "EUR",
+        "input": "0.17",
+        "observed_at": "2026-12-30T03:12:30.359484801Z",
+        "per_hour": "0.17",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.181063",
+          "per_hour": "0.181063"
+        }
+      },
+      "publisher": "gladia",
+      "released_at": "2026-06-10",
+      "source_id": "gladia",
+      "speech_performance": {
+        "aa_name": "Solaria-3, Gladia",
+        "checked_at": "2026-12-30T03:13:12.147619587Z",
+        "latency_source": "artificial-analysis",
+        "mode": "offline",
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis"
+        ],
+        "speed_factor": 95.2,
+        "wer_percent": 3.15,
+        "wer_source": "artificial-analysis"
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "Solaria-1",
+      "id": "solaria-1",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "EUR",
+        "input": "0.28",
+        "observed_at": "2026-12-30T03:12:30.359275485Z",
+        "per_hour": "0.28",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.298221",
+          "per_hour": "0.298221"
+        }
+      },
+      "publisher": "gladia",
+      "source_id": "gladia"
+    },
+    {
+      "basis": "official",
+      "display_name": "Solaria-1 (Real-time)",
+      "id": "solaria-1-realtime",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "EUR",
+        "input": "0.43",
+        "observed_at": "2026-12-30T03:12:30.359719655Z",
+        "per_hour": "0.43",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.457983",
+          "per_hour": "0.457983"
+        }
+      },
+      "publisher": "gladia",
+      "source_id": "gladia",
+      "speech_performance": {
+        "aa_name": "Gladia Solaria 1 Realtime",
+        "checked_at": "2026-12-30T03:13:12.147619587Z",
+        "final_latency_ms": 1522.9,
+        "latency_source": "artificial-analysis",
+        "mode": "streaming",
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis"
+        ],
+        "streaming_wer_percent": 7.82,
+        "ttfp_ms": 430.9,
+        "wer_source": "artificial-analysis"
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "Solaria-3 (Real-time)",
+      "id": "solaria-3-realtime",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "EUR",
+        "input": "0.35",
+        "observed_at": "2026-12-30T03:12:30.359917703Z",
+        "per_hour": "0.35",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.372777",
+          "per_hour": "0.372777"
+        }
+      },
+      "publisher": "gladia",
+      "source_id": "gladia"
+    }
+  ],
+  "schema_version": "1.0",
+  "total": 4,
+  "vendor": "gladia",
+  "vendor_name": "Gladia"
+}

@@ -1,23 +1,23 @@
 {
   "counts": {
-    "active_asr_models": 73,
-    "active_llm_models": 464,
-    "active_official_models": 591,
-    "active_tts_models": 54,
-    "asr_models": 80,
-    "channel_asr_models": 17,
-    "channel_models": 1002,
-    "channel_tts_models": 12,
+    "active_asr_models": 112,
+    "active_llm_models": 490,
+    "active_official_models": 683,
+    "active_tts_models": 81,
+    "asr_models": 119,
+    "channel_asr_models": 23,
+    "channel_models": 1126,
+    "channel_tts_models": 16,
     "legacy_official_models": 214,
-    "llm_models": 669,
-    "models_with_performance": 180,
-    "models_with_specs": 385,
-    "models_with_speech_performance": 76,
-    "official_models": 805,
+    "llm_models": 695,
+    "models_with_performance": 181,
+    "models_with_specs": 386,
+    "models_with_speech_performance": 117,
+    "official_models": 897,
     "offpeak_models": 6,
-    "stale_official_models": 34,
-    "tts_models": 56,
-    "vendors": 36
+    "stale_official_models": 38,
+    "tts_models": 83,
+    "vendors": 49
   },
   "endpoints": {
     "asr": "/api/v1/asr.json",
@@ -42,216 +42,268 @@
   },
   "files": {
     "/PRICING.md": {
-      "sha256": "b7f155cd07a17da60d4fe428c00f506cb96543b23ab43ce5e6826b26d412aad9",
-      "size_bytes": 54091
+      "sha256": "ecf623a97d6e902bb5dbdfd181345ed96e8029e3104c2e9e797e62f2d74d3380",
+      "size_bytes": 64430
     },
     "/api/v1/asr-active.json": {
-      "sha256": "973b9010b90d8472123d55905c78be401ae129d3745439f82936dd15709e859f",
-      "size_bytes": 62368
+      "sha256": "df00ebcc6d5d3199567d8eb3467f55c608690190104eb06b791bd60b8be052b0",
+      "size_bytes": 95346
     },
     "/api/v1/asr.json": {
-      "sha256": "923cd38704b3e8b8514c19951f0bf0b0251f3b02e2b19a2fbf26be013ed07832",
-      "size_bytes": 81279
+      "sha256": "cc0ba3385a1bea8b03cf022f84dad522af99ac9f630d739693e4598a0e4845f9",
+      "size_bytes": 117909
     },
     "/api/v1/calendars.json": {
-      "sha256": "723862df8ae8762041ae7e8150665cb537d285a4df19ac023ddff54235f8a8e4",
+      "sha256": "24e2bf18f8b3af645117603e6aae158f0cd2b2f7df6308934303da04239a86e6",
       "size_bytes": 2656
     },
     "/api/v1/channels.json": {
-      "sha256": "d0b8adfc48d51cdbdf09d6928713dae51ea232bd81efaf9e6da25a6a5e433fe7",
-      "size_bytes": 1116684
+      "sha256": "20cb12f13117f141efe98d09fdf1317808d5cc9a29a0794fb139fe78f87b30ce",
+      "size_bytes": 1218695
     },
     "/api/v1/llm-active.json": {
-      "sha256": "6ac51b23a45927cc613c4d8882a78d8572f9e64db5304fc7811288270f8018e9",
-      "size_bytes": 514658
+      "sha256": "4626c67a35bf7c818a7d3c39460bbf2a81aa1accabd1730138693fcb94d0ef17",
+      "size_bytes": 528362
     },
     "/api/v1/llm.json": {
-      "sha256": "627bd4f1691b06fb392fd31db37543a2bceac723d8bc7ac4f5ff1ea8deca6808",
-      "size_bytes": 646195
+      "sha256": "5ef0e57c1dab83a2cbd72051d0dc6da65caaeaa48194d78af49a970cbeccf675",
+      "size_bytes": 659899
     },
     "/api/v1/models-active.json": {
-      "sha256": "50c2c705052b48362d3df0d6f8728695717903b383d32f9e129a01d53bfa352e",
-      "size_bytes": 642829
+      "sha256": "c94cf88b53abb73058f581a20526b49910b9163d99fc9d2815386552b2cf943a",
+      "size_bytes": 721424
     },
     "/api/v1/models.json": {
-      "sha256": "6f04ba39f4cee839acaa60b20268de27502fc486a1f910685f6ca526fd9178b5",
-      "size_bytes": 782160
+      "sha256": "1c4660f6ef30988e7f0906f174aea095c94bf01bced5ff258481fbfc77613044",
+      "size_bytes": 860756
     },
     "/api/v1/pricing.csv": {
-      "sha256": "2034a3a89d5db409dbefbdf7f6fb89221d2dcaa810b624be2ec63458c7694c2c",
-      "size_bytes": 108658
+      "sha256": "bb662a3777ec4cf97f05f34986e60b4eac6382b745b41d075ede07601631f876",
+      "size_bytes": 121387
     },
     "/api/v1/tts-active.json": {
-      "sha256": "59249f4199d1903474feabffbca5d88ba3f4dcd0e299098f1df734ef9b9e6352",
-      "size_bytes": 66314
+      "sha256": "e8ea8a9c10f8026438fa36a409abaa206df9c31b173e25925a46e82f1bb483aa",
+      "size_bytes": 98228
     },
     "/api/v1/tts.json": {
-      "sha256": "d6cc5583024534da78123610d83d93032c8ccd8f5d4641d7807efb1fe8390c2a",
-      "size_bytes": 78895
+      "sha256": "14d00dce39cd5edf1e1ab7d8bd64c3019786f461c058063f79757c31d107a057",
+      "size_bytes": 113573
     },
     "/api/v1/vendors/ai21.json": {
-      "sha256": "27579982f28eea70554fd080cc9ce288f8c6ea3b786519de35b42261a211ab33",
+      "sha256": "e636d40b66607fbb22807828e911b8234167f1940a1e6a997c5d2c126a8deaf0",
       "size_bytes": 3640
     },
     "/api/v1/vendors/alibaba-qwen.json": {
-      "sha256": "e8bcbb7073833d582972c6045fd7ba36742868d3fed8fb5efd3b0f396f14c188",
-      "size_bytes": 103045
+      "sha256": "fe9c9870a36ac86735b05a98523312a85e787312cdf9c1796ebff6081ba2ab32",
+      "size_bytes": 103051
     },
     "/api/v1/vendors/amazon-nova.json": {
-      "sha256": "5045356e0f76ec83133e47837a78d28df5b59e17ebc76bea52272116af2c15e2",
-      "size_bytes": 13743
+      "sha256": "8852622cf57da2e40a442427b3e0cdf47b855863f481c6448647fc1df54be3b9",
+      "size_bytes": 22231
     },
     "/api/v1/vendors/ant-ling.json": {
-      "sha256": "b6532001140a4e80e450114da48821cbdfd2dba34cdd13809e922e1dc8777f83",
+      "sha256": "667bae360efa8a033ccf59f3388203247ab79094b4a0233ff98095638ac2499b",
       "size_bytes": 8127
     },
     "/api/v1/vendors/anthropic.json": {
-      "sha256": "ba3aa745db9be4431c7d7af0d3033015dfd949faa1a36fa7f005900e4588aac5",
-      "size_bytes": 61419
+      "sha256": "a8adc033c5d981f10fb7e318d426dab6fa2d76fd8750cfd17eb15873b503dd0c",
+      "size_bytes": 61418
     },
     "/api/v1/vendors/arcee.json": {
-      "sha256": "e4e21494c1a3b50e77c5f06e2a80bb2476f114b39396e8b9da7a089b2c4d5eb7",
+      "sha256": "155d9b0ef08dd661f9279fe35e9326ed299c1293426fa32ce51e190ce7b11ddf",
       "size_bytes": 2557
     },
     "/api/v1/vendors/assemblyai.json": {
-      "sha256": "22976deac7ea06b952d4dfe4b2e432ed9447a7f3cc27decf4eac6dfbb3cdf5eb",
-      "size_bytes": 11864
+      "sha256": "717cf79fbc49ba26b9826c773310d845ab93d344c9cd1a8d813e2176b3a3d669",
+      "size_bytes": 11865
     },
     "/api/v1/vendors/baichuan.json": {
-      "sha256": "47e9ee8ab738fdb7faba923fc3fda2cd076e14855f00b0f804317f888269599a",
-      "size_bytes": 9196
+      "sha256": "4f82f934f32a8fd6ff179bd8c9a262e1d36e50298c330b83bb67d764805524ec",
+      "size_bytes": 9199
     },
     "/api/v1/vendors/baidu-qianfan.json": {
-      "sha256": "02c8e88ff7afb9f051e8af9d4334e0778edfa718ea3d64ac205cf1fdaf8974d1",
+      "sha256": "de4713672848ddca6a2799e524be9d6dc0a0c41b235454f3cf26ebeefd6ff665",
       "size_bytes": 9515
     },
+    "/api/v1/vendors/boson.json": {
+      "sha256": "c4bd89bb6bc3c3387638eb0ed478494892fdaba8561576751c38491e0f1b8dd7",
+      "size_bytes": 3034
+    },
     "/api/v1/vendors/bytedance-ark.json": {
-      "sha256": "df770da92baad41fe63abc1128080fde3e19f78fddfd3afb2570f19644e05d4c",
-      "size_bytes": 17911
+      "sha256": "b17e0a7bef1b2684a9ae43fc39b6b4d7be58e0a24ee23d8d0de22974543a4f66",
+      "size_bytes": 18900
+    },
+    "/api/v1/vendors/cartesia.json": {
+      "sha256": "85de369b12ae69a20ac8502b0d492a73a338e2dcf4c32b2b62af79685b3266fe",
+      "size_bytes": 3619
     },
     "/api/v1/vendors/cohere.json": {
-      "sha256": "f8e1541baa3b496d3942012ca1e70389c61e91909dba04748f089c887fa0136b",
-      "size_bytes": 9732
+      "sha256": "cd1b588f62ec8ea0bc51b14ed58a248faf8f9b6f7baa3cd5f56439cd00567511",
+      "size_bytes": 10673
     },
     "/api/v1/vendors/deepgram.json": {
-      "sha256": "f8823ca59e8aa7d6ca10e086c0f6e75c2671ff29630b613b940443afa436c438",
-      "size_bytes": 10157
+      "sha256": "35c49054e0021ab03e95ab1932ef1bdc512dbbdb6711a7e7841778d928bb14e7",
+      "size_bytes": 10154
     },
     "/api/v1/vendors/deepseek.json": {
-      "sha256": "686c7798d9cbc1e1399caeeafd33a2b21ee8c2e2a6f13337203027aecc677b43",
-      "size_bytes": 27297
+      "sha256": "13e31db3ca2b1c2f6a132d4146bf5977a05638ab267ff6fcbd746d7a24ef6f6c",
+      "size_bytes": 27296
     },
     "/api/v1/vendors/elevenlabs.json": {
-      "sha256": "a1f7937a5887b01502afe217993d2097e3b32ea040eae34d69f031db805b8bf3",
+      "sha256": "cd5c786a15c98931f06a1ff95824ae279c08215a9aa47a2bc6c43607ded0d624",
       "size_bytes": 14808
     },
     "/api/v1/vendors/fish-audio.json": {
-      "sha256": "82ae21aa3a8b0b80b1797be401ee4b9ac739b3db6060cece42c627e1e4f46eb5",
+      "sha256": "a745dbf7380c8ee87ea96676e816af5620911d2f51a5b66df26f3eada6ab2a0d",
       "size_bytes": 10786
     },
+    "/api/v1/vendors/gladia.json": {
+      "sha256": "4365dc3b007ed22be49e8b98284a36b67ace41d8c2cb350bf3633edca6c8ee4b",
+      "size_bytes": 3224
+    },
     "/api/v1/vendors/google-gemini.json": {
-      "sha256": "ee7814ff64f5595aa893ef385e3606e08f1aabc7747074fde1681135edc41b16",
-      "size_bytes": 68686
+      "sha256": "a1ccbe8498ed563a83969447d11e3edc2e951c4bf0f07b35410c17645a9c7a69",
+      "size_bytes": 75698
+    },
+    "/api/v1/vendors/gradium.json": {
+      "sha256": "136267dae0661be735655e1c4af0b57a749a632b3be73f6592baed3973c2d763",
+      "size_bytes": 3216
     },
     "/api/v1/vendors/iflytek-spark.json": {
-      "sha256": "461291a8e10a0119c71592f38257b71ae07ac5982b6ad5e59ac828303ab3587a",
+      "sha256": "e8a5251cf47d92c28afb4eb918b8b07b3bbbbad927de01f0d9b8dd54e682663a",
       "size_bytes": 4638
     },
     "/api/v1/vendors/inception.json": {
-      "sha256": "bcdba93f4c18ce4b7d3b4f1bea830b9304399515ad39fd9e497ae83c890ab50e",
-      "size_bytes": 5604
+      "sha256": "bdb03a8e7e93221b09cfe114e1d2e6011f10cccfd766f2da5e26416ff88322e7",
+      "size_bytes": 5603
+    },
+    "/api/v1/vendors/inworld.json": {
+      "sha256": "6729e98b180040bc89ddfc352e91ab3dc07115af0ef363b100addd7c22692665",
+      "size_bytes": 5137
     },
     "/api/v1/vendors/liquid.json": {
-      "sha256": "f4c5b3467b132b439720d30a8765ee6eeafdeba781ccd894330c78c53bee4f75",
-      "size_bytes": 8694
+      "sha256": "adc4b522b84679b521d4f48ae9816b2dc97dff0c23dbd4c5ccda88bd21f8c296",
+      "size_bytes": 8718
     },
     "/api/v1/vendors/meituan-longcat.json": {
-      "sha256": "111ed82ebfbbbd2451c2acfe552bd8a446d8878adedcb8b12ec744b972a9159b",
-      "size_bytes": 2220
+      "sha256": "606e36409fd74ef7b8c68ca401fed96f507b59e3c20ac4c36a9d07779a00ede9",
+      "size_bytes": 2219
     },
     "/api/v1/vendors/meta.json": {
-      "sha256": "99e1ae05740b3647a21dcd82276c4c08ef6e752ef188c4526021832d84467e4f",
-      "size_bytes": 16768
+      "sha256": "b30b4bfb27479a31df9fda77f9dc027eee2aaf40173baf80836485a824d79adf",
+      "size_bytes": 16769
+    },
+    "/api/v1/vendors/microsoft.json": {
+      "sha256": "c20b678b8842d28ac39a3b5f858026050a28c50cfb24ed72e34656fe882f9136",
+      "size_bytes": 21138
     },
     "/api/v1/vendors/minimax-cn.json": {
-      "sha256": "b04c09977f7585165973e0b3c9547d4a3e714cc4d5d493e1adefc327f6c26a5c",
-      "size_bytes": 26637
+      "sha256": "5b3c3806c911612b3a0334b857950a89872357b6ea18968700de44fc7d5023e0",
+      "size_bytes": 26638
     },
     "/api/v1/vendors/mistral.json": {
-      "sha256": "1c41a8c725e9db97ac51aa61537acb01f60dc39323e0f88bf59b27cd333116ca",
-      "size_bytes": 36883
+      "sha256": "6b21c7494f7547f938492d40ca6ce9fe84639dc3232d471ce671a1475a1c1562",
+      "size_bytes": 36906
+    },
+    "/api/v1/vendors/mixedbread.json": {
+      "sha256": "6042bbac4f901c0efcc23f88993a169b608e555263835444da33291391eb9c00",
+      "size_bytes": 824
     },
     "/api/v1/vendors/moonshot-kimi.json": {
-      "sha256": "facbd0bf3244dda09f89815b2fb1e075b9b2c3c14a9bda97e5845e351c1ace26",
-      "size_bytes": 18948
+      "sha256": "645f6c19295eaa57c69b4ecb83acad00464f4f9f32477cb6903d2284eeaa5aef",
+      "size_bytes": 18949
     },
     "/api/v1/vendors/openai.json": {
-      "sha256": "033cb5ec23b630ba7b47455e060e0ef1c9050c64dc830b6be13ad0132e54634b",
-      "size_bytes": 132336
+      "sha256": "faa81d9016df035185da4e028ad6dd1d686d979f29125a20775cb6d4a787e1d9",
+      "size_bytes": 132791
     },
     "/api/v1/vendors/perplexity.json": {
-      "sha256": "b6bd17a3ae501db89f247131bc04b1e9c721f82a9f57c1f6bde87506043539a7",
-      "size_bytes": 4760
+      "sha256": "42242c826583232cbef62a9e532e78b27ca597d236862fc2935f9ace728bb80b",
+      "size_bytes": 5193
+    },
+    "/api/v1/vendors/revai.json": {
+      "sha256": "36fbd72dc065737ab701c58c3920c1df6b869f1b44639152b9cf05a5a102bfe8",
+      "size_bytes": 1733
+    },
+    "/api/v1/vendors/rime.json": {
+      "sha256": "ff4a535940801dcfb7cab691ba5a486b31f23cdad235c7f92ce33219c025a37d",
+      "size_bytes": 3878
     },
     "/api/v1/vendors/sakana.json": {
-      "sha256": "3db053734d07229571066006ca830fe219678a3e5a91a48d2852d2499659e050",
-      "size_bytes": 4846
+      "sha256": "40169589714270c4f8cbaec76f4f708de8bc6984341c901cada47462783554d7",
+      "size_bytes": 4844
+    },
+    "/api/v1/vendors/sarvam.json": {
+      "sha256": "d3858724f5846a0cacff966952a7ab5e3806dc276a7d189688fc82e3240c640f",
+      "size_bytes": 2541
+    },
+    "/api/v1/vendors/smallest.json": {
+      "sha256": "bdd1d1cbf90639501601c5a1b3047fc7f07813248eeee61d968b32ea77bc48ec",
+      "size_bytes": 5678
+    },
+    "/api/v1/vendors/soniox.json": {
+      "sha256": "665a9e2243035f66a84186d112a9eb0ce088e63c28672a5791e477b48f44f26b",
+      "size_bytes": 4280
+    },
+    "/api/v1/vendors/speechmatics.json": {
+      "sha256": "6122873ef92c1f26a811c43c67c2b4c8a204b854b740f8901f22c37abea55e6b",
+      "size_bytes": 6278
     },
     "/api/v1/vendors/stepfun.json": {
-      "sha256": "9f7ce193fc86c2069c2a4e81de266886887a601d8ef17d7854f539676a10f1a2",
-      "size_bytes": 22667
+      "sha256": "ad582faabe5dea797ac7ea98ac1ee12e4f8dd91033f1aab36621bc05d48a4939",
+      "size_bytes": 22666
     },
     "/api/v1/vendors/tencent-hunyuan.json": {
-      "sha256": "17faa043dc154ba5cb379ad1e036acc9ff744b70adf4966ded1ce48ca6a97f83",
-      "size_bytes": 16040
+      "sha256": "86087632e0cae52ef7209c6949f90105cebb1d9dcb42428a7e2b016fac0b3ee7",
+      "size_bytes": 16038
     },
     "/api/v1/vendors/thinkingmachines.json": {
-      "sha256": "79fd5e4309cca98e351ab6ca5c5358956b2eab2d39a7be6bdf2a562e634f2fd4",
-      "size_bytes": 7037
+      "sha256": "138b5f4c51df1c2a8a8f24766e8c7e1033cbc0e25b77be2ed5e5adb8d6bee233",
+      "size_bytes": 7036
     },
     "/api/v1/vendors/upstage.json": {
-      "sha256": "1d770aff6ef589a18f7af49922bcdae77c80b9b5033245bfb4c5d7f2601d638b",
-      "size_bytes": 7884
+      "sha256": "404d74def0e175736ba6e698f62d9bc91cc9747402a4d0c2b4890517cb180abc",
+      "size_bytes": 7395
     },
     "/api/v1/vendors/voyage-ai.json": {
-      "sha256": "d3bcd8935287530ab786572486c44dcc4214001400d5ed9071942c2008d1c7e1",
-      "size_bytes": 17108
+      "sha256": "bedc519580d0b51d7820f8a47f416939bed2214f606a069a889494f142610956",
+      "size_bytes": 17109
     },
     "/api/v1/vendors/writer.json": {
-      "sha256": "6741caf9d380107dd997739384cfb7121f412e682dc9a44b303719f620d392b2",
+      "sha256": "aa3c3dbbfd1dd4f87c6548827fb567039e07ea743c3db7f68ce41001cab2839d",
       "size_bytes": 2497
     },
     "/api/v1/vendors/xai.json": {
-      "sha256": "3bf4477d14c62dfb209726fa884d8a46f93417b8a8e23977b8afea8a6d982241",
-      "size_bytes": 25480
+      "sha256": "20d784eb37a866c522b2fb47e3249280b7dca416f197436a7c5e525216b7acc7",
+      "size_bytes": 25473
     },
     "/api/v1/vendors/xiaomi-mimo.json": {
-      "sha256": "9ed32a5edda6344bb37360b1e6f5515581f29a93b0afd48546783bdb5877ebfa",
-      "size_bytes": 7489
+      "sha256": "f77cd006597a2c8c5f71e103c7bbc7f192fc73d64e26910831bb74d35204841a",
+      "size_bytes": 7519
     },
     "/api/v1/vendors/zhipu.json": {
-      "sha256": "ab923581b856f205bc2ff2d53dc631656060d0b0650d91101db11ceb952f4ac2",
-      "size_bytes": 41991
+      "sha256": "f2d9ae1d1eb4191c1a3539079a72addb57d4ab6fe47fb53aba5e700b1e14bcbd",
+      "size_bytes": 41987
     }
   },
-  "generated_at": "2026-12-30T00:53:44Z",
+  "generated_at": "2026-12-30T03:13:25Z",
   "product": "new-api-pricemap",
   "schema_version": "1.0",
   "sync_report": {
     "aa_providers_benchmarks": {
-      "checked_at": "2026-12-30T00:53:25.217040281Z",
-      "models_updated": 109,
-      "records_matched": 204,
+      "checked_at": "2026-12-30T03:13:10.980230494Z",
+      "models_updated": 124,
+      "records_matched": 223,
       "status": "ok",
-      "total_records": 278
+      "total_records": 314
     },
     "artificial_analysis": {
-      "models_updated": 246,
+      "models_updated": 248,
       "pages_fetched": 5,
-      "records_matched": 359,
+      "records_matched": 361,
       "status": "normalized",
       "total_records": 834,
-      "unmatched_tracked_count": 60,
+      "unmatched_tracked_count": 62,
       "unmatched_tracked_sample": [
         "alibaba-qwen:qwen3-14b-instruct",
         "alibaba-qwen:qwen3-14b-instruct-reasoning",
@@ -271,12 +323,14 @@
         "meta:llama-3-1-instruct-8b",
         "meta:llama-3-3-instruct-70b",
         "meta:llama-3-instruct-70b",
+        "microsoft:phi-4-multimodal",
         "mistral:magistral-small-2509",
         "mistral:mistral-7b-instruct",
         "mistral:mistral-large-3",
         "moonshot-kimi:kimi-k2",
         "moonshot-kimi:kimi-k2-0905",
         "openai:gpt-5-5-instant-06-26",
+        "sarvam:sarvam-105b",
         "xai:grok-4"
       ]
     },
@@ -286,7 +340,7 @@
     "fx": "refreshed:6.6822",
     "holidays_checked": true,
     "openrouter_coverage_gaps": {
-      "count": 24,
+      "count": 23,
       "sample": [
         "baidu/ernie-light-dt-1.0-intl (2026-11-10)",
         "google/gemini-3.7-flash (2026-08-13)",
@@ -294,7 +348,6 @@
         "meta/muse-glimmer-1.5 (2026-12-18)",
         "meta/muse-glimmer-30b (2026-08-09)",
         "meta/muse-spark-open (2026-10-15)",
-        "mistralai/mistral-large-4-0 (2026-10-06)",
         "mistralai/pixtral-large-2502 (2026-11-20)",
         "openai/gpt-5.6-luna-pro (2026-07-09)",
         "openai/gpt-5.6-sol-pro (2026-07-09)",
@@ -302,24 +355,27 @@
         "openai/gpt-6-astra-pro (2026-09-03)",
         "openai/gpt-6-luna-pro (2026-09-22)",
         "openai/gpt-6-sol-pro (2026-09-22)",
-        "openai/gpt-6.1-sol-pro (2026-09-29)"
+        "openai/gpt-6.1-sol-pro (2026-09-29)",
+        "openai/gpt-6.1-terra-pro (2026-10-26)"
       ]
     },
-    "openrouter_specs_updated": 828,
+    "openrouter_specs_updated": 881,
     "openrouter_telemetry": {
-      "checked_at": "2026-12-30T00:53:43.539344084Z",
-      "errors": 40,
+      "checked_at": "2026-12-30T03:13:24.479266904Z",
+      "errors": 1,
       "models_updated": 386,
-      "slugs_planned": 353,
-      "slugs_queried": 353,
-      "slugs_with_telemetry": 297,
+      "slugs_planned": 313,
+      "slugs_queried": 313,
+      "slugs_with_telemetry": 298,
       "status": "ok"
     },
-    "partial": [],
+    "partial": [
+      "microsoft: partial_failure (价格源请求返回 HTTP 429：https://prices.azure.com/api/retail/prices?$filter=productName%20eq%20'MAI%20Models'%20and%20armRegionName%20eq%20'eastus')"
+    ],
     "speech_benchmarks": {
       "errors": [],
-      "models_updated": 89,
-      "records_matched": 132,
+      "models_updated": 132,
+      "records_matched": 206,
       "sources": {
         "aa_stt_offline": {
           "records": 34,
@@ -334,11 +390,11 @@
           "status": "ok"
         },
         "cekura_stt": {
-          "records": 17,
+          "records": 25,
           "status": "ok"
         },
         "cekura_tts": {
-          "records": 19,
+          "records": 30,
           "status": "ok"
         },
         "coval_stt": {
@@ -354,14 +410,14 @@
           "status": "ok"
         },
         "tts_arena_v2": {
-          "records": 15,
+          "records": 21,
           "status": "ok"
         }
       },
       "status": "ok",
-      "total_records": 392
+      "total_records": 417
     },
-    "succeeded": 45
+    "succeeded": 61
   },
   "vendors": [
     {
@@ -379,11 +435,11 @@
       "total": 37
     },
     {
-      "active_count": 38,
+      "active_count": 48,
       "id": "google-gemini",
       "name": "Google / Gemini",
       "path": "/api/v1/vendors/google-gemini.json",
-      "total": 48
+      "total": 58
     },
     {
       "active_count": 2,
@@ -428,11 +484,11 @@
       "total": 25
     },
     {
-      "active_count": 17,
+      "active_count": 18,
       "id": "bytedance-ark",
       "name": "火山方舟 / 豆包 Seed",
       "path": "/api/v1/vendors/bytedance-ark.json",
-      "total": 30
+      "total": 31
     },
     {
       "active_count": 20,
@@ -449,11 +505,18 @@
       "total": 9
     },
     {
-      "active_count": 12,
+      "active_count": 30,
+      "id": "microsoft",
+      "name": "Microsoft / MAI \u0026 Azure Speech",
+      "path": "/api/v1/vendors/microsoft.json",
+      "total": 30
+    },
+    {
+      "active_count": 21,
       "id": "amazon-nova",
       "name": "Amazon / Nova",
       "path": "/api/v1/vendors/amazon-nova.json",
-      "total": 12
+      "total": 21
     },
     {
       "active_count": 12,
@@ -477,11 +540,11 @@
       "total": 18
     },
     {
-      "active_count": 5,
+      "active_count": 7,
       "id": "cohere",
       "name": "Cohere / Command / Aya / Embed / Rerank",
       "path": "/api/v1/vendors/cohere.json",
-      "total": 13
+      "total": 15
     },
     {
       "active_count": 11,
@@ -512,11 +575,88 @@
       "total": 10
     },
     {
-      "active_count": 10,
+      "active_count": 2,
+      "id": "cartesia",
+      "name": "Cartesia",
+      "path": "/api/v1/vendors/cartesia.json",
+      "total": 2
+    },
+    {
+      "active_count": 9,
+      "id": "speechmatics",
+      "name": "Speechmatics",
+      "path": "/api/v1/vendors/speechmatics.json",
+      "total": 9
+    },
+    {
+      "active_count": 4,
+      "id": "gladia",
+      "name": "Gladia",
+      "path": "/api/v1/vendors/gladia.json",
+      "total": 4
+    },
+    {
+      "active_count": 3,
+      "id": "inworld",
+      "name": "Inworld AI",
+      "path": "/api/v1/vendors/inworld.json",
+      "total": 3
+    },
+    {
+      "active_count": 3,
+      "id": "soniox",
+      "name": "Soniox",
+      "path": "/api/v1/vendors/soniox.json",
+      "total": 3
+    },
+    {
+      "active_count": 3,
+      "id": "rime",
+      "name": "Rime",
+      "path": "/api/v1/vendors/rime.json",
+      "total": 3
+    },
+    {
+      "active_count": 2,
+      "id": "gradium",
+      "name": "Gradium",
+      "path": "/api/v1/vendors/gradium.json",
+      "total": 2
+    },
+    {
+      "active_count": 4,
+      "id": "smallest",
+      "name": "Smallest.ai",
+      "path": "/api/v1/vendors/smallest.json",
+      "total": 4
+    },
+    {
+      "active_count": 2,
+      "id": "revai",
+      "name": "Rev AI",
+      "path": "/api/v1/vendors/revai.json",
+      "total": 2
+    },
+    {
+      "active_count": 3,
+      "id": "boson",
+      "name": "Boson AI",
+      "path": "/api/v1/vendors/boson.json",
+      "total": 3
+    },
+    {
+      "active_count": 3,
+      "id": "sarvam",
+      "name": "Sarvam AI",
+      "path": "/api/v1/vendors/sarvam.json",
+      "total": 3
+    },
+    {
+      "active_count": 11,
       "id": "perplexity",
       "name": "Perplexity",
       "path": "/api/v1/vendors/perplexity.json",
-      "total": 10
+      "total": 11
     },
     {
       "active_count": 6,
@@ -573,6 +713,13 @@
       "name": "Voyage AI",
       "path": "/api/v1/vendors/voyage-ai.json",
       "total": 35
+    },
+    {
+      "active_count": 1,
+      "id": "mixedbread",
+      "name": "Mixedbread",
+      "path": "/api/v1/vendors/mixedbread.json",
+      "total": 1
     },
     {
       "active_count": 2,

@@ -1,0 +1,791 @@
+{
+  "active_count": 30,
+  "exchange_rate": {
+    "base": "USD",
+    "quote": "CNY",
+    "rate": "6.6822",
+    "source": "open.er-api.com"
+  },
+  "generated_at": "2026-12-30T03:13:25Z",
+  "models": [
+    {
+      "basis": "official",
+      "display_name": "MAI-Transcribe-2.5",
+      "id": "mai-transcribe-2.5",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.1",
+        "observed_at": "2026-12-30T03:12:39.494853102Z",
+        "per_hour": "0.1",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.1",
+          "per_hour": "0.1"
+        }
+      },
+      "publisher": "microsoft",
+      "released_at": "2026-12-03",
+      "source_id": "microsoft",
+      "speech_performance": {
+        "aa_name": "MAI-Transcribe-2.5",
+        "checked_at": "2026-12-30T03:13:12.147619587Z",
+        "latency_source": "artificial-analysis",
+        "mode": "offline",
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis"
+        ],
+        "speed_factor": 286.6,
+        "wer_percent": 1.88,
+        "wer_source": "artificial-analysis"
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "MAI-Transcribe-2",
+      "id": "mai-transcribe-2",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.1",
+        "observed_at": "2026-12-30T03:12:39.494423804Z",
+        "per_hour": "0.1",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.1",
+          "per_hour": "0.1"
+        }
+      },
+      "publisher": "microsoft",
+      "released_at": "2026-09-03",
+      "source_id": "microsoft",
+      "speech_performance": {
+        "aa_name": "MAI-Transcribe-2",
+        "checked_at": "2026-12-30T03:13:12.147619587Z",
+        "latency_source": "artificial-analysis",
+        "mode": "offline",
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis"
+        ],
+        "speed_factor": 349.6,
+        "wer_percent": 1.97,
+        "wer_source": "artificial-analysis"
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "MAI-Transcribe-1.5",
+      "id": "mai-transcribe-1.5",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.36",
+        "observed_at": "2026-12-30T03:12:39.494656926Z",
+        "per_hour": "0.36",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.36",
+          "per_hour": "0.36"
+        }
+      },
+      "publisher": "microsoft",
+      "released_at": "2026-06-02",
+      "source_id": "microsoft",
+      "speech_performance": {
+        "aa_name": "MAI-Transcribe-1.5",
+        "checked_at": "2026-12-30T03:13:12.147619587Z",
+        "latency_source": "artificial-analysis",
+        "mode": "offline",
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis"
+        ],
+        "speed_factor": 80.9,
+        "wer_percent": 2.29,
+        "wer_source": "artificial-analysis"
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "MAI-Voice",
+      "id": "mai-voice-1",
+      "legacy": false,
+      "model_type": "tts",
+      "pricing": {
+        "currency": "USD",
+        "input": "22",
+        "observed_at": "2026-12-30T03:12:39.496039051Z",
+        "per_1m_chars": "22",
+        "unit": "per_1m_chars",
+        "usd": {
+          "input": "22",
+          "per_1m_chars": "22"
+        }
+      },
+      "publisher": "microsoft",
+      "released_at": "2026-04-02",
+      "source_id": "microsoft",
+      "speech_performance": {
+        "aa_name": "MAI-Voice-1, Microsoft Azure",
+        "aa_slug": "azure_mai-voice-1",
+        "chars_per_second": 250.5,
+        "checked_at": "2026-12-30T03:13:12.147619587Z",
+        "elo": 1029.9,
+        "elo_ci_lower": 1017.9,
+        "elo_ci_upper": 1041.9,
+        "elo_source": "artificial-analysis",
+        "energy_onset_offset_ms": 21.5,
+        "first_audio_chunk_ms": 812.7,
+        "generation_time_seconds": 17.8,
+        "latency_source": "artificial-analysis",
+        "progressive_audio": true,
+        "sample_count": 72,
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis"
+        ],
+        "ttfa_ms": 831.4,
+        "ttfa_p90_ms": 945.5
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "Azure Neural HD TTS",
+      "id": "azure-speech-tts-neural-hd",
+      "legacy": false,
+      "model_type": "tts",
+      "pricing": {
+        "currency": "USD",
+        "input": "22",
+        "observed_at": "2026-12-30T03:12:39.495841573Z",
+        "per_1m_chars": "22",
+        "unit": "per_1m_chars",
+        "usd": {
+          "input": "22",
+          "per_1m_chars": "22"
+        }
+      },
+      "publisher": "microsoft",
+      "released_at": "2026-03-30",
+      "source_id": "microsoft",
+      "speech_performance": {
+        "aa_name": "Azure HD 2.5",
+        "aa_slug": "azure_azure-hd-2-5",
+        "chars_per_second": 84.6,
+        "checked_at": "2026-12-30T03:13:12.147619587Z",
+        "elo": 1158.8,
+        "elo_ci_lower": 1148.8,
+        "elo_ci_upper": 1168.8,
+        "elo_source": "artificial-analysis",
+        "energy_onset_offset_ms": 24,
+        "first_audio_chunk_ms": 138.7,
+        "generation_time_seconds": 5.58,
+        "latency_source": "artificial-analysis",
+        "progressive_audio": true,
+        "sample_count": 72,
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis"
+        ],
+        "ttfa_ms": 167.2,
+        "ttfa_p90_ms": 227
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "Phi-4",
+      "id": "phi-4",
+      "legacy": false,
+      "performance": {
+        "aa_slug": "phi-4",
+        "checked_at": "2026-12-30T03:13:12.274823283Z",
+        "first_answer_token_seconds": 1.7,
+        "first_token_seconds": 1.7,
+        "methodology": "v3",
+        "output_tps": 40,
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis",
+          "artificial-analysis-providers"
+        ]
+      },
+      "pricing": {
+        "currency": "USD",
+        "input": "0.125",
+        "observed_at": "2026-12-30T03:12:49.074296303Z",
+        "output": "0.5",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "0.125",
+          "output": "0.5"
+        }
+      },
+      "publisher": "microsoft",
+      "released_at": "2025-01-10",
+      "source_id": "microsoft",
+      "specs": {
+        "context_window": 16384,
+        "input_modalities": [
+          "text"
+        ],
+        "max_output_tokens": 14745,
+        "output_modalities": [
+          "text"
+        ],
+        "sources": [
+          "openrouter"
+        ],
+        "structured_outputs": true
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "Azure Speech Batch STT",
+      "id": "azure-speech-stt-batch",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.18",
+        "observed_at": "2026-12-30T03:12:39.495376061Z",
+        "per_hour": "0.18",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.18",
+          "per_hour": "0.18"
+        }
+      },
+      "publisher": "microsoft",
+      "source_id": "microsoft"
+    },
+    {
+      "basis": "official",
+      "display_name": "Azure Speech Fast Transcription",
+      "id": "azure-speech-stt-fast",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "0.36",
+        "observed_at": "2026-12-30T03:12:39.495232434Z",
+        "per_hour": "0.36",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.36",
+          "per_hour": "0.36"
+        }
+      },
+      "publisher": "microsoft",
+      "source_id": "microsoft",
+      "speech_performance": {
+        "aa_name": "Azure Speech 11-2026",
+        "checked_at": "2026-12-30T03:13:12.147619587Z",
+        "latency_source": "artificial-analysis",
+        "mode": "offline",
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis"
+        ],
+        "speed_factor": 274.9,
+        "wer_percent": 2.56,
+        "wer_source": "artificial-analysis"
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "Azure Speech Real-time STT",
+      "id": "azure-speech-stt-realtime",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "USD",
+        "input": "1",
+        "observed_at": "2026-12-30T03:12:39.495038952Z",
+        "per_hour": "1",
+        "unit": "per_hour",
+        "usd": {
+          "input": "1",
+          "per_hour": "1"
+        }
+      },
+      "publisher": "microsoft",
+      "source_id": "microsoft",
+      "speech_performance": {
+        "aa_name": "Azure STT Real-time Transcription",
+        "checked_at": "2026-12-30T03:13:12.147619587Z",
+        "final_latency_ms": 624.9,
+        "latency_source": "artificial-analysis",
+        "mode": "streaming",
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis"
+        ],
+        "streaming_wer_percent": 5.25,
+        "ttfp_ms": 214.9,
+        "wer_source": "artificial-analysis"
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "Azure Neural TTS",
+      "id": "azure-speech-tts-neural",
+      "legacy": false,
+      "model_type": "tts",
+      "pricing": {
+        "currency": "USD",
+        "input": "15",
+        "observed_at": "2026-12-30T03:12:39.495613049Z",
+        "per_1m_chars": "15",
+        "unit": "per_1m_chars",
+        "usd": {
+          "input": "15",
+          "per_1m_chars": "15"
+        }
+      },
+      "publisher": "microsoft",
+      "source_id": "microsoft",
+      "speech_performance": {
+        "aa_name": "Azure Neural",
+        "aa_slug": "azure_azure-neural",
+        "chars_per_second": 89.6,
+        "checked_at": "2026-12-30T03:13:12.147619587Z",
+        "elo": 1034,
+        "elo_ci_lower": 1014,
+        "elo_ci_upper": 1054,
+        "elo_source": "artificial-analysis",
+        "energy_onset_offset_ms": 25,
+        "first_audio_chunk_ms": 144.7,
+        "generation_time_seconds": 5.5,
+        "latency_source": "artificial-analysis",
+        "progressive_audio": true,
+        "sample_count": 72,
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis"
+        ],
+        "ttfa_ms": 185.1,
+        "ttfa_p90_ms": 295.6
+      }
+    },
+    {
+      "basis": "official",
+      "display_name": "MAI-Code-1.1-Flash",
+      "id": "mai-code-1.1-flash",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.02",
+        "currency": "USD",
+        "input": "0.2",
+        "observed_at": "2026-12-30T02:55:41.1614272Z",
+        "output": "1.2",
+        "stale": true,
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.02",
+          "input": "0.2",
+          "output": "1.2"
+        }
+      },
+      "publisher": "microsoft",
+      "source_id": "microsoft",
+      "stale": true
+    },
+    {
+      "basis": "official",
+      "display_name": "MAI-Code-2-Flash",
+      "id": "mai-code-2-flash",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.005",
+        "currency": "USD",
+        "input": "0.05",
+        "observed_at": "2026-12-30T02:55:41.1619514Z",
+        "output": "0.25",
+        "stale": true,
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.005",
+          "input": "0.05",
+          "output": "0.25"
+        }
+      },
+      "publisher": "microsoft",
+      "source_id": "microsoft",
+      "stale": true
+    },
+    {
+      "basis": "official",
+      "display_name": "MAI-Cyber-1 Flash",
+      "id": "mai-cyber-1-flash",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.06",
+        "currency": "USD",
+        "input": "0.6",
+        "observed_at": "2026-12-30T03:12:49.072520106Z",
+        "output": "3.5",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.06",
+          "input": "0.6",
+          "output": "3.5"
+        }
+      },
+      "publisher": "microsoft",
+      "source_id": "microsoft"
+    },
+    {
+      "basis": "official",
+      "display_name": "MAI-Cyber-1.1",
+      "id": "mai-cyber-1.1",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.06",
+        "currency": "USD",
+        "input": "0.6",
+        "observed_at": "2026-12-30T02:55:41.1627138Z",
+        "output": "3.5",
+        "stale": true,
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.06",
+          "input": "0.6",
+          "output": "3.5"
+        }
+      },
+      "publisher": "microsoft",
+      "source_id": "microsoft",
+      "stale": true
+    },
+    {
+      "basis": "official",
+      "display_name": "MAI-Cyber-2-Flash",
+      "id": "mai-cyber-2-flash",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.005",
+        "currency": "USD",
+        "input": "0.05",
+        "observed_at": "2026-12-30T02:55:41.1632364Z",
+        "output": "0.25",
+        "stale": true,
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.005",
+          "input": "0.05",
+          "output": "0.25"
+        }
+      },
+      "publisher": "microsoft",
+      "source_id": "microsoft",
+      "stale": true
+    },
+    {
+      "basis": "official",
+      "display_name": "MAI-DS-R1",
+      "id": "mai-ds-r1",
+      "legacy": false,
+      "pricing": {
+        "currency": "USD",
+        "input": "1.35",
+        "observed_at": "2026-12-30T03:12:49.072146542Z",
+        "output": "5.4",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "1.35",
+          "output": "5.4"
+        }
+      },
+      "publisher": "microsoft",
+      "source_id": "microsoft"
+    },
+    {
+      "basis": "official",
+      "display_name": "MAI-Thinking-1",
+      "id": "mai-thinking-1",
+      "legacy": false,
+      "pricing": {
+        "cache_read": "0.2",
+        "currency": "USD",
+        "input": "2",
+        "observed_at": "2026-12-30T03:12:49.072339824Z",
+        "output": "8",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "cache_read": "0.2",
+          "input": "2",
+          "output": "8"
+        }
+      },
+      "publisher": "microsoft",
+      "source_id": "microsoft"
+    },
+    {
+      "basis": "official",
+      "display_name": "Microsoft-Decision-1",
+      "id": "microsoft-decision-1",
+      "legacy": false,
+      "pricing": {
+        "currency": "USD",
+        "input": "0.042",
+        "observed_at": "2026-12-30T03:12:49.072725125Z",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "0.042"
+        }
+      },
+      "publisher": "microsoft",
+      "source_id": "microsoft"
+    },
+    {
+      "basis": "official",
+      "display_name": "Phi-3-medium-128k-instruct",
+      "id": "phi-3-medium-128k-instruct",
+      "legacy": false,
+      "pricing": {
+        "currency": "USD",
+        "input": "0.17",
+        "observed_at": "2026-12-30T03:12:49.073931273Z",
+        "output": "0.68",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "0.17",
+          "output": "0.68"
+        }
+      },
+      "publisher": "microsoft",
+      "source_id": "microsoft"
+    },
+    {
+      "basis": "official",
+      "display_name": "Phi-3-medium-4k-instruct",
+      "id": "phi-3-medium-4k-instruct",
+      "legacy": false,
+      "pricing": {
+        "currency": "USD",
+        "input": "0.17",
+        "observed_at": "2026-12-30T03:12:49.073769629Z",
+        "output": "0.68",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "0.17",
+          "output": "0.68"
+        }
+      },
+      "publisher": "microsoft",
+      "source_id": "microsoft"
+    },
+    {
+      "basis": "official",
+      "display_name": "Phi-3-mini-128k-instruct",
+      "id": "phi-3-mini-128k-instruct",
+      "legacy": false,
+      "pricing": {
+        "currency": "USD",
+        "input": "0.13",
+        "observed_at": "2026-12-30T03:12:49.07305335Z",
+        "output": "0.52",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "0.13",
+          "output": "0.52"
+        }
+      },
+      "publisher": "microsoft",
+      "source_id": "microsoft"
+    },
+    {
+      "basis": "official",
+      "display_name": "Phi-3-mini-4k-instruct",
+      "id": "phi-3-mini-4k-instruct",
+      "legacy": false,
+      "pricing": {
+        "currency": "USD",
+        "input": "0.13",
+        "observed_at": "2026-12-30T03:12:49.072885957Z",
+        "output": "0.52",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "0.13",
+          "output": "0.52"
+        }
+      },
+      "publisher": "microsoft",
+      "source_id": "microsoft"
+    },
+    {
+      "basis": "official",
+      "display_name": "Phi-3-small-128k-instruct",
+      "id": "phi-3-small-128k-instruct",
+      "legacy": false,
+      "pricing": {
+        "currency": "USD",
+        "input": "0.15",
+        "observed_at": "2026-12-30T03:12:49.073598001Z",
+        "output": "0.6",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "0.15",
+          "output": "0.6"
+        }
+      },
+      "publisher": "microsoft",
+      "source_id": "microsoft"
+    },
+    {
+      "basis": "official",
+      "display_name": "Phi-3-small-8k-instruct",
+      "id": "phi-3-small-8k-instruct",
+      "legacy": false,
+      "pricing": {
+        "currency": "USD",
+        "input": "0.15",
+        "observed_at": "2026-12-30T03:12:49.073416567Z",
+        "output": "0.6",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "0.15",
+          "output": "0.6"
+        }
+      },
+      "publisher": "microsoft",
+      "source_id": "microsoft"
+    },
+    {
+      "basis": "official",
+      "display_name": "Phi-3.5-mini-instruct",
+      "id": "phi-3.5-mini-instruct",
+      "legacy": false,
+      "pricing": {
+        "currency": "USD",
+        "input": "0.13",
+        "observed_at": "2026-12-30T03:12:49.073248514Z",
+        "output": "0.52",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "0.13",
+          "output": "0.52"
+        }
+      },
+      "publisher": "microsoft",
+      "source_id": "microsoft"
+    },
+    {
+      "basis": "official",
+      "display_name": "Phi-3.5-MoE-instruct",
+      "id": "phi-3.5-moe-instruct",
+      "legacy": false,
+      "pricing": {
+        "currency": "USD",
+        "input": "0.16",
+        "observed_at": "2026-12-30T03:12:49.074085075Z",
+        "output": "0.64",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "0.16",
+          "output": "0.64"
+        }
+      },
+      "publisher": "microsoft",
+      "source_id": "microsoft"
+    },
+    {
+      "basis": "official",
+      "display_name": "Phi-4-mini",
+      "id": "phi-4-mini",
+      "legacy": false,
+      "performance": {
+        "aa_slug": "phi-4-mini",
+        "checked_at": "2026-12-30T03:13:12.274823283Z",
+        "first_answer_token_seconds": 4.67,
+        "first_token_seconds": 4.67,
+        "methodology": "v3",
+        "output_tps": 21,
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis",
+          "artificial-analysis-providers"
+        ]
+      },
+      "pricing": {
+        "currency": "USD",
+        "input": "0.075",
+        "observed_at": "2026-12-30T03:12:49.07447965Z",
+        "output": "0.3",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "0.075",
+          "output": "0.3"
+        }
+      },
+      "publisher": "microsoft",
+      "source_id": "microsoft"
+    },
+    {
+      "basis": "official",
+      "display_name": "Phi-4-mini-reasoning",
+      "id": "phi-4-mini-reasoning",
+      "legacy": false,
+      "pricing": {
+        "currency": "USD",
+        "input": "0.075",
+        "observed_at": "2026-12-30T03:12:49.074648614Z",
+        "output": "0.3",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "0.075",
+          "output": "0.3"
+        }
+      },
+      "publisher": "microsoft",
+      "source_id": "microsoft"
+    },
+    {
+      "basis": "official",
+      "display_name": "Phi-4-reasoning",
+      "id": "phi-4-reasoning",
+      "legacy": false,
+      "pricing": {
+        "currency": "USD",
+        "input": "0.125",
+        "observed_at": "2026-12-30T03:12:49.074806082Z",
+        "output": "0.5",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "0.125",
+          "output": "0.5"
+        }
+      },
+      "publisher": "microsoft",
+      "source_id": "microsoft"
+    },
+    {
+      "basis": "official",
+      "display_name": "Phi-4-reasoning-plus",
+      "id": "phi-4-reasoning-plus",
+      "legacy": false,
+      "pricing": {
+        "currency": "USD",
+        "input": "0.125",
+        "observed_at": "2026-12-30T03:12:49.074972783Z",
+        "output": "0.5",
+        "unit": "per_1m_tokens",
+        "usd": {
+          "input": "0.125",
+          "output": "0.5"
+        }
+      },
+      "publisher": "microsoft",
+      "source_id": "microsoft"
+    }
+  ],
+  "schema_version": "1.0",
+  "total": 30,
+  "vendor": "microsoft",
+  "vendor_name": "Microsoft / MAI \u0026 Azure Speech"
+}
