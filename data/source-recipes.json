@@ -2,7 +2,7 @@
   "schema_version": "1",
   "checked_on": "2026-11-19",
   "kind": "runtime_source_recipes",
-  "source_count": 61,
+  "source_count": 62,
   "public_github_repository": null,
   "shared_vs_local": "Maintainer GitHub baseline; users and their agents modify local data/recipes only.",
   "sources": [
@@ -3709,6 +3709,38 @@
         "units": "USD / 1M tokens"
       },
       "publisher_id": "mixedbread",
+      "enabled": true,
+      "collector_implemented": true,
+      "targets": []
+    },
+    {
+      "id": "huggingface-open",
+      "name": "Hugging Face 开源模型库",
+      "identity": {
+        "urls": [
+          "https://huggingface.co/api/models?pipeline_tag=automatic-speech-recognition&sort=trendingScore&direction=-1&limit=45",
+          "https://huggingface.co/api/models?pipeline_tag=text-to-speech&sort=trendingScore&direction=-1&limit=35",
+          "https://huggingface.co/api/models?pipeline_tag=text-generation&sort=trendingScore&direction=-1&limit=50"
+        ],
+        "retrieval": "http_get",
+        "format": "json"
+      },
+      "pricing": {
+        "urls": [
+          "https://huggingface.co/api/models?pipeline_tag=automatic-speech-recognition&sort=trendingScore&direction=-1&limit=45",
+          "https://huggingface.co/api/models?pipeline_tag=automatic-speech-recognition&sort=likes&direction=-1&limit=50",
+          "https://huggingface.co/api/models?pipeline_tag=text-to-speech&sort=trendingScore&direction=-1&limit=35",
+          "https://huggingface.co/api/models?pipeline_tag=text-to-speech&sort=likes&direction=-1&limit=40",
+          "https://huggingface.co/api/models?pipeline_tag=text-generation&sort=trendingScore&direction=-1&limit=50",
+          "https://huggingface.co/api/models?pipeline_tag=text-generation&sort=likes&direction=-1&limit=60",
+          "https://huggingface.co/api/datasets/hf-audio/open-asr-leaderboard/leaderboard"
+        ],
+        "retrieval": "http_get",
+        "format": "json",
+        "availability": "verified_content",
+        "units": "open_weights (local / self-hosted, no official cloud API)"
+      },
+      "publisher_id": "huggingface-open",
       "enabled": true,
       "collector_implemented": true,
       "targets": []

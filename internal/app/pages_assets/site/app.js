@@ -122,6 +122,7 @@
       "cap.bill_chars": "按字符计费",
       "cap.bill_bytes": "按字节计费",
       "cap.bill_token": "按 Token 计费",
+      "cap.open_weights": "开源本地 / 自部署",
       "sb.minContext": "最小上下文窗口",
       "ctx.any": "不限",
       "sb.columns": "自定义展示列",
@@ -296,6 +297,7 @@
       "cap.bill_chars": "Char-Billed",
       "cap.bill_bytes": "Byte-Billed",
       "cap.bill_token": "Token-Billed",
+      "cap.open_weights": "Open Weights / Local",
       "sb.minContext": "Min Context Window",
       "ctx.any": "Any",
       "sb.columns": "Visible Columns",
@@ -490,9 +492,9 @@
   };
 
   const CAP_KEYS_BY_VIEW = {
-    catalog: ["reasoning", "vision", "tools", "structured", "cache", "offpeak", "perf"],
-    asr: ["streaming", "offline", "speech_lat", "speech_wer", "bill_duration", "bill_token"],
-    tts: ["progressive", "speech_lat", "speech_elo", "bill_chars", "bill_bytes", "bill_token"],
+    catalog: ["reasoning", "vision", "tools", "structured", "cache", "offpeak", "perf", "open_weights"],
+    asr: ["streaming", "offline", "speech_lat", "speech_wer", "bill_duration", "bill_token", "open_weights"],
+    tts: ["progressive", "speech_lat", "speech_elo", "bill_chars", "bill_bytes", "bill_token", "open_weights"],
   };
 
   const ROW_CAP_LABELS = {
@@ -747,6 +749,33 @@
     "cerebras": ["CB", 4],
     "parasail": ["PS", 0],
     "cloudflare-workers-ai": ["CF", 4],
+    "telegram": ["TG", 0],
+    "hexgrad": ["KK", 3],
+    "resemble": ["RS", 1],
+    "nari-labs": ["NL", 2],
+    "sesame": ["SS", 3],
+    "coqui": ["CQ", 4],
+    "usefulsensors": ["MS", 1],
+    "ai-sage": ["GA", 0],
+    "espnet": ["ES", 2],
+    "kyutai": ["KT", 3],
+    "f5-tts": ["F5", 1],
+    "zyphra": ["ZP", 4],
+    "openbmb": ["OB", 0],
+    "k2-fsa": ["K2", 2],
+    "supertone": ["ST", 3],
+    "neuphonic": ["NP", 1],
+    "maya-research": ["MY", 4],
+    "ai4bharat": ["A4", 2],
+    "suno": ["SN", 3],
+    "sparkaudio": ["SP", 1],
+    "openmoss": ["OM", 0],
+    "edge0": ["E0", 2],
+    "allenai": ["AI", 1],
+    "huggingface": ["HF", 4],
+    "apple": ["AP", 2],
+    "fermion": ["FM", 3],
+    "moondream": ["MD", 0],
   };
 
   const state = {
@@ -1354,6 +1383,7 @@
       case "per_1m_chars": return isEn() ? "/1M chars" : "/百万字符";
       case "per_1k_utf8_bytes": return isEn() ? "/1K B" : "/千UTF-8字节";
       case "per_1m_utf8_bytes": return isEn() ? "/1M B" : "/1M UTF-8字节";
+      case "open_weights": return isEn() ? "Open Weights" : "开源本地";
       default: return "";
     }
   }
@@ -1368,8 +1398,21 @@
       case "per_1m_chars": return isEn() ? "per 1M characters" : "每百万字符";
       case "per_1k_utf8_bytes": return isEn() ? "per 1K UTF-8 bytes" : "每千 UTF-8 字节";
       case "per_1m_utf8_bytes": return isEn() ? "per 1M UTF-8 bytes" : "每百万 UTF-8 字节";
+      case "open_weights": return isEn() ? "Open weights · Local / self-hosted (no official cloud API)" : "开源本地 / 自部署（无官方云端 API）";
       default: return isEn() ? "per 1M tokens" : "每 1M tokens";
     }
+  }
+
+  function formatOpenWeightsLabel(m) {
+    const dep = m.pricing && m.pricing.extended && m.pricing.extended.deployment;
+    if (dep === "on_device") return isEn() ? "On-Device" : "开源端侧";
+    return isEn() ? "Open Weights" : "开源本地";
+  }
+
+  function formatOpenWeightsLicense(m) {
+    const lic = m.pricing && m.pricing.extended && m.pricing.extended.license;
+    if (!lic) return "";
+    return String(lic).toUpperCase().replace(/^APACHE-2\.0$/, "Apache 2.0").replace(/^GPL-3\.0.*$/, "GPL-3.0").replace(/^CC-BY-4\.0$/, "CC-BY-4.0");
   }
 
   function resolvePriceField(pricingObj, field, targetCurrency) {
@@ -1456,6 +1499,7 @@
 
     const pricing = raw.pricing || {};
     const pricingUnit = pricing.unit || "per_1m_tokens";
+    const isOpenWeights = pricingUnit === "open_weights";
     const isNonToken = pricingUnit !== "per_1m_tokens";
     const modelType = String(raw.model_type || "").toLowerCase();
     const specs = raw.specs || {};
@@ -1481,12 +1525,15 @@
     const lowerModelId = modelId.toLowerCase();
     const isStreamingSpeech = Boolean(
       (speechPerf && speechPerf.mode === "streaming") ||
+      (pricing.extended && pricing.extended.streaming) ||
       ttfpMs !== null ||
       lowerModelId.includes("realtime") ||
       lowerModelId.includes("streaming") ||
       lowerModelId.includes("stream") ||
       lowerModelId.includes("-live") ||
       lowerModelId.includes("_live") ||
+      lowerModelId.includes("-rt-") ||
+      lowerModelId.includes("tinyasr") ||
       lowerModelId.startsWith("flux-general") ||
       lowerModelId.startsWith("gpt-live-")
     );
@@ -1543,7 +1590,9 @@
       isStreamingSpeech ? "realtime streaming live 实时 流式" : "",
       ...inputMods.map((k) => `${MODALITY_LABELS.zh[k] || ""} ${MODALITY_LABELS.en[k] || ""}`),
       ...capsList.map((k) => `${ROW_CAP_LABELS.zh[k] || ""} ${ROW_CAP_LABELS.en[k] || ""}`),
-      specs.open_weights ? "开源 open weights" : "",
+      (specs.open_weights || isOpenWeights) ? "开源 本地 自部署 端侧 open weights local on-device self-hosted huggingface" : "",
+      (pricing.extended && pricing.extended.hf_repo) ? String(pricing.extended.hf_repo) : "",
+      (pricing.extended && pricing.extended.license) ? String(pricing.extended.license) : "",
       hasOffpeak ? "峰谷 分时 offpeak off-peak" : "",
       hasCache ? "缓存 cache" : "",
       hasPerf ? "aa 实测 吞吐 speed bench" : "",
@@ -1557,6 +1606,7 @@
       modelId,
       modelType,
       pricingUnit,
+      isOpenWeights,
       isNonToken,
       isStreamingSpeech,
       displayName: raw.display_name || "",
@@ -1607,6 +1657,7 @@
         bill_chars: isCharsBilled,
         bill_bytes: isBytesBilled,
         bill_token: !isNonToken,
+        open_weights: isOpenWeights || Boolean(specs.open_weights),
       },
       inputUsd,
       sortPriceUsd,
@@ -2229,6 +2280,20 @@
   }
 
   function renderPriceCell(m, field) {
+    if (m.isOpenWeights) {
+      if (field === "input") {
+        const lbl = formatOpenWeightsLabel(m);
+        const lic = formatOpenWeightsLicense(m);
+        const sub = lic
+          ? `${lic} · ${isEn() ? "Local" : "本地自部署"}`
+          : (isEn() ? "Local · No cloud API" : "无云 API · 自部署");
+        return `<div class="price-main" style="color:var(--accent);font-size:13px;">${escHtml(lbl)}</div><div class="price-sub">${escHtml(sub)}</div>`;
+      }
+      if (field === "output") {
+        return `<div class="price-sub">${isEn() ? "No cloud API" : "无官方云 API"}</div>`;
+      }
+      return `${DASH_HTML}`;
+    }
     if (m.isNonToken && field !== "input") {
       return `${DASH_HTML}`;
     }
@@ -2268,6 +2333,11 @@
   }
 
   function renderSpeechListPriceCell(m) {
+    if (m.isOpenWeights) {
+      const lbl = formatOpenWeightsLabel(m);
+      const sub = isEn() ? "Local · No cloud API" : "无云 API · 本地自部署";
+      return `<div class="price-main" style="color:var(--accent);font-size:13px;">${escHtml(lbl)}</div><div class="price-sub">${escHtml(sub)}</div>`;
+    }
     if (!m.isNonToken) {
       const pIn = resolvePriceField(m.pricing, "input", state.currency);
       const pOut = resolvePriceField(m.pricing, "output", state.currency);
@@ -2287,6 +2357,12 @@
   }
 
   function renderSpeechEquivPriceCell(m) {
+    if (m.isOpenWeights) {
+      const lic = formatOpenWeightsLicense(m);
+      const main = lic || (isEn() ? "Self-Hosted" : "免费权重");
+      const sub = isEn() ? "Free open weights" : "开源免费自部署";
+      return `<div class="price-main mono" style="font-size:12.5px;color:var(--muted);">${escHtml(main)}</div><div class="price-sub">${escHtml(sub)}</div>`;
+    }
     if (!m.isNonToken) {
       const est = m.pricing && m.pricing.extended && m.pricing.extended.estimated_per_minute;
       if (est) {
@@ -2402,7 +2478,8 @@
     } else if (state.view === "tts") {
       if (m.flags.progressive) tags.push(`<span class="cap-tag hl">${isEn() ? "Streaming" : "流式首包"}</span>`);
     }
-    if (!m.isNonToken) tags.push(`<span class="cap-tag">Token</span>`);
+    if (m.isOpenWeights) tags.push(`<span class="cap-tag hl">${escHtml(formatOpenWeightsLabel(m))}</span>`);
+    else if (!m.isNonToken) tags.push(`<span class="cap-tag">Token</span>`);
     else if (m.flags.bill_duration) tags.push(`<span class="cap-tag">${isEn() ? "Duration" : "按时长"}</span>`);
     else if (m.flags.bill_chars) tags.push(`<span class="cap-tag">${isEn() ? "Chars" : "按字符"}</span>`);
     else if (m.flags.bill_bytes) tags.push(`<span class="cap-tag">UTF-8</span>`);
@@ -2607,7 +2684,7 @@
     const displaySrcName = getSourceDisplayName(m.sourceKey, m.basis);
     const subBits = [
       `<span class="cap-tag">${escHtml(displaySrcName)}</span>`,
-      `<span class="cap-tag${m.basis === "official" ? " hl" : ""}">${m.basis === "official" ? (isEn() ? "Official" : "原厂官方价") : (isEn() ? "Channel Quote" : "第三方渠道参考价")}</span>`,
+      `<span class="cap-tag${m.basis === "official" ? " hl" : ""}">${m.isOpenWeights ? (isEn() ? "Open Weights (Local)" : "开源本地权重") : (m.basis === "official" ? (isEn() ? "Official" : "原厂官方价") : (isEn() ? "Channel Quote" : "第三方渠道参考价"))}</span>`,
     ];
     if (m.publisher && m.publisher !== m.sourceKey) subBits.push(`<span>${isEn() ? "Author: " : "模型作者："}${escHtml(m.publisher)}</span>`);
     if (m.modelType === "asr") subBits.push(`<span class="status-tag asr">ASR</span>`);
@@ -2756,6 +2833,9 @@
     kvRows.push([isEn() ? "Native Currency" : "原币种", m.pricing.currency || DASH]);
     kvRows.push([isEn() ? "Billing Unit" : "计费单位", formatUnitLong(m.pricingUnit)]);
     if (m.pricing.extended) {
+      if (m.pricing.extended.license) kvRows.push([isEn() ? "License" : "开源协议", formatOpenWeightsLicense(m) || String(m.pricing.extended.license)]);
+      if (m.pricing.extended.hf_repo) kvRows.push([isEn() ? "Hugging Face Repo" : "开源模型仓库", String(m.pricing.extended.hf_repo)]);
+      if (m.pricing.extended.languages_count) kvRows.push([isEn() ? "Languages" : "支持语种数", `${m.pricing.extended.languages_count}+`]);
       if (m.pricing.extended.estimated_per_minute) kvRows.push([isEn() ? "Est. Per Minute" : "折算约每分钟", String(m.pricing.extended.estimated_per_minute)]);
       if (m.pricing.extended.standard_rate) kvRows.push([isEn() ? "Standard List Rate" : "标准刊例价", String(m.pricing.extended.standard_rate)]);
       if (m.pricing.extended.billing_note) kvRows.push([isEn() ? "Billing Note" : "计费说明", String(m.pricing.extended.billing_note)]);
@@ -3201,12 +3281,39 @@
 
     const curTag = state.currency === "native" ? t("currency.native") : state.currency;
     const unitLong = formatUnitLong(m.pricingUnit);
-    const pricingTitle = m.flags.offpeak
-      ? (isEn() ? `Pricing (${unitLong} · ${curTag} · Peak / Off-Peak)` : `定价（${unitLong} · ${curTag} · 含峰谷分时）`)
-      : (isEn() ? `Standard Pricing (${unitLong} · ${curTag})` : `标准定价（${unitLong} · ${curTag}）`);
+    const pricingTitle = m.isOpenWeights
+      ? (isEn() ? "Deployment & Pricing (Open Weights · Local)" : "部署与价格说明（开源本地 / 自部署）")
+      : (m.flags.offpeak
+        ? (isEn() ? `Pricing (${unitLong} · ${curTag} · Peak / Off-Peak)` : `定价（${unitLong} · ${curTag} · 含峰谷分时）`)
+        : (isEn() ? `Standard Pricing (${unitLong} · ${curTag})` : `标准定价（${unitLong} · ${curTag}）`));
 
     let priceCardsHtml = "";
-    if (m.isNonToken) {
+    if (m.isOpenWeights) {
+      const ext = m.pricing.extended || {};
+      const depTxt = ext.deployment === "on_device"
+        ? (isEn() ? "On-Device / Local" : "开源端侧本地运行")
+        : (isEn() ? "Open Weights / Self-Hosted" : "开源权重 / 本地自部署");
+      const licTxt = formatOpenWeightsLicense(m) || (isEn() ? "Open Weights" : "详见模型仓协议");
+      const noteTxt = isEn()
+        ? (ext.note_en || "Open weights with no official metered cloud API; excluded from New API import.")
+        : (ext.note || "开源权重，无官方云端按量 API（已自动排除出 New API 导入）。");
+      const repoHtml = ext.repo_url
+        ? `<a href="${escHtml(ext.repo_url)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;font-size:12.5px;">${escHtml(ext.hf_repo || ext.repo_url)} ↗</a>`
+        : "";
+      priceCardsHtml = `
+        <div class="detail-cell">
+          <div class="detail-k">${isEn() ? "Pricing Status" : "计费口径"}</div>
+          <div class="detail-v" style="font-size:15px;color:var(--accent);">${escHtml(depTxt)}<small>${isEn() ? "No official cloud API fee" : "无官方云端 API 费用"}</small></div>
+        </div>
+        <div class="detail-cell">
+          <div class="detail-k">${isEn() ? "License & Weights" : "协议与权重下载"}</div>
+          <div class="detail-v mono" style="font-size:15px;">${escHtml(licTxt)}${repoHtml ? `<small style="margin-top:4px;display:block;">${repoHtml}</small>` : ""}</div>
+        </div>`;
+      scheduleFootnoteHtml = `
+        <div class="schedule-footnote">
+          <span>${escHtml(noteTxt)}</span>
+        </div>`;
+    } else if (m.isNonToken) {
       const normField = (m.pricingUnit === "per_second" || m.pricingUnit === "per_minute" || m.pricingUnit === "per_hour")
         ? "per_hour"
         : ((m.pricingUnit === "per_1k_utf8_bytes" || m.pricingUnit === "per_1m_utf8_bytes") ? "per_1m_utf8_bytes" : "per_1m_chars");
@@ -3646,6 +3753,10 @@
 
     const cur = state.currency === "native" ? "USD" : state.currency;
     const fmtP = (m, field) => {
+      if (m.isOpenWeights) {
+        if (field === "input") return `<span style="color:var(--accent);">${escHtml(formatOpenWeightsLabel(m))}</span>`;
+        return `<span class="dash">${isEn() ? "Local only" : "无云 API"}</span>`;
+      }
       if (m.isNonToken && field !== "input") return `${DASH_HTML}`;
       const r = resolvePriceField(m.pricing, field, cur);
       if (!r.text) return `${DASH_HTML}`;

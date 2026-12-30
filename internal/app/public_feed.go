@@ -41,6 +41,7 @@ var publicVendorPopularityOrder = []string{
 	"stepfun",
 	"baidu-qianfan",
 	"cohere",
+	"telegram",
 	"elevenlabs",
 	"deepgram",
 	"assemblyai",
@@ -71,6 +72,14 @@ var publicVendorPopularityOrder = []string{
 	"ibm",
 	"allenai",
 	"arcee",
+	"hexgrad",
+	"resemble",
+	"nari-labs",
+	"sesame",
+	"coqui",
+	"ai-sage",
+	"usefulsensors",
+	"kyutai",
 }
 
 var publicVendorRank = func() map[string]int {
@@ -255,8 +264,19 @@ func extractPublicExtendedPricing(priceData Object) Object {
 	if tiers := array(ep, "context_tiers"); len(tiers) > 0 {
 		out["context_tiers"] = tiers
 	}
-	for _, k := range []string{"estimated_per_minute", "billing_note", "standard_rate", "launch_price_until"} {
+	for _, k := range []string{
+		"estimated_per_minute", "billing_note", "standard_rate", "launch_price_until",
+		"deployment", "license", "hf_repo", "repo_url", "note", "note_en",
+	} {
 		if v := strings.TrimSpace(str(ep, k)); v != "" {
+			out[k] = v
+		}
+	}
+	if boolean(ep, "streaming") {
+		out["streaming"] = true
+	}
+	for _, k := range []string{"hf_likes", "languages_count"} {
+		if v := integer(ep, k); v > 0 {
 			out[k] = v
 		}
 	}
@@ -801,6 +821,21 @@ func buildPublicNonTokenPricingObject(priceData Object, fxRates map[string]*big.
 			normRate    *big.Rat
 		)
 		switch unit {
+		case "open_weights", "local_open_weights", "self_hosted":
+			pObj := Object{
+				"unit": "open_weights",
+				"note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+			}
+			if ext := extractPublicExtendedPricing(priceData); len(ext) > 0 {
+				if n := str(ext, "note"); n != "" {
+					pObj["note"] = n
+				}
+				pObj["extended"] = ext
+			}
+			if obs := strings.TrimSpace(str(priceData, "observed_at")); obs != "" {
+				pObj["observed_at"] = obs
+			}
+			return pObj
 		case "second", "seconds":
 			publicUnit = "per_second"
 			displayRate = perBase
@@ -1027,9 +1062,21 @@ func renderPublicPricingMarkdown(
 			}
 			p := object(m, "pricing")
 			cur := str(p, "currency")
-			uSuf := unitSuffix(str(p, "unit"))
+			pUnit := str(p, "unit")
+			uSuf := unitSuffix(pUnit)
 			inCell := fmtCell(cur, str(p, "input"))
-			if inCell != "—" && uSuf != "" {
+			if pUnit == "open_weights" {
+				ext := object(p, "extended")
+				lic := str(ext, "license")
+				lbl := "Open Weights (Local)"
+				if str(ext, "deployment") == "on_device" {
+					lbl = "On-Device (Local)"
+				}
+				if lic != "" {
+					lbl += " · " + lic
+				}
+				inCell = lbl
+			} else if inCell != "—" && uSuf != "" {
 				inCell += " " + uSuf
 			}
 			outCell := fmtCell(cur, str(p, "output"))
@@ -1264,8 +1311,16 @@ func (a *App) BuildPublicOpenDataFeed(outDir string, cnyPerUSDOverride string, s
 		if strings.EqualFold(str(p.Data, "currency"), "USD") {
 			currRank = 1
 		}
+		basisRankVal := 1
+		if isOfficial {
+			if isOpenWeightsPrice(p.Data) {
+				basisRankVal = 2
+			} else {
+				basisRankVal = 3
+			}
+		}
 		rank := exportCandidateRank{
-			basisRank:    map[bool]int{true: 2, false: 1}[isOfficial],
+			basisRank:    basisRankVal,
 			uncondRank:   1,
 			freshRank:    freshRank,
 			observedAt:   strings.TrimSpace(str(p.Data, "observed_at")),
@@ -1327,13 +1382,23 @@ func (a *App) BuildPublicOpenDataFeed(outDir string, cnyPerUSDOverride string, s
 			if isStale {
 				pObj["stale"] = true
 			}
+			entrySourceID := srcID
+			if srcID == "huggingface-open" && pub != "" {
+				entrySourceID = pub
+			}
 			entry := Object{
 				"id":        oid,
 				"publisher": pub,
-				"source_id": srcID,
+				"source_id": entrySourceID,
 				"basis":     "official",
 				"legacy":    isLegacy,
 				"pricing":   pObj,
+			}
+			if srcID == "huggingface-open" {
+				entry["source_registry"] = "huggingface-open"
+			}
+			if aliases := stringsFromField(m.Data, "aliases"); len(aliases) > 0 {
+				entry["aliases"] = aliases
 			}
 			if isStale {
 				entry["stale"] = true
@@ -1482,8 +1547,12 @@ func (a *App) BuildPublicOpenDataFeed(outDir string, cnyPerUSDOverride string, s
 	asrCount := 0
 	activeTTSCount := 0
 	activeASRCount := 0
+	openWeightsCount := 0
 
 	for _, c := range officialCands {
+		if str(object(c.entry, "pricing"), "unit") == "open_weights" {
+			openWeightsCount++
+		}
 		allOfficial = append(allOfficial, c.entry)
 		switch c.modelType {
 		case "tts":
@@ -1687,6 +1756,8 @@ func (a *App) BuildPublicOpenDataFeed(outDir string, cnyPerUSDOverride string, s
 		vendorName := vendor
 		if src, ok := sourceByID[vendor]; ok && str(src.Data, "name") != "" {
 			vendorName = str(src.Data, "name")
+		} else if n := builtinSourceNames[strings.ToLower(vendor)]; n != "" {
+			vendorName = n
 		}
 		relPath := "api/v1/vendors/" + vendor + ".json"
 		vDoc := Object{
@@ -1801,6 +1872,7 @@ func (a *App) BuildPublicOpenDataFeed(outDir string, cnyPerUSDOverride string, s
 			"asr_models":                     asrCount,
 			"active_tts_models":              activeTTSCount,
 			"active_asr_models":              activeASRCount,
+			"open_weights_models":            openWeightsCount,
 		},
 		"endpoints": Object{
 			"meta":          "/api/v1/meta.json",

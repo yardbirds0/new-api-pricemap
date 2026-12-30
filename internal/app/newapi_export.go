@@ -546,8 +546,8 @@ func (a *App) buildNewAPIExportBundle(opts NewAPIExportOptions) (*newAPIExportBu
 		if officialID == "" {
 			continue
 		}
-		// TTS / ASR models are cataloged in Open Data but intentionally excluded from New API exports.
-		if isSpeechModelType(m.Data, p.Data) {
+		// TTS / ASR and local open-weight models are cataloged in Open Data but intentionally excluded from New API exports.
+		if isSpeechModelType(m.Data, p.Data) || isOpenWeightsPrice(p.Data) {
 			skipped++
 			continue
 		}

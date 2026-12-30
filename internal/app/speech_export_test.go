@@ -542,3 +542,123 @@ func TestGladiaPublisherAndMultiCurrencyCatalogRoundtrip(t *testing.T) {
 		t.Fatalf("sarvam USD per_hour = %q, want 0.3", got)
 	}
 }
+
+func TestOpenWeightsIncludedInOpenDataAndExcludedFromNewAPI(t *testing.T) {
+	a, err := New(Config{DataDir: t.TempDir()})
+	if err != nil {
+		t.Fatalf("New app: %v", err)
+	}
+	defer a.Close()
+
+	_, _ = a.store.Put("sources", "openai", Object{"id": "openai", "name": "OpenAI", "publisher_id": "openai", "enabled": true, "status": "fetched"}, 0)
+	_, _ = a.store.Put("sources", "huggingface-open", Object{"id": "huggingface-open", "name": "Hugging Face 开源模型库", "publisher_id": "huggingface-open", "enabled": true, "status": "fetched"}, 0)
+
+	ev := Object{"id": "ev-open-test"}
+	// Official metered LLM (must appear in BOTH Open Data & New API)
+	_, _ = a.upsertExtractedModelAndPrice(
+		Resource{ID: "openai", Data: Object{"publisher_id": "openai"}}, ev,
+		"gpt-5", "GPT-5", "USD",
+		[]Object{
+			{"dimension": "input", "amount": "1.25", "unit_size": "1000000", "unit": "token"},
+			{"dimension": "output", "amount": "10", "unit_size": "1000000", "unit": "token"},
+		},
+	)
+	// Same-ID open-weight LLM that collides with metered official gpt-5 -> metered official MUST win!
+	_, _ = a.upsertExtractedModelAndPrice(
+		Resource{ID: "huggingface-open", Data: Object{"publisher_id": "huggingface-open"}}, ev,
+		"gpt-5", "gpt-5", "NONE",
+		[]Object{{"dimension": "input", "amount": "0", "unit_size": "1", "unit": "open_weights"}},
+		Object{"provider_model_id": "openai/gpt-5"},
+	)
+	// Pure open-weight LLM (must appear in Open Data llm.json under openai, MUST BE EXCLUDED from New API!)
+	_, _ = a.upsertExtractedModelAndPrice(
+		Resource{ID: "huggingface-open", Data: Object{"publisher_id": "huggingface-open"}}, ev,
+		"gpt-oss-120b", "gpt-oss-120b", "NONE",
+		[]Object{{"dimension": "input", "amount": "0", "unit_size": "1", "unit": "open_weights"}},
+		Object{
+			"provider_model_id": "openai/gpt-oss-120b",
+			"released_at":       "2026-08-05",
+			"extended_pricing":  Object{"deployment": "open_weights", "license": "apache-2.0", "hf_repo": "openai/gpt-oss-120b", "repo_url": "https://huggingface.co/openai/gpt-oss-120b"},
+		},
+	)
+	// Open-weight on-device ASR (Telegram TinyASR -> must appear in asr.json under telegram, NOT channels, NOT New API)
+	_, _ = a.upsertExtractedModelAndPrice(
+		Resource{ID: "huggingface-open", Data: Object{"publisher_id": "huggingface-open"}}, ev,
+		"TinyASR", "TinyASR", "NONE",
+		[]Object{{"dimension": "input", "amount": "0", "unit_size": "1", "unit": "open_weights"}},
+		Object{
+			"provider_model_id": "TelegramMessenger/TinyASR",
+			"model_type":        "asr",
+			"released_at":       "2026-12-17",
+			"extended_pricing":  Object{"deployment": "on_device", "license": "apache-2.0", "hf_repo": "TelegramMessenger/TinyASR", "repo_url": "https://huggingface.co/TelegramMessenger/TinyASR"},
+		},
+	)
+
+	outDir := filepath.Join(t.TempDir(), "site")
+	if _, err := a.BuildGitHubPagesSiteWithReport(outDir, "7.0", nil); err != nil {
+		t.Fatalf("BuildGitHubPagesSiteWithReport: %v", err)
+	}
+	if err := ValidateGitHubPagesOutput(outDir); err != nil {
+		t.Fatalf("ValidateGitHubPagesOutput: %v", err)
+	}
+
+	// 1. New API exports MUST exclude open-weight LLM gpt-oss-120b & TinyASR while keeping metered gpt-5
+	for _, rel := range []string{
+		"api/newapi/ratio_config-v1-base.json",
+		"api/newapi/ratio_config-v1-active.json",
+		"api/newapi/ratio_config-hybrid.json",
+		"api/newapi/ratio_config-ratio.json",
+		"api/newapi/pricing.json",
+	} {
+		raw, rErr := os.ReadFile(filepath.Join(outDir, filepath.FromSlash(rel)))
+		if rErr != nil {
+			t.Fatalf("read %s: %v", rel, rErr)
+		}
+		txt := string(raw)
+		if !strings.Contains(txt, "gpt-5") {
+			t.Errorf("%s should keep metered gpt-5", rel)
+		}
+		if strings.Contains(txt, "gpt-oss-120b") || strings.Contains(txt, "TinyASR") {
+			t.Errorf("%s MUST exclude open-weight models gpt-oss-120b / TinyASR", rel)
+		}
+	}
+
+	// 2. Open Data llm.json has BOTH metered gpt-5 (unit=per_1m_tokens) AND open-weight gpt-oss-120b (unit=open_weights, NO fake $0)
+	llmRaw, _ := os.ReadFile(filepath.Join(outDir, "api", "v1", "llm.json"))
+	var llmDoc struct {
+		Models []map[string]any `json:"models"`
+	}
+	_ = json.Unmarshal(llmRaw, &llmDoc)
+	llmByID := map[string]map[string]any{}
+	for _, m := range llmDoc.Models {
+		llmByID[str(m, "id")] = m
+	}
+	if len(llmDoc.Models) != 2 {
+		t.Fatalf("expected 2 models in llm.json (metered gpt-5 + open gpt-oss-120b), got %d", len(llmDoc.Models))
+	}
+	if str(object(llmByID["gpt-5"], "pricing"), "unit") != "per_1m_tokens" {
+		t.Fatalf("metered official gpt-5 must beat open-weights duplicate: %+v", llmByID["gpt-5"])
+	}
+	oss := llmByID["gpt-oss-120b"]
+	ossP := object(oss, "pricing")
+	if str(oss, "publisher") != "openai" || str(oss, "source_id") != "openai" || str(ossP, "unit") != "open_weights" || ossP["input"] != nil || ossP["usd"] != nil {
+		t.Fatalf("unexpected open-weight LLM gpt-oss-120b: %+v", oss)
+	}
+
+	// 3. Open Data asr.json has Telegram TinyASR under publisher=telegram & source_id=telegram
+	asrRaw, _ := os.ReadFile(filepath.Join(outDir, "api", "v1", "asr.json"))
+	var asrDoc struct {
+		Models []map[string]any `json:"models"`
+	}
+	_ = json.Unmarshal(asrRaw, &asrDoc)
+	if len(asrDoc.Models) != 1 || str(asrDoc.Models[0], "id") != "TinyASR" || str(asrDoc.Models[0], "publisher") != "telegram" || str(asrDoc.Models[0], "source_id") != "telegram" {
+		t.Fatalf("unexpected asr.json for TinyASR: %+v", asrDoc.Models)
+	}
+	if str(object(asrDoc.Models[0], "pricing"), "unit") != "open_weights" || !boolean(object(asrDoc.Models[0], "specs"), "open_weights") {
+		t.Fatalf("TinyASR missing open_weights unit/spec: %+v", asrDoc.Models[0])
+	}
+	tinyExt := object(object(asrDoc.Models[0], "pricing"), "extended")
+	if str(tinyExt, "deployment") != "on_device" || str(tinyExt, "license") != "apache-2.0" || str(tinyExt, "hf_repo") != "TelegramMessenger/TinyASR" {
+		t.Fatalf("TinyASR missing extended open-weight metadata: %+v", tinyExt)
+	}
+}

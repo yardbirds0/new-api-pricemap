@@ -26,8 +26,8 @@ func TestHistoricalPricesSeedAndCollectorPromotion(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(sources) != 61 {
-		t.Fatalf("expected 61 sources, got %d", len(sources))
+	if len(sources) != 62 {
+		t.Fatalf("expected 62 sources, got %d", len(sources))
 	}
 
 	models, err := a.store.List("models")

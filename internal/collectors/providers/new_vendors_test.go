@@ -311,3 +311,52 @@ func TestCerebrasCloudflareParasailMixedbreadAndRegressions(t *testing.T) {
 		t.Fatalf("expected doubao-seed-asr-2-5-streaming in %+v", volcModels)
 	}
 }
+
+func TestHuggingFaceOpenProvider(t *testing.T) {
+	hf := &HuggingFaceOpenProvider{}
+
+	// 1. ASR Hub API: keeps TelegramMessenger/TinyASR, CohereLabs; rejects pyannote diarization & GGUF repackages
+	asrJSON := `[
+		{"id":"TelegramMessenger/TinyASR","pipeline_tag":"automatic-speech-recognition","tags":["on-device","streaming","en","ru","zh","fr","de","es","license:apache-2.0"],"likes":2050,"createdAt":"2026-12-17T03:48:21.000Z"},
+		{"id":"CohereLabs/cohere-transcribe-2.0-nano","pipeline_tag":"automatic-speech-recognition","tags":["license:apache-2.0"],"likes":753,"createdAt":"2026-12-10T00:00:00.000Z"},
+		{"id":"pyannote/speaker-diarization-3.1","pipeline_tag":"automatic-speech-recognition","tags":["license:mit"],"likes":6363},
+		{"id":"amx-community/TinyASR-GGUF","pipeline_tag":"automatic-speech-recognition","tags":["gguf"],"likes":500},
+		{"id":"ggerganov/whisper.cpp","pipeline_tag":"automatic-speech-recognition","tags":["license:mit"],"likes":1744}
+	]`
+	asrModels, err := hf.Parse(asrJSON, "https://huggingface.co/api/models?pipeline_tag=automatic-speech-recognition&sort=trendingScore")
+	if err != nil {
+		t.Fatalf("HF ASR Parse failed: %v", err)
+	}
+	if len(asrModels) != 2 {
+		t.Fatalf("expected 2 clean ASR models, got %d: %+v", len(asrModels), asrModels)
+	}
+	tiny, ok := findExtracted(asrModels, "TinyASR")
+	if !ok || tiny.ModelType != "asr" || tiny.Currency != "NONE" || tiny.ProviderModelID != "TelegramMessenger/TinyASR" || tiny.ReleasedAt != "2026-12-17" {
+		t.Fatalf("unexpected TinyASR: %+v", tiny)
+	}
+	if tiny.Components[0].Unit != "open_weights" || tiny.ExtendedPricing["deployment"] != "on_device" || tiny.ExtendedPricing["license"] != "apache-2.0" {
+		t.Fatalf("unexpected TinyASR pricing metadata: %+v %+v", tiny.Components, tiny.ExtendedPricing)
+	}
+
+	// 2. LLM Hub API: keeps openai/gpt-oss-120b, rejects GGUF/uncensored/abliterated/legacy gpt2
+	llmJSON := `[
+		{"id":"openai/gpt-oss-120b","pipeline_tag":"text-generation","tags":["license:apache-2.0"],"likes":5553,"createdAt":"2026-08-05T00:00:00.000Z"},
+		{"id":"AtomicChat/DeepSeek-V4.1-Uncensored-GGUF","pipeline_tag":"text-generation","tags":[],"likes":1228},
+		{"id":"openai-community/gpt2","pipeline_tag":"text-generation","tags":["license:mit"],"likes":3837}
+	]`
+	llmModels, err := hf.Parse(llmJSON, "https://huggingface.co/api/models?pipeline_tag=text-generation&sort=likes")
+	if err != nil || len(llmModels) != 1 || llmModels[0].OfficialID != "gpt-oss-120b" || llmModels[0].ModelType != "" {
+		t.Fatalf("HF LLM Parse: err=%v models=%+v", err, llmModels)
+	}
+
+	// 3. HF Open ASR Leaderboard JSON: filters out mirrors like Allinsama/OpenMOSS-Team__...
+	lbJSON := `[
+		{"rank":1,"modelId":"Allinsama/OpenMOSS-Team__MOSS-Transcribe-Diarize","value":5.17},
+		{"rank":2,"modelId":"CohereLabs/cohere-transcribe-03-2026","value":5.42},
+		{"rank":3,"modelId":"nvidia/parakeet-tdt-0.6b-v2","value":6.05}
+	]`
+	lbModels, err := hf.Parse(lbJSON, "https://huggingface.co/api/datasets/hf-audio/open-asr-leaderboard/leaderboard")
+	if err != nil || len(lbModels) != 2 {
+		t.Fatalf("HF Open ASR leaderboard Parse: err=%v models=%+v", err, lbModels)
+	}
+}

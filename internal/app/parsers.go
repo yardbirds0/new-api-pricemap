@@ -121,11 +121,11 @@ func mapOrgNamespaceToPublisher(org string) (string, bool) {
 		return "minimax-cn", true
 	case "mistralai", "mistral":
 		return "mistral", true
-	case "x-ai", "xai":
+	case "x-ai", "xai", "xai-org":
 		return "xai", true
-	case "cohere":
+	case "cohere", "coherelabs":
 		return "cohere", true
-	case "ai21":
+	case "ai21", "ai21labs":
 		return "ai21", true
 	case "upstage":
 		return "upstage", true
@@ -143,15 +143,15 @@ func mapOrgNamespaceToPublisher(org string) (string, bool) {
 		return "baichuan", true
 	case "inclusionai", "antdigital":
 		return "ant-ling", true
-	case "xiaomi":
+	case "xiaomi", "xiaomimimo":
 		return "xiaomi-mimo", true
 	case "meituan":
 		return "meituan-longcat", true
 	case "arcee-ai", "arcee":
 		return "arcee", true
-	case "meta-llama", "meta", "meta-models":
+	case "meta-llama", "meta", "meta-models", "facebook":
 		return "meta", true
-	case "amazon":
+	case "amazon", "amazon-fmr":
 		return "amazon-nova", true
 	case "writer":
 		return "writer", true
@@ -161,9 +161,9 @@ func mapOrgNamespaceToPublisher(org string) (string, bool) {
 		return "perplexity", true
 	case "thinkingmachines":
 		return "thinkingmachines", true
-	case "sakana":
+	case "sakana", "sakanaai":
 		return "sakana", true
-	case "liquid":
+	case "liquid", "liquidai":
 		return "liquid", true
 	case "elevenlabs":
 		return "elevenlabs", true
@@ -207,6 +207,80 @@ func mapOrgNamespaceToPublisher(org string) (string, bool) {
 		return "hexgrad", true
 	case "funaudiollm":
 		return "alibaba-qwen", true
+	case "telegram", "telegrammessenger":
+		return "telegram", true
+	case "nvidia":
+		return "nvidia", true
+	case "resemble", "resembleai":
+		return "resemble", true
+	case "nari-labs":
+		return "nari-labs", true
+	case "sesame":
+		return "sesame", true
+	case "coqui":
+		return "coqui", true
+	case "usefulsensors":
+		return "usefulsensors", true
+	case "ai-sage":
+		return "ai-sage", true
+	case "espnet":
+		return "espnet", true
+	case "kyutai":
+		return "kyutai", true
+	case "swivid", "f5-tts":
+		return "f5-tts", true
+	case "zyphra":
+		return "zyphra", true
+	case "openbmb":
+		return "openbmb", true
+	case "k2-fsa":
+		return "k2-fsa", true
+	case "supertone":
+		return "supertone", true
+	case "neuphonic":
+		return "neuphonic", true
+	case "maya-research":
+		return "maya-research", true
+	case "ai4bharat":
+		return "ai4bharat", true
+	case "suno":
+		return "suno", true
+	case "sparkaudio":
+		return "sparkaudio", true
+	case "openmoss", "openmoss-team":
+		return "openmoss", true
+	case "edge0":
+		return "edge0", true
+	case "allenai":
+		return "allenai", true
+	case "huggingfacetb", "huggingface":
+		return "huggingface", true
+	case "apple":
+		return "apple", true
+	case "fermion", "fermionresearch":
+		return "fermion", true
+	case "moondream":
+		return "moondream", true
+	case "breezeblue":
+		return "breezeblue", true
+	case "ibm-granite", "ibm":
+		return "ibm", true
+	case "internlm":
+		return "internlm", true
+	case "baai":
+		return "baai", true
+	case "nousresearch":
+		return "nousresearch", true
+	case "01-ai", "yi":
+		return "yi", true
+	case "tiiuae", "tii":
+		return "tii", true
+	case "lgai-exaone", "lgai":
+		return "lgai", true
+	case "servicenow-ai", "servicenow":
+		return "servicenow", true
+	case "naver-hyperclovax", "naver":
+		return "naver", true
 	}
 	return "", false
 }
@@ -251,6 +325,12 @@ func inferModelPublisher(sourceID, sourcePub, officialID, displayName string) st
 
 	if slash := strings.IndexByte(raw, '/'); slash > 0 {
 		org := raw[:slash]
+		if pub, ok := mapOrgNamespaceToPublisher(org); ok {
+			return pub
+		}
+		if sourceID == "huggingface-open" {
+			return org
+		}
 		switch org {
 		case "openai":
 			return "openai"
@@ -501,7 +581,7 @@ func inferModelPublisher(sourceID, sourcePub, officialID, displayName string) st
 		return "internlm"
 	}
 
-	if aggregatorSources[sourceID] {
+	if aggregatorSources[sourceID] || sourceID == "huggingface-open" {
 		// Unidentified third-party model on an aggregator: do not falsely attribute authorship to the channel
 		if slash := strings.IndexByte(raw, '/'); slash > 0 {
 			return raw[:slash]
@@ -512,6 +592,9 @@ func inferModelPublisher(sourceID, sourcePub, officialID, displayName string) st
 }
 
 func inferPriceBasis(sourceID, sourcePub, authorPub string) string {
+	if sourceID == "huggingface-open" {
+		return "official"
+	}
 	if sourceID == "arcee" && authorPub == "arcee" {
 		return "official"
 	}
@@ -542,7 +625,11 @@ func (a *App) parseDocumentPrices(source Resource, ev Object, body string, seenM
 	count := 0
 	for _, m := range extracted {
 		officialID := strings.TrimSpace(strings.TrimPrefix(strings.TrimSpace(m.OfficialID), "\ufeff"))
-		if !kit.IsValidModelID(officialID) || seenModels[officialID] {
+		seenKey := officialID
+		if source.ID == "huggingface-open" && strings.TrimSpace(m.ProviderModelID) != "" {
+			seenKey = strings.ToLower(strings.TrimSpace(m.ProviderModelID))
+		}
+		if !kit.IsValidModelID(officialID) || seenModels[seenKey] {
 			continue
 		}
 		comps := make([]Object, 0, len(m.Components))
@@ -575,7 +662,7 @@ func (a *App) parseDocumentPrices(source Resource, ev Object, body string, seenM
 			return count, err
 		}
 		if ok {
-			seenModels[officialID] = true
+			seenModels[seenKey] = true
 			count++
 		}
 	}
@@ -598,7 +685,13 @@ func (a *App) upsertExtractedModelAndPrice(
 	if sourcePub == "" {
 		sourcePub = source.ID
 	}
-	authorPub := inferModelPublisher(source.ID, sourcePub, officialID, displayName)
+	pubInputID := officialID
+	if source.ID == "huggingface-open" && len(metadata) > 0 {
+		if pm := strings.TrimSpace(str(metadata[0], "provider_model_id")); strings.Contains(pm, "/") {
+			pubInputID = pm
+		}
+	}
+	authorPub := inferModelPublisher(source.ID, sourcePub, pubInputID, displayName)
 	basis := inferPriceBasis(source.ID, sourcePub, authorPub)
 
 	isLegacy := len(metadata) > 0 && boolean(metadata[0], "legacy")
@@ -614,7 +707,11 @@ func (a *App) upsertExtractedModelAndPrice(
 	}
 
 	evID := str(ev, "id")
-	mid := hash(Object{"publisher": sourcePub, "official_id": officialID})
+	midKey := Object{"publisher": sourcePub, "official_id": officialID}
+	if source.ID == "huggingface-open" {
+		midKey = Object{"publisher": authorPub, "source": source.ID, "official_id": officialID}
+	}
+	mid := hash(midKey)
 	modelObj := Object{
 		"official_id":     officialID,
 		"publisher_id":    authorPub,
@@ -651,7 +748,33 @@ func (a *App) upsertExtractedModelAndPrice(
 		modelObj["released_at"] = releasedAt
 	}
 	if len(metadata) > 0 && kit.IsValidModelID(str(metadata[0], "provider_model_id")) {
-		modelObj["provider_model_id"] = metadata[0]["provider_model_id"]
+		pm := str(metadata[0], "provider_model_id")
+		modelObj["provider_model_id"] = pm
+		if source.ID == "huggingface-open" && !strings.EqualFold(pm, officialID) {
+			modelObj["aliases"] = []string{pm}
+		}
+	}
+	if isOpenWeightsComponents(components) {
+		checkedAt := now()
+		repoURL := ""
+		if len(metadata) > 0 {
+			repoURL = str(object(metadata[0], "extended_pricing"), "repo_url")
+		}
+		modelObj["capability_profiles"] = Object{
+			"open_weights": Object{
+				"scope":       "open_weights",
+				"provider_id": source.ID,
+				"conditions":  Object{},
+				"fields": Object{
+					"open_weights": Object{
+						"value":      true,
+						"origin":     "official",
+						"url":        repoURL,
+						"checked_at": checkedAt,
+					},
+				},
+			},
+		}
 	}
 	if e := a.upsertCollected("models", mid, modelObj); e != nil {
 		return false, e
@@ -703,6 +826,33 @@ func normalizeModelType(raw string) string {
 	default:
 		return ""
 	}
+}
+
+func isOpenWeightsComponents(components []Object) bool {
+	for _, c := range components {
+		u := strings.ToLower(strings.TrimSpace(str(c, "unit")))
+		if u == "open_weights" || u == "local_open_weights" || u == "self_hosted" {
+			return true
+		}
+	}
+	return false
+}
+
+func isOpenWeightsPrice(priceData Object) bool {
+	if priceData == nil {
+		return false
+	}
+	if strings.EqualFold(strings.TrimSpace(str(priceData, "currency")), "NONE") {
+		return true
+	}
+	for _, rawC := range array(priceData, "components") {
+		c := asCapabilityObject(rawC)
+		u := strings.ToLower(strings.TrimSpace(str(c, "unit")))
+		if u == "open_weights" || u == "local_open_weights" || u == "self_hosted" {
+			return true
+		}
+	}
+	return false
 }
 
 func isSpeechModelType(modelData, priceData Object) bool {

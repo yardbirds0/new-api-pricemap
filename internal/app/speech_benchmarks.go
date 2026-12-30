@@ -278,6 +278,8 @@ func mapSpeechVendorSlug(raw string) string {
 		return "cartesia"
 	case "cloudflare":
 		return "cloudflare-workers-ai"
+	case "cohere", "coherelabs":
+		return "cohere"
 	case "deepgram":
 		return "deepgram"
 	case "deepinfra":
@@ -287,7 +289,7 @@ func mapSpeechVendorSlug(raw string) string {
 	case "fishaudio", "fish-audio", "fish_audio":
 		return "fish-audio"
 	case "fnlp", "openmoss", "openmoss-team":
-		return "fnlp"
+		return "openmoss"
 	case "gladia":
 		return "gladia"
 	case "google", "gemini", "google-gemini", "google_cloud":
@@ -300,7 +302,9 @@ func mapSpeechVendorSlug(raw string) string {
 		return "hexgrad"
 	case "inworld", "inworld-ai":
 		return "inworld"
-	case "meta", "meta-ai":
+	case "liquid", "liquidai":
+		return "liquid"
+	case "meta", "meta-ai", "facebook":
 		return "meta"
 	case "minimax", "minimax-cn", "minimax_cn":
 		return "minimax-cn"
@@ -310,6 +314,8 @@ func mapSpeechVendorSlug(raw string) string {
 		return "nvidia"
 	case "openai":
 		return "openai"
+	case "resemble", "resembleai":
+		return "resemble"
 	case "revai", "rev-ai":
 		return "revai"
 	case "rime", "rime-ai":
@@ -334,6 +340,18 @@ func mapSpeechVendorSlug(raw string) string {
 		return "xiaomi-mimo"
 	case "zhipu", "zhipu-ai", "glm":
 		return "zhipu"
+	case "telegram", "telegrammessenger":
+		return "telegram"
+	case "kyutai":
+		return "kyutai"
+	case "usefulsensors":
+		return "usefulsensors"
+	case "ai-sage":
+		return "ai-sage"
+	case "edge0":
+		return "edge0"
+	case "swivid", "f5-tts":
+		return "f5-tts"
 	default:
 		return s
 	}
@@ -1315,6 +1333,16 @@ func inferTTSArenaVendor(name, siteURL string) string {
 		return "inworld"
 	case strings.Contains(lowName, "lightning") || strings.Contains(lowURL, "smallest.ai"):
 		return "smallest"
+	case strings.Contains(lowName, "chatterbox") || strings.Contains(lowURL, "resemble.ai"):
+		return "resemble"
+	case strings.Contains(lowName, "magpie") || strings.Contains(lowURL, "nvidia"):
+		return "nvidia"
+	case strings.Contains(lowName, "maya") || strings.Contains(lowURL, "mayaresearch"):
+		return "maya-research"
+	case strings.Contains(lowName, "neutts") || strings.Contains(lowURL, "neuphonic"):
+		return "neuphonic"
+	case strings.Contains(lowName, "spark tts") || strings.Contains(lowURL, "spark-tts"):
+		return "sparkaudio"
 	default:
 		return ""
 	}
@@ -1389,7 +1417,8 @@ func isStreamingSpeechModelID(id string) bool {
 		strings.Contains(l, "-rt-") ||
 		strings.HasSuffix(l, "-rt") ||
 		strings.HasPrefix(l, "flux-general") ||
-		strings.HasPrefix(l, "gpt-live-")
+		strings.HasPrefix(l, "gpt-live-") ||
+		strings.Contains(l, "tinyasr")
 }
 
 // isDualModeSpeechModelID identifies single-SKU ASR models whose published API
