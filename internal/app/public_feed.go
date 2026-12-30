@@ -46,6 +46,16 @@ var publicVendorPopularityOrder = []string{
 	"assemblyai",
 	"fish-audio",
 	"cartesia",
+	"speechmatics",
+	"gladia",
+	"inworld",
+	"soniox",
+	"rime",
+	"gradium",
+	"smallest",
+	"revai",
+	"boson",
+	"sarvam",
 	"perplexity",
 	"inception",
 	"upstage",
@@ -55,6 +65,7 @@ var publicVendorPopularityOrder = []string{
 	"baichuan",
 	"iflytek-spark",
 	"voyage-ai",
+	"mixedbread",
 	"ai21",
 	"writer",
 	"ibm",
@@ -186,20 +197,15 @@ func formatRatesMap(rates map[string]*big.Rat) Object {
 	return out
 }
 
-func convertRatesToUSD(currency string, rates map[string]*big.Rat, cnyPerUSD *big.Rat) Object {
+func convertRatesToUSD(currency string, rates map[string]*big.Rat, fxRates map[string]*big.Rat) Object {
 	out := Object{}
 	for _, dim := range []string{"input", "output", "cache_read", "cache_write"} {
 		r, ok := rates[dim]
 		if !ok || r == nil {
 			continue
 		}
-		switch currency {
-		case "USD":
-			out[dim] = formatCleanRat(r)
-		case "CNY":
-			if cnyPerUSD != nil && cnyPerUSD.Sign() > 0 {
-				out[dim] = formatCleanRat(new(big.Rat).Quo(r, cnyPerUSD))
-			}
+		if converted := convertSingleRateToUSD(currency, r, fxRates); converted != "" {
+			out[dim] = converted
 		}
 	}
 	return out
@@ -743,22 +749,21 @@ func extractPublicSpeechPerformance(modelData Object) Object {
 	return out
 }
 
-func convertSingleRateToUSD(currency string, r *big.Rat, cnyPerUSD *big.Rat) string {
+func convertSingleRateToUSD(currency string, r *big.Rat, fxRates map[string]*big.Rat) string {
 	if r == nil {
 		return ""
 	}
-	switch currency {
-	case "USD":
+	cur := strings.ToUpper(strings.TrimSpace(currency))
+	if cur == "" || cur == "USD" {
 		return formatCleanRat(r)
-	case "CNY":
-		if cnyPerUSD != nil && cnyPerUSD.Sign() > 0 {
-			return formatCleanRat(new(big.Rat).Quo(r, cnyPerUSD))
-		}
+	}
+	if denom := fxRates[cur]; denom != nil && denom.Sign() > 0 {
+		return formatCleanRat(new(big.Rat).Quo(r, denom))
 	}
 	return ""
 }
 
-func buildPublicNonTokenPricingObject(priceData Object, cnyPerUSD *big.Rat) Object {
+func buildPublicNonTokenPricingObject(priceData Object, fxRates map[string]*big.Rat) Object {
 	currency := strings.ToUpper(strings.TrimSpace(str(priceData, "currency")))
 	if currency == "" {
 		currency = "USD"
@@ -849,11 +854,11 @@ func buildPublicNonTokenPricingObject(priceData Object, cnyPerUSD *big.Rat) Obje
 			pObj[normKey] = formatCleanRat(normRate)
 		}
 		usdObj := Object{}
-		if uIn := convertSingleRateToUSD(currency, displayRate, cnyPerUSD); uIn != "" {
+		if uIn := convertSingleRateToUSD(currency, displayRate, fxRates); uIn != "" {
 			usdObj["input"] = uIn
 		}
 		if normKey != "" {
-			if uNorm := convertSingleRateToUSD(currency, normRate, cnyPerUSD); uNorm != "" {
+			if uNorm := convertSingleRateToUSD(currency, normRate, fxRates); uNorm != "" {
 				usdObj[normKey] = uNorm
 			}
 		}
@@ -871,11 +876,11 @@ func buildPublicNonTokenPricingObject(priceData Object, cnyPerUSD *big.Rat) Obje
 	return nil
 }
 
-func buildPublicModelPricingObject(priceData Object, cnyPerUSD *big.Rat) (Object, bool) {
+func buildPublicModelPricingObject(priceData Object, fxRates map[string]*big.Rat) (Object, bool) {
 	currency, native, offpeak := extractRawPer1MRates(priceData)
 	nativeFmt := formatRatesMap(native)
 	if len(nativeFmt) == 0 {
-		if nonTok := buildPublicNonTokenPricingObject(priceData, cnyPerUSD); nonTok != nil {
+		if nonTok := buildPublicNonTokenPricingObject(priceData, fxRates); nonTok != nil {
 			return nonTok, false
 		}
 		return nil, false
@@ -887,7 +892,7 @@ func buildPublicModelPricingObject(priceData Object, cnyPerUSD *big.Rat) (Object
 	for k, v := range nativeFmt {
 		pObj[k] = v
 	}
-	if usdFmt := convertRatesToUSD(currency, native, cnyPerUSD); len(usdFmt) > 0 {
+	if usdFmt := convertRatesToUSD(currency, native, fxRates); len(usdFmt) > 0 {
 		pObj["usd"] = usdFmt
 	}
 	hasOffpeak := false
@@ -897,7 +902,7 @@ func buildPublicModelPricingObject(priceData Object, cnyPerUSD *big.Rat) (Object
 		for k, v := range offFmt {
 			offObj[k] = v
 		}
-		if offUSD := convertRatesToUSD(currency, offpeak, cnyPerUSD); len(offUSD) > 0 {
+		if offUSD := convertRatesToUSD(currency, offpeak, fxRates); len(offUSD) > 0 {
 			offObj["usd"] = offUSD
 		}
 		pObj["offpeak"] = offObj
@@ -972,10 +977,16 @@ func renderPublicPricingMarkdown(
 		if val == "" {
 			return "—"
 		}
-		if currency == "CNY" {
+		switch strings.ToUpper(strings.TrimSpace(currency)) {
+		case "CNY":
 			return "¥" + val
+		case "EUR":
+			return "€" + val
+		case "INR":
+			return "₹" + val
+		default:
+			return "$" + val
 		}
-		return "$" + val
 	}
 	fmtTokens := func(v any) string {
 		n, err := decimal(v)
@@ -1187,6 +1198,19 @@ func (a *App) BuildPublicOpenDataFeed(outDir string, cnyPerUSDOverride string, s
 	if err != nil || cnyPerUSD.Sign() <= 0 {
 		return nil, bad("汇率 cny_per_usd 必须为正数")
 	}
+	fxRates := map[string]*big.Rat{
+		"CNY": cnyPerUSD,
+		"EUR": big.NewRat(92, 100),  // conservative fallback until live FX rates populate
+		"INR": big.NewRat(85, 1),    // conservative fallback until live FX rates populate
+	}
+	if rawRates := object(fxObj, "rates"); len(rawRates) > 0 {
+		for code, val := range rawRates {
+			if r, dErr := decimal(val); dErr == nil && r.Sign() > 0 {
+				fxRates[strings.ToUpper(strings.TrimSpace(code))] = r
+			}
+		}
+	}
+	fxRates["CNY"] = cnyPerUSD
 
 	sources, err := a.store.List("sources")
 	if err != nil {
@@ -1294,7 +1318,7 @@ func (a *App) BuildPublicOpenDataFeed(outDir string, cnyPerUSDOverride string, s
 			if !hasP {
 				continue
 			}
-			pObj, hasOffpeak := buildPublicModelPricingObject(pRes.Data, cnyPerUSD)
+			pObj, hasOffpeak := buildPublicModelPricingObject(pRes.Data, fxRates)
 			if pObj == nil {
 				continue
 			}
@@ -1366,17 +1390,25 @@ func (a *App) BuildPublicOpenDataFeed(outDir string, cnyPerUSDOverride string, s
 		if !hasP {
 			continue
 		}
-		pObj, _ := buildPublicModelPricingObject(pRes.Data, cnyPerUSD)
+		pObj, _ := buildPublicModelPricingObject(pRes.Data, fxRates)
 		if pObj == nil {
 			continue
+		}
+		chLegacy := isLegacy || boolean(pRes.Data, "legacy")
+		chStale := !chLegacy && boolean(pRes.Data, "stale")
+		if chStale {
+			pObj["stale"] = true
 		}
 		chEntry := Object{
 			"id":             oid,
 			"channel_source": srcID,
 			"publisher":      pub,
 			"basis":          "channel",
-			"legacy":         isLegacy || boolean(pRes.Data, "legacy"),
+			"legacy":         chLegacy,
 			"pricing":        pObj,
+		}
+		if chStale {
+			chEntry["stale"] = true
 		}
 		if dn := strings.TrimSpace(str(m.Data, "display_name")); dn != "" && dn != oid {
 			chEntry["display_name"] = dn

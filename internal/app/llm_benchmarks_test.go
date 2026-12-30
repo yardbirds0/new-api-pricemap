@@ -209,6 +209,14 @@ func TestSyncOpenRouterTelemetryFallbackAndSecretSafety(t *testing.T) {
 	seed("m-or", "openrouter", "openai", "channel", "openai/gpt-5.4")
 	seed("m-oa", "openai", "openai", "official", "gpt-5.4")
 	seed("m-di", "deepinfra", "openai", "channel", "openai/gpt-5.4")
+	// Also seed a stale/delisted OpenRouter model; telemetry MUST skip it instead of hitting 404.
+	_, _ = a.store.Put("models", "m-or-stale", Object{
+		"id": "m-or-stale", "official_id": "openai/gpt-4-delisted", "source_id": "openrouter", "publisher_id": "openai", "basis": "channel",
+	}, 0)
+	_, _ = a.store.Put("prices", "p-m-or-stale", Object{
+		"id": "p-m-or-stale", "model_id": "m-or-stale", "source_id": "openrouter", "basis": "channel", "currency": "USD", "stale": true,
+		"components": []Object{{"dimension": "input", "amount": "1", "unit_size": "1000000", "unit": "token"}},
+	}, 0)
 
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.Header.Get("Authorization") != "Bearer "+secretKey {
@@ -246,8 +254,8 @@ func TestSyncOpenRouterTelemetryFallbackAndSecretSafety(t *testing.T) {
 	defer srv.Close()
 
 	res := a.syncOpenRouterTelemetryWithBaseURL(context.Background(), srv.URL, secretKey, 50)
-	if str(res, "status") != "ok" || integer(res, "models_updated") != 2 {
-		t.Fatalf("expected 2 updated (openai official + openrouter channel; deepinfra has no endpoint), got %+v", res)
+	if str(res, "status") != "ok" || integer(res, "models_updated") != 2 || integer(res, "errors") != 0 || integer(res, "slugs_queried") != 1 {
+		t.Fatalf("expected 1 queried, 0 errors, 2 updated (stale OR slug skipped), got %+v", res)
 	}
 
 	oa, _ := a.store.Get("models", "m-oa")

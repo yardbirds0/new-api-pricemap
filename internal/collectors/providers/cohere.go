@@ -26,7 +26,7 @@ func (p *CohereProvider) AllowedHosts() []string {
 }
 
 var (
-	reCohereModel = regexp.MustCompile(`(?i)\b(Command(?:\s+A(?:\s+[A-Za-z0-9.\-]+)?|\s+R\+(?:\s+\d{2}-\d{4})?|\s+R7B(?:\s+\d{2}-\d{4})?|\s+R(?:\s+\d{2}-\d{4})?|\-light|\s+Light)?|Aya\s+Expanse(?:\s+models\s*\(8B\s+and\s+32B\))?)\s+(?:pricing\s+is|is\s+charged\s+at|is)\s+\$([0-9.]+)\s*/\s*1M\s*tokens\s+for\s+input\s+and\s+\$([0-9.]+)\s*/\s*1M\s*tokens\s+for\s+output`)
+	reCohereModel = regexp.MustCompile(`(?i)\b(Command(?:\s+A(?:\s+[A-Za-z0-9.\-]+)?|\s+R\+(?:\s+\d{2}-\d{4})?|\s+R7B(?:\s+\d{2}-\d{4})?|\s+R(?:\s+\d{2}-\d{4})?|\-light|\s+Light)?|Aya\s+Expanse(?:\s+models\s*\(8B\s+and\s+32B\))?)\s+(?:on\s+the\s+API\s+)?(?:pricing\s+is|(?:is|are)\s+charged\s+at|is)\s+\$([0-9.]+)\s*/\s*1M\s*tokens\s+for\s+input\s+and\s+\$([0-9.]+)\s*/\s*1M\s*tokens\s+for\s+output`)
 	reCohereEmbed = regexp.MustCompile(`(?i)\b(Embed\s+[0-9a-zA-Z.\-]+)\s+(?:pricing\s+is|is\s+charged\s+at|is)\s+\$([0-9.]+)\s*/\s*1M\s*(?:text\s*)?tokens`)
 )
 

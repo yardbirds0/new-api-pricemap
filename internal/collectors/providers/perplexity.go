@@ -28,7 +28,7 @@ func (p *PerplexityProvider) AllowedHosts() []string {
 }
 
 var (
-	rePerplexityModelID = regexp.MustCompile(`(?i)\b(pplx-[a-z0-9._-]+|sonar(?:-[a-z0-9._-]+)?)\b`)
+	rePerplexityModelID = regexp.MustCompile(`(?i)\b(pplx-[a-z0-9._-]+|sonar(?:-[a-z0-9._-]+)?|guardian-[a-z0-9._-]+)\b`)
 	rePerplexityBoldMon = regexp.MustCompile(`(?i)^\*\*(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+(202\d)\*\*$`)
 )
 
@@ -69,7 +69,7 @@ func (p *PerplexityProvider) Parse(body, url string) ([]collectors.ExtractedMode
 				continue
 			}
 			raw := strings.ToLower(strings.TrimSpace(kit.CleanTableCell(row[modelCol])))
-			if !(strings.HasPrefix(raw, "pplx-") || strings.HasPrefix(raw, "sonar")) {
+			if !(strings.HasPrefix(raw, "pplx-") || strings.HasPrefix(raw, "sonar") || strings.HasPrefix(raw, "guardian-")) {
 				continue
 			}
 			if !kit.IsValidModelID(raw) || seen[raw] {

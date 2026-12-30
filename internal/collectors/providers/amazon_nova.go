@@ -26,6 +26,8 @@ func (p *AmazonNovaProvider) Name() string { return "Amazon / Nova" }
 func (p *AmazonNovaProvider) DefaultURLs() []string {
 	return []string{
 		"https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json",
+		"https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonPolly/current/us-east-1/index.json",
+		"https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/transcribe/current/us-east-1/index.json",
 	}
 }
 
@@ -34,12 +36,14 @@ func (p *AmazonNovaProvider) AllowedHosts() []string {
 }
 
 type awsOfferDoc struct {
-	Products map[string]struct {
+	OfferCode string `json:"offerCode"`
+	Products  map[string]struct {
 		Attributes map[string]string `json:"attributes"`
 	} `json:"products"`
 	Terms struct {
 		OnDemand map[string]map[string]struct {
 			PriceDimensions map[string]struct {
+				BeginRange   string            `json:"beginRange"`
 				Unit         string            `json:"unit"`
 				Description  string            `json:"description"`
 				PricePerUnit map[string]string `json:"pricePerUnit"`
@@ -101,10 +105,159 @@ func multiplyPer1KTo1M(raw string) (string, bool) {
 	return formatted, true
 }
 
+func parseAWSPollyOffer(doc *awsOfferDoc) []collectors.ExtractedModel {
+	type spec struct {
+		id      string
+		display string
+	}
+	mapUsage := func(ut string) (spec, bool) {
+		low := strings.ToLower(strings.TrimSpace(ut))
+		if strings.Contains(low, "-ai-") {
+			return spec{}, false
+		}
+		switch {
+		case strings.Contains(low, "synthesizespeechgenerative-characters"):
+			return spec{"polly-generative", "Amazon Polly Generative"}, true
+		case strings.Contains(low, "synthesizespeechneural-characters"):
+			return spec{"polly-neural", "Amazon Polly Neural"}, true
+		case strings.Contains(low, "synthesizespeechlongform-characters"):
+			return spec{"polly-long-form", "Amazon Polly Long-Form"}, true
+		case strings.HasSuffix(low, "synthesizespeech-characters"):
+			return spec{"polly-standard", "Amazon Polly Standard"}, true
+		}
+		return spec{}, false
+	}
+
+	var out []collectors.ExtractedModel
+	seen := map[string]bool{}
+	for sku, prod := range doc.Products {
+		sp, ok := mapUsage(prod.Attributes["usagetype"])
+		if !ok || seen[sp.id] {
+			continue
+		}
+		var perChar float64
+		found := false
+		for _, offer := range doc.Terms.OnDemand[sku] {
+			for _, pd := range offer.PriceDimensions {
+				if v, err := strconv.ParseFloat(strings.TrimSpace(pd.PricePerUnit["USD"]), 64); err == nil && v > 0 {
+					perChar = v
+					found = true
+					break
+				}
+			}
+			if found {
+				break
+			}
+		}
+		if !found {
+			continue
+		}
+		per1M := formatCleanFloat(perChar * 1_000_000)
+		seen[sp.id] = true
+		out = append(out, collectors.ExtractedModel{
+			ModelType:   "tts",
+			OfficialID:  sp.id,
+			DisplayName: sp.display,
+			Currency:    "USD",
+			Components: []collectors.ExtractedComponent{{
+				Dimension: "input",
+				Amount:    per1M,
+				UnitSize:  "1000000",
+				Unit:      "character",
+			}},
+		})
+	}
+	sort.Slice(out, func(i, j int) bool { return out[i].OfficialID < out[j].OfficialID })
+	return out
+}
+
+func parseAWSTranscribeOffer(doc *awsOfferDoc) []collectors.ExtractedModel {
+	type spec struct {
+		id      string
+		display string
+	}
+	mapUsage := func(ut string) (spec, bool) {
+		low := strings.ToLower(strings.TrimSpace(ut))
+		switch {
+		case strings.HasSuffix(low, "-transcribeaudio"):
+			return spec{"amazon-transcribe-batch", "Amazon Transcribe Batch"}, true
+		case strings.HasSuffix(low, "-streamingaudio"):
+			return spec{"amazon-transcribe-streaming", "Amazon Transcribe Streaming"}, true
+		case strings.HasSuffix(low, "-synctranscribeaudio"):
+			return spec{"amazon-transcribe-sync", "Amazon Transcribe Sync"}, true
+		case strings.HasSuffix(low, "-medicaltranscribeaudio"):
+			return spec{"amazon-transcribe-medical", "Amazon Transcribe Medical"}, true
+		case strings.HasSuffix(low, "-medicalstreamingaudio"):
+			return spec{"amazon-transcribe-medical-streaming", "Amazon Transcribe Medical Streaming"}, true
+		}
+		return spec{}, false
+	}
+
+	var out []collectors.ExtractedModel
+	seen := map[string]bool{}
+	for sku, prod := range doc.Products {
+		sp, ok := mapUsage(prod.Attributes["usagetype"])
+		if !ok || seen[sp.id] {
+			continue
+		}
+		var perSec float64
+		found := false
+		for _, offer := range doc.Terms.OnDemand[sku] {
+			for _, pd := range offer.PriceDimensions {
+				if pd.BeginRange != "" && pd.BeginRange != "0" {
+					continue
+				}
+				if v, err := strconv.ParseFloat(strings.TrimSpace(pd.PricePerUnit["USD"]), 64); err == nil && v > 0 {
+					perSec = v
+					found = true
+					break
+				}
+			}
+			if found {
+				break
+			}
+		}
+		if !found {
+			continue
+		}
+		seen[sp.id] = true
+		out = append(out, collectors.ExtractedModel{
+			ModelType:   "asr",
+			OfficialID:  sp.id,
+			DisplayName: sp.display,
+			Currency:    "USD",
+			Components: []collectors.ExtractedComponent{{
+				Dimension: "input",
+				Amount:    formatCleanFloat(perSec),
+				UnitSize:  "1",
+				Unit:      "second",
+			}},
+		})
+	}
+	sort.Slice(out, func(i, j int) bool { return out[i].OfficialID < out[j].OfficialID })
+	return out
+}
+
 func (p *AmazonNovaProvider) Parse(body, url string) ([]collectors.ExtractedModel, error) {
 	var doc awsOfferDoc
 	if err := json.Unmarshal([]byte(body), &doc); err != nil {
-		return nil, collectors.FormatError(p.ID(), fmt.Sprintf("bedrock pricing JSON decode failed: %v", err))
+		return nil, collectors.FormatError(p.ID(), fmt.Sprintf("AWS pricing JSON decode failed: %v", err))
+	}
+	lowerURL := strings.ToLower(url)
+	offerCode := strings.ToLower(strings.TrimSpace(doc.OfferCode))
+	if offerCode == "amazonpolly" || strings.Contains(lowerURL, "amazonpolly") {
+		models := parseAWSPollyOffer(&doc)
+		if len(models) == 0 {
+			return nil, collectors.FormatError(p.ID(), "no Amazon Polly TTS models extracted")
+		}
+		return models, nil
+	}
+	if offerCode == "transcribe" || strings.Contains(lowerURL, "/transcribe/") {
+		models := parseAWSTranscribeOffer(&doc)
+		if len(models) == 0 {
+			return nil, collectors.FormatError(p.ID(), "no Amazon Transcribe ASR models extracted")
+		}
+		return models, nil
 	}
 
 	type buckets struct {

@@ -13,9 +13,10 @@ import (
 )
 
 type fxProvider struct {
-	Name  string
-	URL   string
-	Parse func([]byte) (string, error)
+	Name     string
+	URL      string
+	Parse    func([]byte) (string, error)
+	ParseAll func([]byte) (map[string]string, error)
 }
 
 func defaultFXProviders() []fxProvider {
@@ -38,6 +39,23 @@ func defaultFXProviders() []fxProvider {
 				}
 				return "", fmt.Errorf("CNY rate missing")
 			},
+			ParseAll: func(raw []byte) (map[string]string, error) {
+				var doc struct {
+					Rates map[string]json.Number `json:"rates"`
+				}
+				dec := json.NewDecoder(bytes.NewReader(raw))
+				dec.UseNumber()
+				if err := dec.Decode(&doc); err != nil {
+					return nil, err
+				}
+				out := map[string]string{}
+				for _, code := range []string{"CNY", "EUR", "INR"} {
+					if v, ok := doc.Rates[code]; ok && v.String() != "" {
+						out[code] = v.String()
+					}
+				}
+				return out, nil
+			},
 		},
 		{
 			Name: "currency-api (jsDelivr)",
@@ -56,10 +74,27 @@ func defaultFXProviders() []fxProvider {
 				}
 				return "", fmt.Errorf("cny rate missing")
 			},
+			ParseAll: func(raw []byte) (map[string]string, error) {
+				var doc struct {
+					USD map[string]json.Number `json:"usd"`
+				}
+				dec := json.NewDecoder(bytes.NewReader(raw))
+				dec.UseNumber()
+				if err := dec.Decode(&doc); err != nil {
+					return nil, err
+				}
+				out := map[string]string{}
+				for _, pair := range [][2]string{{"CNY", "cny"}, {"EUR", "eur"}, {"INR", "inr"}} {
+					if v, ok := doc.USD[pair[1]]; ok && v.String() != "" {
+						out[pair[0]] = v.String()
+					}
+				}
+				return out, nil
+			},
 		},
 		{
 			Name: "frankfurter.dev (ECB)",
-			URL:  "https://api.frankfurter.dev/v1/latest?base=USD&symbols=CNY",
+			URL:  "https://api.frankfurter.dev/v1/latest?base=USD&symbols=CNY,EUR,INR",
 			Parse: func(raw []byte) (string, error) {
 				var doc struct {
 					Rates map[string]json.Number `json:"rates"`
@@ -74,8 +109,45 @@ func defaultFXProviders() []fxProvider {
 				}
 				return "", fmt.Errorf("CNY rate missing")
 			},
+			ParseAll: func(raw []byte) (map[string]string, error) {
+				var doc struct {
+					Rates map[string]json.Number `json:"rates"`
+				}
+				dec := json.NewDecoder(bytes.NewReader(raw))
+				dec.UseNumber()
+				if err := dec.Decode(&doc); err != nil {
+					return nil, err
+				}
+				out := map[string]string{}
+				for _, code := range []string{"CNY", "EUR", "INR"} {
+					if v, ok := doc.Rates[code]; ok && v.String() != "" {
+						out[code] = v.String()
+					}
+				}
+				return out, nil
+			},
 		},
 	}
+}
+
+func normalizeCurrencyRate(raw string, minVal, maxVal int64) (string, error) {
+	cleaned := strings.TrimSpace(raw)
+	rat, err := decimal(cleaned)
+	if err != nil {
+		return "", err
+	}
+	if rat.Cmp(big.NewRat(minVal, 1000)) <= 0 || rat.Cmp(big.NewRat(maxVal, 1)) >= 0 {
+		return "", bad("货币汇率超出合理范围")
+	}
+	formatted := rat.FloatString(4)
+	formatted = strings.TrimRight(formatted, "0")
+	formatted = strings.TrimRight(formatted, ".")
+	if !strings.Contains(formatted, ".") {
+		formatted += ".00"
+	} else if parts := strings.SplitN(formatted, ".", 2); len(parts[1]) == 1 {
+		formatted += "0"
+	}
+	return formatted, nil
 }
 
 func normalizeFXRate(raw string) (string, error) {
@@ -215,10 +287,26 @@ func (a *App) refreshExchangeRate(ctx context.Context) (Object, error) {
 		}
 
 		now := time.Now().UTC().Format(time.RFC3339)
+		ratesMap := Object{"CNY": rateStr}
+		if p.ParseAll != nil {
+			if allRates, allErr := p.ParseAll(body); allErr == nil {
+				if eurRaw := allRates["EUR"]; eurRaw != "" {
+					if eurNorm, eErr := normalizeCurrencyRate(eurRaw, 200, 5); eErr == nil {
+						ratesMap["EUR"] = eurNorm
+					}
+				}
+				if inrRaw := allRates["INR"]; inrRaw != "" {
+					if inrNorm, iErr := normalizeCurrencyRate(inrRaw, 10000, 500); iErr == nil {
+						ratesMap["INR"] = inrNorm
+					}
+				}
+			}
+		}
 		payload := Object{
 			"base":       "USD",
 			"quote":      "CNY",
 			"rate":       rateStr,
+			"rates":      ratesMap,
 			"source":     p.Name,
 			"source_url": p.URL,
 			"manual":     false,

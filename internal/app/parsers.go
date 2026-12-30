@@ -10,30 +10,34 @@ import (
 )
 
 var pureAggregatorSources = map[string]bool{
-	"openrouter":           true,
-	"siliconflow":          true,
-	"deepinfra":            true,
-	"novita":               true,
-	"nebius-token-factory": true,
-	"together-ai":          true,
-	"fireworks-ai":         true,
-	"sambanova":            true,
-	"groq":                 true,
-	"cerebras":             true,
+	"openrouter":            true,
+	"siliconflow":           true,
+	"deepinfra":             true,
+	"novita":                true,
+	"nebius-token-factory":  true,
+	"together-ai":           true,
+	"fireworks-ai":          true,
+	"sambanova":             true,
+	"groq":                  true,
+	"cerebras":              true,
+	"parasail":              true,
+	"cloudflare-workers-ai": true,
 }
 
 var aggregatorSources = map[string]bool{
-	"openrouter":           true,
-	"siliconflow":          true,
-	"deepinfra":            true,
-	"novita":               true,
-	"nebius-token-factory": true,
-	"together-ai":          true,
-	"fireworks-ai":         true,
-	"sambanova":            true,
-	"groq":                 true,
-	"cerebras":             true,
-	"arcee":                true,
+	"openrouter":            true,
+	"siliconflow":           true,
+	"deepinfra":             true,
+	"novita":                true,
+	"nebius-token-factory":  true,
+	"together-ai":           true,
+	"fireworks-ai":          true,
+	"sambanova":             true,
+	"groq":                  true,
+	"cerebras":              true,
+	"parasail":              true,
+	"cloudflare-workers-ai": true,
+	"arcee":                 true,
 }
 
 func isPureAggregatorSource(sourceID string) bool {
@@ -171,6 +175,32 @@ func mapOrgNamespaceToPublisher(org string) (string, bool) {
 		return "fish-audio", true
 	case "cartesia":
 		return "cartesia", true
+	case "speechmatics":
+		return "speechmatics", true
+	case "gladia":
+		return "gladia", true
+	case "inworld":
+		return "inworld", true
+	case "soniox":
+		return "soniox", true
+	case "rime":
+		return "rime", true
+	case "gradium":
+		return "gradium", true
+	case "smallest", "smallestai":
+		return "smallest", true
+	case "revai", "rev-ai":
+		return "revai", true
+	case "boson", "bosonai":
+		return "boson", true
+	case "sarvam", "sarvamai":
+		return "sarvam", true
+	case "mixedbread":
+		return "mixedbread", true
+	case "microsoft", "microsoft-ai", "azure":
+		return "microsoft", true
+	case "cloudflare":
+		return "cloudflare-workers-ai", true
 	case "canopylabs":
 		return "canopylabs", true
 	case "hexgrad":
@@ -312,6 +342,30 @@ func inferModelPublisher(sourceID, sourcePub, officialID, displayName string) st
 			return "fish-audio"
 		case "cartesia":
 			return "cartesia"
+		case "speechmatics":
+			return "speechmatics"
+		case "gladia":
+			return "gladia"
+		case "inworld":
+			return "inworld"
+		case "soniox":
+			return "soniox"
+		case "rime":
+			return "rime"
+		case "gradium":
+			return "gradium"
+		case "smallest", "smallestai":
+			return "smallest"
+		case "revai":
+			return "revai"
+		case "boson":
+			return "boson"
+		case "sarvam":
+			return "sarvam"
+		case "mixedbread":
+			return "mixedbread"
+		case "cloudflare":
+			return "cloudflare-workers-ai"
 		case "canopylabs":
 			return "canopylabs"
 		case "hexgrad":
@@ -348,7 +402,8 @@ func inferModelPublisher(sourceID, sourcePub, officialID, displayName string) st
 		strings.HasPrefix(slug, "omni-moderation"), strings.HasPrefix(slug, "computer-use"),
 		strings.HasPrefix(slug, "whisper"), slug == "tts-1", slug == "tts-1-hd":
 		return "openai"
-	case strings.HasPrefix(slug, "gemini"), strings.HasPrefix(slug, "gemma"):
+	case strings.HasPrefix(slug, "gemini"), strings.HasPrefix(slug, "gemma"),
+		strings.HasPrefix(slug, "chirp-"), strings.HasPrefix(slug, "google-cloud-"), strings.HasPrefix(slug, "embeddinggemma"):
 		return "google-gemini"
 	case strings.HasPrefix(slug, "mistral"), strings.HasPrefix(slug, "ministral"), strings.HasPrefix(slug, "codestral"),
 		strings.HasPrefix(slug, "pixtral"), strings.HasPrefix(slug, "voxtral"), strings.HasPrefix(slug, "devstral"), strings.HasPrefix(slug, "magistral"):
@@ -379,6 +434,8 @@ func inferModelPublisher(sourceID, sourcePub, officialID, displayName string) st
 		return "cohere"
 	case strings.HasPrefix(slug, "jamba"):
 		return "ai21"
+	case strings.HasPrefix(slug, "solaria"):
+		return "gladia"
 	case strings.HasPrefix(slug, "solar"):
 		return "upstage"
 	case strings.HasPrefix(slug, "grok"):
@@ -393,7 +450,8 @@ func inferModelPublisher(sourceID, sourcePub, officialID, displayName string) st
 		return "nvidia"
 	case slug == "ember-1":
 		return "fireworks-ai"
-	case strings.HasPrefix(slug, "phi-"), strings.HasPrefix(slug, "wizardlm"):
+	case strings.HasPrefix(slug, "phi-"), strings.HasPrefix(slug, "wizardlm"),
+		strings.HasPrefix(slug, "mai-"), strings.HasPrefix(slug, "azure-speech-"), strings.HasPrefix(slug, "microsoft-"):
 		return "microsoft"
 	case strings.HasPrefix(slug, "eleven_"), strings.HasPrefix(slug, "scribe_"):
 		return "elevenlabs"
@@ -402,14 +460,39 @@ func inferModelPublisher(sourceID, sourcePub, officialID, displayName string) st
 		return "deepgram"
 	case strings.HasPrefix(slug, "assemblyai-"), strings.HasPrefix(slug, "universal-2"), strings.HasPrefix(slug, "universal-3"), strings.HasPrefix(slug, "universal-streaming"):
 		return "assemblyai"
-	case strings.HasPrefix(slug, "amazon.nova"), strings.HasPrefix(slug, "nova-"):
+	case strings.HasPrefix(slug, "amazon.nova"), strings.HasPrefix(slug, "amazon.ergo"),
+		strings.HasPrefix(slug, "polly-"), strings.HasPrefix(slug, "amazon-transcribe-"), strings.HasPrefix(slug, "nova-"):
 		return "amazon-nova"
+	case strings.HasPrefix(slug, "inkling"):
+		return "thinkingmachines"
 	case strings.HasPrefix(slug, "palmyra"):
 		return "writer"
 	case strings.HasPrefix(slug, "mercury"):
 		return "inception"
-	case strings.HasPrefix(slug, "sonar"), strings.HasPrefix(slug, "pplx-"):
+	case strings.HasPrefix(slug, "sonar"), strings.HasPrefix(slug, "pplx-"), strings.HasPrefix(slug, "guardian-"):
 		return "perplexity"
+	case strings.HasPrefix(slug, "sonic-"), strings.HasPrefix(slug, "ink-"):
+		return "cartesia"
+	case strings.HasPrefix(slug, "speechmatics-"):
+		return "speechmatics"
+	case strings.HasPrefix(slug, "inworld-"):
+		return "inworld"
+	case strings.HasPrefix(slug, "stt-async-"), strings.HasPrefix(slug, "stt-rt-"), strings.HasPrefix(slug, "tts-rt-"):
+		return "soniox"
+	case strings.HasPrefix(slug, "mist-"), strings.HasPrefix(slug, "coda-"), strings.HasPrefix(slug, "rime-"):
+		return "rime"
+	case strings.HasPrefix(slug, "gradium-"):
+		return "gradium"
+	case sourceID == "smallest" && (strings.HasPrefix(slug, "pulse") || strings.HasPrefix(slug, "lightning-")):
+		return "smallest"
+	case strings.HasPrefix(slug, "reverb"):
+		return "revai"
+	case strings.HasPrefix(slug, "higgs-"):
+		return "boson"
+	case strings.HasPrefix(slug, "bulbul-"), strings.HasPrefix(slug, "saaras-"):
+		return "sarvam"
+	case strings.HasPrefix(slug, "toast-"):
+		return "mixedbread"
 	case strings.HasPrefix(slug, "bge-"):
 		return "baai"
 	case strings.HasPrefix(slug, "granite"):

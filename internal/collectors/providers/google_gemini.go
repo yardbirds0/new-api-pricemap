@@ -22,6 +22,8 @@ func (p *GoogleGeminiProvider) Name() string { return "Google / Gemini" }
 func (p *GoogleGeminiProvider) DefaultURLs() []string {
 	return []string{
 		"https://aistudio.google.com/docs/pricing.md",
+		"https://cloud.google.com/speech-to-text/pricing?hl=en",
+		"https://cloud.google.com/text-to-speech/pricing?hl=en",
 	}
 }
 
@@ -30,6 +32,7 @@ func (p *GoogleGeminiProvider) AllowedHosts() []string {
 		"aistudio.google.com",
 		"ai.google.dev",
 		"generativelanguage.googleapis.com",
+		"cloud.google.com",
 	}
 }
 
@@ -42,7 +45,163 @@ var (
 	reGeminiMDLink   = regexp.MustCompile(`^\[([^\]]+)\]\([^)]+\)$`)
 )
 
+func parseGoogleCloudSTTPricing(body string) []collectors.ExtractedModel {
+	tables := kit.ExtractHTMLTables(body)
+	var models []collectors.ExtractedModel
+	seen := map[string]bool{}
+	rePrice := regexp.MustCompile(`(?:US)?\$([0-9]+(?:\.[0-9]+)?)\s*/\s*1\s*minute`)
+
+	add := func(id, display, amt string) {
+		if id == "" || amt == "" || seen[id] {
+			return
+		}
+		seen[id] = true
+		models = append(models, collectors.ExtractedModel{
+			ModelType:   "asr",
+			OfficialID:  id,
+			DisplayName: display,
+			Currency:    "USD",
+			Components: []collectors.ExtractedComponent{{
+				Dimension: "input",
+				Amount:    amt,
+				UnitSize:  "1",
+				Unit:      "minute",
+			}},
+		})
+	}
+
+	firstNonZeroPrice := func(cell string) string {
+		for _, m := range rePrice.FindAllStringSubmatch(cell, -1) {
+			if m[1] != "0" && m[1] != "0.00" && m[1] != "0.0" {
+				return m[1]
+			}
+		}
+		return ""
+	}
+
+	for _, table := range tables {
+		if len(table) < 2 {
+			continue
+		}
+		header := strings.ToLower(strings.Join(table[0], " "))
+		if !strings.Contains(header, "price") && !strings.Contains(header, "价格") {
+			continue
+		}
+		priceCol := 2
+		for idx, h := range table[0] {
+			hl := strings.ToLower(kit.CleanTableCell(h))
+			if (strings.Contains(hl, "price") || strings.Contains(hl, "价格")) && !strings.Contains(hl, "savings") && !strings.Contains(hl, "flex") {
+				priceCol = idx
+				break
+			}
+		}
+		for _, row := range table[1:] {
+			if len(row) <= priceCol {
+				continue
+			}
+			cat := strings.ToLower(kit.CleanTableCell(row[0]))
+			amt := firstNonZeroPrice(kit.CleanTableCell(row[priceCol]))
+			if amt == "" {
+				continue
+			}
+			switch {
+			case strings.Contains(cat, "3099-b70f-0949") || (strings.HasPrefix(cat, "recognition") && !strings.Contains(cat, "batch")):
+				add("chirp-3", "Google Cloud Chirp 3 (STT V2)", amt)
+			case strings.Contains(cat, "7700-6778-ef8e") || strings.Contains(cat, "dynamic batch"):
+				add("chirp-3-batch", "Google Cloud Chirp 3 Dynamic Batch", amt)
+			case strings.Contains(cat, "6649-62ef-cb8f") || strings.Contains(cat, "medical dictation"):
+				add("google-cloud-stt-medical", "Google Cloud Medical STT", amt)
+			}
+		}
+	}
+	return models
+}
+
+func parseGoogleCloudTTSPricing(body string) []collectors.ExtractedModel {
+	tables := kit.ExtractHTMLTables(body)
+	var models []collectors.ExtractedModel
+	seen := map[string]bool{}
+	rePer1M := regexp.MustCompile(`(?:US)?\$([0-9]+(?:\.[0-9]+)?)\s*per\s*1\s*million\s*characters`)
+	rePer1MZh := regexp.MustCompile(`每\s*100\s*万字符\s*(?:US)?\$?([0-9]+(?:\.[0-9]+)?)`)
+
+	add := func(id, display, amt string) {
+		if id == "" || amt == "" || seen[id] {
+			return
+		}
+		seen[id] = true
+		models = append(models, collectors.ExtractedModel{
+			ModelType:   "tts",
+			OfficialID:  id,
+			DisplayName: display,
+			Currency:    "USD",
+			Components: []collectors.ExtractedComponent{{
+				Dimension: "input",
+				Amount:    amt,
+				UnitSize:  "1000000",
+				Unit:      "character",
+			}},
+		})
+	}
+
+	for _, table := range tables {
+		if len(table) < 2 {
+			continue
+		}
+		for _, row := range table[1:] {
+			if len(row) < 3 {
+				continue
+			}
+			label := strings.ToLower(kit.CleanTableCell(row[0]))
+			// Gemini TTS models are already captured cleanly from AI Studio pricing.md with exact model IDs.
+			if strings.Contains(label, "gemini") {
+				continue
+			}
+			priceCell := kit.CleanTableCell(row[len(row)-1])
+			amt := ""
+			if m := rePer1M.FindStringSubmatch(priceCell); len(m) == 2 {
+				amt = m[1]
+			} else if m := rePer1MZh.FindStringSubmatch(priceCell); len(m) == 2 {
+				amt = m[1]
+			}
+			if amt == "" {
+				continue
+			}
+			switch {
+			case strings.Contains(label, "chirp 3") && (strings.Contains(label, "hd") || strings.Contains(label, "高清")):
+				add("chirp-3-hd", "Google Cloud Chirp 3 HD Voices", amt)
+			case strings.Contains(label, "instant custom") || strings.Contains(label, "即时自定义"):
+				add("chirp-3-instant-custom-voice", "Google Cloud Instant Custom Voice", amt)
+			case strings.Contains(label, "neural2"):
+				add("google-cloud-tts-neural2", "Google Cloud Neural2 Voices", amt)
+			case strings.Contains(label, "wavenet"):
+				add("google-cloud-tts-wavenet", "Google Cloud WaveNet Voices", amt)
+			case strings.Contains(label, "studio"):
+				add("google-cloud-tts-studio", "Google Cloud Studio Voices", amt)
+			case strings.Contains(label, "polyglot"):
+				add("google-cloud-tts-polyglot", "Google Cloud Polyglot Voices", amt)
+			case strings.HasPrefix(label, "standard") || strings.HasPrefix(label, "标准"):
+				add("google-cloud-tts-standard", "Google Cloud Standard Voices", amt)
+			}
+		}
+	}
+	return models
+}
+
 func (p *GoogleGeminiProvider) Parse(body, url string) ([]collectors.ExtractedModel, error) {
+	lowerURL := strings.ToLower(url)
+	if strings.Contains(lowerURL, "cloud.google.com/speech-to-text") {
+		if m := parseGoogleCloudSTTPricing(body); len(m) > 0 {
+			return m, nil
+		}
+		return nil, collectors.FormatError(p.ID(), "no Google Cloud Speech-to-Text models extracted")
+	}
+	if strings.Contains(lowerURL, "cloud.google.com/text-to-speech") {
+		if m := parseGoogleCloudTTSPricing(body); len(m) > 0 {
+			return m, nil
+		}
+		return nil, collectors.FormatError(p.ID(), "no Google Cloud Text-to-Speech models extracted")
+	}
+
 	// 1. Try DevSite Markdown section parsing using non-consuming header indices
 	// (supports both current {#id} + HTML <table> format and legacy {% id="..." %} + Markdoc format).
 	headerIdx := reGeminiHeader.FindAllStringSubmatchIndex(body, -1)

@@ -676,7 +676,7 @@ func normalizeAACreatorToPublisher(raw string) string {
 		return "mistral"
 	case "meta":
 		return "meta"
-	case "microsoft":
+	case "microsoft", "microsoft ai", "microsoft-ai", "azure":
 		return "microsoft"
 	case "nvidia":
 		return "nvidia"
@@ -732,6 +732,30 @@ func normalizeAACreatorToPublisher(raw string) string {
 		return "fish-audio"
 	case "cartesia":
 		return "cartesia"
+	case "speechmatics":
+		return "speechmatics"
+	case "gladia":
+		return "gladia"
+	case "inworld", "inworld ai":
+		return "inworld"
+	case "soniox":
+		return "soniox"
+	case "rime", "rime ai":
+		return "rime"
+	case "gradium":
+		return "gradium"
+	case "smallest", "smallest ai", "smallestai":
+		return "smallest"
+	case "revai", "rev ai", "rev.ai":
+		return "revai"
+	case "boson", "boson ai":
+		return "boson"
+	case "sarvam", "sarvam ai":
+		return "sarvam"
+	case "mixedbread":
+		return "mixedbread"
+	case "cloudflare":
+		return "cloudflare-workers-ai"
 	case "nous research":
 		return "nous-research"
 	case "writer":
@@ -1310,6 +1334,10 @@ func canonicalOpenRouterSpecKeys(pub, rawID string) []string {
 	case "meta":
 		add(strings.TrimSuffix(low, "-1.0"))
 		add(strings.TrimSuffix(norm, "-1-0"))
+	case "mistral":
+		if strings.HasSuffix(norm, "-0") && len(norm) > 3 && norm[len(norm)-3] >= '0' && norm[len(norm)-3] <= '9' {
+			add(strings.TrimSuffix(norm, "-0"))
+		}
 	}
 	return out
 }

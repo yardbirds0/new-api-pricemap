@@ -1071,17 +1071,22 @@ func (a *App) ExportMaintainerCatalog(catalogPath string) (Object, error) {
 		return nil, err
 	}
 
+	fxOut := Object{
+		"base":   "USD",
+		"quote":  "CNY",
+		"rate":   str(fxObj, "rate"),
+		"source": str(fxObj, "source"),
+	}
+	if rates := object(fxObj, "rates"); len(rates) > 0 {
+		fxOut["rates"] = clone(rates)
+	}
+
 	doc := Object{
 		"schema_version": "1",
 		"product_name":   "new-api-pricemap",
 		"exported_at":    fixedTime,
-		"exchange_rate": Object{
-			"base":   "USD",
-			"quote":  "CNY",
-			"rate":   str(fxObj, "rate"),
-			"source": str(fxObj, "source"),
-		},
-		"resources": a.store.Redact(resources),
+		"exchange_rate":  fxOut,
+		"resources":      a.store.Redact(resources),
 	}
 
 	if err := writeFormattedJSONFile(catalogPath, doc); err != nil {
@@ -1114,7 +1119,7 @@ func (a *App) LoadMaintainerCatalog(catalogPath string) error {
 
 	if rateStr := strings.TrimSpace(str(doc.ExchangeRate, "rate")); rateStr != "" {
 		if norm, e := normalizeFXRate(rateStr); e == nil {
-			_ = a.putExchangeRate(Object{
+			fxPayload := Object{
 				"base":       "USD",
 				"quote":      "CNY",
 				"rate":       norm,
@@ -1122,7 +1127,11 @@ func (a *App) LoadMaintainerCatalog(catalogPath string) error {
 				"manual":     false,
 				"is_default": false,
 				"updated_at": time.Now().UTC().Format(time.RFC3339),
-			})
+			}
+			if rates := object(doc.ExchangeRate, "rates"); len(rates) > 0 {
+				fxPayload["rates"] = clone(rates)
+			}
+			_ = a.putExchangeRate(fxPayload)
 		}
 	}
 
@@ -1675,6 +1684,22 @@ func (a *App) summarizeOpenRouterCoverageGaps() Object {
 	if err != nil {
 		return Object{"count": 0}
 	}
+	prices, _ := a.store.List("prices")
+	orHasPrice := map[string]bool{}
+	orHasFreshPrice := map[string]bool{}
+	for _, p := range prices {
+		if str(p.Data, "source_id") != "openrouter" {
+			continue
+		}
+		mid := strings.TrimSpace(str(p.Data, "model_id"))
+		if mid == "" {
+			continue
+		}
+		orHasPrice[mid] = true
+		if !boolean(p.Data, "stale") {
+			orHasFreshPrice[mid] = true
+		}
+	}
 	trackedOfficial := map[string]bool{}
 	officialKeys := map[string]map[string]bool{}
 	for _, m := range models {
@@ -1710,6 +1735,9 @@ func (a *App) summarizeOpenRouterCoverageGaps() Object {
 	seenMissing := map[string]bool{}
 	for _, m := range models {
 		if str(m.Data, "source_id") != "openrouter" || boolean(m.Data, "legacy") || boolean(m.Data, "stale") {
+			continue
+		}
+		if orHasPrice[m.ID] && !orHasFreshPrice[m.ID] {
 			continue
 		}
 		oid := strings.TrimSpace(str(m.Data, "official_id"))

@@ -128,31 +128,48 @@ func parseVolcengineSpeechPricing(md string) []collectors.ExtractedModel {
 		displayName string
 		modelType   string
 	}
-	mapService := func(raw string, isLegacy bool) (spec, bool) {
+	mapService := func(raw string, isLegacy bool) ([]spec, bool) {
 		clean := kit.CleanTableCell(raw)
 		switch {
 		case strings.Contains(clean, "豆包语音合成模型3.0") || strings.Contains(strings.ToLower(clean), "doubao-seed-tts-3.0"):
-			return spec{"doubao-seed-tts-3-0", "Doubao-Seed-TTS-3.0", "tts"}, true
+			return []spec{{"doubao-seed-tts-3-0", "Doubao-Seed-TTS-3.0", "tts"}}, true
 		case strings.Contains(clean, "豆包语音合成模型2.0") || strings.Contains(strings.ToLower(clean), "doubao-seed-tts-2.0"):
-			return spec{"doubao-seed-tts-2-0", "Doubao-Seed-TTS-2.0", "tts"}, true
+			return []spec{{"doubao-seed-tts-2-0", "Doubao-Seed-TTS-2.0", "tts"}}, true
+		case strings.Contains(clean, "豆包流式语音识别模型2.0") && strings.Contains(clean, "2.5"):
+			return []spec{
+				{"doubao-seed-asr-2-0-streaming", "Doubao-Seed-ASR-2.0 Streaming", "asr"},
+				{"doubao-seed-asr-2-5-streaming", "Doubao-Seed-ASR-2.5 Streaming", "asr"},
+			}, true
+		case strings.Contains(clean, "豆包流式语音识别模型2.5"):
+			return []spec{{"doubao-seed-asr-2-5-streaming", "Doubao-Seed-ASR-2.5 Streaming", "asr"}}, true
 		case strings.Contains(clean, "豆包流式语音识别模型2.0"):
-			return spec{"doubao-seed-asr-2-0-streaming", "Doubao-Seed-ASR-2.0 Streaming", "asr"}, true
+			return []spec{{"doubao-seed-asr-2-0-streaming", "Doubao-Seed-ASR-2.0 Streaming", "asr"}}, true
+		case strings.Contains(clean, "豆包录音文件识别模型2.0") && strings.Contains(clean, "2.5"):
+			return []spec{
+				{"doubao-seed-asr-2-0", "Doubao-Seed-ASR-2.0", "asr"},
+				{"doubao-seed-asr-2-5", "Doubao-Seed-ASR-2.5", "asr"},
+			}, true
+		case strings.Contains(clean, "豆包录音文件识别模型2.5"):
+			return []spec{{"doubao-seed-asr-2-5", "Doubao-Seed-ASR-2.5", "asr"}}, true
 		case strings.Contains(clean, "豆包录音文件识别模型2.0"):
-			return spec{"doubao-seed-asr-2-0", "Doubao-Seed-ASR-2.0", "asr"}, true
+			return []spec{{"doubao-seed-asr-2-0", "Doubao-Seed-ASR-2.0", "asr"}}, true
 		case isLegacy && clean == "大模型语音合成":
-			return spec{"ve-tts", "豆包大模型语音合成", "tts"}, true
+			return []spec{{"ve-tts", "豆包大模型语音合成", "tts"}}, true
 		case isLegacy && clean == "大模型流式语音识别":
-			return spec{"seedasr-streaming", "豆包大模型流式语音识别", "asr"}, true
+			return []spec{{"seedasr-streaming", "豆包大模型流式语音识别", "asr"}}, true
 		case isLegacy && strings.HasPrefix(clean, "大模型录音文件识别（标准版）"):
-			return spec{"seedasr-auc", "豆包大模型录音文件识别（标准版）", "asr"}, true
+			return []spec{{"seedasr-auc", "豆包大模型录音文件识别（标准版）", "asr"}}, true
 		}
-		return spec{}, false
+		return nil, false
 	}
 
 	var out []collectors.ExtractedModel
 	seen := map[string]bool{}
 	isLegacy := false
 	inPayg := false
+	hasStreaming25SharedNote := strings.Contains(md, "豆包流式语音识别模型2.0和2.5两个版本模型同价") ||
+		strings.Contains(md, "豆包流式语音识别模型2.0/2.5") ||
+		strings.Contains(md, "豆包流式语音识别模型2.0 / 2.5")
 	var tableLines []string
 
 	flushTable := func() {
@@ -196,9 +213,12 @@ func parseVolcengineSpeechPricing(md string) []collectors.ExtractedModel {
 						continue
 					}
 				}
-				sp, ok := mapService(svcName, isLegacy)
-				if !ok || seen[sp.officialID] {
+				specs, ok := mapService(svcName, isLegacy)
+				if !ok {
 					continue
+				}
+				if hasStreaming25SharedNote && len(specs) == 1 && specs[0].officialID == "doubao-seed-asr-2-0-streaming" {
+					specs = append(specs, spec{"doubao-seed-asr-2-5-streaming", "Doubao-Seed-ASR-2.5 Streaming", "asr"})
 				}
 				priceCell := kit.CleanTableCell(row[priceCol])
 				amt, okAmt := kit.ExtractAnyPriceAmount(priceCell)
@@ -220,20 +240,25 @@ func parseVolcengineSpeechPricing(md string) []collectors.ExtractedModel {
 				default:
 					continue
 				}
-				seen[sp.officialID] = true
-				out = append(out, collectors.ExtractedModel{
-					ModelType:   sp.modelType,
-					OfficialID:  sp.officialID,
-					DisplayName: sp.displayName,
-					Currency:    "CNY",
-					Legacy:      isLegacy,
-					Components: []collectors.ExtractedComponent{{
-						Dimension: "input",
-						Amount:    amt,
-						UnitSize:  unitSize,
-						Unit:      unit,
-					}},
-				})
+				for _, sp := range specs {
+					if seen[sp.officialID] {
+						continue
+					}
+					seen[sp.officialID] = true
+					out = append(out, collectors.ExtractedModel{
+						ModelType:   sp.modelType,
+						OfficialID:  sp.officialID,
+						DisplayName: sp.displayName,
+						Currency:    "CNY",
+						Legacy:      isLegacy,
+						Components: []collectors.ExtractedComponent{{
+							Dimension: "input",
+							Amount:    amt,
+							UnitSize:  unitSize,
+							Unit:      unit,
+						}},
+					})
+				}
 			}
 		}
 	}

@@ -328,3 +328,119 @@ func TestSpeechModelsOpenDataAndExcludedFromNewAPI(t *testing.T) {
 		}
 	}
 }
+
+func TestGladiaPublisherAndMultiCurrencyCatalogRoundtrip(t *testing.T) {
+	a, err := New(Config{DataDir: t.TempDir()})
+	if err != nil {
+		t.Fatalf("New app failed: %v", err)
+	}
+	defer a.Close()
+
+	// Verify Solaria (Gladia ASR) does NOT collide with Upstage Solar LLM
+	if got := inferModelPublisher("gladia", "gladia", "solaria-3", "Solaria-3"); got != "gladia" {
+		t.Fatalf("solaria-3 publisher = %q, want gladia", got)
+	}
+	if got := inferModelPublisher("upstage", "upstage", "solar-pro", "Solar Pro"); got != "upstage" {
+		t.Fatalf("solar-pro publisher = %q, want upstage", got)
+	}
+	// Verify streaming / dual-mode speech helpers
+	if !isStreamingSpeechModelID("stt-rt-v6") {
+		t.Fatalf("expected stt-rt-v6 to be recognized as streaming")
+	}
+	if isStreamingSpeechModelID("stt-async-v6") {
+		t.Fatalf("expected stt-async-v6 not to be streaming")
+	}
+	for _, tc := range [][2]string{
+		{"google-gemini", "chirp-3"},
+		{"microsoft", "mai-transcribe-2.5"},
+		{"inworld", "inworld-stt-1"},
+		{"sarvam", "saaras-v4"},
+	} {
+		if !isDualModeSpeechModelID(tc[0], tc[1]) {
+			t.Fatalf("expected %s/%s to be dual-mode", tc[0], tc[1])
+		}
+	}
+
+	// Seed multi-currency FX rates + Gladia EUR & Sarvam INR models, export catalog, reload in fresh App
+	if err := a.putExchangeRate(Object{
+		"base":   "USD",
+		"quote":  "CNY",
+		"rate":   "7.00",
+		"rates":  Object{"CNY": "7.00", "EUR": "0.80", "INR": "100.00"},
+		"source": "test-fx",
+	}); err != nil {
+		t.Fatalf("putExchangeRate: %v", err)
+	}
+
+	ev := Object{"id": "ev-fx-test"}
+	for _, row := range []struct {
+		src, id, disp, mt, cur, amt, unitSize, unit string
+	}{
+		{"gladia", "solaria-3", "Solaria-3", "asr", "EUR", "0.20", "1", "hour"},
+		{"sarvam", "saaras-v4", "Saaras v4", "asr", "INR", "0.50", "1", "minute"},
+	} {
+		_, _ = a.store.Put("sources", row.src, Object{
+			"id": row.src, "name": row.src, "publisher_id": row.src, "enabled": true, "status": "fetched",
+		}, 0)
+		ok, uErr := a.upsertExtractedModelAndPrice(
+			Resource{ID: row.src, Data: Object{"publisher_id": row.src}},
+			ev, row.id, row.disp, row.cur,
+			[]Object{{"dimension": "input", "amount": row.amt, "unit_size": row.unitSize, "unit": row.unit}},
+			Object{"model_type": row.mt},
+		)
+		if uErr != nil || !ok {
+			t.Fatalf("seed %s/%s failed: ok=%v err=%v", row.src, row.id, ok, uErr)
+		}
+	}
+
+	catPath := filepath.Join(t.TempDir(), "catalog.json")
+	if _, err := a.ExportMaintainerCatalog(catPath); err != nil {
+		t.Fatalf("ExportMaintainerCatalog: %v", err)
+	}
+
+	b, err := New(Config{DataDir: t.TempDir()})
+	if err != nil {
+		t.Fatalf("New reload app: %v", err)
+	}
+	defer b.Close()
+	if err := b.LoadMaintainerCatalog(catPath); err != nil {
+		t.Fatalf("LoadMaintainerCatalog: %v", err)
+	}
+
+	outDir := filepath.Join(t.TempDir(), "site")
+	if _, err := b.BuildGitHubPagesSiteWithReport(outDir, "", nil); err != nil {
+		t.Fatalf("BuildGitHubPagesSiteWithReport: %v", err)
+	}
+	modelsRaw, err := os.ReadFile(filepath.Join(outDir, "api", "v1", "models.json"))
+	if err != nil {
+		t.Fatalf("read models.json: %v", err)
+	}
+	var doc struct {
+		Models []map[string]any `json:"models"`
+	}
+	if err := json.Unmarshal(modelsRaw, &doc); err != nil {
+		t.Fatalf("unmarshal models.json: %v", err)
+	}
+	byID := map[string]map[string]any{}
+	for _, m := range doc.Models {
+		byID[str(m, "id")] = m
+	}
+
+	// Gladia: EUR 0.20 / 0.80 = USD 0.25/hr, official publisher=gladia
+	gl := byID["solaria-3"]
+	if gl == nil || str(gl, "publisher") != "gladia" || str(gl, "basis") != "official" {
+		t.Fatalf("unexpected gladia solaria-3 in official models.json: %+v", gl)
+	}
+	if got := str(object(object(gl, "pricing"), "usd"), "per_hour"); got != "0.25" {
+		t.Fatalf("gladia USD per_hour = %q, want 0.25", got)
+	}
+
+	// Sarvam: INR 0.50/min = INR 30/hr; at INR 100/USD => USD 0.005/min, USD 0.3/hr
+	sv := byID["saaras-v4"]
+	if sv == nil || str(sv, "publisher") != "sarvam" || str(sv, "basis") != "official" {
+		t.Fatalf("unexpected sarvam saaras-v4: %+v", sv)
+	}
+	if got := str(object(object(sv, "pricing"), "usd"), "per_hour"); got != "0.3" {
+		t.Fatalf("sarvam USD per_hour = %q, want 0.3", got)
+	}
+}

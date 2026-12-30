@@ -262,14 +262,22 @@ func mapSpeechVendorSlug(raw string) string {
 	switch s {
 	case "alibaba", "alibaba_cloud", "alibaba-cloud", "qwen", "dashscope", "funaudiollm":
 		return "alibaba-qwen"
+	case "amazon", "aws", "amazon_bedrock", "amazon-bedrock", "amazon-polly", "amazon-transcribe":
+		return "amazon-nova"
 	case "assemblyai":
 		return "assemblyai"
+	case "azure", "microsoft", "microsoft-ai", "microsoft_ai":
+		return "microsoft"
+	case "boson", "boson-ai", "bosonai":
+		return "boson"
 	case "byteplus", "bytedance", "bytedance-seed", "volcengine", "doubao":
 		return "bytedance-ark"
 	case "canopy", "canopy-labs", "canopylabs":
 		return "canopylabs"
 	case "cartesia":
 		return "cartesia"
+	case "cloudflare":
+		return "cloudflare-workers-ai"
 	case "deepgram":
 		return "deepgram"
 	case "deepinfra":
@@ -280,12 +288,18 @@ func mapSpeechVendorSlug(raw string) string {
 		return "fish-audio"
 	case "fnlp", "openmoss", "openmoss-team":
 		return "fnlp"
+	case "gladia":
+		return "gladia"
 	case "google", "gemini", "google-gemini", "google_cloud":
 		return "google-gemini"
+	case "gradium":
+		return "gradium"
 	case "groq":
 		return "groq"
 	case "hexgrad", "kokoro":
 		return "hexgrad"
+	case "inworld", "inworld-ai":
+		return "inworld"
 	case "meta", "meta-ai":
 		return "meta"
 	case "minimax", "minimax-cn", "minimax_cn":
@@ -296,8 +310,20 @@ func mapSpeechVendorSlug(raw string) string {
 		return "nvidia"
 	case "openai":
 		return "openai"
+	case "revai", "rev-ai":
+		return "revai"
+	case "rime", "rime-ai":
+		return "rime"
+	case "sarvam", "sarvam-ai":
+		return "sarvam"
 	case "siliconflow":
 		return "siliconflow"
+	case "smallest", "smallestai", "smallest-ai":
+		return "smallest"
+	case "soniox":
+		return "soniox"
+	case "speechmatics":
+		return "speechmatics"
 	case "stepfun", "step-fun":
 		return "stepfun"
 	case "together", "togetherai", "together-ai", "together_ai":
@@ -750,7 +776,7 @@ var (
 	reSpeechParenDate   = regexp.MustCompile(`\s*\((?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+20\d{2}|20\d{2})\)\s*$`)
 	reSpeechSlugDate    = regexp.MustCompile(`-(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)-20\d{2}$`)
 	reSpeechNonAlnum    = regexp.MustCompile(`[^a-z0-9]+`)
-	reSpeechHostSuffix  = regexp.MustCompile(`,\s*(?:elevenlabs|assemblyai|deepgram|openai|google|mistral|stepfun|minimax|alibaba\s+cloud|xai|xiaomi|cartesia|together\s*ai|deepinfra|groq|meta|nvidia|byteplus|bytedance)$`)
+	reSpeechHostSuffix  = regexp.MustCompile(`,\s*(?:elevenlabs|assemblyai|deepgram|openai|google|mistral|stepfun|minimax|alibaba\s+cloud|xai|xiaomi|cartesia|together\s*ai|deepinfra|groq|meta|nvidia|byteplus|bytedance|gladia|speechmatics|soniox|inworld|rime|gradium|smallest|smallest\s*ai|revai|boson|sarvam|azure|microsoft|microsoft\s*ai|amazon|aws)$`)
 )
 
 func canonicalSpeechKey(raw string) string {
@@ -768,23 +794,15 @@ func canonicalSpeechKey(raw string) string {
 	// Strip leading vendor slug prefixes used by AA (e.g. elevenlabs_eleven-v4 -> eleven-v4)
 	for _, pref := range []string{
 		"alibaba_cloud_", "alibaba-cloud-", "alibaba_",
-		"assemblyai_", "deepgram_", "deepinfra_", "elevenlabs_",
-		"fishaudio_", "google_", "groq_", "meta_", "minimax_",
-		"mistral_", "nvidia_", "openai_", "stepfun_", "togetherai_",
-		"xai_", "xiaomi_", "zhipu_", "cartesia_",
-		"elevenlabs ", "deepgram ", "openai ", "mistral ", "fish audio ",
+		"amazon_bedrock_", "assemblyai_", "azure_", "boson_", "deepgram_", "deepinfra_", "elevenlabs_",
+		"fishaudio_", "gladia_", "google_", "gradium_", "groq_", "inworld_", "meta_", "microsoft_", "minimax_",
+		"mistral_", "nvidia_", "openai_", "revai_", "rime_", "sarvam_", "smallestai_", "soniox_", "speechmatics_",
+		"stepfun_", "togetherai_", "xai_", "xiaomi_", "zhipu_", "cartesia_",
+		"elevenlabs ", "deepgram ", "openai ", "mistral ", "fish audio ", "gladia ", "smallest ai ", "smallest ", "cartesia ", "inworld ", "rime ", "sarvam ", "boson ",
 	} {
 		if strings.HasPrefix(s, pref) && len(s) > len(pref)+1 {
-			// Preserve model IDs whose official ID legitimately starts with the vendor prefix
-			// (e.g. "assemblyai-tts-1", "eleven_v4") by only stripping underscore/space vendor prefixes
-			// unless the remainder still has a full model stem.
 			rem := strings.TrimPrefix(s, pref)
-			if pref == "assemblyai_" || pref == "elevenlabs_" || pref == "deepgram_" ||
-				pref == "alibaba_cloud_" || pref == "fishaudio_" || pref == "google_" ||
-				pref == "minimax_" || pref == "mistral_" || pref == "openai_" ||
-				pref == "stepfun_" || pref == "xai_" || pref == "xiaomi_" ||
-				pref == "deepinfra_" || pref == "togetherai_" || pref == "groq_" ||
-				strings.HasSuffix(pref, " ") {
+			if strings.HasSuffix(pref, "_") || strings.HasSuffix(pref, " ") {
 				s = rem
 			}
 		}
@@ -892,6 +910,78 @@ var speechBenchmarkAliasMap = map[string]string{
 	"mistral|asr|voxtral-mini-transcribe-realtime-3":       "voxtral-mini-transcribe-realtime-3-0",
 	"mistral|asr|mistral-voxtral-mini-transcribe-realtime-3": "voxtral-mini-transcribe-realtime-3-0",
 	"google-gemini|asr|google-gemini-transcribe-live-1":    "gemini-transcribe-live-1",
+	"google-gemini|asr|google-chirp-3":                     "chirp-3",
+	"google-gemini|asr|chirp-3-streaming":                  "chirp-3",
+	"google-gemini|tts|chirp3hd":                           "chirp-3-hd",
+	// Microsoft AI & Azure Speech
+	"microsoft|asr|mai-transcribe-2-5":                     "mai-transcribe-2.5",
+	"microsoft|asr|mai-transcribe-2":                       "mai-transcribe-2",
+	"microsoft|asr|mai-transcribe-1-5":                     "mai-transcribe-1.5",
+	"microsoft|asr|azure-stt-real-time-transcription":      "azure-speech-stt-realtime",
+	"microsoft|asr|azure-speech-11-2026":                   "azure-speech-stt-fast",
+	"microsoft|tts|azure-neural":                           "azure-speech-tts-neural",
+	"microsoft|tts|azure-hd-2-5":                           "azure-speech-tts-neural-hd",
+	"microsoft|tts|mai-voice-1":                            "mai-voice-1",
+	// Amazon Polly & Transcribe
+	"amazon-nova|tts|polly-generative":                     "polly-generative",
+	"amazon-nova|tts|polly-neural":                         "polly-neural",
+	"amazon-nova|tts|polly-long-form":                      "polly-long-form",
+	"amazon-nova|tts|polly-standard":                       "polly-standard",
+	"amazon-nova|asr|amazon-transcribe-streaming":          "amazon-transcribe-streaming",
+	"amazon-nova|asr|amazon-transcribe-turbo":              "amazon-transcribe-streaming",
+	// Cartesia
+	"cartesia|tts|sonic-3-6":                               "sonic-3.6",
+	"cartesia|tts|cartesia-sonic-3-6":                      "sonic-3.6",
+	"cartesia|asr|ink-2":                                   "ink-2",
+	"cartesia|asr|ink-2-external-endpoints":                "ink-2",
+	"cartesia|asr|ink-2-semantic-endpoints":                "ink-2",
+	"cartesia|asr|cartesia-ink-2":                          "ink-2",
+	// Speechmatics
+	"speechmatics|asr|speechmatics-realtime-enhanced":      "speechmatics-enhanced-realtime",
+	"speechmatics|asr|speechmatics-agent-stt-linden-1":     "speechmatics-linden-1-realtime",
+	"speechmatics|asr|speechmatics-linden":                 "speechmatics-linden-1-realtime",
+	// Gladia
+	"gladia|asr|solaria-3":                                 "solaria-3",
+	"gladia|asr|solaria-1-realtime":                        "solaria-1-realtime",
+	// Inworld AI
+	"inworld|tts|realtime-tts-2":                           "inworld-tts-2",
+	"inworld|tts|tts-2":                                    "inworld-tts-2",
+	"inworld|tts|realtime-tts-2-flash-research-preview":    "inworld-tts-2-flash",
+	"inworld|tts|tts-2-flash":                              "inworld-tts-2-flash",
+	"inworld|asr|realtime-stt-1":                           "inworld-stt-1",
+	"inworld|asr|stt-1":                                    "inworld-stt-1",
+	// Soniox
+	"soniox|asr|soniox-v6-async":                           "stt-async-v6",
+	"soniox|asr|soniox-v6-real-time":                       "stt-rt-v6",
+	"soniox|tts|tts-rt-v2":                                 "tts-rt-v2",
+	"soniox|tts|soniox-tts-rt-v2":                          "tts-rt-v2",
+	// Rime
+	"rime|tts|coda-v2":                                     "coda-v2",
+	"rime|tts|coda":                                        "coda-v2",
+	"rime|tts|mist-v3":                                     "mist-v3",
+	"rime|asr|rime":                                        "rime-stt",
+	// Gradium
+	"gradium|tts|gradium-tts":                              "gradium-tts",
+	"gradium|tts|gradium-default-oct-2026":                 "gradium-tts",
+	"gradium|asr|gradium-stt-realtime":                     "gradium-stt",
+	"gradium|asr|gradium":                                  "gradium-stt",
+	// Smallest.ai
+	"smallest|tts|lightning-v3-1":                          "lightning-v3.1",
+	"smallest|tts|lightning-v3-1-pro-oct-2026":             "lightning-v3.1-pro",
+	"smallest|asr|pulse":                                   "pulse",
+	"smallest|asr|pulse-realtime":                          "pulse-realtime",
+	// Rev AI
+	"revai|asr|revai-streaming":                            "reverb",
+	// Boson AI
+	"boson|tts|higgs-audio-v3-tts":                         "higgs-tts-3",
+	"boson|tts|higgs-tts-3":                                "higgs-tts-3",
+	"boson|tts|higgs-tts-3-1":                              "higgs-tts-3.1",
+	// Sarvam AI
+	"sarvam|asr|saaras-v4-realtime":                        "saaras-v4",
+	"sarvam|asr|saaras-v4":                                 "saaras-v4",
+	// ByteDance Seed ASR 2.5
+	"bytedance-ark|asr|offline|seed-asr-2-5":               "doubao-seed-asr-2-5-streaming",
+	"bytedance-ark|asr|seed-asr-2-5":                       "doubao-seed-asr-2-5-streaming",
 }
 
 // intrinsicSpeechAliasMap maps verified model-intrinsic benchmark keys (scoped by publisher + model_type)
@@ -916,6 +1006,8 @@ var intrinsicSpeechAliasMap = map[string][]string{
 	"elevenlabs|tts|eleven-v3":             {"eleven-v3"},
 	"elevenlabs|tts|eleven-flash-v2-5":     {"eleven-flash-v2-5"},
 	"elevenlabs|tts|eleven-multilingual-v2": {"eleven-multilingual-v2"},
+	"gradium|tts|gradium-tts-2026-10":       {"gradium-tts"},
+	"smallest|tts|lightning-v3-1-pro":       {"lightning-v3.1-pro"},
 }
 
 var (
@@ -950,6 +1042,28 @@ func inferCekuraVendor(modelName string) string {
 		return "minimax-cn"
 	case strings.HasPrefix(low, "step"):
 		return "stepfun"
+	case strings.HasPrefix(low, "mai-") || strings.HasPrefix(low, "azure") || strings.HasPrefix(low, "microsoft"):
+		return "microsoft"
+	case strings.HasPrefix(low, "amazon"):
+		return "amazon-nova"
+	case strings.HasPrefix(low, "speechmatics"):
+		return "speechmatics"
+	case strings.HasPrefix(low, "gladia"):
+		return "gladia"
+	case strings.HasPrefix(low, "inworld"):
+		return "inworld"
+	case strings.HasPrefix(low, "soniox"):
+		return "soniox"
+	case strings.HasPrefix(low, "rime"):
+		return "rime"
+	case strings.HasPrefix(low, "gradium"):
+		return "gradium"
+	case strings.HasPrefix(low, "smallest"):
+		return "smallest"
+	case strings.HasPrefix(low, "boson"):
+		return "boson"
+	case strings.HasPrefix(low, "sarvam"):
+		return "sarvam"
 	default:
 		return ""
 	}
@@ -1195,6 +1309,12 @@ func inferTTSArenaVendor(name, siteURL string) string {
 		return "google-gemini"
 	case strings.Contains(lowName, "step"):
 		return "stepfun"
+	case strings.Contains(lowName, "gradium") || strings.Contains(lowURL, "gradium.ai"):
+		return "gradium"
+	case strings.Contains(lowName, "inworld") || strings.Contains(lowURL, "inworld.ai"):
+		return "inworld"
+	case strings.Contains(lowName, "lightning") || strings.Contains(lowURL, "smallest.ai"):
+		return "smallest"
 	default:
 		return ""
 	}
@@ -1266,8 +1386,39 @@ func isStreamingSpeechModelID(id string) bool {
 		strings.Contains(l, "stream") ||
 		strings.Contains(l, "-live") ||
 		strings.Contains(l, "_live") ||
+		strings.Contains(l, "-rt-") ||
+		strings.HasSuffix(l, "-rt") ||
 		strings.HasPrefix(l, "flux-general") ||
 		strings.HasPrefix(l, "gpt-live-")
+}
+
+// isDualModeSpeechModelID identifies single-SKU ASR models whose published API
+// rate covers both streaming/real-time and synchronous/offline transcription.
+func isDualModeSpeechModelID(sourceID, id string) bool {
+	l := strings.ToLower(id)
+	switch sourceID {
+	case "meta":
+		return true
+	case "assemblyai":
+		return strings.HasPrefix(l, "universal-3")
+	case "google-gemini":
+		return l == "chirp-3"
+	case "microsoft":
+		return strings.HasPrefix(l, "mai-transcribe-")
+	case "cartesia":
+		return l == "ink-2"
+	case "inworld":
+		return l == "inworld-stt-1"
+	case "rime":
+		return l == "rime-stt"
+	case "gradium":
+		return l == "gradium-stt"
+	case "revai":
+		return l == "reverb"
+	case "sarvam":
+		return l == "saaras-v4"
+	}
+	return false
 }
 
 // speechRecordPreference scores competing AA variants for the exact same catalog model
@@ -1385,7 +1536,7 @@ func (a *App) applySpeechBenchmarks(records []speechBenchmarkRecord, checkedAt s
 		return keys
 	}
 
-	matchCandidates := func(r speechBenchmarkRecord) []modelEntry {
+	matchCandidates := func(r speechBenchmarkRecord) ([]modelEntry, bool) {
 		keys := collectKeys(r)
 		if r.IntrinsicOnly {
 			pub := r.CreatorSourceID
@@ -1410,7 +1561,7 @@ func (a *App) applySpeechBenchmarks(records []speechBenchmarkRecord, checkedAt s
 				}
 				appendHits(intrinsicLookup[pub+"|"+r.ModelType+"|"+ck])
 			}
-			return hits
+			return hits, false
 		}
 
 		// 1. Check explicit alias map first (mode-scoped before generic)
@@ -1418,23 +1569,23 @@ func (a *App) applySpeechBenchmarks(records []speechBenchmarkRecord, checkedAt s
 			if r.Mode != "" {
 				if targetOID, ok := speechBenchmarkAliasMap[r.HostSourceID+"|"+r.ModelType+"|"+r.Mode+"|"+ck]; ok {
 					if hits := idLookup[r.HostSourceID+"|"+r.ModelType+"|"+strings.ToLower(targetOID)]; len(hits) > 0 {
-						return hits
+						return hits, true
 					}
 				}
 			}
 			if targetOID, ok := speechBenchmarkAliasMap[r.HostSourceID+"|"+r.ModelType+"|"+ck]; ok {
 				if hits := idLookup[r.HostSourceID+"|"+r.ModelType+"|"+strings.ToLower(targetOID)]; len(hits) > 0 {
-					return hits
+					return hits, false
 				}
 			}
 		}
 		// 2. Check exact canonical key match within same (source_id, model_type)
 		for _, ck := range keys {
 			if hits := exactLookup[r.HostSourceID+"|"+r.ModelType+"|"+ck]; len(hits) > 0 {
-				return hits
+				return hits, false
 			}
 		}
-		return nil
+		return nil, false
 	}
 
 	// Derive model-intrinsic-only (Elo / offline WER, strictly NO latency) copies of AA records
@@ -1477,23 +1628,24 @@ func (a *App) applySpeechBenchmarks(records []speechBenchmarkRecord, checkedAt s
 
 	matchedRecords := 0
 	for _, r := range expandedRecords {
-		hits := matchCandidates(r)
+		hits, modeScoped := matchCandidates(r)
 		if len(hits) == 0 {
 			continue
 		}
-		// For ASR, enforce streaming vs offline alignment unless there is only 1 SKU
-		// (like meta/muse-voice-transcribe-1.0) or explicit alias match.
+		// For ASR, enforce streaming vs offline alignment unless the model is a
+		// dual-mode single SKU or matched a mode-scoped explicit alias.
 		var filtered []modelEntry
 		for _, h := range hits {
 			// Derived AA intrinsic copies only apply to channel models (official models already get full host-matched AA rows).
 			if r.BenchmarkSource == "artificial-analysis" && r.IntrinsicOnly && h.basis != "channel" {
 				continue
 			}
-			if r.ModelType == "asr" && r.Mode != "" {
-				if r.Mode == "streaming" && !h.streaming && r.HostSourceID != "meta" && !strings.HasPrefix(strings.ToLower(h.official), "universal-3") {
+			if r.ModelType == "asr" && r.Mode != "" && !modeScoped {
+				dualMode := isDualModeSpeechModelID(h.sourceID, h.official)
+				if r.Mode == "streaming" && !h.streaming && !dualMode {
 					continue
 				}
-				if r.Mode == "offline" && h.streaming && h.official != "fun-asr-realtime" {
+				if r.Mode == "offline" && h.streaming && !dualMode && h.official != "fun-asr-realtime" {
 					continue
 				}
 			}

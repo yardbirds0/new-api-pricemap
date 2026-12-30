@@ -66,6 +66,14 @@ func mapAAProviderHostToSourceID(hostSlug string) string {
 		return "nebius-token-factory"
 	case "sambanova":
 		return "sambanova"
+	case "cerebras":
+		return "cerebras"
+	case "parasail":
+		return "parasail"
+	case "friendli", "friendli-ai":
+		return "friendli"
+	case "cloudflare", "cloudflare-workers-ai":
+		return "cloudflare-workers-ai"
 	// First-party official hosts
 	case "openai":
 		return "openai"
@@ -73,6 +81,14 @@ func mapAAProviderHostToSourceID(hostSlug string) string {
 		return "anthropic"
 	case "google", "google-ai-studio", "google-gemini":
 		return "google-gemini"
+	case "microsoft", "microsoft-ai", "azure":
+		return "microsoft"
+	case "sarvam":
+		return "sarvam"
+	case "reka", "reka-ai":
+		return "reka"
+	case "mixedbread":
+		return "mixedbread"
 	case "deepseek":
 		return "deepseek"
 	case "xai":
@@ -713,6 +729,28 @@ func (a *App) syncOpenRouterTelemetryWithBaseURL(ctx context.Context, baseURL, a
 	if err != nil {
 		return Object{"status": "error", "error": err.Error()}
 	}
+	prices, _ := a.store.List("prices")
+	orHasPrice := map[string]bool{}
+	orHasFreshPrice := map[string]bool{}
+	for _, p := range prices {
+		if str(p.Data, "source_id") != "openrouter" {
+			continue
+		}
+		mid := strings.TrimSpace(str(p.Data, "model_id"))
+		if mid == "" {
+			continue
+		}
+		orHasPrice[mid] = true
+		if !boolean(p.Data, "stale") {
+			orHasFreshPrice[mid] = true
+		}
+	}
+	isStaleOpenRouter := func(m Resource) bool {
+		if boolean(m.Data, "stale") {
+			return true
+		}
+		return orHasPrice[m.ID] && !orHasFreshPrice[m.ID]
+	}
 
 	hasAAPerf := func(m Resource) bool {
 		profs := object(m.Data, "capability_profiles")
@@ -730,6 +768,9 @@ func (a *App) syncOpenRouterTelemetryWithBaseURL(ctx context.Context, baseURL, a
 	orChannelBySlug := map[string][]Resource{}
 	for _, m := range models {
 		if str(m.Data, "source_id") != "openrouter" {
+			continue
+		}
+		if boolean(m.Data, "legacy") || strings.EqualFold(str(m.Data, "status"), "legacy") || isStaleOpenRouter(m) {
 			continue
 		}
 		oid := strings.TrimSpace(str(m.Data, "official_id"))
@@ -800,6 +841,9 @@ func (a *App) syncOpenRouterTelemetryWithBaseURL(ctx context.Context, baseURL, a
 			continue
 		}
 		if sid == "openrouter" {
+			if isStaleOpenRouter(m) {
+				continue
+			}
 			if strings.Contains(oid, "/") && !strings.HasSuffix(oid, ":free") {
 				addTarget(oid, 3, m)
 			}

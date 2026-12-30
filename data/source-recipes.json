@@ -2,7 +2,7 @@
   "schema_version": "1",
   "checked_on": "2026-11-19",
   "kind": "runtime_source_recipes",
-  "source_count": 45,
+  "source_count": 61,
   "public_github_repository": null,
   "shared_vs_local": "Maintainer GitHub baseline; users and their agents modify local data/recipes only.",
   "sources": [
@@ -233,7 +233,9 @@
       },
       "pricing": {
         "urls": [
-          "https://aistudio.google.com/docs/pricing.md"
+          "https://aistudio.google.com/docs/pricing.md",
+          "https://cloud.google.com/speech-to-text/pricing?hl=en",
+          "https://cloud.google.com/text-to-speech/pricing?hl=en"
         ],
         "retrieval": "http_get",
         "format": "markdown_or_html",
@@ -2334,7 +2336,9 @@
       },
       "pricing": {
         "urls": [
-          "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json"
+          "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json",
+          "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonPolly/current/us-east-1/index.json",
+          "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/transcribe/current/us-east-1/index.json"
         ],
         "retrieval": "http_get",
         "format": "json",
@@ -3316,6 +3320,393 @@
         "units": "USD / 1M tokens (LLM), USD / hour (ASR), USD / 1M chars (TTS)"
       },
       "publisher_id": "groq",
+      "enabled": true,
+      "collector_implemented": true,
+      "targets": []
+    },
+    {
+      "id": "microsoft",
+      "name": "Microsoft / MAI & Azure Speech",
+      "identity": {
+        "urls": [
+          "https://azure.microsoft.com/en-us/pricing/details/cognitive-services/speech-services/",
+          "https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/microsoft/"
+        ],
+        "retrieval": "http_get",
+        "format": "html_or_json"
+      },
+      "pricing": {
+        "urls": [
+          "https://azure.microsoft.com/en-us/pricing/details/cognitive-services/speech-services/",
+          "https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/microsoft/",
+          "https://prices.azure.com/api/retail/prices?$filter=productName%20eq%20'MAI%20Models'%20and%20armRegionName%20eq%20'eastus'"
+        ],
+        "retrieval": "http_get",
+        "format": "html_or_json",
+        "availability": "verified_content",
+        "units": "USD / 1M tokens (LLM), USD / hour (ASR), USD / 1M chars (TTS)"
+      },
+      "publisher_id": "microsoft",
+      "enabled": true,
+      "collector_implemented": true,
+      "targets": []
+    },
+    {
+      "id": "cartesia",
+      "name": "Cartesia",
+      "identity": {
+        "urls": [
+          "https://www.cartesia.ai/pricing"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown"
+      },
+      "pricing": {
+        "urls": [
+          "https://www.cartesia.ai/pricing"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown",
+        "availability": "verified_content",
+        "units": "USD / 1M chars (TTS), USD / hour (ASR)"
+      },
+      "publisher_id": "cartesia",
+      "enabled": true,
+      "collector_implemented": true,
+      "targets": []
+    },
+    {
+      "id": "speechmatics",
+      "name": "Speechmatics",
+      "identity": {
+        "urls": [
+          "https://www.speechmatics.com/pricing"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown"
+      },
+      "pricing": {
+        "urls": [
+          "https://www.speechmatics.com/pricing"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown",
+        "availability": "verified_content",
+        "units": "USD / hour (ASR)"
+      },
+      "publisher_id": "speechmatics",
+      "enabled": true,
+      "collector_implemented": true,
+      "targets": []
+    },
+    {
+      "id": "gladia",
+      "name": "Gladia",
+      "identity": {
+        "urls": [
+          "https://www.gladia.io/pricing"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown"
+      },
+      "pricing": {
+        "urls": [
+          "https://www.gladia.io/pricing"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown",
+        "availability": "verified_content",
+        "units": "EUR / hour (ASR)"
+      },
+      "publisher_id": "gladia",
+      "enabled": true,
+      "collector_implemented": true,
+      "targets": []
+    },
+    {
+      "id": "inworld",
+      "name": "Inworld AI",
+      "identity": {
+        "urls": [
+          "https://inworld.ai/pricing"
+        ],
+        "retrieval": "http_get",
+        "format": "html"
+      },
+      "pricing": {
+        "urls": [
+          "https://inworld.ai/pricing"
+        ],
+        "retrieval": "http_get",
+        "format": "html",
+        "availability": "verified_content",
+        "units": "USD / 1M chars (TTS), USD / hour (ASR)"
+      },
+      "publisher_id": "inworld",
+      "enabled": true,
+      "collector_implemented": true,
+      "targets": []
+    },
+    {
+      "id": "soniox",
+      "name": "Soniox",
+      "identity": {
+        "urls": [
+          "https://soniox.com/pricing"
+        ],
+        "retrieval": "http_get",
+        "format": "html"
+      },
+      "pricing": {
+        "urls": [
+          "https://soniox.com/pricing"
+        ],
+        "retrieval": "http_get",
+        "format": "html",
+        "availability": "verified_content",
+        "units": "USD / hour (ASR), USD / 1M tokens (TTS)"
+      },
+      "publisher_id": "soniox",
+      "enabled": true,
+      "collector_implemented": true,
+      "targets": []
+    },
+    {
+      "id": "rime",
+      "name": "Rime",
+      "identity": {
+        "urls": [
+          "https://rime.ai/pricing"
+        ],
+        "retrieval": "http_get",
+        "format": "html"
+      },
+      "pricing": {
+        "urls": [
+          "https://rime.ai/pricing"
+        ],
+        "retrieval": "http_get",
+        "format": "html",
+        "availability": "verified_content",
+        "units": "USD / minute (TTS, ASR)"
+      },
+      "publisher_id": "rime",
+      "enabled": true,
+      "collector_implemented": true,
+      "targets": []
+    },
+    {
+      "id": "gradium",
+      "name": "Gradium",
+      "identity": {
+        "urls": [
+          "https://gradium.ai/pricing"
+        ],
+        "retrieval": "http_get",
+        "format": "html"
+      },
+      "pricing": {
+        "urls": [
+          "https://gradium.ai/pricing"
+        ],
+        "retrieval": "http_get",
+        "format": "html",
+        "availability": "verified_content",
+        "units": "USD / 1M chars (TTS), USD / hour (ASR)"
+      },
+      "publisher_id": "gradium",
+      "enabled": true,
+      "collector_implemented": true,
+      "targets": []
+    },
+    {
+      "id": "smallest",
+      "name": "Smallest.ai",
+      "identity": {
+        "urls": [
+          "https://smallest.ai/pricing"
+        ],
+        "retrieval": "http_get",
+        "format": "html"
+      },
+      "pricing": {
+        "urls": [
+          "https://smallest.ai/pricing"
+        ],
+        "retrieval": "http_get",
+        "format": "html",
+        "availability": "verified_content",
+        "units": "USD / minute (ASR), USD / 10K chars (TTS)"
+      },
+      "publisher_id": "smallest",
+      "enabled": true,
+      "collector_implemented": true,
+      "targets": []
+    },
+    {
+      "id": "revai",
+      "name": "Rev AI",
+      "identity": {
+        "urls": [
+          "https://www.rev.ai/pricing"
+        ],
+        "retrieval": "http_get",
+        "format": "html"
+      },
+      "pricing": {
+        "urls": [
+          "https://www.rev.ai/pricing"
+        ],
+        "retrieval": "http_get",
+        "format": "html",
+        "availability": "verified_content",
+        "units": "USD / hour or minute (ASR)"
+      },
+      "publisher_id": "revai",
+      "enabled": true,
+      "collector_implemented": true,
+      "targets": []
+    },
+    {
+      "id": "boson",
+      "name": "Boson AI",
+      "identity": {
+        "urls": [
+          "https://www.boson.ai/pricing"
+        ],
+        "retrieval": "http_get",
+        "format": "html"
+      },
+      "pricing": {
+        "urls": [
+          "https://www.boson.ai/pricing"
+        ],
+        "retrieval": "http_get",
+        "format": "html",
+        "availability": "verified_content",
+        "units": "USD / 1K chars (TTS), USD / 1M tokens (LLM)"
+      },
+      "publisher_id": "boson",
+      "enabled": true,
+      "collector_implemented": true,
+      "targets": []
+    },
+    {
+      "id": "sarvam",
+      "name": "Sarvam AI",
+      "identity": {
+        "urls": [
+          "https://www.sarvam.ai/api-pricing"
+        ],
+        "retrieval": "http_get",
+        "format": "html"
+      },
+      "pricing": {
+        "urls": [
+          "https://www.sarvam.ai/api-pricing"
+        ],
+        "retrieval": "http_get",
+        "format": "html",
+        "availability": "verified_content",
+        "units": "INR / 1K chars (TTS), INR / minute (ASR)"
+      },
+      "publisher_id": "sarvam",
+      "enabled": true,
+      "collector_implemented": true,
+      "targets": []
+    },
+    {
+      "id": "cerebras",
+      "name": "Cerebras",
+      "identity": {
+        "urls": [
+          "https://inference-docs.cerebras.ai/models/overview.md"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown"
+      },
+      "pricing": {
+        "urls": [
+          "https://inference-docs.cerebras.ai/models/overview.md"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown",
+        "availability": "verified_content",
+        "units": "USD / 1M tokens"
+      },
+      "publisher_id": "cerebras",
+      "enabled": true,
+      "collector_implemented": true,
+      "targets": []
+    },
+    {
+      "id": "cloudflare-workers-ai",
+      "name": "Cloudflare Workers AI",
+      "identity": {
+        "urls": [
+          "https://developers.cloudflare.com/workers-ai/platform/pricing/index.md"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown"
+      },
+      "pricing": {
+        "urls": [
+          "https://developers.cloudflare.com/workers-ai/platform/pricing/index.md"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown",
+        "availability": "verified_content",
+        "units": "USD / 1M tokens (LLM/Embed), USD / min or 1K chars (Audio)"
+      },
+      "publisher_id": "cloudflare-workers-ai",
+      "enabled": true,
+      "collector_implemented": true,
+      "targets": []
+    },
+    {
+      "id": "parasail",
+      "name": "Parasail",
+      "identity": {
+        "urls": [
+          "https://www.parasail.io/pricing"
+        ],
+        "retrieval": "http_get",
+        "format": "html"
+      },
+      "pricing": {
+        "urls": [
+          "https://www.parasail.io/pricing"
+        ],
+        "retrieval": "http_get",
+        "format": "html",
+        "availability": "verified_content",
+        "units": "USD / 1M tokens"
+      },
+      "publisher_id": "parasail",
+      "enabled": true,
+      "collector_implemented": true,
+      "targets": []
+    },
+    {
+      "id": "mixedbread",
+      "name": "Mixedbread",
+      "identity": {
+        "urls": [
+          "https://www.mixedbread.com/pricing"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown"
+      },
+      "pricing": {
+        "urls": [
+          "https://www.mixedbread.com/pricing"
+        ],
+        "retrieval": "http_get",
+        "format": "markdown",
+        "availability": "verified_content",
+        "units": "USD / 1M tokens"
+      },
+      "publisher_id": "mixedbread",
       "enabled": true,
       "collector_implemented": true,
       "targets": []

@@ -45,6 +45,12 @@ type ReleaseDateProvider interface {
 	ParseReleaseDates(body string, url string) (map[string]string, error)
 }
 
+// LinkDiscoverer is optionally implemented by providers whose pricing index page
+// links out to per-model pricing documents on allowed hosts.
+type LinkDiscoverer interface {
+	DiscoverPricingURLs(body string, url string) []string
+}
+
 var (
 	registryMu sync.RWMutex
 	registry   = map[string]Provider{}

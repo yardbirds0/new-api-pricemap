@@ -198,8 +198,16 @@ func (a *App) fetchSourceEvidence(ctx context.Context, source Resource, raw stri
 		}
 		req.Header.Set("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36")
 		hostLower := strings.ToLower(req.URL.Host)
+		pricingFmt := strings.ToLower(strings.TrimSpace(str(object(source.Data, "pricing"), "format")))
 		if !strings.Contains(hostLower, "tencent.com") {
-			if strings.Contains(hostLower, "elevenlabs.io") || strings.Contains(hostLower, "deepgram.com") || strings.Contains(hostLower, "assemblyai.com") {
+			if pricingFmt == "markdown" ||
+				strings.Contains(hostLower, "elevenlabs.io") ||
+				strings.Contains(hostLower, "deepgram.com") ||
+				strings.Contains(hostLower, "assemblyai.com") ||
+				strings.Contains(hostLower, "cartesia.ai") ||
+				strings.Contains(hostLower, "gladia.io") ||
+				strings.Contains(hostLower, "mixedbread.com") ||
+				strings.Contains(hostLower, "speechmatics.com") {
 				req.Header.Set("Accept", "text/markdown,text/html;q=0.9,*/*;q=0.8")
 			} else {
 				req.Header.Set("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8")
@@ -426,11 +434,24 @@ func (a *App) refreshLegacySource(ctx context.Context, job string, source Resour
 		_, _ = a.store.Event(job, "source.fetched", ev)
 
 		// 1. Registered dedicated provider collector
-		if _, isRegistered := collectors.Get(source.ID); isRegistered && !overridePriceParser {
+		if prov, isRegistered := collectors.Get(source.ID); isRegistered && !overridePriceParser {
+			discoveredLinks := 0
+			if ld, ok := prov.(collectors.LinkDiscoverer); ok {
+				for _, nextURL := range ld.DiscoverPricingURLs(body, raw) {
+					nextURL = strings.TrimSpace(nextURL)
+					if nextURL != "" && !visited[nextURL] && allowedSourceURL(source.Data, nextURL) {
+						urls = append(urls, nextURL)
+						discoveredLinks++
+					}
+				}
+			}
 			n, pe := a.parseDocumentPrices(source, ev, body, seenDocModels)
 			normalized += n
 			if pe != nil {
-				errors = append(errors, pe.Error())
+				// Index pages that successfully discovered child model pricing URLs do not need direct models.
+				if discoveredLinks == 0 {
+					errors = append(errors, pe.Error())
+				}
 			} else if source.ID == "openrouter" && n > 0 {
 				_, _ = a.enrichCapabilitiesFromOpenRouterBody(body, raw, str(ev, "id"))
 				_ = a.reconcileOpenRouterStandardEndpoints(ctx, source, raw, nil)
