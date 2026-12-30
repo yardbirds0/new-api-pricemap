@@ -28,7 +28,6 @@ func (p *MicrosoftProvider) DefaultURLs() []string {
 	return []string{
 		"https://azure.microsoft.com/en-us/pricing/details/cognitive-services/speech-services/",
 		"https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/microsoft/",
-		"https://prices.azure.com/api/retail/prices?$filter=productName%20eq%20'MAI%20Models'%20and%20armRegionName%20eq%20'eastus'",
 	}
 }
 

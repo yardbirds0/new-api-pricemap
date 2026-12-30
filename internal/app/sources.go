@@ -13,6 +13,7 @@ import (
 	"net/http"
 	"net/url"
 	"regexp"
+	"strconv"
 	"strings"
 	"time"
 
@@ -91,11 +92,13 @@ func sourceURLs(d Object) []string {
 	out := []string{}
 	seen := map[string]bool{}
 	for _, kind := range []string{"identity", "pricing", "release_dates"} {
-		for _, x := range array(object(d, kind), "urls") {
-			s, _ := x.(string)
-			if s != "" && !seen[s] {
-				out = append(out, s)
-				seen[s] = true
+		for _, field := range []string{"urls", "optional_urls"} {
+			for _, x := range array(object(d, kind), field) {
+				s, _ := x.(string)
+				if s != "" && !seen[s] {
+					out = append(out, s)
+					seen[s] = true
+				}
 			}
 		}
 	}
@@ -200,7 +203,9 @@ func (a *App) fetchSourceEvidence(ctx context.Context, source Resource, raw stri
 		hostLower := strings.ToLower(req.URL.Host)
 		pricingFmt := strings.ToLower(strings.TrimSpace(str(object(source.Data, "pricing"), "format")))
 		if !strings.Contains(hostLower, "tencent.com") {
-			if pricingFmt == "markdown" ||
+			if strings.Contains(hostLower, "prices.azure.com") {
+				req.Header.Set("Accept", "application/json")
+			} else if pricingFmt == "markdown" ||
 				strings.Contains(hostLower, "elevenlabs.io") ||
 				strings.Contains(hostLower, "deepgram.com") ||
 				strings.Contains(hostLower, "assemblyai.com") ||
@@ -250,18 +255,35 @@ func (a *App) fetchSourceEvidence(ctx context.Context, source Resource, raw stri
 			return nil, e
 		}
 		resp, reqErr = client.Do(req)
-		if reqErr == nil && (resp.StatusCode == 502 || resp.StatusCode == 503 || resp.StatusCode == 504) && attempt == 0 {
+		if reqErr == nil && (resp.StatusCode == 429 || resp.StatusCode == 502 || resp.StatusCode == 503 || resp.StatusCode == 504) && attempt == 0 {
 			if wait, ok := canRetryFetch(ctx, raw); ok {
-				_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, 4096))
-				resp.Body.Close()
-				timer := time.NewTimer(wait)
-				select {
-				case <-ctx.Done():
-					timer.Stop()
-					return nil, ctx.Err()
-				case <-timer.C:
+				skipRetry := false
+				if resp.StatusCode == 429 {
+					for _, hdr := range []string{"Retry-After", "x-ms-ratelimit-retailPrices-retry-after"} {
+						if ra := strings.TrimSpace(resp.Header.Get(hdr)); ra != "" {
+							if sec, sErr := strconv.Atoi(ra); sErr == nil {
+								if sec > 10 {
+									skipRetry = true
+								} else if sec > 0 {
+									wait = time.Duration(sec) * time.Second
+								}
+							}
+							break
+						}
+					}
 				}
-				continue
+				if !skipRetry {
+					_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, 4096))
+					resp.Body.Close()
+					timer := time.NewTimer(wait)
+					select {
+					case <-ctx.Done():
+						timer.Stop()
+						return nil, ctx.Err()
+					case <-timer.C:
+					}
+					continue
+				}
 			}
 		}
 		if reqErr != nil && attempt == 0 && isRetryableFetchError(ctx, reqErr) {
@@ -498,6 +520,44 @@ func (a *App) refreshLegacySource(ctx context.Context, job string, source Resour
 				errors = append(errors, pe.Error())
 			} else {
 				normalized += n
+			}
+		}
+	}
+
+	// Best-effort supplemental pricing URLs (e.g. rate-limited REST feeds like prices.azure.com).
+	// Parsed normally when reachable; rate-limit / transient errors are recorded in events without
+	// degrading a healthy primary scrape to partial_failure.
+	if full {
+		for _, optRaw := range stringsFromField(object(source.Data, "pricing"), "optional_urls") {
+			optRaw = strings.TrimSpace(optRaw)
+			if optRaw == "" || visited[optRaw] || !allowedSourceURL(source.Data, optRaw) {
+				continue
+			}
+			visited[optRaw] = true
+			if ctx.Err() != nil {
+				return nil, ctx.Err()
+			}
+			ev, fe := a.fetchEvidence(ctx, source, optRaw)
+			if fe != nil {
+				_, _ = a.store.Event(job, "source.optional_fetch.skipped", Object{"url": optRaw, "role": "pricing_optional", "error": fe.Error()})
+				if normalized == 0 {
+					errors = append(errors, fe.Error())
+				}
+				continue
+			}
+			body := str(ev, "body")
+			delete(ev, "body")
+			ev["role"] = "pricing_optional"
+			fetchedBodies[optRaw] = body
+			fetchedEvByURL[optRaw] = ev
+			evidence = append(evidence, ev)
+			_, _ = a.store.Event(job, "source.fetched", ev)
+			if _, isRegistered := collectors.Get(source.ID); isRegistered && !overridePriceParser {
+				n, pe := a.parseDocumentPrices(source, ev, body, seenDocModels)
+				normalized += n
+				if pe != nil {
+					_, _ = a.store.Event(job, "source.optional_parse.skipped", Object{"url": optRaw, "role": "pricing_optional", "error": pe.Error()})
+				}
 			}
 		}
 	}

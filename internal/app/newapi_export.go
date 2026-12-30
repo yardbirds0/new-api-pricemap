@@ -2042,6 +2042,19 @@ func writeCloudflarePagesFiles(outDir string) error {
 /site/icons/*
   Cache-Control: public, max-age=86400
 
+/favicon.svg
+  Content-Type: image/svg+xml; charset=utf-8
+  Cache-Control: public, max-age=86400
+
+/favicon.ico
+  Cache-Control: public, max-age=86400
+
+/favicon-32x32.png
+  Cache-Control: public, max-age=86400
+
+/apple-touch-icon.png
+  Cache-Control: public, max-age=86400
+
 /site/*
   Cache-Control: public, max-age=300
 
@@ -2223,6 +2236,8 @@ export async function onRequest(context) {
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
   <title>404 Not Found · PriceMap</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1" />
+  <link rel="shortcut icon" href="/favicon.ico?v=1" />
   <style>
     body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #f2f4f7; color: #0f172a; display: grid; place-items: center; min-height: 100vh; }
     main { background: #fff; border: 1px solid #dce3ee; border-radius: 8px; padding: 28px 32px; max-width: 440px; }
@@ -2260,6 +2275,14 @@ export async function onRequest(context) {
 		rel = strings.TrimPrefix(rel, "/")
 		if rel == "" || rel == "site/index.html" {
 			return nil
+		}
+		if strings.HasPrefix(rel, "site/favicon") || rel == "site/apple-touch-icon.png" {
+			raw, err := pagesAssetsFS.ReadFile(p)
+			if err != nil {
+				return err
+			}
+			base := strings.TrimPrefix(rel, "site/")
+			return os.WriteFile(filepath.Join(outDir, base), raw, 0o644)
 		}
 		dst := filepath.Join(outDir, filepath.FromSlash(rel))
 		if d.IsDir() {

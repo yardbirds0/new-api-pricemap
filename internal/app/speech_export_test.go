@@ -1,7 +1,10 @@
 package app
 
 import (
+	"context"
 	"encoding/json"
+	"net/http"
+	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"strings"
@@ -326,6 +329,101 @@ func TestSpeechModelsOpenDataAndExcludedFromNewAPI(t *testing.T) {
 		if !strings.Contains(mwJS, ep) {
 			t.Errorf("functions/_middleware.js missing %s in classifyFeed", ep)
 		}
+	}
+
+	// Verify project favicons are emitted at site root and linked from index.html, stats/index.html, and 404.html
+	for _, iconFile := range []string{"favicon.svg", "favicon.ico", "favicon-32x32.png", "apple-touch-icon.png"} {
+		info, sErr := os.Stat(filepath.Join(outDir, iconFile))
+		if sErr != nil || info.Size() == 0 {
+			t.Fatalf("missing or empty root favicon %s: %v", iconFile, sErr)
+		}
+	}
+	if !strings.Contains(idxHTML, `href="./favicon.svg?v=1"`) || !strings.Contains(idxHTML, `href="./favicon.ico?v=1"`) {
+		t.Errorf("index.html missing project favicon links")
+	}
+	statsRaw, err := os.ReadFile(filepath.Join(outDir, "stats", "index.html"))
+	if err != nil {
+		t.Fatalf("read stats/index.html: %v", err)
+	}
+	if !strings.Contains(string(statsRaw), `href="../favicon.svg?v=1"`) || !strings.Contains(string(statsRaw), `href="../favicon.ico?v=1"`) {
+		t.Errorf("stats/index.html missing project favicon links")
+	}
+	nfRaw, err := os.ReadFile(filepath.Join(outDir, "404.html"))
+	if err != nil {
+		t.Fatalf("read 404.html: %v", err)
+	}
+	if !strings.Contains(string(nfRaw), `href="/favicon.svg?v=1"`) {
+		t.Errorf("404.html missing project favicon link")
+	}
+}
+
+func TestOptionalPricingURL429DoesNotCausePartialFailure(t *testing.T) {
+	optStatus := http.StatusTooManyRequests
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch {
+		case strings.Contains(r.URL.Path, "speech-services"):
+			w.Header().Set("Content-Type", "text/html")
+			_, _ = w.Write([]byte(`<table><tr><th>Category</th><th>Feature</th><th>Price</th></tr><tr><td>Speech to Text</td><td>Standard Transcription</td><td>MAI Transcribe-2: $0.10 per hour</td></tr></table>`))
+		case strings.Contains(r.URL.Path, "retail"):
+			if optStatus == http.StatusTooManyRequests {
+				w.Header().Set("x-ms-ratelimit-retailPrices-retry-after", "60")
+				w.WriteHeader(http.StatusTooManyRequests)
+				return
+			}
+			w.Header().Set("Content-Type", "application/json")
+			_, _ = w.Write([]byte(`{"Items":[{"productName":"MAI Models","skuName":"MAI-Code-2-Flash Inp Glbl Tokens","retailPrice":0.05,"unitOfMeasure":"1M","type":"Consumption","currencyCode":"USD"},{"productName":"MAI Models","skuName":"MAI-Code-2-Flash Opt Glbl Tokens","retailPrice":0.25,"unitOfMeasure":"1M","type":"Consumption","currencyCode":"USD"}]}`))
+		default:
+			w.WriteHeader(http.StatusNotFound)
+		}
+	}))
+	defer srv.Close()
+
+	a, err := New(Config{DataDir: t.TempDir()})
+	if err != nil {
+		t.Fatalf("New app: %v", err)
+	}
+	defer a.Close()
+
+	_, err = a.store.Put("sources", "microsoft", Object{
+		"id":           "microsoft",
+		"name":         "Microsoft / MAI & Azure Speech",
+		"publisher_id": "microsoft",
+		"enabled":      true,
+		"pricing": Object{
+			"urls":          []any{srv.URL + "/speech-services/"},
+			"optional_urls": []any{srv.URL + "/retail/prices"},
+		},
+	}, 0)
+	if err != nil {
+		t.Fatalf("put microsoft source: %v", err)
+	}
+
+	// 1. Optional URL returns 429 -> primary succeeds cleanly with ZERO errors (no partial_failure)
+	res, err := a.refreshSource(context.Background(), "job-opt-429", "microsoft")
+	if err != nil {
+		t.Fatalf("refreshSource with 429 optional URL failed: %v", err)
+	}
+	resObj, _ := res.(Object)
+	if errs := stringsFromField(resObj, "errors"); len(errs) != 0 {
+		t.Fatalf("expected 0 errors when optional_urls returns 429, got %v", errs)
+	}
+	src, _ := a.store.Get("sources", "microsoft")
+	if str(src.Data, "status") != "normalized" {
+		t.Fatalf("expected source status=normalized, got %q", str(src.Data, "status"))
+	}
+
+	// 2. Optional URL returns 200 -> extra retail models are parsed normally
+	optStatus = http.StatusOK
+	res2, err := a.refreshSource(context.Background(), "job-opt-200", "microsoft")
+	if err != nil {
+		t.Fatalf("refreshSource with 200 optional URL failed: %v", err)
+	}
+	res2Obj, _ := res2.(Object)
+	if errs := stringsFromField(res2Obj, "errors"); len(errs) != 0 {
+		t.Fatalf("expected 0 errors on 200 optional URL, got %v", errs)
+	}
+	if _, err := a.store.Get("models", hash(Object{"publisher": "microsoft", "official_id": "mai-code-2-flash"})); err != nil {
+		t.Fatalf("expected optional URL model mai-code-2-flash to be saved: %v", err)
 	}
 }
 
