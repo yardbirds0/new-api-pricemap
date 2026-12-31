@@ -3,10 +3,10 @@
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.6822",
+    "rate": "6.6754",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-30T04:38:12Z",
+  "generated_at": "2026-12-31T00:33:57Z",
   "models": [
     {
       "basis": "official",
@@ -17,7 +17,7 @@
       "pricing": {
         "currency": "USD",
         "input": "39.2",
-        "observed_at": "2026-12-30T04:37:22.589899979Z",
+        "observed_at": "2026-12-31T00:33:14.759743484Z",
         "per_1m_chars": "39.2",
         "unit": "per_1m_chars",
         "usd": {
@@ -36,24 +36,24 @@
           "latency_type": "non-streaming",
           "ttfa_ms": 286
         },
-        "chars_per_second": 202.7,
-        "checked_at": "2026-12-30T04:38:01.021253901Z",
+        "chars_per_second": 204.9,
+        "checked_at": "2026-12-31T00:33:42.535918053Z",
         "coval": {
           "coval_model": "cartesia/sonic-3.6",
           "sample_count": 48,
-          "ttfa_leading_silence_ms": 141.5,
-          "ttfa_ms": 287.4,
-          "ttfa_p90_ms": 355.6,
-          "ttfa_roundtrip_ms": 145.7,
+          "ttfa_leading_silence_ms": 141,
+          "ttfa_ms": 306.1,
+          "ttfa_p90_ms": 350.7,
+          "ttfa_roundtrip_ms": 168.5,
           "wer_percent": 1.32
         },
         "elo": 1299.4,
         "elo_ci_lower": 1288.4,
         "elo_ci_upper": 1310.4,
         "elo_source": "artificial-analysis",
-        "energy_onset_offset_ms": 135,
-        "first_audio_chunk_ms": 120.5,
-        "generation_time_seconds": 12.79,
+        "energy_onset_offset_ms": 133.5,
+        "first_audio_chunk_ms": 119.8,
+        "generation_time_seconds": 12.85,
         "latency_source": "artificial-analysis",
         "progressive_audio": true,
         "sample_count": 72,
@@ -63,7 +63,7 @@
           "coval",
           "cekura"
         ],
-        "ttfa_ms": 281,
+        "ttfa_ms": 266.7,
         "ttfa_p90_ms": 358.4,
         "wer_percent": 1.32,
         "wer_source": "coval"
@@ -78,7 +78,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.4234",
-        "observed_at": "2026-12-30T04:37:22.590320096Z",
+        "observed_at": "2026-12-31T00:33:14.76038025Z",
         "per_hour": "0.4234",
         "unit": "per_hour",
         "usd": {
@@ -97,15 +97,15 @@
           "pipecat_wer_percent": 2.1,
           "streaming_wer_percent": 2.6
         },
-        "checked_at": "2026-12-30T04:38:01.021253901Z",
+        "checked_at": "2026-12-31T00:33:42.535918053Z",
         "coval": {
           "coval_model": "cartesia/ink-2",
-          "final_latency_ms": 121.7,
-          "final_latency_p90_ms": 142.7,
+          "final_latency_ms": 120,
+          "final_latency_p90_ms": 132.1,
           "mode": "streaming",
           "sample_count": 48,
           "streaming_wer_percent": 3.39,
-          "ttfp_ms": 1620.8
+          "ttfp_ms": 1619.5
         },
         "final_latency_ms": 135.7,
         "latency_source": "artificial-analysis",

@@ -3,10 +3,10 @@
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.6822",
+    "rate": "6.6754",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-30T04:38:12Z",
+  "generated_at": "2026-12-31T00:33:57Z",
   "models": [
     {
       "basis": "official",
@@ -17,7 +17,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2026-12-30T04:37:06.184272049Z",
+        "observed_at": "2026-12-31T00:33:03.950197838Z",
         "per_hour": "0.1",
         "unit": "per_hour",
         "usd": {
@@ -30,14 +30,14 @@
       "source_id": "soniox",
       "speech_performance": {
         "aa_name": "Soniox v6 Async",
-        "checked_at": "2026-12-30T04:38:01.021253901Z",
+        "checked_at": "2026-12-31T00:33:42.535918053Z",
         "latency_source": "artificial-analysis",
         "mode": "offline",
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis"
         ],
-        "speed_factor": 61.5,
+        "speed_factor": 66.4,
         "wer_percent": 2.86,
         "wer_source": "artificial-analysis"
       }
@@ -51,7 +51,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.12",
-        "observed_at": "2026-12-30T04:37:06.206493894Z",
+        "observed_at": "2026-12-31T00:33:03.980008995Z",
         "per_hour": "0.12",
         "unit": "per_hour",
         "usd": {
@@ -64,15 +64,15 @@
       "source_id": "soniox",
       "speech_performance": {
         "aa_name": "Soniox v6 Real-Time",
-        "checked_at": "2026-12-30T04:38:01.021253901Z",
+        "checked_at": "2026-12-31T00:33:42.535918053Z",
         "coval": {
           "coval_model": "soniox/stt-rt-v6",
-          "final_latency_ms": 265.7,
-          "final_latency_p90_ms": 276.4,
+          "final_latency_ms": 265.5,
+          "final_latency_p90_ms": 274.9,
           "mode": "streaming",
           "sample_count": 48,
           "streaming_wer_percent": 3.32,
-          "ttfp_ms": 891
+          "ttfp_ms": 892.6
         },
         "final_latency_ms": 79.9,
         "latency_source": "artificial-analysis",
@@ -97,7 +97,7 @@
       "pricing": {
         "currency": "USD",
         "input": "4",
-        "observed_at": "2026-12-30T04:37:06.207777711Z",
+        "observed_at": "2026-12-31T00:33:04.003664267Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "4"
@@ -114,23 +114,23 @@
           "latency_type": "non-streaming",
           "ttfa_ms": 241
         },
-        "chars_per_second": 18.2,
-        "checked_at": "2026-12-30T04:38:01.021253901Z",
+        "chars_per_second": 18.3,
+        "checked_at": "2026-12-31T00:33:42.535918053Z",
         "coval": {
           "coval_model": "soniox/tts-rt-v2",
           "sample_count": 48,
-          "ttfa_leading_silence_ms": 75.5,
-          "ttfa_ms": 360.3,
-          "ttfa_p90_ms": 398.9,
-          "ttfa_roundtrip_ms": 285.3,
+          "ttfa_leading_silence_ms": 73.5,
+          "ttfa_ms": 349.3,
+          "ttfa_p90_ms": 378.8,
+          "ttfa_roundtrip_ms": 268.8,
           "wer_percent": 1.84
         },
         "elo": 1184.3,
         "elo_ci_lower": 1174.3,
         "elo_ci_upper": 1194.3,
         "elo_source": "artificial-analysis",
-        "energy_onset_offset_ms": 77,
-        "first_audio_chunk_ms": 219.9,
+        "energy_onset_offset_ms": 75,
+        "first_audio_chunk_ms": 220.7,
         "generation_time_seconds": 1.21,
         "latency_source": "artificial-analysis",
         "progressive_audio": true,
@@ -141,8 +141,8 @@
           "coval",
           "cekura"
         ],
-        "ttfa_ms": 300.4,
-        "ttfa_p90_ms": 336.6,
+        "ttfa_ms": 301.5,
+        "ttfa_p90_ms": 338,
         "wer_percent": 1.84,
         "wer_source": "coval"
       }

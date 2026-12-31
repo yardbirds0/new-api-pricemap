@@ -1,13 +1,45 @@
 {
-  "active_count": 12,
+  "active_count": 13,
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.6822",
+    "rate": "6.6754",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-30T04:38:12Z",
+  "generated_at": "2026-12-31T00:33:57Z",
   "models": [
+    {
+      "aliases": [
+        "tencent/DeepSeek-V4.1-Flash-1214-DSpine2-b8"
+      ],
+      "basis": "official",
+      "id": "DeepSeek-V4.1-Flash-1214-DSpine2-b8",
+      "legacy": false,
+      "pricing": {
+        "extended": {
+          "deployment": "open_weights",
+          "hf_likes": 28,
+          "hf_repo": "tencent/DeepSeek-V4.1-Flash-1214-DSpine2-b8",
+          "license": "apache-2.0",
+          "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+          "note_en": "Open weights · Free self-hosted / local (no official cloud API)",
+          "repo_url": "https://huggingface.co/tencent/DeepSeek-V4.1-Flash-1214-DSpine2-b8"
+        },
+        "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+        "observed_at": "2026-12-31T00:33:12.850372763Z",
+        "unit": "open_weights"
+      },
+      "publisher": "tencent-hunyuan",
+      "released_at": "2026-12-18",
+      "source_id": "tencent-hunyuan",
+      "source_registry": "huggingface-open",
+      "specs": {
+        "open_weights": true,
+        "sources": [
+          "open_weights"
+        ]
+      }
+    },
     {
       "basis": "official",
       "display_name": "Hy4.1 flash",
@@ -15,11 +47,11 @@
       "legacy": false,
       "performance": {
         "aa_slug": "tencent-hy4-flash",
-        "checked_at": "2026-12-30T04:38:01.240417651Z",
-        "first_answer_token_seconds": 49.64,
-        "first_token_seconds": 3.41,
+        "checked_at": "2026-12-31T00:33:42.757331162Z",
+        "first_answer_token_seconds": 49.07,
+        "first_token_seconds": 3.35,
         "methodology": "v3",
-        "output_tps": 125,
+        "output_tps": 123,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis",
@@ -30,13 +62,13 @@
         "cache_read": "0.02",
         "currency": "CNY",
         "input": "0.5",
-        "observed_at": "2026-12-30T04:37:08.737501009Z",
+        "observed_at": "2026-12-31T00:33:01.201609582Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.00299303",
-          "input": "0.074826",
-          "output": "0.299303"
+          "cache_read": "0.00299608",
+          "input": "0.074902",
+          "output": "0.299608"
         }
       },
       "publisher": "tencent-hunyuan",
@@ -71,11 +103,11 @@
       "legacy": false,
       "performance": {
         "aa_slug": "tencent-hy4",
-        "checked_at": "2026-12-30T04:38:01.240417651Z",
-        "first_answer_token_seconds": 70.35,
+        "checked_at": "2026-12-31T00:33:42.757331162Z",
+        "first_answer_token_seconds": 67.38,
         "first_token_seconds": 2.55,
         "methodology": "v3",
-        "output_tps": 93,
+        "output_tps": 92,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis",
@@ -86,13 +118,13 @@
         "cache_read": "0.3",
         "currency": "CNY",
         "input": "6",
-        "observed_at": "2026-12-30T04:37:08.871766863Z",
+        "observed_at": "2026-12-31T00:33:01.201958856Z",
         "output": "18",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.044895",
-          "input": "0.897908",
-          "output": "2.693724"
+          "cache_read": "0.044941",
+          "input": "0.898823",
+          "output": "2.696468"
         }
       },
       "publisher": "tencent-hunyuan",
@@ -134,9 +166,9 @@
         "stale": true,
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.044895",
-          "input": "0.897908",
-          "output": "2.693724"
+          "cache_read": "0.044941",
+          "input": "0.898823",
+          "output": "2.696468"
         }
       },
       "publisher": "tencent-hunyuan",
@@ -170,11 +202,11 @@
       "legacy": false,
       "performance": {
         "aa_slug": "hy3",
-        "checked_at": "2026-12-30T04:38:01.240417651Z",
-        "first_answer_token_seconds": 39.67,
-        "first_token_seconds": 4.53,
+        "checked_at": "2026-12-31T00:33:42.757331162Z",
+        "first_answer_token_seconds": 37.1,
+        "first_token_seconds": 4.5,
         "methodology": "v3",
-        "output_tps": 82,
+        "output_tps": 89,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis"
@@ -184,13 +216,13 @@
         "cache_read": "0.25",
         "currency": "CNY",
         "input": "1",
-        "observed_at": "2026-12-30T04:37:08.920864339Z",
+        "observed_at": "2026-12-31T00:33:01.202244585Z",
         "output": "4",
         "unit": "per_1m_tokens",
         "usd": {
-          "cache_read": "0.037413",
-          "input": "0.149651",
-          "output": "0.598605"
+          "cache_read": "0.037451",
+          "input": "0.149804",
+          "output": "0.599215"
         }
       },
       "publisher": "tencent-hunyuan",
@@ -224,12 +256,12 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.3",
-        "observed_at": "2026-12-30T04:37:08.952292934Z",
+        "observed_at": "2026-12-31T00:33:01.387032788Z",
         "output": "1.2",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.044895",
-          "output": "0.179582"
+          "input": "0.044941",
+          "output": "0.179765"
         }
       },
       "publisher": "tencent-hunyuan",
@@ -252,12 +284,12 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.5",
-        "observed_at": "2026-12-30T04:37:08.949297516Z",
+        "observed_at": "2026-12-31T00:33:01.283211271Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.074826",
-          "output": "0.299303"
+          "input": "0.074902",
+          "output": "0.299608"
         }
       },
       "publisher": "tencent-hunyuan",
@@ -280,12 +312,12 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.5",
-        "observed_at": "2026-12-30T04:37:08.946519964Z",
+        "observed_at": "2026-12-31T00:33:01.232131666Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.074826",
-          "output": "0.299303"
+          "input": "0.074902",
+          "output": "0.299608"
         }
       },
       "publisher": "tencent-hunyuan",
@@ -308,12 +340,12 @@
       "pricing": {
         "currency": "CNY",
         "input": "2.4",
-        "observed_at": "2026-12-30T04:37:09.010151767Z",
+        "observed_at": "2026-12-31T00:33:01.442688055Z",
         "output": "9.6",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.359163",
-          "output": "1.436653"
+          "input": "0.359529",
+          "output": "1.438116"
         }
       },
       "publisher": "tencent-hunyuan",
@@ -327,12 +359,12 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.3",
-        "observed_at": "2026-12-30T04:37:08.951900179Z",
+        "observed_at": "2026-12-31T00:33:01.331660517Z",
         "output": "1.2",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.044895",
-          "output": "0.179582"
+          "input": "0.044941",
+          "output": "0.179765"
         }
       },
       "publisher": "tencent-hunyuan",
@@ -354,12 +386,12 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.5",
-        "observed_at": "2026-12-30T04:37:08.947902153Z",
+        "observed_at": "2026-12-31T00:33:01.281528925Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.074826",
-          "output": "0.299303"
+          "input": "0.074902",
+          "output": "0.299608"
         }
       },
       "publisher": "tencent-hunyuan",
@@ -381,12 +413,12 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.5",
-        "observed_at": "2026-12-30T04:37:08.943831013Z",
+        "observed_at": "2026-12-31T00:33:01.202478647Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.074826",
-          "output": "0.299303"
+          "input": "0.074902",
+          "output": "0.299608"
         }
       },
       "publisher": "tencent-hunyuan",
@@ -408,12 +440,12 @@
       "pricing": {
         "currency": "CNY",
         "input": "2.4",
-        "observed_at": "2026-12-30T04:37:09.012385079Z",
+        "observed_at": "2026-12-31T00:33:01.443403259Z",
         "output": "9.6",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.359163",
-          "output": "1.436653"
+          "input": "0.359529",
+          "output": "1.438116"
         }
       },
       "publisher": "tencent-hunyuan",
@@ -438,8 +470,8 @@
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.074826",
-          "output": "0.299303"
+          "input": "0.074902",
+          "output": "0.299608"
         }
       },
       "publisher": "tencent-hunyuan",
@@ -457,8 +489,8 @@
         "output": "4",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.149651",
-          "output": "0.598605"
+          "input": "0.149804",
+          "output": "0.599215"
         }
       },
       "publisher": "tencent-hunyuan",
@@ -476,8 +508,8 @@
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.119721",
-          "output": "0.299303"
+          "input": "0.119843",
+          "output": "0.299608"
         }
       },
       "publisher": "tencent-hunyuan",
@@ -495,8 +527,8 @@
         "output": "12",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.598605",
-          "output": "1.795816"
+          "input": "0.599215",
+          "output": "1.797645"
         }
       },
       "publisher": "tencent-hunyuan",
@@ -514,8 +546,8 @@
         "output": "50",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "2.24477",
-          "output": "7.482566"
+          "input": "2.247056",
+          "output": "7.490188"
         }
       },
       "publisher": "tencent-hunyuan",
@@ -552,8 +584,8 @@
         "output": "100",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "4.489539",
-          "output": "14.965131"
+          "input": "4.494113",
+          "output": "14.980376"
         }
       },
       "publisher": "tencent-hunyuan",
@@ -571,8 +603,8 @@
         "output": "5",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.673431",
-          "output": "0.748257"
+          "input": "0.674117",
+          "output": "0.749019"
         }
       },
       "publisher": "tencent-hunyuan",
@@ -590,8 +622,8 @@
         "output": "60",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "2.24477",
-          "output": "8.979079"
+          "input": "2.247056",
+          "output": "8.988225"
         }
       },
       "publisher": "tencent-hunyuan",
@@ -609,8 +641,8 @@
         "output": "3.6",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.179582",
-          "output": "0.538745"
+          "input": "0.179765",
+          "output": "0.539294"
         }
       },
       "publisher": "tencent-hunyuan",
@@ -627,8 +659,8 @@
         "output": "3",
         "unit": "per_1m_tokens",
         "usd": {
-          "input": "0.149651",
-          "output": "0.448954"
+          "input": "0.149804",
+          "output": "0.449411"
         }
       },
       "publisher": "tencent-hunyuan",
@@ -636,7 +668,7 @@
     }
   ],
   "schema_version": "1.0",
-  "total": 23,
+  "total": 24,
   "vendor": "tencent-hunyuan",
   "vendor_name": "腾讯混元 / TokenHub"
 }

@@ -3,10 +3,10 @@
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.6822",
+    "rate": "6.6754",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-30T04:38:12Z",
+  "generated_at": "2026-12-31T00:33:57Z",
   "models": [
     {
       "basis": "official",
@@ -17,7 +17,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.2",
-        "observed_at": "2026-12-30T04:37:19.455866696Z",
+        "observed_at": "2026-12-31T00:33:16.749177505Z",
         "per_hour": "0.2",
         "unit": "per_hour",
         "usd": {
@@ -30,14 +30,14 @@
       "source_id": "elevenlabs",
       "speech_performance": {
         "aa_name": "Scribe v3, ElevenLabs",
-        "checked_at": "2026-12-30T04:38:01.021253901Z",
+        "checked_at": "2026-12-31T00:33:42.535918053Z",
         "latency_source": "artificial-analysis",
         "mode": "offline",
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis"
         ],
-        "speed_factor": 107.3,
+        "speed_factor": 104.2,
         "wer_percent": 1.87,
         "wer_source": "artificial-analysis"
       }
@@ -51,7 +51,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.22",
-        "observed_at": "2026-12-30T04:37:19.456250921Z",
+        "observed_at": "2026-12-31T00:33:16.749549203Z",
         "per_hour": "0.22",
         "unit": "per_hour",
         "usd": {
@@ -71,15 +71,15 @@
           "pipecat_wer_percent": 1.76,
           "streaming_wer_percent": 1.9
         },
-        "checked_at": "2026-12-30T04:38:01.021253901Z",
+        "checked_at": "2026-12-31T00:33:42.535918053Z",
         "coval": {
           "coval_model": "elevenlabs/scribe_v3_live",
-          "final_latency_ms": 71.7,
-          "final_latency_p90_ms": 81.2,
+          "final_latency_ms": 71.2,
+          "final_latency_p90_ms": 77.4,
           "mode": "streaming",
           "sample_count": 48,
           "streaming_wer_percent": 2.84,
-          "ttfp_ms": 969.7
+          "ttfp_ms": 967.6
         },
         "final_latency_ms": 81.2,
         "latency_source": "artificial-analysis",
@@ -105,7 +105,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.08",
-        "observed_at": "2026-12-30T04:37:19.285460726Z",
+        "observed_at": "2026-12-31T00:33:16.746934628Z",
         "per_1m_chars": "80",
         "unit": "per_1k_chars",
         "usd": {
@@ -124,25 +124,25 @@
           "latency_type": "non-streaming",
           "ttfa_ms": 701
         },
-        "chars_per_second": 55.4,
-        "checked_at": "2026-12-30T04:38:01.021253901Z",
+        "chars_per_second": 51.6,
+        "checked_at": "2026-12-31T00:33:42.535918053Z",
         "elo": 1343.4,
         "elo_ci_lower": 1330.4,
         "elo_ci_upper": 1356.4,
         "elo_source": "artificial-analysis",
         "energy_onset_offset_ms": 42.5,
-        "first_audio_chunk_ms": 659.4,
-        "generation_time_seconds": 3.6,
+        "first_audio_chunk_ms": 670.9,
+        "generation_time_seconds": 3.49,
         "latency_source": "artificial-analysis",
         "progressive_audio": true,
-        "sample_count": 48,
+        "sample_count": 60,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis",
           "cekura"
         ],
-        "ttfa_ms": 708.4,
-        "ttfa_p90_ms": 841.3
+        "ttfa_ms": 724.8,
+        "ttfa_p90_ms": 856.6
       }
     },
     {
@@ -154,7 +154,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.04",
-        "observed_at": "2026-12-30T04:37:19.395434113Z",
+        "observed_at": "2026-12-31T00:33:16.74735548Z",
         "per_1m_chars": "40",
         "unit": "per_1k_chars",
         "usd": {
@@ -173,35 +173,35 @@
           "latency_type": "non-streaming",
           "ttfa_ms": 262
         },
-        "chars_per_second": 109.4,
-        "checked_at": "2026-12-30T04:38:01.021253901Z",
+        "chars_per_second": 100.7,
+        "checked_at": "2026-12-31T00:33:42.535918053Z",
         "coval": {
           "coval_model": "elevenlabs/eleven_v4_turbo",
           "sample_count": 48,
-          "ttfa_leading_silence_ms": 70,
-          "ttfa_ms": 191,
-          "ttfa_p90_ms": 233,
-          "ttfa_roundtrip_ms": 119.7,
+          "ttfa_leading_silence_ms": 71,
+          "ttfa_ms": 193.4,
+          "ttfa_p90_ms": 227.3,
+          "ttfa_roundtrip_ms": 121.8,
           "wer_percent": 1.53
         },
         "elo": 1344.2,
         "elo_ci_lower": 1331.2,
         "elo_ci_upper": 1357.2,
         "elo_source": "artificial-analysis",
-        "energy_onset_offset_ms": 48,
-        "first_audio_chunk_ms": 125.7,
-        "generation_time_seconds": 7.12,
+        "energy_onset_offset_ms": 49.5,
+        "first_audio_chunk_ms": 128.1,
+        "generation_time_seconds": 6.81,
         "latency_source": "artificial-analysis",
         "progressive_audio": true,
-        "sample_count": 48,
+        "sample_count": 60,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis",
           "coval",
           "cekura"
         ],
-        "ttfa_ms": 181.8,
-        "ttfa_p90_ms": 230.1,
+        "ttfa_ms": 188.2,
+        "ttfa_p90_ms": 230.5,
         "wer_percent": 1.53,
         "wer_source": "coval"
       }
@@ -215,7 +215,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.08",
-        "observed_at": "2026-12-30T04:37:19.452718947Z",
+        "observed_at": "2026-12-31T00:33:16.747766367Z",
         "per_1m_chars": "80",
         "unit": "per_1k_chars",
         "usd": {
@@ -234,26 +234,26 @@
           "latency_type": "non-streaming",
           "ttfa_ms": 320
         },
-        "chars_per_second": 56.3,
-        "checked_at": "2026-12-30T04:38:01.021253901Z",
+        "chars_per_second": 50.8,
+        "checked_at": "2026-12-31T00:33:42.535918053Z",
         "elo": 1200.4,
         "elo_ci_lower": 1190.4,
         "elo_ci_upper": 1210.4,
         "elo_source": "artificial-analysis",
-        "energy_onset_offset_ms": 88,
-        "first_audio_chunk_ms": 353.8,
-        "generation_time_seconds": 3.86,
+        "energy_onset_offset_ms": 83.5,
+        "first_audio_chunk_ms": 382.6,
+        "generation_time_seconds": 3.59,
         "latency_source": "artificial-analysis",
         "progressive_audio": true,
-        "sample_count": 48,
+        "sample_count": 60,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis",
           "cekura",
           "tts-arena-v2"
         ],
-        "ttfa_ms": 449.7,
-        "ttfa_p90_ms": 584.6,
+        "ttfa_ms": 459.3,
+        "ttfa_p90_ms": 612.4,
         "tts_arena_v2": {
           "arena_name": "Eleven v3",
           "arena_rank": 11,
@@ -274,7 +274,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.2",
-        "observed_at": "2026-12-30T04:37:19.456608646Z",
+        "observed_at": "2026-12-31T00:33:16.749879509Z",
         "per_hour": "0.2",
         "unit": "per_hour",
         "usd": {
@@ -287,14 +287,14 @@
       "source_id": "elevenlabs",
       "speech_performance": {
         "aa_name": "Scribe v2",
-        "checked_at": "2026-12-30T04:38:01.021253901Z",
+        "checked_at": "2026-12-31T00:33:42.535918053Z",
         "latency_source": "artificial-analysis",
         "mode": "offline",
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis"
         ],
-        "speed_factor": 95.7,
+        "speed_factor": 90.4,
         "wer_percent": 2.11,
         "wer_source": "artificial-analysis"
       }
@@ -308,7 +308,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.04",
-        "observed_at": "2026-12-30T04:37:19.455496162Z",
+        "observed_at": "2026-12-31T00:33:16.748851426Z",
         "per_1m_chars": "40",
         "unit": "per_1k_chars",
         "usd": {
@@ -327,27 +327,27 @@
           "latency_type": "non-streaming",
           "ttfa_ms": 182
         },
-        "chars_per_second": 622.6,
-        "checked_at": "2026-12-30T04:38:01.021253901Z",
+        "chars_per_second": 622.3,
+        "checked_at": "2026-12-31T00:33:42.535918053Z",
         "coval": {
           "coval_model": "elevenlabs/eleven_flash_v2_5",
           "sample_count": 48,
-          "ttfa_leading_silence_ms": 76.5,
-          "ttfa_ms": 226.1,
-          "ttfa_p90_ms": 244.8,
-          "ttfa_roundtrip_ms": 150.9,
+          "ttfa_leading_silence_ms": 78.5,
+          "ttfa_ms": 228.1,
+          "ttfa_p90_ms": 247.1,
+          "ttfa_roundtrip_ms": 151.6,
           "wer_percent": 1.71
         },
         "elo": 1073.7,
         "elo_ci_lower": 1063.7,
         "elo_ci_upper": 1083.7,
         "elo_source": "artificial-analysis",
-        "energy_onset_offset_ms": 25.5,
-        "first_audio_chunk_ms": 129,
+        "energy_onset_offset_ms": 25,
+        "first_audio_chunk_ms": 128.7,
         "generation_time_seconds": 42.99,
         "latency_source": "artificial-analysis",
         "progressive_audio": true,
-        "sample_count": 48,
+        "sample_count": 60,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis",
@@ -355,8 +355,8 @@
           "cekura",
           "tts-arena-v2"
         ],
-        "ttfa_ms": 155.3,
-        "ttfa_p90_ms": 213.7,
+        "ttfa_ms": 155.5,
+        "ttfa_p90_ms": 211.3,
         "tts_arena_v2": {
           "arena_name": "Eleven Flash v2.5",
           "arena_rank": 19,
@@ -379,7 +379,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.08",
-        "observed_at": "2026-12-30T04:37:19.454975487Z",
+        "observed_at": "2026-12-31T00:33:16.748410824Z",
         "per_1m_chars": "80",
         "unit": "per_1k_chars",
         "usd": {
@@ -393,25 +393,25 @@
       "speech_performance": {
         "aa_name": "Multilingual v2",
         "aa_slug": "elevenlabs_multilingual-v2",
-        "chars_per_second": 181.6,
-        "checked_at": "2026-12-30T04:38:01.021253901Z",
+        "chars_per_second": 182.3,
+        "checked_at": "2026-12-31T00:33:42.535918053Z",
         "elo": 1092.4,
         "elo_ci_lower": 1082.4,
         "elo_ci_upper": 1102.4,
         "elo_source": "artificial-analysis",
-        "energy_onset_offset_ms": 49.5,
+        "energy_onset_offset_ms": 58.5,
         "first_audio_chunk_ms": 760.6,
         "generation_time_seconds": 11.53,
         "latency_source": "artificial-analysis",
         "progressive_audio": true,
-        "sample_count": 48,
+        "sample_count": 60,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis",
           "tts-arena-v2"
         ],
         "ttfa_ms": 798.1,
-        "ttfa_p90_ms": 1500.7,
+        "ttfa_p90_ms": 1525.7,
         "tts_arena_v2": {
           "arena_name": "Eleven Multilingual v2",
           "arena_rank": 20,
@@ -432,7 +432,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.04",
-        "observed_at": "2026-12-30T04:37:19.45451442Z",
+        "observed_at": "2026-12-31T00:33:16.7480417Z",
         "per_1m_chars": "40",
         "unit": "per_1k_chars",
         "usd": {
@@ -452,7 +452,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.2",
-        "observed_at": "2026-12-30T04:37:19.456874968Z",
+        "observed_at": "2026-12-31T00:33:16.750160631Z",
         "per_hour": "0.2",
         "unit": "per_hour",
         "usd": {
@@ -472,7 +472,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.22",
-        "observed_at": "2026-12-30T04:37:19.457240144Z",
+        "observed_at": "2026-12-31T00:33:16.750555714Z",
         "per_hour": "0.22",
         "unit": "per_hour",
         "usd": {
@@ -484,15 +484,15 @@
       "source_id": "elevenlabs",
       "speech_performance": {
         "aa_name": "ElevenLabs Scribe v2 Realtime",
-        "checked_at": "2026-12-30T04:38:01.021253901Z",
+        "checked_at": "2026-12-31T00:33:42.535918053Z",
         "coval": {
           "coval_model": "elevenlabs/scribe_v2_realtime",
-          "final_latency_ms": 67.8,
-          "final_latency_p90_ms": 75.4,
+          "final_latency_ms": 63.8,
+          "final_latency_p90_ms": 72.3,
           "mode": "streaming",
           "sample_count": 48,
           "streaming_wer_percent": 3.49,
-          "ttfp_ms": 1963.3
+          "ttfp_ms": 1962.6
         },
         "final_latency_ms": 30.9,
         "latency_source": "artificial-analysis",

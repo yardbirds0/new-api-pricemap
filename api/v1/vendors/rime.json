@@ -3,10 +3,10 @@
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.6822",
+    "rate": "6.6754",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-30T04:38:12Z",
+  "generated_at": "2026-12-31T00:33:57Z",
   "models": [
     {
       "basis": "official",
@@ -17,7 +17,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.05",
-        "observed_at": "2026-12-30T04:37:08.628186958Z",
+        "observed_at": "2026-12-31T00:33:02.905659303Z",
         "per_hour": "3",
         "unit": "per_minute",
         "usd": {
@@ -36,15 +36,15 @@
           "latency_type": "non-streaming",
           "ttfa_ms": 282
         },
-        "chars_per_second": 80.5,
-        "checked_at": "2026-12-30T04:38:01.021253901Z",
+        "chars_per_second": 81.8,
+        "checked_at": "2026-12-31T00:33:42.535918053Z",
         "coval": {
           "coval_model": "rime/coda",
           "sample_count": 48,
           "ttfa_leading_silence_ms": 24,
-          "ttfa_ms": 78,
-          "ttfa_p90_ms": 130.1,
-          "ttfa_roundtrip_ms": 48.2,
+          "ttfa_ms": 78.2,
+          "ttfa_p90_ms": 119.1,
+          "ttfa_roundtrip_ms": 49.7,
           "wer_percent": 1.6
         },
         "elo": 1126.5,
@@ -52,8 +52,8 @@
         "elo_ci_upper": 1138.5,
         "elo_source": "artificial-analysis",
         "energy_onset_offset_ms": 26,
-        "first_audio_chunk_ms": 113.6,
-        "generation_time_seconds": 5.18,
+        "first_audio_chunk_ms": 115.2,
+        "generation_time_seconds": 5.3,
         "latency_source": "artificial-analysis",
         "progressive_audio": true,
         "sample_count": 72,
@@ -63,8 +63,8 @@
           "coval",
           "cekura"
         ],
-        "ttfa_ms": 142,
-        "ttfa_p90_ms": 202.2,
+        "ttfa_ms": 142.4,
+        "ttfa_p90_ms": 204.2,
         "wer_percent": 1.6,
         "wer_source": "coval"
       }
@@ -78,7 +78,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.03",
-        "observed_at": "2026-12-30T04:37:08.558653648Z",
+        "observed_at": "2026-12-31T00:33:02.827324194Z",
         "per_hour": "1.8",
         "unit": "per_minute",
         "usd": {
@@ -94,7 +94,7 @@
           "latency_type": "non-streaming",
           "ttfa_ms": 292
         },
-        "checked_at": "2026-12-30T04:38:01.021253901Z",
+        "checked_at": "2026-12-31T00:33:42.535918053Z",
         "latency_source": "cekura",
         "latency_type": "non-streaming",
         "source": "cekura",
@@ -113,7 +113,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.002",
-        "observed_at": "2026-12-30T04:37:08.628533294Z",
+        "observed_at": "2026-12-31T00:33:02.906379054Z",
         "per_hour": "0.12",
         "unit": "per_minute",
         "usd": {
@@ -131,7 +131,7 @@
           "pipecat_wer_percent": 2.47,
           "streaming_wer_percent": 3.02
         },
-        "checked_at": "2026-12-30T04:38:01.021253901Z",
+        "checked_at": "2026-12-31T00:33:42.535918053Z",
         "mode": "streaming",
         "source": "cekura",
         "sources": [
