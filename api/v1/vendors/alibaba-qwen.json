@@ -6,7 +6,7 @@
     "rate": "6.6763",
     "source": "open.er-api.com"
   },
-  "generated_at": "2027-01-01T00:51:43Z",
+  "generated_at": "2027-01-01T11:27:10Z",
   "models": [
     {
       "basis": "official",
@@ -14,47 +14,47 @@
       "legacy": false,
       "performance": {
         "aa_slug": "qwen4-35b-a3b-non-reasoning",
-        "checked_at": "2027-01-01T00:51:34.628827924Z",
+        "checked_at": "2027-01-01T11:27:01.213017575Z",
         "effort": "non_reasoning",
         "effort_label": "Non-reasoning",
         "efforts": [
           {
             "effort": "non_reasoning",
-            "first_answer_token_seconds": 2.66,
-            "first_token_seconds": 2.66,
+            "first_answer_token_seconds": 2.62,
+            "first_token_seconds": 2.62,
             "label": "Non-reasoning",
-            "output_tps": 82,
+            "output_tps": 84,
             "slug": "qwen4-35b-a3b-non-reasoning"
           },
           {
             "effort": "low",
-            "first_answer_token_seconds": 19.9,
-            "first_token_seconds": 2.73,
+            "first_answer_token_seconds": 18.84,
+            "first_token_seconds": 2.7,
             "label": "Low",
-            "output_tps": 91,
+            "output_tps": 93,
             "slug": "qwen4-35b-a3b-low"
           },
           {
             "effort": "high",
-            "first_answer_token_seconds": 35.49,
-            "first_token_seconds": 2.77,
+            "first_answer_token_seconds": 34.01,
+            "first_token_seconds": 2.73,
             "label": "High",
-            "output_tps": 96,
+            "output_tps": 100,
             "slug": "qwen4-35b-a3b-high"
           },
           {
             "effort": "xhigh",
-            "first_answer_token_seconds": 47.94,
-            "first_token_seconds": 2.76,
+            "first_answer_token_seconds": 45.89,
+            "first_token_seconds": 2.73,
             "label": "Xhigh",
             "output_tps": 97,
             "slug": "qwen4-35b-a3b"
           }
         ],
-        "first_answer_token_seconds": 2.66,
-        "first_token_seconds": 2.66,
+        "first_answer_token_seconds": 2.62,
+        "first_token_seconds": 2.62,
         "methodology": "v3",
-        "output_tps": 82,
+        "output_tps": 84,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis",
@@ -64,7 +64,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.4",
-        "observed_at": "2027-01-01T00:51:07.538096568Z",
+        "observed_at": "2027-01-01T11:26:37.41236789Z",
         "output": "2.4",
         "unit": "per_1m_tokens",
         "usd": {
@@ -102,9 +102,9 @@
       "legacy": false,
       "performance": {
         "aa_slug": "qwen4-max",
-        "checked_at": "2027-01-01T00:51:34.628827924Z",
-        "first_answer_token_seconds": 80.79,
-        "first_token_seconds": 2.6,
+        "checked_at": "2027-01-01T11:27:01.213017575Z",
+        "first_answer_token_seconds": 79.7,
+        "first_token_seconds": 2.56,
         "methodology": "v3",
         "output_tps": 90,
         "source": "artificial-analysis",
@@ -116,7 +116,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "10",
-        "observed_at": "2027-01-01T00:51:07.261057582Z",
+        "observed_at": "2027-01-01T11:26:37.334155332Z",
         "output": "30",
         "unit": "per_1m_tokens",
         "usd": {
@@ -156,7 +156,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "1.4",
-        "observed_at": "2027-01-01T00:51:07.56989828Z",
+        "observed_at": "2027-01-01T11:26:37.449761942Z",
         "per_1m_chars": "140",
         "unit": "per_10k_chars",
         "usd": {
@@ -170,7 +170,7 @@
       "speech_performance": {
         "aa_name": "Qwen-Audio-3.1-TTS-Plus, Alibaba Cloud",
         "aa_slug": "alibaba_cloud_qwen-audio-3-1-tts-plus-provider-voice",
-        "checked_at": "2027-01-01T00:51:34.409441728Z",
+        "checked_at": "2027-01-01T11:27:01.042387353Z",
         "elo": 1365.8,
         "elo_ci_lower": 1348.8,
         "elo_ci_upper": 1382.8,
@@ -186,26 +186,26 @@
       "id": "qwen3.8-omni-flash",
       "legacy": false,
       "performance": {
-        "checked_at": "2027-01-01T00:51:42.491508827Z",
-        "first_token_seconds": 1.635,
-        "latency_p90_seconds": 3.409,
+        "checked_at": "2027-01-01T11:27:09.780768587Z",
+        "first_token_seconds": 1.709,
+        "latency_p90_seconds": 3.055,
         "methodology": "rolling-30m",
         "or_slug": "qwen/qwen3.8-omni-flash",
-        "output_tps": 54,
+        "output_tps": 55,
         "provider_name": "Alibaba",
         "provider_tag": "alibaba",
         "source": "openrouter",
         "sources": [
           "openrouter"
         ],
-        "throughput_p90": 41,
+        "throughput_p90": 39,
         "uptime_30m": 100
       },
       "pricing": {
         "cache_read": "0.1",
         "currency": "CNY",
         "input": "0.8",
-        "observed_at": "2027-01-01T00:51:07.379626661Z",
+        "observed_at": "2027-01-01T11:26:37.408517625Z",
         "output": "2.7",
         "unit": "per_1m_tokens",
         "usd": {
@@ -249,7 +249,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "1.4",
-        "observed_at": "2027-01-01T00:51:07.570516983Z",
+        "observed_at": "2027-01-01T11:26:37.450118061Z",
         "per_1m_chars": "140",
         "unit": "per_10k_chars",
         "usd": {
@@ -263,7 +263,7 @@
       "speech_performance": {
         "aa_name": "Qwen-Audio-3.0-TTS-Plus, Alibaba Cloud",
         "aa_slug": "alibaba_cloud_qwen-audio-3-0-tts-plus",
-        "checked_at": "2027-01-01T00:51:34.409441728Z",
+        "checked_at": "2027-01-01T11:27:01.042387353Z",
         "elo": 1266.9,
         "elo_ci_lower": 1255.9,
         "elo_ci_upper": 1277.9,
@@ -279,25 +279,25 @@
       "id": "qwen3.8-max-0902",
       "legacy": false,
       "performance": {
-        "checked_at": "2027-01-01T00:51:42.491508827Z",
-        "first_token_seconds": 1.052,
-        "latency_p90_seconds": 2.148,
+        "checked_at": "2027-01-01T11:27:09.780768587Z",
+        "first_token_seconds": 1.595,
+        "latency_p90_seconds": 2.645,
         "methodology": "rolling-30m",
         "or_slug": "qwen/qwen3.8-max-0902",
-        "output_tps": 84,
+        "output_tps": 55,
         "provider_name": "Alibaba",
         "provider_tag": "alibaba/us-east-1",
         "source": "openrouter",
         "sources": [
           "openrouter"
         ],
-        "throughput_p90": 47,
+        "throughput_p90": 30,
         "uptime_30m": 100
       },
       "pricing": {
         "currency": "CNY",
         "input": "12",
-        "observed_at": "2027-01-01T00:51:07.344193846Z",
+        "observed_at": "2027-01-01T11:26:37.378197658Z",
         "output": "36",
         "unit": "per_1m_tokens",
         "usd": {
@@ -333,25 +333,25 @@
       "id": "qwen3.8-flash",
       "legacy": false,
       "performance": {
-        "checked_at": "2027-01-01T00:51:42.491508827Z",
-        "first_token_seconds": 1.186,
-        "latency_p90_seconds": 2.879,
+        "checked_at": "2027-01-01T11:27:09.780768587Z",
+        "first_token_seconds": 1.019,
+        "latency_p90_seconds": 2.04,
         "methodology": "rolling-30m",
         "or_slug": "qwen/qwen3.8-flash",
-        "output_tps": 66,
+        "output_tps": 70,
         "provider_name": "Alibaba",
         "provider_tag": "alibaba",
         "source": "openrouter",
         "sources": [
           "openrouter"
         ],
-        "throughput_p90": 34,
+        "throughput_p90": 38,
         "uptime_30m": 100
       },
       "pricing": {
         "currency": "CNY",
         "input": "0.8",
-        "observed_at": "2027-01-01T00:51:07.376055919Z",
+        "observed_at": "2027-01-01T11:26:37.406546119Z",
         "output": "2.7",
         "unit": "per_1m_tokens",
         "usd": {
@@ -391,7 +391,7 @@
       "legacy": false,
       "performance": {
         "aa_slug": "qwen3-8-27b-non-reasoning",
-        "checked_at": "2027-01-01T00:51:34.628827924Z",
+        "checked_at": "2027-01-01T11:27:01.213017575Z",
         "effort": "non_reasoning",
         "effort_label": "Non-reasoning",
         "efforts": [
@@ -440,7 +440,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "3",
-        "observed_at": "2027-01-01T00:51:07.538859629Z",
+        "observed_at": "2027-01-01T11:26:37.412741835Z",
         "output": "12",
         "unit": "per_1m_tokens",
         "usd": {
@@ -477,9 +477,9 @@
       "legacy": false,
       "performance": {
         "aa_slug": "qwen3-8-2-4t-a95b",
-        "checked_at": "2027-01-01T00:51:34.628827924Z",
-        "first_answer_token_seconds": 125.55,
-        "first_token_seconds": 4.95,
+        "checked_at": "2027-01-01T11:27:01.213017575Z",
+        "first_answer_token_seconds": 122.02,
+        "first_token_seconds": 4.85,
         "methodology": "v3",
         "output_tps": 41,
         "source": "artificial-analysis",
@@ -491,7 +491,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "12",
-        "observed_at": "2027-01-01T00:51:07.538487998Z",
+        "observed_at": "2027-01-01T11:26:37.412556811Z",
         "output": "36",
         "unit": "per_1m_tokens",
         "usd": {
@@ -525,7 +525,7 @@
       "legacy": false,
       "performance": {
         "aa_slug": "qwen3-8-max",
-        "checked_at": "2027-01-01T00:51:34.628827924Z",
+        "checked_at": "2027-01-01T11:27:01.213017575Z",
         "first_answer_token_seconds": 110.19,
         "first_token_seconds": 3.3,
         "methodology": "v3",
@@ -538,7 +538,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "12",
-        "observed_at": "2027-01-01T00:51:07.285550818Z",
+        "observed_at": "2027-01-01T11:26:37.334521716Z",
         "output": "36",
         "unit": "per_1m_tokens",
         "usd": {
@@ -576,25 +576,25 @@
       "id": "qwen3.7-flash",
       "legacy": false,
       "performance": {
-        "checked_at": "2027-01-01T00:51:42.491508827Z",
-        "first_token_seconds": 0.595,
-        "latency_p90_seconds": 1.087,
+        "checked_at": "2027-01-01T11:27:09.780768587Z",
+        "first_token_seconds": 0.573,
+        "latency_p90_seconds": 1.631,
         "methodology": "rolling-30m",
         "or_slug": "qwen/qwen3.7-flash",
-        "output_tps": 73,
+        "output_tps": 62,
         "provider_name": "Alibaba",
         "provider_tag": "alibaba",
         "source": "openrouter",
         "sources": [
           "openrouter"
         ],
-        "throughput_p90": 44,
+        "throughput_p90": 38,
         "uptime_30m": 100
       },
       "pricing": {
         "currency": "CNY",
         "input": "0.2",
-        "observed_at": "2027-01-01T00:51:07.37648837Z",
+        "observed_at": "2027-01-01T11:26:37.406806475Z",
         "output": "0.8",
         "unit": "per_1m_tokens",
         "usd": {
@@ -636,7 +636,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.2",
-        "observed_at": "2027-01-01T00:51:07.376810156Z",
+        "observed_at": "2027-01-01T11:26:37.406960884Z",
         "output": "0.8",
         "unit": "per_1m_tokens",
         "usd": {
@@ -656,7 +656,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.00022",
-        "observed_at": "2027-01-01T00:51:07.566569183Z",
+        "observed_at": "2027-01-01T11:26:37.447854821Z",
         "per_hour": "0.792",
         "unit": "per_second",
         "usd": {
@@ -675,7 +675,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "12",
-        "observed_at": "2027-01-01T00:51:07.345069536Z",
+        "observed_at": "2027-01-01T11:26:37.378859415Z",
         "output": "36",
         "unit": "per_1m_tokens",
         "usd": {
@@ -693,11 +693,11 @@
       "legacy": false,
       "performance": {
         "aa_slug": "qwen3-7-plus",
-        "checked_at": "2027-01-01T00:51:34.628827924Z",
-        "first_answer_token_seconds": 36.41,
-        "first_token_seconds": 2.76,
+        "checked_at": "2027-01-01T11:27:01.213017575Z",
+        "first_answer_token_seconds": 36.06,
+        "first_token_seconds": 2.73,
         "methodology": "v3",
-        "output_tps": 69,
+        "output_tps": 71,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis",
@@ -707,7 +707,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "2",
-        "observed_at": "2027-01-01T00:51:07.371016353Z",
+        "observed_at": "2027-01-01T11:26:37.403743989Z",
         "output": "8",
         "unit": "per_1m_tokens",
         "usd": {
@@ -748,7 +748,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "2",
-        "observed_at": "2027-01-01T00:51:07.371330166Z",
+        "observed_at": "2027-01-01T11:26:37.403917377Z",
         "output": "8",
         "unit": "per_1m_tokens",
         "usd": {
@@ -766,7 +766,7 @@
       "legacy": false,
       "performance": {
         "aa_slug": "qwen3-7-max",
-        "checked_at": "2027-01-01T00:51:34.628827924Z",
+        "checked_at": "2027-01-01T11:27:01.213017575Z",
         "first_answer_token_seconds": 15.48,
         "first_token_seconds": 2.65,
         "methodology": "v3",
@@ -779,7 +779,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "12",
-        "observed_at": "2027-01-01T00:51:07.344689223Z",
+        "observed_at": "2027-01-01T11:26:37.378640059Z",
         "output": "36",
         "unit": "per_1m_tokens",
         "usd": {
@@ -817,7 +817,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "12",
-        "observed_at": "2027-01-01T00:51:07.369260837Z",
+        "observed_at": "2027-01-01T11:26:37.402961898Z",
         "output": "36",
         "unit": "per_1m_tokens",
         "usd": {
@@ -836,7 +836,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "12",
-        "observed_at": "2027-01-01T00:51:07.345394316Z",
+        "observed_at": "2027-01-01T11:26:37.402371412Z",
         "output": "36",
         "unit": "per_1m_tokens",
         "usd": {
@@ -855,7 +855,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "12",
-        "observed_at": "2027-01-01T00:51:07.370172441Z",
+        "observed_at": "2027-01-01T11:26:37.403182015Z",
         "output": "36",
         "unit": "per_1m_tokens",
         "usd": {
@@ -873,7 +873,7 @@
       "legacy": false,
       "performance": {
         "aa_slug": "qwen3-6-27b-non-reasoning",
-        "checked_at": "2027-01-01T00:51:34.628827924Z",
+        "checked_at": "2027-01-01T11:27:01.213017575Z",
         "effort": "non_reasoning",
         "effort_label": "Non-reasoning",
         "efforts": [
@@ -906,7 +906,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "3",
-        "observed_at": "2027-01-01T00:51:07.539667656Z",
+        "observed_at": "2027-01-01T11:26:37.41325657Z",
         "output": "18",
         "unit": "per_1m_tokens",
         "usd": {
@@ -945,7 +945,7 @@
       "legacy": false,
       "performance": {
         "aa_slug": "qwen3-6-35b-a3b-non-reasoning",
-        "checked_at": "2027-01-01T00:51:34.628827924Z",
+        "checked_at": "2027-01-01T11:27:01.213017575Z",
         "effort": "non_reasoning",
         "effort_label": "Non-reasoning",
         "efforts": [
@@ -978,7 +978,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "1.8",
-        "observed_at": "2027-01-01T00:51:07.539268725Z",
+        "observed_at": "2027-01-01T11:26:37.413001671Z",
         "output": "10.8",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1017,25 +1017,25 @@
       "id": "qwen3.6-flash",
       "legacy": false,
       "performance": {
-        "checked_at": "2027-01-01T00:51:42.491508827Z",
-        "first_token_seconds": 0.582,
-        "latency_p90_seconds": 0.801,
+        "checked_at": "2027-01-01T11:27:09.780768587Z",
+        "first_token_seconds": 0.604,
+        "latency_p90_seconds": 0.984,
         "methodology": "rolling-30m",
         "or_slug": "qwen/qwen3.6-flash",
-        "output_tps": 70.5,
+        "output_tps": 74,
         "provider_name": "Alibaba",
         "provider_tag": "alibaba",
         "source": "openrouter",
         "sources": [
           "openrouter"
         ],
-        "throughput_p90": 50,
+        "throughput_p90": 49,
         "uptime_30m": 100
       },
       "pricing": {
         "currency": "CNY",
         "input": "1.2",
-        "observed_at": "2027-01-01T00:51:07.377242247Z",
+        "observed_at": "2027-01-01T11:26:37.407218477Z",
         "output": "7.2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1076,7 +1076,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.8",
-        "observed_at": "2027-01-01T00:51:07.372842045Z",
+        "observed_at": "2027-01-01T11:26:37.404738546Z",
         "output": "4.8",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1095,7 +1095,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "1.2",
-        "observed_at": "2027-01-01T00:51:07.377535499Z",
+        "observed_at": "2027-01-01T11:26:37.407377813Z",
         "output": "7.2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1113,7 +1113,7 @@
       "legacy": false,
       "performance": {
         "aa_slug": "qwen3-6-plus",
-        "checked_at": "2027-01-01T00:51:34.628827924Z",
+        "checked_at": "2027-01-01T11:27:01.213017575Z",
         "first_answer_token_seconds": 36.35,
         "first_token_seconds": 2.5,
         "methodology": "v3",
@@ -1126,7 +1126,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "2",
-        "observed_at": "2027-01-01T00:51:07.371811471Z",
+        "observed_at": "2027-01-01T11:26:37.404194338Z",
         "output": "12",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1168,7 +1168,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "2",
-        "observed_at": "2027-01-01T00:51:07.372120948Z",
+        "observed_at": "2027-01-01T11:26:37.404358742Z",
         "output": "12",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1187,7 +1187,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "2.2",
-        "observed_at": "2027-01-01T00:51:07.380928363Z",
+        "observed_at": "2027-01-01T11:26:37.409213799Z",
         "output": "13.3",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1206,7 +1206,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "7",
-        "observed_at": "2027-01-01T00:51:07.380284833Z",
+        "observed_at": "2027-01-01T11:26:37.408850379Z",
         "output": "40",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1226,7 +1226,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.00033",
-        "observed_at": "2027-01-01T00:51:07.567175957Z",
+        "observed_at": "2027-01-01T11:26:37.448223548Z",
         "per_hour": "1.188",
         "unit": "per_second",
         "usd": {
@@ -1245,7 +1245,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "1.5",
-        "observed_at": "2027-01-01T00:51:07.603319854Z",
+        "observed_at": "2027-01-01T11:26:37.456671649Z",
         "output": "4.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1264,7 +1264,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.18",
-        "observed_at": "2027-01-01T00:51:07.602625107Z",
+        "observed_at": "2027-01-01T11:26:37.456277884Z",
         "output": "1.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1283,7 +1283,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.2",
-        "observed_at": "2027-01-01T00:51:07.378264768Z",
+        "observed_at": "2027-01-01T11:26:37.407749124Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1301,31 +1301,31 @@
       "legacy": false,
       "performance": {
         "aa_slug": "qwen3-5-397b-a17b",
-        "checked_at": "2027-01-01T00:51:34.628827924Z",
+        "checked_at": "2027-01-01T11:27:01.213017575Z",
         "effort": "reasoning",
         "effort_label": "Reasoning",
         "efforts": [
           {
             "effort": "non_reasoning",
-            "first_answer_token_seconds": 4.44,
-            "first_token_seconds": 4.44,
+            "first_answer_token_seconds": 4.39,
+            "first_token_seconds": 4.39,
             "label": "Non-reasoning",
-            "output_tps": 41,
+            "output_tps": 40,
             "slug": "qwen3-5-397b-a17b-non-reasoning"
           },
           {
             "effort": "reasoning",
-            "first_answer_token_seconds": 39.24,
-            "first_token_seconds": 4.29,
+            "first_answer_token_seconds": 39.29,
+            "first_token_seconds": 4.22,
             "label": "Reasoning",
-            "output_tps": 47,
+            "output_tps": 48,
             "slug": "qwen3-5-397b-a17b"
           }
         ],
-        "first_answer_token_seconds": 39.24,
-        "first_token_seconds": 4.29,
+        "first_answer_token_seconds": 39.29,
+        "first_token_seconds": 4.22,
         "methodology": "v3",
-        "output_tps": 47,
+        "output_tps": 48,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis",
@@ -1335,7 +1335,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "1.2",
-        "observed_at": "2027-01-01T00:51:07.540137575Z",
+        "observed_at": "2027-01-01T11:26:37.413581442Z",
         "output": "7.2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1376,7 +1376,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.8",
-        "observed_at": "2027-01-01T00:51:07.3725006Z",
+        "observed_at": "2027-01-01T11:26:37.404568093Z",
         "output": "4.8",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1416,7 +1416,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.8",
-        "observed_at": "2027-01-01T00:51:07.373129879Z",
+        "observed_at": "2027-01-01T11:26:37.40490351Z",
         "output": "4.8",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1437,9 +1437,9 @@
       "legacy": false,
       "performance": {
         "aa_slug": "qwen3-coder-next",
-        "checked_at": "2027-01-01T00:51:34.628827924Z",
-        "first_answer_token_seconds": 1.37,
-        "first_token_seconds": 1.37,
+        "checked_at": "2027-01-01T11:27:01.213017575Z",
+        "first_answer_token_seconds": 1.36,
+        "first_token_seconds": 1.36,
         "methodology": "v3",
         "output_tps": 63,
         "source": "artificial-analysis",
@@ -1450,7 +1450,7 @@
       "pricing": {
         "extended": {
           "deployment": "open_weights",
-          "hf_likes": 1800,
+          "hf_likes": 1801,
           "hf_repo": "Qwen/Qwen3-Coder-Next",
           "license": "apache-2.0",
           "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
@@ -1458,7 +1458,7 @@
           "repo_url": "https://huggingface.co/Qwen/Qwen3-Coder-Next"
         },
         "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
-        "observed_at": "2027-01-01T00:50:48.435849692Z",
+        "observed_at": "2027-01-01T11:26:28.201914265Z",
         "unit": "open_weights"
       },
       "publisher": "alibaba-qwen",
@@ -1491,7 +1491,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.00022",
-        "observed_at": "2027-01-01T00:51:07.568113791Z",
+        "observed_at": "2027-01-01T11:26:37.448731993Z",
         "per_hour": "0.792",
         "unit": "per_second",
         "usd": {
@@ -1514,7 +1514,7 @@
       "pricing": {
         "extended": {
           "deployment": "open_weights",
-          "hf_likes": 418,
+          "hf_likes": 419,
           "hf_repo": "Qwen/Qwen3-ASR-0.6B",
           "license": "apache-2.0",
           "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
@@ -1522,7 +1522,7 @@
           "repo_url": "https://huggingface.co/Qwen/Qwen3-ASR-0.6B"
         },
         "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
-        "observed_at": "2027-01-01T00:50:44.305767356Z",
+        "observed_at": "2027-01-01T11:26:27.848514112Z",
         "unit": "open_weights"
       },
       "publisher": "alibaba-qwen",
@@ -1536,7 +1536,7 @@
         ]
       },
       "speech_performance": {
-        "checked_at": "2027-01-01T00:51:34.409441728Z",
+        "checked_at": "2027-01-01T11:27:01.042387353Z",
         "hf_open_asr": {
           "hf_model_id": "Qwen/Qwen3-ASR-0.6B",
           "hf_rank": 19,
@@ -1563,7 +1563,7 @@
       "pricing": {
         "extended": {
           "deployment": "open_weights",
-          "hf_likes": 1310,
+          "hf_likes": 1312,
           "hf_repo": "Qwen/Qwen3-ASR-1.7B",
           "license": "apache-2.0",
           "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
@@ -1571,7 +1571,7 @@
           "repo_url": "https://huggingface.co/Qwen/Qwen3-ASR-1.7B"
         },
         "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
-        "observed_at": "2027-01-01T00:50:44.305069415Z",
+        "observed_at": "2027-01-01T11:26:27.848250729Z",
         "unit": "open_weights"
       },
       "publisher": "alibaba-qwen",
@@ -1585,7 +1585,7 @@
         ]
       },
       "speech_performance": {
-        "checked_at": "2027-01-01T00:51:34.409441728Z",
+        "checked_at": "2027-01-01T11:27:01.042387353Z",
         "hf_open_asr": {
           "hf_model_id": "Qwen/Qwen3-ASR-1.7B",
           "hf_rank": 10,
@@ -1612,7 +1612,7 @@
       "pricing": {
         "extended": {
           "deployment": "open_weights",
-          "hf_likes": 2380,
+          "hf_likes": 2381,
           "hf_repo": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
           "license": "apache-2.0",
           "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
@@ -1620,7 +1620,7 @@
           "repo_url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice"
         },
         "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
-        "observed_at": "2027-01-01T00:50:45.63123423Z",
+        "observed_at": "2027-01-01T11:26:27.972729302Z",
         "unit": "open_weights"
       },
       "publisher": "alibaba-qwen",
@@ -1645,7 +1645,7 @@
       "pricing": {
         "extended": {
           "deployment": "open_weights",
-          "hf_likes": 530,
+          "hf_likes": 532,
           "hf_repo": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
           "license": "apache-2.0",
           "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
@@ -1653,7 +1653,7 @@
           "repo_url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign"
         },
         "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
-        "observed_at": "2027-01-01T00:50:48.098700911Z",
+        "observed_at": "2027-01-01T11:26:27.974217563Z",
         "unit": "open_weights"
       },
       "publisher": "alibaba-qwen",
@@ -1673,31 +1673,31 @@
       "legacy": false,
       "performance": {
         "aa_slug": "qwen3-5-122b-a10b-non-reasoning",
-        "checked_at": "2027-01-01T00:51:34.628827924Z",
+        "checked_at": "2027-01-01T11:27:01.213017575Z",
         "effort": "non_reasoning",
         "effort_label": "Non-reasoning",
         "efforts": [
           {
             "effort": "non_reasoning",
-            "first_answer_token_seconds": 4.97,
-            "first_token_seconds": 4.97,
+            "first_answer_token_seconds": 4.95,
+            "first_token_seconds": 4.95,
             "label": "Non-reasoning",
-            "output_tps": 86,
+            "output_tps": 85,
             "slug": "qwen3-5-122b-a10b-non-reasoning"
           },
           {
             "effort": "reasoning",
-            "first_answer_token_seconds": 22.68,
-            "first_token_seconds": 4.97,
+            "first_answer_token_seconds": 22.57,
+            "first_token_seconds": 4.96,
             "label": "Reasoning",
-            "output_tps": 93,
+            "output_tps": 92,
             "slug": "qwen3-5-122b-a10b"
           }
         ],
-        "first_answer_token_seconds": 4.97,
-        "first_token_seconds": 4.97,
+        "first_answer_token_seconds": 4.95,
+        "first_token_seconds": 4.95,
         "methodology": "v3",
-        "output_tps": 86,
+        "output_tps": 85,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis",
@@ -1707,7 +1707,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.8",
-        "observed_at": "2027-01-01T00:51:07.540597919Z",
+        "observed_at": "2027-01-01T11:26:37.413839034Z",
         "output": "6.4",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1747,7 +1747,7 @@
       "legacy": false,
       "performance": {
         "aa_slug": "qwen3-5-27b",
-        "checked_at": "2027-01-01T00:51:34.628827924Z",
+        "checked_at": "2027-01-01T11:27:01.213017575Z",
         "effort": "reasoning",
         "effort_label": "Reasoning",
         "efforts": [
@@ -1780,7 +1780,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.6",
-        "observed_at": "2027-01-01T00:51:07.541031472Z",
+        "observed_at": "2027-01-01T11:26:37.414091729Z",
         "output": "4.8",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1800,7 +1800,7 @@
           "image",
           "video"
         ],
-        "max_output_tokens": 81920,
+        "max_output_tokens": 65536,
         "open_weights": true,
         "output_modalities": [
           "text"
@@ -1820,7 +1820,7 @@
       "legacy": false,
       "performance": {
         "aa_slug": "qwen3-5-35b-a3b",
-        "checked_at": "2027-01-01T00:51:34.628827924Z",
+        "checked_at": "2027-01-01T11:27:01.213017575Z",
         "effort": "reasoning",
         "effort_label": "Reasoning",
         "efforts": [
@@ -1853,7 +1853,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.4",
-        "observed_at": "2027-01-01T00:51:07.541435541Z",
+        "observed_at": "2027-01-01T11:26:37.414334099Z",
         "output": "3.2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1894,7 +1894,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.2",
-        "observed_at": "2027-01-01T00:51:07.377923764Z",
+        "observed_at": "2027-01-01T11:26:37.407582727Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1933,7 +1933,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "79",
-        "observed_at": "2027-01-01T00:51:07.537061128Z",
+        "observed_at": "2027-01-01T11:26:37.411824924Z",
         "output": "236",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1952,7 +1952,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.6",
-        "observed_at": "2027-01-01T00:51:07.536148733Z",
+        "observed_at": "2027-01-01T11:26:37.411346084Z",
         "output": "1.6",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1984,7 +1984,7 @@
       "pricing": {
         "extended": {
           "deployment": "open_weights",
-          "hf_likes": 714,
+          "hf_likes": 715,
           "hf_repo": "FunAudioLLM/Fun-CosyVoice3-0.5B-2512",
           "languages_count": 9,
           "license": "apache-2.0",
@@ -1993,7 +1993,7 @@
           "repo_url": "https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512"
         },
         "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
-        "observed_at": "2027-01-01T00:50:48.013099051Z",
+        "observed_at": "2027-01-01T11:26:28.037181897Z",
         "unit": "open_weights"
       },
       "publisher": "alibaba-qwen",
@@ -2015,7 +2015,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.00033",
-        "observed_at": "2027-01-01T00:51:07.567515139Z",
+        "observed_at": "2027-01-01T11:26:37.448412138Z",
         "per_hour": "1.188",
         "unit": "per_second",
         "usd": {
@@ -2034,7 +2034,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.8",
-        "observed_at": "2027-01-01T00:51:07.374117697Z",
+        "observed_at": "2027-01-01T11:26:37.405451764Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -2054,7 +2054,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "1.6",
-        "observed_at": "2027-01-01T00:51:07.595135248Z",
+        "observed_at": "2027-01-01T11:26:37.452168524Z",
         "output": "10",
         "unit": "per_1m_tokens",
         "usd": {
@@ -2073,7 +2073,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "10",
-        "observed_at": "2027-01-01T00:51:07.596303819Z",
+        "observed_at": "2027-01-01T11:26:37.452838048Z",
         "output": "10",
         "unit": "per_1m_tokens",
         "usd": {
@@ -2092,7 +2092,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.5",
-        "observed_at": "2027-01-01T00:51:07.597255474Z",
+        "observed_at": "2027-01-01T11:26:37.4533381Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.074892"
@@ -2109,7 +2109,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.3",
-        "observed_at": "2027-01-01T00:51:07.533763798Z",
+        "observed_at": "2027-01-01T11:26:37.410067406Z",
         "output": "0.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -2128,7 +2128,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "1.8",
-        "observed_at": "2027-01-01T00:51:07.528978194Z",
+        "observed_at": "2027-01-01T11:26:37.409402549Z",
         "output": "6.9",
         "unit": "per_1m_tokens",
         "usd": {
@@ -2169,7 +2169,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.8",
-        "observed_at": "2027-01-01T00:51:07.594894866Z",
+        "observed_at": "2027-01-01T11:26:37.452002037Z",
         "per_1m_chars": "80",
         "unit": "per_10k_chars",
         "usd": {
@@ -2183,24 +2183,24 @@
       "speech_performance": {
         "aa_name": "Qwen3 TTS Flash",
         "aa_slug": "alibaba_cloud_qwen3-tts-flash",
-        "chars_per_second": 59.1,
-        "checked_at": "2027-01-01T00:51:34.409441728Z",
+        "chars_per_second": 59.4,
+        "checked_at": "2027-01-01T11:27:01.042387353Z",
         "elo": 944.5,
         "elo_ci_lower": 930.5,
         "elo_ci_upper": 958.5,
         "elo_source": "artificial-analysis",
         "energy_onset_offset_ms": 92,
-        "first_audio_chunk_ms": 548.3,
+        "first_audio_chunk_ms": 546.6,
         "generation_time_seconds": 3.76,
         "latency_source": "artificial-analysis",
         "progressive_audio": true,
-        "sample_count": 72,
+        "sample_count": 84,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis"
         ],
-        "ttfa_ms": 645.4,
-        "ttfa_p90_ms": 884.4
+        "ttfa_ms": 640,
+        "ttfa_p90_ms": 887.3
       }
     },
     {
@@ -2211,7 +2211,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "1",
-        "observed_at": "2027-01-01T00:51:07.59540217Z",
+        "observed_at": "2027-01-01T11:26:37.452348552Z",
         "per_1m_chars": "100",
         "unit": "per_10k_chars",
         "usd": {
@@ -2223,24 +2223,24 @@
       "released_at": "2025-09-15",
       "source_id": "alibaba-qwen",
       "speech_performance": {
-        "checked_at": "2027-01-01T00:51:34.409441728Z",
+        "checked_at": "2027-01-01T11:27:01.042387353Z",
         "coval": {
           "coval_model": "alibaba/qwen3-tts-flash-realtime",
-          "sample_count": 48,
-          "ttfa_leading_silence_ms": 92,
-          "ttfa_ms": 745.7,
-          "ttfa_p90_ms": 805.5,
-          "ttfa_roundtrip_ms": 648.9,
+          "sample_count": 47,
+          "ttfa_leading_silence_ms": 93,
+          "ttfa_ms": 745.4,
+          "ttfa_p90_ms": 783,
+          "ttfa_roundtrip_ms": 646.1,
           "wer_percent": 2.66
         },
         "latency_source": "coval",
-        "sample_count": 48,
+        "sample_count": 47,
         "source": "coval",
         "sources": [
           "coval"
         ],
-        "ttfa_ms": 745.7,
-        "ttfa_p90_ms": 805.5,
+        "ttfa_ms": 745.4,
+        "ttfa_p90_ms": 783,
         "wer_percent": 2.66,
         "wer_source": "coval"
       }
@@ -2252,7 +2252,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "1",
-        "observed_at": "2027-01-01T00:51:07.529774735Z",
+        "observed_at": "2027-01-01T11:26:37.409587323Z",
         "output": "10",
         "unit": "per_1m_tokens",
         "usd": {
@@ -2292,7 +2292,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.00022",
-        "observed_at": "2027-01-01T00:51:07.566232596Z",
+        "observed_at": "2027-01-01T11:26:37.447680182Z",
         "per_hour": "0.792",
         "unit": "per_second",
         "usd": {
@@ -2312,7 +2312,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.00033",
-        "observed_at": "2027-01-01T00:51:07.566884428Z",
+        "observed_at": "2027-01-01T11:26:37.448044683Z",
         "per_hour": "1.188",
         "unit": "per_second",
         "usd": {
@@ -2344,7 +2344,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.7",
-        "observed_at": "2027-01-01T00:51:07.599262288Z",
+        "observed_at": "2027-01-01T11:26:37.454521277Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.104848"
@@ -2362,7 +2362,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.00022",
-        "observed_at": "2027-01-01T00:51:07.565594113Z",
+        "observed_at": "2027-01-01T11:26:37.447342691Z",
         "per_hour": "0.792",
         "unit": "per_second",
         "usd": {
@@ -2382,7 +2382,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.00022",
-        "observed_at": "2027-01-01T00:51:07.56532672Z",
+        "observed_at": "2027-01-01T11:26:37.447185077Z",
         "per_hour": "0.792",
         "unit": "per_second",
         "usd": {
@@ -2402,7 +2402,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.00033",
-        "observed_at": "2027-01-01T00:51:07.565971442Z",
+        "observed_at": "2027-01-01T11:26:37.447530029Z",
         "per_hour": "1.188",
         "unit": "per_second",
         "usd": {
@@ -2415,7 +2415,7 @@
       "source_id": "alibaba-qwen",
       "speech_performance": {
         "aa_name": "Qwen3 ASR Flash Realtime",
-        "checked_at": "2027-01-01T00:51:34.409441728Z",
+        "checked_at": "2027-01-01T11:27:01.042387353Z",
         "final_latency_ms": 402.6,
         "latency_source": "artificial-analysis",
         "mode": "streaming",
@@ -2433,25 +2433,25 @@
       "id": "qwen3-coder-flash",
       "legacy": false,
       "performance": {
-        "checked_at": "2027-01-01T00:51:42.491508827Z",
-        "first_token_seconds": 0.64,
-        "latency_p90_seconds": 0.872,
+        "checked_at": "2027-01-01T11:27:09.780768587Z",
+        "first_token_seconds": 0.833,
+        "latency_p90_seconds": 8.813,
         "methodology": "rolling-30m",
         "or_slug": "qwen/qwen3-coder-flash",
-        "output_tps": 81,
+        "output_tps": 50.5,
         "provider_name": "Alibaba",
         "provider_tag": "alibaba",
         "source": "openrouter",
         "sources": [
           "openrouter"
         ],
-        "throughput_p90": 49,
+        "throughput_p90": 11,
         "uptime_30m": 100
       },
       "pricing": {
         "currency": "CNY",
         "input": "1",
-        "observed_at": "2027-01-01T00:51:07.534464354Z",
+        "observed_at": "2027-01-01T11:26:37.4104476Z",
         "output": "4",
         "unit": "per_1m_tokens",
         "usd": {
@@ -2490,7 +2490,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.15",
-        "observed_at": "2027-01-01T00:51:07.378600414Z",
+        "observed_at": "2027-01-01T11:26:37.407936042Z",
         "output": "1.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -2527,7 +2527,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.15",
-        "observed_at": "2027-01-01T00:51:07.378906906Z",
+        "observed_at": "2027-01-01T11:26:37.408154156Z",
         "output": "1.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -2546,7 +2546,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "1",
-        "observed_at": "2027-01-01T00:51:07.534823505Z",
+        "observed_at": "2027-01-01T11:26:37.410620927Z",
         "output": "4",
         "unit": "per_1m_tokens",
         "usd": {
@@ -2565,7 +2565,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "10",
-        "observed_at": "2027-01-01T00:51:07.595970407Z",
+        "observed_at": "2027-01-01T11:26:37.452672913Z",
         "output": "10",
         "unit": "per_1m_tokens",
         "usd": {
@@ -2584,7 +2584,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.8",
-        "observed_at": "2027-01-01T00:51:07.374418441Z",
+        "observed_at": "2027-01-01T11:26:37.405606414Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -2603,7 +2603,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.5",
-        "observed_at": "2027-01-01T00:51:07.601093629Z",
+        "observed_at": "2027-01-01T11:26:37.455395795Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.074892"
@@ -2620,7 +2620,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.8",
-        "observed_at": "2027-01-01T00:51:07.374747577Z",
+        "observed_at": "2027-01-01T11:26:37.405778239Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -2642,7 +2642,7 @@
       "pricing": {
         "extended": {
           "deployment": "open_weights",
-          "hf_likes": 1926,
+          "hf_likes": 1927,
           "hf_repo": "Qwen/Qwen3-0.6B",
           "license": "apache-2.0",
           "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
@@ -2650,7 +2650,7 @@
           "repo_url": "https://huggingface.co/Qwen/Qwen3-0.6B"
         },
         "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
-        "observed_at": "2027-01-01T00:50:48.433592568Z",
+        "observed_at": "2027-01-01T11:26:28.200675818Z",
         "unit": "open_weights"
       },
       "publisher": "alibaba-qwen",
@@ -2671,7 +2671,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.3",
-        "observed_at": "2027-01-01T00:51:07.533430666Z",
+        "observed_at": "2027-01-01T11:26:37.409909952Z",
         "output": "0.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -2711,7 +2711,7 @@
       "pricing": {
         "extended": {
           "deployment": "open_weights",
-          "hf_likes": 2929,
+          "hf_likes": 2930,
           "hf_repo": "Qwen/QwQ-32B",
           "license": "apache-2.0",
           "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
@@ -2719,7 +2719,7 @@
           "repo_url": "https://huggingface.co/Qwen/QwQ-32B"
         },
         "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
-        "observed_at": "2027-01-01T00:50:48.427953315Z",
+        "observed_at": "2027-01-01T11:26:28.197491998Z",
         "unit": "open_weights"
       },
       "publisher": "alibaba-qwen",
@@ -2740,7 +2740,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "2.4",
-        "observed_at": "2027-01-01T00:51:07.370538693Z",
+        "observed_at": "2027-01-01T11:26:37.403447729Z",
         "output": "9.6",
         "unit": "per_1m_tokens",
         "usd": {
@@ -2778,7 +2778,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.8",
-        "observed_at": "2027-01-01T00:51:07.375024724Z",
+        "observed_at": "2027-01-01T11:26:37.405929694Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -2797,7 +2797,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.8",
-        "observed_at": "2027-01-01T00:51:07.373821591Z",
+        "observed_at": "2027-01-01T11:26:37.40528723Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -2816,7 +2816,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.8",
-        "observed_at": "2027-01-01T00:51:07.375305868Z",
+        "observed_at": "2027-01-01T11:26:37.406121058Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -2835,7 +2835,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.8",
-        "observed_at": "2027-01-01T00:51:07.3756192Z",
+        "observed_at": "2027-01-01T11:26:37.406294435Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -2865,7 +2865,7 @@
           "repo_url": "https://huggingface.co/Qwen/QwQ-32B-Preview"
         },
         "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
-        "observed_at": "2027-01-01T00:50:48.43618Z",
+        "observed_at": "2027-01-01T11:26:28.202109016Z",
         "unit": "open_weights"
       },
       "publisher": "alibaba-qwen",
@@ -2897,7 +2897,7 @@
           "repo_url": "https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct"
         },
         "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
-        "observed_at": "2027-01-01T00:50:48.431263156Z",
+        "observed_at": "2027-01-01T11:26:28.19945772Z",
         "unit": "open_weights"
       },
       "publisher": "alibaba-qwen",
@@ -2918,7 +2918,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "5",
-        "observed_at": "2027-01-01T00:51:07.534079293Z",
+        "observed_at": "2027-01-01T11:26:37.410221214Z",
         "output": "5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -2937,7 +2937,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.5",
-        "observed_at": "2027-01-01T00:51:07.597542096Z",
+        "observed_at": "2027-01-01T11:26:37.453541052Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.074892"
@@ -2966,7 +2966,7 @@
           "streaming": true
         },
         "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
-        "observed_at": "2027-01-01T00:50:44.423048177Z",
+        "observed_at": "2027-01-01T11:26:27.913201376Z",
         "unit": "open_weights"
       },
       "publisher": "alibaba-qwen",
@@ -2987,7 +2987,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.5",
-        "observed_at": "2027-01-01T00:51:07.379247339Z",
+        "observed_at": "2027-01-01T11:26:37.408331869Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -3013,24 +3013,25 @@
       "id": "qwen-plus",
       "legacy": false,
       "performance": {
-        "checked_at": "2027-01-01T00:51:42.491508827Z",
-        "first_token_seconds": 0.37,
-        "latency_p90_seconds": 0.536,
+        "checked_at": "2027-01-01T11:27:09.780768587Z",
+        "first_token_seconds": 0.352,
+        "latency_p90_seconds": 0.581,
         "methodology": "rolling-30m",
         "or_slug": "qwen/qwen-plus",
-        "output_tps": 81,
+        "output_tps": 71,
         "provider_name": "Alibaba",
         "provider_tag": "alibaba",
         "source": "openrouter",
         "sources": [
           "openrouter"
         ],
-        "throughput_p90": 66.8
+        "throughput_p90": 54,
+        "uptime_30m": 100
       },
       "pricing": {
         "currency": "CNY",
         "input": "0.8",
-        "observed_at": "2027-01-01T00:51:07.373495289Z",
+        "observed_at": "2027-01-01T11:26:37.405131669Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -3068,7 +3069,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.7",
-        "observed_at": "2027-01-01T00:51:07.59787668Z",
+        "observed_at": "2027-01-01T11:26:37.453692727Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.104848"
@@ -3085,7 +3086,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.7",
-        "observed_at": "2027-01-01T00:51:07.598156892Z",
+        "observed_at": "2027-01-01T11:26:37.453845924Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.104848"
@@ -3103,7 +3104,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "2",
-        "observed_at": "2027-01-01T00:51:07.57231297Z",
+        "observed_at": "2027-01-01T11:26:37.451078697Z",
         "per_1m_chars": "200",
         "unit": "per_10k_chars",
         "usd": {
@@ -3114,7 +3115,7 @@
       "publisher": "alibaba-qwen",
       "source_id": "alibaba-qwen",
       "speech_performance": {
-        "checked_at": "2027-01-01T00:51:34.409441728Z",
+        "checked_at": "2027-01-01T11:27:01.042387353Z",
         "elo": 1380,
         "elo_ci_lower": 1344,
         "elo_ci_upper": 1416,
@@ -3142,7 +3143,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "1",
-        "observed_at": "2027-01-01T00:51:07.571958015Z",
+        "observed_at": "2027-01-01T11:26:37.450859361Z",
         "per_1m_chars": "100",
         "unit": "per_10k_chars",
         "usd": {
@@ -3161,7 +3162,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "2",
-        "observed_at": "2027-01-01T00:51:07.571656971Z",
+        "observed_at": "2027-01-01T11:26:37.450709889Z",
         "per_1m_chars": "200",
         "unit": "per_10k_chars",
         "usd": {
@@ -3180,7 +3181,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.8",
-        "observed_at": "2027-01-01T00:51:07.571367605Z",
+        "observed_at": "2027-01-01T11:26:37.450554979Z",
         "per_1m_chars": "80",
         "unit": "per_10k_chars",
         "usd": {
@@ -3199,7 +3200,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "1.5",
-        "observed_at": "2027-01-01T00:51:07.571085149Z",
+        "observed_at": "2027-01-01T11:26:37.450414811Z",
         "per_1m_chars": "150",
         "unit": "per_10k_chars",
         "usd": {
@@ -3217,7 +3218,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.3",
-        "observed_at": "2027-01-01T00:51:07.603664183Z",
+        "observed_at": "2027-01-01T11:26:37.456832317Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.044935"
@@ -3234,7 +3235,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.00022",
-        "observed_at": "2027-01-01T00:51:07.567807299Z",
+        "observed_at": "2027-01-01T11:26:37.448566307Z",
         "per_hour": "0.792",
         "unit": "per_second",
         "usd": {
@@ -3252,7 +3253,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.8",
-        "observed_at": "2027-01-01T00:51:07.601370035Z",
+        "observed_at": "2027-01-01T11:26:37.455557495Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.119827"
@@ -3268,7 +3269,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "1.5",
-        "observed_at": "2027-01-01T00:51:07.602928184Z",
+        "observed_at": "2027-01-01T11:26:37.456439905Z",
         "output": "4.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -3286,7 +3287,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.7",
-        "observed_at": "2027-01-01T00:51:07.600198419Z",
+        "observed_at": "2027-01-01T11:26:37.454920339Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.104848"
@@ -3303,7 +3304,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.00008",
-        "observed_at": "2027-01-01T00:51:07.568681937Z",
+        "observed_at": "2027-01-01T11:26:37.44908683Z",
         "per_hour": "0.288",
         "unit": "per_second",
         "usd": {
@@ -3322,7 +3323,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.00024",
-        "observed_at": "2027-01-01T00:51:07.569276363Z",
+        "observed_at": "2027-01-01T11:26:37.44940337Z",
         "per_hour": "0.864",
         "unit": "per_second",
         "usd": {
@@ -3341,7 +3342,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.00024",
-        "observed_at": "2027-01-01T00:51:07.568978424Z",
+        "observed_at": "2027-01-01T11:26:37.449239396Z",
         "per_hour": "0.864",
         "unit": "per_second",
         "usd": {
@@ -3360,7 +3361,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.00008",
-        "observed_at": "2027-01-01T00:51:07.568395045Z",
+        "observed_at": "2027-01-01T11:26:37.448907023Z",
         "per_hour": "0.288",
         "unit": "per_second",
         "usd": {
@@ -3379,7 +3380,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.00022",
-        "observed_at": "2027-01-01T00:51:07.563180976Z",
+        "observed_at": "2027-01-01T11:26:37.445921611Z",
         "per_hour": "0.792",
         "unit": "per_second",
         "usd": {
@@ -3398,7 +3399,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.00022",
-        "observed_at": "2027-01-01T00:51:07.56472962Z",
+        "observed_at": "2027-01-01T11:26:37.446824532Z",
         "per_hour": "0.792",
         "unit": "per_second",
         "usd": {
@@ -3417,7 +3418,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.00033",
-        "observed_at": "2027-01-01T00:51:07.564105329Z",
+        "observed_at": "2027-01-01T11:26:37.446465989Z",
         "per_hour": "1.188",
         "unit": "per_second",
         "usd": {
@@ -3436,7 +3437,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "1",
-        "observed_at": "2027-01-01T00:51:07.570815473Z",
+        "observed_at": "2027-01-01T11:26:37.450273051Z",
         "per_1m_chars": "100",
         "unit": "per_10k_chars",
         "usd": {
@@ -3455,7 +3456,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.8",
-        "observed_at": "2027-01-01T00:51:07.562886683Z",
+        "observed_at": "2027-01-01T11:26:37.445761003Z",
         "output": "2.7",
         "unit": "per_1m_tokens",
         "usd": {
@@ -3474,7 +3475,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.8",
-        "observed_at": "2027-01-01T00:51:07.564398071Z",
+        "observed_at": "2027-01-01T11:26:37.446618015Z",
         "output": "2.7",
         "unit": "per_1m_tokens",
         "usd": {
@@ -3493,7 +3494,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "6",
-        "observed_at": "2027-01-01T00:51:07.565017955Z",
+        "observed_at": "2027-01-01T11:26:37.447014574Z",
         "output": "4.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -3512,7 +3513,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "6",
-        "observed_at": "2027-01-01T00:51:07.563809293Z",
+        "observed_at": "2027-01-01T11:26:37.4462846Z",
         "output": "4.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -3524,7 +3525,7 @@
       "source_id": "alibaba-qwen",
       "speech_performance": {
         "aa_name": "Qwen Audio 3.1 ASR Flash Message Streaming",
-        "checked_at": "2027-01-01T00:51:34.409441728Z",
+        "checked_at": "2027-01-01T11:27:01.042387353Z",
         "final_latency_ms": 793,
         "latency_source": "artificial-analysis",
         "mode": "streaming",
@@ -3545,7 +3546,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "1.5",
-        "observed_at": "2027-01-01T00:51:07.570167086Z",
+        "observed_at": "2027-01-01T11:26:37.449910693Z",
         "output": "12",
         "unit": "per_1m_tokens",
         "usd": {
@@ -3564,7 +3565,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "6",
-        "observed_at": "2027-01-01T00:51:07.595645106Z",
+        "observed_at": "2027-01-01T11:26:37.45250277Z",
         "output": "12",
         "unit": "per_1m_tokens",
         "usd": {
@@ -3583,7 +3584,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.0002",
-        "observed_at": "2027-01-01T00:51:07.562575664Z",
+        "observed_at": "2027-01-01T11:26:37.445598582Z",
         "per_hour": "0.72",
         "unit": "per_second",
         "usd": {
@@ -3595,14 +3596,14 @@
       "source_id": "alibaba-qwen",
       "speech_performance": {
         "aa_name": "Qwen-Audio-4-ASR",
-        "checked_at": "2027-01-01T00:51:34.409441728Z",
+        "checked_at": "2027-01-01T11:27:01.042387353Z",
         "latency_source": "artificial-analysis",
         "mode": "offline",
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis"
         ],
-        "speed_factor": 37,
+        "speed_factor": 36,
         "wer_percent": 1.58,
         "wer_source": "artificial-analysis"
       }
@@ -3615,7 +3616,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.00025",
-        "observed_at": "2027-01-01T00:51:07.563470843Z",
+        "observed_at": "2027-01-01T11:26:37.446105765Z",
         "per_hour": "0.9",
         "unit": "per_second",
         "usd": {
@@ -3634,7 +3635,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "1.4",
-        "observed_at": "2027-01-01T00:51:07.569571909Z",
+        "observed_at": "2027-01-01T11:26:37.449591609Z",
         "per_1m_chars": "140",
         "unit": "per_10k_chars",
         "usd": {
@@ -3643,7 +3644,33 @@
         }
       },
       "publisher": "alibaba-qwen",
-      "source_id": "alibaba-qwen"
+      "source_id": "alibaba-qwen",
+      "speech_performance": {
+        "cekura": {
+          "cekura_model": "Qwen-Audio-4-TTS",
+          "elo": 1030,
+          "elo_ci_lower": 1002,
+          "elo_ci_upper": 1057,
+          "latency_type": "streaming",
+          "mode": "streaming",
+          "ttfa_ms": 456,
+          "ttfa_p90_ms": 572
+        },
+        "checked_at": "2027-01-01T11:27:01.042387353Z",
+        "elo": 1030,
+        "elo_ci_lower": 1002,
+        "elo_ci_upper": 1057,
+        "elo_source": "cekura",
+        "latency_source": "cekura",
+        "latency_type": "streaming",
+        "mode": "streaming",
+        "source": "cekura",
+        "sources": [
+          "cekura"
+        ],
+        "ttfa_ms": 456,
+        "ttfa_p90_ms": 572
+      }
     },
     {
       "basis": "official",
@@ -3652,7 +3679,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "54",
-        "observed_at": "2027-01-01T00:51:07.536753194Z",
+        "observed_at": "2027-01-01T11:26:37.411663284Z",
         "output": "163",
         "unit": "per_1m_tokens",
         "usd": {
@@ -3670,7 +3697,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.6",
-        "observed_at": "2027-01-01T00:51:07.536444428Z",
+        "observed_at": "2027-01-01T11:26:37.411514684Z",
         "output": "1",
         "unit": "per_1m_tokens",
         "usd": {
@@ -3688,7 +3715,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.25",
-        "observed_at": "2027-01-01T00:51:07.602329401Z",
+        "observed_at": "2027-01-01T11:26:37.456093771Z",
         "output": "1.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -3715,7 +3742,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.7",
-        "observed_at": "2027-01-01T00:51:07.535831745Z",
+        "observed_at": "2027-01-01T11:26:37.411169191Z",
         "output": "1.95",
         "unit": "per_1m_tokens",
         "usd": {
@@ -3742,7 +3769,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "1.8",
-        "observed_at": "2027-01-01T00:51:07.535460415Z",
+        "observed_at": "2027-01-01T11:26:37.410988683Z",
         "output": "5.4",
         "unit": "per_1m_tokens",
         "usd": {
@@ -3779,7 +3806,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "65",
-        "observed_at": "2027-01-01T00:51:07.535096777Z",
+        "observed_at": "2027-01-01T11:26:37.410780915Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "9.735932"
@@ -3795,7 +3822,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.8",
-        "observed_at": "2027-01-01T00:51:07.602002398Z",
+        "observed_at": "2027-01-01T11:26:37.455891881Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -3822,7 +3849,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.7",
-        "observed_at": "2027-01-01T00:51:07.598974825Z",
+        "observed_at": "2027-01-01T11:26:37.454376512Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.104848"
@@ -3838,7 +3865,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.5",
-        "observed_at": "2027-01-01T00:51:07.600794357Z",
+        "observed_at": "2027-01-01T11:26:37.455246233Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.074892"
@@ -3854,7 +3881,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.5",
-        "observed_at": "2027-01-01T00:51:07.532858914Z",
+        "observed_at": "2027-01-01T11:26:37.409740881Z",
         "output": "2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -3871,7 +3898,7 @@
       "legacy": false,
       "performance": {
         "aa_slug": "qwen3-5-omni-flash",
-        "checked_at": "2027-01-01T00:51:34.628827924Z",
+        "checked_at": "2027-01-01T11:27:01.213017575Z",
         "first_answer_token_seconds": 2.98,
         "first_token_seconds": 2.98,
         "methodology": "v3",
@@ -3885,7 +3912,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "2.2",
-        "observed_at": "2027-01-01T00:51:07.380622952Z",
+        "observed_at": "2027-01-01T11:26:37.409060461Z",
         "output": "13.3",
         "unit": "per_1m_tokens",
         "usd": {
@@ -3902,9 +3929,9 @@
       "legacy": false,
       "performance": {
         "aa_slug": "qwen3-5-omni-plus",
-        "checked_at": "2027-01-01T00:51:34.628827924Z",
-        "first_answer_token_seconds": 2.58,
-        "first_token_seconds": 2.58,
+        "checked_at": "2027-01-01T11:27:01.213017575Z",
+        "first_answer_token_seconds": 2.57,
+        "first_token_seconds": 2.57,
         "methodology": "v3",
         "output_tps": 99,
         "source": "artificial-analysis",
@@ -3916,7 +3943,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "7",
-        "observed_at": "2027-01-01T00:51:07.380007444Z",
+        "observed_at": "2027-01-01T11:26:37.408690742Z",
         "output": "40",
         "unit": "per_1m_tokens",
         "usd": {
@@ -3934,7 +3961,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.5",
-        "observed_at": "2027-01-01T00:51:07.59661645Z",
+        "observed_at": "2027-01-01T11:26:37.453009833Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.074892"
@@ -3950,7 +3977,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.125",
-        "observed_at": "2027-01-01T00:51:07.596950133Z",
+        "observed_at": "2027-01-01T11:26:37.453170432Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.018723"
@@ -3966,7 +3993,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.5",
-        "observed_at": "2027-01-01T00:51:07.600492512Z",
+        "observed_at": "2027-01-01T11:26:37.455095639Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.074892"
@@ -3982,7 +4009,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.7",
-        "observed_at": "2027-01-01T00:51:07.598677898Z",
+        "observed_at": "2027-01-01T11:26:37.454222273Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.104848"
@@ -3998,7 +4025,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.7",
-        "observed_at": "2027-01-01T00:51:07.598403484Z",
+        "observed_at": "2027-01-01T11:26:37.454055115Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.104848"
@@ -4014,7 +4041,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.15",
-        "observed_at": "2027-01-01T00:51:07.59988024Z",
+        "observed_at": "2027-01-01T11:26:37.454777797Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.022468"
@@ -4030,7 +4057,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.5",
-        "observed_at": "2027-01-01T00:51:07.599559536Z",
+        "observed_at": "2027-01-01T11:26:37.454652351Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.074892"
@@ -4046,7 +4073,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.4",
-        "observed_at": "2027-01-01T00:51:07.601655676Z",
+        "observed_at": "2027-01-01T11:26:37.455710752Z",
         "output": "1",
         "unit": "per_1m_tokens",
         "usd": {
@@ -4064,7 +4091,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "0.2",
-        "observed_at": "2027-01-01T00:51:07.537360719Z",
+        "observed_at": "2027-01-01T11:26:37.412004181Z",
         "output": "0.4",
         "unit": "per_1m_tokens",
         "usd": {
@@ -4082,7 +4109,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "1",
-        "observed_at": "2027-01-01T00:51:07.537650266Z",
+        "observed_at": "2027-01-01T11:26:37.412153062Z",
         "output": "2.7",
         "unit": "per_1m_tokens",
         "usd": {
@@ -4100,7 +4127,7 @@
       "pricing": {
         "currency": "CNY",
         "input": "1.5",
-        "observed_at": "2027-01-01T00:51:07.562158685Z",
+        "observed_at": "2027-01-01T11:26:37.445348961Z",
         "output": "6",
         "unit": "per_1m_tokens",
         "usd": {
@@ -4249,7 +4276,7 @@
       "legacy": true,
       "performance": {
         "aa_slug": "qwen2-5-72b-instruct",
-        "checked_at": "2027-01-01T00:51:34.628827924Z",
+        "checked_at": "2027-01-01T11:27:01.213017575Z",
         "first_answer_token_seconds": 4.99,
         "first_token_seconds": 4.99,
         "methodology": "v3",

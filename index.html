@@ -108,7 +108,7 @@
                 </svg>
                 <span data-i18n="nav.catalog">模型价格与规格库 (LLM)</span>
               </span>
-              <span id="nav-catalog-count" class="nav-count num">532</span>
+              <span id="nav-catalog-count" class="nav-count num">538</span>
             </button>
             <button id="nav-asr" class="nav-btn" type="button" data-view="asr">
               <span class="nav-btn-left">
@@ -119,7 +119,7 @@
                 </svg>
                 <span data-i18n="nav.asr">语音识别 (ASR)</span>
               </span>
-              <span id="nav-asr-count" class="nav-count num">195</span>
+              <span id="nav-asr-count" class="nav-count num">197</span>
             </button>
             <button id="nav-tts" class="nav-btn" type="button" data-view="tts">
               <span class="nav-btn-left">
@@ -130,7 +130,7 @@
                 </svg>
                 <span data-i18n="nav.tts">语音合成 (TTS)</span>
               </span>
-              <span id="nav-tts-count" class="nav-count num">124</span>
+              <span id="nav-tts-count" class="nav-count num">126</span>
             </button>
             <button id="nav-api" class="nav-btn" type="button" data-view="api">
               <span class="nav-btn-left">
@@ -253,10 +253,10 @@
             <div>
               <h1 id="sheet-title">公开模型价格与规格库 (LLM)</h1>
               <p id="catalog-sub" class="sheet-sub num">
-                在售 532 / 共 730 个原厂官方 LLM · 另含 195 个 ASR、124 个 TTS 与 1131 条渠道报价 · 最近同步 2027-01-01T00:51:42Z
+                在售 538 / 共 736 个原厂官方 LLM · 另含 197 个 ASR、126 个 TTS 与 1131 条渠道报价 · 最近同步 2027-01-01T11:27:10Z
               </p>
               <p id="api-sub" class="sheet-sub num" hidden>
-                每日自动从原厂定价页与公开元数据同步构建 · 基准汇率 1 USD = 6.6763 CNY · 最近构建 2027-01-01T00:51:42Z
+                每日自动从原厂定价页与公开元数据同步构建 · 基准汇率 1 USD = 6.6763 CNY · 最近构建 2027-01-01T11:27:10Z
               </p>
             </div>
             <div id="catalog-head-actions" class="sheet-actions">
@@ -313,11 +313,11 @@
               <span id="utabs-ink" class="utabs-ink" aria-hidden="true"></span>
               <button class="utab" type="button" role="tab" data-preset="active_official" aria-selected="true">
                 <span data-i18n="tab.activeOfficial">在售官方模型</span>
-                <span class="utab-n num" data-preset-cnt="active_official">532</span>
+                <span class="utab-n num" data-preset-cnt="active_official">538</span>
               </button>
               <button class="utab" type="button" role="tab" data-preset="all_official" aria-selected="false">
                 <span data-i18n="tab.allOfficial">全部官方含归档</span>
-                <span class="utab-n num" data-preset-cnt="all_official">730</span>
+                <span class="utab-n num" data-preset-cnt="all_official">736</span>
               </button>
               <button class="utab" type="button" role="tab" data-preset="channel" aria-selected="false">
                 <span data-i18n="tab.channel">第三方渠道参考价</span>
@@ -382,15 +382,15 @@
             <div class="kpi-strip num">
               <div class="kpi-cell">
                 <div class="kpi-k" data-i18n="kpi.official">在售 / 全部官方</div>
-                <div class="kpi-v">851 / 1058</div>
+                <div class="kpi-v">861 / 1068</div>
               </div>
               <div class="kpi-cell">
                 <div class="kpi-k" data-i18n="kpi.speech">在售 ASR / TTS</div>
-                <div class="kpi-v">195 / 124</div>
+                <div class="kpi-v">197 / 126</div>
               </div>
               <div class="kpi-cell">
                 <div class="kpi-k" data-i18n="kpi.speechPerf">语音基准实测</div>
-                <div class="kpi-v">170</div>
+                <div class="kpi-v">172</div>
               </div>
               <div class="kpi-cell">
                 <div class="kpi-k" data-i18n="kpi.perf">AA v3 实测性能</div>
@@ -435,7 +435,7 @@
                     <div class="ep-top">
                       <span class="ep-title-group"><span class="ep-tag accent" data-i18n="tag.recommended">推荐</span><span class="ep-name" data-i18n="ep.active.name">仅在售官方模型（models-active.json）</span></span>
                     </div>
-                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.active.desc" data-count="851">共 851 个在售原厂模型（含 LLM + ASR + TTS），排除历史旧模型，适合全量生产拉取。</p>
+                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.active.desc" data-count="861">共 861 个在售原厂模型（含 LLM + ASR + TTS），排除历史旧模型，适合全量生产拉取。</p>
                   </div>
                   <div class="url-join">
                     <code class="mono" data-rel="api/v1/models-active.json">/api/v1/models-active.json</code>
@@ -449,7 +449,7 @@
                     <div class="ep-top">
                       <span class="ep-title-group"><span class="ep-tag teal">ASR</span><span class="ep-name" data-i18n="ep.asr.name">语音识别专用接口（asr-active / asr.json）</span></span>
                     </div>
-                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.asr.desc" data-count="195" data-count2="202" data-count3="23">在售 195 / 全部 202 个官方 ASR，asr.json 另附 23 条渠道价（独立 channels 字段）及延迟/WER 实测。</p>
+                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.asr.desc" data-count="197" data-count2="204" data-count3="23">在售 197 / 全部 204 个官方 ASR，asr.json 另附 23 条渠道价（独立 channels 字段）及延迟/WER 实测。</p>
                   </div>
                   <div style="display:grid;gap:6px;">
                     <div class="url-join">
@@ -470,7 +470,7 @@
                     <div class="ep-top">
                       <span class="ep-title-group"><span class="ep-tag teal">TTS</span><span class="ep-name" data-i18n="ep.tts.name">语音合成专用接口（tts-active / tts.json）</span></span>
                     </div>
-                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.tts.desc" data-count="124" data-count2="126" data-count3="16">在售 124 / 全部 126 个官方 TTS，tts.json 另附 16 条渠道价（独立 channels 字段）及 TTFA/Elo 实测。</p>
+                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.tts.desc" data-count="126" data-count2="128" data-count3="16">在售 126 / 全部 128 个官方 TTS，tts.json 另附 16 条渠道价（独立 channels 字段）及 TTFA/Elo 实测。</p>
                   </div>
                   <div style="display:grid;gap:6px;">
                     <div class="url-join">
@@ -491,7 +491,7 @@
                     <div class="ep-top">
                       <span class="ep-title-group"><span class="ep-tag accent">LLM</span><span class="ep-name" data-i18n="ep.llm.name">纯大模型专用接口（llm-active / llm.json）</span></span>
                     </div>
-                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.llm.desc" data-count="532" data-count2="730">在售 532 / 全部 730 个纯 LLM 官方条目（已排除 ASR / TTS），免过滤直接消费。</p>
+                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.llm.desc" data-count="538" data-count2="736">在售 538 / 全部 736 个纯 LLM 官方条目（已排除 ASR / TTS），免过滤直接消费。</p>
                   </div>
                   <div style="display:grid;gap:6px;">
                     <div class="url-join">
@@ -533,7 +533,7 @@
                     <div class="ep-top">
                       <span class="ep-title-group"><span class="ep-tag">FULL</span><span class="ep-name" data-i18n="ep.full.name">全部官方模型总表（models.json）</span></span>
                     </div>
-                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.full.desc" data-count="1058">共 1058 个原厂官方模型（含 LLM + ASR + TTS、历史归档与 AA/Coval 实测）。</p>
+                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.full.desc" data-count="1068">共 1068 个原厂官方模型（含 LLM + ASR + TTS、历史归档与 AA/Coval 实测）。</p>
                   </div>
                   <div class="url-join">
                     <code class="mono" data-rel="api/v1/models.json">/api/v1/models.json</code>
@@ -635,7 +635,7 @@
                     <div class="ep-top">
                       <span class="ep-title-group"><span class="ep-tag accent" data-i18n="tag.recV1">推荐 V1</span><span class="ep-name" data-i18n="ep.v1base.name">纯原厂 v1 计费表达式预设</span></span>
                     </div>
-                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.v1base.desc" data-count="696">共 696 个原厂模型，完整支持峰谷分时与节假日规则。</p>
+                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.v1base.desc" data-count="698">共 698 个原厂模型，完整支持峰谷分时与节假日规则。</p>
                   </div>
                   <div class="url-join">
                     <code class="mono" data-rel="api/newapi/ratio_config-v1-base.json">/api/newapi/ratio_config-v1-base.json</code>
@@ -649,7 +649,7 @@
                     <div class="ep-top">
                       <span class="ep-title-group"><span class="ep-tag teal">ACTIVE</span><span class="ep-name" data-i18n="ep.v1active.name">仅现行在售原厂模型 v1 预设</span></span>
                     </div>
-                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.v1active.desc" data-count="491">共 491 个在售原厂模型，不含已下架历史条目。</p>
+                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.v1active.desc" data-count="493">共 493 个在售原厂模型，不含已下架历史条目。</p>
                   </div>
                   <div class="url-join">
                     <code class="mono" data-rel="api/newapi/ratio_config-v1-active.json">/api/newapi/ratio_config-v1-active.json</code>
@@ -663,7 +663,7 @@
                     <div class="ep-top">
                       <span class="ep-title-group"><span class="ep-tag">HYBRID</span><span class="ep-name" data-i18n="ep.hybrid.name">混合兼容预设</span></span>
                     </div>
-                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.hybrid.desc" data-count="696">共 696 个模型（常规数字倍率 + 分时表达式混合）。</p>
+                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.hybrid.desc" data-count="698">共 698 个模型（常规数字倍率 + 分时表达式混合）。</p>
                   </div>
                   <div class="url-join">
                     <code class="mono" data-rel="api/newapi/ratio_config-hybrid.json">/api/newapi/ratio_config-hybrid.json</code>
@@ -677,7 +677,7 @@
                     <div class="ep-top">
                       <span class="ep-title-group"><span class="ep-tag">CLASSIC</span><span class="ep-name" data-i18n="ep.classic.name">经典数字倍率预设</span></span>
                     </div>
-                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.classic.desc" data-count="696">共 696 个模型（model_ratio / completion_ratio / cache_ratio）。</p>
+                    <p class="ep-desc num" style="margin-top:6px;" data-i18n-tpl="ep.classic.desc" data-count="698">共 698 个模型（model_ratio / completion_ratio / cache_ratio）。</p>
                   </div>
                   <div class="url-join">
                     <code class="mono" data-rel="api/newapi/ratio_config-ratio.json">/api/newapi/ratio_config-ratio.json</code>
@@ -689,7 +689,7 @@
                 <div class="ep-item ep-wide">
                   <div class="ep-top">
                     <span class="ep-title-group"><span class="ep-tag">STANDARD</span><span class="ep-name" data-i18n="ep.std.name">标准 /api/pricing 端点</span></span>
-                    <span class="ep-desc num" data-i18n-tpl="ep.std.desc" data-count="696">共 696 个模型（适配 New API 标准 pricing 同步）</span>
+                    <span class="ep-desc num" data-i18n-tpl="ep.std.desc" data-count="698">共 698 个模型（适配 New API 标准 pricing 同步）</span>
                   </div>
                   <div class="url-join">
                     <code class="mono" data-rel="api/pricing">/api/pricing</code>

@@ -1,12 +1,12 @@
 {
-  "active_count": 8,
+  "active_count": 10,
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
     "rate": "6.6763",
     "source": "open.er-api.com"
   },
-  "generated_at": "2027-01-01T00:51:43Z",
+  "generated_at": "2027-01-01T11:27:10Z",
   "models": [
     {
       "basis": "official",
@@ -15,47 +15,47 @@
       "legacy": false,
       "performance": {
         "aa_slug": "deepseek-v4-1-flash-non-reasoning",
-        "checked_at": "2027-01-01T00:51:34.628827924Z",
+        "checked_at": "2027-01-01T11:27:01.213017575Z",
         "effort": "non_reasoning",
         "effort_label": "Non-reasoning",
         "efforts": [
           {
             "effort": "non_reasoning",
-            "first_answer_token_seconds": 0.7,
-            "first_token_seconds": 0.7,
+            "first_answer_token_seconds": 0.69,
+            "first_token_seconds": 0.69,
             "label": "Non-reasoning",
-            "output_tps": 213,
+            "output_tps": 212,
             "slug": "deepseek-v4-1-flash-non-reasoning"
           },
           {
             "effort": "low",
-            "first_answer_token_seconds": 12.51,
-            "first_token_seconds": 0.87,
+            "first_answer_token_seconds": 12.27,
+            "first_token_seconds": 0.83,
             "label": "Low",
-            "output_tps": 232,
+            "output_tps": 233,
             "slug": "deepseek-v4-1-flash-low"
           },
           {
             "effort": "high",
-            "first_answer_token_seconds": 20.62,
-            "first_token_seconds": 0.75,
+            "first_answer_token_seconds": 20.38,
+            "first_token_seconds": 0.74,
             "label": "High",
-            "output_tps": 212,
+            "output_tps": 214,
             "slug": "deepseek-v4-1-flash-1214-high"
           },
           {
             "effort": "max",
-            "first_answer_token_seconds": 30.6,
-            "first_token_seconds": 0.74,
+            "first_answer_token_seconds": 30.03,
+            "first_token_seconds": 0.72,
             "label": "Max",
             "output_tps": 224,
             "slug": "deepseek-v4-1-flash"
           }
         ],
-        "first_answer_token_seconds": 0.7,
-        "first_token_seconds": 0.7,
+        "first_answer_token_seconds": 0.69,
+        "first_token_seconds": 0.69,
         "methodology": "v3",
-        "output_tps": 213,
+        "output_tps": 212,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis"
@@ -65,7 +65,7 @@
         "cache_read": "0.04",
         "currency": "CNY",
         "input": "2",
-        "observed_at": "2027-01-01T00:51:00.082804023Z",
+        "observed_at": "2027-01-01T11:26:29.610579571Z",
         "offpeak": {
           "cache_read": "0.02",
           "input": "1",
@@ -142,7 +142,7 @@
       "legacy": false,
       "performance": {
         "aa_slug": "deepseek-v4-flash",
-        "checked_at": "2027-01-01T00:51:34.628827924Z",
+        "checked_at": "2027-01-01T11:27:01.213017575Z",
         "effort": "max",
         "effort_label": "Max",
         "first_answer_token_seconds": 25.22,
@@ -157,7 +157,7 @@
       "pricing": {
         "extended": {
           "deployment": "open_weights",
-          "hf_likes": 3951,
+          "hf_likes": 3950,
           "hf_repo": "deepseek-ai/DeepSeek-V4-Flash-0731",
           "license": "mit",
           "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
@@ -165,7 +165,7 @@
           "repo_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731"
         },
         "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
-        "observed_at": "2027-01-01T00:50:48.425193453Z",
+        "observed_at": "2027-01-01T11:26:28.195711541Z",
         "unit": "open_weights"
       },
       "publisher": "deepseek",
@@ -198,39 +198,39 @@
       "legacy": false,
       "performance": {
         "aa_slug": "deepseek-v4-pro-high",
-        "checked_at": "2027-01-01T00:51:34.628827924Z",
+        "checked_at": "2027-01-01T11:27:01.213017575Z",
         "effort": "high",
         "effort_label": "High",
         "efforts": [
           {
             "effort": "non_reasoning",
-            "first_answer_token_seconds": 3.4,
-            "first_token_seconds": 3.4,
+            "first_answer_token_seconds": 3.54,
+            "first_token_seconds": 3.54,
             "label": "Non-reasoning",
             "output_tps": 73,
             "slug": "deepseek-v4-pro-non-reasoning"
           },
           {
             "effort": "high",
-            "first_answer_token_seconds": 55.29,
-            "first_token_seconds": 3.26,
+            "first_answer_token_seconds": 52.91,
+            "first_token_seconds": 3.08,
             "label": "High",
-            "output_tps": 75,
+            "output_tps": 79,
             "slug": "deepseek-v4-pro-high"
           },
           {
             "effort": "max",
-            "first_answer_token_seconds": 54.4,
-            "first_token_seconds": 3.32,
+            "first_answer_token_seconds": 51.92,
+            "first_token_seconds": 3.31,
             "label": "Max",
-            "output_tps": 70,
+            "output_tps": 74,
             "slug": "deepseek-v4-pro"
           }
         ],
-        "first_answer_token_seconds": 55.29,
-        "first_token_seconds": 3.26,
+        "first_answer_token_seconds": 52.91,
+        "first_token_seconds": 3.08,
         "methodology": "v3",
-        "output_tps": 75,
+        "output_tps": 79,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis",
@@ -241,7 +241,7 @@
         "cache_read": "0.3",
         "currency": "CNY",
         "input": "9",
-        "observed_at": "2027-01-01T00:51:00.120402688Z",
+        "observed_at": "2027-01-01T11:26:29.611203972Z",
         "offpeak": {
           "cache_read": "0.15",
           "input": "4.5",
@@ -326,7 +326,7 @@
           "repo_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash"
         },
         "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
-        "observed_at": "2027-01-01T00:50:48.43012573Z",
+        "observed_at": "2027-01-01T11:26:28.198774321Z",
         "unit": "open_weights"
       },
       "publisher": "deepseek",
@@ -370,7 +370,7 @@
           "repo_url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-0528"
         },
         "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
-        "observed_at": "2027-01-01T00:50:48.429410111Z",
+        "observed_at": "2027-01-01T11:26:28.198363598Z",
         "unit": "open_weights"
       },
       "publisher": "deepseek",
@@ -414,7 +414,7 @@
           "repo_url": "https://huggingface.co/deepseek-ai/DeepSeek-V3-0324"
         },
         "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
-        "observed_at": "2027-01-01T00:50:48.426957403Z",
+        "observed_at": "2027-01-01T11:26:28.196879824Z",
         "unit": "open_weights"
       },
       "publisher": "deepseek",
@@ -437,7 +437,7 @@
       "legacy": false,
       "performance": {
         "aa_slug": "deepseek-r1",
-        "checked_at": "2027-01-01T00:51:34.628827924Z",
+        "checked_at": "2027-01-01T11:27:01.213017575Z",
         "first_answer_token_seconds": 34.17,
         "first_token_seconds": 2.81,
         "methodology": "v3",
@@ -450,7 +450,7 @@
       "pricing": {
         "extended": {
           "deployment": "open_weights",
-          "hf_likes": 13772,
+          "hf_likes": 13773,
           "hf_repo": "deepseek-ai/DeepSeek-R1",
           "license": "mit",
           "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
@@ -458,7 +458,7 @@
           "repo_url": "https://huggingface.co/deepseek-ai/DeepSeek-R1"
         },
         "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
-        "observed_at": "2027-01-01T00:50:48.422196644Z",
+        "observed_at": "2027-01-01T11:26:28.18954404Z",
         "unit": "open_weights"
       },
       "publisher": "deepseek",
@@ -481,7 +481,7 @@
       "legacy": false,
       "performance": {
         "aa_slug": "deepseek-v3",
-        "checked_at": "2027-01-01T00:51:34.628827924Z",
+        "checked_at": "2027-01-01T11:27:01.213017575Z",
         "first_answer_token_seconds": 1,
         "first_token_seconds": 1,
         "methodology": "v3",
@@ -501,7 +501,7 @@
           "repo_url": "https://huggingface.co/deepseek-ai/DeepSeek-V3"
         },
         "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
-        "observed_at": "2027-01-01T00:50:48.424817476Z",
+        "observed_at": "2027-01-01T11:26:28.195463451Z",
         "unit": "open_weights"
       },
       "publisher": "deepseek",
@@ -517,12 +517,60 @@
     },
     {
       "basis": "official",
+      "display_name": "DeepSeek ASR",
+      "id": "deepseek-asr",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "currency": "CNY",
+        "extended": {
+          "billing_note": "限时折扣价（刊例价 ¥0.78）",
+          "standard_rate": "¥0.78"
+        },
+        "input": "0.39",
+        "observed_at": "2027-01-01T11:26:29.617587746Z",
+        "per_hour": "0.39",
+        "unit": "per_hour",
+        "usd": {
+          "input": "0.058416",
+          "per_hour": "0.058416"
+        }
+      },
+      "publisher": "deepseek",
+      "source_id": "deepseek"
+    },
+    {
+      "basis": "official",
+      "display_name": "DeepSeek TTS",
+      "id": "deepseek-tts",
+      "legacy": false,
+      "model_type": "tts",
+      "pricing": {
+        "currency": "CNY",
+        "extended": {
+          "billing_note": "限时折扣价（刊例价 ¥3）",
+          "standard_rate": "¥3"
+        },
+        "input": "1.5",
+        "observed_at": "2027-01-01T11:26:29.617424713Z",
+        "per_1m_chars": "150",
+        "unit": "per_10k_chars",
+        "usd": {
+          "input": "0.224675",
+          "per_1m_chars": "22.467534"
+        }
+      },
+      "publisher": "deepseek",
+      "source_id": "deepseek"
+    },
+    {
+      "basis": "official",
       "display_name": "DeepSeek-V4.1-Flash-1017",
       "id": "deepseek-v4.1-flash-1017",
       "legacy": true,
       "performance": {
         "aa_slug": "deepseek-v4-1-flash-1017",
-        "checked_at": "2027-01-01T00:51:34.628827924Z",
+        "checked_at": "2027-01-01T11:27:01.213017575Z",
         "effort": "max",
         "effort_label": "Max",
         "efforts": [
@@ -596,7 +644,7 @@
       "legacy": true,
       "performance": {
         "aa_slug": "deepseek-v4-1-flash-0910",
-        "checked_at": "2027-01-01T00:51:34.628827924Z",
+        "checked_at": "2027-01-01T11:27:01.213017575Z",
         "effort": "max",
         "effort_label": "Max",
         "efforts": [
@@ -670,7 +718,7 @@
         "cache_read": "0.04",
         "currency": "CNY",
         "input": "2",
-        "observed_at": "2027-01-01T00:51:00.183943126Z",
+        "observed_at": "2027-01-01T11:26:29.617242832Z",
         "offpeak": {
           "cache_read": "0.02",
           "input": "1",
@@ -737,7 +785,7 @@
       "legacy": true,
       "performance": {
         "aa_slug": "deepseek-v3-2-reasoning",
-        "checked_at": "2027-01-01T00:51:34.628827924Z",
+        "checked_at": "2027-01-01T11:27:01.213017575Z",
         "effort": "reasoning",
         "effort_label": "Reasoning",
         "efforts": [
@@ -880,7 +928,7 @@
       "legacy": true,
       "performance": {
         "aa_slug": "deepseek-v3-1-reasoning",
-        "checked_at": "2027-01-01T00:51:34.628827924Z",
+        "checked_at": "2027-01-01T11:27:01.213017575Z",
         "effort": "reasoning",
         "effort_label": "Reasoning",
         "efforts": [
@@ -1048,7 +1096,7 @@
     }
   ],
   "schema_version": "1.0",
-  "total": 20,
+  "total": 22,
   "vendor": "deepseek",
   "vendor_name": "DeepSeek"
 }

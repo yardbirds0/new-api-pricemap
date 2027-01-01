@@ -1668,6 +1668,8 @@
 
     const searchBlob = [
       modelId,
+      modelId.replace(/[-_\s]+/g, ""),
+      modelId.replace(/[-_.:/]+/g, " "),
       raw.display_name,
       ...(Array.isArray(raw.aliases) ? raw.aliases : []),
       sourceKey,

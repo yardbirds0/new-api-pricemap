@@ -6,7 +6,7 @@
     "rate": "6.6763",
     "source": "open.er-api.com"
   },
-  "generated_at": "2027-01-01T00:51:43Z",
+  "generated_at": "2027-01-01T11:27:10Z",
   "models": [
     {
       "basis": "official",
@@ -17,7 +17,7 @@
       "pricing": {
         "currency": "USD",
         "input": "39.2",
-        "observed_at": "2027-01-01T00:50:59.068454197Z",
+        "observed_at": "2027-01-01T11:26:32.052564806Z",
         "per_1m_chars": "39.2",
         "unit": "per_1m_chars",
         "usd": {
@@ -33,38 +33,44 @@
         "aa_slug": "cartesia_jasmine",
         "cekura": {
           "cekura_model": "Cartesia Sonic 3.6",
-          "latency_type": "non-streaming",
-          "ttfa_ms": 286
+          "elo": 928,
+          "elo_ci_lower": 906,
+          "elo_ci_upper": 951,
+          "latency_type": "streaming",
+          "mode": "streaming",
+          "ttfa_ms": 472,
+          "ttfa_p90_ms": 615
         },
-        "chars_per_second": 205.9,
-        "checked_at": "2027-01-01T00:51:34.409441728Z",
+        "chars_per_second": 205.2,
+        "checked_at": "2027-01-01T11:27:01.042387353Z",
         "coval": {
           "coval_model": "cartesia/sonic-3.6",
-          "sample_count": 48,
-          "ttfa_leading_silence_ms": 142,
-          "ttfa_ms": 273,
-          "ttfa_p90_ms": 319.8,
-          "ttfa_roundtrip_ms": 125,
+          "sample_count": 47,
+          "ttfa_leading_silence_ms": 139,
+          "ttfa_ms": 301.7,
+          "ttfa_p90_ms": 325.5,
+          "ttfa_roundtrip_ms": 168.8,
           "wer_percent": 1.32
         },
         "elo": 1298.5,
         "elo_ci_lower": 1287.5,
         "elo_ci_upper": 1309.5,
         "elo_source": "artificial-analysis",
-        "energy_onset_offset_ms": 134,
-        "first_audio_chunk_ms": 119.6,
-        "generation_time_seconds": 12.85,
+        "energy_onset_offset_ms": 139,
+        "first_audio_chunk_ms": 118.7,
+        "generation_time_seconds": 12.83,
         "latency_source": "artificial-analysis",
+        "mode": "streaming",
         "progressive_audio": true,
-        "sample_count": 72,
+        "sample_count": 84,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis",
           "coval",
           "cekura"
         ],
-        "ttfa_ms": 261.8,
-        "ttfa_p90_ms": 358,
+        "ttfa_ms": 263.6,
+        "ttfa_p90_ms": 357.3,
         "wer_percent": 1.32,
         "wer_source": "coval"
       }
@@ -78,7 +84,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.4234",
-        "observed_at": "2027-01-01T00:50:59.100311242Z",
+        "observed_at": "2027-01-01T11:26:32.134764963Z",
         "per_hour": "0.4234",
         "unit": "per_hour",
         "usd": {
@@ -97,20 +103,20 @@
           "pipecat_wer_percent": 2.1,
           "streaming_wer_percent": 2.6
         },
-        "checked_at": "2027-01-01T00:51:34.409441728Z",
+        "checked_at": "2027-01-01T11:27:01.042387353Z",
         "coval": {
           "coval_model": "cartesia/ink-2",
-          "final_latency_ms": 110.4,
-          "final_latency_p90_ms": 126.8,
+          "final_latency_ms": 107,
+          "final_latency_p90_ms": 121.1,
           "mode": "streaming",
-          "sample_count": 48,
+          "sample_count": 47,
           "streaming_wer_percent": 3.39,
-          "ttfp_ms": 1612.3
+          "ttfp_ms": 1610.6
         },
         "final_latency_ms": 135.7,
         "latency_source": "artificial-analysis",
         "mode": "streaming",
-        "sample_count": 48,
+        "sample_count": 47,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis",

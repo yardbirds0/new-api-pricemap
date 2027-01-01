@@ -6,7 +6,7 @@
     "rate": "6.6763",
     "source": "open.er-api.com"
   },
-  "generated_at": "2027-01-01T00:51:43Z",
+  "generated_at": "2027-01-01T11:27:10Z",
   "models": [
     {
       "basis": "official",
@@ -17,7 +17,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2027-01-01T00:50:53.447643549Z",
+        "observed_at": "2027-01-01T11:26:14.847781072Z",
         "per_hour": "0.1",
         "unit": "per_hour",
         "usd": {
@@ -30,14 +30,14 @@
       "source_id": "soniox",
       "speech_performance": {
         "aa_name": "Soniox v6 Async",
-        "checked_at": "2027-01-01T00:51:34.409441728Z",
+        "checked_at": "2027-01-01T11:27:01.042387353Z",
         "latency_source": "artificial-analysis",
         "mode": "offline",
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis"
         ],
-        "speed_factor": 68,
+        "speed_factor": 66.4,
         "wer_percent": 2.86,
         "wer_source": "artificial-analysis"
       }
@@ -51,7 +51,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.12",
-        "observed_at": "2027-01-01T00:50:53.448025756Z",
+        "observed_at": "2027-01-01T11:26:14.848035772Z",
         "per_hour": "0.12",
         "unit": "per_hour",
         "usd": {
@@ -64,20 +64,20 @@
       "source_id": "soniox",
       "speech_performance": {
         "aa_name": "Soniox v6 Real-Time",
-        "checked_at": "2027-01-01T00:51:34.409441728Z",
+        "checked_at": "2027-01-01T11:27:01.042387353Z",
         "coval": {
           "coval_model": "soniox/stt-rt-v6",
-          "final_latency_ms": 274.3,
-          "final_latency_p90_ms": 283,
+          "final_latency_ms": 276.2,
+          "final_latency_p90_ms": 283.1,
           "mode": "streaming",
-          "sample_count": 48,
+          "sample_count": 47,
           "streaming_wer_percent": 3.32,
-          "ttfp_ms": 1189.9
+          "ttfp_ms": 1187.4
         },
         "final_latency_ms": 79.9,
         "latency_source": "artificial-analysis",
         "mode": "streaming",
-        "sample_count": 48,
+        "sample_count": 47,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis",
@@ -97,7 +97,7 @@
       "pricing": {
         "currency": "USD",
         "input": "4",
-        "observed_at": "2027-01-01T00:50:53.448431237Z",
+        "observed_at": "2027-01-01T11:26:14.848326676Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "4"
@@ -111,30 +111,36 @@
         "aa_slug": "soniox_tts-rt-v2",
         "cekura": {
           "cekura_model": "Soniox TTS RT v2",
-          "latency_type": "non-streaming",
-          "ttfa_ms": 241
+          "elo": 974,
+          "elo_ci_lower": 953,
+          "elo_ci_upper": 996,
+          "latency_type": "streaming",
+          "mode": "streaming",
+          "ttfa_ms": 498,
+          "ttfa_p90_ms": 643
         },
         "chars_per_second": 18.6,
-        "checked_at": "2027-01-01T00:51:34.409441728Z",
+        "checked_at": "2027-01-01T11:27:01.042387353Z",
         "coval": {
           "coval_model": "soniox/tts-rt-v2",
-          "sample_count": 48,
-          "ttfa_leading_silence_ms": 73.5,
-          "ttfa_ms": 341.1,
-          "ttfa_p90_ms": 367.6,
-          "ttfa_roundtrip_ms": 262.8,
+          "sample_count": 47,
+          "ttfa_leading_silence_ms": 72,
+          "ttfa_ms": 331.1,
+          "ttfa_p90_ms": 356.8,
+          "ttfa_roundtrip_ms": 257.7,
           "wer_percent": 1.84
         },
         "elo": 1184.3,
         "elo_ci_lower": 1174.3,
         "elo_ci_upper": 1194.3,
         "elo_source": "artificial-analysis",
-        "energy_onset_offset_ms": 78,
-        "first_audio_chunk_ms": 218.8,
+        "energy_onset_offset_ms": 78.5,
+        "first_audio_chunk_ms": 217.9,
         "generation_time_seconds": 1.21,
         "latency_source": "artificial-analysis",
+        "mode": "streaming",
         "progressive_audio": true,
-        "sample_count": 72,
+        "sample_count": 84,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis",
@@ -142,7 +148,7 @@
           "cekura"
         ],
         "ttfa_ms": 303,
-        "ttfa_p90_ms": 338,
+        "ttfa_p90_ms": 337.7,
         "wer_percent": 1.84,
         "wer_source": "coval"
       }

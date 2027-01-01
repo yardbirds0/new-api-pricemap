@@ -4565,6 +4565,23 @@
       ]
     },
     {
+      "billing_expr": "tier(\"standard\", p * 3.5 + c * 21)",
+      "billing_mode": "tiered_expr",
+      "completion_ratio": 6,
+      "description": "Gemini 3.5 Live Translate",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "gemini-3.5-live-translate-preview",
+      "model_price": 0,
+      "model_ratio": 1.75,
+      "owner_by": "google-gemini",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
       "billing_expr": "tier(\"standard\", p * 0.75 + c * 3.75 + cr * 0.075)",
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.1,
@@ -4699,6 +4716,23 @@
       "model_name": "gemini-4-live",
       "model_price": 0,
       "model_ratio": 0.375,
+      "owner_by": "google-gemini",
+      "quota_type": 0,
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "billing_expr": "tier(\"standard\", p * 3.5 + c * 21)",
+      "billing_mode": "tiered_expr",
+      "completion_ratio": 6,
+      "description": "Gemini 4 Live Translate",
+      "enable_groups": [
+        "default"
+      ],
+      "model_name": "gemini-4-live-translate",
+      "model_price": 0,
+      "model_ratio": 1.75,
       "owner_by": "google-gemini",
       "quota_type": 0,
       "supported_endpoint_types": [
@@ -6539,6 +6573,7 @@
       "billing_mode": "tiered_expr",
       "cache_ratio": 0.1,
       "completion_ratio": 3,
+      "description": "grok-5-beta",
       "enable_groups": [
         "default"
       ],

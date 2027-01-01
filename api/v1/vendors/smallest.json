@@ -6,7 +6,7 @@
     "rate": "6.6763",
     "source": "open.er-api.com"
   },
-  "generated_at": "2027-01-01T00:51:43Z",
+  "generated_at": "2027-01-01T11:27:10Z",
   "models": [
     {
       "basis": "official",
@@ -17,7 +17,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.195",
-        "observed_at": "2027-01-01T00:50:53.851980144Z",
+        "observed_at": "2027-01-01T11:26:17.243798866Z",
         "per_1m_chars": "19.5",
         "unit": "per_10k_chars",
         "usd": {
@@ -32,14 +32,14 @@
         "aa_name": "Lightning V3.1 Pro (Oct 2026), Smallest.ai",
         "aa_slug": "smallestai_lightning-v3-1-pro-oct-2026",
         "chars_per_second": 161.5,
-        "checked_at": "2027-01-01T00:51:34.409441728Z",
+        "checked_at": "2027-01-01T11:27:01.042387353Z",
         "coval": {
           "coval_model": "smallest/lightning_v3.1_pro",
-          "sample_count": 48,
+          "sample_count": 47,
           "ttfa_leading_silence_ms": 18,
-          "ttfa_ms": 215.3,
-          "ttfa_p90_ms": 257.3,
-          "ttfa_roundtrip_ms": 178.9,
+          "ttfa_ms": 211.7,
+          "ttfa_p90_ms": 250.6,
+          "ttfa_roundtrip_ms": 178.8,
           "wer_percent": 1.41
         },
         "elo": 1300.3,
@@ -47,19 +47,19 @@
         "elo_ci_upper": 1316.3,
         "elo_source": "artificial-analysis",
         "energy_onset_offset_ms": 18,
-        "first_audio_chunk_ms": 159.1,
+        "first_audio_chunk_ms": 158.4,
         "generation_time_seconds": 8.95,
         "latency_source": "artificial-analysis",
         "progressive_audio": true,
-        "sample_count": 72,
+        "sample_count": 84,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis",
           "coval",
           "tts-arena-v2"
         ],
-        "ttfa_ms": 176.4,
-        "ttfa_p90_ms": 213,
+        "ttfa_ms": 176.3,
+        "ttfa_p90_ms": 216.3,
         "tts_arena_v2": {
           "arena_name": "Lightning v3.1 Pro",
           "arena_rank": 17,
@@ -82,7 +82,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.175",
-        "observed_at": "2027-01-01T00:50:53.851477155Z",
+        "observed_at": "2027-01-01T11:26:17.242850339Z",
         "per_1m_chars": "17.5",
         "unit": "per_10k_chars",
         "usd": {
@@ -98,28 +98,34 @@
         "aa_slug": "smallestai_lightning-v3-1",
         "cekura": {
           "cekura_model": "Smallest Lightning v3.1",
-          "latency_type": "non-streaming",
-          "ttfa_ms": 357
+          "elo": 924,
+          "elo_ci_lower": 898,
+          "elo_ci_upper": 945,
+          "latency_type": "streaming",
+          "mode": "streaming",
+          "ttfa_ms": 410,
+          "ttfa_p90_ms": 539
         },
-        "chars_per_second": 65.1,
-        "checked_at": "2027-01-01T00:51:34.409441728Z",
+        "chars_per_second": 63.7,
+        "checked_at": "2027-01-01T11:27:01.042387353Z",
         "elo": 1033.3,
         "elo_ci_lower": 1022.3,
         "elo_ci_upper": 1044.3,
         "elo_source": "artificial-analysis",
-        "energy_onset_offset_ms": 22,
-        "first_audio_chunk_ms": 383.9,
-        "generation_time_seconds": 3.75,
+        "energy_onset_offset_ms": 21,
+        "first_audio_chunk_ms": 383.4,
+        "generation_time_seconds": 3.85,
         "latency_source": "artificial-analysis",
+        "mode": "streaming",
         "progressive_audio": true,
-        "sample_count": 72,
+        "sample_count": 84,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis",
           "cekura"
         ],
-        "ttfa_ms": 411.9,
-        "ttfa_p90_ms": 469.3
+        "ttfa_ms": 409.4,
+        "ttfa_p90_ms": 469.2
       }
     },
     {
@@ -131,7 +137,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.003",
-        "observed_at": "2027-01-01T00:50:53.850642196Z",
+        "observed_at": "2027-01-01T11:26:17.130178151Z",
         "per_hour": "0.18",
         "unit": "per_minute",
         "usd": {
@@ -144,14 +150,14 @@
       "source_id": "smallest",
       "speech_performance": {
         "aa_name": "Smallest AI Pulse",
-        "checked_at": "2027-01-01T00:51:34.409441728Z",
+        "checked_at": "2027-01-01T11:27:01.042387353Z",
         "latency_source": "artificial-analysis",
         "mode": "offline",
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis"
         ],
-        "speed_factor": 267.5,
+        "speed_factor": 270,
         "wer_percent": 3.28,
         "wer_source": "artificial-analysis"
       }
@@ -165,7 +171,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.004",
-        "observed_at": "2027-01-01T00:50:53.851038734Z",
+        "observed_at": "2027-01-01T11:26:17.235764248Z",
         "per_hour": "0.24",
         "unit": "per_minute",
         "usd": {
@@ -177,7 +183,7 @@
       "source_id": "smallest",
       "speech_performance": {
         "aa_name": "Smallest Pulse realtime",
-        "checked_at": "2027-01-01T00:51:34.409441728Z",
+        "checked_at": "2027-01-01T11:27:01.042387353Z",
         "final_latency_ms": 132.2,
         "latency_source": "artificial-analysis",
         "mode": "streaming",

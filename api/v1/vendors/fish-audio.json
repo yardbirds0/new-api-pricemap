@@ -6,7 +6,7 @@
     "rate": "6.6763",
     "source": "open.er-api.com"
   },
-  "generated_at": "2027-01-01T00:51:43Z",
+  "generated_at": "2027-01-01T11:27:10Z",
   "models": [
     {
       "basis": "official",
@@ -16,7 +16,7 @@
       "pricing": {
         "currency": "USD",
         "input": "15",
-        "observed_at": "2027-01-01T00:50:51.264388992Z",
+        "observed_at": "2027-01-01T11:26:26.864722844Z",
         "per_1m_utf8_bytes": "15",
         "unit": "per_1m_utf8_bytes",
         "usd": {
@@ -32,22 +32,29 @@
         "aa_slug": "fishaudio_s3-pro",
         "cekura": {
           "cekura_model": "Fish Audio S3 Pro",
-          "latency_type": "non-streaming",
-          "ttfa_ms": 190
+          "elo": 1116,
+          "elo_ci_lower": 1092,
+          "elo_ci_upper": 1139,
+          "latency_type": "streaming",
+          "mode": "streaming",
+          "ttfa_ms": 380,
+          "ttfa_p90_ms": 512
         },
-        "checked_at": "2027-01-01T00:51:34.409441728Z",
+        "checked_at": "2027-01-01T11:27:01.042387353Z",
         "elo": 1344.6,
         "elo_ci_lower": 1327.6,
         "elo_ci_upper": 1361.6,
         "elo_source": "artificial-analysis",
         "latency_source": "cekura",
-        "latency_type": "non-streaming",
+        "latency_type": "streaming",
+        "mode": "streaming",
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis",
           "cekura"
         ],
-        "ttfa_ms": 190
+        "ttfa_ms": 380,
+        "ttfa_p90_ms": 512
       }
     },
     {
@@ -58,7 +65,7 @@
       "pricing": {
         "currency": "USD",
         "input": "50",
-        "observed_at": "2027-01-01T00:50:51.2647784Z",
+        "observed_at": "2027-01-01T11:26:26.864999667Z",
         "per_1m_utf8_bytes": "50",
         "unit": "per_1m_utf8_bytes",
         "usd": {
@@ -77,25 +84,25 @@
           "latency_type": "non-streaming",
           "ttfa_ms": 321
         },
-        "chars_per_second": 92.3,
-        "checked_at": "2027-01-01T00:51:34.409441728Z",
+        "chars_per_second": 96.3,
+        "checked_at": "2027-01-01T11:27:01.042387353Z",
         "elo": 1285.7,
         "elo_ci_lower": 1271.7,
         "elo_ci_upper": 1299.7,
         "elo_source": "artificial-analysis",
-        "energy_onset_offset_ms": 73.5,
-        "first_audio_chunk_ms": 190.5,
-        "generation_time_seconds": 6.51,
+        "energy_onset_offset_ms": 74,
+        "first_audio_chunk_ms": 188.3,
+        "generation_time_seconds": 6.67,
         "latency_source": "artificial-analysis",
         "progressive_audio": true,
-        "sample_count": 72,
+        "sample_count": 84,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis",
           "cekura"
         ],
-        "ttfa_ms": 264.8,
-        "ttfa_p90_ms": 294.7
+        "ttfa_ms": 263.9,
+        "ttfa_p90_ms": 293.2
       }
     },
     {
@@ -106,7 +113,7 @@
       "pricing": {
         "currency": "USD",
         "input": "15",
-        "observed_at": "2027-01-01T00:50:51.265205203Z",
+        "observed_at": "2027-01-01T11:26:26.865295949Z",
         "per_1m_utf8_bytes": "15",
         "unit": "per_1m_utf8_bytes",
         "usd": {
@@ -126,34 +133,34 @@
           "ttfa_ms": 333
         },
         "chars_per_second": 81.8,
-        "checked_at": "2027-01-01T00:51:34.409441728Z",
+        "checked_at": "2027-01-01T11:27:01.042387353Z",
         "coval": {
           "coval_model": "fishaudio/s2.1-pro",
-          "sample_count": 48,
-          "ttfa_leading_silence_ms": 3.5,
-          "ttfa_ms": 290.4,
-          "ttfa_p90_ms": 350.2,
-          "ttfa_roundtrip_ms": 283.9,
+          "sample_count": 47,
+          "ttfa_leading_silence_ms": 3,
+          "ttfa_ms": 292.4,
+          "ttfa_p90_ms": 336.8,
+          "ttfa_roundtrip_ms": 282.2,
           "wer_percent": 1.41
         },
         "elo": 1177.4,
         "elo_ci_lower": 1166.4,
         "elo_ci_upper": 1188.4,
         "elo_source": "artificial-analysis",
-        "energy_onset_offset_ms": 5.5,
-        "first_audio_chunk_ms": 212.3,
+        "energy_onset_offset_ms": 6.5,
+        "first_audio_chunk_ms": 206.4,
         "generation_time_seconds": 4.92,
         "latency_source": "artificial-analysis",
         "progressive_audio": true,
-        "sample_count": 72,
+        "sample_count": 84,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis",
           "coval",
           "cekura"
         ],
-        "ttfa_ms": 233.4,
-        "ttfa_p90_ms": 293.2,
+        "ttfa_ms": 233.9,
+        "ttfa_p90_ms": 289,
         "wer_percent": 1.41,
         "wer_source": "coval"
       }
@@ -166,7 +173,7 @@
       "pricing": {
         "currency": "USD",
         "input": "15",
-        "observed_at": "2027-01-01T00:50:51.265562151Z",
+        "observed_at": "2027-01-01T11:26:26.865522637Z",
         "per_1m_utf8_bytes": "15",
         "unit": "per_1m_utf8_bytes",
         "usd": {
@@ -181,23 +188,23 @@
         "aa_name": "Fish Audio S2 Pro",
         "aa_slug": "fishaudio_fishaudio-s2-pro",
         "chars_per_second": 129.6,
-        "checked_at": "2027-01-01T00:51:34.409441728Z",
+        "checked_at": "2027-01-01T11:27:01.042387353Z",
         "elo": 1101.3,
         "elo_ci_lower": 1090.3,
         "elo_ci_upper": 1112.3,
         "elo_source": "artificial-analysis",
-        "energy_onset_offset_ms": 5.5,
-        "first_audio_chunk_ms": 171.4,
-        "generation_time_seconds": 8.05,
+        "energy_onset_offset_ms": 5,
+        "first_audio_chunk_ms": 169.8,
+        "generation_time_seconds": 7.85,
         "latency_source": "artificial-analysis",
         "progressive_audio": true,
-        "sample_count": 72,
+        "sample_count": 84,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis"
         ],
-        "ttfa_ms": 180.4,
-        "ttfa_p90_ms": 219
+        "ttfa_ms": 178,
+        "ttfa_p90_ms": 204.4
       }
     },
     {
@@ -220,7 +227,7 @@
           "repo_url": "https://huggingface.co/fishaudio/s1-mini"
         },
         "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
-        "observed_at": "2027-01-01T00:50:47.74685008Z",
+        "observed_at": "2027-01-01T11:26:28.035560748Z",
         "unit": "open_weights"
       },
       "publisher": "fish-audio",
@@ -254,7 +261,7 @@
           "repo_url": "https://huggingface.co/fishaudio/fish-speech-1.5"
         },
         "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
-        "observed_at": "2027-01-01T00:50:47.814876798Z",
+        "observed_at": "2027-01-01T11:26:28.03595046Z",
         "unit": "open_weights"
       },
       "publisher": "fish-audio",
@@ -276,7 +283,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.36",
-        "observed_at": "2027-01-01T00:50:51.266520697Z",
+        "observed_at": "2027-01-01T11:26:26.865897907Z",
         "per_hour": "0.36",
         "unit": "per_hour",
         "usd": {
@@ -295,7 +302,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.16",
-        "observed_at": "2027-01-01T00:50:51.266228967Z",
+        "observed_at": "2027-01-01T11:26:26.865716035Z",
         "per_hour": "0.16",
         "unit": "per_hour",
         "usd": {
@@ -314,7 +321,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.36",
-        "observed_at": "2027-01-01T00:50:51.267461866Z",
+        "observed_at": "2027-01-01T11:26:26.885577627Z",
         "per_hour": "0.36",
         "unit": "per_hour",
         "usd": {
@@ -332,7 +339,7 @@
           "pipecat_wer_percent": 1.86,
           "streaming_wer_percent": 2.32
         },
-        "checked_at": "2027-01-01T00:51:34.409441728Z",
+        "checked_at": "2027-01-01T11:27:01.042387353Z",
         "mode": "streaming",
         "source": "cekura",
         "sources": [
@@ -350,7 +357,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.26",
-        "observed_at": "2027-01-01T00:50:51.267157317Z",
+        "observed_at": "2027-01-01T11:26:26.866106909Z",
         "per_hour": "0.26",
         "unit": "per_hour",
         "usd": {
@@ -368,7 +375,7 @@
           "pipecat_wer_percent": 1.77,
           "streaming_wer_percent": 2.09
         },
-        "checked_at": "2027-01-01T00:51:34.409441728Z",
+        "checked_at": "2027-01-01T11:27:01.042387353Z",
         "mode": "streaming",
         "source": "cekura",
         "sources": [
@@ -386,7 +393,7 @@
       "pricing": {
         "currency": "USD",
         "input": "15",
-        "observed_at": "2027-01-01T00:50:51.265927112Z",
+        "observed_at": "2026-12-30T03:46:27.8272213Z",
         "per_1m_utf8_bytes": "15",
         "unit": "per_1m_utf8_bytes",
         "usd": {
@@ -400,13 +407,13 @@
       "speech_performance": {
         "aa_name": "OpenAudio S1",
         "aa_slug": "fishaudio_openaudio-s1",
-        "chars_per_second": 67.1,
-        "checked_at": "2027-01-01T00:51:34.409441728Z",
+        "chars_per_second": 67.4,
+        "checked_at": "2027-01-01T11:27:01.042387353Z",
         "elo": 1093.1,
         "elo_ci_lower": 1083.1,
         "elo_ci_upper": 1103.1,
         "elo_source": "artificial-analysis",
-        "generation_time_seconds": 4.16,
+        "generation_time_seconds": 4.23,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis",
@@ -431,7 +438,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.36",
-        "observed_at": "2027-01-01T00:50:51.266828391Z",
+        "observed_at": "2026-12-30T03:46:27.828788Z",
         "per_hour": "0.36",
         "unit": "per_hour",
         "usd": {

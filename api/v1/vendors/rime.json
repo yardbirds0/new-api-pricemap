@@ -6,7 +6,7 @@
     "rate": "6.6763",
     "source": "open.er-api.com"
   },
-  "generated_at": "2027-01-01T00:51:43Z",
+  "generated_at": "2027-01-01T11:27:10Z",
   "models": [
     {
       "basis": "official",
@@ -17,7 +17,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.05",
-        "observed_at": "2027-01-01T00:50:41.097758177Z",
+        "observed_at": "2027-01-01T11:26:18.858950973Z",
         "per_hour": "3",
         "unit": "per_minute",
         "usd": {
@@ -33,38 +33,44 @@
         "aa_slug": "rime_coda-v2",
         "cekura": {
           "cekura_model": "Rime Coda",
-          "latency_type": "non-streaming",
-          "ttfa_ms": 282
+          "elo": 924,
+          "elo_ci_lower": 896,
+          "elo_ci_upper": 950,
+          "latency_type": "streaming",
+          "mode": "streaming",
+          "ttfa_ms": 382,
+          "ttfa_p90_ms": 599
         },
         "chars_per_second": 89,
-        "checked_at": "2027-01-01T00:51:34.409441728Z",
+        "checked_at": "2027-01-01T11:27:01.042387353Z",
         "coval": {
           "coval_model": "rime/coda",
-          "sample_count": 48,
+          "sample_count": 47,
           "ttfa_leading_silence_ms": 23,
-          "ttfa_ms": 68.1,
-          "ttfa_p90_ms": 119.3,
-          "ttfa_roundtrip_ms": 40,
+          "ttfa_ms": 74.7,
+          "ttfa_p90_ms": 121.1,
+          "ttfa_roundtrip_ms": 51.8,
           "wer_percent": 1.6
         },
         "elo": 1127.4,
         "elo_ci_lower": 1115.4,
         "elo_ci_upper": 1139.4,
         "elo_source": "artificial-analysis",
-        "energy_onset_offset_ms": 26,
-        "first_audio_chunk_ms": 115.2,
-        "generation_time_seconds": 5.41,
+        "energy_onset_offset_ms": 27,
+        "first_audio_chunk_ms": 115.8,
+        "generation_time_seconds": 5.38,
         "latency_source": "artificial-analysis",
+        "mode": "streaming",
         "progressive_audio": true,
-        "sample_count": 72,
+        "sample_count": 84,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis",
           "coval",
           "cekura"
         ],
-        "ttfa_ms": 143,
-        "ttfa_p90_ms": 208.1,
+        "ttfa_ms": 144.4,
+        "ttfa_p90_ms": 227.7,
         "wer_percent": 1.6,
         "wer_source": "coval"
       }
@@ -78,7 +84,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.03",
-        "observed_at": "2027-01-01T00:50:41.097079354Z",
+        "observed_at": "2027-01-01T11:26:18.85745458Z",
         "per_hour": "1.8",
         "unit": "per_minute",
         "usd": {
@@ -113,7 +119,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.002",
-        "observed_at": "2027-01-01T00:50:41.098680697Z",
+        "observed_at": "2027-01-01T11:26:18.90368691Z",
         "per_hour": "0.12",
         "unit": "per_minute",
         "usd": {
@@ -131,7 +137,7 @@
           "pipecat_wer_percent": 2.47,
           "streaming_wer_percent": 3.02
         },
-        "checked_at": "2027-01-01T00:51:34.409441728Z",
+        "checked_at": "2027-01-01T11:27:01.042387353Z",
         "mode": "streaming",
         "source": "cekura",
         "sources": [

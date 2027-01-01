@@ -6,7 +6,7 @@
     "rate": "6.6763",
     "source": "open.er-api.com"
   },
-  "generated_at": "2027-01-01T00:51:43Z",
+  "generated_at": "2027-01-01T11:27:10Z",
   "models": [
     {
       "basis": "official",
@@ -17,7 +17,7 @@
       "pricing": {
         "currency": "USD",
         "input": "33",
-        "observed_at": "2027-01-01T00:50:56.789434432Z",
+        "observed_at": "2027-01-01T11:26:26.223148842Z",
         "per_1m_chars": "33",
         "unit": "per_1m_chars",
         "usd": {
@@ -33,29 +33,35 @@
         "aa_slug": "gradium_gradium-tts-beta",
         "cekura": {
           "cekura_model": "Gradium TTS",
-          "latency_type": "non-streaming",
-          "ttfa_ms": 65
+          "elo": 939,
+          "elo_ci_lower": 915,
+          "elo_ci_upper": 964,
+          "latency_type": "streaming",
+          "mode": "streaming",
+          "ttfa_ms": 238,
+          "ttfa_p90_ms": 308
         },
-        "chars_per_second": 43.5,
-        "checked_at": "2027-01-01T00:51:34.409441728Z",
+        "chars_per_second": 43.2,
+        "checked_at": "2027-01-01T11:27:01.042387353Z",
         "elo": 1157.2,
         "elo_ci_lower": 1146.2,
         "elo_ci_upper": 1168.2,
         "elo_source": "artificial-analysis",
         "energy_onset_offset_ms": 0,
-        "first_audio_chunk_ms": 84.8,
-        "generation_time_seconds": 2.61,
+        "first_audio_chunk_ms": 78.2,
+        "generation_time_seconds": 2.6,
         "latency_source": "artificial-analysis",
+        "mode": "streaming",
         "progressive_audio": true,
-        "sample_count": 72,
+        "sample_count": 84,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis",
           "cekura",
           "tts-arena-v2"
         ],
-        "ttfa_ms": 84.8,
-        "ttfa_p90_ms": 91.3,
+        "ttfa_ms": 78.7,
+        "ttfa_p90_ms": 91.2,
         "tts_arena_v2": {
           "arena_name": "Gradium TTS 2026.10",
           "arena_rank": 5,
@@ -76,7 +82,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.2376",
-        "observed_at": "2027-01-01T00:50:56.846810113Z",
+        "observed_at": "2027-01-01T11:26:26.223357904Z",
         "per_hour": "0.2376",
         "unit": "per_hour",
         "usd": {
@@ -95,7 +101,7 @@
           "pipecat_wer_percent": 3.94,
           "streaming_wer_percent": 3.71
         },
-        "checked_at": "2027-01-01T00:51:34.409441728Z",
+        "checked_at": "2027-01-01T11:27:01.042387353Z",
         "final_latency_ms": 299.9,
         "latency_source": "artificial-analysis",
         "mode": "streaming",
