@@ -256,10 +256,22 @@ func (a *App) seed() error {
 				}
 				if curTargets := array(next, "targets"); len(curTargets) > 0 {
 					for i, rawT := range curTargets {
-						if tObj, ok := rawT.(map[string]any); ok && str(Object(tObj), "id") == "model-specs" && str(Object(tObj), "url") == "https://docs.x.ai/developers/models.md" {
+						if tObj, ok := rawT.(map[string]any); ok && str(Object(tObj), "id") == "model-specs" {
 							tCopy := clone(Object(tObj))
-							tCopy["url"] = "https://docs.grok.com/developers/models.md"
-							curTargets[i] = tCopy
+							changed := false
+							if str(tCopy, "url") == "https://docs.x.ai/developers/models.md" {
+								tCopy["url"] = "https://docs.grok.com/developers/models.md"
+								changed = true
+							}
+							if pObj := object(tCopy, "parser"); str(pObj, "id_pattern") == `^(grok-[A-Za-z0-9.-]+)(?: \([^)]*\))?$` {
+								pCopy := clone(pObj)
+								pCopy["id_pattern"] = `^(grok-[A-Za-z0-9.-]+)(?:\s*\([^)]*\))*$`
+								tCopy["parser"] = pCopy
+								changed = true
+							}
+							if changed {
+								curTargets[i] = tCopy
+							}
 						}
 					}
 					next["targets"] = curTargets

@@ -161,6 +161,7 @@ var (
 	reXAISTTRest   = regexp.MustCompile(`(?i)\$([0-9]+(?:\.[0-9]+)?)\s*/\s*hr\s*\(REST\)`)
 	reXAISTTStream = regexp.MustCompile(`(?i)\$([0-9]+(?:\.[0-9]+)?)\s*/\s*hr\s*\(Streaming\)`)
 	reXAITTSChars  = regexp.MustCompile(`(?i)\$([0-9]+(?:\.[0-9]+)?)\s*/\s*1M\s*chars`)
+	reXAIListPrice = regexp.MustCompile(`(?i)list\s+price\s*\$([0-9]+(?:\.[0-9]+)?)`)
 )
 
 func parseXAIVoicePricing(body string, seen map[string]bool) []collectors.ExtractedModel {
@@ -310,6 +311,7 @@ func (p *XAIProvider) Parse(body, url string) ([]collectors.ExtractedModel, erro
 			}
 
 			var comps []collectors.ExtractedComponent
+			var listParts []string
 			if inCol >= 0 && inCol < len(row) {
 				if amt, ok := kit.ExtractPriceAmount(row[inCol]); ok {
 					comps = append(comps, collectors.ExtractedComponent{
@@ -318,6 +320,9 @@ func (p *XAIProvider) Parse(body, url string) ([]collectors.ExtractedModel, erro
 						UnitSize:  "1000000",
 						Unit:      "token",
 					})
+				}
+				if lm := reXAIListPrice.FindStringSubmatch(row[inCol]); len(lm) == 2 {
+					listParts = append(listParts, "input $"+lm[1])
 				}
 			}
 			if cacheCol >= 0 && cacheCol < len(row) {
@@ -329,6 +334,9 @@ func (p *XAIProvider) Parse(body, url string) ([]collectors.ExtractedModel, erro
 						Unit:      "token",
 					})
 				}
+				if lm := reXAIListPrice.FindStringSubmatch(row[cacheCol]); len(lm) == 2 {
+					listParts = append(listParts, "cached $"+lm[1])
+				}
 			}
 			if outCol >= 0 && outCol < len(row) {
 				if amt, ok := kit.ExtractPriceAmount(row[outCol]); ok {
@@ -339,15 +347,25 @@ func (p *XAIProvider) Parse(body, url string) ([]collectors.ExtractedModel, erro
 						Unit:      "token",
 					})
 				}
+				if lm := reXAIListPrice.FindStringSubmatch(row[outCol]); len(lm) == 2 {
+					listParts = append(listParts, "output $"+lm[1])
+				}
 			}
 
 			if len(comps) > 0 {
+				var ext map[string]any
+				if len(listParts) > 0 {
+					ext = map[string]any{
+						"billing_note": "Promotional beta pricing (list price per 1M tokens: " + strings.Join(listParts, " / ") + ")",
+					}
+				}
 				seen[id] = true
 				models = append(models, collectors.ExtractedModel{
-					OfficialID:  id,
-					DisplayName: raw,
-					Currency:    "USD",
-					Components:  comps,
+					OfficialID:      id,
+					DisplayName:     raw,
+					Currency:        "USD",
+					ExtendedPricing: ext,
+					Components:      comps,
 				})
 			}
 		}

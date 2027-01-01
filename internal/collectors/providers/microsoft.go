@@ -203,6 +203,10 @@ func parseAzureSpeechPricingHTML(body string) []collectors.ExtractedModel {
 				}
 				if amt := reFirstAfter(priceCell, `MAI-Voice\s*:`); amt != "" {
 					addSpeech("mai-voice-1", "MAI-Voice", "tts", amt, "1000000", "character", nil)
+					addSpeech("mai-voice-2.1", "MAI-Voice-2.1", "tts", amt, "1000000", "character", map[string]any{
+						"shared_meter_row": "MAI-Voice",
+						"billing_note":     "Shares Azure Speech MAI-Voice official meter ($" + amt + "/1M characters)",
+					})
 				}
 			}
 		}

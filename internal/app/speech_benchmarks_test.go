@@ -335,3 +335,86 @@ func TestSpeechBenchmarksCekuraHFOpenASRTTSArenaAndChannelIntrinsic(t *testing.T
 		t.Fatalf("expected tts_arena_v2 sub-object on channel MiniMax/speech-02-hd, got %+v", sp7)
 	}
 }
+
+func TestCekuraTTSAutoRowsSchemaAndEmptyGuard(t *testing.T) {
+	a, err := New(Config{DataDir: t.TempDir()})
+	if err != nil {
+		t.Fatalf("New app: %v", err)
+	}
+	defer a.Close()
+
+	seed := func(id, sid, pub, basis, oid, mt string) {
+		_, _ = a.store.Put("sources", sid, Object{"id": sid, "name": sid, "publisher_id": pub, "enabled": true}, 0)
+		_, err := a.store.Put("models", id, Object{
+			"id": id, "official_id": oid, "source_id": sid, "publisher_id": pub, "basis": basis, "model_type": mt,
+		}, 0)
+		if err != nil {
+			t.Fatalf("put model %s: %v", id, err)
+		}
+	}
+
+	seed("xai-grok-tts", "xai", "xai", "official", "grok-tts", "tts")
+	seed("ms-mai-v21", "microsoft", "microsoft", "official", "mai-voice-2.1", "tts")
+	seed("ali-qwen3-tts", "alibaba-qwen", "alibaba-qwen", "official", "qwen3-tts", "tts")
+
+	cekuraRowsPayload := `[{"id":"xai-grok-tts","elo":1031,"low":1001,"high":1061,"latencyMs":376,"latencyP90Ms":474,"streamsText":true,"name":"Grok TTS","vendor":"xAI"},{"id":"mai-voice-2-1","elo":946,"low":916,"high":976,"latencyMs":1011,"latencyP90Ms":1505,"streamsText":false,"name":"MAI-Voice-2.1","vendor":"Microsoft"},{"id":"qwen3-tts-deepinfra","elo":920,"low":890,"high":950,"latencyMs":845,"latencyP90Ms":1117,"streamsText":false,"name":"Qwen3-TTS","vendor":"Alibaba Qwen (via DeepInfra)"}]`
+	quoted, _ := json.Marshal(`5:["$","div",null,{"rows":` + cekuraRowsPayload + `}]`)
+	cekuraHTML := `<script>self.__next_f.push([1,` + string(quoted) + `])</script>`
+
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/cekura-tts":
+			_, _ = w.Write([]byte(cekuraHTML))
+		case "/empty-tts":
+			_, _ = w.Write([]byte(`<html><body>No benchmark rows</body></html>`))
+		}
+	}))
+	defer srv.Close()
+
+	res := a.syncSpeechBenchmarksWithURLs(t.Context(), speechBenchmarkSourceURLs{
+		CekuraTTS: srv.URL + "/cekura-tts",
+	})
+	if str(res, "status") != "ok" {
+		t.Fatalf("expected status=ok, got %+v", res)
+	}
+	if integer(res, "total_records") != 3 {
+		t.Fatalf("expected 3 cekura_tts records, got %+v", res)
+	}
+
+	// 1. Grok TTS receives streaming TTFA=376, P90=474, and fallback ELO=1031 from Cekura.
+	mGrok, _ := a.store.Get("models", "xai-grok-tts")
+	spGrok := extractPublicSpeechPerformance(mGrok.Data)
+	if v, _ := speechFloat(spGrok, "ttfa_ms"); v != 376 || str(spGrok, "latency_source") != "cekura" {
+		t.Fatalf("expected grok-tts ttfa_ms=376 from cekura, got %+v", spGrok)
+	}
+	if v, _ := speechFloat(spGrok, "ttfa_p90_ms"); v != 474 {
+		t.Fatalf("expected grok-tts ttfa_p90_ms=474, got %+v", spGrok)
+	}
+	if v, _ := speechFloat(spGrok, "elo"); v != 1031 || str(spGrok, "elo_source") != "cekura" {
+		t.Fatalf("expected grok-tts fallback elo=1031 from cekura, got %+v", spGrok)
+	}
+
+	// 2. MAI-Voice-2.1 receives non-streaming TTFA=1011 & ELO=946.
+	mMAI, _ := a.store.Get("models", "ms-mai-v21")
+	spMAI := extractPublicSpeechPerformance(mMAI.Data)
+	if v, _ := speechFloat(spMAI, "ttfa_ms"); v != 1011 || str(spMAI, "latency_type") != "non-streaming" {
+		t.Fatalf("expected mai-voice-2.1 non-streaming ttfa_ms=1011, got %+v", spMAI)
+	}
+
+	// 3. DeepInfra-hosted Qwen3-TTS MUST NOT leak latency onto Alibaba official qwen3-tts.
+	mAli, _ := a.store.Get("models", "ali-qwen3-tts")
+	if spAli := extractPublicSpeechPerformance(mAli.Data); len(spAli) != 0 {
+		t.Fatalf("DeepInfra-hosted cekura row must not attach to alibaba-qwen official model, got %+v", spAli)
+	}
+
+	// 4. Empty parse result MUST surface status=empty + error instead of silent status=ok.
+	emptyRes := a.syncSpeechBenchmarksWithURLs(t.Context(), speechBenchmarkSourceURLs{
+		CekuraTTS: srv.URL + "/empty-tts",
+	})
+	if str(emptyRes, "status") != "failed" || len(stringsFromField(emptyRes, "errors")) == 0 {
+		t.Fatalf("expected empty parse to surface error & status=failed, got %+v", emptyRes)
+	}
+	if srcStatus := str(object(object(emptyRes, "sources"), "cekura_tts"), "status"); srcStatus != "empty" {
+		t.Fatalf("expected cekura_tts status=empty, got %+v", emptyRes["sources"])
+	}
+}

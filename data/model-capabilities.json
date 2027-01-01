@@ -33263,6 +33263,83 @@
   },
   {
     "source_id": "xai",
+    "official_id": "grok-5-beta",
+    "released_at": "2026-12-31",
+    "profiles": {
+      "official": {
+        "provider_id": "xai",
+        "conditions": {},
+        "fields": {
+          "context_window": {
+            "value": 576000,
+            "url": "https://docs.grok.com/developers/models/grok-5-beta.md",
+            "origin": "official",
+            "checked_at": "2027-01-01"
+          },
+          "input_modalities": {
+            "value": [
+              "text",
+              "image"
+            ],
+            "url": "https://docs.grok.com/developers/models/grok-5-beta.md",
+            "origin": "official",
+            "checked_at": "2027-01-01"
+          },
+          "output_modalities": {
+            "value": [
+              "text"
+            ],
+            "url": "https://docs.grok.com/developers/models/grok-5-beta.md",
+            "origin": "official",
+            "checked_at": "2027-01-01"
+          },
+          "function_calling": {
+            "value": true,
+            "url": "https://docs.grok.com/developers/models/grok-5-beta.md",
+            "origin": "official",
+            "checked_at": "2027-01-01"
+          },
+          "structured_outputs": {
+            "value": true,
+            "url": "https://docs.grok.com/developers/models/grok-5-beta.md",
+            "origin": "official",
+            "checked_at": "2027-01-01"
+          },
+          "reasoning": {
+            "value": true,
+            "url": "https://docs.grok.com/developers/models/grok-5-beta.md",
+            "origin": "official",
+            "checked_at": "2027-01-01"
+          },
+          "reasoning_effort": {
+            "value": [
+              "low",
+              "medium",
+              "high",
+              "max"
+            ],
+            "url": "https://docs.grok.com/developers/models/grok-5-beta.md",
+            "origin": "official",
+            "checked_at": "2027-01-01"
+          },
+          "reasoning_default": {
+            "value": "medium",
+            "url": "https://docs.grok.com/developers/models/grok-5-beta.md",
+            "origin": "official",
+            "checked_at": "2027-01-01"
+          },
+          "open_weights": {
+            "value": false,
+            "url": "https://docs.grok.com/developers/models/grok-5-beta.md",
+            "origin": "official",
+            "checked_at": "2027-01-01"
+          }
+        }
+      }
+    }
+  },
+  {
+    "source_id": "xai",
     "official_id": "grok-build-0.1",
     "profiles": {
       "reference:models-dev": {

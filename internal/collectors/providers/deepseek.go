@@ -32,6 +32,7 @@ func (p *DeepSeekProvider) Parse(body, url string) ([]collectors.ExtractedModel,
 		return nil, collectors.FormatError(p.ID(), "no tables found in pricing page")
 	}
 
+	var models []collectors.ExtractedModel
 	for _, table := range tables {
 		if len(table) < 2 {
 			continue
@@ -40,15 +41,149 @@ func (p *DeepSeekProvider) Parse(body, url string) ([]collectors.ExtractedModel,
 		if len(header) >= 3 {
 			h0 := strings.ToUpper(kit.CleanTableCell(header[0]))
 			if h0 == "MODEL" || h0 == "模型" || strings.HasPrefix(h0, "模型") {
-				models := p.parseDeepSeekTable(table, body)
-				if len(models) > 0 {
-					return p.appendFootnoteLegacyModels(body, models), nil
+				parsed := p.parseDeepSeekTable(table, body)
+				if len(parsed) > 0 {
+					models = p.appendFootnoteLegacyModels(body, parsed)
+					break
 				}
 			}
 		}
 	}
 
+	seen := map[string]bool{}
+	for _, m := range models {
+		seen[strings.ToLower(strings.TrimSpace(m.OfficialID))] = true
+	}
+	models = append(models, parseDeepSeekSpeechTables(tables, seen)...)
+
+	if len(models) > 0 {
+		return models, nil
+	}
+
 	return nil, collectors.FormatError(p.ID(), "no DeepSeek models extracted")
+}
+
+func parseDeepSeekSpeechTables(tables [][][]string, seen map[string]bool) []collectors.ExtractedModel {
+	var out []collectors.ExtractedModel
+	for _, table := range tables {
+		if len(table) < 2 {
+			continue
+		}
+		header := table[0]
+		apiCol, unitCol, listCol, promoCol := -1, -1, -1, -1
+		defaultCurrency := "USD"
+		for idx, h := range header {
+			hl := strings.ToLower(kit.CleanTableCell(h))
+			if strings.Contains(hl, "计费") || strings.Contains(hl, "刊例") || strings.Contains(hl, "折扣") || strings.Contains(hl, "价格") {
+				defaultCurrency = "CNY"
+			}
+			switch {
+			case apiCol == -1 && (hl == "api" || hl == "项目" || hl == "服务"):
+				apiCol = idx
+			case unitCol == -1 && (strings.Contains(hl, "计费单位") || strings.Contains(hl, "unit")):
+				unitCol = idx
+			case promoCol == -1 && (strings.Contains(hl, "折扣") || strings.Contains(hl, "优惠") || strings.Contains(hl, "discount") || strings.Contains(hl, "promo")):
+				promoCol = idx
+			case listCol == -1 && (strings.Contains(hl, "刊例") || strings.Contains(hl, "价格") || strings.Contains(hl, "price")):
+				listCol = idx
+			}
+		}
+		if apiCol < 0 || unitCol < 0 || (listCol < 0 && promoCol < 0) {
+			continue
+		}
+		for _, row := range table[1:] {
+			if kit.IsSeparatorRow(row) || len(row) <= apiCol || len(row) <= unitCol {
+				continue
+			}
+			apiCell := strings.ToLower(kit.CleanTableCell(row[apiCol]))
+			unitCell := strings.ToLower(kit.CleanTableCell(row[unitCol]))
+
+			var officialID, displayName, modelType string
+			switch {
+			case strings.Contains(apiCell, "语音合成") || strings.Contains(apiCell, "tts") || strings.Contains(apiCell, "text-to-speech"):
+				officialID, displayName, modelType = "deepseek-tts", "DeepSeek TTS", "tts"
+			case strings.Contains(apiCell, "语音识别") || strings.Contains(apiCell, "asr") || strings.Contains(apiCell, "speech-to-text"):
+				officialID, displayName, modelType = "deepseek-asr", "DeepSeek ASR", "asr"
+			default:
+				continue
+			}
+			if seen[officialID] {
+				continue
+			}
+
+			var unit, unitSize string
+			switch {
+			case (strings.Contains(unitCell, "10,000") || strings.Contains(unitCell, "10000") || strings.Contains(unitCell, "万")) &&
+				(strings.Contains(unitCell, "字符") || strings.Contains(unitCell, "char")):
+				unit, unitSize = "character", "10000"
+			case (strings.Contains(unitCell, "百万") || strings.Contains(unitCell, "1m") || strings.Contains(unitCell, "1,000,000")) &&
+				(strings.Contains(unitCell, "字符") || strings.Contains(unitCell, "char")):
+				unit, unitSize = "character", "1000000"
+			case strings.Contains(unitCell, "小时") || strings.Contains(unitCell, "hour") || strings.Contains(unitCell, "hr"):
+				unit, unitSize = "hour", "1"
+			case strings.Contains(unitCell, "分钟") || strings.Contains(unitCell, "minute") || strings.Contains(unitCell, "min"):
+				unit, unitSize = "minute", "1"
+			default:
+				continue
+			}
+
+			var listAmt, promoAmt, rawPriceCell string
+			if listCol >= 0 && listCol < len(row) {
+				if amt, ok := kit.ExtractAnyPriceAmount(row[listCol]); ok {
+					listAmt = amt
+					rawPriceCell = row[listCol]
+				}
+			}
+			if promoCol >= 0 && promoCol < len(row) {
+				if amt, ok := kit.ExtractAnyPriceAmount(row[promoCol]); ok {
+					promoAmt = amt
+					rawPriceCell = row[promoCol]
+				}
+			}
+			activeAmt := promoAmt
+			if activeAmt == "" {
+				activeAmt = listAmt
+			}
+			if activeAmt == "" {
+				continue
+			}
+
+			currency := defaultCurrency
+			if strings.Contains(rawPriceCell, "$") {
+				currency = "USD"
+			} else if strings.Contains(rawPriceCell, "元") || strings.Contains(rawPriceCell, "¥") || strings.Contains(rawPriceCell, "￥") {
+				currency = "CNY"
+			}
+
+			var ext map[string]any
+			if promoAmt != "" && listAmt != "" && promoAmt != listAmt {
+				sym := "¥"
+				if currency == "USD" {
+					sym = "$"
+				}
+				ext = map[string]any{
+					"standard_rate": sym + listAmt,
+					"billing_note":  "限时折扣价（刊例价 " + sym + listAmt + "）",
+				}
+			}
+
+			seen[officialID] = true
+			out = append(out, collectors.ExtractedModel{
+				ModelType:       modelType,
+				OfficialID:      officialID,
+				DisplayName:     displayName,
+				Currency:        currency,
+				ExtendedPricing: ext,
+				Components: []collectors.ExtractedComponent{{
+					Dimension: "input",
+					Amount:    activeAmt,
+					UnitSize:  unitSize,
+					Unit:      unit,
+				}},
+			})
+		}
+	}
+	return out
 }
 
 func parseDeepSeekScheduleFromDoc(body string, comps []collectors.ExtractedComponent) map[string]any {

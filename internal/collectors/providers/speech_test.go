@@ -97,8 +97,14 @@ func TestByteDanceSpeechParsing(t *testing.T) {
 }
 
 func TestOpenAISpeechParsing(t *testing.T) {
-	md := `| Model | Use case | Audio input | Text input | Text output | Estimated cost |
+	md := `| Model | Active audio | Active audio and video | Standby |
+| --- | --- | --- | --- |
+| gpt-live-1.2 | $0.05 / minute | $0.07 / minute | $0.02 / minute |
+| gpt-live-1.1 | $0.05 / minute | - | $0.02 / minute |
+
+| Model | Use case | Audio input | Text input | Text output | Estimated cost |
 | --- | --- | --- | --- | --- | --- |
+| gpt-realtime-translate | Live translation | - | - | - | $0.034 / minute |
 | gpt-transcribe | Transcription | - | - | - | $0.0045 / minute |
 | gpt-4o-transcribe | Transcription | $6.00 | $2.50 | $10.00 | $0.006 / minute |
 | Whisper | Transcription | - | - | - | $0.006 / minute |
@@ -114,6 +120,15 @@ func TestOpenAISpeechParsing(t *testing.T) {
 	models, err := p.Parse(md, p.DefaultURLs()[0])
 	if err != nil {
 		t.Fatalf("Parse failed: %v", err)
+	}
+	if m, ok := findExtracted(models, "gpt-live-1.2"); !ok || m.ModelType != "" || m.Components[0].Unit != "minute" || m.Components[0].Amount != "0.05" {
+		t.Fatalf("unexpected gpt-live-1.2: %+v", m)
+	}
+	if m, ok := findExtracted(models, "gpt-live-1.1"); !ok || m.Components[0].Unit != "minute" || m.Components[0].Amount != "0.05" {
+		t.Fatalf("unexpected gpt-live-1.1: %+v", m)
+	}
+	if m, ok := findExtracted(models, "gpt-realtime-translate"); !ok || m.ModelType != "asr" || m.Components[0].Unit != "minute" || m.Components[0].Amount != "0.034" {
+		t.Fatalf("unexpected gpt-realtime-translate: %+v", m)
 	}
 	if m, ok := findExtracted(models, "whisper-1"); !ok || m.ModelType != "asr" || m.Components[0].Unit != "minute" || m.Components[0].Amount != "0.006" {
 		t.Fatalf("unexpected whisper-1: %+v", m)
@@ -300,8 +315,15 @@ func TestDomesticAndGlobalSpeechExtra(t *testing.T) {
 		t.Fatalf("unexpected muse-voice-transcribe-1.0: %+v", m)
 	}
 
-	// xAI
-	xaiMD := `### Voice Pricing
+	// xAI (including Grok 5 Beta promotional list-price note + Voice pricing)
+	xaiMD := `### Text API Pricing
+
+| Model | Context | Input / 1M tokens | Cached input / 1M tokens | Output / 1M tokens |
+| --- | --- | --- | --- | --- |
+| grok-5-beta (Beta) (< 256k prompt tokens) | 576k | $1.00 (list price $2.00) | $0.10 (list price $0.20) | $3.00 (list price $6.00) |
+| grok-5-beta (Beta) (≥ 256k prompt tokens) | 576k | $2.00 (list price $4.00) | $0.20 (list price $0.40) | $6.00 (list price $12.00) |
+
+### Voice Pricing
 
 | Mode | Cost |
 | --- | --- |
@@ -311,11 +333,35 @@ func TestDomesticAndGlobalSpeechExtra(t *testing.T) {
 	if err != nil {
 		t.Fatalf("xAI Parse failed: %v", err)
 	}
+	if m, ok := findExtracted(xaiModels, "grok-5-beta"); !ok || len(m.Components) != 3 || m.Components[0].Amount != "1.00" || m.Components[1].Amount != "0.10" || m.Components[2].Amount != "3.00" || m.ExtendedPricing == nil {
+		t.Fatalf("unexpected grok-5-beta: %+v", m)
+	}
 	if m, ok := findExtracted(xaiModels, "grok-voice-transcribe-2.0"); !ok || m.ModelType != "asr" || m.Components[0].Amount != "0.10" {
 		t.Fatalf("unexpected grok-voice-transcribe-2.0: %+v", m)
 	}
 	if m, ok := findExtracted(xaiModels, "grok-tts"); !ok || m.ModelType != "tts" || m.Components[0].Amount != "15.00" {
 		t.Fatalf("unexpected grok-tts: %+v", m)
+	}
+
+	// DeepSeek official TTS & ASR table
+	dsMD := `| 模型 | deepseek-flash |
+| --- | --- |
+| 价格 | 百万tokens输入 / （缓存未命中） | 2元 |
+| 价格 | 百万tokens输出 | 8元 |
+
+| API | 计费单位 | 刊例价 | 限时折扣价（5 折） |
+| --- | --- | --- | --- |
+| [语音合成（TTS）](https://api-docs.deepseek.com/zh-cn/guides/tts.md) | 每 10,000 字符 | 3元 | 1.5元 |
+| [语音识别（ASR）](https://api-docs.deepseek.com/zh-cn/guides/asr.md) | 每小时音频 | 0.78元 | 0.39元 |`
+	dsModels, err := (&DeepSeekProvider{}).Parse(dsMD, "https://api-docs.deepseek.com/zh-cn/quick_start/pricing.md")
+	if err != nil {
+		t.Fatalf("DeepSeek Speech Parse failed: %v", err)
+	}
+	if m, ok := findExtracted(dsModels, "deepseek-tts"); !ok || m.ModelType != "tts" || m.Currency != "CNY" || m.Components[0].Amount != "1.5" || m.Components[0].UnitSize != "10000" || m.Components[0].Unit != "character" || m.ExtendedPricing["standard_rate"] != "¥3" {
+		t.Fatalf("unexpected deepseek-tts: %+v", m)
+	}
+	if m, ok := findExtracted(dsModels, "deepseek-asr"); !ok || m.ModelType != "asr" || m.Currency != "CNY" || m.Components[0].Amount != "0.39" || m.Components[0].UnitSize != "1" || m.Components[0].Unit != "hour" || m.ExtendedPricing["standard_rate"] != "¥0.78" {
+		t.Fatalf("unexpected deepseek-asr: %+v", m)
 	}
 
 	// Groq

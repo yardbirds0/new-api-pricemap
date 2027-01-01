@@ -701,3 +701,127 @@ func TestArtificialAnalysisCompoundEffortSuffixAndAnswerLatencyTieBreak(t *testi
 		t.Fatalf("expected MiniMax-M4 tie on TTFT=1.17s to prefer lower answer latency medium (54.79s) over max (130.97s), got %q (%+v)", got, mmPerf)
 	}
 }
+
+func TestGrok5CapabilityRegexSeedAndMultiDaySnapshotCarryover(t *testing.T) {
+	// 1. Verify bundled xai/model-specs id_pattern matches multi-parenthetical rows like "grok-5-beta (Beta) (< 256k prompt tokens)".
+	rawRecipes, err := os.ReadFile(filepath.Join("..", "..", "data", "source-recipes.json"))
+	if err != nil {
+		t.Fatalf("read source-recipes.json: %v", err)
+	}
+	var recipesDoc struct {
+		Sources []Object `json:"sources"`
+	}
+	if err := json.Unmarshal(rawRecipes, &recipesDoc); err != nil {
+		t.Fatalf("unmarshal source-recipes.json: %v", err)
+	}
+	var xaiSpecParser Object
+	for _, s := range recipesDoc.Sources {
+		if str(s, "id") != "xai" {
+			continue
+		}
+		for _, rawT := range array(s, "targets") {
+			if tObj, ok := rawT.(map[string]any); ok && str(Object(tObj), "id") == "model-specs" {
+				xaiSpecParser = object(Object(tObj), "parser")
+			}
+		}
+	}
+	if len(xaiSpecParser) == 0 {
+		t.Fatalf("xai/model-specs parser not found in source-recipes.json")
+	}
+	rows := parseCapabilityTable(`| Model | Context | Input / 1M tokens |
+| --- | --- | --- |
+| grok-5-beta (Beta) (< 256k prompt tokens) | 576k | $1.00 (list price $2.00) |
+| grok-5-beta (Beta) (≥ 256k prompt tokens) | 576k | $2.00 (list price $4.00) |
+| grok-4.7 (< 200k prompt tokens) | 500k | $2.00 |`, xaiSpecParser)
+	gotCtx := map[string]int64{}
+	for _, r := range rows {
+		gotCtx[r.ID] = integer(r.Fields, "context_window")
+	}
+	if gotCtx["grok-5-beta"] != 576000 || gotCtx["grok-4.7"] != 500000 {
+		t.Fatalf("expected grok-5-beta=576000 and grok-4.7=500000, got %+v", gotCtx)
+	}
+
+	// 2. Verify bundled model-capabilities.json seeds grok-5-beta released_at=2026-12-31 & official specs.
+	a, err := New(Config{
+		DataDir: t.TempDir(),
+		Sources: filepath.Join("..", "..", "data", "source-recipes.json"),
+	})
+	if err != nil {
+		t.Fatalf("New app: %v", err)
+	}
+	t.Cleanup(a.Close)
+
+	g5ID := hash(Object{"publisher": "xai", "official_id": "grok-5-beta"})
+	g5Model, err := a.store.Get("models", g5ID)
+	if err != nil {
+		t.Fatalf("expected grok-5-beta seeded from model-capabilities.json: %v", err)
+	}
+	if got := str(g5Model.Data, "released_at"); got != "2026-12-31" {
+		t.Fatalf("expected grok-5-beta released_at=2026-12-31, got %q", got)
+	}
+	specs := mergePublicModelSpecs(g5Model.Data)
+	if integer(specs, "context_window") != 576000 || !boolean(specs, "reasoning") {
+		t.Fatalf("expected grok-5-beta specs context_window=576000 & reasoning=true, got %+v", specs)
+	}
+
+	// 3. Verify restoreSourceFromPreviousSnapshot carries forward outage-restored stale prices across multi-day outages
+	//    while still skipping retired/unconfirmed stale models.
+	dayApp := testApp(t)
+	keepModelID := hash(Object{"publisher": "deepgram", "official_id": "nova-3"})
+	keepPriceID := hash(Object{"source": "deepgram", "model": keepModelID, "basis": "official", "currency": "USD"})
+	retiredModelID := hash(Object{"publisher": "deepgram", "official_id": "nova-1-retired"})
+	retiredPriceID := hash(Object{"source": "deepgram", "model": retiredModelID, "basis": "official", "currency": "USD"})
+
+	// Older baseline in main (2026-12-20)
+	put(t, dayApp, "models", keepModelID, Object{
+		"official_id": "nova-3", "publisher_id": "deepgram", "source_id": "deepgram",
+		"basis": "official", "identity_status": "verified", "origin": "collector", "model_type": "asr",
+	})
+	put(t, dayApp, "prices", keepPriceID, Object{
+		"model_id": keepModelID, "provider_id": "deepgram", "source_id": "deepgram",
+		"currency": "USD", "basis": "official", "origin": "collector", "observed_at": "2026-12-20T00:00:00Z",
+		"components": []Object{{"dimension": "input", "amount": "0.0050", "unit_size": "1", "unit": "minute"}},
+	})
+
+	// Previous day snapshot was ALREADY an outage carryover (stale=true, stale_reason=prevSnapshotCarryoverReason, observed_at=2026-12-30)
+	// alongside a retired stale price (stale_reason="尚未在最近一次价格源抓取中确认").
+	dayApp.prevSnapshot = []Resource{
+		{Kind: "models", ID: keepModelID, Data: Object{
+			"official_id": "nova-3", "publisher_id": "deepgram", "source_id": "deepgram",
+			"basis": "official", "identity_status": "verified", "origin": "collector", "model_type": "asr",
+		}},
+		{Kind: "prices", ID: keepPriceID, Data: Object{
+			"model_id": keepModelID, "provider_id": "deepgram", "source_id": "deepgram",
+			"currency": "USD", "basis": "official", "origin": "collector",
+			"stale": true, "stale_reason": prevSnapshotCarryoverReason,
+			"observed_at": "2026-12-30T03:46:22Z",
+			"components":  []Object{{"dimension": "input", "amount": "0.0043", "unit_size": "1", "unit": "minute"}},
+		}},
+		{Kind: "models", ID: retiredModelID, Data: Object{
+			"official_id": "nova-1-retired", "publisher_id": "deepgram", "source_id": "deepgram",
+			"basis": "official", "identity_status": "verified", "origin": "collector", "model_type": "asr",
+		}},
+		{Kind: "prices", ID: retiredPriceID, Data: Object{
+			"model_id": retiredModelID, "provider_id": "deepgram", "source_id": "deepgram",
+			"currency": "USD", "basis": "official", "origin": "collector",
+			"stale": true, "stale_reason": "尚未在最近一次价格源抓取中确认",
+			"observed_at": "2026-12-30T03:46:22Z",
+			"components":  []Object{{"dimension": "input", "amount": "0.009", "unit_size": "1", "unit": "minute"}},
+		}},
+	}
+
+	restored := dayApp.restoreSourceFromPreviousSnapshot("deepgram")
+	if restored != 1 {
+		t.Fatalf("expected 1 carried-forward outage price restored on Day 2+, got %d", restored)
+	}
+	gotPrice, err := dayApp.store.Get("prices", keepPriceID)
+	if err != nil {
+		t.Fatalf("get restored price: %v", err)
+	}
+	if !boolean(gotPrice.Data, "stale") || str(gotPrice.Data, "observed_at") != "2026-12-30T03:46:22Z" {
+		t.Fatalf("expected fresher carried-forward price preserved with stale=true, got %+v", gotPrice.Data)
+	}
+	if _, err := dayApp.store.Get("models", retiredModelID); err != ErrNotFound {
+		t.Fatalf("retired stale model must not be resurrected by outage carryover, err=%v", err)
+	}
+}

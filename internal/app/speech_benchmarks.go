@@ -905,15 +905,30 @@ var speechBenchmarkAliasMap = map[string]string{
 	"elevenlabs|tts|elevenlabs-v3":        "eleven_v3",
 	"elevenlabs|tts|elevenlabs-v4-turbo":  "eleven_v4_turbo",
 	"elevenlabs|tts|elevenlabs-v4":        "eleven_v4",
-	"deepgram|tts|deepgram-aura-2":        "aura-2",
-	"deepgram|tts|deepgram-flux":          "flux-tts",
-	"google-gemini|tts|gemini-3-1-flash":  "gemini-3.1-flash-tts-preview",
-	"fish-audio|tts|fish-audio-s3-pro":    "s3-pro",
-	"fish-audio|tts|fish-audio-drama-3":   "drama-3",
-	"assemblyai|tts|assemblyai-tts-1":     "assemblyai-tts-1",
-	"assemblyai|tts|assemblyai-tts-1-1":   "assemblyai-tts-1.1",
-	"mistral|tts|voxtral-tts-3":           "voxtral-mini-tts-3-0",
-	"mistral|tts|mistral-voxtral-tts-3":   "voxtral-mini-tts-3-0",
+	"deepgram|tts|deepgram-aura-2":          "aura-2",
+	"deepgram|tts|deepgram-flux":            "flux-tts",
+	"xai|tts|grok-tts":                      "grok-tts",
+	"xai|tts|xai-grok-tts":                  "grok-tts",
+	"google-gemini|tts|gemini-3-1-flash":    "gemini-3.1-flash-tts-preview",
+	"google-gemini|tts|gemini-3-8-flash":    "gemini-3.8-flash-tts",
+	"google-gemini|tts|gemini-3-8-flash-tts": "gemini-3.8-flash-tts",
+	"google-gemini|tts|gemini-3-8-flash-lite": "gemini-3.8-flash-lite-tts",
+	"google-gemini|tts|gemini-3-8-flash-lite-tts": "gemini-3.8-flash-lite-tts",
+	"alibaba-qwen|tts|qwen-audio-4-tts":     "qwen-audio-4-tts",
+	"fish-audio|tts|fish-audio-s3-pro":      "s3-pro",
+	"fish-audio|tts|fish-audio-drama-3":     "drama-3",
+	"assemblyai|tts|assemblyai-tts-1":       "assemblyai-tts-1",
+	"assemblyai|tts|assemblyai-tts-1-1":     "assemblyai-tts-1.1",
+	"mistral|tts|voxtral-tts-3":             "voxtral-mini-tts-3-0",
+	"mistral|tts|mistral-voxtral-tts-3":     "voxtral-mini-tts-3-0",
+	"inworld|tts|inworld-tts-2":             "inworld-tts-2",
+	"inworld|tts|inworld-tts-2-flash":       "inworld-tts-2-flash",
+	"boson|tts|boson-higgs-tts-3-1":         "higgs-tts-3.1",
+	"rime|tts|rime-coda":                    "coda-v2",
+	"smallest|tts|smallest-lightning-v3-1":  "lightning-v3.1",
+	"smallest|tts|smallest-lightning-v3-1-pro": "lightning-v3.1-pro",
+	"microsoft|tts|mai-voice-2-1":           "mai-voice-2.1",
+	"microsoft|tts|mai-voice-2-1-flash":     "mai-voice-2.1-flash",
 	// Cekura STT exact mappings
 	"openai|asr|gpt-4o-mini-transcribe":                    "gpt-4o-mini-transcribe",
 	"openai|asr|gpt-4o-transcribe":                         "gpt-4o-transcribe",
@@ -1054,8 +1069,10 @@ func inferCekuraVendor(modelName string) string {
 		return "cartesia"
 	case strings.HasPrefix(low, "nvidia"):
 		return "nvidia"
-	case strings.HasPrefix(low, "qwen"):
+	case strings.HasPrefix(low, "qwen") || strings.HasPrefix(low, "alibaba"):
 		return "alibaba-qwen"
+	case strings.HasPrefix(low, "grok") || strings.HasPrefix(low, "xai") || strings.HasPrefix(low, "x-ai"):
+		return "xai"
 	case strings.HasPrefix(low, "minimax"):
 		return "minimax-cn"
 	case strings.HasPrefix(low, "step"):
@@ -1087,17 +1104,119 @@ func inferCekuraVendor(modelName string) string {
 	}
 }
 
+func inferCekuraHost(vendorRaw, creator string) string {
+	low := strings.ToLower(strings.TrimSpace(vendorRaw))
+	switch {
+	case strings.Contains(low, "via deepinfra"):
+		return "deepinfra"
+	case strings.Contains(low, "via together"):
+		return "together-ai"
+	case strings.Contains(low, "via fireworks"):
+		return "fireworks"
+	case strings.Contains(low, "via replicate"):
+		return "replicate"
+	default:
+		return creator
+	}
+}
+
 func parseCekuraTTSPage(html, pageURL string) []speechBenchmarkRecord {
 	stream := extractNextFStreamText(html)
 	if stream == "" {
 		stream = html
 	}
+
+	// 1. Current CK-TTS Auto schema: Next.js RSC payload embeds rows with elo, latencyMs, latencyP90Ms, streamsText.
+	var out []speechBenchmarkRecord
+	seen := map[string]bool{}
+	rowArrays := extractJSONObjectArraysContaining(stream, `"latencyMs"`)
+	if len(rowArrays) == 0 && stream != html {
+		rowArrays = extractJSONObjectArraysContaining(html, `"latencyMs"`)
+	}
+	for _, arr := range rowArrays {
+		for _, item := range arr {
+			modelName := strings.TrimSpace(speechStr(item, "name"))
+			rowID := strings.TrimSpace(speechStr(item, "id"))
+			vendorRaw := strings.TrimSpace(speechStr(item, "vendor"))
+			if modelName == "" {
+				continue
+			}
+			lat, hasLat := speechFloat(item, "latencyMs")
+			p90, hasP90 := speechFloat(item, "latencyP90Ms")
+			elo, hasElo := speechFloat(item, "elo")
+			if (!hasLat || lat <= 0 || lat > 30000) && (!hasElo || elo <= 0) {
+				continue
+			}
+			creator := inferCekuraVendor(modelName)
+			if creator == "" {
+				creator = inferCekuraVendor(vendorRaw)
+			}
+			if creator == "" {
+				creator = inferCekuraVendor(rowID)
+			}
+			if creator == "" {
+				continue
+			}
+			host := inferCekuraHost(vendorRaw, creator)
+			dk := host + "|" + strings.ToLower(modelName)
+			if seen[dk] {
+				continue
+			}
+			seen[dk] = true
+
+			fields := Object{
+				"cekura_model": modelName,
+			}
+			if hasLat && lat > 0 && lat <= 30000 {
+				fields["ttfa_ms"] = roundFloat(lat, 1)
+			}
+			if hasP90 && p90 > 0 && p90 <= 30000 {
+				fields["ttfa_p90_ms"] = roundFloat(p90, 1)
+			}
+			if streamsText, ok := item["streamsText"].(bool); ok {
+				if streamsText {
+					fields["latency_type"] = "streaming"
+					fields["mode"] = "streaming"
+				} else {
+					fields["latency_type"] = "non-streaming"
+					fields["mode"] = "non-streaming"
+				}
+			}
+			if hasElo && elo > 0 {
+				fields["elo"] = roundFloat(elo, 1)
+				if lo, ok := speechFloat(item, "low"); ok && lo > 0 {
+					fields["elo_ci_lower"] = roundFloat(lo, 1)
+				}
+				if hi, ok := speechFloat(item, "high"); ok && hi > 0 {
+					fields["elo_ci_upper"] = roundFloat(hi, 1)
+				}
+			}
+			slug := rowID
+			if slug == "" {
+				slug = modelName
+			}
+			out = append(out, speechBenchmarkRecord{
+				BenchmarkSource: "cekura",
+				SourceURL:       pageURL,
+				ModelType:       "tts",
+				HostSourceID:    host,
+				CreatorSourceID: creator,
+				RawSlug:         modelName,
+				ModelSlug:       slug,
+				Name:            modelName,
+				Fields:          fields,
+			})
+		}
+	}
+	if len(out) > 0 {
+		return out
+	}
+
+	// 2. Legacy schema fallback: JSON-LD PropertyValue latency entries.
 	arrays := extractJSONObjectArraysContaining(stream, `"PropertyValue"`)
 	if len(arrays) == 0 {
 		arrays = extractJSONObjectArraysContaining(html, `"PropertyValue"`)
 	}
-	var out []speechBenchmarkRecord
-	seen := map[string]bool{}
 	for _, arr := range arrays {
 		for _, item := range arr {
 			if speechStr(item, "@type") != "PropertyValue" {
@@ -1835,6 +1954,11 @@ func (a *App) syncSpeechBenchmarksWithURLs(ctx context.Context, urls speechBench
 				return
 			}
 			recs := spec.parse(html, spec.url)
+			if len(recs) == 0 {
+				errorsList = append(errorsList, spec.name+": parsed 0 records (page schema may have changed)")
+				perSource[spec.name] = Object{"status": "empty", "records": 0, "error": "parsed 0 records (page schema may have changed)"}
+				return
+			}
 			allRecords = append(allRecords, recs...)
 			perSource[spec.name] = Object{"status": "ok", "records": len(recs)}
 		}()

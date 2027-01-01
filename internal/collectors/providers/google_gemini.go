@@ -236,7 +236,7 @@ func (p *GoogleGeminiProvider) Parse(body, url string) ([]collectors.ExtractedMo
 			}
 			if strings.Contains(id, "-image") || strings.Contains(id, "nano-banana") ||
 				strings.Contains(id, "imagen") || strings.Contains(id, "veo") ||
-				strings.Contains(id, "lyria") || strings.Contains(id, "live-translate") {
+				strings.Contains(id, "lyria") {
 				continue
 			}
 			modelType := ""
@@ -286,6 +286,7 @@ func (p *GoogleGeminiProvider) Parse(body, url string) ([]collectors.ExtractedMo
 
 			isAudioModel := strings.Contains(id, "audio") || strings.Contains(id, "live") || modelType != ""
 			var comps []collectors.ExtractedComponent
+			var ext map[string]any
 			seenDim := map[string]bool{}
 			if tbl := extractFirstGeminiHTMLTable(content); len(tbl) >= 2 {
 				header := tbl[0]
@@ -302,15 +303,35 @@ func (p *GoogleGeminiProvider) Parse(body, url string) ([]collectors.ExtractedMo
 				if strings.Contains(paidHeader, "per request") || strings.Contains(paidHeader, "per image") || strings.Contains(paidHeader, "per second") {
 					continue
 				}
+				var sessionAudioAmt string
+				var sessionNotes []string
 				for _, row := range tbl[1:] {
 					if len(row) <= paidCol || len(row) < 2 {
+						continue
+					}
+					featLow := strings.ToLower(strings.TrimSpace(row[0]))
+					paidCell := strings.TrimSpace(row[paidCol])
+					if strings.Contains(featLow, "session time") {
+						paidLow := strings.ToLower(paidCell)
+						if strings.Contains(paidLow, "per minute") || strings.Contains(paidLow, "/min") {
+							if m := reGeminiPrice.FindStringSubmatch(paidCell); m != nil {
+								if strings.Contains(featLow, "audio") && !strings.Contains(featLow, "video") && sessionAudioAmt == "" {
+									sessionAudioAmt = m[1]
+									sessionNotes = append(sessionNotes, "audio $"+m[1]+"/min")
+								} else if strings.Contains(featLow, "video") {
+									sessionNotes = append(sessionNotes, "audio+video $"+m[1]+"/min")
+								} else if strings.Contains(featLow, "standby") {
+									sessionNotes = append(sessionNotes, "standby $"+m[1]+"/min")
+								}
+							}
+						}
 						continue
 					}
 					dim := geminiFeatureDimension(row[0])
 					if dim == "" || seenDim[dim] {
 						continue
 					}
-					if amt, ok := extractGeminiPaidTierAmount(row[paidCol], isAudioModel); ok {
+					if amt, ok := extractGeminiPaidTierAmount(paidCell, isAudioModel); ok {
 						seenDim[dim] = true
 						comps = append(comps, collectors.ExtractedComponent{
 							Dimension: dim,
@@ -318,6 +339,20 @@ func (p *GoogleGeminiProvider) Parse(body, url string) ([]collectors.ExtractedMo
 							UnitSize:  "1000000",
 							Unit:      "token",
 						})
+					}
+				}
+				// Session-time models (e.g. gemini-live-duplex-1) bill per minute rather than per-1M input/output tokens.
+				// Emit clean per-minute pricing without mixing token cache-only rows.
+				if !(seenDim["input"] || seenDim["output"]) && sessionAudioAmt != "" {
+					seenDim = map[string]bool{"input": true}
+					comps = []collectors.ExtractedComponent{{
+						Dimension: "input",
+						Amount:    sessionAudioAmt,
+						UnitSize:  "1",
+						Unit:      "minute",
+					}}
+					ext = map[string]any{
+						"billing_note": "Live session billing (per second): " + strings.Join(sessionNotes, ", "),
 					}
 				}
 			} else {
@@ -367,11 +402,12 @@ func (p *GoogleGeminiProvider) Parse(body, url string) ([]collectors.ExtractedMo
 						dName = tid
 					}
 					models = append(models, collectors.ExtractedModel{
-						ModelType:   modelType,
-						OfficialID:  tid,
-						DisplayName: dName,
-						Currency:    "USD",
-						Components:  comps,
+						ModelType:       modelType,
+						OfficialID:      tid,
+						DisplayName:     dName,
+						Currency:        "USD",
+						ExtendedPricing: ext,
+						Components:      comps,
 					})
 				}
 			}

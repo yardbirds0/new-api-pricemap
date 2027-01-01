@@ -259,7 +259,14 @@ func (a *App) fetchSourceEvidence(ctx context.Context, source Resource, raw stri
 			if wait, ok := canRetryFetch(ctx, raw); ok {
 				skipRetry := false
 				if resp.StatusCode == 429 {
+					if strings.EqualFold(strings.TrimSpace(resp.Header.Get("X-Vercel-Mitigated")), "challenge") ||
+						strings.EqualFold(strings.TrimSpace(resp.Header.Get("Cf-Mitigated")), "challenge") {
+						skipRetry = true
+					}
 					for _, hdr := range []string{"Retry-After", "x-ms-ratelimit-retailPrices-retry-after"} {
+						if skipRetry {
+							break
+						}
 						if ra := strings.TrimSpace(resp.Header.Get(hdr)); ra != "" {
 							if sec, sErr := strconv.Atoi(ra); sErr == nil {
 								if sec > 10 {

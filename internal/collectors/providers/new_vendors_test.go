@@ -24,6 +24,7 @@ func TestNewSpeechAndCloudProviders(t *testing.T) {
 		{"azure-speech-stt-realtime", "asr", "1", "hour"},
 		{"azure-speech-stt-batch", "asr", "0.18", "hour"},
 		{"mai-voice-1", "tts", "22", "character"},
+		{"mai-voice-2.1", "tts", "22", "character"},
 		{"azure-speech-tts-neural", "tts", "15", "character"},
 		{"azure-speech-tts-neural-hd", "tts", "22", "character"},
 	} {

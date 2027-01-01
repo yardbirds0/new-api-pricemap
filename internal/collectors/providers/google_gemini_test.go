@@ -96,6 +96,22 @@ $4.50 / 1,000,000 tokens per hour (storage price)</td></tr>
 </tbody>
 </table>
 
+## Gemini 4 Live Translate {#gemini-4-live-translate}
+
+*` + "[`gemini-4-live-translate`](/docs/models/gemini-4-live-translate)" + `*
+
+Standard
+
+<table>
+<thead>
+<tr><th>Feature</th><th>Free Tier</th><th>Paid Tier, per 1M tokens in USD</th></tr>
+</thead>
+<tbody>
+<tr><th>Input price</th><th>Free of charge</th><th>$3.50 or $0.0053/min* (audio)</th></tr>
+<tr><td>Output price</td><td>Free of charge</td><td>$21.00 or $0.0315/min* (audio)</td></tr>
+</tbody>
+</table>
+
 ## Gemini Robotics ER 2 Preview {#gemini-robotics-er-2}
 
 *` + "[`gemini-robotics-er-2-preview`](/docs/models/gemini-robotics-er-2-preview)" + `*
@@ -156,9 +172,14 @@ Standard
 	assertPrices("gemini-3.1-pro-preview", "2.00", "12.00", "0.20")
 	assertPrices("gemini-3.1-pro-preview-customtools", "2.00", "12.00", "0.20")
 	assertPrices("gemini-robotics-er-2-preview", "1.00", "5.00", "0.10")
+	assertPrices("gemini-4-live-translate", "3.50", "21.00", "")
 
-	if _, ok := byID["gemini-live-duplex-1"]; ok {
-		t.Fatalf("gemini-live-duplex-1 (session-time model without token input/output price) must not emit cache-only row")
+	duplex, ok := byID["gemini-live-duplex-1"]
+	if !ok {
+		t.Fatalf("expected gemini-live-duplex-1 session-time model extracted")
+	}
+	if len(duplex.Components) != 1 || duplex.Components[0].Dimension != "input" || duplex.Components[0].Amount != "0.09" || duplex.Components[0].Unit != "minute" {
+		t.Fatalf("expected gemini-live-duplex-1 clean per-minute pricing (no cache-only mix), got %+v", duplex)
 	}
 	if _, ok := byID["gemma-4"]; ok {
 		t.Fatalf("gemma-4 (Paid Tier Not available) must not emit row")

@@ -54,6 +54,9 @@ func (p *OpenAIProvider) Parse(body, url string) ([]collectors.ExtractedModel, e
 		textInCol := -1
 		textOutCol := -1
 		estCostCol := -1
+		activeAudioCol := -1
+		activeVideoCol := -1
+		standbyCol := -1
 		inputCol := -1
 		cacheCol := -1
 		cacheWriteCol := -1
@@ -79,6 +82,12 @@ func (p *OpenAIProvider) Parse(body, url string) ([]collectors.ExtractedModel, e
 				textOutCol = idx
 			case hl == "estimated cost":
 				estCostCol = idx
+			case hl == "active audio":
+				activeAudioCol = idx
+			case hl == "active audio and video":
+				activeVideoCol = idx
+			case hl == "standby":
+				standbyCol = idx
 			case hl == "training" || strings.Contains(hl, "training"):
 				isTraining = true
 			case hl == "short context 30m write" || hl == "30m write" || strings.Contains(hl, "cache write"):
@@ -100,7 +109,62 @@ func (p *OpenAIProvider) Parse(body, url string) ([]collectors.ExtractedModel, e
 			}
 		}
 
-		// Handle Speech & Transcription (ASR) table:
+		// Handle GPT-Live session-duration table:
+		// | Model | Active audio | Active audio and video | Standby |
+		if !isTraining && modelCol >= 0 && activeAudioCol >= 0 {
+			for _, row := range table[1:] {
+				if kit.IsSeparatorRow(row) || len(row) <= modelCol || len(row) <= activeAudioCol {
+					continue
+				}
+				rawModel := kit.CleanTableCell(row[modelCol])
+				if idx := strings.Index(rawModel, "("); idx > 0 {
+					rawModel = strings.TrimSpace(rawModel[:idx])
+				}
+				rawModel = strings.TrimSuffix(rawModel, "*")
+				officialID := strings.ToLower(strings.TrimSpace(rawModel))
+				if officialID == "" || !kit.IsValidModelID(officialID) || seen[officialID] {
+					continue
+				}
+				audioCell := kit.CleanTableCell(row[activeAudioCol])
+				if !strings.Contains(strings.ToLower(audioCell), "/ minute") && !strings.Contains(strings.ToLower(audioCell), "/ min") {
+					continue
+				}
+				amt, ok := kit.ExtractAnyPriceAmount(audioCell)
+				if !ok {
+					continue
+				}
+				var noteParts []string
+				noteParts = append(noteParts, "Active audio "+audioCell)
+				if activeVideoCol >= 0 && activeVideoCol < len(row) {
+					if vc := kit.CleanTableCell(row[activeVideoCol]); vc != "" && vc != "-" {
+						noteParts = append(noteParts, "audio+video "+vc)
+					}
+				}
+				if standbyCol >= 0 && standbyCol < len(row) {
+					if sc := kit.CleanTableCell(row[standbyCol]); sc != "" && sc != "-" {
+						noteParts = append(noteParts, "standby "+sc)
+					}
+				}
+				seen[officialID] = true
+				models = append(models, collectors.ExtractedModel{
+					OfficialID:  officialID,
+					DisplayName: rawModel,
+					Currency:    "USD",
+					ExtendedPricing: map[string]any{
+						"billing_note": "Session duration billing (billed per second): " + strings.Join(noteParts, ", "),
+					},
+					Components: []collectors.ExtractedComponent{{
+						Dimension: "input",
+						Amount:    amt,
+						UnitSize:  "1",
+						Unit:      "minute",
+					}},
+				})
+			}
+			continue
+		}
+
+		// Handle Speech & Transcription (ASR / Live Translation) table:
 		// | Model | Use case | Audio input | Text input | Text output | Estimated cost |
 		if !isTraining && modelCol >= 0 && useCaseCol >= 0 && estCostCol >= 0 {
 			for _, row := range table[1:] {
@@ -108,7 +172,7 @@ func (p *OpenAIProvider) Parse(body, url string) ([]collectors.ExtractedModel, e
 					continue
 				}
 				useCase := strings.ToLower(kit.CleanTableCell(row[useCaseCol]))
-				if !strings.Contains(useCase, "transcription") {
+				if !strings.Contains(useCase, "transcription") && !strings.Contains(useCase, "translation") {
 					continue
 				}
 				rawModel := kit.CleanTableCell(row[modelCol])
@@ -174,6 +238,9 @@ func (p *OpenAIProvider) Parse(body, url string) ([]collectors.ExtractedModel, e
 							UnitSize:  "1",
 							Unit:      "minute",
 						})
+						if strings.Contains(useCase, "translation") {
+							ext = map[string]any{"billing_note": "Live speech translation"}
+						}
 					}
 				}
 				if len(comps) > 0 {

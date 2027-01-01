@@ -660,10 +660,13 @@ func extractPublicSpeechPerformance(modelData Object) Object {
 		}
 	}
 
+	var cekuraSub Object
 	if len(cekuraFields) > 0 {
-		cekuraSub := Object{}
+		cekuraSub = Object{}
 		for _, key := range []string{
-			"mode", "ttfa_ms", "latency_type", "wer_percent", "streaming_wer_percent",
+			"mode", "ttfa_ms", "ttfa_p90_ms", "latency_type",
+			"elo", "elo_ci_lower", "elo_ci_upper",
+			"wer_percent", "streaming_wer_percent",
 			"pipecat_wer_percent", "ocular_wer_percent", "cekura_model",
 		} {
 			if val, ca, ok := readField(cekuraFields, key); ok {
@@ -684,6 +687,9 @@ func extractPublicSpeechPerformance(modelData Object) Object {
 			}
 			if out["ttfa_ms"] == nil && cekuraSub["ttfa_ms"] != nil {
 				out["ttfa_ms"] = cekuraSub["ttfa_ms"]
+				if out["ttfa_p90_ms"] == nil && cekuraSub["ttfa_p90_ms"] != nil {
+					out["ttfa_p90_ms"] = cekuraSub["ttfa_p90_ms"]
+				}
 				if cekuraSub["latency_type"] != nil {
 					out["latency_type"] = cekuraSub["latency_type"]
 				}
@@ -757,6 +763,17 @@ func extractPublicSpeechPerformance(modelData Object) Object {
 				out["elo_source"] = "tts-arena-v2"
 			}
 		}
+	}
+
+	if out["elo"] == nil && len(cekuraSub) > 0 && cekuraSub["elo"] != nil {
+		out["elo"] = cekuraSub["elo"]
+		if cekuraSub["elo_ci_lower"] != nil {
+			out["elo_ci_lower"] = cekuraSub["elo_ci_lower"]
+		}
+		if cekuraSub["elo_ci_upper"] != nil {
+			out["elo_ci_upper"] = cekuraSub["elo_ci_upper"]
+		}
+		out["elo_source"] = "cekura"
 	}
 
 	if len(out) == 0 {

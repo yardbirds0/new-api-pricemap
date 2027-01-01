@@ -1367,10 +1367,14 @@ func mergeBundledSourceTargets(catalogTargets, existingTargets []any) []any {
 	return out
 }
 
+const prevSnapshotCarryoverReason = "最近一次刷新失败，已保留上一日最新快照"
+
 // restoreSourceFromPreviousSnapshot restores fresher active models and prices for a source
 // that failed/timed out during RefreshPublicSources from the previous published snapshot
 // (e.g. yesterday's data branch), marking restored prices stale so temporary outages neither
 // drop newly discovered models nor revert prices to an older static baseline in main.
+// Multi-day outages preserve previously carried-forward snapshot prices while still excluding
+// models that were retired/unconfirmed during a successful scrape.
 func (a *App) restoreSourceFromPreviousSnapshot(sourceID string) int {
 	a.mu.Lock()
 	snap := a.prevSnapshot
@@ -1391,7 +1395,8 @@ func (a *App) restoreSourceFromPreviousSnapshot(sourceID string) int {
 				prevModels[r.ID] = r
 			}
 		case "prices":
-			if !boolean(r.Data, "legacy") && !boolean(r.Data, "stale") && str(r.Data, "origin") == "collector" {
+			if !boolean(r.Data, "legacy") && str(r.Data, "origin") == "collector" &&
+				(!boolean(r.Data, "stale") || str(r.Data, "stale_reason") == prevSnapshotCarryoverReason) {
 				if mid := str(r.Data, "model_id"); mid != "" {
 					prevPricesByModel[mid] = append(prevPricesByModel[mid], r)
 				}
@@ -1481,7 +1486,7 @@ func (a *App) restoreSourceFromPreviousSnapshot(sourceID string) int {
 			}
 			pData := clone(pr.Data)
 			pData["stale"] = true
-			pData["stale_reason"] = "最近一次刷新失败，已保留上一日最新快照"
+			pData["stale_reason"] = prevSnapshotCarryoverReason
 			if existing, getErr := a.store.Get("prices", pr.ID); getErr == ErrNotFound {
 				if _, putErr := a.store.Put("prices", pr.ID, pData, 0); putErr == nil {
 					restored++
