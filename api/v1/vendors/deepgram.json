@@ -3,10 +3,10 @@
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.6754",
+    "rate": "6.6763",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-31T00:33:57Z",
+  "generated_at": "2027-01-01T00:51:43Z",
   "models": [
     {
       "basis": "official",
@@ -17,7 +17,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.045",
-        "observed_at": "2026-12-30T04:37:20.299599837Z",
+        "observed_at": "2026-12-30T03:46:23.4532087Z",
         "per_1m_chars": "45",
         "stale": true,
         "unit": "per_1k_chars",
@@ -37,23 +37,23 @@
           "latency_type": "non-streaming",
           "ttfa_ms": 194
         },
-        "chars_per_second": 20.1,
-        "checked_at": "2026-12-31T00:33:42.535918053Z",
+        "chars_per_second": 20.4,
+        "checked_at": "2027-01-01T00:51:34.409441728Z",
         "coval": {
           "coval_model": "deepgram/flux-haley-en",
           "sample_count": 48,
           "ttfa_leading_silence_ms": 61,
-          "ttfa_ms": 210.3,
-          "ttfa_p90_ms": 243.9,
-          "ttfa_roundtrip_ms": 149.3,
+          "ttfa_ms": 229.2,
+          "ttfa_p90_ms": 250.9,
+          "ttfa_roundtrip_ms": 168.2,
           "wer_percent": 1.65
         },
-        "elo": 1047.5,
-        "elo_ci_lower": 1035.5,
-        "elo_ci_upper": 1059.5,
+        "elo": 1047.6,
+        "elo_ci_lower": 1035.6,
+        "elo_ci_upper": 1059.6,
         "elo_source": "artificial-analysis",
-        "energy_onset_offset_ms": 55,
-        "first_audio_chunk_ms": 218.7,
+        "energy_onset_offset_ms": 53.5,
+        "first_audio_chunk_ms": 218.4,
         "generation_time_seconds": 1.34,
         "latency_source": "artificial-analysis",
         "progressive_audio": true,
@@ -64,8 +64,8 @@
           "coval",
           "cekura"
         ],
-        "ttfa_ms": 280,
-        "ttfa_p90_ms": 333.7,
+        "ttfa_ms": 278.3,
+        "ttfa_p90_ms": 321.5,
         "wer_percent": 1.65,
         "wer_source": "coval"
       },
@@ -80,7 +80,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.0043",
-        "observed_at": "2026-12-30T04:37:20.291951925Z",
+        "observed_at": "2026-12-30T03:46:22.9002975Z",
         "per_hour": "0.258",
         "stale": true,
         "unit": "per_minute",
@@ -92,6 +92,19 @@
       "publisher": "deepgram",
       "released_at": "2025-02-12",
       "source_id": "deepgram",
+      "speech_performance": {
+        "aa_name": "Nova-3",
+        "checked_at": "2027-01-01T00:51:34.409441728Z",
+        "latency_source": "artificial-analysis",
+        "mode": "offline",
+        "source": "artificial-analysis",
+        "sources": [
+          "artificial-analysis"
+        ],
+        "speed_factor": 664.1,
+        "wer_percent": 3.31,
+        "wer_source": "artificial-analysis"
+      },
       "stale": true
     },
     {
@@ -103,7 +116,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.015",
-        "observed_at": "2026-12-30T04:37:20.300222021Z",
+        "observed_at": "2026-12-30T03:46:23.7325476Z",
         "per_1m_chars": "15",
         "stale": true,
         "unit": "per_1k_chars",
@@ -125,7 +138,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.03",
-        "observed_at": "2026-12-30T04:37:20.299950131Z",
+        "observed_at": "2026-12-30T03:46:23.5373994Z",
         "per_1m_chars": "30",
         "stale": true,
         "unit": "per_1k_chars",
@@ -142,14 +155,14 @@
           "latency_type": "non-streaming",
           "ttfa_ms": 281
         },
-        "checked_at": "2026-12-31T00:33:42.535918053Z",
+        "checked_at": "2027-01-01T00:51:34.409441728Z",
         "coval": {
           "coval_model": "deepgram/aura-2-thalia-en",
           "sample_count": 48,
-          "ttfa_leading_silence_ms": 112,
-          "ttfa_ms": 241.7,
-          "ttfa_p90_ms": 446,
-          "ttfa_roundtrip_ms": 118.7,
+          "ttfa_leading_silence_ms": 116,
+          "ttfa_ms": 252.8,
+          "ttfa_p90_ms": 412.1,
+          "ttfa_roundtrip_ms": 142.3,
           "wer_percent": 1.71
         },
         "latency_source": "coval",
@@ -159,8 +172,8 @@
           "coval",
           "cekura"
         ],
-        "ttfa_ms": 241.7,
-        "ttfa_p90_ms": 446,
+        "ttfa_ms": 252.8,
+        "ttfa_p90_ms": 412.1,
         "wer_percent": 1.71,
         "wer_source": "coval"
       },
@@ -175,7 +188,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.0065",
-        "observed_at": "2026-12-30T04:37:20.278430399Z",
+        "observed_at": "2026-12-30T03:46:21.8290033Z",
         "per_hour": "0.39",
         "stale": true,
         "unit": "per_minute",
@@ -195,15 +208,15 @@
           "pipecat_wer_percent": 3.85,
           "streaming_wer_percent": 4.01
         },
-        "checked_at": "2026-12-31T00:33:42.535918053Z",
+        "checked_at": "2027-01-01T00:51:34.409441728Z",
         "coval": {
           "coval_model": "deepgram/flux-general-en",
-          "final_latency_ms": 121.6,
+          "final_latency_ms": 120.2,
           "final_latency_p90_ms": 146.7,
           "mode": "streaming",
           "sample_count": 48,
           "streaming_wer_percent": 6.55,
-          "ttfp_ms": 460.7
+          "ttfp_ms": 461.1
         },
         "final_latency_ms": 45.1,
         "latency_source": "artificial-analysis",
@@ -230,7 +243,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.0078",
-        "observed_at": "2026-12-30T04:37:20.289837428Z",
+        "observed_at": "2026-12-30T03:46:22.4693227Z",
         "per_hour": "0.468",
         "stale": true,
         "unit": "per_minute",
@@ -242,17 +255,17 @@
       "publisher": "deepgram",
       "source_id": "deepgram",
       "speech_performance": {
-        "checked_at": "2026-12-31T00:33:42.535918053Z",
+        "checked_at": "2027-01-01T00:51:34.409441728Z",
         "coval": {
           "coval_model": "deepgram/flux-general-multi",
-          "final_latency_ms": 118.5,
-          "final_latency_p90_ms": 151.1,
+          "final_latency_ms": 134,
+          "final_latency_p90_ms": 152.2,
           "mode": "streaming",
           "sample_count": 48,
           "streaming_wer_percent": 8.96,
-          "ttfp_ms": 458.8
+          "ttfp_ms": 477.6
         },
-        "final_latency_ms": 118.5,
+        "final_latency_ms": 134,
         "latency_source": "coval",
         "mode": "streaming",
         "sample_count": 48,
@@ -261,7 +274,7 @@
           "coval"
         ],
         "streaming_wer_percent": 8.96,
-        "ttfp_ms": 458.8,
+        "ttfp_ms": 477.6,
         "wer_source": "coval"
       },
       "stale": true
@@ -275,7 +288,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.0052",
-        "observed_at": "2026-12-30T04:37:20.298835143Z",
+        "observed_at": "2026-12-30T03:46:23.0131464Z",
         "per_hour": "0.312",
         "stale": true,
         "unit": "per_minute",
@@ -297,7 +310,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.0058",
-        "observed_at": "2026-12-30T04:37:20.291537226Z",
+        "observed_at": "2026-12-30T03:46:22.7918057Z",
         "per_hour": "0.348",
         "stale": true,
         "unit": "per_minute",
@@ -319,7 +332,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.0048",
-        "observed_at": "2026-12-30T04:37:20.291001964Z",
+        "observed_at": "2026-12-30T03:46:22.5797146Z",
         "per_hour": "0.288",
         "stale": true,
         "unit": "per_minute",
@@ -339,15 +352,15 @@
           "pipecat_wer_percent": 3.41,
           "streaming_wer_percent": 3.9
         },
-        "checked_at": "2026-12-31T00:33:42.535918053Z",
+        "checked_at": "2027-01-01T00:51:34.409441728Z",
         "coval": {
           "coval_model": "deepgram/nova-3",
-          "final_latency_ms": 88.8,
-          "final_latency_p90_ms": 105.1,
+          "final_latency_ms": 77.7,
+          "final_latency_p90_ms": 102.5,
           "mode": "streaming",
           "sample_count": 48,
           "streaming_wer_percent": 5.34,
-          "ttfp_ms": 983
+          "ttfp_ms": 981
         },
         "final_latency_ms": 68.8,
         "latency_source": "artificial-analysis",

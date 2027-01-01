@@ -3,10 +3,10 @@
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.6754",
+    "rate": "6.6763",
     "source": "open.er-api.com"
   },
-  "generated_at": "2026-12-31T00:33:57Z",
+  "generated_at": "2027-01-01T00:51:43Z",
   "models": [
     {
       "basis": "official",
@@ -15,11 +15,11 @@
       "legacy": false,
       "performance": {
         "aa_slug": "amazon-ergo",
-        "checked_at": "2026-12-31T00:33:42.757331162Z",
-        "first_answer_token_seconds": 18.22,
-        "first_token_seconds": 18.22,
+        "checked_at": "2027-01-01T00:51:34.628827924Z",
+        "first_answer_token_seconds": 16.87,
+        "first_token_seconds": 16.87,
         "methodology": "v3",
-        "output_tps": 326,
+        "output_tps": 330,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis",
@@ -31,7 +31,7 @@
         "cache_write": "1.25",
         "currency": "USD",
         "input": "1",
-        "observed_at": "2026-12-31T00:33:19.858852831Z",
+        "observed_at": "2027-01-01T00:51:04.111111948Z",
         "output": "3",
         "unit": "per_1m_tokens",
         "usd": {
@@ -71,14 +71,14 @@
       "pricing": {
         "extended": {
           "deployment": "open_weights",
-          "hf_likes": 3471,
+          "hf_likes": 3475,
           "hf_repo": "Amazon-FMR/Ergo",
           "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
           "note_en": "Open weights · Free self-hosted / local (no official cloud API)",
           "repo_url": "https://huggingface.co/Amazon-FMR/Ergo"
         },
         "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
-        "observed_at": "2026-12-31T00:33:12.849823399Z",
+        "observed_at": "2027-01-01T00:50:48.307342554Z",
         "unit": "open_weights"
       },
       "publisher": "amazon-nova",
@@ -100,7 +100,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.33",
-        "observed_at": "2026-12-31T00:33:19.860638061Z",
+        "observed_at": "2027-01-01T00:51:04.112807964Z",
         "output": "2.75",
         "unit": "per_1m_tokens",
         "usd": {
@@ -119,47 +119,47 @@
       "legacy": false,
       "performance": {
         "aa_slug": "nova-2-0-lite",
-        "checked_at": "2026-12-31T00:33:42.757331162Z",
+        "checked_at": "2027-01-01T00:51:34.628827924Z",
         "effort": "non_reasoning",
         "effort_label": "Non-reasoning",
         "efforts": [
           {
             "effort": "non_reasoning",
-            "first_answer_token_seconds": 1.48,
-            "first_token_seconds": 1.48,
+            "first_answer_token_seconds": 1.51,
+            "first_token_seconds": 1.51,
             "label": "Non-reasoning",
-            "output_tps": 127,
+            "output_tps": 125,
             "slug": "nova-2-0-lite"
           },
           {
             "effort": "low",
-            "first_answer_token_seconds": 8.23,
-            "first_token_seconds": 8.23,
+            "first_answer_token_seconds": 8.39,
+            "first_token_seconds": 8.39,
             "label": "Low",
             "output_tps": 168,
             "slug": "nova-2-0-lite-reasoning-low"
           },
           {
             "effort": "medium",
-            "first_answer_token_seconds": 13.63,
-            "first_token_seconds": 13.63,
+            "first_answer_token_seconds": 14.44,
+            "first_token_seconds": 14.44,
             "label": "Medium",
-            "output_tps": 178,
+            "output_tps": 175,
             "slug": "nova-2-0-lite-reasoning-medium"
           },
           {
             "effort": "high",
-            "first_answer_token_seconds": 15.16,
-            "first_token_seconds": 15.16,
+            "first_answer_token_seconds": 15.75,
+            "first_token_seconds": 15.75,
             "label": "High",
-            "output_tps": 172,
+            "output_tps": 167,
             "slug": "nova-2-0-lite-reasoning"
           }
         ],
-        "first_answer_token_seconds": 1.48,
-        "first_token_seconds": 1.48,
+        "first_answer_token_seconds": 1.51,
+        "first_token_seconds": 1.51,
         "methodology": "v3",
-        "output_tps": 127,
+        "output_tps": 125,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis",
@@ -170,7 +170,7 @@
         "cache_read": "0.0825",
         "currency": "USD",
         "input": "0.33",
-        "observed_at": "2026-12-31T00:33:19.859382937Z",
+        "observed_at": "2027-01-01T00:51:04.111573143Z",
         "output": "2.75",
         "unit": "per_1m_tokens",
         "usd": {
@@ -225,7 +225,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.3",
-        "observed_at": "2026-12-31T00:33:19.859715215Z",
+        "observed_at": "2027-01-01T00:51:04.111868558Z",
         "output": "2.8",
         "unit": "per_1m_tokens",
         "usd": {
@@ -244,39 +244,39 @@
       "legacy": false,
       "performance": {
         "aa_slug": "nova-2-0-pro",
-        "checked_at": "2026-12-31T00:33:42.757331162Z",
+        "checked_at": "2027-01-01T00:51:34.628827924Z",
         "effort": "non_reasoning",
         "effort_label": "Non-reasoning",
         "efforts": [
           {
             "effort": "non_reasoning",
-            "first_answer_token_seconds": 1.57,
-            "first_token_seconds": 1.57,
+            "first_answer_token_seconds": 1.64,
+            "first_token_seconds": 1.64,
             "label": "Non-reasoning",
-            "output_tps": 105,
+            "output_tps": 107,
             "slug": "nova-2-0-pro"
           },
           {
             "effort": "low",
-            "first_answer_token_seconds": 7.09,
-            "first_token_seconds": 7.09,
+            "first_answer_token_seconds": 7.42,
+            "first_token_seconds": 7.42,
             "label": "Low",
-            "output_tps": 87,
+            "output_tps": 88,
             "slug": "nova-2-0-pro-reasoning-low"
           },
           {
             "effort": "medium",
-            "first_answer_token_seconds": 14.27,
-            "first_token_seconds": 14.27,
+            "first_answer_token_seconds": 15.51,
+            "first_token_seconds": 15.51,
             "label": "Medium",
             "output_tps": 95,
             "slug": "nova-2-0-pro-reasoning-medium"
           }
         ],
-        "first_answer_token_seconds": 1.57,
-        "first_token_seconds": 1.57,
+        "first_answer_token_seconds": 1.64,
+        "first_token_seconds": 1.64,
         "methodology": "v3",
-        "output_tps": 105,
+        "output_tps": 107,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis"
@@ -285,7 +285,7 @@
       "pricing": {
         "currency": "USD",
         "input": "1.375",
-        "observed_at": "2026-12-31T00:33:19.860010268Z",
+        "observed_at": "2027-01-01T00:51:04.112159757Z",
         "output": "11",
         "unit": "per_1m_tokens",
         "usd": {
@@ -305,7 +305,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.33",
-        "observed_at": "2026-12-31T00:33:19.860306713Z",
+        "observed_at": "2027-01-01T00:51:04.112478407Z",
         "output": "2.75",
         "unit": "per_1m_tokens",
         "usd": {
@@ -325,7 +325,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.135",
-        "observed_at": "2026-12-31T00:33:19.861668798Z",
+        "observed_at": "2027-01-01T00:51:04.113882073Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.135"
@@ -344,7 +344,7 @@
         "cache_read": "0.625",
         "currency": "USD",
         "input": "2.5",
-        "observed_at": "2026-12-31T00:33:19.861980807Z",
+        "observed_at": "2027-01-01T00:51:04.114200583Z",
         "output": "12.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -381,7 +381,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.06",
-        "observed_at": "2026-12-31T00:33:19.86262945Z",
+        "observed_at": "2027-01-01T00:51:04.114863783Z",
         "output": "0.24",
         "unit": "per_1m_tokens",
         "usd": {
@@ -400,11 +400,11 @@
       "legacy": false,
       "performance": {
         "aa_slug": "nova-lite",
-        "checked_at": "2026-12-31T00:33:42.757331162Z",
-        "first_answer_token_seconds": 1.56,
-        "first_token_seconds": 1.56,
+        "checked_at": "2027-01-01T00:51:34.628827924Z",
+        "first_answer_token_seconds": 1.59,
+        "first_token_seconds": 1.59,
         "methodology": "v3",
-        "output_tps": 145,
+        "output_tps": 141,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis"
@@ -414,7 +414,7 @@
         "cache_read": "0.015",
         "currency": "USD",
         "input": "0.06",
-        "observed_at": "2026-12-31T00:33:19.860965022Z",
+        "observed_at": "2027-01-01T00:51:04.113171001Z",
         "output": "0.24",
         "unit": "per_1m_tokens",
         "usd": {
@@ -450,11 +450,11 @@
       "legacy": false,
       "performance": {
         "aa_slug": "nova-micro",
-        "checked_at": "2026-12-31T00:33:42.757331162Z",
-        "first_answer_token_seconds": 1.24,
-        "first_token_seconds": 1.24,
+        "checked_at": "2027-01-01T00:51:34.628827924Z",
+        "first_answer_token_seconds": 1.27,
+        "first_token_seconds": 1.27,
         "methodology": "v3",
-        "output_tps": 229,
+        "output_tps": 219,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis",
@@ -465,7 +465,7 @@
         "cache_read": "0.00875",
         "currency": "USD",
         "input": "0.035",
-        "observed_at": "2026-12-31T00:33:19.861324531Z",
+        "observed_at": "2027-01-01T00:51:04.113548701Z",
         "output": "0.14",
         "unit": "per_1m_tokens",
         "usd": {
@@ -499,11 +499,11 @@
       "legacy": false,
       "performance": {
         "aa_slug": "nova-pro",
-        "checked_at": "2026-12-31T00:33:42.757331162Z",
-        "first_answer_token_seconds": 2.63,
-        "first_token_seconds": 2.63,
+        "checked_at": "2027-01-01T00:51:34.628827924Z",
+        "first_answer_token_seconds": 2.61,
+        "first_token_seconds": 2.61,
         "methodology": "v3",
-        "output_tps": 103,
+        "output_tps": 98,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis"
@@ -513,7 +513,7 @@
         "cache_read": "0.2",
         "currency": "USD",
         "input": "0.8",
-        "observed_at": "2026-12-31T00:33:19.862312124Z",
+        "observed_at": "2027-01-01T00:51:04.114540185Z",
         "output": "3.2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -551,7 +551,7 @@
       "pricing": {
         "currency": "USD",
         "input": "30",
-        "observed_at": "2026-12-31T00:33:19.907952719Z",
+        "observed_at": "2027-01-01T00:51:04.233128632Z",
         "per_1m_chars": "30",
         "unit": "per_1m_chars",
         "usd": {
@@ -565,15 +565,15 @@
       "speech_performance": {
         "aa_name": "Polly Generative",
         "aa_slug": "amazon_bedrock_polly-generative",
-        "chars_per_second": 114.8,
-        "checked_at": "2026-12-31T00:33:42.535918053Z",
-        "elo": 1066.1,
-        "elo_ci_lower": 1055.1,
-        "elo_ci_upper": 1077.1,
+        "chars_per_second": 115.9,
+        "checked_at": "2027-01-01T00:51:34.409441728Z",
+        "elo": 1066.5,
+        "elo_ci_lower": 1055.5,
+        "elo_ci_upper": 1077.5,
         "elo_source": "artificial-analysis",
         "energy_onset_offset_ms": 51,
-        "first_audio_chunk_ms": 166.9,
-        "generation_time_seconds": 7.02,
+        "first_audio_chunk_ms": 168.1,
+        "generation_time_seconds": 7,
         "latency_source": "artificial-analysis",
         "progressive_audio": true,
         "sample_count": 72,
@@ -581,8 +581,8 @@
         "sources": [
           "artificial-analysis"
         ],
-        "ttfa_ms": 222.2,
-        "ttfa_p90_ms": 246.8
+        "ttfa_ms": 224.1,
+        "ttfa_p90_ms": 247.4
       }
     },
     {
@@ -594,7 +594,7 @@
       "pricing": {
         "currency": "USD",
         "input": "100",
-        "observed_at": "2026-12-31T00:33:19.908399901Z",
+        "observed_at": "2027-01-01T00:51:04.233512481Z",
         "per_1m_chars": "100",
         "unit": "per_1m_chars",
         "usd": {
@@ -608,15 +608,15 @@
       "speech_performance": {
         "aa_name": "Polly Long-form",
         "aa_slug": "amazon_bedrock_polly-long-form",
-        "chars_per_second": 76.4,
-        "checked_at": "2026-12-31T00:33:42.535918053Z",
-        "elo": 1037.9,
-        "elo_ci_lower": 1025.9,
-        "elo_ci_upper": 1049.9,
+        "chars_per_second": 70.6,
+        "checked_at": "2027-01-01T00:51:34.409441728Z",
+        "elo": 1038.4,
+        "elo_ci_lower": 1026.4,
+        "elo_ci_upper": 1050.4,
         "elo_source": "artificial-analysis",
         "energy_onset_offset_ms": 334.5,
-        "first_audio_chunk_ms": 1300.8,
-        "generation_time_seconds": 5.33,
+        "first_audio_chunk_ms": 1316.9,
+        "generation_time_seconds": 4.96,
         "latency_source": "artificial-analysis",
         "progressive_audio": true,
         "sample_count": 72,
@@ -625,7 +625,7 @@
           "artificial-analysis"
         ],
         "ttfa_ms": 1748.7,
-        "ttfa_p90_ms": 2346.9
+        "ttfa_p90_ms": 2347.2
       }
     },
     {
@@ -637,7 +637,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.0001",
-        "observed_at": "2026-12-31T00:33:20.006480949Z",
+        "observed_at": "2027-01-01T00:51:04.32082506Z",
         "per_hour": "0.36",
         "unit": "per_second",
         "usd": {
@@ -657,7 +657,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.00125",
-        "observed_at": "2026-12-31T00:33:20.007060288Z",
+        "observed_at": "2027-01-01T00:51:04.321144832Z",
         "per_hour": "4.5",
         "unit": "per_second",
         "usd": {
@@ -677,7 +677,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.00125",
-        "observed_at": "2026-12-31T00:33:20.018847884Z",
+        "observed_at": "2027-01-01T00:51:04.321466747Z",
         "per_hour": "4.5",
         "unit": "per_second",
         "usd": {
@@ -697,7 +697,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.000167",
-        "observed_at": "2026-12-31T00:33:20.019189657Z",
+        "observed_at": "2027-01-01T00:51:04.321841652Z",
         "per_hour": "0.6012",
         "unit": "per_second",
         "usd": {
@@ -716,7 +716,7 @@
           "pipecat_wer_percent": 2.49,
           "streaming_wer_percent": 2.99
         },
-        "checked_at": "2026-12-31T00:33:42.535918053Z",
+        "checked_at": "2027-01-01T00:51:34.409441728Z",
         "final_latency_ms": 488.1,
         "latency_source": "artificial-analysis",
         "mode": "streaming",
@@ -739,7 +739,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.000117",
-        "observed_at": "2026-12-31T00:33:20.019495206Z",
+        "observed_at": "2027-01-01T00:51:04.322140422Z",
         "per_hour": "0.4212",
         "unit": "per_second",
         "usd": {
@@ -759,7 +759,7 @@
       "pricing": {
         "currency": "USD",
         "input": "16",
-        "observed_at": "2026-12-31T00:33:19.908789816Z",
+        "observed_at": "2027-01-01T00:51:04.233877351Z",
         "per_1m_chars": "16",
         "unit": "per_1m_chars",
         "usd": {
@@ -772,15 +772,15 @@
       "speech_performance": {
         "aa_name": "Polly Neural",
         "aa_slug": "amazon_bedrock_polly-neural",
-        "chars_per_second": 790,
-        "checked_at": "2026-12-31T00:33:42.535918053Z",
-        "elo": 899,
-        "elo_ci_lower": 885,
-        "elo_ci_upper": 913,
+        "chars_per_second": 814.8,
+        "checked_at": "2027-01-01T00:51:34.409441728Z",
+        "elo": 900.5,
+        "elo_ci_lower": 886.5,
+        "elo_ci_upper": 914.5,
         "elo_source": "artificial-analysis",
-        "energy_onset_offset_ms": 106,
-        "first_audio_chunk_ms": 68.8,
-        "generation_time_seconds": 50.23,
+        "energy_onset_offset_ms": 102,
+        "first_audio_chunk_ms": 70.9,
+        "generation_time_seconds": 50.85,
         "latency_source": "artificial-analysis",
         "progressive_audio": true,
         "sample_count": 72,
@@ -789,7 +789,7 @@
           "artificial-analysis"
         ],
         "ttfa_ms": 181.3,
-        "ttfa_p90_ms": 216.7
+        "ttfa_p90_ms": 221.7
       }
     },
     {
@@ -801,7 +801,7 @@
       "pricing": {
         "currency": "USD",
         "input": "4",
-        "observed_at": "2026-12-31T00:33:19.909147092Z",
+        "observed_at": "2027-01-01T00:51:04.234247699Z",
         "per_1m_chars": "4",
         "unit": "per_1m_chars",
         "usd": {
@@ -815,14 +815,14 @@
         "aa_name": "Polly Standard",
         "aa_slug": "amazon_bedrock_polly-standard",
         "chars_per_second": 932.3,
-        "checked_at": "2026-12-31T00:33:42.535918053Z",
-        "elo": 826.4,
-        "elo_ci_lower": 810.4,
-        "elo_ci_upper": 842.4,
+        "checked_at": "2027-01-01T00:51:34.409441728Z",
+        "elo": 826.1,
+        "elo_ci_lower": 810.1,
+        "elo_ci_upper": 842.1,
         "elo_source": "artificial-analysis",
-        "energy_onset_offset_ms": 21,
-        "first_audio_chunk_ms": 56.7,
-        "generation_time_seconds": 58.7,
+        "energy_onset_offset_ms": 23,
+        "first_audio_chunk_ms": 56.9,
+        "generation_time_seconds": 59.05,
         "latency_source": "artificial-analysis",
         "progressive_audio": true,
         "sample_count": 72,
@@ -830,8 +830,8 @@
         "sources": [
           "artificial-analysis"
         ],
-        "ttfa_ms": 79.5,
-        "ttfa_p90_ms": 147.8
+        "ttfa_ms": 83.4,
+        "ttfa_p90_ms": 150.2
       }
     }
   ],
