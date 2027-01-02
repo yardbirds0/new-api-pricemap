@@ -3,10 +3,10 @@
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.6763",
+    "rate": "6.6795",
     "source": "open.er-api.com"
   },
-  "generated_at": "2027-01-01T11:27:10Z",
+  "generated_at": "2027-01-02T00:51:28Z",
   "models": [
     {
       "basis": "official",
@@ -17,7 +17,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2027-01-01T11:26:40.921028663Z",
+        "observed_at": "2027-01-02T00:50:55.010968956Z",
         "per_hour": "0.1",
         "unit": "per_hour",
         "usd": {
@@ -30,7 +30,7 @@
       "source_id": "microsoft",
       "speech_performance": {
         "aa_name": "MAI-Transcribe-2.5",
-        "checked_at": "2027-01-01T11:27:01.042387353Z",
+        "checked_at": "2027-01-02T00:51:15.95310279Z",
         "latency_source": "artificial-analysis",
         "mode": "offline",
         "source": "artificial-analysis",
@@ -51,7 +51,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.1",
-        "observed_at": "2027-01-01T11:26:40.920616171Z",
+        "observed_at": "2027-01-02T00:50:55.010489653Z",
         "per_hour": "0.1",
         "unit": "per_hour",
         "usd": {
@@ -64,7 +64,7 @@
       "source_id": "microsoft",
       "speech_performance": {
         "aa_name": "MAI-Transcribe-2",
-        "checked_at": "2027-01-01T11:27:01.042387353Z",
+        "checked_at": "2027-01-02T00:51:15.95310279Z",
         "latency_source": "artificial-analysis",
         "mode": "offline",
         "source": "artificial-analysis",
@@ -85,7 +85,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.36",
-        "observed_at": "2027-01-01T11:26:40.920845662Z",
+        "observed_at": "2027-01-02T00:50:55.010709004Z",
         "per_hour": "0.36",
         "unit": "per_hour",
         "usd": {
@@ -98,7 +98,7 @@
       "source_id": "microsoft",
       "speech_performance": {
         "aa_name": "MAI-Transcribe-1.5",
-        "checked_at": "2027-01-01T11:27:01.042387353Z",
+        "checked_at": "2027-01-02T00:51:15.95310279Z",
         "latency_source": "artificial-analysis",
         "mode": "offline",
         "source": "artificial-analysis",
@@ -119,7 +119,7 @@
       "pricing": {
         "currency": "USD",
         "input": "22",
-        "observed_at": "2027-01-01T11:26:40.922241443Z",
+        "observed_at": "2027-01-02T00:50:55.01213188Z",
         "per_1m_chars": "22",
         "unit": "per_1m_chars",
         "usd": {
@@ -133,24 +133,24 @@
       "speech_performance": {
         "aa_name": "MAI-Voice-1, Microsoft Azure",
         "aa_slug": "azure_mai-voice-1",
-        "chars_per_second": 243.6,
-        "checked_at": "2027-01-01T11:27:01.042387353Z",
+        "chars_per_second": 237.1,
+        "checked_at": "2027-01-02T00:51:15.95310279Z",
         "elo": 1029.3,
         "elo_ci_lower": 1017.3,
         "elo_ci_upper": 1041.3,
         "elo_source": "artificial-analysis",
-        "energy_onset_offset_ms": 21,
-        "first_audio_chunk_ms": 809.9,
-        "generation_time_seconds": 17.31,
+        "energy_onset_offset_ms": 20,
+        "first_audio_chunk_ms": 811.1,
+        "generation_time_seconds": 17.39,
         "latency_source": "artificial-analysis",
         "progressive_audio": true,
-        "sample_count": 84,
+        "sample_count": 72,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis"
         ],
-        "ttfa_ms": 839.5,
-        "ttfa_p90_ms": 994.1
+        "ttfa_ms": 840.9,
+        "ttfa_p90_ms": 1006.1
       }
     },
     {
@@ -162,7 +162,7 @@
       "pricing": {
         "currency": "USD",
         "input": "22",
-        "observed_at": "2027-01-01T11:26:40.922041917Z",
+        "observed_at": "2027-01-02T00:50:55.011930707Z",
         "per_1m_chars": "22",
         "unit": "per_1m_chars",
         "usd": {
@@ -176,8 +176,8 @@
       "speech_performance": {
         "aa_name": "Azure HD 2.5",
         "aa_slug": "azure_azure-hd-2-5",
-        "chars_per_second": 84.6,
-        "checked_at": "2027-01-01T11:27:01.042387353Z",
+        "chars_per_second": 88.9,
+        "checked_at": "2027-01-02T00:51:15.95310279Z",
         "elo": 1159.1,
         "elo_ci_lower": 1149.1,
         "elo_ci_upper": 1169.1,
@@ -187,13 +187,13 @@
         "generation_time_seconds": 5.37,
         "latency_source": "artificial-analysis",
         "progressive_audio": true,
-        "sample_count": 84,
+        "sample_count": 72,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis"
         ],
         "ttfa_ms": 167.7,
-        "ttfa_p90_ms": 229.2
+        "ttfa_p90_ms": 231.1
       }
     },
     {
@@ -216,7 +216,7 @@
           "repo_url": "https://huggingface.co/microsoft/VibeVoice-ASR"
         },
         "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
-        "observed_at": "2027-01-01T11:26:27.910646059Z",
+        "observed_at": "2027-01-02T00:50:37.838946552Z",
         "unit": "open_weights"
       },
       "publisher": "microsoft",
@@ -250,7 +250,7 @@
           "streaming": true
         },
         "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
-        "observed_at": "2027-01-01T11:26:28.034274359Z",
+        "observed_at": "2027-01-02T00:50:38.007892075Z",
         "unit": "open_weights"
       },
       "publisher": "microsoft",
@@ -283,7 +283,7 @@
           "repo_url": "https://huggingface.co/microsoft/VibeVoice-1.5B"
         },
         "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
-        "observed_at": "2027-01-01T11:26:28.033827372Z",
+        "observed_at": "2027-01-02T00:50:38.007281465Z",
         "unit": "open_weights"
       },
       "publisher": "microsoft",
@@ -307,9 +307,9 @@
       "model_type": "asr",
       "performance": {
         "aa_slug": "phi-4-multimodal",
-        "checked_at": "2027-01-01T11:27:01.213017575Z",
-        "first_answer_token_seconds": 0.44,
-        "first_token_seconds": 0.44,
+        "checked_at": "2027-01-02T00:51:16.110226664Z",
+        "first_answer_token_seconds": 0.45,
+        "first_token_seconds": 0.45,
         "methodology": "v3",
         "output_tps": 19,
         "source": "artificial-analysis",
@@ -329,7 +329,7 @@
           "repo_url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct"
         },
         "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
-        "observed_at": "2027-01-01T11:26:27.910183699Z",
+        "observed_at": "2027-01-02T00:50:37.79860693Z",
         "unit": "open_weights"
       },
       "publisher": "microsoft",
@@ -343,7 +343,7 @@
         ]
       },
       "speech_performance": {
-        "checked_at": "2027-01-01T11:27:01.042387353Z",
+        "checked_at": "2027-01-02T00:51:15.95310279Z",
         "hf_open_asr": {
           "hf_model_id": "microsoft/Phi-4-multimodal-instruct",
           "hf_rank": 11,
@@ -366,7 +366,7 @@
       "legacy": false,
       "performance": {
         "aa_slug": "phi-4",
-        "checked_at": "2027-01-01T11:27:01.213017575Z",
+        "checked_at": "2027-01-02T00:51:16.110226664Z",
         "first_answer_token_seconds": 1.96,
         "first_token_seconds": 1.96,
         "methodology": "v3",
@@ -380,7 +380,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.125",
-        "observed_at": "2027-01-01T11:26:51.476009121Z",
+        "observed_at": "2027-01-02T00:51:04.694065042Z",
         "output": "0.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -425,7 +425,7 @@
           "repo_url": "https://huggingface.co/microsoft/speecht5_tts"
         },
         "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
-        "observed_at": "2027-01-01T11:26:28.035752404Z",
+        "observed_at": "2027-01-02T00:50:38.069851358Z",
         "unit": "open_weights"
       },
       "publisher": "microsoft",
@@ -448,7 +448,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.18",
-        "observed_at": "2027-01-01T11:26:40.921587863Z",
+        "observed_at": "2027-01-02T00:50:55.01152179Z",
         "per_hour": "0.18",
         "unit": "per_hour",
         "usd": {
@@ -468,7 +468,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.36",
-        "observed_at": "2027-01-01T11:26:40.921419213Z",
+        "observed_at": "2027-01-02T00:50:55.011359675Z",
         "per_hour": "0.36",
         "unit": "per_hour",
         "usd": {
@@ -480,7 +480,7 @@
       "source_id": "microsoft",
       "speech_performance": {
         "aa_name": "Azure Speech 11-2026",
-        "checked_at": "2027-01-01T11:27:01.042387353Z",
+        "checked_at": "2027-01-02T00:51:15.95310279Z",
         "latency_source": "artificial-analysis",
         "mode": "offline",
         "source": "artificial-analysis",
@@ -501,7 +501,7 @@
       "pricing": {
         "currency": "USD",
         "input": "1",
-        "observed_at": "2027-01-01T11:26:40.9211949Z",
+        "observed_at": "2027-01-02T00:50:55.011171832Z",
         "per_hour": "1",
         "unit": "per_hour",
         "usd": {
@@ -513,7 +513,7 @@
       "source_id": "microsoft",
       "speech_performance": {
         "aa_name": "Azure STT Real-time Transcription",
-        "checked_at": "2027-01-01T11:27:01.042387353Z",
+        "checked_at": "2027-01-02T00:51:15.95310279Z",
         "final_latency_ms": 624.9,
         "latency_source": "artificial-analysis",
         "mode": "streaming",
@@ -535,7 +535,7 @@
       "pricing": {
         "currency": "USD",
         "input": "15",
-        "observed_at": "2027-01-01T11:26:40.921806788Z",
+        "observed_at": "2027-01-02T00:50:55.011710214Z",
         "per_1m_chars": "15",
         "unit": "per_1m_chars",
         "usd": {
@@ -548,24 +548,24 @@
       "speech_performance": {
         "aa_name": "Azure Neural",
         "aa_slug": "azure_azure-neural",
-        "chars_per_second": 94.3,
-        "checked_at": "2027-01-01T11:27:01.042387353Z",
+        "chars_per_second": 94.5,
+        "checked_at": "2027-01-02T00:51:15.95310279Z",
         "elo": 1034.1,
         "elo_ci_lower": 1014.1,
         "elo_ci_upper": 1054.1,
         "elo_source": "artificial-analysis",
-        "energy_onset_offset_ms": 24.5,
-        "first_audio_chunk_ms": 145.9,
-        "generation_time_seconds": 5.94,
+        "energy_onset_offset_ms": 25,
+        "first_audio_chunk_ms": 144.7,
+        "generation_time_seconds": 5.79,
         "latency_source": "artificial-analysis",
         "progressive_audio": true,
-        "sample_count": 84,
+        "sample_count": 72,
         "source": "artificial-analysis",
         "sources": [
           "artificial-analysis"
         ],
-        "ttfa_ms": 178.3,
-        "ttfa_p90_ms": 276.6
+        "ttfa_ms": 179.9,
+        "ttfa_p90_ms": 276.7
       }
     },
     {
@@ -577,7 +577,7 @@
         "cache_read": "0.02",
         "currency": "USD",
         "input": "0.2",
-        "observed_at": "2027-01-01T11:26:51.707632438Z",
+        "observed_at": "2027-01-02T00:51:06.936387101Z",
         "output": "1.2",
         "unit": "per_1m_tokens",
         "usd": {
@@ -598,7 +598,7 @@
         "cache_read": "0.005",
         "currency": "USD",
         "input": "0.05",
-        "observed_at": "2027-01-01T11:26:51.707826596Z",
+        "observed_at": "2027-01-02T00:51:06.936560492Z",
         "output": "0.25",
         "unit": "per_1m_tokens",
         "usd": {
@@ -619,7 +619,7 @@
         "cache_read": "0.06",
         "currency": "USD",
         "input": "0.6",
-        "observed_at": "2027-01-01T11:26:51.474165526Z",
+        "observed_at": "2027-01-02T00:51:04.692457307Z",
         "output": "3.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -640,7 +640,7 @@
         "cache_read": "0.06",
         "currency": "USD",
         "input": "0.6",
-        "observed_at": "2027-01-01T11:26:51.707992862Z",
+        "observed_at": "2027-01-02T00:51:06.936710939Z",
         "output": "3.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -661,7 +661,7 @@
         "cache_read": "0.005",
         "currency": "USD",
         "input": "0.05",
-        "observed_at": "2027-01-01T11:26:51.70813935Z",
+        "observed_at": "2027-01-02T00:51:06.936913635Z",
         "output": "0.25",
         "unit": "per_1m_tokens",
         "usd": {
@@ -681,7 +681,7 @@
       "pricing": {
         "currency": "USD",
         "input": "1.35",
-        "observed_at": "2027-01-01T11:26:51.473712975Z",
+        "observed_at": "2027-01-02T00:51:04.692104596Z",
         "output": "5.4",
         "unit": "per_1m_tokens",
         "usd": {
@@ -701,7 +701,7 @@
         "cache_read": "0.2",
         "currency": "USD",
         "input": "2",
-        "observed_at": "2027-01-01T11:26:51.473934283Z",
+        "observed_at": "2027-01-02T00:51:04.692285158Z",
         "output": "8",
         "unit": "per_1m_tokens",
         "usd": {
@@ -725,7 +725,7 @@
           "billing_note": "Shares Azure Speech MAI-Voice official meter ($22/1M characters)"
         },
         "input": "22",
-        "observed_at": "2027-01-01T11:26:40.922395611Z",
+        "observed_at": "2027-01-02T00:50:55.012282327Z",
         "per_1m_chars": "22",
         "unit": "per_1m_chars",
         "usd": {
@@ -746,7 +746,7 @@
           "ttfa_ms": 1011,
           "ttfa_p90_ms": 1505
         },
-        "checked_at": "2027-01-01T11:27:01.042387353Z",
+        "checked_at": "2027-01-02T00:51:15.95310279Z",
         "elo": 946,
         "elo_ci_lower": 925,
         "elo_ci_upper": 968,
@@ -770,7 +770,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.042",
-        "observed_at": "2027-01-01T11:26:51.474405813Z",
+        "observed_at": "2027-01-02T00:51:04.692652001Z",
         "unit": "per_1m_tokens",
         "usd": {
           "input": "0.042"
@@ -787,7 +787,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.17",
-        "observed_at": "2027-01-01T11:26:51.475605813Z",
+        "observed_at": "2027-01-02T00:51:04.693693952Z",
         "output": "0.68",
         "unit": "per_1m_tokens",
         "usd": {
@@ -806,7 +806,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.17",
-        "observed_at": "2027-01-01T11:26:51.475426206Z",
+        "observed_at": "2027-01-02T00:51:04.693540521Z",
         "output": "0.68",
         "unit": "per_1m_tokens",
         "usd": {
@@ -825,7 +825,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.13",
-        "observed_at": "2027-01-01T11:26:51.474755421Z",
+        "observed_at": "2027-01-02T00:51:04.692992364Z",
         "output": "0.52",
         "unit": "per_1m_tokens",
         "usd": {
@@ -844,7 +844,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.13",
-        "observed_at": "2027-01-01T11:26:51.474593842Z",
+        "observed_at": "2027-01-02T00:51:04.692801937Z",
         "output": "0.52",
         "unit": "per_1m_tokens",
         "usd": {
@@ -863,7 +863,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.15",
-        "observed_at": "2027-01-01T11:26:51.475275132Z",
+        "observed_at": "2027-01-02T00:51:04.693387831Z",
         "output": "0.6",
         "unit": "per_1m_tokens",
         "usd": {
@@ -882,7 +882,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.15",
-        "observed_at": "2027-01-01T11:26:51.475118159Z",
+        "observed_at": "2027-01-02T00:51:04.693268701Z",
         "output": "0.6",
         "unit": "per_1m_tokens",
         "usd": {
@@ -901,7 +901,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.13",
-        "observed_at": "2027-01-01T11:26:51.474937742Z",
+        "observed_at": "2027-01-02T00:51:04.693137323Z",
         "output": "0.52",
         "unit": "per_1m_tokens",
         "usd": {
@@ -920,7 +920,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.16",
-        "observed_at": "2027-01-01T11:26:51.475770277Z",
+        "observed_at": "2027-01-02T00:51:04.693847434Z",
         "output": "0.64",
         "unit": "per_1m_tokens",
         "usd": {
@@ -938,9 +938,9 @@
       "legacy": false,
       "performance": {
         "aa_slug": "phi-4-mini",
-        "checked_at": "2027-01-01T11:27:01.213017575Z",
-        "first_answer_token_seconds": 4.68,
-        "first_token_seconds": 4.68,
+        "checked_at": "2027-01-02T00:51:16.110226664Z",
+        "first_answer_token_seconds": 4.66,
+        "first_token_seconds": 4.66,
         "methodology": "v3",
         "output_tps": 20,
         "source": "artificial-analysis",
@@ -952,7 +952,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.075",
-        "observed_at": "2027-01-01T11:26:51.476221516Z",
+        "observed_at": "2027-01-02T00:51:04.694244422Z",
         "output": "0.3",
         "unit": "per_1m_tokens",
         "usd": {
@@ -971,7 +971,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.075",
-        "observed_at": "2027-01-01T11:26:51.476367102Z",
+        "observed_at": "2027-01-02T00:51:04.69439564Z",
         "output": "0.3",
         "unit": "per_1m_tokens",
         "usd": {
@@ -990,7 +990,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.125",
-        "observed_at": "2027-01-01T11:26:51.476510274Z",
+        "observed_at": "2027-01-02T00:51:04.694543613Z",
         "output": "0.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1009,7 +1009,7 @@
       "pricing": {
         "currency": "USD",
         "input": "0.125",
-        "observed_at": "2027-01-01T11:26:51.476678433Z",
+        "observed_at": "2027-01-02T00:51:04.694705628Z",
         "output": "0.5",
         "unit": "per_1m_tokens",
         "usd": {
@@ -1037,7 +1037,7 @@
           "repo_url": "https://huggingface.co/microsoft/VibeVoice-ASR-HF"
         },
         "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
-        "observed_at": "2027-01-01T11:26:28.288101319Z",
+        "observed_at": "2027-01-02T00:50:38.621551485Z",
         "unit": "open_weights"
       },
       "publisher": "microsoft",
@@ -1050,7 +1050,7 @@
         ]
       },
       "speech_performance": {
-        "checked_at": "2027-01-01T11:27:01.042387353Z",
+        "checked_at": "2027-01-02T00:51:15.95310279Z",
         "hf_open_asr": {
           "hf_model_id": "microsoft/VibeVoice-ASR-HF",
           "hf_rank": 36,

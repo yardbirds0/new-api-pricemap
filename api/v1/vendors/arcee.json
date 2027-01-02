@@ -1,13 +1,75 @@
 {
-  "active_count": 0,
+  "active_count": 2,
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.6763",
+    "rate": "6.6795",
     "source": "open.er-api.com"
   },
-  "generated_at": "2027-01-01T11:27:10Z",
+  "generated_at": "2027-01-02T00:51:28Z",
   "models": [
+    {
+      "aliases": [
+        "arcee-ai/Neo-Flash-Base"
+      ],
+      "basis": "official",
+      "id": "Neo-Flash-Base",
+      "legacy": false,
+      "pricing": {
+        "extended": {
+          "deployment": "open_weights",
+          "hf_likes": 50,
+          "hf_repo": "arcee-ai/Neo-Flash-Base",
+          "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+          "note_en": "Open weights · Free self-hosted / local (no official cloud API)",
+          "repo_url": "https://huggingface.co/arcee-ai/Neo-Flash-Base"
+        },
+        "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+        "observed_at": "2027-01-02T00:50:38.334553512Z",
+        "unit": "open_weights"
+      },
+      "publisher": "arcee",
+      "released_at": "2027-01-01",
+      "source_id": "arcee",
+      "source_registry": "huggingface-open",
+      "specs": {
+        "open_weights": true,
+        "sources": [
+          "open_weights"
+        ]
+      }
+    },
+    {
+      "aliases": [
+        "arcee-ai/Neo-Lite-Base"
+      ],
+      "basis": "official",
+      "id": "Neo-Lite-Base",
+      "legacy": false,
+      "pricing": {
+        "extended": {
+          "deployment": "open_weights",
+          "hf_likes": 50,
+          "hf_repo": "arcee-ai/Neo-Lite-Base",
+          "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+          "note_en": "Open weights · Free self-hosted / local (no official cloud API)",
+          "repo_url": "https://huggingface.co/arcee-ai/Neo-Lite-Base"
+        },
+        "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+        "observed_at": "2027-01-02T00:50:38.375784196Z",
+        "unit": "open_weights"
+      },
+      "publisher": "arcee",
+      "released_at": "2027-01-01",
+      "source_id": "arcee",
+      "source_registry": "huggingface-open",
+      "specs": {
+        "open_weights": true,
+        "sources": [
+          "open_weights"
+        ]
+      }
+    },
     {
       "basis": "official",
       "display_name": "Arcee Trinity Mini",
@@ -105,7 +167,7 @@
     }
   ],
   "schema_version": "1.0",
-  "total": 5,
+  "total": 7,
   "vendor": "arcee",
   "vendor_name": "Arcee AI"
 }

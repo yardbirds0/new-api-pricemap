@@ -3,11 +3,61 @@
   "exchange_rate": {
     "base": "USD",
     "quote": "CNY",
-    "rate": "6.6763",
+    "rate": "6.6795",
     "source": "open.er-api.com"
   },
-  "generated_at": "2027-01-01T11:27:10Z",
+  "generated_at": "2027-01-02T00:51:28Z",
   "models": [
+    {
+      "aliases": [
+        "moondream/parakeet-ultra"
+      ],
+      "basis": "official",
+      "id": "parakeet-ultra",
+      "legacy": false,
+      "model_type": "asr",
+      "pricing": {
+        "extended": {
+          "deployment": "open_weights",
+          "hf_likes": 210,
+          "hf_repo": "moondream/parakeet-ultra",
+          "languages_count": 25,
+          "license": "cc-by-4.0",
+          "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+          "note_en": "Open weights · Free self-hosted / local (no official cloud API)",
+          "repo_url": "https://huggingface.co/moondream/parakeet-ultra"
+        },
+        "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
+        "observed_at": "2027-01-02T00:50:37.713969028Z",
+        "unit": "open_weights"
+      },
+      "publisher": "moondream",
+      "released_at": "2026-09-22",
+      "source_id": "moondream",
+      "source_registry": "huggingface-open",
+      "specs": {
+        "open_weights": true,
+        "sources": [
+          "open_weights"
+        ]
+      },
+      "speech_performance": {
+        "checked_at": "2027-01-02T00:51:15.95310279Z",
+        "hf_open_asr": {
+          "hf_model_id": "moondream/parakeet-ultra",
+          "hf_rank": 6,
+          "mode": "offline",
+          "wer_percent": 5.32
+        },
+        "mode": "offline",
+        "source": "hf-open-asr",
+        "sources": [
+          "hf-open-asr"
+        ],
+        "wer_percent": 5.32,
+        "wer_source": "hf-open-asr"
+      }
+    },
     {
       "aliases": [
         "moondream/parakeet-redux"
@@ -28,7 +78,7 @@
           "repo_url": "https://huggingface.co/moondream/parakeet-redux"
         },
         "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
-        "observed_at": "2027-01-01T11:26:27.917725547Z",
+        "observed_at": "2027-01-02T00:50:37.881700863Z",
         "unit": "open_weights"
       },
       "publisher": "moondream",
@@ -42,7 +92,7 @@
         ]
       },
       "speech_performance": {
-        "checked_at": "2027-01-01T11:27:01.042387353Z",
+        "checked_at": "2027-01-02T00:51:15.95310279Z",
         "hf_open_asr": {
           "hf_model_id": "moondream/parakeet-redux",
           "hf_rank": 13,
@@ -55,52 +105,6 @@
           "hf-open-asr"
         ],
         "wer_percent": 6.05,
-        "wer_source": "hf-open-asr"
-      }
-    },
-    {
-      "aliases": [
-        "moondream/parakeet-ultra"
-      ],
-      "basis": "official",
-      "id": "parakeet-ultra",
-      "legacy": false,
-      "model_type": "asr",
-      "pricing": {
-        "extended": {
-          "deployment": "open_weights",
-          "hf_repo": "moondream/parakeet-ultra",
-          "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
-          "note_en": "Open weights · Free self-hosted / local (no official cloud API)",
-          "repo_url": "https://huggingface.co/moondream/parakeet-ultra"
-        },
-        "note": "开源权重 · 免费本地/自部署（无官方云端 API）",
-        "observed_at": "2027-01-01T11:26:28.285369593Z",
-        "unit": "open_weights"
-      },
-      "publisher": "moondream",
-      "source_id": "moondream",
-      "source_registry": "huggingface-open",
-      "specs": {
-        "open_weights": true,
-        "sources": [
-          "open_weights"
-        ]
-      },
-      "speech_performance": {
-        "checked_at": "2027-01-01T11:27:01.042387353Z",
-        "hf_open_asr": {
-          "hf_model_id": "moondream/parakeet-ultra",
-          "hf_rank": 6,
-          "mode": "offline",
-          "wer_percent": 5.32
-        },
-        "mode": "offline",
-        "source": "hf-open-asr",
-        "sources": [
-          "hf-open-asr"
-        ],
-        "wer_percent": 5.32,
         "wer_source": "hf-open-asr"
       }
     }
